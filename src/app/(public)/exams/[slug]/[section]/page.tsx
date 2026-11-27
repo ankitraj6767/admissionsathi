@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
+import { JeeMain2027Schedule, jeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
 import { EXAM_SECTION_SEGMENTS } from '@/config/exam-sections';
 import {
     CtaBanner,
@@ -68,6 +69,7 @@ export default async function ExamSectionPage({
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;
+    const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const meta = SECTION_META[section]!;
 
     const htmlBySection: Record<string, string | undefined> = {
@@ -107,7 +109,8 @@ export default async function ExamSectionPage({
             </PageHeader>
 
             <div className="shell space-y-4 py-6">
-                {section === 'dates' ? (
+                {section === 'dates' && verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
+                {section === 'dates' && !verifiedSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />

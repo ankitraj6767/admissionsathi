@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
+import { JeeMain2027Schedule, jeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
 import {
     CtaBanner,
     FaqAccordion,
@@ -49,9 +50,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
     const { exam, dates, colleges, papers, articles, predictors } = detail;
 
-    const keyDates = dates.filter((d) => d.isKeyDate).slice(0, 6);
+    const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
+    const officialWebsite = verifiedSchedule?.portal ?? exam.officialWebsite;
+    const keyDates = verifiedSchedule ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
     const faqJson = buildFaqJsonLd((exam.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = buildEventJsonLd({
+    const eventJson = verifiedSchedule ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
         slug: exam.slug,
         startDate: exam.examDateFrom,
@@ -118,6 +121,8 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             />
                             <RichText html={exam.overviewHtml} />
                         </SectionCard>
+
+                        {verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
 
                         {keyDates.length > 0 ? (
                             <SectionCard
@@ -257,15 +262,15 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </SectionCard>
                         ) : null}
 
-                        {exam.officialWebsite ? (
+                        {officialWebsite ? (
                             <SectionCard title="Official website" icon="Globe">
                                 <a
-                                    href={exam.officialWebsite}
+                                    href={officialWebsite}
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     className="break-all text-[12.5px] font-semibold text-navy-600 hover:text-orange"
                                 >
-                                    {exam.officialWebsite}
+                                    {officialWebsite}
                                 </a>
                             </SectionCard>
                         ) : null}
