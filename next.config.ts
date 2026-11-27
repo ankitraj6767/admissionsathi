@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
     serverExternalPackages: ['mongoose', 'bcryptjs', 'cloudinary'],
     experimental: {
         optimizePackageImports: ['lucide-react', 'recharts'],
+        // Avoid overwhelming the shared MongoDB connection pool during prerendering.
+        staticGenerationMaxConcurrency: 2,
         /*
          * Public data is cached on the server. Do not retain a dynamic outage
          * screen for five minutes in the browser after MongoDB has recovered.

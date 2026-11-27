@@ -5,7 +5,9 @@ import { SITEMAP_HEADERS, renderSitemapIndex } from '@/services/sitemap-xml';
  * submitted to Search Console. It lists the per-entity child sitemaps under
  * `/sitemaps/<shard>.xml`.
  */
-export const revalidate = 3600;
+export const dynamic = 'force-static';
+// Shard membership is code-defined. A deployment, not the clock, changes it.
+export const revalidate = false;
 
 export function GET(): Response {
     return new Response(renderSitemapIndex(), { headers: SITEMAP_HEADERS });

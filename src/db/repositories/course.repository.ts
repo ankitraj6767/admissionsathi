@@ -238,7 +238,8 @@ export async function listCourseOptionsByIds(ids: unknown[], limit = 200): Promi
 /** Best-effort page-view counter. */
 export async function incrementCourseViewCount(id: string): Promise<void> {
     await connectToDatabase();
-    await Course.updateOne({ _id: id }, { $inc: { viewCount: 1 } }).exec();
+    // Page views are analytics, not edits to indexed content or sitemap lastmod.
+    await Course.updateOne({ _id: id }, { $inc: { viewCount: 1 } }, { timestamps: false }).exec();
 }
 
 /** Resolves a course slug to its id, for filter params that arrive as slugs. */

@@ -259,7 +259,8 @@ export async function incrementCollegeCompareCounts(slugs: string[]): Promise<vo
 /** Best-effort page-view counter. */
 export async function incrementCollegeViewCount(id: string): Promise<void> {
     await connectToDatabase();
-    await College.updateOne({ _id: id }, { $inc: { viewCount: 1 } }).exec();
+    // Page views are analytics, not edits to indexed content or sitemap lastmod.
+    await College.updateOne({ _id: id }, { $inc: { viewCount: 1 } }, { timestamps: false }).exec();
 }
 
 /** Denormalised name for a slug, for the CRM fields on a lead. */

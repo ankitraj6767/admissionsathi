@@ -18,7 +18,7 @@ import { formatCompactINR, formatCurrency } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildCourseJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
+export const revalidate = 1800;
 
 export async function generateMetadata({
     params,

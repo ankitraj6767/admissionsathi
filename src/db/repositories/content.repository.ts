@@ -123,7 +123,8 @@ export async function countPublishedArticles(): Promise<number> {
 /** Best-effort page-view counter. */
 export async function incrementArticleViewCount(id: string): Promise<void> {
     await connectToDatabase();
-    await Article.updateOne({ _id: id }, { $inc: { viewCount: 1 } }).exec();
+    // Page views are analytics, not edits to indexed content or sitemap lastmod.
+    await Article.updateOne({ _id: id }, { $inc: { viewCount: 1 } }, { timestamps: false }).exec();
 }
 
 /** Indexable article slugs for the sitemap, most recently updated first. */

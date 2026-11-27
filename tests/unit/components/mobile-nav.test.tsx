@@ -16,6 +16,7 @@ describe('MobileNav account destinations', () => {
                 items={[]}
                 isAuthenticated
                 isStaff
+                isSessionLoading={false}
                 phone="+91 90000 00000"
                 branding={DEFAULT_BRANDING}
             />,
@@ -32,7 +33,7 @@ describe('MobileNav account destinations', () => {
             <MobileNav
                 items={[]}
                 isAuthenticated
-                isStaff={false}
+                isStaff={false} isSessionLoading={false}
                 branding={DEFAULT_BRANDING}
             />,
         );

@@ -34,12 +34,11 @@ function isoDate(value?: Date): string | undefined {
 }
 
 /** `<sitemapindex>` pointing at every shard. */
-export function renderSitemapIndex(lastModified = new Date()): string {
+export function renderSitemapIndex(): string {
     const entries = SITEMAP_SHARDS.map((shard) =>
         [
             '  <sitemap>',
             `    <loc>${escapeXml(absoluteUrl(shardPath(shard)))}</loc>`,
-            `    <lastmod>${lastModified.toISOString()}</lastmod>`,
             '  </sitemap>',
         ].join('\n'),
     );

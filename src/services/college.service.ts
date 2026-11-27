@@ -27,7 +27,7 @@ import {
     OWNERSHIP_TYPES,
     STUDY_MODES,
 } from '@/config/constants';
-import { CACHE_TAGS, CACHE_TTL, cached, reviveDates } from '@/lib/cache';
+import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from '@/lib/cache';
 import type { FilterGroup } from '@/components/shared/filter-panel';
 import type { CollegeDoc } from '@/db/models/college.model';
 import type { Paginated, SortOption } from '@/types/common';
@@ -107,10 +107,10 @@ export async function resolveCollegeFilters(
     };
 }
 
-export const searchColleges = cached(
+export const searchColleges = cachePublicFirstPage(
     async (filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> => toPlain(await listColleges(filters)),
-    ['college-search'],
-    { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.short },
+    'college-search',
+    { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'relevance', emptyFilters: ['ownership', 'approval', 'accreditation', 'hostel'] },
 );
 
 /** Facet counts for the filter panel, computed from the current filter set. */
@@ -255,7 +255,7 @@ const loadCollegeDetail = cached(
         return toPlain({ college, courses, reviews, similar, rankings });
     },
     ['college-detail'],
-    { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.medium },
+    { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 
 export const getCollegeDetail = cache(async (slug: string) =>

@@ -45,6 +45,7 @@ export const CACHE_TAGS = {
 export const CACHE_TTL = {
     short: 60,
     medium: 300,
+    examDetail: 900,
     long: 1800,
     day: 86_400,
 } as const;
@@ -135,5 +136,40 @@ export function cached<TArgs extends unknown[], TResult>(
             // cold miss, keep the page usable without persisting its empty fallback.
             return error.fallback as TResult;
         }
+    };
+}
+
+/**
+ * Cache exactly one bounded, public first-page query. Deep pages, custom sort
+ * and ad-hoc filters still use the original loader, but do not create a
+ * durable key for every query string. Each caller explicitly names inert
+ * filters that its repository ignores (e.g. an empty checkbox array).
+ */
+export function cachePublicFirstPage<TFilters extends { page?: number; pageSize?: number; sort?: string }, TResult>(
+    load: (filters: TFilters) => Promise<TResult>,
+    key: string,
+    options: {
+        tags: string[];
+        revalidate: number;
+        firstPage: NoInfer<TFilters>;
+        defaultSort?: string;
+        emptyFilters?: readonly (keyof NoInfer<TFilters>)[];
+    },
+): (filters: TFilters) => Promise<TResult> {
+    const emptyFilters = new Set<PropertyKey>(options.emptyFilters);
+    const defaultFilters = options.firstPage;
+    const loadFirstPage = cached(() => load(defaultFilters), [key], options);
+
+    return (filters) => {
+        if (filters.pageSize !== defaultFilters.pageSize) return load(filters);
+        const entries: [string, unknown][] = Object.entries(filters);
+        const isFirstPage = entries.every(([name, value]) => {
+            if (value === undefined) return true;
+            if (name === 'page') return value === 1;
+            if (name === 'pageSize') return value === defaultFilters.pageSize;
+            if (name === 'sort') return value === options.defaultSort;
+            return emptyFilters.has(name) && (value === false || (Array.isArray(value) && value.length === 0));
+        });
+        return isFirstPage ? loadFirstPage() : load(filters);
     };
 }

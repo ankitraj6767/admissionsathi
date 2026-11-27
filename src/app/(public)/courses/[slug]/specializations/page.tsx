@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/ui/primitives';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 import { formatCompactINR } from '@/lib/utils';
 
-export const revalidate = 900;
+export const revalidate = 1800;
 
 export async function generateMetadata({
     params,

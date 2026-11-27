@@ -116,15 +116,14 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/search', priority: 0.3, changeFrequency: 'monthly' },
 ];
 
+// Missing last-modified dates stay absent: the render clock is not a content change.
 async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
     await connectToDatabase();
-    const now = new Date();
 
     switch (shard) {
         case 'static':
             return STATIC_ROUTES.map((route) => ({
                 url: route.path,
-                lastModified: now,
                 changeFrequency: route.changeFrequency,
                 priority: route.priority,
             }));
@@ -133,7 +132,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listCollegeSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/colleges/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'weekly',
                 priority: 0.8,
             }));
@@ -149,7 +148,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             return rows.flatMap((row) =>
                 COLLEGE_TAB_SEGMENTS.map((segment) => ({
                     url: `/colleges/${row.slug}/${segment}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'monthly' as const,
                     priority: 0.5,
                 })),
@@ -168,20 +167,20 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
                 ...courses.flatMap((row) => [
                     {
                         url: `/courses/${row.slug}`,
-                        lastModified: row.updatedAt ?? now,
+                        lastModified: row.updatedAt,
                         changeFrequency: 'weekly' as const,
                         priority: 0.8,
                     },
                     ...detailTabs.map((tab) => ({
                         url: `/courses/${row.slug}/${tab}`,
-                        lastModified: row.updatedAt ?? now,
+                        lastModified: row.updatedAt,
                         changeFrequency: 'monthly' as const,
                         priority: 0.5,
                     })),
                 ]),
                 ...categories.map((row) => ({
                     url: `/courses/category/${row.slug}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'weekly' as const,
                     priority: 0.6,
                 })),
@@ -205,13 +204,13 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             return rows.flatMap((row) => [
                 {
                     url: `/exams/${row.slug}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'daily' as const,
                     priority: 0.8,
                 },
                 ...sections.map((section) => ({
                     url: `/exams/${row.slug}/${section}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'weekly' as const,
                     priority: 0.5,
                 })),
@@ -223,7 +222,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listPredictorSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/predictors/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'weekly',
                 priority: 0.8,
             }));
@@ -233,7 +232,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listArticleSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/articles/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'monthly',
                 priority: 0.6,
             }));
@@ -243,7 +242,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listNewsSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/news/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'daily',
                 priority: 0.6,
             }));
@@ -265,7 +264,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
                 .filter((row) => Boolean(row?.slug))
                 .map((row) => ({
                     url: `${prefixByType[row.type ?? ''] ?? '/resources'}/${row.slug}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'monthly' as const,
                     priority: 0.5,
                 }));
@@ -275,7 +274,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listScholarshipSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/scholarships/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'weekly',
                 priority: 0.6,
             }));
@@ -286,7 +285,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listLoanProviderSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/education-loans/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'weekly',
                 priority: 0.6,
             }));
@@ -296,7 +295,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listCounsellorSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/counsellors/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'monthly',
                 priority: 0.5,
             }));
@@ -321,26 +320,25 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
                 ...states.flatMap((row) => [
                     {
                         url: `/colleges/state/${row.slug}`,
-                        lastModified: row.updatedAt ?? now,
+                        lastModified: row.updatedAt,
                         changeFrequency: 'weekly' as const,
                         priority: 0.6,
                     },
                     {
                         url: `/counselling/state/${row.slug}`,
-                        lastModified: row.updatedAt ?? now,
+                        lastModified: row.updatedAt,
                         changeFrequency: 'monthly' as const,
                         priority: 0.5,
                     },
                 ]),
                 ...cities.map((row) => ({
                     url: `/colleges/city/${row.slug}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'weekly' as const,
                     priority: 0.6,
                 })),
                 ...courseSlugs.slice(0, 2000).map((slug) => ({
                     url: `/colleges/course/${slug}`,
-                    lastModified: now,
                     changeFrequency: 'weekly' as const,
                     priority: 0.6,
                 })),
@@ -361,25 +359,22 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             return [
                 ...COURSE_LEVEL_LANDINGS.map((entry) => ({
                     url: `/courses/level/${entry.slug}`,
-                    lastModified: now,
                     changeFrequency: 'weekly' as const,
                     priority: 0.6,
                 })),
                 ...EXAM_CATEGORY_LANDINGS.map((entry) => ({
                     url: `/exams/category/${entry.slug}`,
-                    lastModified: now,
                     changeFrequency: 'weekly' as const,
                     priority: 0.6,
                 })),
                 ...exams.map((row) => ({
                     url: `/colleges/exam/${row.slug}`,
-                    lastModified: row.updatedAt ?? now,
+                    lastModified: row.updatedAt,
                     changeFrequency: 'weekly' as const,
                     priority: 0.6,
                 })),
                 ...scholarshipCourseSlugs.map((slug) => ({
                     url: `/scholarships/course/${slug}`,
-                    lastModified: now,
                     changeFrequency: 'monthly' as const,
                     priority: 0.5,
                 })),
@@ -390,7 +385,7 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             const rows = await listStaticPageSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
                 url: `/${row.slug}`,
-                lastModified: row.updatedAt ?? now,
+                lastModified: row.updatedAt,
                 changeFrequency: 'monthly',
                 priority: 0.4,
             }));

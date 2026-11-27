@@ -15,7 +15,7 @@ import { listArticlesForEntity } from '@/db/repositories/content.repository';
 import { findExamIdBySlug, listPublishedExamOptions } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { COURSE_LEVELS, STUDY_MODES } from '@/config/constants';
-import { CACHE_TAGS, CACHE_TTL, cached, reviveDates } from '@/lib/cache';
+import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from '@/lib/cache';
 import type { FilterGroup } from '@/components/shared/filter-panel';
 import type { CourseDoc } from '@/db/models/course.model';
 import type { Paginated, SortOption } from '@/types/common';
@@ -66,10 +66,10 @@ export async function resolveCourseFilters(
     };
 }
 
-export const searchCourses = cached(
+export const searchCourses = cachePublicFirstPage(
     async (filters: CourseListFilters): Promise<Paginated<CourseDoc>> => toPlain(await listCourses(filters)),
-    ['course-search'],
-    { tags: [CACHE_TAGS.courses], revalidate: CACHE_TTL.short },
+    'course-search',
+    { tags: [CACHE_TAGS.courses], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
 
 export const getCourseCategoryOptions = cached(
@@ -163,7 +163,7 @@ const loadCourseDetail = cached(
         return toPlain({ course, specializations, colleges, related, articles });
     },
     ['course-detail'],
-    { tags: [CACHE_TAGS.courses, CACHE_TAGS.articles], revalidate: CACHE_TTL.medium },
+    { tags: [CACHE_TAGS.courses, CACHE_TAGS.articles], revalidate: CACHE_TTL.long },
 );
 
 export const getCourseDetail = cache(async (slug: string) =>

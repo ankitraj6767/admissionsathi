@@ -22,6 +22,7 @@ export function CollegeTabs({ base }: { base: string }) {
                         <li key={tab.label}>
                             <Link
                                 href={href}
+                                prefetch={false}
                                 aria-current={isActive ? 'page' : undefined}
                                 className={`inline-flex h-11 items-center whitespace-nowrap rounded-t-[8px] border-b-2 px-3 text-[12.5px] font-semibold text-[#142b3e] transition-colors ${isActive ? 'border-orange bg-orange' : 'border-transparent bg-[#fffdf7] hover:bg-white'
                                     }`}

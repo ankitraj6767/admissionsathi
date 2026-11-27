@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
 import { listExamSitemapSlugs } from '@/db/repositories/exam.repository';
 
-export const revalidate = 600;
+export const revalidate = 900;
 
-/** Pre-render published exam routes and section pages for fast navigation. */
+/** Pre-render a small published cohort; other valid slugs render and cache on demand. */
 export async function generateStaticParams() {
-    const exams = await listExamSitemapSlugs(200);
+    const exams = await listExamSitemapSlugs(12);
     return exams.map(({ slug }) => ({ slug }));
 }
 

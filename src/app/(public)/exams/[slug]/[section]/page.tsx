@@ -17,7 +17,7 @@ import { formatCurrency, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 600;
+export const revalidate = 900;
 
 const VALID: string[] = [...EXAM_SECTION_SEGMENTS];
 

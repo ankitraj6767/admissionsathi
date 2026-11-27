@@ -18,6 +18,7 @@ export function ExamTabs({ base }: { base: string }) {
                         <li key={section.label}>
                             <Link
                                 href={href}
+                                prefetch={false}
                                 aria-current={isActive ? 'page' : undefined}
                                 className={`inline-flex h-8 items-center rounded-pill border px-3 text-[11.5px] font-semibold transition-colors ${isActive
                                         ? 'border-orange bg-orange text-white'

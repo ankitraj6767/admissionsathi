@@ -31,12 +31,12 @@ function CollegeTabFallback() {
     );
 }
 
-export const revalidate = 600;
+export const revalidate = 1800;
 
 export async function generateStaticParams() {
     // This layout owns ten tab pages per college. Pre-render the most recently
-    // updated 120; less frequently visited slugs are still generated on demand.
-    const colleges = await listCollegeSitemapSlugs(120);
+    // updated 12; less frequently visited slugs are still generated on demand.
+    const colleges = await listCollegeSitemapSlugs(12);
     return colleges.map(({ slug }) => ({ slug }));
 }
 

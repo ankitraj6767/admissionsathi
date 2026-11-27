@@ -135,7 +135,8 @@ export async function listExamSitemapSlugs(limit: number): Promise<SlugRow[]> {
 /** Best-effort page-view counter. */
 export async function incrementExamViewCount(id: string): Promise<void> {
     await connectToDatabase();
-    await Exam.updateOne({ _id: id }, { $inc: { viewCount: 1 } }).exec();
+    // Page views are analytics, not edits to indexed content or sitemap lastmod.
+    await Exam.updateOne({ _id: id }, { $inc: { viewCount: 1 } }, { timestamps: false }).exec();
 }
 
 /** Short name + slug pairs for the exam picker in a filter panel. */

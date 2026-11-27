@@ -11,7 +11,7 @@ import { listArticlesForEntity, listResourcesForExam, listTrendingUpdates } from
 import { listPredictors } from '@/db/repositories/predictor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { EXAM_CATEGORIES, EXAM_LEVELS, EXAM_MODES } from '@/config/constants';
-import { CACHE_TAGS, CACHE_TTL, cached, reviveDates } from '@/lib/cache';
+import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from '@/lib/cache';
 import type { FilterGroup } from '@/components/shared/filter-panel';
 import type { ExamDoc } from '@/db/models/exam.model';
 import type { Paginated, SortOption } from '@/types/common';
@@ -49,10 +49,10 @@ export function resolveExamFilters(params: ExamSearchParams): ExamListFilters {
     };
 }
 
-export const searchExams = cached(
+export const searchExams = cachePublicFirstPage(
     async (filters: ExamListFilters): Promise<Paginated<ExamDoc>> => toPlain(await listExams(filters)),
-    ['exam-search'],
-    { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.short },
+    'exam-search',
+    { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
 
 export const buildExamFilterGroups = cached(
@@ -111,7 +111,7 @@ const loadExamDetail = cached(
     ['exam-detail'],
     {
         tags: [CACHE_TAGS.exams, CACHE_TAGS.news, CACHE_TAGS.predictors],
-        revalidate: CACHE_TTL.medium,
+        revalidate: CACHE_TTL.examDetail,
     },
 );
 

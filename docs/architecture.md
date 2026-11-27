@@ -311,8 +311,8 @@ Three files, all explicit Route Handlers:
 
 | File | Serves | Notes |
 | --- | --- | --- |
-| `src/app/sitemap.xml/route.ts` | `/sitemap.xml` | The `<sitemapindex>`. `revalidate = 3600` |
-| `src/app/sitemaps/[shard]/route.ts` | `/sitemaps/<shard>.xml` | One `<urlset>` per shard. `generateStaticParams()` prerenders all 14, `revalidate = 3600`, `notFound()` for an unknown shard |
+| `src/app/sitemap.xml/route.ts` | `/sitemap.xml` | The fixed `<sitemapindex>`. Static; no fabricated modification dates. |
+| `src/app/sitemaps/[shard]/route.ts` | `/sitemaps/<shard>.xml` | One `<urlset>` per shard. `generateStaticParams()` prerenders all 15, `revalidate = 3600`, `notFound()` for an unknown shard |
 | `src/services/sitemap-xml.ts` | — | `shardPath()`, `renderSitemapIndex()`, `renderUrlSet()`, `SITEMAP_HEADERS`, plus XML escaping of `& < > " '` |
 
 The Next.js `sitemap.ts` metadata convention with `generateSitemaps()` was replaced because it emits the child sitemaps but no index document, leaving `/sitemap.xml` unserved even though `robots.txt` advertises it. Hand-written handlers give a real index plus one `<urlset>` per shard, and child URLs are **named** (`/sitemaps/static.xml`, `/sitemaps/colleges.xml`, `/sitemaps/pages.xml`, …) rather than numeric.
@@ -350,7 +350,7 @@ Rules the implementation enforces:
 - Only indexable rows are emitted: `status: 'published'` (or `'active'` for taxonomy/provider models), `isDeleted: { $ne: true }` and `seo.noIndex: { $ne: true }`.
 - Thin pages are skipped deliberately — a city with no colleges or a course no college offers never gets a URL.
 - Authenticated areas (`/admin`, `/dashboard`) and error pages are excluded by construction, not by filtering.
-- `getSitemapShard` is wrapped in `cached()` with a 30-minute TTL and the content cache tags, so publishing a college or a page invalidates the sitemap along with the page itself. Both routes declare `revalidate = 3600`; the shard route's effective revalidate is the shorter 30 minutes it inherits from that cached read, which is what the build output reports.
+- `getSitemapShard` is wrapped in `cached()` with a 30-minute TTL and the content cache tags, so publishing a college or a page invalidates the sitemap along with the page itself. The index is static. Shards declare `revalidate = 3600`, with the shorter 30-minute cached data dependency. Dates are emitted only for records with real content timestamps. See [the ISR write budget](vercel-isr-write-budget.md).
 - **Degradation is explicit**: a database failure logs `sitemap.shard_failed` and returns the static route list (for the `static` shard) or an empty shard. Crawlers treat repeated 5xx responses as a signal to slow down, so an empty sitemap is preferred over an error.
 
 `robots.ts` advertises `Sitemap: <origin>/sitemap.xml`, and that URL now resolves to the index, which links every child. Search Console needs only the index submitted.

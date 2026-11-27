@@ -22,7 +22,7 @@ import {
     buildFaqJsonLd,
 } from '@/lib/seo/json-ld';
 
-export const revalidate = 600;
+export const revalidate = 900;
 
 export async function generateMetadata({
     params,
