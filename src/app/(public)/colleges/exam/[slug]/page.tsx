@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
-import { jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
+import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
@@ -54,6 +54,7 @@ export default async function CollegesByExamPage({
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
+    const iniSchedule = iniCetJanuary2027Schedule(exam.slug, exam.examYear);
     const dateStatus = pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : null;
     const basePath = `/colleges/exam/${exam.slug}`;
 
@@ -110,6 +111,11 @@ export default async function CollegesByExamPage({
                             { label: 'Session 1 late registration deadline', value: jeeSchedule.lateCloses.label },
                             { label: 'Session 1 correction deadline', value: jeeSchedule.correctionCloses.label },
                             { label: 'Session 1 exam dates', value: jeeSchedule.examDates },
+                        ] : iniSchedule ? [
+                            { label: 'Conducted by', value: iniSchedule.organizer },
+                            { label: 'January 2027 session exam', value: <time dateTime={iniSchedule.exam.iso}>{iniSchedule.exam.label}</time> },
+                            { label: 'January 2027 session result', value: <a href={iniSchedule.results} className="underline">{iniSchedule.resultsStatus}</a> },
+                            { label: 'AIIMS updates', value: <a href={iniSchedule.keyDates} className="underline">See Key Dates</a> },
                         ] : [
                             { label: 'Conducted by', value: pendingSchedule?.slug === 'gpat' ? 'Not verified for 2027' : exam.conductingBody },
                             { label: 'Registration ends', value: dateStatus ?? formatDate(exam.registrationEnd) },

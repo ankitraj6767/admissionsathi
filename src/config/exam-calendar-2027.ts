@@ -21,7 +21,22 @@ export function jeeMain2027Schedule(slug: string, year: number) {
     return slug === 'jee-main' && year === 2027 ? jeeMain2027 : null;
 }
 
+const iniCetJanuary2027 = {
+    session: 'January 2027 admission session',
+    exam: { iso: '2026-11-01', label: 'November 1, 2026' },
+    resultsStatus: 'Results available',
+    organizer: 'AIIMS New Delhi',
+    keyDates: 'https://www.aiimsexams.ac.in/landingpage/key-dates',
+    results: 'https://aiimsexams.ac.in/result/6aaab710c7a01ed08da4242d',
+    seatMatrix: 'https://www.aiimsexams.ac.in/SeatPosition/6aaab710c7a01ed08da4242d?doc=6aedd737aa965cc48a215708',
+} as const;
+
+export function iniCetJanuary2027Schedule(slug: string, year: number) {
+    return slug === 'ini-cet' && year === 2027 ? iniCetJanuary2027 : null;
+}
+
 const pendingCycles = [
+    { slug: 'neet-ug', shortName: 'NEET UG', updates: 'https://neet.nta.nic.in/public-notices/' },
     { slug: 'neet-pg', shortName: 'NEET PG', updates: 'https://natboard.edu.in/allnotice?NBEMSNOTICE=neet' },
     { slug: 'cuet-ug', shortName: 'CUET UG', updates: 'https://cuet.nta.nic.in/' },
     { slug: 'gpat', shortName: 'GPAT', updates: 'https://natboard.edu.in/viewnbeexam?exam=gpat' },
@@ -34,6 +49,6 @@ export function pending2027Schedule(slug: string, year: number) {
 }
 
 export function isUnverifiedOrReplaced2027HomeDate(row: { examShortName: string; examYear: number }) {
-    return row.examYear === 2027 && (row.examShortName === 'JEE Main'
+    return row.examYear === 2027 && (row.examShortName === 'JEE Main' || row.examShortName === 'INI CET'
         || pendingCycles.some((cycle) => cycle.shortName === row.examShortName));
 }

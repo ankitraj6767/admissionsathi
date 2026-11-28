@@ -1,13 +1,19 @@
 import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
-import { Article, Review } from '@/db/models/content.model';
+import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
+import { Article, Resource, Review } from '@/db/models/content.model';
 import {
     aggregateApprovedReviews,
     countDraftArticles,
     countPendingReviews,
+    getResourceBySlug,
     listApprovedReviews,
     listRecentlyUpdatedArticles,
     listReviewedColleges,
+    listResources,
+    listResourcesForExam,
+    listResourceSitemapSlugs,
+    searchResourcePassages,
 } from '@/db/repositories/content.repository';
 
 const COLLEGE_ID = new Types.ObjectId();
@@ -278,5 +284,37 @@ describe('article counts and recency', () => {
 
         expect(article?.slug).toBe('how-to-pick-a-branch');
         expect(article?.contentHtml).toBeUndefined();
+    });
+});
+
+describe('public CAT 2026 sample paper visibility', () => {
+    const examId = new Types.ObjectId();
+    const seed = { ...CAT_2026_SAMPLE_PAPER, title: 'CAT 2026 sample', relatedExam: examId, status: 'published' };
+    const another = {
+        ...seed, title: 'CAT 2025 paper', slug: 'cat-2025-question-paper', year: 2025,
+        description: 'CAT 2025 editorial fixture',
+    };
+
+    it('excludes the sample before pagination, direct reads, search, exam papers and sitemap projection', async () => {
+        await Resource.create({ ...seed, isFeatured: true });
+        await Resource.create(another);
+
+        const page = await listResources({ q: 'CAT', type: 'previous_year_paper', pageSize: 1 });
+        expect(page).toMatchObject({ total: 1, hasNext: false });
+        expect(page.items.map((item) => item.slug)).toEqual([another.slug]);
+        expect(await getResourceBySlug(seed.slug)).toBeNull();
+        expect((await listResourcesForExam(String(examId), seed.type, 1)).map((item) => item.slug))
+            .toEqual([another.slug]);
+        expect((await searchResourcePassages(['CAT'], 1)).map((item) => item.slug)).toEqual([another.slug]);
+        expect((await listResourceSitemapSlugs(1, { type: seed.type })).map((item) => item.slug))
+            .toEqual([another.slug]);
+    });
+
+    it('preserves a replacement at the same slug when the file is not the seed sample', async () => {
+        await Resource.create({ ...seed, title: 'Curated CAT 2026 regression fixture', fileUrl: '/files/curated-cat-2026.pdf' });
+
+        expect(await getResourceBySlug(seed.slug)).toMatchObject({ slug: seed.slug });
+        expect((await listResources({ type: seed.type })).items.map((item) => item.slug)).toContain(seed.slug);
+        expect((await listResourceSitemapSlugs(1, { type: seed.type })).map((item) => item.slug)).toContain(seed.slug);
     });
 });

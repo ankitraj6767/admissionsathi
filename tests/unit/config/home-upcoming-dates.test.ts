@@ -5,9 +5,9 @@ const row = (examShortName: string, examYear = 2027, isKeyDate = true) =>
     ({ examShortName, examYear, isKeyDate });
 
 describe('homepage calendar selection', () => {
-    const excluded = ['JEE Advanced', 'BITSAT', 'XAT', 'NIMCET', 'CAT', 'JEE Main', 'NEET PG', 'CUET UG', 'GPAT'].map((name) => row(name));
+    const excluded = ['JEE Advanced', 'BITSAT', 'XAT', 'NIMCET', 'CAT', 'JEE Main', 'NEET UG', 'NEET PG', 'CUET UG', 'GPAT', 'INI CET'].map((name) => row(name));
     const otherCycle = row('XAT', 2028);
-    const otherExam = row('NEET UG');
+    const otherExam = row('CLAT');
     const optional = row('Other', 2027, false);
 
     it('removes superseded or unverified cycles before truncating', () => {
@@ -15,10 +15,10 @@ describe('homepage calendar selection', () => {
             { limit: 2, keyDatesOnly: false })).toEqual([otherCycle, otherExam]);
     });
 
-    it('keeps the prior CAT cycle and distinct exams with similar names', () => {
-        const pastCycles = ['CAT', 'JEE Main', 'NEET PG', 'CUET UG', 'GPAT'].map((name) => row(name, 2026));
+    it('keeps prior exam cycles and distinct exams with similar names', () => {
+        const pastCycles = ['CAT', 'JEE Main', 'NEET UG', 'NEET PG', 'CUET UG', 'GPAT', 'INI CET'].map((name) => row(name, 2026));
         const similar = row('CUET PG', 2027);
-        expect(selectHomeUpcomingDates([...excluded, ...pastCycles, similar], { limit: 6, keyDatesOnly: true }))
+        expect(selectHomeUpcomingDates([...excluded, ...pastCycles, similar], { limit: 8, keyDatesOnly: true }))
             .toEqual([...pastCycles, similar]);
     });
 

@@ -1,6 +1,6 @@
 import 'server-only';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
-import { jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
+import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { randomUUID } from 'node:crypto';
 import { siteConfig } from '@/config/site';
 import {
@@ -540,11 +540,12 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
             const catSchedule = isCat2027(exam.slug, exam.examYear);
             const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
             const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
+            const iniSchedule = iniCetJanuary2027Schedule(exam.slug, exam.examYear);
             return {
                 label: `${exam.shortName} — ${exam.name}`,
                 url: `/exams/${exam.slug}`,
                 text: compactFacts([
-                    valueFact('Conducting body', jeeSchedule?.organizer ?? (pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody)),
+                    valueFact('Conducting body', jeeSchedule?.organizer ?? iniSchedule?.organizer ?? (pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody)),
                     valueFact('Year', exam.examYear),
                     valueFact('Level', exam.level),
                     valueFact('Category', exam.category),
@@ -562,6 +563,13 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                         valueFact('Official NTA registration notice', jeeSchedule.registrationNotice),
                         valueFact('Official NTA correction notice', jeeSchedule.correctionNotice),
                         valueFact('Official JEE Main portal for later updates', jeeSchedule.portal),
+                    ] : iniSchedule ? [
+                        valueFact('Admission session', iniSchedule.session),
+                        valueFact('Exam held', iniSchedule.exam.label),
+                        valueFact('Result', iniSchedule.resultsStatus),
+                        valueFact('Official AIIMS results', iniSchedule.results),
+                        valueFact('Official AIIMS seat matrix (not an allocation schedule)', iniSchedule.seatMatrix),
+                        valueFact('Official AIIMS Key Dates', iniSchedule.keyDates),
                     ] : pendingSchedule ? [
                         valueFact('Schedule and application fees', `We have not verified the ${pendingSchedule.shortName} 2027 schedule or application fees.`),
                         valueFact('Official notices', pendingSchedule.updates),
@@ -581,11 +589,11 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                     valueFact('Predictor available', exam.predictorEnabled ? 'Yes' : 'No'),
                     pendingSchedule?.slug === 'gpat' ? null : textFact('Overview', exam.overviewHtml, 900),
                     textFact('Eligibility', exam.eligibilityHtml, 900),
-                    (catSchedule || jeeSchedule || pendingSchedule) ? null : textFact('Application process', exam.applicationProcessHtml, 800),
+                    (catSchedule || jeeSchedule || iniSchedule || pendingSchedule) ? null : textFact('Application process', exam.applicationProcessHtml, 800),
                     textFact('Pattern', exam.patternHtml, 800),
                     textFact('Syllabus', exam.syllabusHtml, 800),
                     textFact('Cut-offs', exam.cutoffHtml, 700),
-                    textFact('Counselling', exam.counsellingHtml, 700),
+                    iniSchedule ? null : textFact('Counselling', exam.counsellingHtml, 700),
                     valueFact('Last updated', dateValue(exam.updatedAt)),
                 ]),
             };

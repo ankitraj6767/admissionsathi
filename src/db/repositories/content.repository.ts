@@ -1,5 +1,6 @@
 import 'server-only';
 import { Types, type FilterQuery } from 'mongoose';
+import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
 import {
     Article,
     FAQ,
@@ -245,6 +246,12 @@ export async function listNewsSitemapSlugs(limit: number): Promise<SlugRow[]> {
 
 /* -------------------------------- resources ------------------------------ */
 
+// A single negated conjunction excludes only the precise seeded CAT 2026 row.
+// Apply it in the existing query so counts, pagination and limits stay correct.
+function publicResourceFilter(): FilterQuery<ResourceDoc> {
+    return { ...PUBLISHED, $nor: [{ ...CAT_2026_SAMPLE_PAPER }] };
+}
+
 export async function listResources(filters: {
     q?: string;
     type?: string;
@@ -253,7 +260,7 @@ export async function listResources(filters: {
     page?: number;
     pageSize?: number;
 }): Promise<Paginated<ResourceDoc>> {
-    const filter: FilterQuery<ResourceDoc> = { ...PUBLISHED };
+    const filter = publicResourceFilter();
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
         filter.$or = [{ title: rx }, { description: rx }];
@@ -271,7 +278,7 @@ export async function listResources(filters: {
 }
 
 export async function getResourceBySlug(slug: string): Promise<ResourceDoc | null> {
-    return findOneLean<ResourceDoc>(Resource, { slug, status: 'published' });
+    return findOneLean<ResourceDoc>(Resource, { ...publicResourceFilter(), slug });
 }
 
 /** Published guides, papers and preparation resources matching AI retrieval keywords. */
@@ -298,7 +305,7 @@ export async function searchResourcePassages(
     return findLean<ResourceDoc>(
         Resource,
         {
-            status: 'published',
+            ...publicResourceFilter(),
             isDeleted: false,
             $or: [{ title: rx }, { description: rx }, { contentHtml: rx }, { relatedExamName: rx }, { subject: rx }],
         },
@@ -328,7 +335,7 @@ export async function listResourcesForExam(
 ): Promise<ResourceDoc[]> {
     return findLean<ResourceDoc>(
         Resource,
-        { ...PUBLISHED, relatedExam: examId, type },
+        { ...publicResourceFilter(), relatedExam: examId, type },
         { sort: { year: -1 }, limit },
     );
 }
@@ -342,7 +349,7 @@ export async function listResourceSitemapSlugs(
     options: { type?: string; excludeTypes?: string[] } = {},
 ): Promise<(SlugRow & { type?: string })[]> {
     await connectToDatabase();
-    const filter: FilterQuery<ResourceDoc> = { ...SITEMAP_FILTER };
+    const filter: FilterQuery<ResourceDoc> = { ...publicResourceFilter(), ...SITEMAP_FILTER };
     if (options.type) filter.type = options.type;
     if (options.excludeTypes?.length) filter.type = { $nin: options.excludeTypes };
 

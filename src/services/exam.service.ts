@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { isCat2026SamplePaper } from '@/config/cat-2026-sample-paper';
 import {
     getExamBySlug,
     listExamDates,
@@ -115,4 +116,9 @@ const loadExamDetail = cached(
     },
 );
 
-export const getExamDetail = cache(async (slug: string) => reviveDates(await loadExamDetail(slug)));
+export const getExamDetail = cache(async (slug: string) => {
+    const detail = reviveDates(await loadExamDetail(slug));
+    if (!detail) return null;
+    // Earlier cached detail payloads still contain full paper provenance.
+    return { ...detail, papers: detail.papers.filter((paper) => !isCat2026SamplePaper(paper)) };
+});
