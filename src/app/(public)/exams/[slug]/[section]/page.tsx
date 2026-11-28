@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';
+import { engineering2027Schedule } from '@/config/engineering-2027';
 import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
 import { Gate2027Schedule, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
@@ -75,6 +77,7 @@ export default async function ExamSectionPage({
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
+    const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const meta = SECTION_META[section]!;
 
@@ -119,7 +122,8 @@ export default async function ExamSectionPage({
                 {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
                 {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
-                {section === 'dates' && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
+                {(section === 'dates' || section === 'application') && engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
+                {section === 'dates' && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />
@@ -166,7 +170,7 @@ export default async function ExamSectionPage({
                         </SectionCard>
                     </>
                 ) : null}
-                {section === 'application' && !xatSchedule ? (
+                {section === 'application' && !xatSchedule && !engineeringSchedule ? (
                     <SectionCard title="Application fee" icon="IndianRupee">
                         <KeyValueGrid
                             columns={3}
@@ -233,7 +237,7 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {htmlBySection[section] !== undefined && !(xatSchedule && section === 'application') ? (
+                {htmlBySection[section] !== undefined && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />

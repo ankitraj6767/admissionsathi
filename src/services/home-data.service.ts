@@ -16,6 +16,7 @@ import {
 import { getCollegesBySlugs, listFeaturedColleges } from '@/db/repositories/college.repository';
 import { getCounsellorBySlug, listCounsellors } from '@/db/repositories/counsellor.repository';
 import { listCourseCategories, listCourses } from '@/db/repositories/course.repository';
+import { hasEngineering2027ScheduleRow } from '@/config/engineering-2027';
 import { listUpcomingExamDates } from '@/db/repositories/exam.repository';
 import {
     getScholarshipBySlug,
@@ -154,7 +155,8 @@ const loadUpcomingDates = cached(
     async (args: UpcomingDatesArgs): Promise<ExamDateDoc[]> => {
         // Over-fetch, then filter, because "key dates only" is a display choice and
         // the repository query is already sorted by date.
-        const rows = await listUpcomingExamDates(args.limit * 3).catch(() => []);
+        const rows = (await listUpcomingExamDates(args.limit * 3).catch(() => []))
+            .filter((row) => !hasEngineering2027ScheduleRow(row));
         const filtered = args.keyDatesOnly ? rows.filter((row) => row.isKeyDate) : rows;
         // Falling back to the unfiltered list beats an empty section when nobody has
         // flagged any key dates yet.

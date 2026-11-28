@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';
+import { engineering2027Schedule } from '@/config/engineering-2027';
 import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
 import { Gate2027Schedule, gate2027Portal, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
@@ -57,10 +59,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
-    const officialWebsite = xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? exam.officialWebsite);
-    const keyDates = (verifiedSchedule || lawSchedule || gateSchedule || xatSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
+    const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
+    const officialWebsite = xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? exam.officialWebsite);
+    const keyDates = (verifiedSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
     const faqJson = buildFaqJsonLd((exam.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = (verifiedSchedule || lawSchedule || gateSchedule || xatSchedule) ? null : buildEventJsonLd({
+    const eventJson = (verifiedSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
         slug: exam.slug,
         startDate: exam.examDateFrom,
@@ -119,7 +122,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                     { label: 'Level', value: exam.level },
                                     { label: 'Mode', value: exam.mode?.join(', ') || '—' },
                                     { label: 'Frequency', value: exam.frequencyPerYear ? `${exam.frequencyPerYear}× per year` : '—' },
-                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : [
+                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : engineeringSchedule ? [] : [
                                         { label: 'Application fee (General)', value: formatCurrency(exam.applicationFee?.general) },
                                         { label: 'Application fee (Reserved)', value: formatCurrency(exam.applicationFee?.reserved) },
                                     ]),
@@ -134,6 +137,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                         {gateSchedule ? <Gate2027Schedule /> : null}
                         {xatSchedule ? <Xat2027Schedule /> : null}
+                        {engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
 
                         {keyDates.length > 0 ? (
                             <SectionCard
