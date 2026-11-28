@@ -7,8 +7,6 @@ import { getPredictorList } from '@/services/predictor.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
-
 export const metadata: Metadata = buildMetadata({
     title: 'College Predictors — Estimate Your Admission Chances',
     description:

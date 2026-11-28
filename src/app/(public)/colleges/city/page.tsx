@@ -7,8 +7,6 @@ import { listCities, listStates } from '@/db/repositories/geo.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Colleges by City — Browse Every City We Track',
     description:

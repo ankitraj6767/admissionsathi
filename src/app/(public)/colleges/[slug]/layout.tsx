@@ -4,7 +4,6 @@ import type { Metadata } from 'next';
 import { CollegeHero } from '@/components/colleges/college-hero';
 import { CardSkeleton, Skeleton } from '@/components/ui/primitives';
 import { getCollegeDetail } from '@/services/college.service';
-import { listCollegeSitemapSlugs } from '@/db/repositories/college.repository';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildCollegeJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
@@ -29,15 +28,6 @@ function CollegeTabFallback() {
             </div>
         </div>
     );
-}
-
-export const revalidate = 1800;
-
-export async function generateStaticParams() {
-    // This layout owns ten tab pages per college. Pre-render the most recently
-    // updated 12; less frequently visited slugs are still generated on demand.
-    const colleges = await listCollegeSitemapSlugs(12);
-    return colleges.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

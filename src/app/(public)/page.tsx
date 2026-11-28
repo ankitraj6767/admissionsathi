@@ -66,8 +66,6 @@ import type {
     WhyChooseUsConfig,
 } from '@/schemas/homepage.schema';
 
-export const revalidate = 300;
-
 export async function generateMetadata(): Promise<Metadata> {
     const settings = await getSettings();
     return buildMetadata({

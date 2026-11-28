@@ -9,8 +9,6 @@ import { COUNSELLING_TYPES } from '@/schemas/counselling.schema';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Admission & Career Counselling — Free Expert Guidance',
     description:

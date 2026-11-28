@@ -2,6 +2,12 @@ import { Suspense } from 'react';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { Skeleton } from '@/components/ui/primitives';
+import { getSettings } from '@/services/settings.service';
+import { siteMetadata } from '@/lib/site-metadata';
+
+export async function generateMetadata() {
+    return siteMetadata(await getSettings());
+}
 
 function HeaderFallback() {
     return (

@@ -8,8 +8,6 @@ import { EXAM_CATEGORY_LANDINGS } from '@/config/taxonomy';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Colleges by Entrance Exam — Who Accepts Your Score',
     description:

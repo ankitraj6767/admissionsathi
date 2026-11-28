@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import { ResourceListing } from '@/components/resources/resource-listing';
 import { buildMetadata } from '@/lib/seo/metadata';
 
-export const revalidate = 600;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Previous Year Question Papers — Free PDF Downloads',
     description:

@@ -21,8 +21,6 @@ import {
     type ReviewsHubSearchParams,
 } from '@/services/review.service';
 
-export const revalidate = 600;
-
 export async function generateMetadata({
     searchParams,
 }: {

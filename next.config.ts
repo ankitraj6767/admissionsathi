@@ -56,13 +56,9 @@ const nextConfig: NextConfig = {
             dynamic: 0,
             static: 30,
         },
-        /*
-         * Prefetch the real RSC payload of a dynamic route on hover/touch-start,
-         * instead of only its loading boundary. Combined with the `loading.tsx`
-         * files this is what makes a click feel instant: by the time the pointer
-         * lands, the page is usually already in the router cache.
-         */
-        dynamicOnHover: true,
+        // Keep regular loading-boundary prefetch, but don't render full pages
+        // simply because a pointer crossed a link.
+        dynamicOnHover: false,
     },
     images: {
         formats: ['image/avif', 'image/webp'],

@@ -6,7 +6,32 @@ not charge ISR write units for revalidation when the rendered content is
 unchanged. A 30-day **All Projects** chart cannot identify this project or
 attribute writes to individual routes.
 
-## What caused unnecessary work
+## Current policy: no durable page ISR
+
+- The app layout uses `revalidate = 0` so HTML and RSC are rendered at request
+  time. Explicitly cached public data reads are a separate layer and remain
+  enabled with their existing TTLs, per-request deduplication, and invalidation.
+  Do not switch the root to `force-dynamic` just to disable route output caching.
+- Catalog, exam and content URLs no longer generate static parameters or schedule
+  route regeneration. Existing slugs, SEO metadata, not-found behavior and
+  editorial invalidation remain in place. No blanket shared cache is applied
+  to pages, logged-in state, API responses or personalized requests.
+- The sitemap index remains immutable build output. Its data-backed XML shards
+  render on demand and keep their existing public shared HTTP cache headers.
+  They no longer write durable ISR entries.
+- The production build runs `scripts/verify-no-isr.mjs`. It rejects expiring
+  or partial page output and any dynamic prerender fallback. Immutable build
+  output, such as the sitemap index and robots.txt, is still allowed.
+- Full-page speculative hover prefetch is disabled to limit the shift in CPU
+  cost. Monitor Function invocations, active CPU and MongoDB latency after
+  switching from ISR to request-time rendering.
+
+Vercel's already-metered usage cannot be reset by a code deployment. To verify
+new writes, select **AdmissionSathi** in Vercel Usage and use an interval
+entirely after the verified production cutover. Earlier deployment traffic
+or other projects are outside this build's control.
+
+## Earlier mitigations
 
 - The sitemap index supplied the current time as every child sitemap's
   modification date. Static URLs and records without a trusted timestamp also

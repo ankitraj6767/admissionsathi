@@ -8,8 +8,6 @@ import { listCourseOptionsByIds } from '@/db/repositories/course.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 3600;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Scholarships by Course — Find Funding for Your Programme',
     description:

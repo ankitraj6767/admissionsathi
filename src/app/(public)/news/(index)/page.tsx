@@ -9,8 +9,6 @@ import { formatDate, formatRelativeTime } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 180;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Admission News & Updates — Exams, Counselling & Deadlines',
     description:

@@ -31,13 +31,7 @@ import { formatCurrency, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
-
 const VALID: string[] = [...EXAM_SECTION_SEGMENTS];
-
-export function generateStaticParams() {
-    return [...EXAM_SECTION_SEGMENTS].map((section) => ({ section }));
-}
 
 const SECTION_META: Record<string, { title: string; description: string }> = {
     dates: { title: 'Important dates', description: 'Registration, admit card, exam, result and counselling schedule.' },

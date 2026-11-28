@@ -13,12 +13,8 @@ import {
  * a crawler re-fetch only the section that changed. `/sitemap.xml` is the index
  * that links them.
  */
-export const revalidate = 3600;
-
-/** Pre-render all shards so the first crawl does not pay for the queries. */
-export function generateStaticParams(): { shard: string }[] {
-    return SITEMAP_SHARDS.map((shard) => ({ shard: `${shard}.xml` }));
-}
+// Explicit shared HTTP cache headers below; no durable Next.js route ISR.
+export const revalidate = 0;
 
 export async function GET(
     _request: Request,

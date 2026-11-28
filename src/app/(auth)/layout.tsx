@@ -3,6 +3,11 @@ import { BrandLogo } from '@/components/layout/brand-logo';
 import { siteConfig } from '@/config/site';
 import { getSettings, readString } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
+import { siteMetadata } from '@/lib/site-metadata';
+
+export async function generateMetadata() {
+    return siteMetadata(await getSettings());
+}
 
 const HIGHLIGHTS = [
     'Save colleges, courses and comparisons in one place',

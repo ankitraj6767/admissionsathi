@@ -9,8 +9,6 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 import type { BreadcrumbItem } from '@/types/common';
 
-export const revalidate = 900;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Frequently Asked Questions — Admissions, Exams & Counselling',
     description:

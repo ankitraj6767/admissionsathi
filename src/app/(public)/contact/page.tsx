@@ -10,8 +10,6 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo/json-ld';
 import type { BreadcrumbItem } from '@/types/common';
 
-export const revalidate = 600;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Contact Admission Sathi — Support, Counselling & Partnerships',
     description:

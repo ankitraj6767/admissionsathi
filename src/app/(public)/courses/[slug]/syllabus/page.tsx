@@ -3,8 +3,6 @@ import { RichText, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 
-export const revalidate = 1800;
-
 export async function generateMetadata({
     params,
 }: {

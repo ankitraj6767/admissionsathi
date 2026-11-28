@@ -14,13 +14,6 @@ import { formatDate, truncate } from '@/lib/utils';
  * The shared public layout resolves the signed-in menu on the client, so this
  * content route can use the same server cache as the other public pages.
  */
-export const revalidate = 300;
-
-export async function generateStaticParams() {
-    const pages = await listPublishedPageLinks();
-    return pages.map(({ slug }) => ({ pageSlug: slug }));
-}
-
 export async function generateMetadata({
     params,
 }: {

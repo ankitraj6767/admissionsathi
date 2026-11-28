@@ -3,8 +3,6 @@ import Link from 'next/link';
 import { RichText, SectionCard } from '@/components/shared/content-blocks';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 
-export const revalidate = 1800;
-
 export async function generateMetadata({
     params,
 }: {

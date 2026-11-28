@@ -18,13 +18,7 @@ import {
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
-
 /** Levels come from a fixed enum, so every landing page can be pre-rendered. */
-export function generateStaticParams() {
-    return COURSE_LEVEL_LANDINGS.map((entry) => ({ slug: entry.slug }));
-}
-
 export async function generateMetadata({
     params,
 }: {

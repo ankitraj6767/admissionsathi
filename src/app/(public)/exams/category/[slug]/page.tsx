@@ -20,13 +20,7 @@ import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 600;
-
 /** Categories come from a fixed enum, so every landing page can be pre-rendered. */
-export function generateStaticParams() {
-    return EXAM_CATEGORY_LANDINGS.map((entry) => ({ slug: entry.slug }));
-}
-
 export async function generateMetadata({
     params,
 }: {

@@ -6,8 +6,6 @@ import { LOAN_DOCUMENT_CHECKLIST } from '@/config/finance';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
-
 export const metadata: Metadata = buildMetadata({
     title: 'Education Loan Eligibility Check — How Much Can You Borrow?',
     description:

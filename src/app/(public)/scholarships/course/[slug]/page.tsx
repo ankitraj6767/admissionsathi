@@ -12,8 +12,6 @@ import { formatCompactINR, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 900;
-
 export async function generateMetadata({
     params,
 }: {

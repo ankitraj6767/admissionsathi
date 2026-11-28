@@ -13,17 +13,9 @@ import {
 import { Badge } from '@/components/ui/primitives';
 import { ScholarshipStatus } from '@/components/scholarships/scholarship-status';
 import { getScholarship } from '@/services/finance.service';
-import { listScholarshipSitemapSlugs } from '@/db/repositories/finance.repository';
 import { formatCompactINR, formatCurrency, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
-
-export const revalidate = 900;
-
-export async function generateStaticParams() {
-    const scholarships = await listScholarshipSitemapSlugs(500);
-    return scholarships.map(({ slug }) => ({ slug }));
-}
 
 export async function generateMetadata({
     params,

@@ -4,12 +4,15 @@ import { requireStaffPage } from '@/lib/auth/session';
 import { getAdminBadgeCounts } from '@/services/admin/dashboard.service';
 import { getSettings } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
+import { siteMetadata } from '@/lib/site-metadata';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-    const branding = resolveBranding(await getSettings());
+    const settings = await getSettings();
+    const branding = resolveBranding(settings);
     return {
+        ...siteMetadata(settings),
         title: {
             default: `Admin — ${branding.name}`,
             template: `%s | ${branding.name} Admin`,

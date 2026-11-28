@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, FaqAccordion, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
-import { getArticleBySlug, listArticleSitemapSlugs, listRelatedArticles } from '@/db/repositories/content.repository';
+import { getArticleBySlug, listRelatedArticles } from '@/db/repositories/content.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { formatDate } from '@/lib/utils';
@@ -15,13 +15,6 @@ import {
     buildBreadcrumbJsonLd,
     buildFaqJsonLd,
 } from '@/lib/seo/json-ld';
-
-export const revalidate = 900;
-
-export async function generateStaticParams() {
-    const articles = await listArticleSitemapSlugs(1_000);
-    return articles.map(({ slug }) => ({ slug }));
-}
 
 export async function generateMetadata({
     params,

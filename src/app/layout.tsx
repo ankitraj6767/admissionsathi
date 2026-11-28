@@ -1,10 +1,12 @@
-import type { Metadata, Viewport } from 'next';
+import type { Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
 import { siteConfig } from '@/config/site';
 import { AnalyticsProvider } from '@/components/analytics/analytics-provider';
-import { getSettings, readString } from '@/services/settings.service';
-import { resolveBranding } from '@/lib/branding';
+import { siteMetadata } from '@/lib/site-metadata';
+
+// No durable route ISR: render pages on demand, keeping the explicit data cache.
+export const revalidate = 0;
 
 const inter = localFont({
     src: './fonts/inter-latin.woff2',
@@ -21,54 +23,9 @@ const manrope = localFont({
     weight: '200 800',
 });
 
-export async function generateMetadata(): Promise<Metadata> {
-    const settings = await getSettings();
-    const branding = resolveBranding(settings);
-    const description = readString(
-        settings,
-        'seo.defaultDescription',
-        siteConfig.description,
-    );
-
-    return {
-        metadataBase: new URL(siteConfig.url),
-        title: {
-            default: `${branding.name} — ${branding.tagline}`,
-            template: `%s | ${branding.name}`,
-        },
-        description,
-        applicationName: branding.name,
-        keywords: [
-            'college admission',
-            'career counselling',
-            'college predictor',
-            'entrance exams',
-            'education loan',
-            'scholarships',
-            'courses in India',
-        ],
-        authors: [{ name: branding.name }],
-        icons: {
-            icon: [{ url: branding.faviconUrl }],
-            shortcut: [{ url: branding.faviconUrl }],
-            apple: [{ url: branding.faviconUrl }],
-        },
-        openGraph: {
-            type: 'website',
-            locale: siteConfig.locale,
-            url: siteConfig.url,
-            siteName: branding.name,
-            title: `${branding.name} — ${branding.tagline}`,
-            description,
-        },
-        twitter: {
-            card: 'summary_large_image',
-            site: siteConfig.twitter,
-        },
-        robots: { index: true, follow: true },
-        alternates: { canonical: '/' },
-    };
-}
+// Next also renders an internal global error page from the root. Its metadata
+// must be immutable, including when the database is unavailable.
+export const metadata = siteMetadata();
 
 export const viewport: Viewport = {
     themeColor: siteConfig.themeColor,

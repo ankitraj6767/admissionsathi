@@ -9,8 +9,6 @@ import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 600;
-
 const CATEGORIES = [
     'Admission Guidance',
     'Counselling',

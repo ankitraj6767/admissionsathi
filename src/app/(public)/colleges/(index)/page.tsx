@@ -19,8 +19,6 @@ import {
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
-export const revalidate = 300;
-
 export async function generateMetadata({
     searchParams,
 }: {
