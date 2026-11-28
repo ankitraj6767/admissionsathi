@@ -1,3 +1,5 @@
+import { isNimcet2027Demo, nimcet2027PendingCopy } from '@/config/nimcet-2027-demo';
+import { Nimcet2027Pending } from '@/components/exams/nimcet-2027-pending';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { isCat2027 } from '@/config/cat-2027';
@@ -12,6 +14,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
 import { IniCetJanuary2027Schedule } from '@/components/exams/ini-cet-january-2027-schedule';
 import { JeeMain2027Fee, JeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { MatDecember2026Schedule } from '@/components/exams/mat-december-2026-schedule';
 import { Unverified2027Schedule } from '@/components/exams/unverified-2027-schedule';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { EXAM_SECTION_SEGMENTS } from '@/config/exam-sections';
@@ -62,7 +65,9 @@ export async function generateMetadata({
     }
     return buildMetadata({
         title: `${detail.exam.shortName} ${detail.exam.examYear} ${meta.title}`,
-        description: `${detail.exam.shortName} ${detail.exam.examYear} — ${meta.description}`,
+        description: section !== 'papers' && isNimcet2027Demo(detail.exam)
+            ? nimcet2027PendingCopy
+            : `${detail.exam.shortName} ${detail.exam.examYear} — ${meta.description}`,
         path: `/exams/${slug}/${section}`,
     });
 }
@@ -79,6 +84,7 @@ export default async function ExamSectionPage({
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;
+    const nimcetDemoSection = section !== 'papers' && isNimcet2027Demo(exam);
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const catScheduleSection = catSchedule && ['dates', 'application', 'admit-card', 'result'].includes(section);
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
@@ -119,7 +125,7 @@ export default async function ExamSectionPage({
             <PageHeader
                 eyebrow={`${exam.shortName} ${exam.examYear}`}
                 title={`${exam.shortName} ${meta.title}`}
-                description={meta.description}
+                description={nimcetDemoSection ? nimcet2027PendingCopy : meta.description}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Exams', href: '/exams' },
@@ -134,6 +140,8 @@ export default async function ExamSectionPage({
                 {catScheduleSection ? <Cat2027Schedule /> : null}
                 {iniScheduleSection ? <IniCetJanuary2027Schedule schedule={iniScheduleSection} /> : null}
                 {pendingScheduleSection ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}
+                {pendingScheduleSection?.slug === 'mat' ? <MatDecember2026Schedule /> : null}
+                {nimcetDemoSection ? <Nimcet2027Pending /> : null}
                 {jeeScheduleSection && section !== 'result' ? <JeeMain2027Schedule schedule={jeeScheduleSection} /> : null}
                 {section === 'application' && verifiedSchedule ? <JeeMain2027Fee schedule={verifiedSchedule} /> : null}
                 {section === 'result' && verifiedSchedule ? (
@@ -147,7 +155,7 @@ export default async function ExamSectionPage({
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
                 {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
                 {(section === 'dates' || section === 'application') && engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
-                {section === 'dates' && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
+                {section === 'dates' && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />
@@ -194,7 +202,7 @@ export default async function ExamSectionPage({
                         </SectionCard>
                     </>
                 ) : null}
-                {section === 'application' && !catSchedule && !verifiedSchedule && !iniSchedule && !pendingSchedule && !xatSchedule && !engineeringSchedule ? (
+                {section === 'application' && !nimcetDemoSection && !catSchedule && !verifiedSchedule && !iniSchedule && !pendingSchedule && !xatSchedule && !engineeringSchedule ? (
                     <SectionCard title="Application fee" icon="IndianRupee">
                         <KeyValueGrid
                             columns={3}
@@ -261,7 +269,7 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {!nimcetDemoSection && htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />

@@ -35,11 +35,34 @@ export function iniCetJanuary2027Schedule(slug: string, year: number) {
     return slug === 'ini-cet' && year === 2027 ? iniCetJanuary2027 : null;
 }
 
+// AIMA's December 2026 sitting is a separate reference, not the 2027 schedule.
+export const matDecember2026 = {
+    notice: 'https://www.aima.in/content/testing-and-assessment/mat/mat',
+    portal: 'https://mat.aima.in/',
+    title: 'MAT December 2026',
+    scores: 'By the first week of January 2027',
+    modes: [
+        {
+            code: 'PBT', label: 'Paper-based test (PBT)',
+            registration: {iso: '2026-12-14', label: 'December 14, 2026'},
+            admit: {iso: '2026-12-17T17:00:00', label: 'December 17, 2026, from 5:00 p.m.'},
+            test: {iso: '2026-12-20', label: 'December 20, 2026'},
+        },
+        {
+            code: 'CBT', label: 'Computer-based test (CBT)',
+            registration: {iso: '2026-12-21', label: 'December 21, 2026'},
+            admit: {iso: '2026-12-24T17:00:00', label: 'December 24, 2026, from 5:00 p.m.'},
+            test: {iso: '2026-12-27', label: 'December 27, 2026'},
+        },
+    ],
+} as const;
+
 const pendingCycles = [
     { slug: 'neet-ug', shortName: 'NEET UG', updates: 'https://neet.nta.nic.in/public-notices/' },
     { slug: 'neet-pg', shortName: 'NEET PG', updates: 'https://natboard.edu.in/allnotice?NBEMSNOTICE=neet' },
     { slug: 'cuet-ug', shortName: 'CUET UG', updates: 'https://cuet.nta.nic.in/' },
     { slug: 'gpat', shortName: 'GPAT', updates: 'https://natboard.edu.in/viewnbeexam?exam=gpat' },
+    { slug: 'mat', shortName: 'MAT', updates: matDecember2026.notice },
 ] as const;
 
 export const unverifiedDateStatus = 'Not verified';

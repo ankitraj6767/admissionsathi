@@ -1,3 +1,5 @@
+import { isNimcet2027Demo, isNimcetDemoCollegeLink, nimcet2027PendingCopy, nimcetOfficialPortal } from '@/config/nimcet-2027-demo';
+import { Nimcet2027Pending } from '@/components/exams/nimcet-2027-pending';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
@@ -12,6 +14,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
 import { IniCetJanuary2027Schedule } from '@/components/exams/ini-cet-january-2027-schedule';
 import { JeeMain2027Fee, JeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { MatDecember2026Schedule } from '@/components/exams/mat-december-2026-schedule';
 import { Unverified2027Schedule } from '@/components/exams/unverified-2027-schedule';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
 import {
@@ -44,6 +47,11 @@ export async function generateMetadata({
     const detail = await getExamDetail(slug);
     if (!detail) return buildMetadata({ title: 'Exam not found', path: `/exams/${slug}`, noIndex: true });
     const { exam } = detail;
+    if (isNimcet2027Demo(exam)) return buildMetadata({
+        title: 'NIMCET 2027 — Official schedule and verification status',
+        description: nimcet2027PendingCopy,
+        path: `/exams/${exam.slug}`,
+    });
     return buildMetadata({
         title: exam.seo?.title ?? `${exam.shortName} ${exam.examYear} — Dates, Eligibility, Pattern & Result`,
         description:
@@ -59,6 +67,8 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     if (!detail) notFound();
 
     const { exam, dates, colleges, papers, articles, predictors } = detail;
+    const nimcetDemo = isNimcet2027Demo(exam);
+    const shownColleges = nimcetDemo ? colleges.items.filter((college) => !isNimcetDemoCollegeLink(college)) : colleges.items;
 
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
@@ -68,13 +78,13 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
-    const conductingBody = verifiedSchedule?.organizer ?? iniSchedule?.organizer ?? (pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody);
-    const officialWebsite = catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
-    const keyDates = (catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
+    const conductingBody = verifiedSchedule?.organizer ?? iniSchedule?.organizer ?? (nimcetDemo || pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody);
+    const officialWebsite = nimcetDemo ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
+    const keyDates = (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
     // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
-    const faqs = pendingSchedule?.slug === 'gpat' ? [] : (exam.faqs ?? []);
+    const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : (exam.faqs ?? []);
     const faqJson = buildFaqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = (catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
+    const eventJson = (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
         slug: exam.slug,
         startDate: exam.examDateFrom,
@@ -133,15 +143,15 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                     { label: 'Level', value: exam.level },
                                     { label: 'Mode', value: exam.mode?.join(', ') || '—' },
                                     { label: 'Frequency', value: exam.frequencyPerYear ? `${exam.frequencyPerYear}× per year` : '—' },
-                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : (catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || engineeringSchedule) ? [] : [
+                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || engineeringSchedule) ? [] : [
                                         { label: 'Application fee (General)', value: formatCurrency(exam.applicationFee?.general) },
                                         { label: 'Application fee (Reserved)', value: formatCurrency(exam.applicationFee?.reserved) },
                                     ]),
-                                    { label: 'Colleges accepting', value: exam.acceptedByCollegeCount },
+                                    ...(!nimcetDemo ? [{ label: 'Colleges accepting', value: exam.acceptedByCollegeCount }] : []),
                                     { label: 'Exam year', value: exam.examYear },
                                 ]}
                             />
-                            {pendingSchedule?.slug !== 'gpat' ? <RichText html={exam.overviewHtml} /> : null}
+                            {!nimcetDemo && pendingSchedule?.slug !== 'gpat' ? <RichText html={exam.overviewHtml} /> : null}
                         </SectionCard>
 
                         {catSchedule ? <Cat2027Schedule /> : null}
@@ -153,6 +163,8 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         ) : null}
                         {iniSchedule ? <IniCetJanuary2027Schedule schedule={iniSchedule} /> : null}
                         {pendingSchedule ? <Unverified2027Schedule cycle={pendingSchedule} /> : null}
+                        {pendingSchedule?.slug === 'mat' ? <MatDecember2026Schedule /> : null}
+                        {nimcetDemo ? <Nimcet2027Pending /> : null}
                         {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                         {gateSchedule ? <Gate2027Schedule /> : null}
                         {xatSchedule ? <Xat2027Schedule /> : null}
@@ -182,6 +194,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </SectionCard>
                         ) : null}
 
+                        {!nimcetDemo ? <>
                         <SectionCard title="Eligibility" icon="ShieldCheck">
                             <RichText html={exam.eligibilityHtml} />
                         </SectionCard>
@@ -193,19 +206,20 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         <SectionCard title="Preparation tips" icon="Lightbulb">
                             <RichText html={exam.preparationTipsHtml} />
                         </SectionCard>
+                        </> : null}
 
-                        {colleges.items.length > 0 ? (
+                        {shownColleges.length > 0 ? (
                             <SectionCard
-                                title={`Colleges accepting ${exam.shortName}`}
+                                title={nimcetDemo ? 'Directory links (not a verified 2027 list)' : `Colleges accepting ${exam.shortName}`}
                                 icon="Building2"
-                                actions={
+                                actions={!nimcetDemo ? (
                                     <Link href={`/colleges?exam=${exam.slug}`} className="link-more">
                                         View all →
                                     </Link>
-                                }
+                                ) : undefined}
                             >
                                 <ul className="grid gap-2 sm:grid-cols-2">
-                                    {colleges.items.map((college) => (
+                                    {shownColleges.map((college) => (
                                         <li key={String(college._id)}>
                                             <Link
                                                 href={`/colleges/${college.slug}`}

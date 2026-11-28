@@ -1,3 +1,4 @@
+import { isNimcet2027DemoCard } from '@/config/nimcet-2027-demo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
@@ -107,6 +108,7 @@ export default async function ExamsByCategoryPage({
                                 const catSchedule = isCat2027(exam.slug, exam.examYear);
                                 const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
                                 const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
+                                const nimcetDemo = isNimcet2027DemoCard(exam);
                                 const iniSchedule = iniCetJanuary2027Schedule(exam.slug, exam.examYear);
                                 const gateSchedule = isGate2027(exam.slug, exam.examYear);
                                 const xatSchedule = isXat2027(exam.slug, exam.examYear);
@@ -130,11 +132,11 @@ export default async function ExamsByCategoryPage({
                                             <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                                                 <div>
                                                     <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 late registration deadline' : iniSchedule ? 'Official schedule' : engineeringSchedule ? 'Registration opens' : gateSchedule ? 'Registration' : 'Registration ends'}</dt>
-                                                    <dd className="font-semibold text-ink">{jeeSchedule ? <time dateTime={jeeSchedule.lateCloses.iso}>{jeeSchedule.lateCloses.label}</time> : iniSchedule ? <a href={iniSchedule.keyDates} className="underline">See AIIMS Key Dates</a> : pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : xatSchedule ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineeringSchedule ? engineeringSchedule.registration : formatDate(exam.registrationEnd)}</dd>
+                                                    <dd className="font-semibold text-ink">{jeeSchedule ? <time dateTime={jeeSchedule.lateCloses.iso}>{jeeSchedule.lateCloses.label}</time> : iniSchedule ? <a href={iniSchedule.keyDates} className="underline">See AIIMS Key Dates</a> : (nimcetDemo || pendingSchedule) ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : xatSchedule ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineeringSchedule ? engineeringSchedule.registration : formatDate(exam.registrationEnd)}</dd>
                                                 </div>
                                                 <div>
                                                     <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 exam dates' : iniSchedule ? 'January 2027 session exam' : gateSchedule ? 'Exam dates' : 'Exam date'}</dt>
-                                                    <dd className="font-semibold text-ink">{jeeSchedule ? jeeSchedule.examDates : iniSchedule ? <time dateTime={iniSchedule.exam.iso}>{iniSchedule.exam.label}</time> : pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : xatSchedule ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineeringSchedule ? <Engineering2027ExamDate schedule={engineeringSchedule} /> : formatDate(exam.examDateFrom)}</dd>
+                                                    <dd className="font-semibold text-ink">{jeeSchedule ? jeeSchedule.examDates : iniSchedule ? <time dateTime={iniSchedule.exam.iso}>{iniSchedule.exam.label}</time> : (nimcetDemo || pendingSchedule) ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : xatSchedule ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineeringSchedule ? <Engineering2027ExamDate schedule={engineeringSchedule} /> : formatDate(exam.examDateFrom)}</dd>
                                                 </div>
                                                 {iniSchedule ? (
                                                     <div>
@@ -152,10 +154,10 @@ export default async function ExamsByCategoryPage({
     
                                             <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
                                                 <Link
-                                                    href={`/colleges/exam/${exam.slug}`}
+                                                    href={nimcetDemo ? `/exams/${exam.slug}/dates` : `/colleges/exam/${exam.slug}`}
                                                     className="text-[11.5px] font-bold text-navy-600 hover:text-orange"
                                                 >
-                                                    Colleges accepting
+                                                    {nimcetDemo ? 'Official schedule status' : 'Colleges accepting'}
                                                 </Link>
                                                 <Link
                                                     href={`/exams/${exam.slug}`}

@@ -1,6 +1,7 @@
+import { isNimcet2027Demo, nimcet2027PendingCopy, nimcetOfficialSchedule } from '@/config/nimcet-2027-demo';
 import 'server-only';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
-import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
+import { iniCetJanuary2027Schedule, jeeMain2027Schedule, matDecember2026, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { randomUUID } from 'node:crypto';
 import { siteConfig } from '@/config/site';
 import {
@@ -537,6 +538,14 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
         if (hit.type === 'exam') {
             const exam = await getExamBySlug(slug);
             if (!exam) return hitToPassage(hit);
+            if (isNimcet2027Demo(exam)) return {
+                label: `${exam.shortName} ${exam.examYear}`,
+                url: `/exams/${exam.slug}`,
+                text: compactFacts([
+                    valueFact('NIMCET 2027', nimcet2027PendingCopy),
+                    valueFact('Official schedule', nimcetOfficialSchedule),
+                ]),
+            };
             const catSchedule = isCat2027(exam.slug, exam.examYear);
             const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
             const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
@@ -573,6 +582,13 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                     ] : pendingSchedule ? [
                         valueFact('Schedule and application fees', `We have not verified the ${pendingSchedule.shortName} 2027 schedule or application fees.`),
                         valueFact('Official notices', pendingSchedule.updates),
+                        ...(pendingSchedule.slug === 'mat' ? [
+                            valueFact('Separate AIMA sitting', 'December 2026, not a 2027 exam. Registration cutoffs are date-only.'),
+                            ...matDecember2026.modes.map((mode) => valueFact(mode.label,
+                                `Register by ${mode.registration.label}; admit card ${mode.admit.label}; test ${mode.test.label}.`)),
+                            valueFact('December 2026 scores', matDecember2026.scores),
+                            valueFact('Official MAT portal', matDecember2026.portal),
+                        ] : []),
                     ] : catSchedule ? [
                         valueFact('Schedule', cat2027.notice),
                         valueFact('Official CAT portal', cat2027.portal),
