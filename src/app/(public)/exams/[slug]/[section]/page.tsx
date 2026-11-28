@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { isCat2027 } from '@/config/cat-2027';
+import { Cat2027Schedule } from '@/components/exams/cat-2027-schedule';
 import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';
 import { engineering2027Schedule } from '@/config/engineering-2027';
 import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
@@ -74,6 +76,8 @@ export default async function ExamSectionPage({
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;
+    const catSchedule = isCat2027(exam.slug, exam.examYear);
+    const catScheduleSection = catSchedule && ['dates', 'application', 'admit-card', 'result'].includes(section);
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
@@ -118,12 +122,13 @@ export default async function ExamSectionPage({
             </PageHeader>
 
             <div className="shell space-y-4 py-6">
+                {catScheduleSection ? <Cat2027Schedule /> : null}
                 {section === 'dates' && verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
                 {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
                 {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
                 {(section === 'dates' || section === 'application') && engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
-                {section === 'dates' && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
+                {section === 'dates' && !catSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />
@@ -170,7 +175,7 @@ export default async function ExamSectionPage({
                         </SectionCard>
                     </>
                 ) : null}
-                {section === 'application' && !xatSchedule && !engineeringSchedule ? (
+                {section === 'application' && !catSchedule && !xatSchedule && !engineeringSchedule ? (
                     <SectionCard title="Application fee" icon="IndianRupee">
                         <KeyValueGrid
                             columns={3}
@@ -237,7 +242,7 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {htmlBySection[section] !== undefined && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {htmlBySection[section] !== undefined && !catScheduleSection && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />

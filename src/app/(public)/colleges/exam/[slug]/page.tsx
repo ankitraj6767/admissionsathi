@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
@@ -49,6 +50,7 @@ export default async function CollegesByExamPage({
         listStates({ featuredOnly: true, limit: 12 }),
     ]);
 
+    const catSchedule = isCat2027(exam.slug, exam.examYear);
     const basePath = `/colleges/exam/${exam.slug}`;
 
     return (
@@ -101,9 +103,9 @@ export default async function CollegesByExamPage({
                     <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {[
                             { label: 'Conducted by', value: exam.conductingBody },
-                            { label: 'Registration ends', value: formatDate(exam.registrationEnd) },
-                            { label: 'Exam date', value: formatDate(exam.examDateFrom) },
-                            { label: 'Result', value: formatDate(exam.resultDate) },
+                            { label: 'Registration ends', value: catSchedule ? cat2027.status : formatDate(exam.registrationEnd) },
+                            { label: 'Exam date', value: catSchedule ? cat2027.status : formatDate(exam.examDateFrom) },
+                            { label: 'Result', value: catSchedule ? cat2027.status : formatDate(exam.resultDate) },
                         ].map((item) => (
                             <div key={item.label} className="rounded-[10px] border border-line bg-muted/50 px-3 py-2">
                                 <dt className="text-[10.5px] uppercase tracking-wide text-ink-soft">{item.label}</dt>

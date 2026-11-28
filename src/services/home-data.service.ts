@@ -17,6 +17,7 @@ import { getCollegesBySlugs, listFeaturedColleges } from '@/db/repositories/coll
 import { getCounsellorBySlug, listCounsellors } from '@/db/repositories/counsellor.repository';
 import { listCourseCategories, listCourses } from '@/db/repositories/course.repository';
 import { selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
+import { isUnverifiedCat2027HomeDate } from '@/config/cat-2027';
 import { listUpcomingExamDates } from '@/db/repositories/exam.repository';
 import {
     getScholarshipBySlug,
@@ -163,7 +164,9 @@ const loadUpcomingDates = cached(
 );
 
 export async function getHomeUpcomingDates(args: UpcomingDatesArgs): Promise<ExamDateDoc[]> {
-    return withDates(await loadUpcomingDates(args), ['startDate', 'endDate']);
+    // Do not display an outdated CAT row from a still-valid persistent cache.
+    const rows = (await loadUpcomingDates(args)).filter((row) => !isUnverifiedCat2027HomeDate(row));
+    return withDates(rows, ['startDate', 'endDate']);
 }
 
 interface ScholarshipArgs {

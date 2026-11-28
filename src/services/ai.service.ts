@@ -1,4 +1,5 @@
 import 'server-only';
+import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { randomUUID } from 'node:crypto';
 import { siteConfig } from '@/config/site';
 import {
@@ -535,6 +536,7 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
         if (hit.type === 'exam') {
             const exam = await getExamBySlug(slug);
             if (!exam) return hitToPassage(hit);
+            const catSchedule = isCat2027(exam.slug, exam.examYear);
             return {
                 label: `${exam.shortName} — ${exam.name}`,
                 url: `/exams/${exam.slug}`,
@@ -544,18 +546,23 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                     valueFact('Level', exam.level),
                     valueFact('Category', exam.category),
                     listFact('Mode', exam.mode),
-                    valueFact('Registration starts', dateValue(exam.registrationStart)),
-                    valueFact('Registration ends', dateValue(exam.registrationEnd)),
-                    valueFact('Exam starts', dateValue(exam.examDateFrom)),
-                    valueFact('Exam ends', dateValue(exam.examDateTo)),
-                    valueFact('Result date', dateValue(exam.resultDate)),
-                    valueFact('General application fee', exam.applicationFee?.general !== undefined ? formatCompactINR(exam.applicationFee.general) : null),
-                    valueFact('Reserved application fee', exam.applicationFee?.reserved !== undefined ? formatCompactINR(exam.applicationFee.reserved) : null),
+                    ...(catSchedule ? [
+                        valueFact('Schedule', cat2027.notice),
+                        valueFact('Official CAT portal', cat2027.portal),
+                    ] : [
+                        valueFact('Registration starts', dateValue(exam.registrationStart)),
+                        valueFact('Registration ends', dateValue(exam.registrationEnd)),
+                        valueFact('Exam starts', dateValue(exam.examDateFrom)),
+                        valueFact('Exam ends', dateValue(exam.examDateTo)),
+                        valueFact('Result date', dateValue(exam.resultDate)),
+                        valueFact('General application fee', exam.applicationFee?.general !== undefined ? formatCompactINR(exam.applicationFee.general) : null),
+                        valueFact('Reserved application fee', exam.applicationFee?.reserved !== undefined ? formatCompactINR(exam.applicationFee.reserved) : null),
+                    ]),
                     valueFact('Accepted by listed colleges', exam.acceptedByCollegeCount),
                     valueFact('Predictor available', exam.predictorEnabled ? 'Yes' : 'No'),
                     textFact('Overview', exam.overviewHtml, 900),
                     textFact('Eligibility', exam.eligibilityHtml, 900),
-                    textFact('Application process', exam.applicationProcessHtml, 800),
+                    catSchedule ? null : textFact('Application process', exam.applicationProcessHtml, 800),
                     textFact('Pattern', exam.patternHtml, 800),
                     textFact('Syllabus', exam.syllabusHtml, 800),
                     textFact('Cut-offs', exam.cutoffHtml, 700),
