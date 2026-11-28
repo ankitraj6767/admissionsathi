@@ -1,3 +1,4 @@
+import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import Link from 'next/link';
 import { Award, CalendarClock } from 'lucide-react';
 import { Badge, Card, SectionHeader } from '@/components/ui/primitives';
@@ -48,7 +49,8 @@ export function ScholarshipsSection({
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {scholarships.map((scholarship) => {
-                    const remaining = daysLeft(scholarship.applicationDeadline);
+                    const verified = verifiedAicteDemoScholarship(scholarship);
+                    const remaining = verified ? null : daysLeft(scholarship.applicationDeadline);
                     const closingSoon = remaining !== null && remaining <= 21;
 
                     return (
@@ -68,16 +70,16 @@ export function ScholarshipsSection({
 
                                 <h3 className="mt-2.5 line-clamp-2 text-[13px] font-extrabold leading-snug text-ink">
                                     <Link href={`/scholarships/${scholarship.slug}`} className="hover:text-navy-700">
-                                        {scholarship.name}
+                                        {verified?.title ?? scholarship.name}
                                     </Link>
                                 </h3>
-                                <p className="mt-0.5 truncate text-[11.5px] text-ink-soft">{scholarship.provider}</p>
+                                <p className="mt-0.5 truncate text-[11.5px] text-ink-soft">{verified ? 'AICTE' : scholarship.provider}</p>
 
                                 <dl className="mt-2.5 grid grid-cols-2 gap-2 border-t border-line pt-2.5 text-[11px]">
                                     <div>
                                         <dt className="text-ink-soft">Benefit</dt>
                                         <dd className="mt-0.5 font-bold text-green">
-                                            {scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : scholarship.benefitType}
+                                            {verified ? 'See NSP guidelines' : scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : scholarship.benefitType}
                                         </dd>
                                     </div>
                                     <div>
@@ -86,7 +88,7 @@ export function ScholarshipsSection({
                                             Deadline
                                         </dt>
                                         <dd className={`mt-0.5 font-bold ${closingSoon ? 'text-orange-700' : 'text-ink'}`}>
-                                            {formatDate(scholarship.applicationDeadline)}
+                                            {verified ? AICTE_2026_NSP.studentDeadline : formatDate(scholarship.applicationDeadline)}
                                         </dd>
                                     </div>
                                 </dl>

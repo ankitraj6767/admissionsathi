@@ -1,3 +1,4 @@
+import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import 'server-only';
 import { connectToDatabase } from '@/db/connect';
 import type { SearchQueryDoc, SearchSynonymDoc } from '@/db/models/system.model';
@@ -88,14 +89,17 @@ async function resolveSynonyms(term: string): Promise<{ terms: string[]; promote
 
 async function searchScholarships(term: string, limit = 3): Promise<SearchHit[]> {
     const rows = await scholarshipAutocomplete(term, limit);
-    return rows.map((s) => ({
-        type: 'scholarship' as const,
-        id: String(s._id),
-        label: s.name,
-        sublabel: s.provider,
-        url: `/scholarships/${s.slug}`,
-        meta: s.amountMax ? `Up to ${formatCompactINR(s.amountMax)}` : undefined,
-    }));
+    return rows.map((s) => {
+        const verified = verifiedAicteDemoScholarship(s);
+        return {
+            type: 'scholarship' as const,
+            id: String(s._id),
+            label: verified?.title ?? s.name,
+            sublabel: verified ? 'AICTE' : s.provider,
+            url: `/scholarships/${s.slug}`,
+            meta: verified ? `Student deadline: ${AICTE_2026_NSP.studentDeadline}` : s.amountMax ? `Up to ${formatCompactINR(s.amountMax)}` : undefined,
+        };
+    });
 }
 
 /** Global search used by the header dialog, hero search card and /search page. */

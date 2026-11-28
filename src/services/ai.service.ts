@@ -1,3 +1,4 @@
+import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import { isNimcet2027Demo, nimcet2027PendingCopy, nimcetOfficialSchedule } from '@/config/nimcet-2027-demo';
 import 'server-only';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
@@ -618,6 +619,27 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
         if (hit.type === 'scholarship') {
             const scholarship = await getScholarshipBySlug(slug);
             if (!scholarship) return hitToPassage(hit);
+            const verified = verifiedAicteDemoScholarship(scholarship);
+            if (verified) {
+                const official = AICTE_2026_NSP;
+                return {
+                    label: verified.title,
+                    url: `/scholarships/${scholarship.slug}`,
+                    text: compactFacts([
+                        valueFact('Provider', 'AICTE'),
+                        valueFact('Academic year', official.year),
+                        valueFact('Application opened', official.opening),
+                        valueFact('Student application deadline (date only)', official.studentDeadline),
+                        valueFact('Defective application verification', official.defectiveDeadline),
+                        valueFact('Institute verification', official.instituteDeadline),
+                        valueFact('Higher-level verification', official.higherVerificationDeadline),
+                        valueFact('Official scheme calendar', official.calendarUrl),
+                        valueFact('Official student portal', official.studentUrl),
+                        valueFact('Technical Degree guidelines', verified.degreeUrl),
+                        valueFact('Technical Diploma guidelines', verified.diplomaUrl),
+                    ]),
+                };
+            }
             return {
                 label: scholarship.name,
                 url: `/scholarships/${scholarship.slug}`,

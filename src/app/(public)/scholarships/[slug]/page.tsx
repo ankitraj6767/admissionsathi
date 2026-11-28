@@ -1,3 +1,4 @@
+import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -35,6 +36,14 @@ export async function generateMetadata({
         return buildMetadata({ title: 'Scholarship not found', path: `/scholarships/${slug}`, noIndex: true });
     }
     const { scholarship } = detail;
+    const verified = verifiedAicteDemoScholarship(scholarship);
+    if (verified) {
+        return buildMetadata({
+            title: verified.title,
+            description: verified.description,
+            path: `/scholarships/${scholarship.slug}`,
+        });
+    }
     return buildMetadata({
         title: scholarship.seo?.title ?? `${scholarship.name} — Eligibility, Amount & Application`,
         description: scholarship.seo?.description ?? scholarship.description,
@@ -52,6 +61,8 @@ export default async function ScholarshipDetailPage({
     if (!detail) notFound();
 
     const { scholarship, related } = detail;
+    const verified = verifiedAicteDemoScholarship(scholarship);
+    if (verified) return <OfficialAicteScholarship scholarship={verified} slug={scholarship.slug} />;
     const faqJson = buildFaqJsonLd(
         (scholarship.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })),
     );
@@ -186,7 +197,9 @@ export default async function ScholarshipDetailPage({
                                             >
                                                 <span className="block truncate text-[12.5px] font-bold text-ink">{item.name}</span>
                                                 <span className="mt-0.5 block text-[11px] text-ink-soft">
-                                                    {item.amountMax ? `Up to ${formatCompactINR(item.amountMax)}` : item.benefitType}
+                                                    {verifiedAicteDemoScholarship(item)
+                                                        ? `Student deadline: ${AICTE_2026_NSP.studentDeadline}`
+                                                        : item.amountMax ? `Up to ${formatCompactINR(item.amountMax)}` : item.benefitType}
                                                 </span>
                                             </Link>
                                         </li>
@@ -206,6 +219,65 @@ export default async function ScholarshipDetailPage({
                         </SectionCard>
                     </aside>
                 </div>
+            </div>
+        </>
+    );
+}
+
+function OfficialAicteScholarship({
+    scholarship,
+    slug,
+}: {
+    scholarship: NonNullable<ReturnType<typeof verifiedAicteDemoScholarship>>;
+    slug: string;
+}) {
+    const dates = AICTE_2026_NSP;
+    return (
+        <>
+            <JsonLd data={buildBreadcrumbJsonLd([
+                { label: 'Home', href: '/' },
+                { label: 'Scholarships', href: '/scholarships' },
+                { label: scholarship.title, href: `/scholarships/${slug}` },
+            ])} />
+            <PageHeader
+                eyebrow={`AICTE · AY ${dates.year}`}
+                title={scholarship.title}
+                description={scholarship.description}
+                breadcrumbs={[
+                    { label: 'Home', href: '/' },
+                    { label: 'Scholarships', href: '/scholarships' },
+                    { label: scholarship.title },
+                ]}
+                actions={
+                    <a href={dates.studentUrl} className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600">
+                        Open official student portal
+                    </a>
+                }
+            />
+            <div className="shell space-y-4 py-6">
+                <SectionCard title={`Application dates · AY ${dates.year}`} icon="Award">
+                    <KeyValueGrid columns={2} items={[
+                        { label: 'Applications opened', value: dates.opening },
+                        { label: 'Student application deadline', value: dates.studentDeadline },
+                        { label: 'Defective application verification', value: dates.defectiveDeadline },
+                        { label: 'Institute verification', value: dates.instituteDeadline },
+                        { label: 'Higher-level verification (DNO / SNO / MNO)', value: dates.higherVerificationDeadline },
+                    ]} />
+                    <p className="mt-3 text-[12.5px] text-ink-soft">
+                        The dates after the student deadline are for verification, not new applications.
+                        Check the portal for current application availability.
+                    </p>
+                    <a href={dates.calendarUrl} className="link-more mt-2 inline-flex">See the official scheme calendar</a>
+                </SectionCard>
+                <SectionCard title="Eligibility, benefit and required documents" icon="ShieldCheck">
+                    <p className="text-[12.5px] text-ink-soft">
+                        Use the official guidelines for your programme. The degree and diploma schemes are listed separately on the National Scholarship Portal.
+                    </p>
+                    <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[12.5px]">
+                        <li><a href={scholarship.degreeUrl} className="link-more">Technical Degree guidelines (PDF)</a></li>
+                        <li><a href={scholarship.diplomaUrl} className="link-more">Technical Diploma guidelines (PDF)</a></li>
+                    </ul>
+                </SectionCard>
             </div>
         </>
     );

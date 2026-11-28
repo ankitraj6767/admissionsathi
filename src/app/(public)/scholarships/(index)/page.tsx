@@ -1,3 +1,4 @@
+import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -120,57 +121,60 @@ export default async function ScholarshipsPage({
                             <EmptyState icon="Award" title="No scholarships match these filters" />
                         ) : (
                             <ul className="grid gap-3 sm:grid-cols-2">
-                                {result.items.map((scholarship) => (
-                                    <li key={String(scholarship._id)}>
-                                        <article className="flex h-full flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised">
-                                            <div className="flex items-start justify-between gap-2">
-                                                <div className="min-w-0">
-                                                    <h2 className="text-[13.5px] font-extrabold leading-snug text-ink">
-                                                        <Link href={`/scholarships/${scholarship.slug}`} className="hover:text-navy-700">
-                                                            {scholarship.name}
-                                                        </Link>
-                                                    </h2>
-                                                    <p className="mt-0.5 text-[11.5px] text-ink-soft">{scholarship.provider}</p>
+                                {result.items.map((scholarship) => {
+                                    const verified = verifiedAicteDemoScholarship(scholarship);
+                                    return (
+                                        <li key={String(scholarship._id)}>
+                                            <article className="flex h-full flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised">
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <div className="min-w-0">
+                                                        <h2 className="text-[13.5px] font-extrabold leading-snug text-ink">
+                                                            <Link href={`/scholarships/${scholarship.slug}`} className="hover:text-navy-700">
+                                                                {verified?.title ?? scholarship.name}
+                                                            </Link>
+                                                        </h2>
+                                                        <p className="mt-0.5 text-[11.5px] text-ink-soft">{verified ? 'AICTE' : scholarship.provider}</p>
+                                                    </div>
+                                                    <Badge tone={scholarship.providerType === 'Government' ? 'navy' : 'purple'}>
+                                                        {scholarship.providerType}
+                                                    </Badge>
                                                 </div>
-                                                <Badge tone={scholarship.providerType === 'Government' ? 'navy' : 'purple'}>
-                                                    {scholarship.providerType}
-                                                </Badge>
-                                            </div>
 
-                                            <p className="mt-2 line-clamp-2 text-[12px] text-ink-soft">{scholarship.description}</p>
+                                                <p className="mt-2 line-clamp-2 text-[12px] text-ink-soft">{verified?.description ?? scholarship.description}</p>
 
-                                            <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
-                                                <div>
-                                                    <dt className="text-ink-soft">Benefit</dt>
-                                                    <dd className="font-bold text-ink">{scholarship.benefitType}</dd>
-                                                </div>
-                                                <div>
-                                                    <dt className="text-ink-soft">Amount</dt>
-                                                    <dd className="font-bold text-green">
-                                                        {scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : '—'}
-                                                    </dd>
-                                                </div>
-                                                <div>
-                                                    <dt className="text-ink-soft">Deadline</dt>
-                                                    <dd className="font-bold text-ink">{formatDate(scholarship.applicationDeadline)}</dd>
-                                                </div>
-                                                <div>
-                                                    <dt className="text-ink-soft">Levels</dt>
-                                                    <dd className="truncate font-bold text-ink">
-                                                        {scholarship.targetLevels.join(', ') || 'All'}
-                                                    </dd>
-                                                </div>
-                                            </dl>
+                                                <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
+                                                    <div>
+                                                        <dt className="text-ink-soft">Benefit</dt>
+                                                        <dd className="font-bold text-ink">{verified ? 'See NSP guidelines' : scholarship.benefitType}</dd>
+                                                    </div>
+                                                    <div>
+                                                        <dt className="text-ink-soft">Amount</dt>
+                                                        <dd className="font-bold text-green">
+                                                            {verified ? 'See NSP guidelines' : scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : '—'}
+                                                        </dd>
+                                                    </div>
+                                                    <div>
+                                                        <dt className="text-ink-soft">Deadline</dt>
+                                                        <dd className="font-bold text-ink">{verified ? AICTE_2026_NSP.studentDeadline : formatDate(scholarship.applicationDeadline)}</dd>
+                                                    </div>
+                                                    <div>
+                                                        <dt className="text-ink-soft">Levels</dt>
+                                                        <dd className="truncate font-bold text-ink">
+                                                            {verified ? 'Technical Degree / Diploma' : scholarship.targetLevels.join(', ') || 'All'}
+                                                        </dd>
+                                                    </div>
+                                                </dl>
 
-                                            <Link
-                                                href={`/scholarships/${scholarship.slug}`}
-                                                className="mt-auto inline-flex h-9 items-center justify-center rounded-[9px] bg-navy px-3 pt-0 text-[12px] font-bold text-white hover:bg-navy-800"
-                                            >
-                                                Eligibility & apply
-                                            </Link>
-                                        </article>
-                                    </li>
-                                ))}
+                                                <Link
+                                                    href={`/scholarships/${scholarship.slug}`}
+                                                    className="mt-auto inline-flex h-9 items-center justify-center rounded-[9px] bg-navy px-3 pt-0 text-[12px] font-bold text-white hover:bg-navy-800"
+                                                >
+                                                    Eligibility & apply
+                                                </Link>
+                                            </article>
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         )}
 
