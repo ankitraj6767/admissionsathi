@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
@@ -69,6 +70,7 @@ export default async function ExamSectionPage({
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;
+    const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const meta = SECTION_META[section]!;
 
@@ -110,7 +112,8 @@ export default async function ExamSectionPage({
 
             <div className="shell space-y-4 py-6">
                 {section === 'dates' && verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
-                {section === 'dates' && !verifiedSchedule ? (
+                {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
+                {section === 'dates' && !verifiedSchedule && !lawSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />

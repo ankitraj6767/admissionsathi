@@ -1,0 +1,65 @@
+import { SectionCard } from '@/components/shared/content-blocks';
+
+type Schedule = {
+    portal: string;
+    registrationCloses: { iso: string; label: string };
+    admitCardOpens: { iso: string; label: string };
+    exam: { iso: string; label: string };
+    registrationNotice: string;
+    admitCardNotice: string;
+    examNotice?: string;
+};
+
+const admitCardCloses = { iso: '2026-12-06T13:30:00+05:30', label: '6 Dec 2026, 1:30 PM IST' };
+
+const schedules = {
+    clat: {
+        portal: 'https://consortiumofnlus.ac.in/clat-2027/',
+        registrationCloses: { iso: '2026-11-07T23:59:00+05:30', label: '7 Nov 2026, 11:59 PM IST' },
+        admitCardOpens: { iso: '2026-11-21T10:00:00+05:30', label: '21 Nov 2026, 10:00 AM IST' },
+        exam: { iso: '2026-12-06T14:00:00+05:30', label: '6 Dec 2026, 2–4 PM IST' },
+        registrationNotice: 'https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_5c49ad36f90646cea16f1538fc7359d0_29301.pdf',
+        admitCardNotice: 'https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_c257b3f8ebd4418cb494aac198f3ef42_54157.pdf',
+        examNotice: 'https://consortiumofnlus.ac.in/clat-2027/ug-instructions.html',
+    },
+    ailet: {
+        portal: 'https://nationallawuniversitydelhi.in/',
+        registrationCloses: { iso: '2026-11-13T23:59:00+05:30', label: '13 Nov 2026, 11:59 PM IST' },
+        admitCardOpens: { iso: '2026-11-24T11:00:00+05:30', label: '24 Nov 2026, 11:00 AM IST' },
+        exam: { iso: '2026-12-13T14:00:00+05:30', label: '13 Dec 2026, 2–4 PM IST' },
+        registrationNotice: 'https://nationallawuniversitydelhi.in/notification/AILET_2027_Extension.pdf',
+        admitCardNotice: 'https://nationallawuniversitydelhi.in/notification/AILET_2027_Admit_Card_Notification.pdf',
+    },
+} satisfies Record<'clat' | 'ailet', Schedule>;
+
+export function law2027Schedule(slug: string, year: number): Schedule | null {
+    return year === 2027 && (slug === 'clat' || slug === 'ailet') ? schedules[slug] : null;
+}
+
+export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
+    const dates = [
+        { event: 'Application deadline (extended)', time: schedule.registrationCloses },
+        { event: 'Admit-card downloads open', time: schedule.admitCardOpens },
+        { event: 'Admit-card download deadline', time: admitCardCloses },
+        { event: 'Exam (standard sitting)', time: schedule.exam },
+    ];
+    return (
+        <SectionCard title="Official schedule" icon="CalendarDays">
+            <dl className="divide-y divide-line text-sm">
+                {dates.map(({ event, time }) => (
+                    <div key={event} className="grid gap-1 py-2 sm:grid-cols-2">
+                        <dt className="font-semibold text-ink">{event}</dt>
+                        <dd className="text-ink-soft"><time dateTime={time.iso}>{time.label}</time></dd>
+                    </div>
+                ))}
+            </dl>
+            <p className="mt-2 text-sm text-ink-soft">Registered candidates can download their admit card from their account on the official portal. Check your admit card and the latest official notices for your reporting time.</p>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                <li><a className="link-more" href={schedule.portal}>Official exam portal</a></li>
+                <li><a className="link-more" href={schedule.registrationNotice}>Application extension notice</a></li>
+                <li><a className="link-more" href={schedule.admitCardNotice}>{schedule.examNotice ? 'Admit-card notice' : 'Admit-card and exam notice'}</a></li>
+                {schedule.examNotice ? <li><a className="link-more" href={schedule.examNotice}>Exam instructions</a></li> : null}
+            </ul>
+        </SectionCard>
+    );
+}

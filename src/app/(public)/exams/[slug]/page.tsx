@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
@@ -51,10 +52,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const { exam, dates, colleges, papers, articles, predictors } = detail;
 
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
-    const officialWebsite = verifiedSchedule?.portal ?? exam.officialWebsite;
-    const keyDates = verifiedSchedule ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
+    const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
+    const officialWebsite = lawSchedule?.portal ?? verifiedSchedule?.portal ?? exam.officialWebsite;
+    const keyDates = (verifiedSchedule || lawSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
     const faqJson = buildFaqJsonLd((exam.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = verifiedSchedule ? null : buildEventJsonLd({
+    const eventJson = (verifiedSchedule || lawSchedule) ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
         slug: exam.slug,
         startDate: exam.examDateFrom,
@@ -123,6 +125,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         </SectionCard>
 
                         {verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
+                        {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
 
                         {keyDates.length > 0 ? (
                             <SectionCard
