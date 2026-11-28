@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Gate2027ExamDates, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
@@ -88,6 +89,7 @@ export default async function ExamsPage({
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {result.items.map((exam) => {
                                     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
+                                    const gateSchedule = isGate2027(exam.slug, exam.examYear);
                                     return (
                                         <li key={String(exam._id)}>
                                             <article className="flex h-full flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised">
@@ -106,12 +108,12 @@ export default async function ExamsPage({
     
                                                 <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                                                     <div>
-                                                        <dt className="text-ink-soft">Registration ends</dt>
-                                                        <dd className="font-semibold text-ink">{lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : formatDate(exam.registrationEnd)}</dd>
+                                                        <dt className="text-ink-soft">{gateSchedule ? 'Registration' : 'Registration ends'}</dt>
+                                                        <dd className="font-semibold text-ink">{gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : formatDate(exam.registrationEnd)}</dd>
                                                     </div>
                                                     <div>
-                                                        <dt className="text-ink-soft">Exam date</dt>
-                                                        <dd className="font-semibold text-ink">{lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : formatDate(exam.examDateFrom)}</dd>
+                                                        <dt className="text-ink-soft">{gateSchedule ? 'Exam dates' : 'Exam date'}</dt>
+                                                        <dd className="font-semibold text-ink">{gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : formatDate(exam.examDateFrom)}</dd>
                                                     </div>
                                                     <div>
                                                         <dt className="text-ink-soft">Mode</dt>

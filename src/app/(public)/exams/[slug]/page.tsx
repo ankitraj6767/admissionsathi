@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Gate2027Schedule, gate2027Portal, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -53,10 +54,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
-    const officialWebsite = lawSchedule?.portal ?? verifiedSchedule?.portal ?? exam.officialWebsite;
-    const keyDates = (verifiedSchedule || lawSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
+    const gateSchedule = isGate2027(exam.slug, exam.examYear);
+    const officialWebsite = gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? exam.officialWebsite);
+    const keyDates = (verifiedSchedule || lawSchedule || gateSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
     const faqJson = buildFaqJsonLd((exam.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = (verifiedSchedule || lawSchedule) ? null : buildEventJsonLd({
+    const eventJson = (verifiedSchedule || lawSchedule || gateSchedule) ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
         slug: exam.slug,
         startDate: exam.examDateFrom,
@@ -126,6 +128,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
                         {verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
                         {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
+                        {gateSchedule ? <Gate2027Schedule /> : null}
 
                         {keyDates.length > 0 ? (
                             <SectionCard
