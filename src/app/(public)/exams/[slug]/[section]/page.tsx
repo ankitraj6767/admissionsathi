@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
 import { Gate2027Schedule, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
@@ -73,6 +74,7 @@ export default async function ExamSectionPage({
     const { exam, dates, papers, mocks } = detail;
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
+    const xatSchedule = isXat2027(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const meta = SECTION_META[section]!;
 
@@ -116,7 +118,8 @@ export default async function ExamSectionPage({
                 {section === 'dates' && verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
                 {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
-                {section === 'dates' && !verifiedSchedule && !lawSchedule && !gateSchedule ? (
+                {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
+                {section === 'dates' && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />
@@ -155,7 +158,15 @@ export default async function ExamSectionPage({
                     </SectionCard>
                 ) : null}
 
-                {section === 'application' ? (
+                {section === 'application' && xatSchedule ? (
+                    <>
+                        <Xat2027Schedule />
+                        <SectionCard title="Application fee" icon="IndianRupee">
+                            <p className="text-sm text-ink-soft">XAT registration costs {formatCurrency(xat2027.fee)}. Each XLRI programme selected through XAT adds {formatCurrency(xat2027.extraXlriFee)}.</p>
+                        </SectionCard>
+                    </>
+                ) : null}
+                {section === 'application' && !xatSchedule ? (
                     <SectionCard title="Application fee" icon="IndianRupee">
                         <KeyValueGrid
                             columns={3}
@@ -222,7 +233,7 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {htmlBySection[section] !== undefined ? (
+                {htmlBySection[section] !== undefined && !(xatSchedule && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />
