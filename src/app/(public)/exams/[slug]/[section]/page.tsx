@@ -8,7 +8,7 @@ import { Engineering2027Schedule } from '@/components/exams/engineering-2027-sch
 import { engineering2027Schedule } from '@/config/engineering-2027';
 import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
 import { Gate2027Schedule, isGate2027 } from '@/components/exams/gate-2027-schedule';
-import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
+import { Law2027AdmitCard, Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
@@ -88,6 +88,7 @@ export default async function ExamSectionPage({
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const catScheduleSection = catSchedule && ['dates', 'application', 'admit-card', 'result'].includes(section);
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
+    const lawAdmitCard = section === 'admit-card' ? lawSchedule : null;
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
@@ -152,6 +153,7 @@ export default async function ExamSectionPage({
                     </SectionCard>
                 ) : null}
                 {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
+                {lawAdmitCard ? <Law2027AdmitCard schedule={lawAdmitCard} isAilet={exam.slug === 'ailet'} /> : null}
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
                 {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
                 {(section === 'dates' || section === 'application') && engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
@@ -269,7 +271,7 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {!nimcetDemoSection && htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {!nimcetDemoSection && htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />

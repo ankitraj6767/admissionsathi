@@ -1,6 +1,7 @@
 import 'server-only';
 import { Types, type FilterQuery } from 'mongoose';
 import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
+import { NEWS_SEED_FINGERPRINTS } from '@/config/demo-news';
 import {
     Article,
     FAQ,
@@ -161,6 +162,9 @@ export async function searchArticlePassages(
 
 /* ---------------------------------- news --------------------------------- */
 
+// One shared exclusion, before paging, limits, and projections on every public news query.
+const EXCLUDE_DEMO_NEWS = { $nor: NEWS_SEED_FINGERPRINTS };
+
 export async function listTrendingUpdates(options: {
     limit?: number;
     categories?: string[];
@@ -168,6 +172,7 @@ export async function listTrendingUpdates(options: {
     const now = new Date();
     const filter: FilterQuery<NewsPostDoc> = {
         ...PUBLISHED,
+        ...EXCLUDE_DEMO_NEWS,
         showInTrending: true,
         publishDate: { $lte: now },
         $or: [{ expiryDate: { $gte: now } }, { expiryDate: null }, { expiryDate: { $exists: false } }],
@@ -198,7 +203,7 @@ export async function listNews(filters: {
     page?: number;
     pageSize?: number;
 }): Promise<Paginated<NewsPostDoc>> {
-    const filter: FilterQuery<NewsPostDoc> = { ...PUBLISHED };
+    const filter: FilterQuery<NewsPostDoc> = { ...PUBLISHED, ...EXCLUDE_DEMO_NEWS };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
         filter.$or = [{ title: rx }, { summary: rx }];
@@ -214,7 +219,7 @@ export async function listNews(filters: {
 }
 
 export async function getNewsBySlug(slug: string): Promise<NewsPostDoc | null> {
-    return findOneLean<NewsPostDoc>(NewsPost, { slug, status: 'published' });
+    return findOneLean<NewsPostDoc>(NewsPost, { slug, ...PUBLISHED, ...EXCLUDE_DEMO_NEWS });
 }
 
 /** Published news snippets matching the assistant's retrieval keywords. */
@@ -227,7 +232,8 @@ export async function searchNewsPassages(
     return findLean<NewsPostDoc>(
         NewsPost,
         {
-            status: 'published',
+            ...PUBLISHED,
+            ...EXCLUDE_DEMO_NEWS,
             isDeleted: false,
             $or: [{ title: rx }, { summary: rx }, { contentHtml: rx }],
         },
@@ -241,7 +247,7 @@ export async function searchNewsPassages(
 
 /** Indexable news slugs for the sitemap, most recently updated first. */
 export async function listNewsSitemapSlugs(limit: number): Promise<SlugRow[]> {
-    return listSlugRows<NewsPostDoc>(NewsPost, SITEMAP_FILTER as FilterQuery<NewsPostDoc>, { limit });
+    return listSlugRows<NewsPostDoc>(NewsPost, { ...SITEMAP_FILTER, ...EXCLUDE_DEMO_NEWS }, { limit });
 }
 
 /* -------------------------------- resources ------------------------------ */

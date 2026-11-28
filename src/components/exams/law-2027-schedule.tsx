@@ -63,3 +63,46 @@ export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
         </SectionCard>
     );
 }
+
+export function Law2027AdmitCard({ schedule, isAilet }: { schedule: Schedule; isAilet: boolean }) {
+    if (!isAilet) {
+        return (
+            <SectionCard title="CLAT 2027 admit card" icon="FileText">
+                <p className="text-sm text-ink-soft">
+                    Sign in to your CLAT candidate account to download the admit card when available.
+                    Check the Consortium website for the current release notice and candidate instructions.
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                    <li><a className="link-more" href={schedule.portal}>Official CLAT candidate portal</a></li>
+                    <li><a className="link-more" href="https://clat2027.consortiumofnlus.ac.in/clat-2027/ug-instructions.html">Official CLAT UG instructions</a></li>
+                </ul>
+            </SectionCard>
+        );
+    }
+
+    return (
+        <SectionCard title="AILET 2027 admit card" icon="FileText">
+            <p className="text-sm text-ink-soft">
+                Sign in to your AILET application account and select Download Admit Card.
+            </p>
+            <dl className="mt-2 divide-y divide-line text-sm">
+                <div className="grid gap-1 py-2 sm:grid-cols-2">
+                    <dt className="font-semibold text-ink">Downloads open</dt>
+                    <dd className="text-ink-soft"><time dateTime={schedule.admitCardOpens.iso}>{schedule.admitCardOpens.label}</time></dd>
+                </div>
+                <div className="grid gap-1 py-2 sm:grid-cols-2">
+                    <dt className="font-semibold text-ink">Download deadline</dt>
+                    <dd className="text-ink-soft"><time dateTime={admitCardCloses.iso}>{admitCardCloses.label}</time></dd>
+                </div>
+                <div className="grid gap-1 py-2 sm:grid-cols-2">
+                    <dt className="font-semibold text-ink">Exam (standard sitting)</dt>
+                    <dd className="text-ink-soft"><time dateTime={schedule.exam.iso}>{schedule.exam.label}</time></dd>
+                </div>
+            </dl>
+            <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                <li><a className="link-more" href={schedule.portal}>Official AILET candidate portal</a></li>
+                <li><a className="link-more" href={schedule.admitCardNotice}>Official AILET admit-card notice</a></li>
+            </ul>
+        </SectionCard>
+    );
+}
