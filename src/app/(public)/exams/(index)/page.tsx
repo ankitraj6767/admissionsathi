@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
+import { jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
 import { Engineering2027ExamDate } from '@/components/exams/engineering-2027-schedule';
 import { engineering2027Schedule } from '@/config/engineering-2027';
 import { isXat2027, xat2027 } from '@/components/exams/xat-2027-schedule';
@@ -94,6 +95,8 @@ export default async function ExamsPage({
                                 {result.items.map((exam) => {
                                     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
                                     const catSchedule = isCat2027(exam.slug, exam.examYear);
+                                    const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
+                                    const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
                                     const gateSchedule = isGate2027(exam.slug, exam.examYear);
                                     const xatSchedule = isXat2027(exam.slug, exam.examYear);
                                     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
@@ -115,13 +118,19 @@ export default async function ExamsPage({
     
                                                 <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                                                     <div>
-                                                        <dt className="text-ink-soft">{engineeringSchedule ? 'Registration opens' : gateSchedule ? 'Registration' : 'Registration ends'}</dt>
-                                                        <dd className="font-semibold text-ink">{catSchedule ? cat2027.status : gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : xatSchedule ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineeringSchedule ? engineeringSchedule.registration : formatDate(exam.registrationEnd)}</dd>
+                                                        <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 late registration deadline' : engineeringSchedule ? 'Registration opens' : gateSchedule ? 'Registration' : 'Registration ends'}</dt>
+                                                        <dd className="font-semibold text-ink">{jeeSchedule ? <time dateTime={jeeSchedule.lateCloses.iso}>{jeeSchedule.lateCloses.label}</time> : pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : xatSchedule ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineeringSchedule ? engineeringSchedule.registration : formatDate(exam.registrationEnd)}</dd>
                                                     </div>
                                                     <div>
-                                                        <dt className="text-ink-soft">{gateSchedule ? 'Exam dates' : 'Exam date'}</dt>
-                                                        <dd className="font-semibold text-ink">{catSchedule ? cat2027.status : gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : xatSchedule ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineeringSchedule ? <Engineering2027ExamDate schedule={engineeringSchedule} /> : formatDate(exam.examDateFrom)}</dd>
+                                                        <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 exam dates' : gateSchedule ? 'Exam dates' : 'Exam date'}</dt>
+                                                        <dd className="font-semibold text-ink">{jeeSchedule ? jeeSchedule.examDates : pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : xatSchedule ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineeringSchedule ? <Engineering2027ExamDate schedule={engineeringSchedule} /> : formatDate(exam.examDateFrom)}</dd>
                                                     </div>
+                                                    {jeeSchedule ? (
+                                                        <div>
+                                                            <dt className="text-ink-soft">Session 1 correction deadline (registered candidates)</dt>
+                                                            <dd className="font-semibold text-ink"><time dateTime={jeeSchedule.correctionCloses.iso}>{jeeSchedule.correctionCloses.label}</time></dd>
+                                                        </div>
+                                                    ) : null}
                                                     <div>
                                                         <dt className="text-ink-soft">Mode</dt>
                                                         <dd className="font-semibold text-ink">{exam.mode?.[0] ?? '—'}</dd>

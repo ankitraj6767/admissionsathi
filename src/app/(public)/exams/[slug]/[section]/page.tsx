@@ -10,7 +10,9 @@ import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-sc
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
-import { JeeMain2027Schedule, jeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { JeeMain2027Fee, JeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { Unverified2027Schedule } from '@/components/exams/unverified-2027-schedule';
+import { jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { EXAM_SECTION_SEGMENTS } from '@/config/exam-sections';
 import {
     CtaBanner,
@@ -83,6 +85,10 @@ export default async function ExamSectionPage({
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
+    const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
+    const isOfficialScheduleSection = ['dates', 'application', 'admit-card', 'result'].includes(section);
+    const pendingScheduleSection = isOfficialScheduleSection ? pendingSchedule : undefined;
+    const jeeScheduleSection = isOfficialScheduleSection ? verifiedSchedule : null;
     const meta = SECTION_META[section]!;
 
     const htmlBySection: Record<string, string | undefined> = {
@@ -123,12 +129,21 @@ export default async function ExamSectionPage({
 
             <div className="shell space-y-4 py-6">
                 {catScheduleSection ? <Cat2027Schedule /> : null}
-                {section === 'dates' && verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
+                {pendingScheduleSection ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}
+                {jeeScheduleSection && section !== 'result' ? <JeeMain2027Schedule schedule={jeeScheduleSection} /> : null}
+                {section === 'application' && verifiedSchedule ? <JeeMain2027Fee schedule={verifiedSchedule} /> : null}
+                {section === 'result' && verifiedSchedule ? (
+                    <SectionCard title="JEE Main 2027 results" icon="FileText">
+                        <p className="text-sm text-ink-soft">
+                            Use the <a href={verifiedSchedule.portal} className="font-semibold text-navy-600 underline">official NTA portal</a> for the results and answer-key announcement.
+                        </p>
+                    </SectionCard>
+                ) : null}
                 {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
                 {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
                 {(section === 'dates' || section === 'application') && engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
-                {section === 'dates' && !catSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
+                {section === 'dates' && !catSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
                     <SectionCard title="Full schedule" icon="CalendarDays">
                         {dates.length === 0 ? (
                             <EmptyState icon="CalendarDays" title="Schedule not published yet" />
@@ -175,7 +190,7 @@ export default async function ExamSectionPage({
                         </SectionCard>
                     </>
                 ) : null}
-                {section === 'application' && !catSchedule && !xatSchedule && !engineeringSchedule ? (
+                {section === 'application' && !catSchedule && !verifiedSchedule && !pendingSchedule && !xatSchedule && !engineeringSchedule ? (
                     <SectionCard title="Application fee" icon="IndianRupee">
                         <KeyValueGrid
                             columns={3}
@@ -242,7 +257,7 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {htmlBySection[section] !== undefined && !catScheduleSection && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />

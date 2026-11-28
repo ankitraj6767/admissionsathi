@@ -1,5 +1,6 @@
 import 'server-only';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
+import { jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { randomUUID } from 'node:crypto';
 import { siteConfig } from '@/config/site';
 import {
@@ -537,16 +538,34 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
             const exam = await getExamBySlug(slug);
             if (!exam) return hitToPassage(hit);
             const catSchedule = isCat2027(exam.slug, exam.examYear);
+            const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
+            const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
             return {
                 label: `${exam.shortName} — ${exam.name}`,
                 url: `/exams/${exam.slug}`,
                 text: compactFacts([
-                    valueFact('Conducting body', exam.conductingBody),
+                    valueFact('Conducting body', jeeSchedule?.organizer ?? (pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody)),
                     valueFact('Year', exam.examYear),
                     valueFact('Level', exam.level),
                     valueFact('Category', exam.category),
                     listFact('Mode', exam.mode),
-                    ...(catSchedule ? [
+                    ...(jeeSchedule ? [
+                        valueFact('Session 1 registration opens', jeeSchedule.registrationOpens.label),
+                        valueFact('Session 1 regular registration deadline', jeeSchedule.regularCloses.label),
+                        valueFact('Session 1 late registration deadline', jeeSchedule.lateCloses.label),
+                        valueFact('Session 1 correction opens for registered candidates', jeeSchedule.correctionOpens.label),
+                        valueFact('Session 1 correction deadline for registered candidates', jeeSchedule.correctionCloses.label),
+                        valueFact('Session 1 exam dates', jeeSchedule.examDates),
+                        valueFact('Session 1 admit card scheduled', jeeSchedule.admitCard.label),
+                        valueFact('Application fees', jeeSchedule.feePolicy),
+                        valueFact('Official NTA fee table', jeeSchedule.bulletin),
+                        valueFact('Official NTA registration notice', jeeSchedule.registrationNotice),
+                        valueFact('Official NTA correction notice', jeeSchedule.correctionNotice),
+                        valueFact('Official JEE Main portal for later updates', jeeSchedule.portal),
+                    ] : pendingSchedule ? [
+                        valueFact('Schedule and application fees', `We have not verified the ${pendingSchedule.shortName} 2027 schedule or application fees.`),
+                        valueFact('Official notices', pendingSchedule.updates),
+                    ] : catSchedule ? [
                         valueFact('Schedule', cat2027.notice),
                         valueFact('Official CAT portal', cat2027.portal),
                     ] : [
@@ -560,9 +579,9 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                     ]),
                     valueFact('Accepted by listed colleges', exam.acceptedByCollegeCount),
                     valueFact('Predictor available', exam.predictorEnabled ? 'Yes' : 'No'),
-                    textFact('Overview', exam.overviewHtml, 900),
+                    pendingSchedule?.slug === 'gpat' ? null : textFact('Overview', exam.overviewHtml, 900),
                     textFact('Eligibility', exam.eligibilityHtml, 900),
-                    catSchedule ? null : textFact('Application process', exam.applicationProcessHtml, 800),
+                    (catSchedule || jeeSchedule || pendingSchedule) ? null : textFact('Application process', exam.applicationProcessHtml, 800),
                     textFact('Pattern', exam.patternHtml, 800),
                     textFact('Syllabus', exam.syllabusHtml, 800),
                     textFact('Cut-offs', exam.cutoffHtml, 700),

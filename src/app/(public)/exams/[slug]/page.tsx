@@ -10,7 +10,9 @@ import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-sc
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
-import { JeeMain2027Schedule, jeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { JeeMain2027Fee, JeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { Unverified2027Schedule } from '@/components/exams/unverified-2027-schedule';
+import { jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
 import {
     CtaBanner,
     FaqAccordion,
@@ -59,14 +61,18 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
+    const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
-    const officialWebsite = catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? exam.officialWebsite);
-    const keyDates = (catSchedule || verifiedSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
-    const faqJson = buildFaqJsonLd((exam.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = (catSchedule || verifiedSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
+    const conductingBody = verifiedSchedule?.organizer ?? (pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody);
+    const officialWebsite = catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? pendingSchedule?.updates ?? exam.officialWebsite);
+    const keyDates = (catSchedule || verifiedSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
+    // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
+    const faqs = pendingSchedule?.slug === 'gpat' ? [] : (exam.faqs ?? []);
+    const faqJson = buildFaqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer })));
+    const eventJson = (catSchedule || verifiedSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
         slug: exam.slug,
         startDate: exam.examDateFrom,
@@ -93,7 +99,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
             <PageHeader
                 eyebrow={`${exam.level} • ${exam.category}`}
                 title={`${exam.shortName} ${exam.examYear}`}
-                description={`${exam.name} — conducted by ${exam.conductingBody}.`}
+                description={conductingBody ? `${exam.name}, conducted by ${conductingBody}.` : exam.name}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Exams', href: '/exams' },
@@ -121,11 +127,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                 columns={4}
                                 className="mb-4"
                                 items={[
-                                    { label: 'Conducting body', value: exam.conductingBody },
+                                    { label: 'Conducting body', value: conductingBody ?? 'Not verified for 2027' },
                                     { label: 'Level', value: exam.level },
                                     { label: 'Mode', value: exam.mode?.join(', ') || '—' },
                                     { label: 'Frequency', value: exam.frequencyPerYear ? `${exam.frequencyPerYear}× per year` : '—' },
-                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : (catSchedule || engineeringSchedule) ? [] : [
+                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : (catSchedule || verifiedSchedule || pendingSchedule || engineeringSchedule) ? [] : [
                                         { label: 'Application fee (General)', value: formatCurrency(exam.applicationFee?.general) },
                                         { label: 'Application fee (Reserved)', value: formatCurrency(exam.applicationFee?.reserved) },
                                     ]),
@@ -133,11 +139,17 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                     { label: 'Exam year', value: exam.examYear },
                                 ]}
                             />
-                            <RichText html={exam.overviewHtml} />
+                            {pendingSchedule?.slug !== 'gpat' ? <RichText html={exam.overviewHtml} /> : null}
                         </SectionCard>
 
                         {catSchedule ? <Cat2027Schedule /> : null}
-                        {verifiedSchedule ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
+                        {verifiedSchedule ? (
+                            <>
+                                <JeeMain2027Schedule schedule={verifiedSchedule} />
+                                <JeeMain2027Fee schedule={verifiedSchedule} />
+                            </>
+                        ) : null}
+                        {pendingSchedule ? <Unverified2027Schedule cycle={pendingSchedule} /> : null}
                         {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
                         {gateSchedule ? <Gate2027Schedule /> : null}
                         {xatSchedule ? <Xat2027Schedule /> : null}
@@ -207,9 +219,9 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </SectionCard>
                         ) : null}
 
-                        {exam.faqs?.length ? (
+                        {faqs.length > 0 ? (
                             <SectionCard title="FAQs" icon="CircleHelp">
-                                <FaqAccordion faqs={exam.faqs.map((f) => ({ question: f.question, answer: f.answer }))} />
+                                <FaqAccordion faqs={faqs.map((f) => ({ question: f.question, answer: f.answer }))} />
                             </SectionCard>
                         ) : null}
 

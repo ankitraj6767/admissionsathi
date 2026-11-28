@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
+import { jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
@@ -51,6 +52,9 @@ export default async function CollegesByExamPage({
     ]);
 
     const catSchedule = isCat2027(exam.slug, exam.examYear);
+    const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
+    const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
+    const dateStatus = pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : null;
     const basePath = `/colleges/exam/${exam.slug}`;
 
     return (
@@ -101,18 +105,29 @@ export default async function CollegesByExamPage({
             <div className="shell space-y-4 py-6">
                 <SectionCard title={`${exam.shortName} ${exam.examYear} at a glance`} icon="FileText">
                     <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {[
-                            { label: 'Conducted by', value: exam.conductingBody },
-                            { label: 'Registration ends', value: catSchedule ? cat2027.status : formatDate(exam.registrationEnd) },
-                            { label: 'Exam date', value: catSchedule ? cat2027.status : formatDate(exam.examDateFrom) },
-                            { label: 'Result', value: catSchedule ? cat2027.status : formatDate(exam.resultDate) },
-                        ].map((item) => (
+                        {(jeeSchedule ? [
+                            { label: 'Conducted by', value: jeeSchedule.organizer },
+                            { label: 'Session 1 late registration deadline', value: jeeSchedule.lateCloses.label },
+                            { label: 'Session 1 correction deadline', value: jeeSchedule.correctionCloses.label },
+                            { label: 'Session 1 exam dates', value: jeeSchedule.examDates },
+                        ] : [
+                            { label: 'Conducted by', value: pendingSchedule?.slug === 'gpat' ? 'Not verified for 2027' : exam.conductingBody },
+                            { label: 'Registration ends', value: dateStatus ?? formatDate(exam.registrationEnd) },
+                            { label: 'Exam date', value: dateStatus ?? formatDate(exam.examDateFrom) },
+                            { label: 'Result', value: dateStatus ?? formatDate(exam.resultDate) },
+                        ]).map((item) => (
                             <div key={item.label} className="rounded-[10px] border border-line bg-muted/50 px-3 py-2">
                                 <dt className="text-[10.5px] uppercase tracking-wide text-ink-soft">{item.label}</dt>
                                 <dd className="mt-0.5 text-[13px] font-bold text-ink">{item.value || '—'}</dd>
                             </div>
                         ))}
                     </dl>
+                    {jeeSchedule ? (
+                        <p className="mt-3 text-sm text-ink-soft">
+                            The correction window is for registered candidates only.{' '}
+                            <Link href="/exams/jee-main/dates" className="font-semibold text-navy-600 underline">See the full Session 1 schedule and NTA notices</Link>.
+                        </p>
+                    ) : null}
                 </SectionCard>
 
                 <SectionCard title="Narrow down by state" icon="Map">
