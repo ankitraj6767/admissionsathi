@@ -99,8 +99,8 @@ export function UpcomingDatesSection({
             </ul>
 
             <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
-                Dates are tracked from official notifications and can change. Always confirm on the conducting body&rsquo;s
-                portal before acting on one.{' '}
+                Calendar listings can change. Confirm the date and any cutoff time on the conducting body&rsquo;s
+                official portal before taking action.{' '}
                 <Link href="/exams" className="font-semibold text-navy-600 hover:text-orange">
                     See every exam we track
                 </Link>

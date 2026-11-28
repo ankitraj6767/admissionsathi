@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+import { selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
+
+const row = (examShortName: string, examYear = 2027, isKeyDate = true) =>
+    ({ examShortName, examYear, isKeyDate });
+
+describe('homepage calendar selection', () => {
+    const excluded = ['JEE Advanced', 'BITSAT', 'XAT', 'NIMCET'].map((name) => row(name));
+    const otherCycle = row('XAT', 2028);
+    const otherExam = row('JEE Main');
+    const optional = row('Other', 2027, false);
+
+    it('removes superseded or unverified cycles before truncating', () => {
+        expect(selectHomeUpcomingDates([...excluded, otherCycle, otherExam, optional],
+            { limit: 2, keyDatesOnly: false })).toEqual([otherCycle, otherExam]);
+    });
+
+    it('keeps key-date priority among remaining rows', () => {
+        expect(selectHomeUpcomingDates([optional, ...excluded, otherExam],
+            { limit: 3, keyDatesOnly: true })).toEqual([otherExam]);
+    });
+
+    it('falls back only to remaining rows and stays empty if all are withheld', () => {
+        expect(selectHomeUpcomingDates([...excluded, optional],
+            { limit: 3, keyDatesOnly: true })).toEqual([optional]);
+        expect(selectHomeUpcomingDates(excluded, { limit: 3, keyDatesOnly: true })).toEqual([]);
+    });
+});
