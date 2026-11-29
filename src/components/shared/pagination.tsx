@@ -38,6 +38,7 @@ export function Pagination({
     totalPages,
     total,
     pageSize,
+    showTotal = true,
     className,
 }: {
     basePath: string;
@@ -46,9 +47,11 @@ export function Pagination({
     totalPages: number;
     total: number;
     pageSize: number;
+    showTotal?: boolean;
     className?: string;
 }) {
     if (totalPages <= 1) {
+        if (!showTotal) return null;
         return (
             <p className={cn('text-[12px] text-ink-soft', className)}>
                 Showing {total} result{total === 1 ? '' : 's'}
@@ -64,11 +67,13 @@ export function Pagination({
             aria-label="Pagination"
             className={cn('flex flex-col items-center gap-3 sm:flex-row sm:justify-between', className)}
         >
-            <p className="text-[12px] text-ink-soft">
-                Showing <span className="font-semibold text-ink">{from}</span>–
-                <span className="font-semibold text-ink">{to}</span> of{' '}
-                <span className="font-semibold text-ink">{total}</span>
-            </p>
+            {showTotal ? (
+                <p className="text-[12px] text-ink-soft">
+                    Showing <span className="font-semibold text-ink">{from}</span>–
+                    <span className="font-semibold text-ink">{to}</span> of{' '}
+                    <span className="font-semibold text-ink">{total}</span>
+                </p>
+            ) : null}
 
             <ul className="flex items-center gap-1">
                 <li>

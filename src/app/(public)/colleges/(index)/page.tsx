@@ -7,6 +7,9 @@ import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CardSkeleton, Chip, EmptyState } from '@/components/ui/primitives';
+import { isLawCollegeExam, law2027CollegeExam } from '@/config/law-2027-colleges';
+import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
+import { getExamBySlug } from '@/db/repositories/exam.repository';
 import { SearchBox } from '@/components/search/search-box';
 import {
     COLLEGE_SORTS,
@@ -45,12 +48,22 @@ export default async function CollegesPage({
     searchParams: Promise<CollegeSearchParams>;
 }) {
     const params = await searchParams;
-    const [result, filterGroups, facets] = await Promise.all([
-        resolveCollegeFilters(params).then(searchColleges),
+    const loadResults = async () => {
+        const exam = isLawCollegeExam(params.exam) ? await getExamBySlug(params.exam) : null;
+        const lawColleges = exam ? law2027CollegeExam(exam.slug, exam.examYear) : null;
+        const filters = lawColleges && exam
+            ? await resolveCollegeFilters({ ...params, exam: undefined }, { examId: String(exam._id), excludeLaw2027Demo: true })
+            : await resolveCollegeFilters(params);
+        return { result: await searchColleges(filters), lawColleges };
+    };
+    const [{ result, lawColleges }, filterGroups, facets] = await Promise.all([
+        loadResults(),
         buildCollegeFilterGroups(),
         getCollegeFacets(),
     ]);
-
+    const shownFilterGroups = lawColleges ? filterGroups.map((group) => ({
+        ...group, options: group.options?.map((option) => ({ ...option, count: undefined })),
+    })) : filterGroups;
     const cards = result.items.map(toCollegeCard);
 
     return (
@@ -87,23 +100,26 @@ export default async function CollegesPage({
             </PageHeader>
 
             <div className="shell py-6">
+                {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 <div className="mb-4 flex flex-wrap gap-1.5">
                     {facets.categories.slice(0, 8).map((category) => (
                         <Chip key={category.value} href={`/colleges?category=${category.value}`}>
                             {category.label}
-                            <span className="text-ink-soft">{category.count}</span>
+                            {!lawColleges ? <span className="text-ink-soft">{category.count}</span> : null}
                         </Chip>
                     ))}
                 </div>
 
                 <div className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
-                    <FilterPanel groups={filterGroups} basePath="/colleges" className="sticky top-24 self-start" />
+                    <FilterPanel groups={shownFilterGroups} basePath="/colleges" className="sticky top-24 self-start" />
 
                     <div>
                         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-[13px] text-ink-soft">
-                                <span className="font-bold text-ink">{result.total}</span> colleges found
-                            </p>
+                            {lawColleges ? <p className="text-[13px] text-ink-soft">Directory links</p> : (
+                                <p className="text-[13px] text-ink-soft">
+                                    <span className="font-bold text-ink">{result.total}</span> colleges found
+                                </p>
+                            )}
                             <SortSelect options={COLLEGE_SORTS} basePath="/colleges" defaultValue="relevance" />
                         </div>
 
@@ -139,6 +155,7 @@ export default async function CollegesPage({
                             totalPages={result.totalPages}
                             total={result.total}
                             pageSize={result.pageSize}
+                            showTotal={!lawColleges}
                         />
                     </div>
                 </div>

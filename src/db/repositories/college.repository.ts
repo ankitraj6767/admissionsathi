@@ -9,6 +9,7 @@ import {
     type RankingDoc,
 } from '@/db/models/college.model';
 import { connectToDatabase } from '@/db/connect';
+import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { escapeRegex } from '@/lib/utils';
 import {
     aggregateLean,
@@ -71,6 +72,8 @@ export interface CollegeListFilters {
     courseId?: string;
     categoryId?: string;
     examId?: string;
+    /** Internal opt-in by the exact 2027 law public directories only. */
+    excludeLaw2027Demo?: boolean;
     ownership?: string[];
     approval?: string[];
     accreditation?: string[];
@@ -109,7 +112,12 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
     if (filters.cityId) filter.city = filters.cityId;
     if (filters.courseId) filter.courses = filters.courseId;
     if (filters.categoryId) filter.categories = filters.categoryId;
-    if (filters.examId) filter.examsAccepted = filters.examId;
+    if (filters.examId) {
+        filter.examsAccepted = filters.examId;
+        if (filters.excludeLaw2027Demo) {
+            filter.$nor = law2027DemoColleges.map(({ slug, name }) => ({ slug, name }));
+        }
+    }
     if (filters.ownership?.length) filter.ownership = { $in: filters.ownership };
     if (filters.approval?.length) filter.approvals = { $in: filters.approval };
     if (filters.accreditation?.length) filter.accreditation = { $in: filters.accreditation };
