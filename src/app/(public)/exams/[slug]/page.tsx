@@ -10,7 +10,7 @@ import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { Cat2027Schedule } from '@/components/exams/cat-2027-schedule';
 import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';
 import { engineering2027Schedule } from '@/config/engineering-2027';
-import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
+import { isXat2027, xat2027, xat2027Faqs, Xat2027Eligibility, Xat2027Pattern, Xat2027ProgrammeSelection, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
 import { Gate2027Schedule, gate2027Portal, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
@@ -88,7 +88,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const officialWebsite = nimcetDemo ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
     const keyDates = (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
     // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
-    const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : (exam.faqs ?? []);
+    const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : xatSchedule ? xat2027Faqs : (exam.faqs ?? []);
     const faqJson = buildFaqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer })));
     const eventJson = (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
         name: `${exam.shortName} ${exam.examYear}`,
@@ -202,11 +202,14 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
                         {!nimcetDemo ? <>
                         <SectionCard title="Eligibility" icon="ShieldCheck">
-                            <RichText html={exam.eligibilityHtml} />
+                            {xatSchedule ? <Xat2027Eligibility /> : <RichText html={exam.eligibilityHtml} />}
                         </SectionCard>
 
+                        {xatSchedule ? (
+                            <SectionCard title="Applying to XLRI through XAT" icon="IndianRupee"><Xat2027ProgrammeSelection /></SectionCard>
+                        ) : null}
                         <SectionCard title="Exam pattern" icon="ClipboardList">
-                            <RichText html={exam.patternHtml} />
+                            {xatSchedule ? <Xat2027Pattern /> : <RichText html={exam.patternHtml} />}
                         </SectionCard>
 
                         <SectionCard title="Preparation tips" icon="Lightbulb">

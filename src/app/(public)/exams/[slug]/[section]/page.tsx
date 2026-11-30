@@ -6,7 +6,7 @@ import { isCat2027 } from '@/config/cat-2027';
 import { Cat2027Schedule } from '@/components/exams/cat-2027-schedule';
 import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';
 import { engineering2027Schedule } from '@/config/engineering-2027';
-import { isXat2027, xat2027, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
+import { isXat2027, Xat2027Eligibility, Xat2027Pattern, Xat2027ProgrammeSelection, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
 import { Gate2027Schedule, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027AdmitCard, Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
@@ -193,8 +193,8 @@ export default async function ExamSectionPage({
                 {section === 'application' && xatSchedule ? (
                     <>
                         <Xat2027Schedule />
-                        <SectionCard title="Application fee" icon="IndianRupee">
-                            <p className="text-sm text-ink-soft">XAT registration costs {formatCurrency(xat2027.fee)}. Each XLRI programme selected through XAT adds {formatCurrency(xat2027.extraXlriFee)}.</p>
+                        <SectionCard title="Application fee and XLRI programme choices" icon="IndianRupee">
+                            <Xat2027ProgrammeSelection />
                         </SectionCard>
                     </>
                 ) : null}
@@ -265,7 +265,14 @@ export default async function ExamSectionPage({
                     </>
                 ) : null}
 
-                {!nimcetDemoSection && htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {xatSchedule && section === 'eligibility' ? (
+                    <SectionCard title="XAT 2027 eligibility" icon="ShieldCheck"><Xat2027Eligibility /></SectionCard>
+                ) : null}
+                {xatSchedule && section === 'pattern' ? (
+                    <SectionCard title="XAT 2027 exam pattern" icon="ClipboardList"><Xat2027Pattern /></SectionCard>
+                ) : null}
+
+                {!nimcetDemoSection && !(xatSchedule && ['eligibility', 'pattern'].includes(section)) && htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         {htmlBySection[section] ? (
                             <RichText html={htmlBySection[section]} />

@@ -23,6 +23,9 @@ function exam(slug: string, examYear: number) {
         _id: slug + examYear, slug, examYear, name: slug.toUpperCase(), shortName: slug.toUpperCase(),
         conductingBody: 'Test authority', applicationFee: { general: 2200, reserved: 2200 }, applicationProcessHtml: '<p>Stale application text</p>', officialWebsite: 'https://example.org',
         registrationEnd: new Date('2026-04-25T00:00:00Z'), examDateFrom: new Date('2026-06-13T00:00:00Z'),
+        eligibilityHtml: '<p>Stale eligibility sample</p>',
+        patternHtml: '<p>Stale pattern sample</p>',
+        faqs: [{ question: 'Stale FAQ sample', answer: 'Stale answer sample' }],
         examDateTo: new Date('2026-06-13T00:00:00Z'),
     };
 }
@@ -62,7 +65,7 @@ describe('verified XAT 2027 schedule', () => {
             expect(html).toMatch(/2,300/);
             expect(html).not.toMatch(/2,200/);
         }
-        expect(page).toContain('Each XLRI programme selected through XAT adds');
+        expect(page).toContain('₹200 per selected XLRI programme');
         mockDetail('xat', 2028);
         expect(renderToStaticMarkup(await application('xat'))).toContain('2,200');
     });
@@ -85,6 +88,35 @@ describe('verified XAT 2027 schedule', () => {
         for (const card of cards.slice(1)) {
             expect(card).toMatch(/25 Apr 2026|25 April 2026/);
             expect(card).not.toMatch(/2026-12-06|2027-01-03/);
+        }
+    });
+});
+
+describe('official XAT 2027 applicant guidance', () => {
+    it('uses sourced rules on overview and uses the same FAQ content in structured data', async () => {
+        mockDetail('xat', 2027);
+        const html = renderToStaticMarkup(await overview('xat'));
+        for (const expected of ['11 June 2027', 'three years', '₹200 per selected XLRI programme', '12 unanswered Part 1', '0.10', 'still says eight', '/faq.php', 'xat-2027-overview.pdf', 'FAQPage']) expect(html).toContain(expected);
+        expect(html).not.toMatch(/Stale (eligibility|pattern|FAQ|answer) sample/);
+        const script = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((x) => JSON.parse(x[1]));
+        const graph = script.flatMap((x) => x['@graph'] ?? [x]);
+        const faq = graph.find((x) => x['@type'] === 'FAQPage');
+        expect(faq.mainEntity.map((item: { acceptedAnswer: { text: string } }) => item.acceptedAnswer.text)).toEqual(expect.arrayContaining([expect.stringContaining('12 unanswered Part 1'), expect.stringContaining('11 June 2027')]));
+    });
+
+    it.each([['eligibility', '11 June 2027'], ['pattern', '12 unanswered Part 1'], ['application', '₹200 per selected XLRI programme']])('replaces stale copy on %s', async (section, expected) => {
+        mockDetail('xat', 2027);
+        const html = renderToStaticMarkup(await ExamSectionPage({ params: Promise.resolve({ slug: 'xat', section }) }));
+        expect(html).toContain(expected);
+        expect(html).not.toMatch(/Stale (eligibility|pattern) sample|Stale application text/);
+    });
+
+    it('does not apply 2027 eligibility or marking rules to the adjacent XAT cycle', async () => {
+        mockDetail('xat', 2028);
+        for (const section of ['eligibility', 'pattern']) {
+            const html = renderToStaticMarkup(await ExamSectionPage({ params: Promise.resolve({ slug: 'xat', section }) }));
+            expect(html).toContain(`Stale ${section} sample`);
+            expect(html).not.toMatch(/11 June 2027|12 unanswered Part 1/);
         }
     });
 });
