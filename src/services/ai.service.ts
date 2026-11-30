@@ -1,6 +1,7 @@
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import { isNimcet2027Demo, nimcet2027PendingCopy, nimcetOfficialSchedule } from '@/config/nimcet-2027-demo';
 import 'server-only';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, matDecember2026, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { randomUUID } from 'node:crypto';
@@ -602,7 +603,7 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                         valueFact('General application fee', exam.applicationFee?.general !== undefined ? formatCompactINR(exam.applicationFee.general) : null),
                         valueFact('Reserved application fee', exam.applicationFee?.reserved !== undefined ? formatCompactINR(exam.applicationFee.reserved) : null),
                     ]),
-                    valueFact('Accepted by listed colleges', exam.acceptedByCollegeCount),
+                    managementCollegeExam(exam.slug) ? null : valueFact('Accepted by listed colleges', exam.acceptedByCollegeCount),
                     valueFact('Predictor available', exam.predictorEnabled ? 'Yes' : 'No'),
                     pendingSchedule?.slug === 'gpat' ? null : textFact('Overview', exam.overviewHtml, 900),
                     textFact('Eligibility', exam.eligibilityHtml, 900),

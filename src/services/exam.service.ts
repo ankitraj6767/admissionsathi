@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { isCat2026SamplePaper } from '@/config/cat-2026-sample-paper';
 import {
     getExamBySlug,
@@ -86,7 +87,7 @@ const loadExamDetail = cached(
 
         const [dates, colleges, papers, mocks, articles, updates, predictors] = await Promise.all([
             listExamDates(String(exam._id)),
-            listColleges({ examId: String(exam._id), pageSize: 10, sort: 'ranking' }),
+            listColleges({ examId: String(exam._id), excludeManagementDemo: managementCollegeExam(exam.slug), pageSize: 10, sort: 'ranking' }),
             listResourcesForExam(String(exam._id), 'previous_year_paper', 6),
             listResourcesForExam(String(exam._id), 'mock_test', 4),
             listArticlesForEntity('relatedExams', String(exam._id), 4),

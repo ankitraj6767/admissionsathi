@@ -10,6 +10,7 @@ import {
 } from '@/db/models/college.model';
 import { connectToDatabase } from '@/db/connect';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
+import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
 import { escapeRegex } from '@/lib/utils';
 import {
     aggregateLean,
@@ -74,6 +75,8 @@ export interface CollegeListFilters {
     examId?: string;
     /** Internal opt-in by the exact 2027 law public directories only. */
     excludeLaw2027Demo?: boolean;
+    /** Internal exclusion for confirmed demo associations in CAT or XAT. */
+    excludeManagementDemo?: ManagementCollegeExam;
     ownership?: string[];
     approval?: string[];
     accreditation?: string[];
@@ -116,6 +119,9 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
         filter.examsAccepted = filters.examId;
         if (filters.excludeLaw2027Demo) {
             filter.$nor = law2027DemoColleges.map(({ slug, name }) => ({ slug, name }));
+        }
+        if (filters.excludeManagementDemo) {
+            filter.$nor = managementDemoColleges(filters.excludeManagementDemo).map(({ slug, name }) => ({ slug, name }));
         }
     }
     if (filters.ownership?.length) filter.ownership = { $in: filters.ownership };

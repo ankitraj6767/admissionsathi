@@ -3,6 +3,8 @@ import { law2027CollegeExam, isLaw2027DemoCollegeLink } from '@/config/law-2027-
 import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
 import { Nimcet2027Pending } from '@/components/exams/nimcet-2027-pending';
 import type { Metadata } from 'next';
+import { ManagementCollegeSource } from '@/components/exams/management-college-source';
+import { isManagementDemoCollege, managementCollegeExam } from '@/config/management-exam-colleges';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { Cat2027Schedule } from '@/components/exams/cat-2027-schedule';
@@ -69,8 +71,10 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const { exam, dates, colleges, papers, articles, predictors } = detail;
     const nimcetDemo = isNimcet2027Demo(exam);
     const lawColleges = law2027CollegeExam(exam.slug, exam.examYear);
+    const managementExam = managementCollegeExam(exam.slug);
     const shownColleges = nimcetDemo ? colleges.items.filter((college) => !isNimcetDemoCollegeLink(college))
-        : lawColleges ? colleges.items.filter((college) => !isLaw2027DemoCollegeLink(college)) : colleges.items;
+        : lawColleges ? colleges.items.filter((college) => !isLaw2027DemoCollegeLink(college))
+        : managementExam ? colleges.items.filter((college) => !isManagementDemoCollege(managementExam, college)) : colleges.items;
 
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const verifiedSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
@@ -149,7 +153,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                         { label: 'Application fee (General)', value: formatCurrency(exam.applicationFee?.general) },
                                         { label: 'Application fee (Reserved)', value: formatCurrency(exam.applicationFee?.reserved) },
                                     ]),
-                                    ...(!nimcetDemo && !lawColleges ? [{ label: 'Colleges accepting', value: exam.acceptedByCollegeCount }] : []),
+                                    ...(!nimcetDemo && !lawColleges && !managementExam ? [{ label: 'Colleges accepting', value: exam.acceptedByCollegeCount }] : []),
                                     { label: 'Exam year', value: exam.examYear },
                                 ]}
                             />
@@ -211,14 +215,15 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         </> : null}
 
                         {lawColleges ? <Law2027CollegeLinks exam={lawColleges} /> : null}
+                        {managementExam ? <ManagementCollegeSource exam={managementExam} /> : null}
 
                         {shownColleges.length > 0 ? (
                             <SectionCard
-                                title={nimcetDemo || lawColleges ? 'Directory links (not a verified 2027 list)' : `Colleges accepting ${exam.shortName}`}
+                                title={managementExam ? 'Related directory listings' : nimcetDemo || lawColleges ? 'Directory links (not a verified 2027 list)' : `Colleges accepting ${exam.shortName}`}
                                 icon="Building2"
                                 actions={!nimcetDemo ? (
                                     <Link href={`/colleges?exam=${exam.slug}`} className="link-more">
-                                        {lawColleges ? 'Browse directory' : 'View all →'}
+                                        {lawColleges || managementExam ? 'Browse directory' : 'View all →'}
                                     </Link>
                                 ) : undefined}
                             >

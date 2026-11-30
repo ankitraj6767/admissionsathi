@@ -1,5 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import {
     aggregateCollegeOwnershipCounts,
     buildCollegeFilter,
@@ -89,6 +90,7 @@ export async function resolveCollegeFilters(
         courseId: courseId ?? undefined,
         categoryId: category ? String(category._id) : undefined,
         examId: examId ?? undefined,
+        ...(examId && !overrides.examId ? { excludeManagementDemo: managementCollegeExam(params.exam) } : {}),
         ownership: params.ownership?.split(',').filter((v) => (OWNERSHIP_TYPES as readonly string[]).includes(v)),
         approval: params.approval?.split(',').filter((v) => (APPROVAL_BODIES as readonly string[]).includes(v)),
         accreditation: params.accreditation

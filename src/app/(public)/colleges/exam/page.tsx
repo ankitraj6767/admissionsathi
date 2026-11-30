@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared/page-header';
 import { LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
@@ -68,7 +69,7 @@ export default async function CollegesByExamIndexPage() {
                                     items={group.map((exam) => ({
                                         label: exam.shortName,
                                         href: `/colleges/exam/${exam.slug}`,
-                                        meta: exam.acceptedByCollegeCount
+                                        meta: !managementCollegeExam(exam.slug) && exam.acceptedByCollegeCount
                                             ? `${exam.acceptedByCollegeCount}`
                                             : undefined,
                                     }))}

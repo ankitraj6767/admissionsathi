@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ManagementCollegeSource } from '@/components/exams/management-college-source';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import Link from 'next/link';
 import { law2027CollegeExam } from '@/config/law-2027-colleges';
 import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
@@ -28,6 +30,11 @@ export async function generateMetadata({
     if (!exam) {
         return buildMetadata({ title: 'Exam not found', path: `/colleges/exam/${slug}`, noIndex: true });
     }
+    if (managementCollegeExam(exam.slug)) return buildMetadata({
+        title: `${exam.shortName} College Information — Official Sources`,
+        description: 'Check official admissions sources and browse related directory listings.',
+        path: `/colleges/exam/${exam.slug}`,
+    });
     if (law2027CollegeExam(exam.slug, exam.examYear)) return buildMetadata({
         title: `${exam.shortName} 2027 College Information — Official Sources`,
         description: 'Find the official 2027 admissions information and browse the college directory.',
@@ -52,10 +59,13 @@ export default async function CollegesByExamPage({
     if (!exam) notFound();
 
     const lawColleges = law2027CollegeExam(exam.slug, exam.examYear);
+    const managementExam = managementCollegeExam(exam.slug);
+    const directoryOnly = Boolean(lawColleges || managementExam);
     const lawSchedule = law2027Schedule(exam.slug, exam.examYear);
     const filters = await resolveCollegeFilters(query, {
         examId: String(exam._id),
         ...(lawColleges ? { excludeLaw2027Demo: true } : {}),
+        ...(managementExam ? { excludeManagementDemo: managementExam } : {}),
     });
     const [result, states] = await Promise.all([
         searchColleges(filters),
@@ -80,15 +90,15 @@ export default async function CollegesByExamPage({
                     ]),
                     buildItemListJsonLd(
                         result.items.map((c) => ({ name: c.name, url: `/colleges/${c.slug}` })),
-                        lawColleges ? `${exam.shortName} directory links` : `Colleges accepting ${exam.shortName}`,
+                        directoryOnly ? `${exam.shortName} directory links` : `Colleges accepting ${exam.shortName}`,
                     ),
                 ]}
             />
 
             <PageHeader
                 eyebrow={`${exam.category} • ${exam.level}`}
-                title={lawColleges ? `${exam.shortName} 2027 college information` : `Colleges accepting ${exam.shortName}`}
-                description={lawColleges ? 'Use the official admissions sources below to confirm which institutions accept the exam.' : `${result.total} colleges admit students through ${exam.name}. Compare them on fees, ranking, placements and the courses on offer before counselling opens.`}
+                title={managementExam ? `${exam.shortName} college information` : lawColleges ? `${exam.shortName} 2027 college information` : `Colleges accepting ${exam.shortName}`}
+                description={directoryOnly ? 'Use the official admissions sources below to confirm which institutions accept the exam.' : `${result.total} colleges admit students through ${exam.name}. Compare them on fees, ranking, placements and the courses on offer before counselling opens.`}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Colleges', href: '/colleges' },
@@ -116,6 +126,7 @@ export default async function CollegesByExamPage({
 
             <div className="shell space-y-4 py-6">
                 {lawColleges ? <Law2027CollegeLinks exam={lawColleges} /> : null}
+                {managementExam ? <ManagementCollegeSource exam={managementExam} /> : null}
                 {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : (
                 <SectionCard title={`${exam.shortName} ${exam.examYear} at a glance`} icon="FileText">
                     <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -164,12 +175,12 @@ export default async function CollegesByExamPage({
                     </div>
                 </SectionCard>
 
-                <SectionCard title={lawColleges ? 'Directory links (not an official list)' : `${result.total} colleges accepting ${exam.shortName}`} icon="Building2">
+                <SectionCard title={directoryOnly ? 'Directory links (not an official list)' : `${result.total} colleges accepting ${exam.shortName}`} icon="Building2">
                     {result.items.length === 0 ? (
                         <EmptyState
                             icon="Building2"
-                            title={lawColleges ? "No directory links match these filters" : "No colleges mapped to this exam yet"}
-                            description={lawColleges ? "Use the official admissions sources above for the 2027 cycle." : "Participating institutes are added as each counselling authority publishes its list."}
+                            title={directoryOnly ? "No directory links match these filters" : "No colleges mapped to this exam yet"}
+                            description={directoryOnly ? "Use the official admissions sources above for programme-specific information." : "Participating institutes are added as each counselling authority publishes its list."}
                         />
                     ) : (
                         <div className="space-y-3">
@@ -187,7 +198,7 @@ export default async function CollegesByExamPage({
                         totalPages={result.totalPages}
                         total={result.total}
                         pageSize={result.pageSize}
-                        showTotal={!lawColleges}
+                        showTotal={!directoryOnly}
                     />
                 </SectionCard>
 

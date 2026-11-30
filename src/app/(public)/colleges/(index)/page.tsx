@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ManagementCollegeSource } from '@/components/exams/management-college-source';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -48,6 +50,7 @@ export default async function CollegesPage({
     searchParams: Promise<CollegeSearchParams>;
 }) {
     const params = await searchParams;
+    const managementExam = managementCollegeExam(params.exam);
     const loadResults = async () => {
         const exam = isLawCollegeExam(params.exam) ? await getExamBySlug(params.exam) : null;
         const lawColleges = exam ? law2027CollegeExam(exam.slug, exam.examYear) : null;
@@ -61,7 +64,8 @@ export default async function CollegesPage({
         buildCollegeFilterGroups(),
         getCollegeFacets(),
     ]);
-    const shownFilterGroups = lawColleges ? filterGroups.map((group) => ({
+    const directoryOnly = Boolean(lawColleges || managementExam);
+    const shownFilterGroups = directoryOnly ? filterGroups.map((group) => ({
         ...group, options: group.options?.map((option) => ({ ...option, count: undefined })),
     })) : filterGroups;
     const cards = result.items.map(toCollegeCard);
@@ -101,11 +105,12 @@ export default async function CollegesPage({
 
             <div className="shell py-6">
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
+                {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}
                 <div className="mb-4 flex flex-wrap gap-1.5">
                     {facets.categories.slice(0, 8).map((category) => (
                         <Chip key={category.value} href={`/colleges?category=${category.value}`}>
                             {category.label}
-                            {!lawColleges ? <span className="text-ink-soft">{category.count}</span> : null}
+                            {!directoryOnly ? <span className="text-ink-soft">{category.count}</span> : null}
                         </Chip>
                     ))}
                 </div>
@@ -115,7 +120,7 @@ export default async function CollegesPage({
 
                     <div>
                         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                            {lawColleges ? <p className="text-[13px] text-ink-soft">Directory links</p> : (
+                            {directoryOnly ? <p className="text-[13px] text-ink-soft">Directory links</p> : (
                                 <p className="text-[13px] text-ink-soft">
                                     <span className="font-bold text-ink">{result.total}</span> colleges found
                                 </p>
@@ -155,7 +160,7 @@ export default async function CollegesPage({
                             totalPages={result.totalPages}
                             total={result.total}
                             pageSize={result.pageSize}
-                            showTotal={!lawColleges}
+                            showTotal={!directoryOnly}
                         />
                     </div>
                 </div>

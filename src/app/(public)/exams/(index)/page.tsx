@@ -1,5 +1,6 @@
 import { isNimcet2027DemoCard } from '@/config/nimcet-2027-demo';
 import type { Metadata } from 'next';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
 import Link from 'next/link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
@@ -144,7 +145,7 @@ export default async function ExamsPage({
                                                     </div>
                                                     <div>
                                                         <dt className="text-ink-soft">Colleges accepting</dt>
-                                                        <dd className="font-semibold text-ink">{nimcetDemo ? unverifiedDateStatus : exam.acceptedByCollegeCount}</dd>
+                                                        <dd className="font-semibold text-ink">{nimcetDemo ? unverifiedDateStatus : managementCollegeExam(exam.slug) ? 'Not verified' : exam.acceptedByCollegeCount}</dd>
                                                     </div>
                                                 </dl>
     
