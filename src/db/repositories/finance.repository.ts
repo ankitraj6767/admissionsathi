@@ -1,4 +1,5 @@
 import 'server-only';
+import { homeScholarshipEligibilityFilter } from '@/config/home-scholarships';
 import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import {
@@ -167,6 +168,15 @@ export async function listFeaturedScholarshipRows(limit = 8): Promise<Scholarshi
     return findLean<ScholarshipDoc>(
         Scholarship,
         { status: 'published', isFeatured: true },
+        { limit, sort: { applicationDeadline: 1 } },
+    );
+}
+
+/** Homepage-only eligibility, applied before the existing database sort and limit. */
+export async function listHomeFeaturedScholarshipRows(limit: number, now: Date): Promise<ScholarshipDoc[]> {
+    return findLean<ScholarshipDoc>(
+        Scholarship,
+        { status: 'published', isFeatured: true, ...homeScholarshipEligibilityFilter(now) },
         { limit, sort: { applicationDeadline: 1 } },
     );
 }

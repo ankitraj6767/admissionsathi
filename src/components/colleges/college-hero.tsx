@@ -78,9 +78,11 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                             </p>
 
                             <div className="mt-3 flex flex-wrap items-center gap-2">
-                                <span className="inline-flex items-center gap-1 rounded-pill border border-[#e8e0d5] bg-[#fffdf7] px-2 py-1">
-                                    <RatingStars value={college.rating?.overall ?? 0} count={college.rating?.count} />
-                                </span>
+                                {college.rating?.count ? (
+                                    <span className="inline-flex items-center gap-1 rounded-pill border border-[#e8e0d5] bg-[#fffdf7] px-2 py-1">
+                                        <RatingStars value={college.rating.overall ?? 0} count={college.rating.count} />
+                                    </span>
+                                ) : null}
                                 {college.ranking?.nirfOverall ? (
                                     <Badge tone="orange">NIRF #{college.ranking.nirfOverall}</Badge>
                                 ) : null}

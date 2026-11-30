@@ -12,7 +12,7 @@ import {
     listSimilarColleges,
     type CollegeListFilters,
 } from '@/db/repositories/college.repository';
-import { listCollegeReviews } from '@/db/repositories/content.repository';
+import { aggregateCollegeRating, listCollegeReviews } from '@/db/repositories/content.repository';
 import {
     findCourseIdBySlug,
     getCourseCategoryBySlug,
@@ -228,8 +228,8 @@ export async function buildCollegeFilterGroups(): Promise<FilterGroup[]> {
 /**
  * Full detail payload for /colleges/[slug] and its sub-tabs.
  *
- * Cached because this is the most-visited page shape on the site and it costs five
- * queries in two dependent waves — the four related reads need the college's `_id`,
+ * Cached because this is the most-visited page shape on the site. The related
+ * reads and approved-review rating need the college's `_id`,
  * so they cannot start until the first one lands. The `reviews` tag is included
  * alongside `colleges` so moderating a review updates the college page too, rather
  * than waiting out the TTL.
@@ -245,16 +245,21 @@ const loadCollegeDetail = cached(
             return legacy ? { redirectTo: legacy.slug as string } : null;
         }
 
-        const [courses, reviews, similar, rankings] = await Promise.all([
+        const [courses, reviews, similar, rankings, approvedRating] = await Promise.all([
             listCollegeCourses(String(college._id)),
             listCollegeReviews(String(college._id), { pageSize: 5 }),
             listSimilarColleges(college, 6),
             listCollegeRankings(String(college._id)),
+            aggregateCollegeRating(String(college._id)),
         ]);
 
-        return toPlain({ college, courses, reviews, similar, rankings });
+        // Public pages and their structured data must not inherit seeded catalogue ratings.
+        const rating = approvedRating ?? {
+            overall: 0, placement: 0, faculty: 0, infrastructure: 0, campusLife: 0, valueForMoney: 0, count: 0,
+        };
+        return toPlain({ college: { ...college, rating }, courses, reviews, similar, rankings });
     },
-    ['college-detail'],
+    ['college-detail-with-actual-reviews-v1'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 

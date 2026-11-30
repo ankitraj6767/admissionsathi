@@ -84,7 +84,7 @@ export const getApprovedReviewSummary = cached(
             })),
         };
     },
-    ['review-summary'],
+    ['review-summary-without-demo-v1'],
     { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.medium },
 );
 
@@ -115,7 +115,7 @@ export const buildReviewFilterGroups = cached(
             },
         ];
     },
-    ['review-filter-groups'],
+    ['review-filter-groups-without-demo-v1'],
     { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 
@@ -125,7 +125,7 @@ export const getReviewedCollegeName = cached(
         const colleges = await listReviewedColleges(100);
         return colleges.find((college) => college.slug === slug)?.name ?? null;
     },
-    ['reviewed-college-name'],
+    ['reviewed-college-name-without-demo-v1'],
     { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 

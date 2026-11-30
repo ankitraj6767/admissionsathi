@@ -17,10 +17,11 @@ import { getCollegesBySlugs, listFeaturedColleges } from '@/db/repositories/coll
 import { getCounsellorBySlug, listCounsellors } from '@/db/repositories/counsellor.repository';
 import { listCourseCategories, listCourses } from '@/db/repositories/course.repository';
 import { isHomeCalendarRowEligible, selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
+import { selectHomeScholarships } from '@/config/home-scholarships';
 import { listUpcomingExamDates } from '@/db/repositories/exam.repository';
 import {
     getScholarshipBySlug,
-    listFeaturedScholarshipRows,
+    listHomeFeaturedScholarshipRows,
 } from '@/db/repositories/finance.repository';
 import { listCities, listStates } from '@/db/repositories/geo.repository';
 import { listPredictors } from '@/db/repositories/predictor.repository';
@@ -177,16 +178,18 @@ const loadHomeScholarships = cached(
     async (args: ScholarshipArgs): Promise<ScholarshipDoc[]> => {
         if (args.slugs?.length) {
             const rows = await Promise.all(args.slugs.map((slug) => getScholarshipBySlug(slug).catch(() => null)));
-            return rows.filter((row): row is ScholarshipDoc => Boolean(row)).slice(0, args.limit);
+            return selectHomeScholarships(rows, args.limit, new Date());
         }
-        return listFeaturedScholarshipRows(args.limit).catch(() => []);
+        return listHomeFeaturedScholarshipRows(args.limit, new Date()).catch(() => []);
     },
     ['home-scholarships'],
     { tags: [CACHE_TAGS.scholarships], revalidate: CACHE_TTL.long },
 );
 
 export async function getHomeScholarships(args: ScholarshipArgs): Promise<ScholarshipDoc[]> {
-    return withDates(await loadHomeScholarships(args), ['applicationStart', 'applicationDeadline']);
+    // A warm cache can cross midnight IST; discard yesterday's rows without an extra read.
+    const rows = selectHomeScholarships(await loadHomeScholarships(args), args.limit, new Date());
+    return withDates(rows, ['applicationStart', 'applicationDeadline']);
 }
 
 interface ReviewArgs {
@@ -218,7 +221,7 @@ const loadHomeReviews = cached(
             },
         };
     },
-    ['home-reviews'],
+    ['home-reviews-without-demo-v1'],
     { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.medium },
 );
 

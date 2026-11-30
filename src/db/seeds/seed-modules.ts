@@ -1,3 +1,4 @@
+import { DEMO_REVIEW_TEMPLATES } from '@/config/demo-reviews';
 /* eslint-disable no-console */
 import { Types } from 'mongoose';
 import { hashString, readingTimeMinutes, slugify, stripHtml } from '@/lib/utils';
@@ -930,38 +931,14 @@ export async function seedContent(
         .lean()
         .exec();
 
-    const reviewTemplates = [
-        {
-            title: 'Strong faculty support and active placement cell',
-            text: 'The teaching staff is approachable and the placement cell starts preparation from the pre-final year. Labs are well maintained and the library subscription list is genuinely useful for projects.',
-            pros: 'Faculty support, placement preparation, lab infrastructure',
-            cons: 'Hostel mess menu could be more varied',
-            rating: 4.5,
-        },
-        {
-            title: 'Good academics, campus life could improve',
-            text: 'Academics are rigorous and the curriculum is updated regularly. Clubs exist but need more student-led initiative. Overall a solid choice for the fee you pay.',
-            pros: 'Updated curriculum, transparent evaluation',
-            cons: 'Limited club activity, crowded canteen at peak hours',
-            rating: 4.0,
-        },
-        {
-            title: 'Value for money for a private institute',
-            text: 'Fees are reasonable compared to peers in the city and the placement percentage is consistent. Faculty availability during project work is the biggest positive.',
-            pros: 'Reasonable fee, consistent placements',
-            cons: 'Sports facilities are basic',
-            rating: 4.2,
-        },
-    ];
-
     const reviewRows: Record<string, unknown>[] = [];
     colleges.forEach((college, collegeIndex) => {
-        reviewTemplates.forEach((template, index) => {
+        DEMO_REVIEW_TEMPLATES.forEach((template, index) => {
             reviewRows.push({
                 college: college._id,
                 collegeName: college.name,
                 collegeSlug: college.slug,
-                authorName: ['Rohit S.', 'Anjali M.', 'Faizan K.'][index],
+                authorName: template.authorName,
                 isAnonymous: index === 2,
                 title: template.title,
                 reviewText: template.text,
@@ -977,7 +954,7 @@ export async function seedContent(
                     valueForMoney: Math.min(5, template.rating),
                 },
                 helpfulCount: 3 + ((collegeIndex + index) % 12),
-                verificationStatus: 'email_verified',
+                verificationStatus: 'unverified',
                 moderationStatus: index === 2 ? 'pending' : 'approved',
                 isFeatured: collegeIndex < 2 && index === 0,
                 createdBy: adminId,

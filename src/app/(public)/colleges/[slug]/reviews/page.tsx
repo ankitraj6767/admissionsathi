@@ -3,7 +3,7 @@ import { SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState, RatingStars } from '@/components/ui/primitives';
 import { ReviewForm } from '@/components/colleges/review-form';
 import { Pagination } from '@/components/shared/pagination';
-import { getCollegeBySlug } from '@/db/repositories/college.repository';
+import { getCollegeDetail } from '@/services/college.service';
 import { listCollegeReviews } from '@/db/repositories/content.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { formatDate } from '@/lib/utils';
@@ -17,8 +17,9 @@ export default async function CollegeReviewsPage({
     searchParams: Promise<{ page?: string; sort?: string }>;
 }) {
     const [{ slug }, query] = await Promise.all([params, searchParams]);
-    const college = await getCollegeBySlug(slug);
-    if (!college) notFound();
+    const detail = await getCollegeDetail(slug);
+    if (!detail || 'redirectTo' in detail) notFound();
+    const { college } = detail;
 
     const reviews = toPlain(
         await listCollegeReviews(String(college._id), {
@@ -34,9 +35,9 @@ export default async function CollegeReviewsPage({
                 <SectionCard
                     title="Student reviews"
                     icon="Star"
-                    description={`${college.rating?.count ?? 0} approved reviews`}
+                    description={`${reviews.total} approved reviews`}
                 >
-                    <div className="mb-4 grid gap-3 rounded-[12px] border border-line bg-muted/40 p-3 sm:grid-cols-[auto_1fr]">
+                    {(college.rating?.count ?? 0) > 0 && <div className="mb-4 grid gap-3 rounded-[12px] border border-line bg-muted/40 p-3 sm:grid-cols-[auto_1fr]">
                         <div className="text-center sm:pr-4">
                             <p className="text-[30px] font-extrabold leading-none text-navy-800">
                                 {(college.rating?.overall ?? 0).toFixed(1)}
@@ -63,7 +64,7 @@ export default async function CollegeReviewsPage({
                                 );
                             })}
                         </dl>
-                    </div>
+                    </div>}
 
                     {reviews.items.length === 0 ? (
                         <EmptyState

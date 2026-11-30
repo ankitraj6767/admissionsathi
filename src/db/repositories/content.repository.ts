@@ -1,6 +1,7 @@
 import 'server-only';
 import { Types, type FilterQuery } from 'mongoose';
 import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
+import { demoReviewExclusions } from '@/config/demo-reviews';
 import { NEWS_SEED_FINGERPRINTS } from '@/config/demo-news';
 import {
     Article,
@@ -396,12 +397,21 @@ export async function searchFaqPassages(
 
 /* --------------------------------- reviews ------------------------------- */
 
+/** One predicate for public rows, pagination counts and rating calculations. */
+function publicApprovedReviewFilter(): FilterQuery<ReviewDoc> {
+    return {
+        moderationStatus: 'approved',
+        isDeleted: { $ne: true },
+        $nor: demoReviewExclusions(),
+    };
+}
+
 export async function listCollegeReviews(
     collegeId: string,
     args: { page?: number; pageSize?: number; sort?: string } = {},
 ): Promise<Paginated<ReviewDoc>> {
     return paginate<ReviewDoc>(Review, {
-        filter: { college: collegeId, moderationStatus: 'approved' },
+        filter: { ...publicApprovedReviewFilter(), college: collegeId },
         page: args.page,
         pageSize: args.pageSize ?? 10,
         sort:
@@ -417,7 +427,7 @@ export async function listCollegeReviews(
 export async function listRecentApprovedReviews(limit = 6): Promise<ReviewDoc[]> {
     return findLean<ReviewDoc>(
         Review,
-        { moderationStatus: 'approved' },
+        publicApprovedReviewFilter(),
         { sort: { createdAt: -1 }, limit, projection: { email: 0, ipHash: 0 } },
     );
 }
@@ -457,7 +467,7 @@ export interface ApprovedReviewFilters {
 export async function listApprovedReviews(
     filters: ApprovedReviewFilters = {},
 ): Promise<Paginated<ReviewDoc>> {
-    const filter: FilterQuery<ReviewDoc> = { moderationStatus: 'approved' };
+    const filter = publicApprovedReviewFilter();
     if (filters.collegeSlug) filter.collegeSlug = filters.collegeSlug;
     if (filters.minRating) filter['ratings.overall'] = { $gte: filters.minRating };
 
@@ -484,7 +494,7 @@ export interface ApprovedReviewAggregate {
 /** Totals, mean rating and 1–5 star distribution over all approved reviews. */
 export async function aggregateApprovedReviews(): Promise<ApprovedReviewAggregate> {
     const rows = await aggregateLean<{ _id: number; count: number; sum: number }>(Review, [
-        { $match: { moderationStatus: 'approved', isDeleted: { $ne: true } } },
+        { $match: publicApprovedReviewFilter() },
         {
             $group: {
                 _id: { $round: ['$ratings.overall', 0] },
@@ -563,7 +573,7 @@ export async function updateReviewModeration(
 export async function incrementReviewHelpful(id: string): Promise<void> {
     await connectToDatabase();
     await Review.updateOne(
-        { _id: id, moderationStatus: 'approved' },
+        { ...publicApprovedReviewFilter(), _id: id },
         { $inc: { helpfulCount: 1 } },
     ).exec();
 }
@@ -589,7 +599,7 @@ export async function aggregateCollegeRating(
     await connectToDatabase();
 
     const rows = await Review.aggregate<{ _id: null } & CollegeRatingStats>([
-        { $match: { college: new Types.ObjectId(collegeId), moderationStatus: 'approved' } },
+        { $match: { ...publicApprovedReviewFilter(), college: new Types.ObjectId(collegeId) } },
         {
             $group: {
                 _id: null,
@@ -604,7 +614,10 @@ export async function aggregateCollegeRating(
         },
     ]).exec();
 
-    return rows[0] ?? null;
+    const row = rows[0];
+    if (!row) return null;
+    const { _id, ...rating } = row;
+    return rating;
 }
 
 /** Colleges that actually have approved reviews — used for the hub filter. */
@@ -612,7 +625,7 @@ export async function listReviewedColleges(
     limit = 40,
 ): Promise<{ slug: string; name: string; count: number }[]> {
     const rows = await aggregateLean<{ _id: string; name: string; count: number }>(Review, [
-        { $match: { moderationStatus: 'approved', isDeleted: { $ne: true } } },
+        { $match: publicApprovedReviewFilter() },
         { $group: { _id: '$collegeSlug', name: { $first: '$collegeName' }, count: { $sum: 1 } } },
         { $sort: { count: -1, name: 1 } },
         { $limit: Math.min(limit, 100) },

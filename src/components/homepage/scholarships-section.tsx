@@ -1,27 +1,12 @@
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
+import { homeScholarshipDaysLeft } from '@/config/home-scholarships';
 import Link from 'next/link';
 import { Award, CalendarClock } from 'lucide-react';
 import { Badge, Card, SectionHeader } from '@/components/ui/primitives';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import type { ScholarshipDoc } from '@/db/models/finance.model';
 
-/** Days remaining before a deadline, or null when it is missing or past. */
-function daysLeft(value?: Date | string | null): number | null {
-    if (!value) return null;
-    const target = typeof value === 'string' ? new Date(value) : value;
-    if (Number.isNaN(target.getTime())) return null;
-
-    const diff = Math.ceil((target.getTime() - Date.now()) / 86_400_000);
-    return diff >= 0 ? diff : null;
-}
-
-/**
- * Scholarship spotlight.
- *
- * Twenty scholarships were seeded and none of them appeared on the homepage, even
- * though "can I afford this" is the question that follows every shortlist. The
- * deadline leads each card because that is the part that expires.
- */
+/** Scholarship deadlines and the time remaining are presented in calendar days in India. */
 export function ScholarshipsSection({
     heading,
     description,
@@ -36,6 +21,7 @@ export function ScholarshipsSection({
     scholarships: ScholarshipDoc[];
 }) {
     if (scholarships.length === 0) return null;
+    const now = new Date();
 
     return (
         <Card as="section" aria-labelledby="scholarships-heading">
@@ -50,7 +36,10 @@ export function ScholarshipsSection({
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {scholarships.map((scholarship) => {
                     const verified = verifiedAicteDemoScholarship(scholarship);
-                    const remaining = verified ? null : daysLeft(scholarship.applicationDeadline);
+                    const remaining = homeScholarshipDaysLeft(
+                        verified ? AICTE_2026_NSP.studentDeadlineDate : scholarship.applicationDeadline,
+                        now,
+                    );
                     const closingSoon = remaining !== null && remaining <= 21;
 
                     return (

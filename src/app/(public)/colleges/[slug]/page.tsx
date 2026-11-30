@@ -179,7 +179,7 @@ export default async function CollegeOverviewPage({
                     id="reviews"
                     title="Student reviews"
                     icon="Star"
-                    description={`${college.rating?.count ?? 0} verified reviews`}
+                    description={`${reviews.total} approved reviews`}
                     actions={
                         <Link href={`/colleges/${college.slug}/reviews`} className="link-more">
                             All reviews →
