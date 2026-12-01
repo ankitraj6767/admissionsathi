@@ -8,6 +8,7 @@ type Schedule = {
     registrationNotice: string;
     admitCardNotice: string;
     examNotice?: string;
+    testCityNotice?: string;
 };
 
 const admitCardCloses = { iso: '2026-12-06T13:30:00+05:30', label: '6 Dec 2026, 1:30 PM IST' };
@@ -29,11 +30,22 @@ const schedules = {
         exam: { iso: '2026-12-13T14:00:00+05:30', label: '13 Dec 2026, 2–4 PM IST' },
         registrationNotice: 'https://nationallawuniversitydelhi.in/notification/AILET_2027_Extension.pdf',
         admitCardNotice: 'https://nationallawuniversitydelhi.in/notification/AILET_2027_Admit_Card_Notification.pdf',
+        testCityNotice: 'https://nationallawuniversitydelhi.in/notification/20261112012500.pdf',
     },
 } satisfies Record<'clat' | 'ailet', Schedule>;
 
 export function law2027Schedule(slug: string, year: number): Schedule | null {
     return year === 2027 && (slug === 'clat' || slug === 'ailet') ? schedules[slug] : null;
+}
+
+function Ailet2027TestCityNotice({ href }: { href: string }) {
+    return (
+        <p className="mt-2 text-sm text-ink-soft">
+            <strong>AILET 2027 test-city change:</strong> Cuttack, Odisha, replaces Bhubaneswar.
+            Follow the venue address and reporting time printed on your admit card.
+            {' '}<a className="link-more font-semibold" href={href}>Official NLU Delhi test-city notice</a>
+        </p>
+    );
 }
 
 export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
@@ -54,6 +66,7 @@ export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
                 ))}
             </dl>
             <p className="mt-2 text-sm text-ink-soft">Registered candidates can download their admit card from their account on the official portal. Check your admit card and the latest official notices for your reporting time.</p>
+            {schedule.testCityNotice ? <Ailet2027TestCityNotice href={schedule.testCityNotice} /> : null}
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
                 <li><a className="link-more" href={schedule.portal}>Official exam portal</a></li>
                 <li><a className="link-more" href={schedule.registrationNotice}>Application extension notice</a></li>
@@ -65,25 +78,13 @@ export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
 }
 
 export function Law2027AdmitCard({ schedule, isAilet }: { schedule: Schedule; isAilet: boolean }) {
-    if (!isAilet) {
-        return (
-            <SectionCard title="CLAT 2027 admit card" icon="FileText">
-                <p className="text-sm text-ink-soft">
-                    Sign in to your CLAT candidate account to download the admit card when available.
-                    Check the Consortium website for the current release notice and candidate instructions.
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-                    <li><a className="link-more" href={schedule.portal}>Official CLAT candidate portal</a></li>
-                    <li><a className="link-more" href="https://clat2027.consortiumofnlus.ac.in/clat-2027/ug-instructions.html">Official CLAT UG instructions</a></li>
-                </ul>
-            </SectionCard>
-        );
-    }
-
+    const name = isAilet ? 'AILET' : 'CLAT';
     return (
-        <SectionCard title="AILET 2027 admit card" icon="FileText">
+        <SectionCard title={`${name} 2027 admit card`} icon="FileText">
             <p className="text-sm text-ink-soft">
-                Sign in to your AILET application account and select Download Admit Card.
+                {isAilet
+                    ? 'Sign in to your AILET application account and select Download Admit Card.'
+                    : 'Registered UG and PG candidates: sign in to your CLAT 2027 account and select Download Admit Card.'}
             </p>
             <dl className="mt-2 divide-y divide-line text-sm">
                 <div className="grid gap-1 py-2 sm:grid-cols-2">
@@ -99,9 +100,15 @@ export function Law2027AdmitCard({ schedule, isAilet }: { schedule: Schedule; is
                     <dd className="text-ink-soft"><time dateTime={schedule.exam.iso}>{schedule.exam.label}</time></dd>
                 </div>
             </dl>
+            {isAilet && schedule.testCityNotice ? <Ailet2027TestCityNotice href={schedule.testCityNotice} /> : null}
+            {!isAilet ? <p className="mt-2 text-sm text-ink-soft">Use the venue and reporting time on your admit card; the download deadline is not your reporting time.</p> : null}
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-                <li><a className="link-more" href={schedule.portal}>Official AILET candidate portal</a></li>
-                <li><a className="link-more" href={schedule.admitCardNotice}>Official AILET admit-card notice</a></li>
+                <li><a className="link-more" href={schedule.portal}>Official {name} candidate portal</a></li>
+                <li><a className="link-more" href={schedule.admitCardNotice}>Official {name} admit-card notice</a></li>
+                {!isAilet ? <>
+                    <li><a className="link-more" href="https://clat2027.consortiumofnlus.ac.in/clat-2027/ug-instructions.html">Official CLAT UG instructions</a></li>
+                    <li><a className="link-more" href="https://clat2027.consortiumofnlus.ac.in/clat-2027/pg-instructions.html">Official CLAT PG instructions</a></li>
+                </> : null}
             </ul>
         </SectionCard>
     );

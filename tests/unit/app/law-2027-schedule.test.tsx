@@ -35,6 +35,8 @@ function mockDetail(slug: string, year: number) {
 }
 const overview = (slug: string) => ExamDetailPage({ params: Promise.resolve({ slug }) });
 const dates = (slug: string) => ExamSectionPage({ params: Promise.resolve({ slug, section: 'dates' }) });
+const admitCard = (slug: string) => ExamSectionPage({ params: Promise.resolve({ slug, section: 'admit-card' }) });
+const ailetCityNotice = 'https://nationallawuniversitydelhi.in/notification/20261112012500.pdf';
 const searchParams = Promise.resolve({});
 const directory = () => ExamsPage({ searchParams });
 const lawCategory = () => ExamsByCategoryPage({ params: Promise.resolve({ slug: 'law' }), searchParams });
@@ -56,10 +58,45 @@ describe('verified 2027 law exam dates', () => {
         }
     });
 
+    it('shows the AILET replacement city with the official notice and individual reporting instructions', async () => {
+        mockDetail('ailet', 2027);
+        for (const load of [overview, dates, admitCard]) {
+            const html = renderToStaticMarkup(await load('ailet'));
+            expect(html).toContain('Cuttack, Odisha, replaces Bhubaneswar.');
+            expect(html).toContain('venue address and reporting time printed on your admit card');
+            expect(html).toContain(`href="${ailetCityNotice}"`);
+        }
+        const html = renderToStaticMarkup(await admitCard('ailet'));
+        expect(html).toContain('Download Admit Card');
+        expect(html).toContain('2026-11-24T11:00:00+05:30');
+        expect(html).toContain('2026-12-06T13:30:00+05:30');
+        expect(html).toContain('2026-12-13T14:00:00+05:30');
+        expect(html).not.toMatch(/clat-2027\/pg-instructions|download deadline is not your reporting time/);
+    });
+
+    it('shows CLAT UG and PG download steps, the official download window and the standard sitting', async () => {
+        mockDetail('clat', 2027);
+        const html = renderToStaticMarkup(await admitCard('clat'));
+        expect(html).toContain('Registered UG and PG candidates');
+        expect(html).toContain('Download Admit Card');
+        expect(html).toContain('2026-11-21T10:00:00+05:30');
+        expect(html).toContain('2026-12-06T13:30:00+05:30');
+        expect(html).toContain('2026-12-06T14:00:00+05:30');
+        expect(html).toContain('6 Dec 2026, 2–4 PM IST');
+        expect(html).toContain('https://consortiumofnlus.ac.in/clat-2027/');
+        expect(html).toContain('Attachment_c257b3f8ebd4418cb494aac198f3ef42_54157.pdf');
+        expect(html).toContain('href="https://clat2027.consortiumofnlus.ac.in/clat-2027/ug-instructions.html"');
+        expect(html).toContain('href="https://clat2027.consortiumofnlus.ac.in/clat-2027/pg-instructions.html"');
+        expect(html).toContain('Use the venue and reporting time on your admit card; the download deadline is not your reporting time.');
+        expect(html).not.toMatch(/when available|Cuttack|20261112012500/);
+        expect(renderToStaticMarkup(await dates('clat'))).not.toMatch(/Cuttack|20261112012500/);
+    });
+
     it.each([['clat', 2028], ['ailet', 2026], ['another-exam', 2027]] as const)('preserves fallback for %s %s', async (slug, year) => {
         mockDetail(slug, year);
         expect(renderToStaticMarkup(await overview(slug))).toContain('https://example.org');
         expect(renderToStaticMarkup(await dates(slug))).toContain('Unverified demonstration exam date');
+        expect(renderToStaticMarkup(await admitCard(slug))).not.toMatch(/20261112012500|54157\.pdf|Cuttack/);
     });
 
     it.each([directory, lawCategory])('renders shared exact dates on directory cards without changing other exams', async (load) => {
