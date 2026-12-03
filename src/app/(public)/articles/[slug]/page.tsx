@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -16,13 +17,16 @@ import {
     buildFaqJsonLd,
 } from '@/lib/seo/json-ld';
 
+// Metadata and the page share one published-article read for this render.
+const readArticle = cache(getArticleBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const article = await getArticleBySlug(slug);
+    const article = await readArticle(slug);
     if (!article) return buildMetadata({ title: 'Article not found', path: `/articles/${slug}`, noIndex: true });
 
     return buildMetadata({
@@ -40,7 +44,7 @@ export async function generateMetadata({
 
 export default async function ArticleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
-    const article = await getArticleBySlug(slug);
+    const article = await readArticle(slug);
     if (!article) notFound();
 
     const related = toPlain(await listRelatedArticles(article, 4));
