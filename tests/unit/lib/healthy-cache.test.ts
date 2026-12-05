@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Model } from 'mongoose';
+import { formatWithOptions } from 'node:util';
 
 const { entries } = vi.hoisted(() => ({ entries: new Map<string, unknown>() }));
 vi.mock('next/cache', () => ({
@@ -34,6 +35,17 @@ function queryModel(exec: ReturnType<typeof vi.fn>) {
 beforeEach(() => entries.clear());
 
 describe('cache health across MongoDB outages', () => {
+    it('does not include a graceful fallback in a logged refresh error', () => {
+        const fallback = { rows: [{ slug: 'fixture-record-not-for-logs' }] };
+        const error = new UncacheableRead(fallback);
+        const rendered = formatWithOptions({ showHidden: true, getters: true }, '%O', error);
+
+        expect(error.getFallback()).toBe(fallback);
+        expect(rendered).toContain('Database read failed');
+        expect(rendered).not.toContain('fixture-record-not-for-logs');
+        expect(JSON.stringify(error)).not.toContain('fixture-record-not-for-logs');
+    });
+
     it('does not cache a swallowed query timeout, even after mapping it to defaults', async () => {
         const exec = vi.fn().mockRejectedValueOnce(new Error('pool checkout timed out'))
             .mockResolvedValue([{ slug: 'recovered' }]);

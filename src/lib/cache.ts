@@ -131,10 +131,11 @@ export function cached<TArgs extends unknown[], TResult>(
             markReadFailure();
             // A failed lookup is not evidence that a detail page does not exist.
             // Let the retryable error boundary handle it instead of returning 404.
-            if (error.fallback === null) throw error;
+            const fallback = error.getFallback();
+            if (fallback === null) throw error;
             // Next retains an existing good value when revalidation rejects. On a
             // cold miss, keep the page usable without persisting its empty fallback.
-            return error.fallback as TResult;
+            return fallback as TResult;
         }
     };
 }

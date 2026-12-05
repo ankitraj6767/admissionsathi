@@ -19,9 +19,18 @@ export function markReadFailure(): void {
 
 /** Carries the request's graceful fallback out of a rejected cache fill. */
 export class UncacheableRead<T> extends Error {
-    constructor(public readonly fallback: T) {
+    // Next logs rejected background refreshes. Keep the fallback out of error
+    // inspection so a cache miss does not format or log the underlying records.
+    readonly #fallback: T;
+
+    constructor(fallback: T) {
         super('Database read failed; this fallback must not be cached.');
         this.name = 'UncacheableRead';
+        this.#fallback = fallback;
+    }
+
+    getFallback(): T {
+        return this.#fallback;
     }
 }
 
