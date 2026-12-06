@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { incrementViewCount, recordAnalyticsEvent } from '@/services/analytics.service';
 import { getCurrentActor } from '@/lib/auth/session';
-import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { contentViewEntity, isNavigationPair } from '@/lib/analytics/events';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -20,25 +20,41 @@ const payloadSchema = z.object({
     properties: z.record(z.string(), z.unknown()).optional(),
 });
 
+const navigationSchema = z.object({ navigation: z.tuple([z.unknown(), z.unknown()]) });
+
+/** Accept legacy singles and at most one same-page navigation pair. */
+function parseEvents(json: unknown): z.infer<typeof payloadSchema>[] {
+    const single = payloadSchema.safeParse(json);
+    if (single.success) return [single.data];
+
+    const navigation = navigationSchema.safeParse(json);
+    if (!navigation.success) return [];
+    const [left, right] = navigation.data.navigation;
+    const first = payloadSchema.safeParse(left);
+    const second = payloadSchema.safeParse(right);
+    if (!first.success || !second.success || !isNavigationPair(first.data, second.data)) return [];
+    return [first.data, second.data];
+}
+
+async function recordView(event: z.infer<typeof payloadSchema>, userId: string | undefined) {
+    await recordAnalyticsEvent({ ...event, userId });
+
+    const viewEntity = contentViewEntity(event.name);
+    if (viewEntity && event.entityType === viewEntity && event.entityId) {
+        await incrementViewCount(viewEntity, event.entityId);
+    }
+}
+
 /** First-party analytics collector. Fire-and-forget: always answers 204. */
 export async function POST(request: NextRequest) {
     try {
-        const json = await request.json();
-        const parsed = payloadSchema.safeParse(json);
-        if (!parsed.success) return new NextResponse(null, { status: 204 });
+        const events = parseEvents(await request.json());
+        if (!events.length) return new NextResponse(null, { status: 204 });
 
         const actor = await getCurrentActor().catch(() => null);
-        await recordAnalyticsEvent({ ...parsed.data, userId: actor?.id });
-
-        const viewEntity =
-            parsed.data.name === ANALYTICS_EVENTS.collegeView ? 'college'
-                : parsed.data.name === ANALYTICS_EVENTS.courseView ? 'course'
-                    : parsed.data.name === ANALYTICS_EVENTS.examView ? 'exam'
-                        : parsed.data.name === ANALYTICS_EVENTS.articleView ? 'article'
-                            : null;
-
-        if (viewEntity && parsed.data.entityType === viewEntity && parsed.data.entityId) {
-            await incrementViewCount(viewEntity, parsed.data.entityId);
+        for (const event of events) {
+            // A failure processing one event must not drop the other one.
+            await recordView(event, actor?.id).catch(() => undefined);
         }
     } catch {
         /* never surface analytics failures to the client */

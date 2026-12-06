@@ -34,3 +34,30 @@ export interface AnalyticsPayload {
     entitySlug?: string;
     properties?: Record<string, string | number | boolean | null | undefined>;
 }
+
+export function contentViewEntity(name: string): 'college' | 'course' | 'exam' | 'article' | null {
+    switch (name) {
+        case ANALYTICS_EVENTS.collegeView: return 'college';
+        case ANALYTICS_EVENTS.courseView: return 'course';
+        case ANALYTICS_EVENTS.examView: return 'exam';
+        case ANALYTICS_EVENTS.articleView: return 'article';
+        default: return null;
+    }
+}
+
+/** Only combine one page event and one counted content view for the same path. */
+type NavigationEvent = Pick<AnalyticsPayload, 'name' | 'path' | 'entityType' | 'entityId'>;
+
+export function isNavigationPair(first: NavigationEvent, second: NavigationEvent): boolean {
+    const page = first.name === ANALYTICS_EVENTS.pageView ? first : second;
+    const content = page === first ? second : first;
+    const entity = contentViewEntity(content.name);
+    return page.name === ANALYTICS_EVENTS.pageView &&
+        entity !== null &&
+        content.entityType === entity &&
+        Boolean(content.entityId) &&
+        typeof page.path === 'string' &&
+        typeof content.path === 'string' &&
+        page.path.startsWith('/') &&
+        page.path.split('?', 1)[0] === content.path;
+}
