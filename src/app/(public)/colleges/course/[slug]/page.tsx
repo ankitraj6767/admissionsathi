@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -12,13 +13,16 @@ import { listStates } from '@/db/repositories/geo.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
+// Share the public lookup between SEO metadata and the page for this request.
+const readCourseBySlug = cache(getCourseBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const course = await getCourseBySlug(slug);
+    const course = await readCourseBySlug(slug);
     if (!course) {
         return buildMetadata({ title: 'Course not found', path: `/colleges/course/${slug}`, noIndex: true });
     }
@@ -37,7 +41,7 @@ export default async function CollegesByCoursePage({
     searchParams: Promise<Record<string, string | undefined>>;
 }) {
     const [{ slug }, query] = await Promise.all([params, searchParams]);
-    const course = await getCourseBySlug(slug);
+    const course = await readCourseBySlug(slug);
     if (!course) notFound();
 
     const filters = await resolveCollegeFilters(query, { courseId: String(course._id) });

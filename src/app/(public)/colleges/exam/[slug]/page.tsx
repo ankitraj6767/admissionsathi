@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import { ManagementCollegeSource } from '@/components/exams/management-college-source';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
 import Link from 'next/link';
@@ -20,13 +21,16 @@ import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
+// Share the public lookup between SEO metadata and the page for this request.
+const readExamBySlug = cache(getExamBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const exam = await getExamBySlug(slug);
+    const exam = await readExamBySlug(slug);
     if (!exam) {
         return buildMetadata({ title: 'Exam not found', path: `/colleges/exam/${slug}`, noIndex: true });
     }
@@ -55,7 +59,7 @@ export default async function CollegesByExamPage({
     searchParams: Promise<Record<string, string | undefined>>;
 }) {
     const [{ slug }, query] = await Promise.all([params, searchParams]);
-    const exam = await getExamBySlug(slug);
+    const exam = await readExamBySlug(slug);
     if (!exam) notFound();
 
     const lawColleges = law2027CollegeExam(exam.slug, exam.examYear);

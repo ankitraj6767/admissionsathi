@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -11,13 +12,16 @@ import { resolveCollegeFilters, searchColleges } from '@/services/college.servic
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
+// Share the public lookup between SEO metadata and the page for this request.
+const readStateBySlug = cache(getStateBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const state = await getStateBySlug(slug);
+    const state = await readStateBySlug(slug);
     if (!state) {
         return buildMetadata({ title: 'State not found', path: `/colleges/state/${slug}`, noIndex: true });
     }
@@ -38,7 +42,7 @@ export default async function CollegesByStatePage({
     searchParams: Promise<Record<string, string | undefined>>;
 }) {
     const [{ slug }, query] = await Promise.all([params, searchParams]);
-    const state = await getStateBySlug(slug);
+    const state = await readStateBySlug(slug);
     if (!state) notFound();
 
     const filters = await resolveCollegeFilters(query, { stateId: String(state._id) });

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -11,13 +12,16 @@ import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
+// Share the public lookup between SEO metadata and the page for this request.
+const readNewsBySlug = cache(getNewsBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const post = await getNewsBySlug(slug);
+    const post = await readNewsBySlug(slug);
     if (!post) return buildMetadata({ title: 'Update not found', path: `/news/${slug}`, noIndex: true });
     return buildMetadata({
         title: post.seo?.title ?? post.title,
@@ -30,7 +34,7 @@ export async function generateMetadata({
 
 export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
-    const post = await getNewsBySlug(slug);
+    const post = await readNewsBySlug(slug);
     if (!post) notFound();
 
     const others = toPlain(await listTrendingUpdates({ limit: 8 }));

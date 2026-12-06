@@ -1,5 +1,6 @@
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -12,13 +13,16 @@ import { formatCompactINR, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
+// Share the public lookup between SEO metadata and the page for this request.
+const readCourseBySlug = cache(getCourseBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const course = await getCourseBySlug(slug);
+    const course = await readCourseBySlug(slug);
     if (!course) {
         return buildMetadata({ title: 'Course not found', path: `/scholarships/course/${slug}`, noIndex: true });
     }
@@ -37,7 +41,7 @@ export default async function ScholarshipsByCoursePage({
     searchParams: Promise<ScholarshipSearchParams>;
 }) {
     const [{ slug }, query] = await Promise.all([params, searchParams]);
-    const course = await getCourseBySlug(slug);
+    const course = await readCourseBySlug(slug);
     if (!course) notFound();
 
     const result = await searchScholarships({ ...query, course: course.slug });

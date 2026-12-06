@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { cache } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -12,13 +13,16 @@ import { listCourseCategories } from '@/db/repositories/course.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
+// Share the public lookup between SEO metadata and the page for this request.
+const readCityBySlug = cache(getCityBySlug);
+
 export async function generateMetadata({
     params,
 }: {
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const city = await getCityBySlug(slug);
+    const city = await readCityBySlug(slug);
     if (!city) {
         return buildMetadata({ title: 'City not found', path: `/colleges/city/${slug}`, noIndex: true });
     }
@@ -39,7 +43,7 @@ export default async function CollegesByCityPage({
     searchParams: Promise<Record<string, string | undefined>>;
 }) {
     const [{ slug }, query] = await Promise.all([params, searchParams]);
-    const city = await getCityBySlug(slug);
+    const city = await readCityBySlug(slug);
     if (!city) notFound();
 
     const filters = await resolveCollegeFilters(query, { cityId: String(city._id) });
