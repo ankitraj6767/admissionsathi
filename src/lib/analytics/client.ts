@@ -1,6 +1,6 @@
 'use client';
 
-import type { AnalyticsPayload } from './events';
+import { ANALYTICS_EVENTS, isNavigationPair, type AnalyticsPayload } from './events';
 
 /**
  * Client-side analytics adapter.
@@ -52,36 +52,87 @@ function deviceType(): 'mobile' | 'tablet' | 'desktop' {
     return 'desktop';
 }
 
-/** First-party adapter: posts to our own Route Handler (no third-party cookies). */
-const firstParty: AnalyticsAdapter = {
-    id: 'first-party',
-    isReady: () => true,
-    track(payload) {
-        const body = JSON.stringify({
-            ...payload,
-            path: payload.path ?? window.location.pathname,
-            anonymousId: getAnonymousId(),
-            sessionId: getSessionId(),
-            device: deviceType(),
-            referrer: document.referrer || undefined,
-        });
+function enrich(payload: AnalyticsPayload) {
+    return {
+        ...payload,
+        path: payload.path ?? window.location.pathname,
+        anonymousId: getAnonymousId(),
+        sessionId: getSessionId(),
+        device: deviceType(),
+        referrer: document.referrer || undefined,
+    };
+}
 
-        const accepted = navigator.sendBeacon?.(
-            '/api/analytics/collect',
-            new Blob([body], { type: 'application/json' }),
-        );
-        if (accepted) {
-            return;
+type FirstPartyEvent = ReturnType<typeof enrich>;
+
+function sendFirstParty(data: FirstPartyEvent | { navigation: [FirstPartyEvent, FirstPartyEvent] }) {
+    try {
+        const body = JSON.stringify(data);
+        let accepted = false;
+        try {
+            accepted = navigator.sendBeacon?.(
+                '/api/analytics/collect',
+                new Blob([body], { type: 'application/json' }),
+            ) ?? false;
+        } catch {
+            // A denied beacon can still use the ordinary keepalive transport.
         }
+        if (accepted) return;
         void fetch('/api/analytics/collect', {
             method: 'POST',
             body,
             headers: { 'Content-Type': 'application/json' },
             keepalive: true,
         }).catch(() => undefined);
+    } catch {
+        /* analytics must never break the UI, including when flushing asynchronously */
+    }
+}
+
+let pendingNavigation: FirstPartyEvent | null = null;
+let flushQueued = false;
+
+function acceptedNavigationFields(event: FirstPartyEvent): boolean {
+    return event.path.length <= 400 &&
+        (event.entityId?.length ?? 0) <= 40 &&
+        (event.entitySlug?.length ?? 0) <= 160 &&
+        (event.referrer?.length ?? 0) <= 400 &&
+        event.anonymousId.length <= 80 &&
+        event.sessionId.length <= 80;
+}
+
+/** Join same-turn navigation effects without holding interaction events or adding a timer. */
+function trackNavigation(payload: AnalyticsPayload) {
+    const event = enrich(payload);
+    const pending = pendingNavigation;
+    if (pending && isNavigationPair(pending, event) &&
+        acceptedNavigationFields(pending) && acceptedNavigationFields(event)) {
+        pendingNavigation = null;
+        sendFirstParty({ navigation: [pending, event] });
+        return;
+    }
+    if (pending) sendFirstParty(pending);
+    pendingNavigation = event;
+    if (!flushQueued) {
+        flushQueued = true;
+        queueMicrotask(() => {
+            flushQueued = false;
+            const queued = pendingNavigation;
+            pendingNavigation = null;
+            if (queued) sendFirstParty(queued);
+        });
+    }
+}
+
+/** First-party adapter: posts to our own Route Handler (no third-party cookies). */
+const firstParty: AnalyticsAdapter = {
+    id: 'first-party',
+    isReady: () => true,
+    track(payload) {
+        sendFirstParty(enrich(payload));
     },
     pageView(path) {
-        this.track({ name: 'page_view', path });
+        trackNavigation({ name: ANALYTICS_EVENTS.pageView, path });
     },
 };
 
@@ -158,7 +209,7 @@ export function track(payload: AnalyticsPayload): void {
 export function trackContentView(payload: AnalyticsPayload): void {
     if (typeof window === 'undefined') return;
     try {
-        firstParty.track(payload);
+        trackNavigation(payload);
     } catch {
         /* storage or browser privacy settings must not break navigation */
     }
