@@ -22,8 +22,9 @@ attribute writes to individual routes.
 - The production build runs `scripts/verify-no-isr.mjs`. It rejects expiring
   or partial page output and any dynamic prerender fallback. Immutable build
   output, such as the sitemap index and robots.txt, is still allowed.
-- Full-page speculative hover prefetch is disabled to limit the shift in CPU
-  cost. Monitor Function invocations, active CPU and MongoDB latency after
+- Shared public navigation links do not speculatively fetch destinations on
+  viewport entry, hover, focus, or touch; activation still uses ordinary Next.js
+  navigation. Other links retain their own prefetch settings. Monitor Function invocations, active CPU and MongoDB latency after
   switching from ISR to request-time rendering.
 
 Vercel's already-metered usage cannot be reset by a code deployment. To verify
