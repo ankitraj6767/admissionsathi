@@ -123,6 +123,20 @@ describe('formatDate', () => {
         expect(formatDate('2025-03-15T06:00:00.000Z')).toBe('15 Mar 2025');
     });
 
+    it('formats distinct dates correctly across the IST day boundary', () => {
+        expect(formatDate('2026-12-12T18:29:59.999Z')).toBe('12 Dec 2026');
+        expect(formatDate(new Date('2026-12-12T18:30:00.000Z'))).toBe('13 Dec 2026');
+    });
+
+    it('keeps custom styles separate from the default and always formats in IST', () => {
+        const date = new Date('2026-12-12T18:30:00.000Z');
+        const options: Intl.DateTimeFormatOptions = { dateStyle: 'full', timeStyle: 'short', timeZone: 'UTC' };
+        const expected = new Intl.DateTimeFormat('en-IN', { ...options, timeZone: 'Asia/Kolkata' });
+        expect(formatDate(date, options)).toBe(expected.format(date));
+        expect(options.timeZone).toBe('UTC');
+        expect(formatDate(date)).toBe('13 Dec 2026');
+    });
+
     it('returns an em dash for empty or invalid dates', () => {
         expect(formatDate(null)).toBe('—');
         expect(formatDate(undefined)).toBe('—');

@@ -64,13 +64,26 @@ export function formatCompactCount(value: number, suffix = '+'): string {
     return `${value}${suffix}`;
 }
 
+// Date grids format many values with the same locale and options. Reuse the
+// formatter, not the output or user options, and leave request data uncached.
+let defaultDateFormatter: Intl.DateTimeFormat | undefined;
+
 export function formatDate(
     value?: Date | string | null,
-    options: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' },
+    options?: Intl.DateTimeFormatOptions,
 ): string {
     if (!value) return '—';
     const date = typeof value === 'string' ? new Date(value) : value;
     if (Number.isNaN(date.getTime())) return '—';
+    if (options === undefined) {
+        defaultDateFormatter ??= new Intl.DateTimeFormat('en-IN', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            timeZone: 'Asia/Kolkata',
+        });
+        return defaultDateFormatter.format(date);
+    }
     return new Intl.DateTimeFormat('en-IN', { ...options, timeZone: 'Asia/Kolkata' }).format(date);
 }
 
