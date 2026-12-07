@@ -35,10 +35,11 @@ function isoDate(value?: Date): string | undefined {
 
 /** `<sitemapindex>` pointing at every shard. */
 export function renderSitemapIndex(): string {
+    const base = absoluteUrl('');
     const entries = SITEMAP_SHARDS.map((shard) =>
         [
             '  <sitemap>',
-            `    <loc>${escapeXml(absoluteUrl(shardPath(shard)))}</loc>`,
+            `    <loc>${escapeXml(base + shardPath(shard).slice(1))}</loc>`,
             '  </sitemap>',
         ].join('\n'),
     );
@@ -54,8 +55,11 @@ export function renderSitemapIndex(): string {
 
 /** `<urlset>` for one shard. */
 export function renderUrlSet(entries: SitemapEntry[]): string {
+    // All entries share the canonical origin. Resolve it once per document,
+    // not once for every URL in a shard, and keep it fresh across requests.
+    const base = absoluteUrl('');
     const urls = entries.map((entry) => {
-        const lines = [`    <loc>${escapeXml(absoluteUrl(entry.url))}</loc>`];
+        const lines = [`    <loc>${escapeXml(base + entry.url.replace(/^\//, ''))}</loc>`];
 
         const lastmod = isoDate(entry.lastModified);
         if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
