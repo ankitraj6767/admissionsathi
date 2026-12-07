@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { incrementViewCount, recordAnalyticsEvent } from '@/services/analytics.service';
-import { getCurrentActor } from '@/lib/auth/session';
 import { contentViewEntity, isNavigationPair } from '@/lib/analytics/events';
 
 export const runtime = 'nodejs';
@@ -51,7 +50,14 @@ export async function POST(request: NextRequest) {
         const events = parseEvents(await request.json());
         if (!events.length) return new NextResponse(null, { status: 204 });
 
-        const actor = await getCurrentActor().catch(() => null);
+        // Auth.js reads the session from cookies. With no Cookie header there
+        // is no session to resolve; any cookie-bearing request still goes
+        // through the existing resolver (including secure and chunked cookies).
+        const actor = request.headers.has('cookie')
+            ? await import('@/lib/auth/session')
+                .then(({ getCurrentActor }) => getCurrentActor())
+                .catch(() => null)
+            : null;
         for (const event of events) {
             // A failure processing one event must not drop the other one.
             await recordView(event, actor?.id).catch(() => undefined);

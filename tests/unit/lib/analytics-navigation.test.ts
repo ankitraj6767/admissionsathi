@@ -22,10 +22,11 @@ const content = {
     entityId: 'fixture',
 };
 
-async function send(body: unknown) {
+async function send(body: unknown, cookie = 'authjs.session-token=fixture') {
     const request = new Request('http://localhost/api/analytics/collect', {
         method: 'POST',
         body: JSON.stringify(body),
+        headers: cookie ? { Cookie: cookie } : undefined,
     }) as NextRequest;
     expect((await POST(request)).status).toBe(204);
 }
@@ -52,6 +53,33 @@ describe('first-party navigation collection', () => {
         expect(mocks.record).toHaveBeenCalledWith({ ...content, userId: 'viewer' });
         expect(mocks.record).toHaveBeenCalledWith({ ...page, userId: 'viewer' });
         expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
+    });
+
+    it('records cookie-free navigation without resolving Auth.js', async () => {
+        const anonymousContent = { ...content, anonymousId: 'guest', sessionId: 'tab' };
+        const anonymousPage = { ...page, anonymousId: 'guest', sessionId: 'tab' };
+        await send({ navigation: [anonymousContent, anonymousPage] }, '');
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.record.mock.calls).toEqual([
+            [{ ...anonymousContent, userId: undefined }],
+            [{ ...anonymousPage, userId: undefined }],
+        ]);
+        expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
+    });
+
+    it.each([
+        '__Secure-authjs.session-token.0=first; __Secure-authjs.session-token.1=second',
+        'unrelated=present',
+    ])('leaves cookie-bearing requests to the existing session resolver (%s)', async (cookie) => {
+        await send(page, cookie);
+        expect(mocks.actor).toHaveBeenCalledTimes(1);
+        expect(mocks.record).toHaveBeenCalledExactlyOnceWith({ ...page, userId: 'viewer' });
+    });
+
+    it('does not trust a client-supplied user ID for cookie-free analytics', async () => {
+        await send({ ...page, userId: 'unverified' }, '');
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.record).toHaveBeenCalledExactlyOnceWith({ ...page, userId: undefined });
     });
 
     it('does not process mismatched, unsupported or oversized batches', async () => {
