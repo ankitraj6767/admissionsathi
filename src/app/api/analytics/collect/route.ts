@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { incrementViewCount, recordAnalyticsEvent } from '@/services/analytics.service';
+import { incrementViewCount, recordAnalyticsEvent, recordNavigationEvents } from '@/services/analytics.service';
 import { contentViewEntity, isNavigationPair } from '@/lib/analytics/events';
 
 export const runtime = 'nodejs';
@@ -35,9 +35,7 @@ function parseEvents(json: unknown): z.infer<typeof payloadSchema>[] {
     return [first.data, second.data];
 }
 
-async function recordView(event: z.infer<typeof payloadSchema>, userId: string | undefined) {
-    await recordAnalyticsEvent({ ...event, userId });
-
+async function recordContentView(event: z.infer<typeof payloadSchema>) {
     const viewEntity = contentViewEntity(event.name);
     if (viewEntity && event.entityType === viewEntity && event.entityId) {
         await incrementViewCount(viewEntity, event.entityId);
@@ -58,9 +56,16 @@ export async function POST(request: NextRequest) {
                 .then(({ getCurrentActor }) => getCurrentActor())
                 .catch(() => null)
             : null;
+        const records = events.map((event) => ({ ...event, userId: actor?.id }));
+        const first = records[0];
+        if (records.length === 1 && first) {
+            await recordAnalyticsEvent(first).catch(() => undefined);
+        } else {
+            await recordNavigationEvents(records).catch(() => undefined);
+        }
+        // The content counter stays independent even if the event storage is unavailable.
         for (const event of events) {
-            // A failure processing one event must not drop the other one.
-            await recordView(event, actor?.id).catch(() => undefined);
+            await recordContentView(event).catch(() => undefined);
         }
     } catch {
         /* never surface analytics failures to the client */

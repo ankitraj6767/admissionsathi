@@ -5,12 +5,14 @@ import { POST } from '@/app/api/analytics/collect/route';
 const mocks = vi.hoisted(() => ({
     actor: vi.fn(),
     record: vi.fn(),
+    recordNavigation: vi.fn(),
     increment: vi.fn(),
 }));
 
 vi.mock('@/lib/auth/session', () => ({ getCurrentActor: mocks.actor }));
 vi.mock('@/services/analytics.service', () => ({
     recordAnalyticsEvent: mocks.record,
+    recordNavigationEvents: mocks.recordNavigation,
     incrementViewCount: mocks.increment,
 }));
 
@@ -36,6 +38,7 @@ describe('first-party navigation collection', () => {
         vi.resetAllMocks();
         mocks.actor.mockResolvedValue({ id: 'viewer' });
         mocks.record.mockResolvedValue(undefined);
+        mocks.recordNavigation.mockResolvedValue(undefined);
         mocks.increment.mockResolvedValue(undefined);
     });
 
@@ -49,9 +52,11 @@ describe('first-party navigation collection', () => {
     it('keeps both records and one counter with a single actor lookup', async () => {
         await send({ navigation: [content, page] });
         expect(mocks.actor).toHaveBeenCalledTimes(1);
-        expect(mocks.record).toHaveBeenCalledTimes(2);
-        expect(mocks.record).toHaveBeenCalledWith({ ...content, userId: 'viewer' });
-        expect(mocks.record).toHaveBeenCalledWith({ ...page, userId: 'viewer' });
+        expect(mocks.record).not.toHaveBeenCalled();
+        expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith([
+            { ...content, userId: 'viewer' },
+            { ...page, userId: 'viewer' },
+        ]);
         expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
     });
 
@@ -60,9 +65,10 @@ describe('first-party navigation collection', () => {
         const anonymousPage = { ...page, anonymousId: 'guest', sessionId: 'tab' };
         await send({ navigation: [anonymousContent, anonymousPage] }, '');
         expect(mocks.actor).not.toHaveBeenCalled();
-        expect(mocks.record.mock.calls).toEqual([
-            [{ ...anonymousContent, userId: undefined }],
-            [{ ...anonymousPage, userId: undefined }],
+        expect(mocks.record).not.toHaveBeenCalled();
+        expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith([
+            { ...anonymousContent, userId: undefined },
+            { ...anonymousPage, userId: undefined },
         ]);
         expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
     });
@@ -88,15 +94,19 @@ describe('first-party navigation collection', () => {
         await send({ navigation: [page, content, content] });
         expect(mocks.actor).not.toHaveBeenCalled();
         expect(mocks.record).not.toHaveBeenCalled();
+        expect(mocks.recordNavigation).not.toHaveBeenCalled();
         expect(mocks.increment).not.toHaveBeenCalled();
     });
 
-    it('still records the second event if the first fails', async () => {
+    it('keeps the content counter on a partial or failed bulk insert without retrying records', async () => {
         mocks.actor.mockRejectedValueOnce(new Error('no authenticated actor'));
-        mocks.record.mockRejectedValueOnce(new Error('page event unavailable'));
+        mocks.recordNavigation.mockRejectedValueOnce(new Error('bulk insert unavailable'));
         await send({ navigation: [page, content] });
-        expect(mocks.record).toHaveBeenCalledTimes(2);
-        expect(mocks.record).toHaveBeenCalledWith({ ...content, userId: undefined });
+        expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith([
+            { ...page, userId: undefined },
+            { ...content, userId: undefined },
+        ]);
+        expect(mocks.record).not.toHaveBeenCalled();
         expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
     });
 });
