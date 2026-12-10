@@ -59,8 +59,10 @@ export async function listPredictors(options?: {
 }
 
 /** The same published, ordered catalogue as listPredictors, with only search result fields. */
-export function listPredictorSearchCandidates() {
-    return findLean<Pick<PredictorDoc, '_id' | 'name' | 'slug' | 'subtitle' | 'examShortName'>>(
+export function listPredictorSearchCandidates(): Promise<
+    Pick<PredictorDoc, '_id' | 'name' | 'slug' | 'subtitle' | 'examShortName'>[]
+> {
+    return findLean<PredictorDoc>(
         Predictor,
         { ...PUBLISHED },
         {
