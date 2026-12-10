@@ -16,7 +16,7 @@ import { courseAutocomplete } from '@/db/repositories/course.repository';
 import { examAutocomplete } from '@/db/repositories/exam.repository';
 import { articleAutocomplete } from '@/db/repositories/content.repository';
 import { cityAutocomplete, stateAutocomplete } from '@/db/repositories/geo.repository';
-import { listPredictors } from '@/db/repositories/predictor.repository';
+import { listPredictorSearchCandidates } from '@/db/repositories/predictor.repository';
 import { scholarshipAutocomplete } from '@/db/repositories/finance.repository';
 import { formatCompactINR } from '@/lib/utils';
 import { logger } from '@/lib/logger';
@@ -138,7 +138,7 @@ export async function globalSearch(
             want('scholarship') ? searchScholarships(primary, 3) : Promise.resolve([]),
             want('city') ? cityAutocomplete(primary, 3) : Promise.resolve([]),
             want('state') ? stateAutocomplete(primary, 2) : Promise.resolve([]),
-            want('predictor') ? listPredictors({ limit: 24 }) : Promise.resolve([]),
+            want('predictor') ? listPredictorSearchCandidates() : Promise.resolve([]),
         ]);
 
     const groups: SearchGroup[] = [];

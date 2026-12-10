@@ -58,6 +58,19 @@ export async function listPredictors(options?: {
     });
 }
 
+/** The same published, ordered catalogue as listPredictors, with only search result fields. */
+export function listPredictorSearchCandidates() {
+    return findLean<Pick<PredictorDoc, '_id' | 'name' | 'slug' | 'subtitle' | 'examShortName'>>(
+        Predictor,
+        { ...PUBLISHED },
+        {
+            sort: { displayOrder: 1 },
+            limit: 24,
+            projection: { _id: 1, name: 1, slug: 1, subtitle: 1, examShortName: 1 },
+        },
+    );
+}
+
 export async function getPredictorBySlug(slug: string): Promise<PredictorDoc | null> {
     return findOneLean<PredictorDoc>(Predictor, { slug, status: 'published' });
 }
