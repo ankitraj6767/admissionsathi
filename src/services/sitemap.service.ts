@@ -118,16 +118,18 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
 
 // Missing last-modified dates stay absent: the render clock is not a content change.
 async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
+    // The static shard is code-owned; a cold cache miss does not need MongoDB.
+    if (shard === 'static') {
+        return STATIC_ROUTES.map((route) => ({
+            url: route.path,
+            changeFrequency: route.changeFrequency,
+            priority: route.priority,
+        }));
+    }
+
     await connectToDatabase();
 
     switch (shard) {
-        case 'static':
-            return STATIC_ROUTES.map((route) => ({
-                url: route.path,
-                changeFrequency: route.changeFrequency,
-                priority: route.priority,
-            }));
-
         case 'colleges': {
             const rows = await listCollegeSitemapSlugs(SHARD_LIMIT);
             return rows.map((row) => ({
