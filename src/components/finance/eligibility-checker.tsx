@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useForm } from 'react-hook-form';
 import { ShieldCheck } from 'lucide-react';
 import { checkLoanEligibilityAction } from '@/actions/finance.actions';

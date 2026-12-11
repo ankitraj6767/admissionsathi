@@ -1,9 +1,6 @@
 import 'server-only';
-import { cache } from 'react';
-import type { CounsellorDoc } from '@/db/models/counselling.model';
 import {
     addCounsellorRating,
-    bookedSlotsForDay,
     createBooking,
     findBookingByIdempotencyKey,
     findBookingByReference,
@@ -12,7 +9,6 @@ import {
     getBookingById,
     getCounsellorBySlug,
     listBookingsForUser,
-    listCounsellors,
     pickCounsellorForAssignment,
     setBookingFeedback,
     updateBooking,
@@ -22,91 +18,9 @@ import { addLeadActivity } from '@/db/repositories/lead.repository';
 import { createLeadFromForm } from '@/services/lead.service';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit } from '@/services/audit.service';
-import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { logger } from '@/lib/logger';
 import { formatDate } from '@/lib/utils';
 import type { BookingFormInput } from '@/schemas/counselling.schema';
-
-export const getCounsellorDirectory = cached(
-    async () => toPlain(await listCounsellors({ limit: 24, acceptingOnly: false })),
-    ['counsellor-directory'],
-    { tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.long },
-);
-
-const loadCounsellor = cached(async (slug: string) => {
-    const counsellor = await getCounsellorBySlug(slug);
-    return counsellor ? toPlain(counsellor) : null;
-}, ['counsellor-detail'], {
-    tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.medium,
-});
-
-export const getCounsellor = cache(async (slug: string) => loadCounsellor(slug));
-
-export interface SlotOption {
-    iso: string;
-    label: string;
-    dayLabel: string;
-}
-
-/**
- * Builds the next `days` days of open slots for a counsellor (or the pooled
- * default availability when no counsellor is chosen).
- */
-export async function getAvailableSlots(
-    counsellor: CounsellorDoc | null,
-    days = 7,
-): Promise<SlotOption[]> {
-    const availability = counsellor?.availability?.length
-        ? counsellor.availability
-        : [1, 2, 3, 4, 5, 6].flatMap((weekday) =>
-            ['10:00', '11:30', '15:00', '16:30', '18:00'].map((startTime) => ({
-                weekday,
-                startTime,
-                endTime: startTime,
-                isActive: true,
-            })),
-        );
-
-    const slots: SlotOption[] = [];
-    const now = new Date();
-
-    for (let offset = 1; offset <= days; offset += 1) {
-        const day = new Date(now);
-        day.setDate(day.getDate() + offset);
-        const weekday = day.getDay();
-
-        const taken = counsellor
-            ? (await bookedSlotsForDay(String(counsellor._id), day)).map((d) => d.getTime())
-            : [];
-
-        availability
-            .filter((slot) => slot.isActive && slot.weekday === weekday)
-            .forEach((slot) => {
-                const [hour, minute] = slot.startTime.split(':').map(Number);
-                const date = new Date(day);
-                date.setHours(hour ?? 10, minute ?? 0, 0, 0);
-                if (date.getTime() <= Date.now()) return;
-                if (taken.includes(date.getTime())) return;
-
-                slots.push({
-                    iso: date.toISOString(),
-                    label: date.toLocaleTimeString('en-IN', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        timeZone: 'Asia/Kolkata',
-                    }),
-                    dayLabel: date.toLocaleDateString('en-IN', {
-                        weekday: 'short',
-                        day: '2-digit',
-                        month: 'short',
-                        timeZone: 'Asia/Kolkata',
-                    }),
-                });
-            });
-    }
-
-    return slots.slice(0, 60);
-}
 
 export interface CreateBookingResult {
     reference: string;

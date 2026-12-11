@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ShieldAlert } from 'lucide-react';
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui/button';

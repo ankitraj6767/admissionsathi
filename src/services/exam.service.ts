@@ -72,50 +72,55 @@ export const buildExamFilterGroups = cached(
     { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.day },
 );
 
-/**
- * Detail payload shared by /exams/[slug] and its sub-routes.
- *
- * Related records depend on the exam document, so cache the assembled payload
- * shared by the overview and its sub-routes.
- */
-const loadExamDetail = cached(
-    async (slug: string) => {
-        const exam = await getExamBySlug(slug);
-        if (!exam) return null;
+const loadExam = cached(async (slug: string) => toPlain(await getExamBySlug(slug, { populateRelatedCourses: false })),
+    ['exam-detail-core'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
+const getExamCore = cache(async (slug: string) => reviveDates(await loadExam(slug)));
 
-        const [dates, colleges, papers, mocks, articles, predictors] = await Promise.all([
-            listExamDates(String(exam._id)),
-            listColleges({ examId: String(exam._id), excludeManagementDemo: managementCollegeExam(exam.slug), pageSize: 10, sort: 'ranking' }),
-            listResourcesForExam(String(exam._id), 'previous_year_paper', 6),
-            listResourcesForExam(String(exam._id), 'mock_test', 4),
-            listArticlesForEntity('relatedExams', String(exam._id), 4),
-            listPredictors({ limit: 24 }),
-        ]);
+const loadDates = cached(async (examId: string) => toPlain(await listExamDates(examId)),
+    ['exam-detail-dates'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
+const loadPapers = cached(async (examId: string) =>
+    toPlain((await listResourcesForExam(examId, 'previous_year_paper', 6)).filter((paper) => !isCat2026SamplePaper(paper))),
+    ['exam-detail-papers'], { tags: [CACHE_TAGS.exams, CACHE_TAGS.resources], revalidate: CACHE_TTL.examDetail });
+const loadMocks = cached(async (examId: string) => toPlain(await listResourcesForExam(examId, 'mock_test', 4)),
+    ['exam-detail-mocks'], { tags: [CACHE_TAGS.exams, CACHE_TAGS.resources], revalidate: CACHE_TTL.examDetail });
 
-        const examPredictors = predictors.filter(
-            (p) => p.examShortName === exam.shortName || String(p.exam) === String(exam._id),
-        );
+const loadOverviewLists = cached(async (examId: string, slug: string, shortName: string) => {
+    const [colleges, articles, predictors] = await Promise.all([
+        listColleges({ examId, excludeManagementDemo: managementCollegeExam(slug), pageSize: 10, sort: 'ranking' }),
+        listArticlesForEntity('relatedExams', examId, 4),
+        listPredictors({ limit: 24 }),
+    ]);
+    return toPlain({
+        colleges,
+        articles,
+        predictors: predictors.filter((p) => p.examShortName === shortName || String(p.exam) === examId),
+    });
+}, ['exam-detail-overview-lists'], {
+    tags: [CACHE_TAGS.exams, CACHE_TAGS.colleges, CACHE_TAGS.articles, CACHE_TAGS.predictors],
+    revalidate: CACHE_TTL.examDetail,
+});
 
-        return toPlain({
-            exam,
-            dates,
-            colleges,
-            papers,
-            mocks,
-            articles,
-            predictors: examPredictors,
-        });
-    },
-    ['exam-detail'],
-    {
-        tags: [CACHE_TAGS.exams, CACHE_TAGS.predictors],
-        revalidate: CACHE_TTL.examDetail,
-    },
-);
+const emptyColleges = { items: [], total: 0, page: 1, pageSize: 10, totalPages: 1, hasNext: false, hasPrev: false };
 
-export const getExamDetail = cache(async (slug: string) => {
-    const detail = reviveDates(await loadExamDetail(slug));
-    if (!detail) return null;
-    // Earlier cached detail payloads still contain full paper provenance.
-    return { ...detail, papers: detail.papers.filter((paper) => !isCat2026SamplePaper(paper)) };
+/** Only load the related records that this page has room to render. */
+export const getExamDetail = cache(async (slug: string, view: 'overview' | 'dates' | 'papers' | 'core' = 'overview') => {
+    const exam = await getExamCore(slug);
+    if (!exam) return null;
+    const id = String(exam._id);
+    const [dates, papers, mocks, overview] = await Promise.all([
+        view === 'overview' || view === 'dates' ? loadDates(id) : [],
+        view === 'overview' || view === 'papers' ? loadPapers(id) : [],
+        view === 'papers' ? loadMocks(id) : [],
+        view === 'overview' ? loadOverviewLists(id, exam.slug, exam.shortName) : null,
+    ]);
+    const lists = reviveDates(overview);
+    return {
+        exam,
+        dates: reviveDates(dates),
+        papers: reviveDates(papers),
+        mocks: reviveDates(mocks),
+        colleges: lists?.colleges ?? emptyColleges,
+        articles: lists?.articles ?? [],
+        predictors: lists?.predictors ?? [],
+    };
 });

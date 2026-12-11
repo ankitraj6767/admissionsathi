@@ -48,7 +48,7 @@ export default async function CourseFeesPage({ params }: { params: Promise<{ slu
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {colleges.items.map((row) => (
+                                        {colleges.map((row) => (
                                             <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
                                                 <td className="py-2.5 pr-3">
                                                     <Link

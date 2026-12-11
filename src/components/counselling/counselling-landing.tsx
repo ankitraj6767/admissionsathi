@@ -1,12 +1,12 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { BookingForm } from '@/components/counselling/booking-form';
 import { IconTile } from '@/components/ui/primitives';
-import { getAvailableSlots } from '@/services/counselling.service';
+import { getAvailableSlots } from '@/services/counselling-public.service';
 import { getSettings, readString } from '@/services/settings.service';
-import { listCourses } from '@/db/repositories/course.repository';
-import { listStates } from '@/db/repositories/geo.repository';
+import { getPopularCourseOptions } from '@/services/course-options.service';
+import { getStateOptions } from '@/services/geo.service';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import type { BookingFormValues } from '@/schemas/counselling.schema';
 
@@ -33,8 +33,8 @@ export async function CounsellingLanding({
     const [settings, slots, courses, states] = await Promise.all([
         getSettings(),
         getAvailableSlots(null, 7),
-        listCourses({ pageSize: 40, sort: 'popular' }).then((r) => r.items),
-        listStates({ limit: 40 }),
+        getPopularCourseOptions(),
+        getStateOptions(),
     ]);
 
     return (
@@ -104,8 +104,8 @@ export async function CounsellingLanding({
                     <div id="book">
                         <BookingForm
                             slots={slots}
-                            courses={courses.map((c) => ({ label: c.name, value: c.slug }))}
-                            states={states.map((s) => ({ label: s.name, value: String(s._id) }))}
+                            courses={courses}
+                            states={states}
                             consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
                             defaultType={type}
                         />

@@ -58,17 +58,21 @@ const getSnapshot = () => Math.floor(Date.now() / 1000);
 /** No clock on the server — see the note above about hydration. */
 const getServerSnapshot = () => null;
 
+let formatters: { date: Intl.DateTimeFormat; time: Intl.DateTimeFormat } | undefined;
+
+function getClockFormatters() {
+    return formatters ??= {
+        date: new Intl.DateTimeFormat('en-GB', DATE_FORMAT),
+        time: new Intl.DateTimeFormat('en-GB', TIME_FORMAT),
+    };
+}
+
 export function LiveClock({ className }: { className?: string }) {
     const seconds = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
     const now = seconds === null ? null : new Date(seconds * 1000);
 
-    const formatters = React.useMemo(
-        () => ({
-            date: new Intl.DateTimeFormat('en-GB', DATE_FORMAT),
-            time: new Intl.DateTimeFormat('en-GB', TIME_FORMAT),
-        }),
-        [],
-    );
+    // Nothing formats a clock on the server. Reuse the formatters in the browser.
+    const clockFormatters = now ? getClockFormatters() : undefined;
 
     return (
         <span
@@ -79,15 +83,15 @@ export function LiveClock({ className }: { className?: string }) {
         >
             <Clock className="h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />
 
-            {now ? (
+            {now && clockFormatters ? (
                 <time dateTime={now.toISOString()} className="tabular-nums">
-                    <span className="font-semibold text-ink">{formatters.date.format(now)}</span>
+                    <span className="font-semibold text-ink">{clockFormatters.date.format(now)}</span>
                     <span className="mx-1.5 text-line" aria-hidden>
                         |
                     </span>
                     <span className="font-semibold text-ink">
                         {/* Both locales emit a lowercase "pm"; uppercase reads better here. */}
-                        {formatters.time.format(now).toUpperCase()}
+                        {clockFormatters.time.format(now).toUpperCase()}
                     </span>
                     <span className="ml-1 text-ink-soft">IST</span>
                 </time>

@@ -52,8 +52,8 @@ export async function generateMetadata({
     params: Promise<{ slug: string; section: string }>;
 }): Promise<Metadata> {
     const { slug, section } = await params;
-    const detail = await getExamDetail(slug);
     const meta = SECTION_META[section];
+    const detail = meta ? await getExamDetail(slug, 'core') : null;
     if (!detail || !meta) {
         return buildMetadata({ title: 'Not found', path: `/exams/${slug}/${section}`, noIndex: true });
     }
@@ -74,7 +74,8 @@ export default async function ExamSectionPage({
     const { slug, section } = await params;
     if (!VALID.includes(section)) notFound();
 
-    const detail = await getExamDetail(slug);
+    const view = section === 'dates' || section === 'papers' ? section : 'core';
+    const detail = await getExamDetail(slug, view);
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;

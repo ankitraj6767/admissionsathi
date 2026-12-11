@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { RichText } from '@/components/shared/content-blocks';

@@ -329,15 +329,14 @@ export async function distinctOfferedCourseIds(): Promise<unknown[]> {
     return distinctLean<CollegeCourseDoc, unknown>(CollegeCourse, 'course', { status: 'active' });
 }
 
-export async function listCollegesOfferingCourse(
+/** Fee examples shown on course pages. They have no pagination controls. */
+export async function listCourseCollegeFeeOptions(
     courseId: string,
-    args: { page?: number; pageSize?: number; sort?: string } = {},
-): Promise<Paginated<CollegeCourseDoc>> {
-    return paginate<CollegeCourseDoc>(CollegeCourse, {
-        filter: { course: courseId, status: 'active' },
-        page: args.page,
-        pageSize: args.pageSize,
-        sort: args.sort === 'fee-low' ? { annualFee: 1 } : { annualFee: -1 },
+): Promise<CollegeCourseDoc[]> {
+    return findLean<CollegeCourseDoc>(CollegeCourse, { course: courseId, status: 'active' }, {
+        sort: { annualFee: 1 },
+        limit: 10,
+        projection: { collegeName: 1, collegeSlug: 1, durationLabel: 1, studyMode: 1, totalSeats: 1, annualFee: 1, totalFee: 1 },
     });
 }
 

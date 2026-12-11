@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 import { track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import type { SelectOption } from '@/types/common';
-import type { SlotOption } from '@/services/counselling.service';
+import type { SlotOption } from '@/services/counselling-public.service';
 
 export interface BookingFormProps {
     slots: SlotOption[];

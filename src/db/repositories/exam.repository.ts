@@ -83,11 +83,11 @@ export async function listExams(filters: ExamListFilters): Promise<Paginated<Exa
     });
 }
 
-export async function getExamBySlug(slug: string): Promise<ExamDoc | null> {
+export async function getExamBySlug(slug: string, { populateRelatedCourses = true } = {}): Promise<ExamDoc | null> {
     return findOneLean<ExamDoc>(
         Exam,
         { slug, status: 'published' },
-        { populate: { path: 'relatedCourses', model: Course, select: 'name slug level' } },
+        { populate: populateRelatedCourses ? { path: 'relatedCourses', model: Course, select: 'name slug level' } : undefined },
     );
 }
 

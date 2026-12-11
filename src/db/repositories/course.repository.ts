@@ -106,6 +106,15 @@ const COURSE_SORTS: Record<string, Record<string, 1 | -1>> = {
     default: { displayOrder: 1, isFeatured: -1, collegeCount: -1 },
 };
 
+export async function listPopularCourseOptions(): Promise<{ label: string; value: string }[]> {
+    const rows = await findLean<CourseDoc>(Course, PUBLISHED, {
+        sort: COURSE_SORTS.popular,
+        limit: 40,
+        projection: { _id: 0, name: 1, slug: 1 },
+    });
+    return rows.map((course) => ({ label: course.name, value: course.slug }));
+}
+
 export async function listCourses(filters: CourseListFilters): Promise<Paginated<CourseDoc>> {
     const filter: FilterQuery<CourseDoc> = { ...PUBLISHED };
 
@@ -137,15 +146,15 @@ export async function listCourses(filters: CourseListFilters): Promise<Paginated
     });
 }
 
-export async function getCourseBySlug(slug: string): Promise<CourseDoc | null> {
+export async function getCourseBySlug(slug: string, { populateCategory = true } = {}): Promise<CourseDoc | null> {
+    const entranceExams = { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } };
     return findOneLean<CourseDoc>(
         Course,
         { slug, status: 'published' },
         {
-            populate: [
-                { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } },
-                { path: 'category', model: CourseCategory, select: 'name slug icon themeColor' },
-            ],
+            populate: populateCategory
+                ? [entranceExams, { path: 'category', model: CourseCategory, select: 'name slug icon themeColor' }]
+                : entranceExams,
         },
     );
 }

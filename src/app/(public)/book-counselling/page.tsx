@@ -1,18 +1,15 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { BookingForm } from '@/components/counselling/booking-form';
 import { Badge } from '@/components/ui/primitives';
-import { getAvailableSlots, getCounsellor, getCounsellorDirectory } from '@/services/counselling.service';
+import { getAvailableSlots, getCounsellor, getCounsellorDirectory } from '@/services/counselling-public.service';
 import { getSettings, readString } from '@/services/settings.service';
-import { listCourses } from '@/db/repositories/course.repository';
-import { listStates } from '@/db/repositories/geo.repository';
+import { getPopularCourseOptions } from '@/services/course-options.service';
+import { getStateOptions } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
-import type { CounsellorDoc } from '@/db/models/counselling.model';
-
-export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = buildMetadata({
     title: 'Book Free Counselling — Talk to an Admission Expert',
@@ -34,15 +31,14 @@ export default async function BookCounsellingPage({
 }) {
     const query = await searchParams;
 
-    const [settings, counsellors, courses, states] = await Promise.all([
+    const [settings, counsellors, courses, states, counsellor] = await Promise.all([
         getSettings(),
         getCounsellorDirectory(),
-        listCourses({ pageSize: 40, sort: 'popular' }).then((r) => r.items),
-        listStates({ limit: 40 }),
+        getPopularCourseOptions(),
+        getStateOptions(),
+        query.counsellor ? getCounsellor(query.counsellor) : null,
     ]);
-
-    const counsellor = query.counsellor ? await getCounsellor(query.counsellor) : null;
-    const slots = await getAvailableSlots((counsellor as CounsellorDoc | null) ?? null, 7);
+    const slots = await getAvailableSlots(counsellor);
 
     const allowedTypes = ['career', 'college', 'course', 'loan', 'general'] as const;
     const defaultType = allowedTypes.includes(query.type as (typeof allowedTypes)[number])
@@ -74,8 +70,8 @@ export default async function BookCounsellingPage({
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <BookingForm
                         slots={slots}
-                        courses={courses.map((c) => ({ label: c.name, value: c.slug }))}
-                        states={states.map((s) => ({ label: s.name, value: String(s._id) }))}
+                        courses={courses}
+                        states={states}
                         consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
                         counsellorSlug={counsellor?.slug}
                         counsellorName={counsellor?.name}

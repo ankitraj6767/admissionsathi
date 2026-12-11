@@ -259,17 +259,13 @@ export async function addCounsellorRating(counsellorId: string, rating: number):
     ).exec();
 }
 
-/** Slots already taken for a counsellor on a given day. */
-export async function bookedSlotsForDay(counsellorId: string, day: Date): Promise<Date[]> {
+/** Slots already taken for a counsellor in a half-open date range. */
+export async function bookedSlotsInRange(counsellorId: string, start: Date, end: Date): Promise<Date[]> {
     await connectToDatabase();
-    const start = new Date(day);
-    start.setHours(0, 0, 0, 0);
-    const end = new Date(day);
-    end.setHours(23, 59, 59, 999);
 
     const rows = await CounsellingBooking.find({
         counsellor: counsellorId,
-        scheduledAt: { $gte: start, $lte: end },
+        scheduledAt: { $gte: start, $lt: end },
         status: { $in: ['requested', 'confirmed', 'rescheduled'] },
     })
         .select('scheduledAt')

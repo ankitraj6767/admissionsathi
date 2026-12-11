@@ -15,7 +15,7 @@ import {
 } from '@/db/repositories/content.repository';
 import { getCollegesBySlugs, listFeaturedColleges } from '@/db/repositories/college.repository';
 import { getCounsellorBySlug, listCounsellors } from '@/db/repositories/counsellor.repository';
-import { listCourseCategories, listCourses } from '@/db/repositories/course.repository';
+import { listCourseCategories } from '@/db/repositories/course.repository';
 import { isHomeCalendarRowEligible, selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
 import { selectHomeScholarships } from '@/config/home-scholarships';
 import { listUpcomingExamDates } from '@/db/repositories/exam.repository';
@@ -72,16 +72,6 @@ const loadCategories = cached(
 export async function getHomeCategories(args: CategoryArgs): Promise<CourseCategoryDoc[]> {
     return withDates(await loadCategories(args), ['createdAt', 'updatedAt']);
 }
-
-/** Course dropdown options for the hero lead form. */
-export const getHomeCourseOptions = cached(
-    async (): Promise<{ label: string; value: string }[]> => {
-        const result = await listCourses({ pageSize: 40, sort: 'popular' }).catch(() => null);
-        return (result?.items ?? []).map((course) => ({ label: course.name, value: course.slug }));
-    },
-    ['home-course-options'],
-    { tags: [CACHE_TAGS.courses], revalidate: CACHE_TTL.long },
-);
 
 interface PredictorArgs {
     homepageOnly: boolean;

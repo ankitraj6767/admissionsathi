@@ -252,7 +252,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             ) : null}
                         </SectionCard>
 
-                        {colleges.items.length > 0 ? (
+                        {colleges.length > 0 ? (
                             <SectionCard
                                 title={`Colleges offering ${course.shortName ?? course.name}`}
                                 icon="Building2"
@@ -263,7 +263,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                                 }
                             >
                                 <ul className="divide-y divide-line">
-                                    {colleges.items.slice(0, 6).map((row) => (
+                                    {colleges.slice(0, 6).map((row) => (
                                         <li key={String(row._id)} className="flex items-center justify-between gap-3 py-2.5">
                                             <div className="min-w-0">
                                                 <Link

@@ -4,15 +4,12 @@ import { PageHeader } from '@/components/shared/page-header';
 import { KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { BookingForm } from '@/components/counselling/booking-form';
 import { Badge } from '@/components/ui/primitives';
-import { getAvailableSlots, getCounsellor } from '@/services/counselling.service';
+import { getAvailableSlots, getCounsellor } from '@/services/counselling-public.service';
 import { getSettings, readString } from '@/services/settings.service';
-import { listCourses } from '@/db/repositories/course.repository';
-import { listStates } from '@/db/repositories/geo.repository';
-import { getCounsellorBySlug } from '@/db/repositories/counsellor.repository';
+import { getPopularCourseOptions } from '@/services/course-options.service';
+import { getStateOptions } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
-
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
     params,
@@ -42,12 +39,11 @@ export default async function CounsellorProfilePage({
     const counsellor = await getCounsellor(slug);
     if (!counsellor) notFound();
 
-    const doc = await getCounsellorBySlug(slug);
     const [slots, settings, courses, states] = await Promise.all([
-        getAvailableSlots(doc, 7),
+        getAvailableSlots(counsellor),
         getSettings(),
-        listCourses({ pageSize: 40, sort: 'popular' }).then((r) => r.items),
-        listStates({ limit: 40 }),
+        getPopularCourseOptions(),
+        getStateOptions(),
     ]);
 
     return (
@@ -141,8 +137,8 @@ export default async function CounsellorProfilePage({
                     <div>
                         <BookingForm
                             slots={slots}
-                            courses={courses.map((c) => ({ label: c.name, value: c.slug }))}
-                            states={states.map((s) => ({ label: s.name, value: String(s._id) }))}
+                            courses={courses}
+                            states={states}
                             consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
                             counsellorSlug={counsellor.slug}
                             counsellorName={counsellor.name}

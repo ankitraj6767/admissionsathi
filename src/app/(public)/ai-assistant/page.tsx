@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarCheck, MessageSquareText, ShieldCheck, Sparkles } from 'lucide-react';
 import { AssistantChat } from '@/components/ai/assistant-chat';
 import { PageHeader } from '@/components/shared/page-header';

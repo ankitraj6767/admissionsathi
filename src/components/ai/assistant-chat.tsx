@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight, CalendarCheck, Link2, RotateCcw, Send, Sparkles, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {

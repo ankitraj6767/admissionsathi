@@ -28,7 +28,6 @@ import {
     getHomeArticles,
     getHomeCategories,
     getHomeCounsellors,
-    getHomeCourseOptions,
     getHomeDirectoryGeo,
     getHomeFaqs,
     getHomeFeaturedColleges,
@@ -39,6 +38,7 @@ import {
     getHomeUpcomingDates,
 } from '@/services/home-data.service';
 import { getStateOptions } from '@/services/geo.service';
+import { getPopularCourseOptions } from '@/services/course-options.service';
 import { getHomepageMiniColleges } from '@/services/mini-college.service';
 import { buildFaqJsonLd, buildWebsiteJsonLd, buildOrganizationJsonLd, JsonLd } from '@/lib/seo/json-ld';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -118,7 +118,7 @@ export default async function HomePage() {
                 limit: topCourses.config.limit,
             })
             : Promise.resolve([]),
-        hero.isEnabled ? getHomeCourseOptions() : Promise.resolve([]),
+        hero.isEnabled ? getPopularCourseOptions() : Promise.resolve([]),
         hero.isEnabled ? getStateOptions() : Promise.resolve([]),
         predictorSection.isEnabled
             ? getHomePredictors({

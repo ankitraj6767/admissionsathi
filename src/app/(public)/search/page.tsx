@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { SearchBox } from '@/components/search/search-box';
 import { SectionCard } from '@/components/shared/content-blocks';

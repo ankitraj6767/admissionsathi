@@ -46,7 +46,7 @@ export async function generateMetadata({
     params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
     const { slug } = await params;
-    const detail = await getExamDetail(slug);
+    const detail = await getExamDetail(slug, 'core');
     if (!detail) return buildMetadata({ title: 'Exam not found', path: `/exams/${slug}`, noIndex: true });
     const { exam } = detail;
     if (isNimcet2027Demo(exam)) return buildMetadata({

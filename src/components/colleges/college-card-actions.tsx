@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Bookmark, BookmarkCheck, GitCompare } from 'lucide-react';
 import { useComparison } from '@/hooks/use-comparison';
 import { toggleSavedItemAction } from '@/actions/saved.actions';

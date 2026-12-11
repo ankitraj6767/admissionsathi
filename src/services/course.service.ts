@@ -10,7 +10,7 @@ import {
     listSpecializations,
     type CourseListFilters,
 } from '@/db/repositories/course.repository';
-import { listCollegesOfferingCourse } from '@/db/repositories/college.repository';
+import { listCourseCollegeFeeOptions } from '@/db/repositories/college.repository';
 import { listArticlesForEntity } from '@/db/repositories/content.repository';
 import { findExamIdBySlug, listPublishedExamOptions } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
@@ -147,7 +147,7 @@ export const buildCourseFilterGroups = cached(
  */
 const loadCourseDetail = cached(
     async (slug: string) => {
-        const course = await getCourseBySlug(slug);
+        const course = await getCourseBySlug(slug, { populateCategory: false });
         if (!course) {
             const legacy = await getCourseBySlugHistory(slug);
             return legacy ? { redirectTo: legacy.slug as string } : null;
@@ -155,7 +155,7 @@ const loadCourseDetail = cached(
 
         const [specializations, colleges, related, articles] = await Promise.all([
             listSpecializations(String(course._id)),
-            listCollegesOfferingCourse(String(course._id), { pageSize: 10, sort: 'fee-low' }),
+            listCourseCollegeFeeOptions(String(course._id)),
             listRelatedCourses(course, 6),
             listArticlesForEntity('relatedCourses', String(course._id), 4),
         ]);
@@ -163,7 +163,7 @@ const loadCourseDetail = cached(
         return toPlain({ course, specializations, colleges, related, articles });
     },
     ['course-detail'],
-    { tags: [CACHE_TAGS.courses, CACHE_TAGS.articles], revalidate: CACHE_TTL.long },
+    { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.articles, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 );
 
 export const getCourseDetail = cache(async (slug: string) =>
