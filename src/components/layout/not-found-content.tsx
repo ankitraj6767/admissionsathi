@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Compass, GraduationCap, Building2, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 

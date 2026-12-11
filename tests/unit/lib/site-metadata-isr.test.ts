@@ -5,7 +5,7 @@ import { siteConfig } from '@/config/site';
 describe('AdmissionSathi metadata without route ISR', () => {
     it('renders code-only metadata for framework fallback output', () => {
         const metadata = siteMetadata();
-        expect(metadata.metadataBase?.href).toBe(new URL(siteConfig.url).href);
+        expect(metadata.metadataBase).toEqual(new URL(siteConfig.url));
         expect(metadata.title).toEqual({
             default: `${siteConfig.name} — ${siteConfig.tagline}`,
             template: `%s | ${siteConfig.name}`,

@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import type { StaticPageDoc } from '@/db/models/site.model';
 import {
     findStaticPageBySlug,
@@ -58,7 +59,7 @@ function toView(page: LeanPage): StaticPageView {
  * redirect manager and then to the 404 page. Also matches `slugHistory`, so an
  * editor renaming a page never breaks an already-published link.
  */
-export const getPublishedPage = cached(
+const loadPublishedPage = cached(
     async (slug: string): Promise<StaticPageView | null> => {
         try {
             const page = (await findStaticPageBySlug(slug)) as LeanPage | null;
@@ -74,6 +75,8 @@ export const getPublishedPage = cached(
     ['static-page'],
     { tags: [CACHE_TAGS.pages], revalidate: CACHE_TTL.long },
 );
+
+export const getPublishedPage = cache(loadPublishedPage);
 
 /**
  * Published page links, used by the footer's company/legal columns, the

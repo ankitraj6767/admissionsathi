@@ -439,7 +439,7 @@ export async function listRecentDatasets(limit = 60): Promise<PredictorDatasetDo
         {
             sort: { createdAt: -1 },
             limit,
-            populate: { path: 'predictor', select: 'name' },
+            populate: { path: 'predictor', model: Predictor, select: 'name' },
         },
     );
 }

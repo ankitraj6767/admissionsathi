@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { ManagementCollegeSource } from '@/components/exams/management-college-source';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { Suspense } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { SortSelect } from '@/components/shared/sort-select';

@@ -1,6 +1,7 @@
 import 'server-only';
 import type { FilterQuery } from 'mongoose';
 import { Exam, ExamDate, type ExamDateDoc, type ExamDoc } from '@/db/models/exam.model';
+import { Course } from '@/db/models/course.model';
 import { connectToDatabase } from '@/db/connect';
 import { escapeRegex } from '@/lib/utils';
 import {
@@ -86,7 +87,7 @@ export async function getExamBySlug(slug: string): Promise<ExamDoc | null> {
     return findOneLean<ExamDoc>(
         Exam,
         { slug, status: 'published' },
-        { populate: [{ path: 'relatedCourses', select: 'name slug level' }] },
+        { populate: { path: 'relatedCourses', model: Course, select: 'name slug level' } },
     );
 }
 

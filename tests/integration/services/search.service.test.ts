@@ -1,10 +1,13 @@
 import { Types } from 'mongoose';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { College } from '@/db/models/college.model';
 import { Course } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { SearchQuery, SearchSynonym } from '@/db/models/system.model';
 import { globalSearch, logSearchQuery } from '@/services/search.service';
+
+// These calls exercise search with a real MongoDB but outside a Next request.
+vi.mock('next/cache', () => ({ unstable_cache: <T>(load: T) => load }));
 
 async function seedCollege(overrides: Record<string, unknown> = {}) {
     return College.create({

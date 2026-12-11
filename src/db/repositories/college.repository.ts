@@ -1,5 +1,5 @@
 import 'server-only';
-import type { FilterQuery } from 'mongoose';
+import type { FilterQuery, ProjectionType } from 'mongoose';
 import {
     College,
     CollegeCourse,
@@ -8,6 +8,8 @@ import {
     type CollegeDoc,
     type RankingDoc,
 } from '@/db/models/college.model';
+import { CourseCategory } from '@/db/models/course.model';
+import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
@@ -160,8 +162,8 @@ export async function getCollegeBySlug(slug: string): Promise<CollegeDoc | null>
         { slug, status: 'published' },
         {
             populate: [
-                { path: 'examsAccepted', select: 'name shortName slug' },
-                { path: 'categories', select: 'name slug icon themeColor' },
+                { path: 'examsAccepted', model: Exam, select: 'name shortName slug' },
+                { path: 'categories', model: CourseCategory, select: 'name slug icon themeColor' },
             ],
         },
     );
@@ -171,23 +173,23 @@ export async function getCollegeBySlugHistory(slug: string): Promise<CollegeDoc 
     return findOneLean<CollegeDoc>(College, { 'slugHistory.slug': slug, status: 'published' });
 }
 
-export async function getCollegesBySlugs(slugs: string[]): Promise<CollegeDoc[]> {
+export async function getCollegesBySlugs(slugs: string[], projection?: ProjectionType<CollegeDoc>): Promise<CollegeDoc[]> {
     if (slugs.length === 0) return [];
     return findLean<CollegeDoc>(
         College,
         { slug: { $in: slugs.slice(0, 4) }, status: 'published' },
-        { limit: 4, sort: { name: 1 } },
+        { limit: 4, sort: { name: 1 }, projection },
     );
 }
 
-export async function listFeaturedColleges(limit = 6): Promise<CollegeDoc[]> {
+export async function listFeaturedColleges(limit = 6, projection: ProjectionType<CollegeDoc> = COLLEGE_CARD_PROJECTION): Promise<CollegeDoc[]> {
     return findLean<CollegeDoc>(
         College,
         { ...PUBLISHED, isFeatured: true },
         {
             sort: { displayOrder: 1, 'ranking.nirfOverall': 1 },
             limit,
-            projection: COLLEGE_CARD_PROJECTION,
+            projection,
         },
     );
 }

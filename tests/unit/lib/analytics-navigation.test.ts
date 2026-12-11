@@ -75,11 +75,17 @@ describe('first-party navigation collection', () => {
 
     it.each([
         '__Secure-authjs.session-token.0=first; __Secure-authjs.session-token.1=second',
-        'unrelated=present',
-    ])('leaves cookie-bearing requests to the existing session resolver (%s)', async (cookie) => {
+        'unrelated=present; authjs.session-token=fixture',
+    ])('resolves Auth.js session cookies (%s)', async (cookie) => {
         await send(page, cookie);
         expect(mocks.actor).toHaveBeenCalledTimes(1);
         expect(mocks.record).toHaveBeenCalledExactlyOnceWith({ ...page, userId: 'viewer' });
+    });
+
+    it('leaves requests with unrelated cookies anonymous', async () => {
+        await send(page, '_ga=fixture; authjs.csrf-token=fixture');
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.record).toHaveBeenCalledExactlyOnceWith({ ...page, userId: undefined });
     });
 
     it('does not trust a client-supplied user ID for cookie-free analytics', async () => {

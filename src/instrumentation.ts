@@ -28,11 +28,10 @@ export async function register(): Promise<void> {
     // A Vercel cold start runs on a visitor's request. Eagerly connecting here
     // made even data-cache hits wait 2–7 seconds and opened unnecessary pools in
     // analytics/static functions. Only a real database read should open a pool.
-    if (process.env.VERCEL === '1') {
-        // Populate paths still need their schemas registered on every instance.
-        await import('@/db/models');
-        return;
-    }
+    // Repositories register the specific models needed by their queries.
+    // Loading the entire registry here would compile every schema even for a
+    // function that only serves a cached response or an anonymous session.
+    if (process.env.VERCEL === '1') return;
 
     // Imported lazily so the module graph of the edge runtime stays untouched.
     const { logger } = await import('@/lib/logger');

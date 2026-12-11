@@ -9,7 +9,7 @@ import {
     type ExamListFilters,
 } from '@/db/repositories/exam.repository';
 import { listColleges } from '@/db/repositories/college.repository';
-import { listArticlesForEntity, listResourcesForExam, listTrendingUpdates } from '@/db/repositories/content.repository';
+import { listArticlesForEntity, listResourcesForExam } from '@/db/repositories/content.repository';
 import { listPredictors } from '@/db/repositories/predictor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { EXAM_CATEGORIES, EXAM_LEVELS, EXAM_MODES } from '@/config/constants';
@@ -75,23 +75,20 @@ export const buildExamFilterGroups = cached(
 /**
  * Detail payload shared by /exams/[slug] and its sub-routes.
  *
- * The heaviest detail loader on the site: eight reads, and the seven related ones
- * cannot start until the exam document resolves. Cached for the same reason as the
- * college and course equivalents, with `news` in the tag list because the payload
- * embeds trending updates.
+ * Related records depend on the exam document, so cache the assembled payload
+ * shared by the overview and its sub-routes.
  */
 const loadExamDetail = cached(
     async (slug: string) => {
         const exam = await getExamBySlug(slug);
         if (!exam) return null;
 
-        const [dates, colleges, papers, mocks, articles, updates, predictors] = await Promise.all([
+        const [dates, colleges, papers, mocks, articles, predictors] = await Promise.all([
             listExamDates(String(exam._id)),
             listColleges({ examId: String(exam._id), excludeManagementDemo: managementCollegeExam(exam.slug), pageSize: 10, sort: 'ranking' }),
             listResourcesForExam(String(exam._id), 'previous_year_paper', 6),
             listResourcesForExam(String(exam._id), 'mock_test', 4),
             listArticlesForEntity('relatedExams', String(exam._id), 4),
-            listTrendingUpdates({ limit: 6 }),
             listPredictors({ limit: 24 }),
         ]);
 
@@ -106,13 +103,12 @@ const loadExamDetail = cached(
             papers,
             mocks,
             articles,
-            updates,
             predictors: examPredictors,
         });
     },
     ['exam-detail'],
     {
-        tags: [CACHE_TAGS.exams, CACHE_TAGS.news, CACHE_TAGS.predictors],
+        tags: [CACHE_TAGS.exams, CACHE_TAGS.predictors],
         revalidate: CACHE_TTL.examDetail,
     },
 );

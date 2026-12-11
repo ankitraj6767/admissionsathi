@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight, Flame } from 'lucide-react';
 import { Card, EmptyState } from '@/components/ui/primitives';
 import { TRENDING_CATEGORY_LABELS, type TrendingCategory } from '@/config/constants';

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { incrementViewCount, recordAnalyticsEvent, recordNavigationEvents } from '@/services/analytics.service';
 import { contentViewEntity, isNavigationPair } from '@/lib/analytics/events';
+import { hasSessionCookie } from '@/lib/auth/session-cookie';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -48,10 +49,7 @@ export async function POST(request: NextRequest) {
         const events = parseEvents(await request.json());
         if (!events.length) return new NextResponse(null, { status: 204 });
 
-        // Auth.js reads the session from cookies. With no Cookie header there
-        // is no session to resolve; any cookie-bearing request still goes
-        // through the existing resolver (including secure and chunked cookies).
-        const actor = request.headers.has('cookie')
+        const actor = hasSessionCookie(request.headers.get('cookie'))
             ? await import('@/lib/auth/session')
                 .then(({ getCurrentActor }) => getCurrentActor())
                 .catch(() => null)

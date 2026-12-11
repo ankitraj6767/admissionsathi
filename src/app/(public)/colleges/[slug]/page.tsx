@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, FaqAccordion, KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';

@@ -1,4 +1,5 @@
-import { handlers } from '@/lib/auth';
+import type { NextRequest } from 'next/server';
+import { hasSessionCookie } from '@/lib/auth/session-cookie';
 
 /**
  * Auth.js v5 catch-all handler.
@@ -9,4 +10,16 @@ import { handlers } from '@/lib/auth';
  */
 export const runtime = 'nodejs';
 
-export const { GET, POST } = handlers;
+export async function GET(request: NextRequest) {
+    if (request.nextUrl.pathname === '/api/auth/session' && !hasSessionCookie(request.headers.get('cookie'))) {
+        return Response.json(null, { headers: { 'Cache-Control': 'private, no-store' } });
+    }
+
+    const { handlers } = await import('@/lib/auth');
+    return handlers.GET(request);
+}
+
+export async function POST(request: NextRequest) {
+    const { handlers } = await import('@/lib/auth');
+    return handlers.POST(request);
+}

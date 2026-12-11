@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useRef, useState } from 'react';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
 import { ArrowRight, Loader2, Plus, Search, X } from 'lucide-react';
 import { Card, RatingStars } from '@/components/ui/primitives';
@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { useComparison } from '@/hooks/use-comparison';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { cn, formatCompactINR, initials } from '@/lib/utils';
-import type { MiniCollege } from '@/app/api/colleges/mini/route';
+import type { MiniCollege } from '@/services/mini-college.service';
 
 interface SuggestHit {
     id: string;
@@ -21,7 +21,8 @@ interface SuggestHit {
 /**
  * Homepage comparison widget.
  * Selection lives in localStorage (shared with college cards and /compare-colleges)
- * and college details are hydrated from a small public Route Handler.
+ * and only a selection that differs from the server-rendered defaults needs
+ * the public Route Handler.
  */
 export function CompareCollegesWidget({
     heading,
@@ -30,6 +31,7 @@ export function CompareCollegesWidget({
     ctaUrl,
     maxColleges,
     defaultSlugs,
+    defaultColleges,
 }: {
     heading: string;
     description?: string;
@@ -37,10 +39,10 @@ export function CompareCollegesWidget({
     ctaUrl?: string;
     maxColleges: number;
     defaultSlugs: string[];
+    defaultColleges: MiniCollege[];
 }) {
     const { slugs, ready, add, remove } = useComparison(maxColleges);
-    const [colleges, setColleges] = useState<MiniCollege[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [selection, setSelection] = useState<{ query: string; colleges: MiniCollege[] }>();
     const [pickerOpen, setPickerOpen] = useState(false);
     const [term, setTerm] = useState('');
     const [hits, setHits] = useState<SuggestHit[]>([]);
@@ -50,25 +52,26 @@ export function CompareCollegesWidget({
     const pickerRef = useRef<HTMLDivElement>(null);
 
     const activeSlugs = slugs.length > 0 ? slugs : defaultSlugs;
-
-    const hydrate = useCallback(async (list: string[]) => {
-        setLoading(true);
-        try {
-            const params = list.length ? `?slugs=${list.join(',')}` : '';
-            const res = await fetch(`/api/colleges/mini${params}`);
-            const data = (await res.json()) as { colleges: MiniCollege[] };
-            setColleges(data.colleges ?? []);
-        } catch {
-            setColleges([]);
-        } finally {
-            setLoading(false);
-        }
-    }, []);
+    const query = activeSlugs.join(',');
+    const usesDefaults = query === defaultSlugs.join(',');
+    const selectedColleges = selection?.query === query ? selection.colleges : undefined;
+    const colleges = usesDefaults ? defaultColleges : selectedColleges ?? [];
+    const loading = !usesDefaults && !selectedColleges;
 
     useEffect(() => {
-        if (!ready) return;
-        void hydrate(activeSlugs);
-    }, [ready, activeSlugs.join(','), hydrate]);
+        if (!ready || usesDefaults) return;
+        const controller = new AbortController();
+        const params = new URLSearchParams({ slugs: query });
+        fetch(`/api/colleges/mini?${params}`, { signal: controller.signal })
+            .then((res) => res.json() as Promise<{ colleges: MiniCollege[] }>)
+            .then((data) => {
+                if (!controller.signal.aborted) setSelection({ query, colleges: data.colleges ?? [] });
+            })
+            .catch(() => {
+                if (!controller.signal.aborted) setSelection({ query, colleges: [] });
+            });
+        return () => controller.abort();
+    }, [ready, query, usesDefaults]);
 
     useEffect(() => {
         if (debounced.trim().length < 2) {

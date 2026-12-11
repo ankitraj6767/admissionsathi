@@ -1,6 +1,6 @@
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import { homeScholarshipDaysLeft } from '@/config/home-scholarships';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Award, CalendarClock } from 'lucide-react';
 import { Badge, Card, SectionHeader } from '@/components/ui/primitives';
 import { formatCompactINR, formatDate } from '@/lib/utils';

@@ -39,6 +39,7 @@ import {
     getHomeUpcomingDates,
 } from '@/services/home-data.service';
 import { getStateOptions } from '@/services/geo.service';
+import { getHomepageMiniColleges } from '@/services/mini-college.service';
 import { buildFaqJsonLd, buildWebsiteJsonLd, buildOrganizationJsonLd, JsonLd } from '@/lib/seo/json-ld';
 import { buildMetadata } from '@/lib/seo/metadata';
 import type {
@@ -108,26 +109,29 @@ export default async function HomePage() {
     const [
         categories, courseOptions, stateOptions, predictors, updates,
         collegeRows, dateRows, scholarshipRows, reviewData, articleRows,
-        counsellorRows, faqRows, directoryGeo,
+        counsellorRows, faqRows, directoryGeo, miniColleges,
     ] = await Promise.all([
-        getHomeCategories({
-            featuredOnly: topCourses.config.categorySlugs.length === 0,
-            slugs: topCourses.config.categorySlugs.length ? topCourses.config.categorySlugs : undefined,
-            limit: topCourses.config.limit,
-        }),
-        getHomeCourseOptions(),
-        getStateOptions(),
-        getHomePredictors({
-            homepageOnly: predictorSection.config.predictorSlugs.length === 0,
-            slugs: predictorSection.config.predictorSlugs.length
-                ? predictorSection.config.predictorSlugs
-                : undefined,
-            limit: predictorSection.config.limit,
-        }),
-        getHomeTrendingUpdates({
-            limit: trending.config.limit,
-            categories: trending.config.categories,
-        }),
+        topCourses.isEnabled
+            ? getHomeCategories({
+                featuredOnly: topCourses.config.categorySlugs.length === 0,
+                slugs: topCourses.config.categorySlugs.length ? topCourses.config.categorySlugs : undefined,
+                limit: topCourses.config.limit,
+            })
+            : Promise.resolve([]),
+        hero.isEnabled ? getHomeCourseOptions() : Promise.resolve([]),
+        hero.isEnabled ? getStateOptions() : Promise.resolve([]),
+        predictorSection.isEnabled
+            ? getHomePredictors({
+                homepageOnly: predictorSection.config.predictorSlugs.length === 0,
+                slugs: predictorSection.config.predictorSlugs.length
+                    ? predictorSection.config.predictorSlugs
+                    : undefined,
+                limit: predictorSection.config.limit,
+            })
+            : Promise.resolve([]),
+        trending.isEnabled
+            ? getHomeTrendingUpdates({ limit: trending.config.limit, categories: trending.config.categories })
+            : Promise.resolve([]),
         // Start below-the-fold reads in the same wave. Disabled sections do no IO.
         featuredColleges.isEnabled
             ? getHomeFeaturedColleges({
@@ -181,6 +185,9 @@ export default async function HomePage() {
                 cityLimit: directorySection.config.cityLimit,
             })
             : Promise.resolve({ states: [], cities: [] }),
+        compare.isEnabled
+            ? getHomepageMiniColleges(compare.config.defaultCollegeSlugs)
+            : Promise.resolve([]),
     ]);
 
     const faqJsonLd =
@@ -234,6 +241,7 @@ export default async function HomePage() {
                                 ctaUrl={compare.ctaUrl}
                                 maxColleges={compare.config.maxColleges}
                                 defaultSlugs={compare.config.defaultCollegeSlugs}
+                                defaultColleges={miniColleges}
                             />
                         ) : null}
                     </div>

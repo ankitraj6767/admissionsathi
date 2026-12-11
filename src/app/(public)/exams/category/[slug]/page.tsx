@@ -1,6 +1,6 @@
 import { isNimcet2027DemoCard } from '@/config/nimcet-2027-demo';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
 import { Engineering2027ExamDate } from '@/components/exams/engineering-2027-schedule';

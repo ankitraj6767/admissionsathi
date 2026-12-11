@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarDays } from 'lucide-react';
 import { Badge, Card, SectionHeader } from '@/components/ui/primitives';
 import { formatDate } from '@/lib/utils';

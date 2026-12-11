@@ -8,6 +8,7 @@ import {
     type CourseDoc,
     type SpecializationDoc,
 } from '@/db/models/course.model';
+import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
 import { escapeRegex } from '@/lib/utils';
 import {
@@ -142,8 +143,8 @@ export async function getCourseBySlug(slug: string): Promise<CourseDoc | null> {
         { slug, status: 'published' },
         {
             populate: [
-                { path: 'entranceExams', select: 'name shortName slug examYear', options: { limit: 12 } },
-                { path: 'category', select: 'name slug icon themeColor' },
+                { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } },
+                { path: 'category', model: CourseCategory, select: 'name slug icon themeColor' },
             ],
         },
     );

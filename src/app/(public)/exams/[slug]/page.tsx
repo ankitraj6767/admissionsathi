@@ -5,7 +5,7 @@ import { Nimcet2027Pending } from '@/components/exams/nimcet-2027-pending';
 import type { Metadata } from 'next';
 import { ManagementCollegeSource } from '@/components/exams/management-college-source';
 import { isManagementDemoCollege, managementCollegeExam } from '@/config/management-exam-colleges';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { Cat2027Schedule } from '@/components/exams/cat-2027-schedule';
 import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';

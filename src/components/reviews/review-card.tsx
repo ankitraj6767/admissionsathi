@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { BadgeCheck, GraduationCap, ThumbsUp } from 'lucide-react';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { REVIEW_SUB_RATINGS } from '@/services/review.service';

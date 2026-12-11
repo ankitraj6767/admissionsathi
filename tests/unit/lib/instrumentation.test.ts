@@ -1,8 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const { connectToDatabase } = vi.hoisted(() => ({ connectToDatabase: vi.fn() }));
+const { connectToDatabase, loadModels } = vi.hoisted(() => ({ connectToDatabase: vi.fn(), loadModels: vi.fn() }));
 vi.mock('@/db/connect', () => ({ connectToDatabase }));
-vi.mock('@/db/models', () => ({}));
+vi.mock('@/db/models', () => {
+    loadModels();
+    return {};
+});
 vi.mock('@/lib/logger', () => ({ logger: { info: vi.fn(), warn: vi.fn() } }));
 
 afterEach(() => vi.unstubAllEnvs());
@@ -14,6 +17,7 @@ describe('serverless startup', () => {
         const { register } = await import('@/instrumentation');
         await register();
         expect(connectToDatabase).not.toHaveBeenCalled();
+        expect(loadModels).not.toHaveBeenCalled();
     });
 
     it('does not load a database in the edge runtime', async () => {

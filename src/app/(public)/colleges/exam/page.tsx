@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 import { formatCompactINR, formatCurrency } from '@/lib/utils';

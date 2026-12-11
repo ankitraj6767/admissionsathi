@@ -18,6 +18,7 @@ import { articleAutocomplete } from '@/db/repositories/content.repository';
 import { cityAutocomplete, stateAutocomplete } from '@/db/repositories/geo.repository';
 import { listPredictorSearchCandidates } from '@/db/repositories/predictor.repository';
 import { scholarshipAutocomplete } from '@/db/repositories/finance.repository';
+import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { formatCompactINR } from '@/lib/utils';
 import { logger } from '@/lib/logger';
 import type { SearchEntityType } from '@/config/constants';
@@ -56,6 +57,19 @@ const GROUP_LABELS: Record<SearchEntityType, string> = {
     city: 'Cities',
     state: 'States',
 };
+
+// The candidate list is identical for every term, so cache it once and match
+// against normalized labels without fetching or lowercasing them per keystroke.
+const getPredictorSearchCandidates = cached(async () => (await listPredictorSearchCandidates()).map((row) => ({
+    id: String(row._id),
+    name: row.name,
+    matchName: row.name.toLowerCase(),
+    matchExam: (row.examShortName ?? '').toLowerCase(),
+    slug: row.slug,
+    subtitle: row.subtitle,
+})), ['search-predictor-candidates'], {
+    tags: [CACHE_TAGS.predictors], revalidate: CACHE_TTL.short,
+});
 
 /**
  * Expands the query with admin-managed synonyms and returns promoted results.
@@ -138,7 +152,7 @@ export async function globalSearch(
             want('scholarship') ? searchScholarships(primary, 3) : Promise.resolve([]),
             want('city') ? cityAutocomplete(primary, 3) : Promise.resolve([]),
             want('state') ? stateAutocomplete(primary, 2) : Promise.resolve([]),
-            want('predictor') ? listPredictorSearchCandidates() : Promise.resolve([]),
+            want('predictor') ? getPredictorSearchCandidates() : Promise.resolve([]),
         ]);
 
     const groups: SearchGroup[] = [];
@@ -189,7 +203,7 @@ export async function globalSearch(
     }
 
     const matchedPredictors = predictors
-        .filter((p) => p.name.toLowerCase().includes(primary) || (p.examShortName ?? '').toLowerCase().includes(primary))
+        .filter((p) => p.matchName.includes(primary) || p.matchExam.includes(primary))
         .slice(0, 3);
 
     if (matchedPredictors.length) {
@@ -198,7 +212,7 @@ export async function globalSearch(
             label: GROUP_LABELS.predictor,
             hits: matchedPredictors.map((p) => ({
                 type: 'predictor' as const,
-                id: String(p._id),
+                id: p.id,
                 label: p.name,
                 sublabel: p.subtitle,
                 url: `/predictors/${p.slug}`,

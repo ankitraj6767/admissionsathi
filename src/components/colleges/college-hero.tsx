@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Award, Building2, CalendarDays, Download, Globe, MapPin, Users } from 'lucide-react';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { Breadcrumbs } from '@/components/shared/page-header';

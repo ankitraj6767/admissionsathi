@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DEFAULT_BRANDING, type BrandingConfig } from '@/lib/branding';
 import { cn } from '@/lib/utils';
 

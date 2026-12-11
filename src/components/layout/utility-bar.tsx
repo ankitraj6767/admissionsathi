@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Mail, Phone, ShieldCheck, Smartphone } from 'lucide-react';
 import { LiveClock } from './live-clock';
 import { readBool, readString, type PublicSettings } from '@/services/settings.service';

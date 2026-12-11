@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { cache } from 'react';
 import { ManagementCollegeSource } from '@/components/exams/management-college-source';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { law2027CollegeExam } from '@/config/law-2027-colleges';
 import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
