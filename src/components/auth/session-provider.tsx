@@ -2,7 +2,10 @@
 
 import { SessionProvider } from 'next-auth/react';
 
-/** Keeps public page rendering static while the header resolves the visitor's session in the browser. */
-export function AuthSessionProvider({ children }: { children: React.ReactNode }) {
-    return <SessionProvider>{children}</SessionProvider>;
+/** Resolve sessions in the browser only when the request carried a session cookie. */
+export function AuthSessionProvider({ children, hasSessionCookie }: {
+    children: React.ReactNode;
+    hasSessionCookie: boolean;
+}) {
+    return <SessionProvider session={hasSessionCookie ? undefined : null}>{children}</SessionProvider>;
 }

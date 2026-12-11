@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { absoluteUrl } from '@/lib/utils';
-import { SITEMAP_SHARDS, type SitemapEntry } from '@/services/sitemap.service';
+import { SITEMAP_SHARDS, type SitemapEntry } from '@/config/sitemap';
 import { renderSitemapIndex, renderUrlSet } from '@/services/sitemap-xml';
 
 vi.mock('@/lib/utils', async (importOriginal) => {

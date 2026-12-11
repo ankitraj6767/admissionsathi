@@ -1,6 +1,6 @@
 import 'server-only';
 import { absoluteUrl } from '@/lib/utils';
-import { SITEMAP_SHARDS, type SitemapEntry, type SitemapShard } from '@/services/sitemap.service';
+import { SITEMAP_SHARDS, type SitemapEntry, type SitemapShard } from '@/config/sitemap';
 
 /**
  * XML serialisation for the sitemap routes.

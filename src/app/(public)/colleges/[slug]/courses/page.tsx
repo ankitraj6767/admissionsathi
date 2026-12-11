@@ -2,7 +2,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
-import { getCollegeDetail } from '@/services/college.service';
+import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 
 export default async function CollegeCoursesPage({
@@ -14,9 +14,10 @@ export default async function CollegeCoursesPage({
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
 
-    const { college, courses } = detail;
+    const { college } = detail;
+    const courses = await getCollegeDetailCourses(String(college._id));
     const byLevel = courses.reduce<Record<string, typeof courses>>((acc, course) => {
-        acc[course.level] = [...(acc[course.level] ?? []), course];
+        (acc[course.level] ??= []).push(course);
         return acc;
     }, {});
 

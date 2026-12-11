@@ -10,7 +10,6 @@ import {
     listRecentSearchQueries,
     listTrendingSearchTerms,
 } from '@/db/repositories/system.repository';
-import { getTopSearchTerms, getZeroResultTerms } from '@/services/analytics.service';
 import { collegeAutocomplete } from '@/db/repositories/college.repository';
 import { courseAutocomplete } from '@/db/repositories/course.repository';
 import { examAutocomplete } from '@/db/repositories/exam.repository';
@@ -311,6 +310,7 @@ export interface SearchInsights {
  * unfiltered (not just active ones) so drafted rules stay visible to admins.
  */
 export async function getSearchInsights(): Promise<SearchInsights> {
+    const { getTopSearchTerms, getZeroResultTerms } = await import('@/services/analytics.service');
     const [topTerms, zeroTerms, recent, synonyms] = await Promise.all([
         getTopSearchTerms(30, 15),
         getZeroResultTerms(30, 15),

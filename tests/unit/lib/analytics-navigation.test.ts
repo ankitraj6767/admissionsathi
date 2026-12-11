@@ -10,7 +10,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@/lib/auth/session', () => ({ getCurrentActor: mocks.actor }));
-vi.mock('@/services/analytics.service', () => ({
+vi.mock('@/services/analytics-collector.service', () => ({
     recordAnalyticsEvent: mocks.record,
     recordNavigationEvents: mocks.recordNavigation,
     incrementViewCount: mocks.increment,

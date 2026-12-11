@@ -1,5 +1,4 @@
 import 'server-only';
-import { Types } from 'mongoose';
 import {
     aggregateEventCounts,
     aggregateEventTrend,
@@ -7,99 +6,23 @@ import {
     aggregateTopSearchTerms,
     aggregateZeroResultTerms,
 } from '@/db/repositories/analytics.repository';
-import { countSearchQueries, createAnalyticsEvent, createAnalyticsEvents } from '@/db/repositories/system.repository';
-import {
-    countPublishedColleges,
-    incrementCollegeViewCount,
-} from '@/db/repositories/college.repository';
+import { countSearchQueries } from '@/db/repositories/system.repository';
+import { countPublishedColleges } from '@/db/repositories/college.repository';
 import {
     countPublishedCourses,
     incrementCourseViewCount,
 } from '@/db/repositories/course.repository';
-import { countPublishedExams, incrementExamViewCount } from '@/db/repositories/exam.repository';
+import { countPublishedExams } from '@/db/repositories/exam.repository';
 import {
     countDraftArticles,
     countPendingReviews,
     countPublishedArticles,
-    incrementArticleViewCount,
 } from '@/db/repositories/content.repository';
 import { countUsers } from '@/db/repositories/user.repository';
 import { countLeads } from '@/db/repositories/lead.repository';
 import { countBookings, countCounsellors } from '@/db/repositories/counsellor.repository';
 import { countPredictorSessions } from '@/db/repositories/predictor.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
-import { logger } from '@/lib/logger';
-
-export interface RecordEventInput {
-    name: string;
-    path?: string;
-    entityType?: string;
-    entityId?: string;
-    entitySlug?: string;
-    referrer?: string;
-    anonymousId?: string;
-    sessionId?: string;
-    device?: 'mobile' | 'tablet' | 'desktop';
-    properties?: Record<string, unknown>;
-    userId?: string;
-}
-
-function analyticsRow(input: RecordEventInput): Record<string, unknown> {
-    return {
-        name: input.name,
-        path: input.path,
-        entityType: input.entityType,
-        entityId:
-            input.entityId && Types.ObjectId.isValid(input.entityId)
-                ? new Types.ObjectId(input.entityId)
-                : undefined,
-        entitySlug: input.entitySlug,
-        referrer: input.referrer,
-        user: input.userId && Types.ObjectId.isValid(input.userId) ? input.userId : undefined,
-        anonymousId: input.anonymousId,
-        sessionId: input.sessionId,
-        device: input.device,
-        properties: input.properties,
-    };
-}
-
-export async function recordAnalyticsEvent(input: RecordEventInput): Promise<void> {
-    try {
-        await createAnalyticsEvent(analyticsRow(input));
-    } catch (error) {
-        logger.warn('analytics.record_failed', {
-            name: input.name,
-            error: error instanceof Error ? error.message : String(error),
-        });
-    }
-}
-
-/** Store both events from one accepted navigation using a single unordered write. */
-export async function recordNavigationEvents(inputs: readonly RecordEventInput[]): Promise<void> {
-    try {
-        await createAnalyticsEvents(inputs.map(analyticsRow));
-    } catch (error) {
-        // Unordered insert may have succeeded for one row. Do not replay and double-count it.
-        logger.warn('analytics.navigation_record_failed', {
-            error: error instanceof Error ? error.message : String(error),
-        });
-    }
-}
-
-/** Increments a view counter without blocking the render. */
-export async function incrementViewCount(
-    entity: 'college' | 'course' | 'exam' | 'article',
-    id: string,
-): Promise<void> {
-    try {
-        if (entity === 'college') await incrementCollegeViewCount(id);
-        else if (entity === 'course') await incrementCourseViewCount(id);
-        else if (entity === 'exam') await incrementExamViewCount(id);
-        else await incrementArticleViewCount(id);
-    } catch {
-        /* counters are best-effort */
-    }
-}
 
 /* ------------------------------------------------------------------ *
  * Admin dashboard aggregations

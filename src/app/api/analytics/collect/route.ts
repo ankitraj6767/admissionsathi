@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { incrementViewCount, recordAnalyticsEvent, recordNavigationEvents } from '@/services/analytics.service';
+import { incrementViewCount, recordAnalyticsEvent, recordNavigationEvents } from '@/services/analytics-collector.service';
 import { contentViewEntity, isNavigationPair } from '@/lib/analytics/events';
 import { hasSessionCookie } from '@/lib/auth/session-cookie';
 

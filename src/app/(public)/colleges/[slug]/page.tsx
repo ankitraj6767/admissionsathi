@@ -1,10 +1,9 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, FaqAccordion, KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
-import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
-import { getCollegeDetail } from '@/services/college.service';
+import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
 import { safeWebUrl } from '@/lib/url';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 
@@ -17,7 +16,12 @@ export default async function CollegeOverviewPage({
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
 
-    const { college, courses, reviews, similar, rankings } = detail;
+    const { college } = detail;
+    const [courses, exams, { reviews, similar, rankings }] = await Promise.all([
+        getCollegeDetailCourses(String(college._id)),
+        getCollegeExamLinks((college.examsAccepted ?? []).map(String)),
+        getCollegeOverviewLists({ _id: college._id, state: college.state, categories: college.categories }),
+    ]);
 
     // Resolved once so the Contact card can decide whether to render the row at
     // all — an unsafe or empty value must not leave an empty bullet behind.
@@ -87,19 +91,17 @@ export default async function CollegeOverviewPage({
 
                 <SectionCard id="admissions" title="Admission process" icon="Route">
                     <RichText html={college.admissionsHtml} />
-                    {college.examsAccepted?.length ? (
+                    {exams.length > 0 ? (
                         <div className="mt-3">
                             <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-soft">
                                 Exams accepted
                             </p>
                             <div className="flex flex-wrap gap-1.5">
-                                {(college.examsAccepted as unknown as { _id: string; shortName: string; slug: string }[]).map(
-                                    (exam) => (
-                                        <Link key={String(exam._id)} href={`/exams/${exam.slug}`} className="chip">
-                                            {exam.shortName}
-                                        </Link>
-                                    ),
-                                )}
+                                {exams.map((exam) => (
+                                    <Link key={exam.id} href={`/exams/${exam.slug}`} className="chip">
+                                        {exam.shortName}
+                                    </Link>
+                                ))}
                             </div>
                         </div>
                     ) : null}
@@ -196,7 +198,7 @@ export default async function CollegeOverviewPage({
                         </p>
                     ) : (
                         <ul className="space-y-3">
-                            {reviews.items.slice(0, 3).map((review) => (
+                            {reviews.items.map((review) => (
                                 <li key={String(review._id)} className="rounded-[12px] border border-line p-3">
                                     <div className="flex items-start justify-between gap-2">
                                         <p className="text-[13px] font-bold text-ink">{review.title}</p>
@@ -278,7 +280,7 @@ export default async function CollegeOverviewPage({
                 {similar.length > 0 ? (
                     <SectionCard title="Similar colleges" icon="GitCompare">
                         <ul className="space-y-2">
-                            {similar.slice(0, 5).map((item) => (
+                            {similar.map((item) => (
                                 <li key={String(item._id)}>
                                     <Link
                                         href={`/colleges/${item.slug}`}

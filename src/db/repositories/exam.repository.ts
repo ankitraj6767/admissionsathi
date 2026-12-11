@@ -208,3 +208,21 @@ export async function listExamsByIds(ids: string[]): Promise<ExamDoc[]> {
     if (!ids.length) return [];
     return findLean<ExamDoc>(Exam, { _id: { $in: ids } }, { projection: EXAM_CARD_PROJECTION, limit: 20 });
 }
+
+/** Linked exams in the editorial order specified on the college. */
+export async function listExamLinksByIds(ids: string[]) {
+    type ExamLink = Pick<ExamDoc, '_id' | 'name' | 'shortName' | 'slug'>;
+    const byId = new Map<string, ExamLink>();
+    // findLean caps each query at 500, even if a college has more references.
+    for (let start = 0; start < ids.length; start += 500) {
+        const batch = ids.slice(start, start + 500);
+        const rows = await findLean<ExamDoc>(Exam, { _id: { $in: batch } }, {
+            projection: { name: 1, shortName: 1, slug: 1 }, limit: batch.length,
+        });
+        for (const row of rows) byId.set(String(row._id), row);
+    }
+    return ids.flatMap((id) => {
+        const row = byId.get(id);
+        return row ? [{ id, name: row.name, shortName: row.shortName, slug: row.slug }] : [];
+    });
+}

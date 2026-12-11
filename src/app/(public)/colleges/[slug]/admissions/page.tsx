@@ -1,7 +1,7 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-blocks';
-import { getCollegeDetail } from '@/services/college.service';
+import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
 
 export default async function CollegeAdmissionsPage({
@@ -13,13 +13,11 @@ export default async function CollegeAdmissionsPage({
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
 
-    const { college, courses } = detail;
-    const exams = (college.examsAccepted ?? []) as unknown as {
-        _id: string;
-        shortName: string;
-        slug: string;
-        name: string;
-    }[];
+    const { college } = detail;
+    const [courses, exams] = await Promise.all([
+        getCollegeDetailCourses(String(college._id)),
+        getCollegeExamLinks((college.examsAccepted ?? []).map(String)),
+    ]);
 
     return (
         <div className="space-y-4">
@@ -35,7 +33,7 @@ export default async function CollegeAdmissionsPage({
                 <SectionCard title="Entrance exams accepted" icon="FileText">
                     <ul className="grid gap-2 sm:grid-cols-2">
                         {exams.map((exam) => (
-                            <li key={String(exam._id)}>
+                            <li key={exam.id}>
                                 <Link
                                     href={`/exams/${exam.slug}`}
                                     className="flex items-center justify-between rounded-[10px] border border-line px-3 py-2.5 transition-colors hover:border-navy-200 hover:bg-muted/60"

@@ -27,104 +27,19 @@ import { listPredictorSitemapSlugs } from '@/db/repositories/predictor.repositor
 import { listStaticPageSitemapSlugs } from '@/db/repositories/site.repository';
 import { COURSE_LEVEL_LANDINGS, EXAM_CATEGORY_LANDINGS } from '@/config/taxonomy';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
+import { markReadFailure } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 
-/** One sitemap entry, mirroring the fields Next.js `MetadataRoute.Sitemap` accepts. */
-export interface SitemapEntry {
-    url: string;
-    lastModified?: Date;
-    changeFrequency?: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
-    priority?: number;
-}
-
-/**
- * Sitemap shard ids.
- *
- * Each id is served as `/sitemaps/<shard>.xml` by
- * `src/app/sitemaps/[shard]/route.ts`, and `src/app/sitemap.xml/route.ts`
- * publishes the `<sitemapindex>` that links them. Splitting by entity keeps
- * every shard well under the 50,000-URL / 50 MB limit and lets crawlers
- * re-fetch only what changed.
- */
-export const SITEMAP_SHARDS = [
-    'static',
-    'colleges',
-    'college-tabs',
-    'courses',
-    'exams',
-    'predictors',
-    'articles',
-    'news',
-    'resources',
-    'scholarships',
-    'finance',
-    'counsellors',
-    'locations',
-    'taxonomy',
-    'pages',
-] as const;
-
-export type SitemapShard = (typeof SITEMAP_SHARDS)[number];
+import { getStaticSitemapEntries, type SitemapEntry, type SitemapShard } from '@/config/sitemap';
 
 /** Hard ceiling per shard. Google rejects sitemaps above 50,000 URLs. */
 const SHARD_LIMIT = 45_000;
-
-/**
- * Public routes that are not derived from a database row.
- *
- * Excluded on purpose: authenticated areas (`/dashboard`, `/admin`), the
- * error pages (`/403`), and anything that only exists behind a query string.
- */
-const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapEntry['changeFrequency'] }[] = [
-    { path: '/', priority: 1, changeFrequency: 'daily' },
-    { path: '/colleges', priority: 0.9, changeFrequency: 'daily' },
-    { path: '/colleges/state', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/colleges/city', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/colleges/course', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/colleges/exam', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/courses', priority: 0.9, changeFrequency: 'daily' },
-    { path: '/courses/category', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/courses/level', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/exams', priority: 0.9, changeFrequency: 'daily' },
-    { path: '/exams/category', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/scholarships/course', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/counselling/state', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/predictors', priority: 0.9, changeFrequency: 'weekly' },
-    { path: '/compare-colleges', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/college-reviews', priority: 0.6, changeFrequency: 'daily' },
-    { path: '/counselling', priority: 0.8, changeFrequency: 'weekly' },
-    { path: '/career-counselling', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/college-counselling', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/course-counselling', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/book-counselling', priority: 0.8, changeFrequency: 'monthly' },
-    { path: '/counsellors', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/education-loans', priority: 0.8, changeFrequency: 'weekly' },
-    { path: '/education-loans/eligibility', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/education-loans/calculator', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/education-loans/compare', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/scholarships', priority: 0.8, changeFrequency: 'weekly' },
-    { path: '/resources', priority: 0.7, changeFrequency: 'daily' },
-    { path: '/articles', priority: 0.8, changeFrequency: 'daily' },
-    { path: '/news', priority: 0.8, changeFrequency: 'hourly' },
-    { path: '/guides', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/previous-year-papers', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/mock-tests', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/ebooks', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/webinars', priority: 0.6, changeFrequency: 'weekly' },
-    { path: '/faqs', priority: 0.5, changeFrequency: 'monthly' },
-    { path: '/ai-assistant', priority: 0.6, changeFrequency: 'monthly' },
-    { path: '/search', priority: 0.3, changeFrequency: 'monthly' },
-];
 
 // Missing last-modified dates stay absent: the render clock is not a content change.
 async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
     // The static shard is code-owned; a cold cache miss does not need MongoDB.
     if (shard === 'static') {
-        return STATIC_ROUTES.map((route) => ({
-            url: route.path,
-            changeFrequency: route.changeFrequency,
-            priority: route.priority,
-        }));
+        return getStaticSitemapEntries();
     }
 
     await connectToDatabase();
@@ -411,13 +326,11 @@ export const getSitemapShard = cached(
             const entries = await loadShard(shard);
             return entries.slice(0, SHARD_LIMIT);
         } catch (error) {
+            markReadFailure();
             logger.error('sitemap.shard_failed', {
                 shard,
                 error: error instanceof Error ? error.message : String(error),
             });
-            if (shard === 'static') {
-                return STATIC_ROUTES.map((route) => ({ url: route.path, priority: route.priority }));
-            }
             return [];
         }
     },

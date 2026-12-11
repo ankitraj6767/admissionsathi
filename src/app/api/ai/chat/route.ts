@@ -4,7 +4,7 @@ import { getCurrentActor } from '@/lib/auth/session';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
 import { saveConversationTurn, streamAssistant } from '@/services/ai.service';
-import { recordAnalyticsEvent } from '@/services/analytics.service';
+import { recordAnalyticsEvent } from '@/services/analytics-collector.service';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

@@ -1,3 +1,5 @@
+import { headers } from 'next/headers';
+import { hasSessionCookie } from '@/lib/auth/session-cookie';
 import { HeaderShell } from './header-shell';
 import { HeaderNavigation } from './header-navigation';
 import { UtilityBar } from './utility-bar';
@@ -12,9 +14,10 @@ import { resolveBranding } from '@/lib/branding';
  * change them without a deploy.
  */
 export async function SiteHeader() {
-    const [settings, headerMenu] = await Promise.all([
+    const [settings, headerMenu, requestHeaders] = await Promise.all([
         getSettings(),
         getMenu('header'),
+        headers(),
     ]);
     const phone = readString(settings, 'contact.phone', '');
     const branding = resolveBranding(settings);
@@ -24,7 +27,7 @@ export async function SiteHeader() {
             <UtilityBar settings={settings} />
 
             <HeaderShell>
-                <AuthSessionProvider>
+                <AuthSessionProvider hasSessionCookie={hasSessionCookie(requestHeaders.get('cookie'))}>
                     <HeaderNavigation items={headerMenu} phone={phone} branding={branding} />
                 </AuthSessionProvider>
             </HeaderShell>

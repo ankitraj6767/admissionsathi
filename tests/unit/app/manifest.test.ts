@@ -15,11 +15,16 @@ vi.mock('@/services/settings.service', () => ({
     ) => (typeof settings[key] === 'string' ? settings[key] : fallback),
 }));
 
-import manifest from '@/app/manifest';
+import { GET } from '@/app/manifest.webmanifest/route';
+import { getSettings } from '@/services/settings.service';
+import { markReadFailure } from '@/lib/db-read-context';
 
 describe('dynamic web manifest', () => {
     it('uses the saved branding values and icons', async () => {
-        const result = await manifest();
+        const response = await GET();
+        expect(response.headers.get('content-type')).toContain('application/manifest+json');
+        expect(response.headers.get('cache-control')).toContain('s-maxage=300');
+        const result = await response.json();
 
         expect(result).toMatchObject({
             name: 'Campus Guide — Find your next step',
@@ -38,5 +43,16 @@ describe('dynamic web manifest', () => {
                 },
             ],
         });
+    });
+
+    it('serves fallback branding without caching it during a failed read', async () => {
+        vi.mocked(getSettings).mockImplementationOnce(async () => {
+            markReadFailure();
+            return {};
+        });
+        const response = await GET();
+        expect(response.status).toBe(200);
+        expect(response.headers.get('cache-control')).toBe('no-store');
+        expect(await response.json()).toMatchObject({ short_name: 'Admission Sathi' });
     });
 });

@@ -18,6 +18,7 @@ export function siteMetadata(settings: Record<string, unknown> = {}): Metadata {
         },
         description,
         applicationName: branding.name,
+        manifest: '/manifest.webmanifest',
         keywords: [
             'college admission',
             'career counselling',

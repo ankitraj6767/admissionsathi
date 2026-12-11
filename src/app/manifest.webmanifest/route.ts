@@ -2,11 +2,11 @@ import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 import { getSettings, readString } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 
 export const dynamic = 'force-dynamic';
 
-/** Dynamic PWA manifest backed by the same branding settings as the website. */
-export default async function manifest(): Promise<MetadataRoute.Manifest> {
+async function buildManifest(): Promise<MetadataRoute.Manifest> {
     const settings = await getSettings();
     const branding = resolveBranding(settings);
 
@@ -36,4 +36,18 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
             { name: 'Book Free Counselling', url: '/book-counselling' },
         ],
     };
+}
+
+/** The manifest uses public branding and can be served directly from the CDN. */
+export async function GET(): Promise<Response> {
+    const headers = { 'Content-Type': 'application/manifest+json; charset=utf-8' };
+    try {
+        const manifest = await withHealthyReads(buildManifest);
+        return Response.json(manifest, {
+            headers: { ...headers, 'Cache-Control': 'public, max-age=60, s-maxage=300' },
+        });
+    } catch (error) {
+        if (!(error instanceof UncacheableRead)) throw error;
+        return Response.json(error.getFallback(), { headers: { ...headers, 'Cache-Control': 'no-store' } });
+    }
 }

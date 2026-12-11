@@ -12,7 +12,7 @@ vi.mock('next/cache', () => ({
             return entries.get(key);
         },
 }));
-vi.mock('@/services/sitemap.service', () => ({
+vi.mock('@/config/sitemap', () => ({
     SITEMAP_SHARDS: ['static', 'college-tabs', 'news'],
 }));
 

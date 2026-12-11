@@ -19,7 +19,7 @@ import {
     getCourseCategoryBySlug,
     listCourseCategories,
 } from '@/db/repositories/course.repository';
-import { findExamIdBySlug, listPublishedExamOptions } from '@/db/repositories/exam.repository';
+import { findExamIdBySlug, listExamLinksByIds, listPublishedExamOptions } from '@/db/repositories/exam.repository';
 import { getCityBySlug, getStateBySlug, listCities, listStates } from '@/db/repositories/geo.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import {
@@ -116,7 +116,7 @@ export const searchColleges = cachePublicFirstPage(
 );
 
 /** Facet counts for the filter panel, computed from the current filter set. */
-export const getCollegeFacets = cached(
+export const getCollegeFacets = cache(cached(
     async (): Promise<{
         ownership: { label: string; value: string; count: number }[];
         states: { label: string; value: string; count: number }[];
@@ -146,7 +146,7 @@ export const getCollegeFacets = cached(
     },
     ['college-facets'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.geo, CACHE_TAGS.courseCategories, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
-);
+));
 
 export async function buildCollegeFilterGroups(): Promise<FilterGroup[]> {
     const facets = await getCollegeFacets();
@@ -227,46 +227,51 @@ export async function buildCollegeFilterGroups(): Promise<FilterGroup[]> {
     ];
 }
 
-/**
- * Full detail payload for /colleges/[slug] and its sub-tabs.
- *
- * Cached because this is the most-visited page shape on the site. The related
- * reads and approved-review rating need the college's `_id`,
- * so they cannot start until the first one lands. The `reviews` tag is included
- * alongside `colleges` so moderating a review updates the college page too, rather
- * than waiting out the TTL.
- *
- * React `cache()` still wraps the cached loader: `generateMetadata` and the layout
- * both call this, and that keeps it to one lookup per request.
- */
+/** Shared record and approved-review rating for the layout, metadata and tabs. */
 const loadCollegeDetail = cached(
     async (slug: string) => {
-        const college = await getCollegeBySlug(slug);
+        const college = await getCollegeBySlug(slug, { populateReferences: false });
         if (!college) {
             const legacy = await getCollegeBySlugHistory(slug);
             return legacy ? { redirectTo: legacy.slug as string } : null;
         }
 
-        const [courses, reviews, similar, rankings, approvedRating] = await Promise.all([
-            listCollegeCourses(String(college._id)),
-            listCollegeReviews(String(college._id), { pageSize: 5 }),
-            listSimilarColleges(college, 6),
-            listCollegeRankings(String(college._id)),
-            aggregateCollegeRating(String(college._id)),
-        ]);
-
         // Public pages and their structured data must not inherit seeded catalogue ratings.
-        const rating = approvedRating ?? {
+        const rating = await aggregateCollegeRating(String(college._id)) ?? {
             overall: 0, placement: 0, faculty: 0, infrastructure: 0, campusLife: 0, valueForMoney: 0, count: 0,
         };
-        return toPlain({ college: { ...college, rating }, courses, reviews, similar, rankings });
+        return toPlain({ college: { ...college, rating } });
     },
-    ['college-detail-with-actual-reviews-v1'],
+    ['college-detail-core'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 
 export const getCollegeDetail = cache(async (slug: string) =>
     reviveDates(await loadCollegeDetail(slug)),
+);
+
+export const getCollegeDetailCourses = cached(
+    async (collegeId: string) => toPlain(await listCollegeCourses(collegeId)),
+    ['college-detail-courses'],
+    { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
+);
+
+export const getCollegeExamLinks = cached((examIds: string[]) => listExamLinksByIds(examIds), ['college-detail-exam-links'], {
+    tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.long,
+});
+
+export const getCollegeOverviewLists = cached(
+    async (college: Pick<CollegeDoc, '_id' | 'state' | 'categories'>) => {
+        const collegeId = String(college._id);
+        const [reviews, similar, rankings] = await Promise.all([
+            listCollegeReviews(collegeId, { pageSize: 3 }),
+            listSimilarColleges(college, 5),
+            listCollegeRankings(collegeId),
+        ]);
+        return toPlain({ reviews, similar, rankings });
+    },
+    ['college-overview-lists'],
+    { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 
 export async function countCollegesForFilter(filters: CollegeListFilters): Promise<number> {

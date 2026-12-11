@@ -156,15 +156,18 @@ export async function listColleges(filters: CollegeListFilters): Promise<Paginat
     });
 }
 
-export async function getCollegeBySlug(slug: string): Promise<CollegeDoc | null> {
+export async function getCollegeBySlug(
+    slug: string,
+    { populateReferences = true } = {},
+): Promise<CollegeDoc | null> {
     return findOneLean<CollegeDoc>(
         College,
         { slug, status: 'published' },
         {
-            populate: [
+            populate: populateReferences ? [
                 { path: 'examsAccepted', model: Exam, select: 'name shortName slug' },
                 { path: 'categories', model: CourseCategory, select: 'name slug icon themeColor' },
-            ],
+            ] : undefined,
         },
     );
 }
@@ -295,7 +298,14 @@ export async function listCollegeCourses(
     return findLean<CollegeCourseDoc>(
         CollegeCourse,
         { college: collegeId, status: 'active' },
-        { sort: { level: 1, courseName: 1 }, limit },
+        {
+            sort: { level: 1, courseName: 1 },
+            limit,
+            projection: {
+                courseName: 1, level: 1, durationLabel: 1, studyMode: 1, totalSeats: 1,
+                annualFee: 1, totalFee: 1, hostelFee: 1, admissionOpen: 1, applicationDeadline: 1,
+            },
+        },
     );
 }
 

@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
-import { getCollegeDetail } from '@/services/college.service';
+import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
 import { formatCompactINR, formatCurrency } from '@/lib/utils';
 
 export default async function CollegeFeesPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -8,7 +8,8 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
 
-    const { college, courses } = detail;
+    const { college } = detail;
+    const courses = await getCollegeDetailCourses(String(college._id));
     const hostelMin = college.hostelFeeRange?.min;
     const hostelMax = college.hostelFeeRange?.max;
 

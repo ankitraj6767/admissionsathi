@@ -1,10 +1,8 @@
 import { notFound } from 'next/navigation';
+import { SITEMAP_SHARDS, type SitemapShard } from '@/config/sitemap';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { SITEMAP_HEADERS, renderUrlSet } from '@/services/sitemap-xml';
-import {
-    SITEMAP_SHARDS,
-    getSitemapShard,
-    type SitemapShard,
-} from '@/services/sitemap.service';
+import { getSitemapShard } from '@/services/sitemap.service';
 
 /**
  * Child sitemaps at `/sitemaps/<shard>.xml`, one per entity group.
@@ -26,6 +24,13 @@ export async function GET(
     const id = raw.replace(/\.xml$/i, '');
     if (!(SITEMAP_SHARDS as readonly string[]).includes(id)) notFound();
 
-    const entries = await getSitemapShard(id as SitemapShard);
-    return new Response(renderUrlSet(entries), { headers: SITEMAP_HEADERS });
+    try {
+        const entries = await withHealthyReads(() => getSitemapShard(id as SitemapShard));
+        return new Response(renderUrlSet(entries), { headers: SITEMAP_HEADERS });
+    } catch (error) {
+        if (!(error instanceof UncacheableRead)) throw error;
+        return new Response(renderUrlSet([]), {
+            headers: { ...SITEMAP_HEADERS, 'Cache-Control': 'no-store' },
+        });
+    }
 }
