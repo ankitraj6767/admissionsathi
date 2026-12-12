@@ -156,8 +156,26 @@ export function getPublishedCourseSummary(slug: string): Promise<CourseSummary |
     );
 }
 
+const sectionFields = {
+    career: { averageSalary: 1, careerHtml: 1, jobRoles: 1, topRecruiters: 1 },
+    syllabus: { syllabusHtml: 1, skills: 1 },
+    fees: { averageFee: 1, durationLabel: 1 },
+    admission: { entranceExams: 1, eligibility: 1, admissionProcess: 1 },
+    specializations: {},
+} as const;
+
+export type CourseSection = keyof typeof sectionFields;
+
+const entranceExams = { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } };
+
+export function getCourseSectionBySlug(slug: string, section: CourseSection) {
+    return findOneLean<CourseDoc>(Course, { slug, status: 'published' }, {
+        projection: { name: 1, shortName: 1, slug: 1, categoryName: 1, ...sectionFields[section] },
+        populate: section === 'admission' ? entranceExams : undefined,
+    });
+}
+
 export async function getCourseBySlug(slug: string, { populateCategory = true } = {}): Promise<CourseDoc | null> {
-    const entranceExams = { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } };
     return findOneLean<CourseDoc>(
         Course,
         { slug, status: 'published' },
@@ -170,7 +188,7 @@ export async function getCourseBySlug(slug: string, { populateCategory = true } 
 }
 
 export async function getCourseBySlugHistory(slug: string): Promise<CourseDoc | null> {
-    return findOneLean<CourseDoc>(Course, { 'slugHistory.slug': slug, status: 'published' });
+    return findOneLean<CourseDoc>(Course, { 'slugHistory.slug': slug, status: 'published' }, { projection: { slug: 1 } });
 }
 
 export async function listFeaturedCourses(limit = 8): Promise<CourseDoc[]> {
@@ -300,7 +318,10 @@ export async function listSpecializations(
     return findLean<SpecializationDoc>(
         Specialization,
         { course: courseId, status: 'active' },
-        { sort: { displayOrder: 1 }, limit },
+        {
+            sort: { displayOrder: 1 }, limit,
+            projection: { name: 1, description: 1, durationMonths: 1, averageSalary: 1, careerScope: 1 },
+        },
     );
 }
 

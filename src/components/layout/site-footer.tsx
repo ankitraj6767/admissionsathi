@@ -1,4 +1,4 @@
-import { FooterDirectory } from './footer-directory';
+import { FooterColumns, FooterDirectory } from './footer-directory';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { faFacebookF } from '@fortawesome/free-brands-svg-icons/faFacebookF';
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
@@ -119,28 +119,11 @@ export async function SiteFooter() {
                         </div>
                     </div>
 
-                    {/* Link columns */}
-                    <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
-                        {columns.map((column) => (
-                            <div key={column.id}>
-                                <p className="mb-2.5 text-[12px] font-bold uppercase tracking-wider text-white">
-                                    {column.label}
-                                </p>
-                                <ul className="space-y-1.5">
-                                    {column.children.map((link) => (
-                                        <li key={link.id}>
-                                            <Link
-                                                href={link.url}
-                                                className="text-[12.5px] text-white/70 transition-colors hover:text-orange"
-                                            >
-                                                {link.label}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
+                    <FooterColumns columns={columns.map(({ id, label, children }) => ({
+                        id,
+                        label,
+                        children: children.map(({ id, label, url }) => ({ id, label, url })),
+                    }))} />
                 </div>
 
                 {/* Newsletter */}

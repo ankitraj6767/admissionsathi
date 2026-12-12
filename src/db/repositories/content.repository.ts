@@ -105,7 +105,7 @@ export async function listRelatedArticles(
             _id: { $ne: article._id },
             $or: [{ category: article.category }, { tags: { $in: article.tags ?? [] } }],
         },
-        { sort: { publishedAt: -1 }, limit, projection: ARTICLE_CARD_PROJECTION },
+        { sort: { publishedAt: -1 }, limit, projection: { title: 1, slug: 1, category: 1 } },
     );
 }
 
@@ -270,6 +270,16 @@ function publicResourceFilter(): FilterQuery<ResourceDoc> {
     return { ...PUBLISHED, $nor: [{ ...CAT_2026_SAMPLE_PAPER }] };
 }
 
+// The detail sidebar only needs links. Keep the original top-six ordering
+// and let the caller exclude the current resource after the limit.
+export function listResourceLinks(type: string) {
+    return findLean<ResourceDoc>(Resource, { ...publicResourceFilter(), type }, {
+        sort: { isFeatured: -1, publishedAt: -1 },
+        limit: 6,
+        projection: { slug: 1, title: 1 },
+    });
+}
+
 export async function listResources(filters: {
     q?: string;
     type?: string;
@@ -292,6 +302,10 @@ export async function listResources(filters: {
         page: filters.page,
         pageSize: filters.pageSize,
         sort: { isFeatured: -1, publishedAt: -1 },
+        projection: {
+            title: 1, slug: 1, type: 1, relatedExamName: 1, year: 1, description: 1,
+            isFree: 1, requiresLogin: 1, durationMinutes: 1, questionCount: 1, publishedAt: 1,
+        },
     });
 }
 
@@ -415,6 +429,18 @@ function publicApprovedReviewFilter(): FilterQuery<ReviewDoc> {
         isDeleted: { $ne: true },
         $nor: demoReviewExclusions(),
     };
+}
+
+// The college's rating aggregation already counts these same approved reviews.
+export function listCollegeReviewPreviews(collegeId: string) {
+    return findLean<ReviewDoc>(Review, { ...publicApprovedReviewFilter(), college: collegeId }, {
+        sort: { createdAt: -1 },
+        limit: 3,
+        projection: {
+            title: 1, 'ratings.overall': 1, reviewText: 1, isAnonymous: 1,
+            authorName: 1, passingYear: 1, createdAt: 1,
+        },
+    });
 }
 
 export async function listCollegeReviews(

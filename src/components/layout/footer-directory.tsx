@@ -91,3 +91,35 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
         </div>
     );
 }
+
+interface FooterColumn {
+    id: string;
+    label: string;
+    children: { id: string; label: string; url: string }[];
+}
+
+export function FooterColumns({ columns }: { columns: FooterColumn[] }) {
+    return (
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+            {columns.map((column) => (
+                <div key={column.id}>
+                    <p className="mb-2.5 text-[12px] font-bold uppercase tracking-wider text-white">
+                        {column.label}
+                    </p>
+                    <ul className="space-y-1.5">
+                        {column.children.map((link) => (
+                            <li key={link.id}>
+                                <Link
+                                    href={link.url}
+                                    className="text-[12.5px] text-white/70 transition-colors hover:text-orange"
+                                >
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    );
+}

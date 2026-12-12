@@ -223,7 +223,7 @@ export async function listSimilarColleges(
             _id: { $ne: college._id },
             $or: [{ state: college.state }, { categories: { $in: college.categories ?? [] } }],
         },
-        { sort: { 'rating.overall': -1 }, limit, projection: COLLEGE_CARD_PROJECTION },
+        { sort: { 'rating.overall': -1 }, limit, projection: { name: 1, slug: 1, cityName: 1, stateName: 1, 'feeRange.min': 1 } },
     );
 }
 
@@ -361,7 +361,7 @@ export async function listCollegeRankings(collegeId: string): Promise<RankingDoc
     return findLean<RankingDoc>(
         Ranking,
         { college: collegeId, status: 'active' },
-        { sort: { year: -1, rank: 1 }, limit: 20 },
+        { sort: { year: -1, rank: 1 }, limit: 20, projection: { publisher: 1, categoryName: 1, year: 1, rank: 1 } },
     );
 }
 

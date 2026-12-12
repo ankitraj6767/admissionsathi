@@ -1,7 +1,8 @@
 import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { Course } from '@/db/models/course.model';
-import { getPublishedCourseSummary } from '@/db/repositories/course.repository';
+import { Exam } from '@/db/models/exam.model';
+import { getCourseSectionBySlug, getPublishedCourseSummary } from '@/db/repositories/course.repository';
 
 describe('getPublishedCourseSummary', () => {
     it('returns only public listing fields and omits rich content and references', async () => {
@@ -26,5 +27,23 @@ describe('getPublishedCourseSummary', () => {
     it('does not expose drafts through listing pages', async () => {
         await Course.collection.insertOne({ slug: 'draft-course', status: 'draft' });
         expect(await getPublishedCourseSummary('draft-course')).toBeNull();
+        expect(await getCourseSectionBySlug('draft-course', 'fees')).toBeNull();
+    });
+});
+
+it('projects only the selected course section and populates exams for admission', async () => {
+    const exam = await Exam.collection.insertOne({ name: 'Entrance Test', slug: 'entrance-test' });
+    const common = { _id: new Types.ObjectId(), name: 'Engineering', slug: 'engineering', categoryName: 'Technology' };
+    await Course.collection.insertOne({
+        ...common, status: 'published', entranceExams: [exam.insertedId], eligibility: 'Class XII',
+        syllabusHtml: '<p>Modules</p>', careerHtml: '<p>Career</p>', durationLabel: '4 years',
+    });
+    expect(await getCourseSectionBySlug(common.slug, 'career')).toEqual({ ...common, careerHtml: '<p>Career</p>' });
+    expect(await getCourseSectionBySlug(common.slug, 'syllabus')).toEqual({ ...common, syllabusHtml: '<p>Modules</p>' });
+    expect(await getCourseSectionBySlug(common.slug, 'fees')).toEqual({ ...common, durationLabel: '4 years' });
+    expect(await getCourseSectionBySlug(common.slug, 'specializations')).toEqual(common);
+    expect(await getCourseSectionBySlug(common.slug, 'admission')).toEqual({
+        ...common, eligibility: 'Class XII',
+        entranceExams: [{ _id: exam.insertedId, name: 'Entrance Test', slug: 'entrance-test' }],
     });
 });

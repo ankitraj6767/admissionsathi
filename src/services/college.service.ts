@@ -13,7 +13,7 @@ import {
     listSimilarColleges,
     type CollegeListFilters,
 } from '@/db/repositories/college.repository';
-import { aggregateCollegeRating, listCollegeReviews } from '@/db/repositories/content.repository';
+import { aggregateCollegeRating, listCollegeReviewPreviews } from '@/db/repositories/content.repository';
 import {
     findCourseIdBySlug,
     getCourseCategoryBySlug,
@@ -288,15 +288,19 @@ export const getCollegeDetailCourses = cached(
     { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
 );
 
-export const getCollegeExamLinks = cached((examIds: string[]) => listExamLinksByIds(examIds), ['college-detail-exam-links'], {
+const loadCollegeExamLinks = cached((examIds: string[]) => listExamLinksByIds(examIds), ['college-detail-exam-links'], {
     tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.long,
 });
+
+export function getCollegeExamLinks(examIds: string[]) {
+    return examIds.length ? loadCollegeExamLinks(examIds) : Promise.resolve([]);
+}
 
 export const getCollegeOverviewLists = cached(
     async (college: Pick<CollegeDoc, '_id' | 'state' | 'categories'>) => {
         const collegeId = String(college._id);
         const [reviews, similar, rankings] = await Promise.all([
-            listCollegeReviews(collegeId, { pageSize: 3 }),
+            listCollegeReviewPreviews(collegeId),
             listSimilarColleges(college, 5),
             listCollegeRankings(collegeId),
         ]);

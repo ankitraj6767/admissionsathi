@@ -181,14 +181,14 @@ export default async function CollegeOverviewPage({
                     id="reviews"
                     title="Student reviews"
                     icon="Star"
-                    description={`${reviews.total} approved reviews`}
+                    description={`${college.rating.count} approved reviews`}
                     actions={
                         <Link href={`/colleges/${college.slug}/reviews`} className="link-more">
                             All reviews →
                         </Link>
                     }
                 >
-                    {reviews.items.length === 0 ? (
+                    {reviews.length === 0 ? (
                         <p className="text-[13px] text-ink-soft">
                             No reviews published yet.{' '}
                             <Link href={`/colleges/${college.slug}/reviews`} className="font-semibold text-orange">
@@ -198,7 +198,7 @@ export default async function CollegeOverviewPage({
                         </p>
                     ) : (
                         <ul className="space-y-3">
-                            {reviews.items.map((review) => (
+                            {reviews.map((review) => (
                                 <li key={String(review._id)} className="rounded-[12px] border border-line p-3">
                                     <div className="flex items-start justify-between gap-2">
                                         <p className="text-[13px] font-bold text-ink">{review.title}</p>

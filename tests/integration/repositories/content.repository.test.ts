@@ -11,6 +11,9 @@ import {
     listRecentlyUpdatedArticles,
     listReviewedColleges,
     listResources,
+    listResourceLinks,
+    listCollegeReviewPreviews,
+    aggregateCollegeRating,
     listResourcesForExam,
     listResourceSitemapSlugs,
     searchResourcePassages,
@@ -297,11 +300,15 @@ describe('public CAT 2026 sample paper visibility', () => {
 
     it('excludes the sample before pagination, direct reads, search, exam papers and sitemap projection', async () => {
         await Resource.create({ ...seed, isFeatured: true });
-        await Resource.create(another);
+        await Resource.create({ ...another, contentHtml: '<p>Full body</p>' });
 
         const page = await listResources({ q: 'CAT', type: 'previous_year_paper', pageSize: 1 });
         expect(page).toMatchObject({ total: 1, hasNext: false });
         expect(page.items.map((item) => item.slug)).toEqual([another.slug]);
+        expect(page.items[0]).not.toHaveProperty('contentHtml');
+        expect(await listResourceLinks(seed.type)).toEqual([
+            { _id: page.items[0]._id, slug: another.slug, title: another.title },
+        ]);
         expect(await getResourceBySlug(seed.slug)).toBeNull();
         expect((await listResourcesForExam(String(examId), seed.type, 1)).map((item) => item.slug))
             .toEqual([another.slug]);
@@ -317,4 +324,19 @@ describe('public CAT 2026 sample paper visibility', () => {
         expect((await listResources({ type: seed.type })).items.map((item) => item.slug)).toContain(seed.slug);
         expect((await listResourceSitemapSlugs(1, { type: seed.type })).map((item) => item.slug)).toContain(seed.slug);
     });
+});
+
+it('limits the college preview to three approved reviews while the rating counts all four', async () => {
+    for (let i = 0; i < 4; i++) await seedReview({ title: 'Published review ' + i });
+    await seedReview({ moderationStatus: 'pending', title: 'Pending review' });
+    const id = String(COLLEGE_ID);
+    const previews = await listCollegeReviewPreviews(id);
+    expect(previews).toHaveLength(3);
+    for (const preview of previews) {
+        expect(preview.title).toMatch(/^Published/);
+        expect(preview.ratings).toEqual({ overall: 4 });
+        expect(preview).not.toHaveProperty('email');
+        expect(preview).not.toHaveProperty('ipHash');
+    }
+    expect((await aggregateCollegeRating(id))?.count).toBe(4);
 });

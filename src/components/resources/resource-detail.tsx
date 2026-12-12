@@ -1,24 +1,31 @@
+import { cache } from 'react';
+import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
-import { getResourceBySlug, listResources } from '@/db/repositories/content.repository';
+import { getResourceBySlug, listResourceLinks } from '@/db/repositories/content.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { RESOURCE_TYPE_META } from './resource-listing';
 import { formatDate } from '@/lib/utils';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import type { ResourceType } from '@/config/constants';
 
+const readResource = cache(getResourceBySlug);
+const getResourceLinks = cached(
+    async (type: string) => toPlain(await listResourceLinks(type)),
+    ['resource-sidebar-links'],
+    { tags: [CACHE_TAGS.resources], revalidate: CACHE_TTL.medium },
+);
+
 /** Shared detail view for every resource type. */
 export async function ResourceDetail({ slug, basePath }: { slug: string; basePath: string }) {
-    const resource = await getResourceBySlug(slug);
+    const resource = await readResource(slug);
     if (!resource) notFound();
 
     const meta = RESOURCE_TYPE_META[resource.type as ResourceType];
-    const related = toPlain(
-        await listResources({ type: resource.type, pageSize: 6 }),
-    ).items.filter((item) => item.slug !== resource.slug);
+    const related = (await getResourceLinks(resource.type)).filter((item) => item.slug !== resource.slug);
 
     return (
         <>
@@ -139,7 +146,7 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
 }
 
 export async function buildResourceMetadataFor(slug: string, basePath: string) {
-    const resource = await getResourceBySlug(slug);
+    const resource = await readResource(slug);
     const { buildMetadata } = await import('@/lib/seo/metadata');
     if (!resource) {
         return buildMetadata({ title: 'Resource not found', path: `${basePath}/${slug}`, noIndex: true });

@@ -2,12 +2,13 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound, redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner } from '@/components/shared/content-blocks';
-import { getCourseDetail } from '@/services/course.service';
+import { getCourseSection } from '@/services/course.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import type { Metadata } from 'next';
 
-export type CourseSubpageKind = 'specializations' | 'admission' | 'syllabus' | 'career' | 'fees';
+import type { CourseSection as CourseSubpageKind } from '@/db/repositories/course.repository';
+export type { CourseSubpageKind };
 
 const LABELS: Record<CourseSubpageKind, { title: string; description: string }> = {
     specializations: {
@@ -36,7 +37,7 @@ export async function buildCourseSubpageMetadata(
     slug: string,
     kind: CourseSubpageKind,
 ): Promise<Metadata> {
-    const detail = await getCourseDetail(slug);
+    const detail = await getCourseSection(slug, kind);
     if (!detail || 'redirectTo' in detail) {
         return buildMetadata({ title: 'Not found', path: `/courses/${slug}/${kind}`, noIndex: true });
     }
@@ -56,9 +57,9 @@ export async function CourseSubpage({
 }: {
     slug: string;
     kind: CourseSubpageKind;
-    children: (detail: NonNullable<Awaited<ReturnType<typeof getCourseDetail>>>) => React.ReactNode;
+    children: (detail: NonNullable<Awaited<ReturnType<typeof getCourseSection>>>) => React.ReactNode;
 }) {
-    const detail = await getCourseDetail(slug);
+    const detail = await getCourseSection(slug, kind);
     if (!detail) notFound();
     if ('redirectTo' in detail) redirect(`/courses/${detail.redirectTo}/${kind}`);
 

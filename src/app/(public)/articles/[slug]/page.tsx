@@ -6,7 +6,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, FaqAccordion, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
 import { getArticleBySlug, listRelatedArticles } from '@/db/repositories/content.repository';
-import { toPlain } from '@/db/repositories/base.repository';
+import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -19,6 +19,13 @@ import {
 
 // Metadata and the page share one published-article read for this render.
 const readArticle = cache(getArticleBySlug);
+// Keep publication status and the live view counter fresh. Only reuse the sidebar.
+const readRelated = cached(
+    async (criteria: Parameters<typeof listRelatedArticles>[0]) =>
+        (await listRelatedArticles(criteria, 4)).map(({ slug, title, category }) => ({ slug, title, category })),
+    ['article-sidebar'],
+    { tags: [CACHE_TAGS.articles], revalidate: CACHE_TTL.medium },
+);
 
 export async function generateMetadata({
     params,
@@ -47,7 +54,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
     const article = await readArticle(slug);
     if (!article) notFound();
 
-    const related = toPlain(await listRelatedArticles(article, 4));
+    const related = await readRelated({ _id: article._id, category: article.category, tags: article.tags });
 
     const faqJson = buildFaqJsonLd((article.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
 
@@ -146,7 +153,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                             <SectionCard title="Related articles" icon="Newspaper">
                                 <ul className="space-y-2.5">
                                     {related.map((item) => (
-                                        <li key={String(item._id)}>
+                                        <li key={item.slug}>
                                             <Link href={`/articles/${item.slug}`} className="group block">
                                                 <Badge tone="neutral">{item.category}</Badge>
                                                 <span className="mt-1 block text-[12.5px] font-semibold text-ink group-hover:text-navy-700">

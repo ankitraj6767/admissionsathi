@@ -3,6 +3,8 @@ import { cache } from 'react';
 import {
     getCourseBySlug,
     getCourseBySlugHistory,
+    getCourseSectionBySlug,
+    type CourseSection,
     getCourseCategoryBySlug,
     listCourseCategories,
     listCourses,
@@ -139,12 +141,26 @@ export const buildCourseFilterGroups = cached(
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 );
 
-/**
- * Detail payload for /courses/[slug] and its sub-routes.
- *
- * Same reasoning as `getCollegeDetail`: four related reads that cannot start until
- * the course document resolves, on a page with six tabs that each re-run it.
- */
+// Metadata and the section body share a single read. Only the overview
+// displays the full set of related courses, colleges, articles and exams.
+export const getCourseSection = cache(cached(
+    async (slug: string, section: CourseSection) => {
+        const course = await getCourseSectionBySlug(slug, section);
+        if (!course) {
+            const legacy = await getCourseBySlugHistory(slug);
+            return legacy ? { redirectTo: legacy.slug } : null;
+        }
+        const id = String(course._id);
+        return toPlain({
+            course,
+            specializations: section === 'specializations' ? await listSpecializations(id) : [],
+            colleges: section === 'fees' ? await listCourseCollegeFeeOptions(id) : [],
+        });
+    },
+    ['course-section'],
+    { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
+));
+
 const loadCourseDetail = cached(
     async (slug: string) => {
         const course = await getCourseBySlug(slug, { populateCategory: false });

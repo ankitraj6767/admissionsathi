@@ -1,3 +1,4 @@
+import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
@@ -82,6 +83,22 @@ export interface ResourceListingProps {
     searchParams: { q?: string; exam?: string; year?: string; page?: string; type?: string };
 }
 
+const getExamChips = cached(
+    async () => (await listFeaturedExams(10)).map((exam) => ({
+        id: String(exam._id),
+        shortName: exam.shortName,
+    })),
+    ['resource-exam-chips'],
+    { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
+);
+
+// Limit shared cache keys to the default directory and known resource types.
+const getFirstPage = cached(
+    async (type: ResourceType | null) => toPlain(await listResources({ type: type ?? undefined, page: 1, pageSize: 15 })),
+    ['resource-directory'],
+    { tags: [CACHE_TAGS.resources], revalidate: CACHE_TTL.medium },
+);
+
 /** Shared listing for every resource type (papers, mocks, e-books, webinars, guides). */
 export async function ResourceListing({
     type,
@@ -93,15 +110,15 @@ export async function ResourceListing({
 }: ResourceListingProps) {
     const activeType = type ?? (searchParams.type as ResourceType | undefined);
 
+    const page = Number(searchParams.page) || 1;
+    const year = Number(searchParams.year) || undefined;
+    const useFirstPage = page === 1 && !searchParams.q && !year && (!activeType || RESOURCE_TYPES.includes(activeType));
+
     const [result, exams] = await Promise.all([
-        listResources({
-            q: searchParams.q,
-            type: activeType,
-            year: Number(searchParams.year) || undefined,
-            page: Number(searchParams.page) || 1,
-            pageSize: 15,
-        }).then(toPlain),
-        listFeaturedExams(10).then(toPlain),
+        useFirstPage
+            ? getFirstPage(activeType || null)
+            : listResources({ q: searchParams.q, type: activeType, year, page, pageSize: 15 }),
+        type ? getExamChips() : [],
     ]);
 
     return (
@@ -144,7 +161,7 @@ export async function ResourceListing({
                             All exams
                         </Chip>
                         {exams.map((exam) => (
-                            <Chip key={String(exam._id)} href={`${basePath}?q=${encodeURIComponent(exam.shortName)}`}>
+                            <Chip key={exam.id} href={`${basePath}?q=${encodeURIComponent(exam.shortName)}`}>
                                 {exam.shortName}
                             </Chip>
                         ))}
