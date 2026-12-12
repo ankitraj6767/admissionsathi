@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 // Registers every model: getCollegeBySlug populates Exam and CourseCategory.
 import '@/db/models';
 import { College } from '@/db/models/college.model';
+import { State, City } from '@/db/models/geo.model';
+import { Exam } from '@/db/models/exam.model';
+import { CourseCategory } from '@/db/models/course.model';
 import {
     adjustCollegeSavedCount,
     buildCollegeFilter,
@@ -12,6 +15,7 @@ import {
     getCollegeBySlugHistory,
     getCollegesBySlugs,
     listColleges,
+    loadCollegeFacets,
 } from '@/db/repositories/college.repository';
 
 const STATE_ID = new Types.ObjectId();
@@ -393,5 +397,36 @@ describe('adjustCollegeSavedCount', () => {
         await adjustCollegeSavedCount(String(target._id), 1);
 
         expect((await College.findById(other._id).lean())?.savedCount).toBe(0);
+    });
+});
+
+describe('college directory facets', () => {
+    it('retains every group when collections are empty', async () => {
+        expect(await loadCollegeFacets()).toEqual({ ownership: [], states: [], cities: [], categories: [], exams: [] });
+    });
+
+    it('preserves public counts, display order and the limit before excluding empty locations', async () => {
+        await seedCollege();
+        await seedCollege({ slug: 'unpublished', status: 'draft' });
+        await seedCollege({ slug: 'removed', isDeleted: true });
+        await Exam.collection.insertMany([
+            { slug: 'visible', shortName: 'Visible', status: 'published' },
+            { slug: 'deleted', shortName: 'Deleted', status: 'published', isDeleted: true },
+            { slug: 'draft', shortName: 'Draft', status: 'draft' },
+        ]);
+        await State.collection.insertMany(Array.from({ length: 41 }, (_, i) => ({
+            slug: 's-' + i, name: 'State ' + i, code: String(i), displayOrder: i,
+            status: 'active', collegeCount: i,
+        })));
+        const city = await City.collection.insertOne({
+            slug: 'city', name: 'City', status: 'active', collegeCount: 3, state: STATE_ID,
+        });
+        await CourseCategory.collection.insertOne({ status: 'active', name: 'Law', slug: 'law', collegeCount: 0 });
+        const facets = await loadCollegeFacets();
+        expect(facets.ownership).toEqual([{ label: 'Government', value: 'Government', count: 1 }]);
+        expect(facets.exams).toEqual([{ label: 'Visible', value: 'visible' }]);
+        expect(facets.states.map((s) => s.count)).toEqual(Array.from({ length: 39 }, (_, i) => i + 1));
+        expect(facets.cities).toEqual([{ id: String(city.insertedId), label: 'City', value: 'city', count: 3 }]);
+        expect(facets.categories).toEqual([{ id: expect.any(String), label: 'Law', value: 'law', count: 0 }]);
     });
 });

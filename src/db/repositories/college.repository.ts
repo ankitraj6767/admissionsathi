@@ -1,5 +1,5 @@
 import 'server-only';
-import type { FilterQuery, ProjectionType } from 'mongoose';
+import type { FilterQuery, PipelineStage, ProjectionType } from 'mongoose';
 import {
     College,
     CollegeCourse,
@@ -8,6 +8,7 @@ import {
     type CollegeDoc,
     type RankingDoc,
 } from '@/db/models/college.model';
+import { City, State } from '@/db/models/geo.model';
 import { CourseCategory } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
@@ -263,13 +264,69 @@ export async function listCollegeSitemapSlugs(limit: number): Promise<SlugRow[]>
     return listSlugRows<CollegeDoc>(College, SITEMAP_FILTER, { limit });
 }
 
-/** Ownership facet counts for the college filter panel. */
-export async function aggregateCollegeOwnershipCounts(): Promise<{ _id: string; count: number }[]> {
-    return aggregateLean<{ _id: string; count: number }>(College, [
+interface FacetOption {
+    id: string;
+    label: string;
+    value: string;
+    count: number;
+}
+
+interface CollegeFacets {
+    ownership: Omit<FacetOption, 'id'>[];
+    states: FacetOption[];
+    cities: FacetOption[];
+    categories: FacetOption[];
+    exams: Pick<FacetOption, 'label' | 'value'>[];
+}
+
+function optionsBranch(
+    key: 'states' | 'cities' | 'categories' | 'exams',
+    coll: string,
+    sort: Record<string, 1 | -1>,
+    limit: number,
+): PipelineStage.UnionWith {
+    const exams = key === 'exams';
+    return {
+        $unionWith: {
+            coll,
+            pipeline: [
+                // Aggregations bypass the exam model's soft-delete find hook.
+                { $match: exams ? { status: 'published', isDeleted: { $ne: true } } : { status: 'active' } },
+                { $sort: sort },
+                { $limit: limit },
+                // Preserve the directory's top-N window before excluding empty locations.
+                ...(key === 'states' || key === 'cities' ? [{ $match: { collegeCount: { $gt: 0 } } }] : []),
+                { $project: exams
+                    ? { _id: 0, label: '$shortName', value: '$slug' }
+                    : { _id: 0, id: { $toString: '$_id' }, label: '$name', value: '$slug', count: '$collegeCount' },
+                },
+                { $group: { _id: key, options: { $push: '$$ROOT' } } },
+            ],
+        },
+    };
+}
+
+// One pool checkout per refresh. Each branch returns a single ordered group,
+// so even a full directory fits in the first MongoDB cursor batch.
+export async function loadCollegeFacets(): Promise<CollegeFacets> {
+    type Group = { [K in keyof CollegeFacets]: { _id: K; options: CollegeFacets[K] } }[keyof CollegeFacets];
+    const groups = await aggregateLean<Group>(College, [
         { $match: { status: 'published', isDeleted: { $ne: true } } },
         { $group: { _id: '$ownership', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
+        { $group: { _id: 'ownership', options: { $push: { label: '$_id', value: '$_id', count: '$count' } } } },
+        optionsBranch('states', State.collection.name, { displayOrder: 1, name: 1 }, 40),
+        optionsBranch('cities', City.collection.name, { displayOrder: 1, collegeCount: -1, name: 1 }, 40),
+        optionsBranch('categories', CourseCategory.collection.name, { displayOrder: 1 }, 12),
+        optionsBranch('exams', Exam.collection.name, { displayOrder: 1 }, 20),
     ]);
+    const result: CollegeFacets = { ownership: [], states: [], cities: [], categories: [], exams: [] };
+    for (const group of groups) {
+        if (group._id === 'ownership') result.ownership = group.options;
+        else if (group._id === 'exams') result.exams = group.options;
+        else result[group._id] = group.options;
+    }
+    return result;
 }
 
 /** Ids for a set of slugs, used when persisting a comparison. */

@@ -2,7 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
 import {
-    aggregateCollegeOwnershipCounts,
+    loadCollegeFacets,
     buildCollegeFilter,
     countColleges,
     getCollegeBySlug,
@@ -17,10 +17,9 @@ import { aggregateCollegeRating, listCollegeReviewPreviews } from '@/db/reposito
 import {
     findCourseIdBySlug,
     getCourseCategoryBySlug,
-    listCourseCategories,
 } from '@/db/repositories/course.repository';
-import { findExamIdBySlug, listExamLinksByIds, listPublishedExamOptions } from '@/db/repositories/exam.repository';
-import { getCityBySlug, getStateBySlug, listCities, listStates } from '@/db/repositories/geo.repository';
+import { findExamIdBySlug, listExamLinksByIds } from '@/db/repositories/exam.repository';
+import { getCityBySlug, getStateBySlug } from '@/db/repositories/geo.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import {
     ACCREDITATIONS,
@@ -152,29 +151,8 @@ export const searchColleges = cachePublicFirstPage(
     { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'relevance', emptyFilters: ['ownership', 'approval', 'accreditation', 'hostel'] },
 );
 
-/** Facet counts for the filter panel, computed from the current filter set. */
 export const getCollegeFacets = cache(cached(
-    async () => {
-        const [ownershipRows, states, cities, categories, exams] = await Promise.all([
-            aggregateCollegeOwnershipCounts(),
-            listStates({ limit: 40 }),
-            listCities({ limit: 40 }),
-            listCourseCategories({ limit: 12 }),
-            listPublishedExamOptions({ limit: 20, sort: { displayOrder: 1 } }),
-        ]);
-
-        return {
-            ownership: ownershipRows.map((r) => ({ label: r._id, value: r._id, count: r.count })),
-            states: states
-                .filter((s) => s.collegeCount > 0)
-                .map((s) => ({ id: String(s._id), label: s.name, value: s.slug, count: s.collegeCount })),
-            cities: cities
-                .filter((c) => c.collegeCount > 0)
-                .map((c) => ({ id: String(c._id), label: c.name, value: c.slug, count: c.collegeCount })),
-            categories: categories.map((c) => ({ id: String(c._id), label: c.name, value: c.slug, count: c.collegeCount })),
-            exams: exams.map((e) => ({ label: e.shortName, value: e.slug })),
-        };
-    },
+    loadCollegeFacets,
     ['college-facets'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.geo, CACHE_TAGS.courseCategories, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));

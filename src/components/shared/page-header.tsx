@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';

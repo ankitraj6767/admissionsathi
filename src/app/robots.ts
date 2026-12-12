@@ -55,7 +55,7 @@ export default function robots(): MetadataRoute.Robots {
                 ],
             },
             {
-                userAgent: ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'meta-webindexer', 'Bytespider'],
+                userAgent: ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'meta-webindexer', 'Meta-ExternalAgent', 'Bytespider'],
                 disallow: '/',
             },
         ],
