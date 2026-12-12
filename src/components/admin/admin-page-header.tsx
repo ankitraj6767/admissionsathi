@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ChevronRight } from 'lucide-react';
 import { Icon } from '@/components/ui/icon';
 

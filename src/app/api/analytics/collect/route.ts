@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { incrementViewCount, recordAnalyticsEvent, recordAnalyticsEvents } from '@/services/analytics-collector.service';
-import { contentViewEntity, isNavigationPair, MAX_ANALYTICS_BATCH_EVENTS } from '@/lib/analytics/events';
+import { incrementViewCount, recordAnalyticsEvent, recordAnalyticsEvents, recordAutocompleteQueries } from '@/services/analytics-collector.service';
+import { ANALYTICS_EVENTS, contentViewEntity, isNavigationPair, MAX_ANALYTICS_BATCH_EVENTS } from '@/lib/analytics/events';
 import { hasSessionCookie } from '@/lib/auth/session-cookie';
 
 export const runtime = 'nodejs';
@@ -71,7 +71,11 @@ export async function POST(request: NextRequest) {
             await recordAnalyticsEvents(records).catch(() => undefined);
         }
         // Content counters still run even if the event write fails.
-        await Promise.allSettled(events.map(recordContentView));
+        const writes = events.map(recordContentView);
+        if (events.some(({ name }) => name === ANALYTICS_EVENTS.search || name === ANALYTICS_EVENTS.searchZeroResults)) {
+            writes.push(recordAutocompleteQueries(events));
+        }
+        await Promise.allSettled(writes);
     } catch {
         /* never surface analytics failures to the client */
     }

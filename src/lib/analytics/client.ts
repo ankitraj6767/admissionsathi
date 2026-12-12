@@ -203,6 +203,10 @@ function enabledProviders(): AnalyticsAdapter[] {
         .map((id) => ALL[id]);
 }
 
+export function firstPartyAnalyticsEnabled(): boolean {
+    return enabledProviders().includes(firstParty);
+}
+
 export function track(payload: AnalyticsPayload): void {
     if (typeof window === 'undefined') return;
     for (const adapter of enabledProviders()) {

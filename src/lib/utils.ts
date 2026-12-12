@@ -67,6 +67,7 @@ export function formatCompactCount(value: number, suffix = '+'): string {
 // Date grids format many values with the same locale and options. Reuse the
 // formatter, not the output or user options, and leave request data uncached.
 let defaultDateFormatter: Intl.DateTimeFormat | undefined;
+const dateFormats = new Map<string, Intl.DateTimeFormat>();
 
 export function formatDate(
     value?: Date | string | null,
@@ -84,7 +85,15 @@ export function formatDate(
         });
         return defaultDateFormatter.format(date);
     }
-    return new Intl.DateTimeFormat('en-IN', { ...options, timeZone: 'Asia/Kolkata' }).format(date);
+    const settings = { ...options, timeZone: 'Asia/Kolkata' };
+    const key = JSON.stringify(settings);
+    let formatter = dateFormats.get(key);
+    if (!formatter) {
+        formatter = new Intl.DateTimeFormat('en-IN', settings);
+        // A small set of repeated styles covers homepage panels and admin tables.
+        if (dateFormats.size < 16) dateFormats.set(key, formatter);
+    }
+    return formatter.format(date);
 }
 
 export function formatRelativeTime(value?: Date | string | null): string {

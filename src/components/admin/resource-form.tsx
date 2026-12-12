@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { Controller, useForm } from 'react-hook-form';
 import { CheckCircle2, ExternalLink, Save, Trash2 } from 'lucide-react';

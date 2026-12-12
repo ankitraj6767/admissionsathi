@@ -4,14 +4,24 @@ import { useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useForm } from 'react-hook-form';
 import { ShieldCheck } from 'lucide-react';
-import { checkLoanEligibilityAction } from '@/actions/finance.actions';
-import type { EligibilityResult } from '@/lib/finance/emi';
+import { z } from 'zod';
+import { estimateEligibility, type EligibilityResult } from '@/lib/finance/emi';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Select } from '@/components/ui/field';
 import { KeyValueGrid } from '@/components/shared/content-blocks';
 import { CIBIL_BANDS } from '@/config/finance';
 import { formatCompactINR, formatCurrency } from '@/lib/utils';
 import { cn } from '@/lib/utils';
+
+const eligibilitySchema = z.object({
+    courseFee: z.coerce.number().min(10_000).max(50_000_000),
+    coApplicantMonthlyIncome: z.coerce.number().min(0).max(10_000_000),
+    existingMonthlyEmi: z.coerce.number().min(0).max(1_000_000).default(0),
+    collateralValue: z.coerce.number().min(0).max(500_000_000).optional(),
+    isCollateralAvailable: z.boolean().default(false),
+    courseType: z.enum(['domestic', 'abroad']).default('domestic'),
+    cibilBand: z.enum(['excellent', 'good', 'average', 'unknown']).default('unknown'),
+});
 
 interface FormValues {
     courseFee: number;
@@ -29,7 +39,7 @@ const bandTone: Record<EligibilityResult['band'], string> = {
     weak: 'border-red-alert/30 bg-red-50 text-red-alert',
 };
 
-/** Indicative education-loan eligibility estimator (server-computed). */
+/** Indicative education-loan eligibility estimator (computed locally without sending financial inputs). */
 export function EligibilityChecker() {
     const [result, setResult] = useState<EligibilityResult | null>(null);
     const [error, setError] = useState<string | null>(null);
@@ -52,14 +62,18 @@ export function EligibilityChecker() {
 
     const collateral = watch('isCollateralAvailable');
 
-    const onSubmit = async (values: FormValues) => {
+    const onSubmit = (values: FormValues) => {
         setError(null);
-        const response = await checkLoanEligibilityAction({
+        const parsed = eligibilitySchema.safeParse({
             ...values,
             collateralValue: values.isCollateralAvailable ? values.collateralValue : undefined,
         });
-        if (response.ok) setResult(response.data);
-        else setError(response.error);
+        if (!parsed.success) {
+            setResult(null);
+            setError('Please check the amounts entered and try again.');
+            return;
+        }
+        setResult(estimateEligibility(parsed.data));
     };
 
     return (

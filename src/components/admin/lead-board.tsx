@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { GripVertical, Loader2, Phone } from 'lucide-react';
 import { Badge } from '@/components/ui/primitives';

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { LeadBoard, type BoardLead } from '@/components/admin/lead-board';
 import { LeadTable } from '@/components/admin/lead-table';

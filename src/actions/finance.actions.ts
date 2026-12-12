@@ -1,7 +1,7 @@
 'use server';
 
 import { z } from 'zod';
-import { calculateEmi, estimateEligibility, type EligibilityResult, type EmiResult } from '@/lib/finance/emi';
+import { calculateEmi, type EmiResult } from '@/lib/finance/emi';
 import { saveLoanCalculation } from '@/services/finance.service';
 import { createLeadFromForm } from '@/services/lead.service';
 import { getCurrentActor } from '@/lib/auth/session';
@@ -49,25 +49,6 @@ export async function calculateLoanAction(
         }).catch(() => undefined);
 
         return succeed({ result, calculationId });
-    });
-}
-
-const eligibilitySchema = z.object({
-    courseFee: z.coerce.number().min(10_000).max(50_000_000),
-    coApplicantMonthlyIncome: z.coerce.number().min(0).max(10_000_000),
-    existingMonthlyEmi: z.coerce.number().min(0).max(1_000_000).default(0),
-    collateralValue: z.coerce.number().min(0).max(500_000_000).optional(),
-    isCollateralAvailable: z.boolean().default(false),
-    courseType: z.enum(['domestic', 'abroad']).default('domestic'),
-    cibilBand: z.enum(['excellent', 'good', 'average', 'unknown']).default('unknown'),
-});
-
-export async function checkLoanEligibilityAction(
-    input: unknown,
-): Promise<ActionResult<EligibilityResult>> {
-    return runAction({ action: 'loan.eligibility' }, async () => {
-        const data = eligibilitySchema.parse(input);
-        return succeed(estimateEligibility(data));
     });
 }
 

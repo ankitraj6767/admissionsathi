@@ -358,6 +358,12 @@ export async function createSearchQuery(input: Record<string, unknown>): Promise
     await SearchQuery.create(input);
 }
 
+export async function createSearchQueries(rows: Record<string, unknown>[]): Promise<void> {
+    if (!rows.length) return;
+    await connectToDatabase();
+    await SearchQuery.insertMany(rows, { ordered: false });
+}
+
 export async function listRecentSearchQueries(limit = 20): Promise<SearchQueryDoc[]> {
     return findLean<SearchQueryDoc>(SearchQuery, {}, { sort: { createdAt: -1 }, limit });
 }

@@ -4,6 +4,7 @@ import { College } from '@/db/models/college.model';
 import { Course } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { SearchQuery, SearchSynonym } from '@/db/models/system.model';
+import { recordAutocompleteQueries } from '@/services/analytics-collector.service';
 import { globalSearch, logSearchQuery } from '@/services/search.service';
 
 // These calls exercise search with a real MongoDB but outside a Next request.
@@ -201,5 +202,30 @@ describe('logSearchQuery', () => {
         await expect(
             logSearchQuery({ term: 'x'.repeat(500), resultCount: 1 }),
         ).resolves.toBeUndefined();
+    });
+});
+
+describe('autocomplete reporting', () => {
+    it('keeps completed searches anonymous and skips legacy and malformed events', async () => {
+        const search = {
+            name: 'search', anonymousId: 'anon-7', userId: String(new Types.ObjectId()),
+            properties: { term: ' Delhi ', results: 2, scope: 'autocomplete' },
+        };
+        await recordAutocompleteQueries([
+            search,
+            { name: 'search_zero_results', properties: { term: 'xyz', results: 0, scope: 'autocomplete' } },
+            { name: 'search', properties: { term: 'legacy', results: 1 } },
+            { ...search, properties: { ...search.properties, results: -1 } },
+            { ...search, properties: { ...search.properties, results: 0 } },
+            { ...search, properties: { ...search.properties, term: { invalid: true } } },
+        ]);
+        const rows = await SearchQuery.find().sort({ normalizedTerm: 1 }).lean();
+        expect(rows).toHaveLength(2);
+        expect(rows[0]).toMatchObject({
+            term: 'Delhi', normalizedTerm: 'delhi', resultCount: 2, zeroResults: false,
+            anonymousId: 'anon-7', scope: 'autocomplete',
+        });
+        expect(rows[0]?.user).toBeUndefined();
+        expect(rows[1]).toMatchObject({ term: 'xyz', zeroResults: true, resultCount: 0 });
     });
 });

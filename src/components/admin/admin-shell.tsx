@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 import { ChevronLeft, Menu, X } from 'lucide-react';
 import { ADMIN_NAV } from '@/config/admin-nav';

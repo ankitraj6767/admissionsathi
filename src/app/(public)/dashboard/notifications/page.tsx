@@ -4,7 +4,7 @@ import { requireAuthPage } from '@/lib/auth/session';
 import { listUserNotifications } from '@/services/notification.service';
 import { toPlain } from '@/db/repositories/base.repository';
 import { formatRelativeTime } from '@/lib/utils';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 export default async function NotificationsPage() {
     const actor = await requireAuthPage();

@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { BrandLogo } from '@/components/layout/brand-logo';
 import { siteConfig } from '@/config/site';
 import { getSettings, readString } from '@/services/settings.service';

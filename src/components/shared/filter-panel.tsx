@@ -26,8 +26,8 @@ export interface FilterGroup {
 
 /**
  * URL-driven filter panel.
- * State lives in the query string so listings stay server-rendered, shareable
- * and crawlable; this component only writes to the URL.
+ * Desktop applies immediately. Mobile commits all edits in one navigation
+ * when the sheet closes, keeping the result URL shareable.
  */
 export function FilterPanel({
     groups,
@@ -43,26 +43,39 @@ export function FilterPanel({
     const router = useRouter();
     const searchParams = useSearchParams();
     const [pending, startTransition] = useTransition();
-    const [mobileOpen, setMobileOpen] = useState(false);
+    const query = searchParams?.toString() ?? '';
+    // Keep edits local while the sheet covers the results. An external URL
+    // change (including Back) invalidates a draft from the previous page.
+    const [sheet, setSheet] = useState<{ source: string; params: URLSearchParams } | null>(null);
+    const draft = sheet?.source === query ? sheet.params : null;
+    const mobileOpen = draft !== null;
 
     const current = useCallback(
         (key: string): string[] => {
-            const value = searchParams?.get(key);
+            const value = (draft ?? searchParams)?.get(key);
             return value ? value.split(',').filter(Boolean) : [];
         },
-        [searchParams],
+        [draft, searchParams],
     );
 
-    const pushParams = useCallback(
-        (mutate: (params: URLSearchParams) => void) => {
-            const params = new URLSearchParams(searchParams?.toString() ?? '');
-            mutate(params);
-            params.delete('page');
-            const qs = params.toString();
-            startTransition(() => router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: false }));
-        },
-        [basePath, router, searchParams],
-    );
+    const apply = (params: URLSearchParams) => {
+        if (params.toString() === query) return;
+        params.delete('page');
+        const qs = params.toString();
+        startTransition(() => router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: false }));
+    };
+
+    const closeSheet = () => {
+        setSheet(null);
+        if (draft) apply(draft);
+    };
+
+    const pushParams = (mutate: (params: URLSearchParams) => void) => {
+        const params = new URLSearchParams(draft ?? query);
+        mutate(params);
+        if (draft) setSheet({ source: query, params });
+        else apply(params);
+    };
 
     const toggleValue = (key: string, value: string, multiple: boolean) => {
         pushParams((params) => {
@@ -173,7 +186,7 @@ export function FilterPanel({
         <>
             {/* Mobile trigger */}
             <div className="mb-3 flex items-center justify-between lg:hidden">
-                <Button variant="outline" size="sm" onClick={() => setMobileOpen(true)}>
+                <Button variant="outline" size="sm" onClick={() => setSheet({ source: query, params: new URLSearchParams(query) })}>
                     <Filter className="h-4 w-4" aria-hidden />
                     {title}
                     {activeCount > 0 ? (
@@ -218,7 +231,7 @@ export function FilterPanel({
                     <button
                         type="button"
                         aria-label="Close filters"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={closeSheet}
                         className="absolute inset-0 bg-navy-900/45"
                     />
                     <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-[slideUp_.22s_var(--ease-premium)] overflow-y-auto rounded-t-panel bg-white p-4">
@@ -226,7 +239,7 @@ export function FilterPanel({
                             <h2 className="text-[15px] font-extrabold text-navy-800">{title}</h2>
                             <button
                                 type="button"
-                                onClick={() => setMobileOpen(false)}
+                                onClick={closeSheet}
                                 aria-label="Close filters"
                                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line"
                             >
@@ -238,7 +251,7 @@ export function FilterPanel({
                             <Button variant="outline" full onClick={clearAll}>
                                 Clear all
                             </Button>
-                            <Button variant="primary" full onClick={() => setMobileOpen(false)}>
+                            <Button variant="primary" full onClick={closeSheet}>
                                 Show results
                             </Button>
                         </div>

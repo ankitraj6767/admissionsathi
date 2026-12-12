@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ForgotPasswordForm } from '@/components/auth/forgot-password-form';
 import { buildMetadata } from '@/lib/seo/metadata';
 

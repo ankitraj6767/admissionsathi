@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState, IconTile } from '@/components/ui/primitives';
 import { requireAuthPage } from '@/lib/auth/session';

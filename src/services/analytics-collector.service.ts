@@ -1,6 +1,7 @@
 import 'server-only';
 import { Types } from 'mongoose';
-import { createAnalyticsEvent, createAnalyticsEvents } from '@/db/repositories/system.repository';
+import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { createAnalyticsEvent, createAnalyticsEvents, createSearchQueries } from '@/db/repositories/system.repository';
 import { logger } from '@/lib/logger';
 
 export interface RecordEventInput {
@@ -34,6 +35,25 @@ function analyticsRow(input: RecordEventInput): Record<string, unknown> {
         device: input.device,
         properties: input.properties,
     };
+}
+
+// Search insights remain anonymous even when analytics resolves a signed-in actor.
+// Only new autocomplete events carry the marker. Older tabs log at the GET endpoint.
+export async function recordAutocompleteQueries(events: readonly RecordEventInput[]): Promise<void> {
+    const rows = events.flatMap(({ name, properties, anonymousId }) => {
+        if (name !== ANALYTICS_EVENTS.search && name !== ANALYTICS_EVENTS.searchZeroResults) return [];
+        if (properties?.scope !== 'autocomplete' || typeof properties.term !== 'string') return [];
+        const term = properties.term.trim().slice(0, 200);
+        const resultCount = properties.results;
+        if (term.length < 2 || typeof resultCount !== 'number' || !Number.isInteger(resultCount) ||
+            resultCount < 0 || resultCount > 45 ||
+            (resultCount === 0) !== (name === ANALYTICS_EVENTS.searchZeroResults)) return [];
+        return [{
+            term, normalizedTerm: term.toLowerCase(), resultCount, zeroResults: resultCount === 0,
+            anonymousId, scope: 'autocomplete',
+        }];
+    });
+    if (rows.length) await createSearchQueries(rows);
 }
 
 export async function recordAnalyticsEvent(input: RecordEventInput): Promise<void> {

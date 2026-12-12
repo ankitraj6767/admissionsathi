@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Icon } from '@/components/ui/icon';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useRecentSearches } from '@/hooks/use-recent-searches';
-import { getAnonymousId, track } from '@/lib/analytics/client';
+import { firstPartyAnalyticsEnabled, getAnonymousId, track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 
 interface SearchHit {
@@ -87,7 +87,7 @@ export function SearchBox({
     const [activeIndex, setActiveIndex] = useState(-1);
     const debounced = useDebouncedValue(term, 260);
     const { recent, push, clear } = useRecentSearches();
-    const abortRef = useRef<AbortController | null>(null);
+    const typeFilter = types?.join(',');
     const containerRef = useRef<HTMLDivElement>(null);
     const listId = 'search-suggestions';
 
@@ -100,22 +100,31 @@ export function SearchBox({
             return;
         }
 
-        abortRef.current?.abort();
         const controller = new AbortController();
-        abortRef.current = controller;
         setLoading(true);
 
-        const params = new URLSearchParams({ q: debounced.trim(), log: '1', aid: getAnonymousId() });
-        if (types?.length) params.set('types', types.join(','));
+        const term = debounced.trim();
+        // Share public suggestions across visitors. The existing analytics
+        // batch records completed searches, including CDN hits.
+        const batchLog = firstPartyAnalyticsEnabled();
+        const params = new URLSearchParams({ q: term });
+        if (typeFilter) params.set('types', typeFilter);
+        if (!batchLog) {
+            // Sites without first-party events still use the private logging path.
+            params.set('log', '1');
+            params.set('aid', getAnonymousId());
+        }
 
-        fetch(`/api/search/suggest?${params.toString()}`, { signal: controller.signal })
-            .then((res) => (res.ok ? res.json() : { groups: [], total: 0 }))
-            .then((data: { groups?: SearchGroup[]; total?: number }) => {
-                setGroups(data.groups ?? []);
+        fetch(`/api/search/suggest?${params}`, { signal: controller.signal })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data: { groups: SearchGroup[]; total: number } | null) => {
+                if (controller.signal.aborted) return;
+                setGroups(data?.groups ?? []);
                 setActiveIndex(-1);
+                if (!data) return;
                 track({
-                    name: (data.total ?? 0) === 0 ? ANALYTICS_EVENTS.searchZeroResults : ANALYTICS_EVENTS.search,
-                    properties: { term: debounced.trim(), results: data.total ?? 0 },
+                    name: data.total === 0 ? ANALYTICS_EVENTS.searchZeroResults : ANALYTICS_EVENTS.search,
+                    properties: { term, results: data.total, ...(batchLog ? { scope: 'autocomplete' } : {}) },
                 });
             })
             .catch(() => undefined)
@@ -124,7 +133,7 @@ export function SearchBox({
             });
 
         return () => controller.abort();
-    }, [debounced, types]);
+    }, [debounced, typeFilter]);
 
     useEffect(() => {
         const onClickOutside = (e: MouseEvent) => {

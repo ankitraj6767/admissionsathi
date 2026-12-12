@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { Icon } from '@/components/ui/icon';
 import { requireAuthPage } from '@/lib/auth/session';

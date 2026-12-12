@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
     record: vi.fn(),
     recordNavigation: vi.fn(),
     increment: vi.fn(),
+    autocomplete: vi.fn(),
 }));
 
 vi.mock('@/lib/auth/session', () => ({ getCurrentActor: mocks.actor }));
@@ -15,6 +16,7 @@ vi.mock('@/services/analytics-collector.service', () => ({
     recordAnalyticsEvent: mocks.record,
     recordAnalyticsEvents: mocks.recordNavigation,
     incrementViewCount: mocks.increment,
+    recordAutocompleteQueries: mocks.autocomplete,
 }));
 
 const page = { name: 'page_view', path: '/articles/example?tag=syntax' };
@@ -41,6 +43,12 @@ describe('first-party navigation collection', () => {
         mocks.record.mockResolvedValue(undefined);
         mocks.recordNavigation.mockResolvedValue(undefined);
         mocks.increment.mockResolvedValue(undefined);
+    });
+
+    it('passes a search batch to the insights writer once without attaching the actor', async () => {
+        const search = { name: 'search', properties: { term: 'Delhi', scope: 'autocomplete', results: 2 } };
+        await send({ events: [page, search] });
+        expect(mocks.autocomplete).toHaveBeenCalledExactlyOnceWith([page, search]);
     });
 
     it('still records a legacy single and its content counter', async () => {
