@@ -7,14 +7,14 @@ import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState } from '@/components/ui/primitives';
-import { getCourseBySlug } from '@/db/repositories/course.repository';
+import { getPublishedCourseSummary } from '@/db/repositories/course.repository';
 import { searchScholarships, type ScholarshipSearchParams } from '@/services/finance.service';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 // Share the public lookup between SEO metadata and the page for this request.
-const readCourseBySlug = cache(getCourseBySlug);
+const readCourseBySlug = cache(getPublishedCourseSummary);
 
 export async function generateMetadata({
     params,

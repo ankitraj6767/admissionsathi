@@ -21,6 +21,12 @@ export const getFeaturedLocations = cache(cached(
     { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 ));
 
+export const getStateCityLinks = cached(
+    async (stateId: string) => (await listCities({ stateId, limit: 20 })).map(geoLink),
+    ['state-city-links'],
+    { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
+);
+
 export async function getFeaturedStateLinks() {
     return (await getFeaturedLocations()).states.slice(0, 12);
 }

@@ -7,14 +7,14 @@ import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { getCourseBySlug } from '@/db/repositories/course.repository';
+import { getPublishedCourseSummary } from '@/db/repositories/course.repository';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { getFeaturedStateLinks } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 // Share the public lookup between SEO metadata and the page for this request.
-const readCourseBySlug = cache(getCourseBySlug);
+const readCourseBySlug = cache(getPublishedCourseSummary);
 
 export async function generateMetadata({
     params,

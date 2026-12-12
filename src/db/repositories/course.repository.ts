@@ -146,6 +146,16 @@ export async function listCourses(filters: CourseListFilters): Promise<Paginated
     });
 }
 
+type CourseSummary = Pick<CourseDoc, '_id' | 'name' | 'slug' | 'shortName' | 'collegeCount' | 'categoryName'>;
+
+export function getPublishedCourseSummary(slug: string): Promise<CourseSummary | null> {
+    return findOneLean<CourseDoc>(
+        Course,
+        { slug, status: 'published' },
+        { projection: { name: 1, slug: 1, shortName: 1, collegeCount: 1, categoryName: 1 } },
+    );
+}
+
 export async function getCourseBySlug(slug: string, { populateCategory = true } = {}): Promise<CourseDoc | null> {
     const entranceExams = { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } };
     return findOneLean<CourseDoc>(

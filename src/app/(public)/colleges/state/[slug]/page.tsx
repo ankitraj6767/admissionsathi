@@ -7,8 +7,8 @@ import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { getStateBySlug, listCities } from '@/db/repositories/geo.repository';
-import { getFeaturedStateLinks } from '@/services/geo.service';
+import { getStateBySlug } from '@/db/repositories/geo.repository';
+import { getFeaturedStateLinks, getStateCityLinks } from '@/services/geo.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
@@ -49,7 +49,7 @@ export default async function CollegesByStatePage({
     const filters = await resolveCollegeFilters(query, { stateId: String(state._id) });
     const [result, cities, otherStates] = await Promise.all([
         searchColleges(filters),
-        listCities({ stateId: String(state._id), limit: 20 }),
+        getStateCityLinks(String(state._id)),
         getFeaturedStateLinks(),
     ]);
 
@@ -96,7 +96,7 @@ export default async function CollegesByStatePage({
                     <SectionCard title={`Cities in ${state.name}`} icon="MapPin">
                         <div className="flex flex-wrap gap-1.5">
                             {cities.map((city) => (
-                                <Link key={String(city._id)} href={`/colleges/city/${city.slug}`} className="chip">
+                                <Link key={city.id} href={`/colleges/city/${city.slug}`} className="chip">
                                     {city.name}
                                     <span className="text-ink-soft">{city.collegeCount}</span>
                                 </Link>

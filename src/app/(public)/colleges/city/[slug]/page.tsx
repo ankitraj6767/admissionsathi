@@ -7,9 +7,10 @@ import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { getCityBySlug, listCities } from '@/db/repositories/geo.repository';
+import { getCityBySlug } from '@/db/repositories/geo.repository';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
-import { listCourseCategories } from '@/db/repositories/course.repository';
+import { getCourseCategoryOptions } from '@/services/course.service';
+import { getStateCityLinks } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
@@ -49,8 +50,8 @@ export default async function CollegesByCityPage({
     const filters = await resolveCollegeFilters(query, { cityId: String(city._id) });
     const [result, nearbyCities, categories] = await Promise.all([
         searchColleges(filters),
-        listCities({ stateId: String(city.state), limit: 12 }),
-        listCourseCategories({ limit: 8 }),
+        getStateCityLinks(String(city.state)),
+        getCourseCategoryOptions(),
     ]);
 
     return (
@@ -87,7 +88,7 @@ export default async function CollegesByCityPage({
             <div className="shell space-y-4 py-6">
                 <SectionCard title="Browse by stream" icon="GraduationCap">
                     <div className="flex flex-wrap gap-1.5">
-                        {categories.map((category) => (
+                        {categories.slice(0, 8).map((category) => (
                             <Link
                                 key={String(category._id)}
                                 href={`/colleges?city=${city.slug}&category=${category.slug}`}
@@ -124,10 +125,10 @@ export default async function CollegesByCityPage({
                 {nearbyCities.length > 1 ? (
                     <SectionCard title={`Other cities in ${city.stateName}`} icon="MapPin">
                         <div className="flex flex-wrap gap-1.5">
-                            {nearbyCities
+                            {nearbyCities.slice(0, 12)
                                 .filter((c) => c.slug !== city.slug)
                                 .map((c) => (
-                                    <Link key={String(c._id)} href={`/colleges/city/${c.slug}`} className="chip">
+                                    <Link key={c.id} href={`/colleges/city/${c.slug}`} className="chip">
                                         {c.name}
                                         <span className="text-ink-soft">{c.collegeCount}</span>
                                     </Link>

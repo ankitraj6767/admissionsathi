@@ -1,3 +1,4 @@
+import { FooterDirectory } from './footer-directory';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { faFacebookF } from '@fortawesome/free-brands-svg-icons/faFacebookF';
 import { faInstagram } from '@fortawesome/free-brands-svg-icons/faInstagram';
@@ -23,25 +24,6 @@ const SOCIALS: { key: string; label: string; icon: IconDefinition }[] = [
     { key: 'social.linkedin', label: 'LinkedIn', icon: faLinkedinIn },
     { key: 'social.twitter', label: 'X', icon: faXTwitter },
     { key: 'social.telegram', label: 'Telegram', icon: faTelegram },
-];
-
-/**
- * Directory indexes for the SEO landing pages.
- *
- * These are route-level, not content rows, so they are declared here rather than
- * managed as a navigation menu — a missing menu record should never make a
- * published landing page unreachable.
- */
-const DIRECTORY_LINKS = [
-    { label: 'Colleges by state', href: '/colleges/state' },
-    { label: 'Colleges by city', href: '/colleges/city' },
-    { label: 'Colleges by course', href: '/colleges/course' },
-    { label: 'Colleges by exam', href: '/colleges/exam' },
-    { label: 'Courses by stream', href: '/courses/category' },
-    { label: 'Courses by level', href: '/courses/level' },
-    { label: 'Exams by category', href: '/exams/category' },
-    { label: 'Scholarships by course', href: '/scholarships/course' },
-    { label: 'Counselling by state', href: '/counselling/state' },
 ];
 
 /** Full site footer — every column, link and contact detail comes from MongoDB. */
@@ -177,67 +159,7 @@ export async function SiteFooter() {
                     </div>
                 ) : null}
 
-                {/* SEO landing links */}
-                {states.length > 0 || cities.length > 0 ? (
-                    <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
-                        {states.length > 0 ? (
-                            <div>
-                                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
-                                    Colleges by state
-                                </p>
-                                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-                                    {states.map((state) => (
-                                        <Link
-                                            key={state.id}
-                                            href={`/colleges/state/${state.slug}`}
-                                            className="text-[11.5px] text-white/60 hover:text-orange"
-                                        >
-                                            Colleges in {state.name}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        ) : null}
-
-                        {cities.length > 0 ? (
-                            <div>
-                                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
-                                    Colleges by city
-                                </p>
-                                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-                                    {cities.map((city) => (
-                                        <Link
-                                            key={city.id}
-                                            href={`/colleges/city/${city.slug}`}
-                                            className="text-[11.5px] text-white/60 hover:text-orange"
-                                        >
-                                            Colleges in {city.name}
-                                        </Link>
-                                    ))}
-                                </div>
-                            </div>
-                        ) : null}
-
-                        {/* Directory indexes. Kept in the footer so every landing
-                            page is reachable by a crawler from any page. */}
-                        <div>
-                            <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
-                                Browse directories
-                            </p>
-                            <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-                                {DIRECTORY_LINKS.map((link) => (
-                                    <Link
-                                        key={link.href}
-                                        href={link.href}
-                                        className="text-[11.5px] text-white/60 hover:text-orange"
-                                    >
-                                        {link.label}
-                                    </Link>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                ) : null}
+                <FooterDirectory states={states} cities={cities} />
 
                 {dataNotice ? (
                     <p className="mt-6 rounded-[12px] border border-white/10 bg-navy-900/60 p-3 text-[11.5px] leading-relaxed text-white/60">
