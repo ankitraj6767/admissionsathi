@@ -15,7 +15,7 @@ import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { getExamBySlug } from '@/db/repositories/exam.repository';
-import { listStates } from '@/db/repositories/geo.repository';
+import { getFeaturedStateLinks } from '@/services/geo.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -73,7 +73,7 @@ export default async function CollegesByExamPage({
     });
     const [result, states] = await Promise.all([
         searchColleges(filters),
-        listStates({ featuredOnly: true, limit: 12 }),
+        getFeaturedStateLinks(),
     ]);
 
     const catSchedule = isCat2027(exam.slug, exam.examYear);
@@ -169,7 +169,7 @@ export default async function CollegesByExamPage({
                     <div className="flex flex-wrap gap-1.5">
                         {states.map((state) => (
                             <Link
-                                key={String(state._id)}
+                                key={state.id}
                                 href={`/colleges?exam=${exam.slug}&state=${state.slug}`}
                                 className="chip"
                             >

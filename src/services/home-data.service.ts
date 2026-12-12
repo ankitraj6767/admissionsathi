@@ -8,8 +8,8 @@ import type { PredictorDoc } from '@/db/models/predictor.model';
 import type { ScholarshipDoc } from '@/db/models/finance.model';
 import {
     aggregateApprovedReviews,
-    listApprovedReviews,
-    listArticles,
+    listHelpfulReviewCards,
+    listLatestArticleCards,
     listFaqs,
     listTrendingUpdates,
 } from '@/db/repositories/content.repository';
@@ -23,7 +23,7 @@ import {
     getScholarshipBySlug,
     listHomeFeaturedScholarshipRows,
 } from '@/db/repositories/finance.repository';
-import { listCities, listStates } from '@/db/repositories/geo.repository';
+import { getFeaturedLocations } from '@/services/geo.service';
 import { listPredictors } from '@/db/repositories/predictor.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 
@@ -115,26 +115,32 @@ interface FeaturedCollegesArgs {
     slugs?: string[];
 }
 
+const HOME_COLLEGE_FIELDS = {
+    name: 1, slug: 1, cityName: 1, stateName: 1, ownership: 1,
+    'logo.url': 1, 'logo.alt': 1, 'ranking.nirfOverall': 1,
+    'rating.overall': 1, 'rating.count': 1, 'feeRange.min': 1, 'placement.averagePackage': 1,
+} as const;
+
 const loadFeaturedColleges = cached(
     async (args: FeaturedCollegesArgs): Promise<CollegeDoc[]> => {
         // An explicit slug list is an editorial choice, so it wins over the
         // `isFeatured` flag and keeps the editor's ordering.
         if (args.slugs?.length) {
-            const rows = await getCollegesBySlugs(args.slugs).catch(() => []);
+            const rows = await getCollegesBySlugs(args.slugs, HOME_COLLEGE_FIELDS).catch(() => []);
             const order = new Map(args.slugs.map((slug, index) => [slug, index]));
             return rows
                 .slice()
                 .sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99))
                 .slice(0, args.limit);
         }
-        return listFeaturedColleges(args.limit).catch(() => []);
+        return listFeaturedColleges(args.limit, HOME_COLLEGE_FIELDS).catch(() => []);
     },
     ['home-featured-colleges'],
     { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
 );
 
 export async function getHomeFeaturedColleges(args: FeaturedCollegesArgs): Promise<CollegeDoc[]> {
-    return withDates(await loadFeaturedColleges(args), ['createdAt', 'updatedAt']);
+    return loadFeaturedColleges(args);
 }
 
 interface UpcomingDatesArgs {
@@ -194,17 +200,13 @@ export interface HomeReviewsData {
 
 const loadHomeReviews = cached(
     async (args: ReviewArgs): Promise<HomeReviewsData> => {
-        const [result, aggregate] = await Promise.all([
-            listApprovedReviews({
-                minRating: args.minRating,
-                sort: 'helpful',
-                pageSize: args.limit,
-            }).catch(() => null),
+        const [reviews, aggregate] = await Promise.all([
+            listHelpfulReviewCards(args.minRating, args.limit),
             aggregateApprovedReviews().catch(() => null),
         ]);
 
         return {
-            reviews: result?.items ?? [],
+            reviews,
             aggregate: {
                 average: aggregate?.average ?? 0,
                 count: aggregate?.total ?? 0,
@@ -228,19 +230,17 @@ interface ArticleArgs {
 
 const loadHomeArticles = cached(
     async (args: ArticleArgs): Promise<ArticleDoc[]> => {
-        const result = await listArticles({
+        const articles = await listLatestArticleCards({
             category: args.category,
             featured: args.featuredOnly || undefined,
-            pageSize: args.limit,
-        }).catch(() => null);
+        }, args.limit);
 
         // A featured-only filter that matches nothing would leave a heading with no
         // cards under it, so fall back to the newest articles.
-        if (result && result.items.length > 0) return result.items;
+        if (articles.length > 0) return articles;
         if (!args.featuredOnly && !args.category) return [];
 
-        const fallback = await listArticles({ pageSize: args.limit }).catch(() => null);
-        return fallback?.items ?? [];
+        return listLatestArticleCards({}, args.limit);
     },
     ['home-articles'],
     { tags: [CACHE_TAGS.articles], revalidate: CACHE_TTL.medium },
@@ -305,26 +305,13 @@ export interface DirectoryGeoLinks {
     cities: { name: string; slug: string; collegeCount: number }[];
 }
 
-/** Live geography for the directory block, so the link list tracks the catalogue. */
-export const getHomeDirectoryGeo = cached(
-    async (args: { stateLimit: number; cityLimit: number }): Promise<DirectoryGeoLinks> => {
-        const [states, cities] = await Promise.all([
-            args.stateLimit > 0
-                ? listStates({ featuredOnly: true, limit: args.stateLimit }).catch(() => [])
-                : Promise.resolve([]),
-            args.cityLimit > 0
-                ? listCities({ featuredOnly: true, limit: args.cityLimit }).catch(() => [])
-                : Promise.resolve([]),
-        ]);
-
-        return {
-            states: states.map((s) => ({ name: s.name, slug: s.slug, collegeCount: s.collegeCount })),
-            // A city with nothing published would link to an empty listing.
-            cities: cities
-                .filter((c) => c.collegeCount > 0)
-                .map((c) => ({ name: c.name, slug: c.slug, collegeCount: c.collegeCount })),
-        };
-    },
-    ['home-directory-geo'],
-    { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
-);
+export async function getHomeDirectoryGeo(
+    { stateLimit, cityLimit }: { stateLimit: number; cityLimit: number },
+): Promise<DirectoryGeoLinks> {
+    if (!stateLimit && !cityLimit) return { states: [], cities: [] };
+    const { states, cities } = await getFeaturedLocations();
+    return {
+        states: states.slice(0, stateLimit),
+        cities: cities.slice(0, cityLimit).filter((city) => city.collegeCount > 0),
+    };
+}

@@ -16,6 +16,7 @@ import {
     type StaticPageDoc,
 } from '@/db/models/site.model';
 import {
+    aggregateLean,
     countDocs,
     findLean,
     findOneLean,
@@ -34,15 +35,20 @@ const SITEMAP_FILTER = {
 
 /* ------------------------------- navigation ------------------------------- */
 
-export async function listNavigationItems(
-    menuKey: string,
-    limit = 200,
-): Promise<NavigationItemDoc[]> {
-    return findLean<NavigationItemDoc>(
-        NavigationItem,
-        { menuKey, status: 'active' },
-        { sort: { displayOrder: 1 }, limit },
-    );
+type PublicMenuItems = Record<'header' | 'footer' | 'legal', NavigationItemDoc[]>;
+
+/** A single read on cache refresh, with an independent limit for each menu. */
+export async function listPublicMenuItems(): Promise<PublicMenuItems> {
+    const [menus] = await aggregateLean<PublicMenuItems>(NavigationItem, [
+        { $match: { status: 'active', menuKey: { $in: ['header', 'footer', 'legal'] } } },
+        { $sort: { displayOrder: 1, _id: 1 } },
+        { $facet: {
+            header: [{ $match: { menuKey: 'header' } }, { $limit: 400 }],
+            footer: [{ $match: { menuKey: 'footer' } }, { $limit: 400 }],
+            legal: [{ $match: { menuKey: 'legal' } }, { $limit: 400 }],
+        } },
+    ]);
+    return menus ?? { header: [], footer: [], legal: [] };
 }
 
 export async function listAllNavigationItems(limit = 500): Promise<NavigationItemDoc[]> {

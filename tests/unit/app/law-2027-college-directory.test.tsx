@@ -9,7 +9,7 @@ import { getExamDetail } from '@/services/exam.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 
 vi.mock('@/db/repositories/exam.repository', () => ({ getExamBySlug: vi.fn() }));
-vi.mock('@/db/repositories/geo.repository', () => ({ listStates: vi.fn().mockResolvedValue([]) }));
+vi.mock('@/services/geo.service', () => ({ getFeaturedStateLinks: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/services/exam.service', () => ({ getExamDetail: vi.fn() }));
 vi.mock('@/services/college.service', () => ({
     resolveCollegeFilters: vi.fn(), searchColleges: vi.fn(), COLLEGE_SORTS: [],

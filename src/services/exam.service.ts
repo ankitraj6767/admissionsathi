@@ -8,7 +8,7 @@ import {
     listExams,
     type ExamListFilters,
 } from '@/db/repositories/exam.repository';
-import { listColleges } from '@/db/repositories/college.repository';
+import { listRankedCollegeLinks } from '@/db/repositories/college.repository';
 import { listArticlesForEntity, listResourcesForExam } from '@/db/repositories/content.repository';
 import { listPredictors } from '@/db/repositories/predictor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
@@ -86,12 +86,12 @@ const loadMocks = cached(async (examId: string) => toPlain(await listResourcesFo
 
 const loadOverviewLists = cached(async (examId: string, slug: string, shortName: string) => {
     const [colleges, articles, predictors] = await Promise.all([
-        listColleges({ examId, excludeManagementDemo: managementCollegeExam(slug), pageSize: 10, sort: 'ranking' }),
+        listRankedCollegeLinks({ examId, excludeManagementDemo: managementCollegeExam(slug) }, 10),
         listArticlesForEntity('relatedExams', examId, 4),
         listPredictors({ limit: 24 }),
     ]);
     return toPlain({
-        colleges,
+        colleges: { items: colleges },
         articles,
         predictors: predictors.filter((p) => p.examShortName === shortName || String(p.exam) === examId),
     });
@@ -100,7 +100,7 @@ const loadOverviewLists = cached(async (examId: string, slug: string, shortName:
     revalidate: CACHE_TTL.examDetail,
 });
 
-const emptyColleges = { items: [], total: 0, page: 1, pageSize: 10, totalPages: 1, hasNext: false, hasPrev: false };
+const emptyColleges = { items: [] };
 
 /** Only load the related records that this page has room to render. */
 export const getExamDetail = cache(async (slug: string, view: 'overview' | 'dates' | 'papers' | 'core' = 'overview') => {

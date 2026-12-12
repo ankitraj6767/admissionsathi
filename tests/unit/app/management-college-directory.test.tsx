@@ -9,7 +9,7 @@ import { getExamDetail } from '@/services/exam.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 
 vi.mock('@/db/repositories/exam.repository', () => ({ getExamBySlug: vi.fn(), findExamIdBySlug: vi.fn().mockResolvedValue('synthetic-exam') }));
-vi.mock('@/db/repositories/geo.repository', () => ({ listStates: vi.fn().mockResolvedValue([]) }));
+vi.mock('@/services/geo.service', () => ({ getFeaturedStateLinks: vi.fn().mockResolvedValue([]) }));
 vi.mock('@/services/exam.service', () => ({ getExamDetail: vi.fn() }));
 vi.mock('@/services/college.service', async (original) => ({
     resolveCollegeFilters: vi.fn((await original<typeof import('@/services/college.service')>()).resolveCollegeFilters), searchColleges: vi.fn(), COLLEGE_SORTS: [],

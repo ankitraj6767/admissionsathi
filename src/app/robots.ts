@@ -47,13 +47,17 @@ export default function robots(): MetadataRoute.Robots {
                     '/403',
                     '/search',
                     '/uploads/',
+                    // The canonical directories and booking form are linked without filters.
+                    '/colleges?',
+                    '/book-counselling?',
                     '/*?*page=',
                     '/*?*sort=',
                 ],
             },
-            // Crawlers that ignore crawl-delay and add no value for an Indian
-            // education site. Blocking them keeps serverless invocations down.
-            { userAgent: ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot'], disallow: '/' },
+            {
+                userAgent: ['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'meta-webindexer', 'Bytespider'],
+                disallow: '/',
+            },
         ],
         sitemap: absoluteUrl('/sitemap.xml'),
         host: absoluteUrl('/').replace(/\/$/, ''),

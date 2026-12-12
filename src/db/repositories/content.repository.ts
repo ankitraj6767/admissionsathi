@@ -52,7 +52,7 @@ export const ARTICLE_CARD_PROJECTION = {
 
 /* -------------------------------- articles ------------------------------- */
 
-export async function listArticles(filters: {
+interface ArticleFilters {
     q?: string;
     category?: string;
     tag?: string;
@@ -60,7 +60,9 @@ export async function listArticles(filters: {
     page?: number;
     pageSize?: number;
     sort?: string;
-}): Promise<Paginated<ArticleDoc>> {
+}
+
+function articleFilter(filters: ArticleFilters): FilterQuery<ArticleDoc> {
     const filter: FilterQuery<ArticleDoc> = { ...PUBLISHED };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
@@ -69,9 +71,18 @@ export async function listArticles(filters: {
     if (filters.category) filter.category = filters.category;
     if (filters.tag) filter.tags = filters.tag;
     if (filters.featured) filter.isFeatured = true;
+    return filter;
+}
 
+export function listLatestArticleCards(filters: Pick<ArticleFilters, 'category' | 'featured'>, limit: number) {
+    return findLean<ArticleDoc>(Article, articleFilter(filters), {
+        sort: { publishedAt: -1 }, projection: ARTICLE_CARD_PROJECTION, limit,
+    });
+}
+
+export async function listArticles(filters: ArticleFilters): Promise<Paginated<ArticleDoc>> {
     return paginate<ArticleDoc>(Article, {
-        filter,
+        filter: articleFilter(filters),
         page: filters.page,
         pageSize: filters.pageSize,
         sort: filters.sort === 'popular' ? { viewCount: -1 } : { publishedAt: -1 },
@@ -457,6 +468,14 @@ export interface ApprovedReviewFilters {
     sort?: string;
     page?: number;
     pageSize?: number;
+}
+
+export function listHelpfulReviewCards(minRating: number, limit: number) {
+    const filter = publicApprovedReviewFilter();
+    if (minRating) filter['ratings.overall'] = { $gte: minRating };
+    return findLean<ReviewDoc>(Review, filter, {
+        sort: { helpfulCount: -1, createdAt: -1 }, projection: REVIEW_CARD_PROJECTION, limit,
+    });
 }
 
 /**

@@ -7,7 +7,8 @@ import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { getStateBySlug, listCities, listStates } from '@/db/repositories/geo.repository';
+import { getStateBySlug, listCities } from '@/db/repositories/geo.repository';
+import { getFeaturedStateLinks } from '@/services/geo.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
@@ -49,7 +50,7 @@ export default async function CollegesByStatePage({
     const [result, cities, otherStates] = await Promise.all([
         searchColleges(filters),
         listCities({ stateId: String(state._id), limit: 20 }),
-        listStates({ featuredOnly: true, limit: 12 }),
+        getFeaturedStateLinks(),
     ]);
 
     return (
@@ -141,7 +142,7 @@ export default async function CollegesByStatePage({
                         {otherStates
                             .filter((s) => s.slug !== state.slug)
                             .map((s) => (
-                                <Link key={String(s._id)} href={`/colleges/state/${s.slug}`} className="chip">
+                                <Link key={s.id} href={`/colleges/state/${s.slug}`} className="chip">
                                     {s.name}
                                 </Link>
                             ))}

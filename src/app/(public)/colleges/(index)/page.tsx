@@ -51,18 +51,20 @@ export default async function CollegesPage({
 }) {
     const params = await searchParams;
     const managementExam = managementCollegeExam(params.exam);
+    const facetsPromise = getCollegeFacets();
     const loadResults = async () => {
         const exam = isLawCollegeExam(params.exam) ? await getExamBySlug(params.exam) : null;
         const lawColleges = exam ? law2027CollegeExam(exam.slug, exam.examYear) : null;
+        const references = params.state || params.city || params.category ? await facetsPromise : undefined;
         const filters = lawColleges && exam
-            ? await resolveCollegeFilters({ ...params, exam: undefined }, { examId: String(exam._id), excludeLaw2027Demo: true })
-            : await resolveCollegeFilters(params);
+            ? await resolveCollegeFilters({ ...params, exam: undefined }, { examId: String(exam._id), excludeLaw2027Demo: true }, references)
+            : await resolveCollegeFilters(params, {}, references);
         return { result: await searchColleges(filters), lawColleges };
     };
     const [{ result, lawColleges }, filterGroups, facets] = await Promise.all([
         loadResults(),
         buildCollegeFilterGroups(),
-        getCollegeFacets(),
+        facetsPromise,
     ]);
     const directoryOnly = Boolean(lawColleges || managementExam);
     const shownFilterGroups = directoryOnly ? filterGroups.map((group) => ({

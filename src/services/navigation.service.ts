@@ -6,13 +6,12 @@ import {
     findNavigationItemById,
     findNavigationMenuByKey,
     listAllNavigationItems,
-    listNavigationItems,
+    listPublicMenuItems,
     listNavigationMenus,
     setNavigationItemOrder,
     upsertNavigationItem,
 } from '@/db/repositories/site.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
-import { logger } from '@/lib/logger';
 import { FALLBACK_MENUS } from '@/config/navigation-fallback';
 import type { NavNode } from '@/types/navigation';
 export { filterNavForViewer } from '@/types/navigation';
@@ -57,25 +56,23 @@ function buildTree(items: NavigationItemDoc[]): NavNode[] {
     return roots;
 }
 
-const loadMenu = cached(
-    async (menuKey: string): Promise<NavNode[]> => {
-        try {
-            const items = await listNavigationItems(menuKey, 400);
-            if (items.length === 0) return FALLBACK_MENUS[menuKey] ?? [];
-            return buildTree(items);
-        } catch (error) {
-            logger.error('navigation.load_failed', {
-                menuKey,
-                error: error instanceof Error ? error.message : String(error),
-            });
-            return FALLBACK_MENUS[menuKey] ?? [];
-        }
+const getPublicMenus = cache(cached(
+    async () => {
+        const items = await listPublicMenuItems();
+        return {
+            header: buildTree(items.header),
+            footer: buildTree(items.footer),
+            legal: buildTree(items.legal),
+        };
     },
-    ['navigation-menu'],
+    ['public-navigation-menus'],
     { tags: [CACHE_TAGS.navigation], revalidate: CACHE_TTL.long },
-);
+));
 
-export const getMenu = cache(async (menuKey: string): Promise<NavNode[]> => loadMenu(menuKey));
+export async function getMenu(menuKey: 'header' | 'footer' | 'legal'): Promise<NavNode[]> {
+    const menu = (await getPublicMenus())[menuKey];
+    return menu.length ? menu : FALLBACK_MENUS[menuKey] ?? [];
+}
 
 /* ------------------------------- admin writes ----------------------------- */
 

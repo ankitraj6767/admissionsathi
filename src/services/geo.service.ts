@@ -1,44 +1,29 @@
 import 'server-only';
+import { cache } from 'react';
 import { listCities, listStates } from '@/db/repositories/geo.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 
-/**
- * Cached geography lookups for chrome that renders on every page.
- *
- * The footer's SEO link block and the homepage hero's location dropdown were
- * querying Atlas on every single request for data that changes when an admin
- * edits a state or city — a handful of times a year. These loaders return plain
- * `{ id, slug, name }` rows rather than lean documents on purpose: the data cache
- * serialises with `JSON.stringify`, so a `Date` or `ObjectId` on a cached
- * document would silently come back as a string. Keeping the shape primitive
- * makes that a non-issue.
- *
- * Invalidated by the `geo` tag, which the admin CRUD actions already fire.
- */
-
-export interface GeoLink {
-    id: string;
-    slug: string;
-    name: string;
+// The homepage allows up to 20 links per group. The footer and related
+// directories use the first 12 from the same ordered, public lists.
+function geoLink(row: { _id: unknown; slug: string; name: string; collegeCount: number }) {
+    return { id: String(row._id), slug: row.slug, name: row.name, collegeCount: row.collegeCount };
 }
 
-export const getFooterStateLinks = cached(
-    async (): Promise<GeoLink[]> => {
-        const rows = await listStates({ featuredOnly: true, limit: 12 }).catch(() => []);
-        return rows.map((row) => ({ id: String(row._id), slug: row.slug, name: row.name }));
+export const getFeaturedLocations = cache(cached(
+    async () => {
+        const [states, cities] = await Promise.all([
+            listStates({ featuredOnly: true, limit: 20 }),
+            listCities({ featuredOnly: true, limit: 20 }),
+        ]);
+        return { states: states.map(geoLink), cities: cities.map(geoLink) };
     },
-    ['footer-state-links'],
+    ['featured-locations'],
     { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
-);
+));
 
-export const getFooterCityLinks = cached(
-    async (): Promise<GeoLink[]> => {
-        const rows = await listCities({ featuredOnly: true, limit: 12 }).catch(() => []);
-        return rows.map((row) => ({ id: String(row._id), slug: row.slug, name: row.name }));
-    },
-    ['footer-city-links'],
-    { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
-);
+export async function getFeaturedStateLinks() {
+    return (await getFeaturedLocations()).states.slice(0, 12);
+}
 
 /** State options for the homepage hero's lead form. */
 export const getStateOptions = cached(

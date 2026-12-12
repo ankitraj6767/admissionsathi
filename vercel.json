@@ -1,5 +1,18 @@
 {
     "framework": "nextjs",
+    "routes": [
+        {
+            "src": "^/(?!robots\\.txt$).*",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "user-agent",
+                    "value": ".*\\b(?:[Mm]eta-[Ww]eb[Ii]ndexer|[Bb]yte[Ss]pider)\\b.*"
+                }
+            ],
+            "mitigate": { "action": "deny" }
+        }
+    ],
     "crons": [
         {
             "path": "/api/cron/notifications",

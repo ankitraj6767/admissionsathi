@@ -5,15 +5,30 @@ import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, KeyValueGrid, LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState, IconTile, RatingStars } from '@/components/ui/primitives';
-import { getStateBySlug, listCities, listStates } from '@/db/repositories/geo.repository';
+import { getStateBySlug, listCities } from '@/db/repositories/geo.repository';
+import { getFeaturedStateLinks } from '@/services/geo.service';
 import { listCounsellorsForState } from '@/db/repositories/counsellor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { searchColleges } from '@/services/college.service';
+import { listRankedCollegeLinks } from '@/db/repositories/college.repository';
+import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
 // Share the public lookup between SEO metadata and the page for this request.
 const readStateBySlug = cache(getStateBySlug);
+
+// Only resolved state IDs reach the cache, so arbitrary URLs cannot add keys.
+const getStateDirectory = cached(async (stateId: string) => {
+    const [counsellors, colleges, cities] = await Promise.all([
+        listCounsellorsForState(stateId, 6),
+        listRankedCollegeLinks({ stateId }, 6),
+        listCities({ stateId, limit: 16 }),
+    ]);
+    return toPlain({ counsellors, colleges, cities });
+}, ['state-counselling-directory'], {
+    tags: [CACHE_TAGS.counsellors, CACHE_TAGS.colleges, CACHE_TAGS.geo],
+    revalidate: CACHE_TTL.medium,
+});
 
 export async function generateMetadata({
     params,
@@ -38,11 +53,9 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
     if (!state) notFound();
 
     const stateId = String(state._id);
-    const [counsellors, colleges, cities, otherStates] = await Promise.all([
-        listCounsellorsForState(stateId, 6).then(toPlain),
-        searchColleges({ stateId, pageSize: 6, sort: 'ranking' }),
-        listCities({ stateId, limit: 16 }),
-        listStates({ featuredOnly: true, limit: 12 }),
+    const [{ counsellors, colleges, cities }, otherStates] = await Promise.all([
+        getStateDirectory(stateId),
+        getFeaturedStateLinks(),
     ]);
 
     const bookingHref = `/book-counselling?type=college&state=${state.slug}`;
@@ -183,11 +196,11 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
                         </Link>
                     }
                 >
-                    {colleges.items.length === 0 ? (
+                    {colleges.length === 0 ? (
                         <EmptyState icon="Building2" title="No colleges published for this state yet" />
                     ) : (
                         <LinkTileGrid
-                            items={colleges.items.map((college) => ({
+                            items={colleges.map((college) => ({
                                 label: college.name,
                                 href: `/colleges/${college.slug}`,
                                 description: `${college.cityName ?? ''} • ${college.ownership}`,
@@ -215,7 +228,7 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
                         {otherStates
                             .filter((entry) => entry.slug !== state.slug)
                             .map((entry) => (
-                                <Link key={String(entry._id)} href={`/counselling/state/${entry.slug}`} className="chip">
+                                <Link key={entry.id} href={`/counselling/state/${entry.slug}`} className="chip">
                                     {entry.name}
                                 </Link>
                             ))}

@@ -9,7 +9,7 @@ import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { getCourseBySlug } from '@/db/repositories/course.repository';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
-import { listStates } from '@/db/repositories/geo.repository';
+import { getFeaturedStateLinks } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
@@ -45,7 +45,7 @@ export default async function CollegesByCoursePage({
     if (!course) notFound();
 
     const filters = await resolveCollegeFilters(query, { courseId: String(course._id) });
-    const [result, states] = await Promise.all([searchColleges(filters), listStates({ featuredOnly: true, limit: 12 })]);
+    const [result, states] = await Promise.all([searchColleges(filters), getFeaturedStateLinks()]);
 
     return (
         <>
@@ -87,7 +87,7 @@ export default async function CollegesByCoursePage({
                     <div className="flex flex-wrap gap-1.5">
                         {states.map((state) => (
                             <Link
-                                key={String(state._id)}
+                                key={state.id}
                                 href={`/colleges?course=${course.slug}&state=${state.slug}`}
                                 className="chip"
                             >

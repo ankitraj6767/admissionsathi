@@ -63,19 +63,32 @@ export interface CollegeSearchParams {
     page?: string;
 }
 
+type FacetReference = { id: string; value: string };
+
+function resolveFacetId(
+    slug: string | undefined,
+    options: FacetReference[] | undefined,
+    lookup: (slug: string) => Promise<{ _id: unknown } | null>,
+) {
+    if (!slug) return undefined;
+    const known = options?.find((option) => option.value === slug);
+    if (known) return known.id;
+    // The filter panel is capped. A direct URL can still reference any active row.
+    return lookup(slug).then((row) => row ? String(row._id) : undefined);
+}
+
 /** Converts URL search params into repository filters (all values validated). */
 export async function resolveCollegeFilters(
     params: CollegeSearchParams,
     overrides: Partial<CollegeListFilters> = {},
+    facets?: Pick<Awaited<ReturnType<typeof getCollegeFacets>>, 'states' | 'cities' | 'categories'>,
 ): Promise<CollegeListFilters> {
-    const [state, city, courseId, category, examId] = await Promise.all([
-        params.state ? getStateBySlug(params.state) : null,
-        params.city ? getCityBySlug(params.city) : null,
-        params.course ? findCourseIdBySlug(params.course) : null,
-        // `category` and `exam` are offered by the filter panel, so they have to
-        // resolve here too — otherwise selecting them silently changes nothing.
-        params.category ? getCourseCategoryBySlug(params.category) : null,
-        params.exam ? findExamIdBySlug(params.exam) : null,
+    const [stateId, cityId, courseId, categoryId, examId] = await Promise.all([
+        overrides.stateId ?? resolveFacetId(params.state, facets?.states, getStateBySlug),
+        overrides.cityId ?? resolveFacetId(params.city, facets?.cities, getCityBySlug),
+        params.course && !overrides.courseId ? findCourseIdBySlug(params.course) : null,
+        overrides.categoryId ?? resolveFacetId(params.category, facets?.categories, getCourseCategoryBySlug),
+        params.exam && !overrides.examId ? findExamIdBySlug(params.exam) : null,
     ]);
 
     const numeric = (value?: string) => {
@@ -85,10 +98,10 @@ export async function resolveCollegeFilters(
 
     return {
         q: params.q?.slice(0, 80),
-        stateId: state ? String(state._id) : undefined,
-        cityId: city ? String(city._id) : undefined,
+        stateId,
+        cityId,
         courseId: courseId ?? undefined,
-        categoryId: category ? String(category._id) : undefined,
+        categoryId,
         examId: examId ?? undefined,
         ...(examId && !overrides.examId ? { excludeManagementDemo: managementCollegeExam(params.exam) } : {}),
         ownership: params.ownership?.split(',').filter((v) => (OWNERSHIP_TYPES as readonly string[]).includes(v)),
@@ -141,13 +154,7 @@ export const searchColleges = cachePublicFirstPage(
 
 /** Facet counts for the filter panel, computed from the current filter set. */
 export const getCollegeFacets = cache(cached(
-    async (): Promise<{
-        ownership: { label: string; value: string; count: number }[];
-        states: { label: string; value: string; count: number }[];
-        cities: { label: string; value: string; count: number }[];
-        categories: { label: string; value: string; count: number }[];
-        exams: { label: string; value: string }[];
-    }> => {
+    async () => {
         const [ownershipRows, states, cities, categories, exams] = await Promise.all([
             aggregateCollegeOwnershipCounts(),
             listStates({ limit: 40 }),
@@ -160,11 +167,11 @@ export const getCollegeFacets = cache(cached(
             ownership: ownershipRows.map((r) => ({ label: r._id, value: r._id, count: r.count })),
             states: states
                 .filter((s) => s.collegeCount > 0)
-                .map((s) => ({ label: s.name, value: s.slug, count: s.collegeCount })),
+                .map((s) => ({ id: String(s._id), label: s.name, value: s.slug, count: s.collegeCount })),
             cities: cities
                 .filter((c) => c.collegeCount > 0)
-                .map((c) => ({ label: `${c.name}`, value: c.slug, count: c.collegeCount })),
-            categories: categories.map((c) => ({ label: c.name, value: c.slug, count: c.collegeCount })),
+                .map((c) => ({ id: String(c._id), label: c.name, value: c.slug, count: c.collegeCount })),
+            categories: categories.map((c) => ({ id: String(c._id), label: c.name, value: c.slug, count: c.collegeCount })),
             exams: exams.map((e) => ({ label: e.shortName, value: e.slug })),
         };
     },
@@ -174,12 +181,13 @@ export const getCollegeFacets = cache(cached(
 
 export async function buildCollegeFilterGroups(): Promise<FilterGroup[]> {
     const facets = await getCollegeFacets();
+    const option = ({ label, value, count }: { label: string; value: string; count: number }) => ({ label, value, count });
 
     return [
         { key: 'ownership', label: 'Ownership', type: 'checkbox', options: facets.ownership },
-        { key: 'state', label: 'State', type: 'select', options: facets.states },
-        { key: 'city', label: 'City', type: 'select', options: facets.cities },
-        { key: 'category', label: 'Stream', type: 'checkbox', options: facets.categories },
+        { key: 'state', label: 'State', type: 'select', options: facets.states.map(option) },
+        { key: 'city', label: 'City', type: 'select', options: facets.cities.map(option) },
+        { key: 'category', label: 'Stream', type: 'checkbox', options: facets.categories.map(option) },
         {
             key: 'approval',
             label: 'Approvals',

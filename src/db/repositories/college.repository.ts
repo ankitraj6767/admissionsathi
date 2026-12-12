@@ -159,6 +159,18 @@ export async function listColleges(
     });
 }
 
+/** Non-paginated related links need neither a result count nor full card data. */
+export function listRankedCollegeLinks(
+    filters: Pick<CollegeListFilters, 'stateId' | 'categoryId' | 'examId' | 'excludeManagementDemo'>,
+    limit: number,
+) {
+    return findLean<CollegeDoc>(College, buildCollegeFilter(filters), {
+        sort: COLLEGE_SORTS.ranking,
+        limit,
+        projection: { name: 1, slug: 1, cityName: 1, stateName: 1, ownership: 1, 'ranking.nirfOverall': 1 },
+    });
+}
+
 export async function getCollegeBySlug(
     slug: string,
     { populateReferences = true } = {},

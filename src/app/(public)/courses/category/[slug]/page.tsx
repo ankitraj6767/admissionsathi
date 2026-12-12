@@ -6,9 +6,16 @@ import { CourseCard, toCourseCard } from '@/components/courses/course-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { getCategoryDetail } from '@/services/course.service';
-import { searchColleges } from '@/services/college.service';
+import { listRankedCollegeLinks } from '@/db/repositories/college.repository';
+import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
+
+const getCategoryColleges = cached(
+    (categoryId: string) => listRankedCollegeLinks({ categoryId }, 8),
+    ['category-college-links'],
+    { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium },
+);
 
 export async function generateMetadata({
     params,
@@ -38,7 +45,7 @@ export default async function CourseCategoryPage({
     if (!detail) notFound();
 
     const { category, courses } = detail;
-    const colleges = await searchColleges({ categoryId: String(category._id), pageSize: 8, sort: 'ranking' });
+    const colleges = await getCategoryColleges(String(category._id));
 
     return (
         <>
@@ -88,7 +95,7 @@ export default async function CourseCategoryPage({
                     )}
                 </SectionCard>
 
-                {colleges.items.length > 0 ? (
+                {colleges.length > 0 ? (
                     <SectionCard
                         title={`Top ${category.name} colleges`}
                         icon="Building2"
@@ -99,7 +106,7 @@ export default async function CourseCategoryPage({
                         }
                     >
                         <ul className="grid gap-2 sm:grid-cols-2">
-                            {colleges.items.map((college) => (
+                            {colleges.map((college) => (
                                 <li key={String(college._id)}>
                                     <Link
                                         href={`/colleges/${college.slug}`}

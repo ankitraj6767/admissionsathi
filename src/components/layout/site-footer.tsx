@@ -11,7 +11,7 @@ import { BrandLogo } from './brand-logo';
 import { NewsletterForm } from '@/components/forms/newsletter-form';
 import { getMenu } from '@/services/navigation.service';
 import { getSettings, readBool, readString } from '@/services/settings.service';
-import { getFooterCityLinks, getFooterStateLinks } from '@/services/geo.service';
+import { getFeaturedLocations } from '@/services/geo.service';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Icon } from '@/components/ui/icon';
 import { resolveBranding } from '@/lib/branding';
@@ -46,15 +46,14 @@ const DIRECTORY_LINKS = [
 
 /** Full site footer — every column, link and contact detail comes from MongoDB. */
 export async function SiteFooter() {
-    // All five are cached reads, so the footer costs no database round trips on a
-    // warm cache even though it renders on every public page.
-    const [settings, columns, legal, states, cities] = await Promise.all([
+    const [settings, columns, legal, locations] = await Promise.all([
         getSettings(),
         getMenu('footer'),
         getMenu('legal'),
-        getFooterStateLinks(),
-        getFooterCityLinks(),
+        getFeaturedLocations(),
     ]);
+    const states = locations.states.slice(0, 12);
+    const cities = locations.cities.slice(0, 12);
 
     const about = readString(settings, 'site.footerAbout', '');
     const phone = readString(settings, 'contact.phone', '');
