@@ -146,13 +146,16 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
     return filter;
 }
 
-export async function listColleges(filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> {
+export async function listColleges(
+    filters: CollegeListFilters,
+    projection: ProjectionType<CollegeDoc> = COLLEGE_CARD_PROJECTION,
+): Promise<Paginated<CollegeDoc>> {
     return paginate<CollegeDoc>(College, {
         filter: buildCollegeFilter(filters),
         page: filters.page,
         pageSize: filters.pageSize,
         sort: COLLEGE_SORTS[filters.sort ?? 'relevance'] ?? COLLEGE_SORTS.relevance,
-        projection: COLLEGE_CARD_PROJECTION,
+        projection,
     });
 }
 

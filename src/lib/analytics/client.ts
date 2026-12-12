@@ -1,6 +1,6 @@
 'use client';
 
-import { ANALYTICS_EVENTS, isNavigationPair, type AnalyticsPayload } from './events';
+import { ANALYTICS_EVENTS, MAX_ANALYTICS_BATCH_EVENTS, type AnalyticsPayload } from './events';
 
 /**
  * Client-side analytics adapter.
@@ -63,11 +63,8 @@ function enrich(payload: AnalyticsPayload) {
     };
 }
 
-type FirstPartyEvent = ReturnType<typeof enrich>;
-
-function sendFirstParty(data: FirstPartyEvent | { navigation: [FirstPartyEvent, FirstPartyEvent] }) {
+function sendFirstParty(body: string) {
     try {
-        const body = JSON.stringify(data);
         let accepted = false;
         try {
             accepted = navigator.sendBeacon?.(
@@ -89,38 +86,54 @@ function sendFirstParty(data: FirstPartyEvent | { navigation: [FirstPartyEvent, 
     }
 }
 
-let pendingNavigation: FirstPartyEvent | null = null;
-let flushQueued = false;
+const FLUSH_INTERVAL_MS = 5_000;
+// Keep batches under the shared 64 KiB beacon/keepalive quota. JSON UTF-8 uses
+// at most three bytes per JavaScript code unit, including non-ASCII text.
+const MAX_BATCH_CHARACTERS = 16_000;
+const BATCH_PREFIX = '{"events":[';
+const BATCH_SUFFIX = ']}';
+const EMPTY_BATCH_LENGTH = BATCH_PREFIX.length + BATCH_SUFFIX.length;
+const pendingEvents: string[] = [];
+let pendingLength = EMPTY_BATCH_LENGTH;
+let flushTimer: ReturnType<typeof setTimeout> | undefined;
+let listening = false;
 
-function acceptedNavigationFields(event: FirstPartyEvent): boolean {
-    return event.path.length <= 400 &&
-        (event.entityId?.length ?? 0) <= 40 &&
-        (event.entitySlug?.length ?? 0) <= 160 &&
-        (event.referrer?.length ?? 0) <= 400 &&
-        event.anonymousId.length <= 80 &&
-        event.sessionId.length <= 80;
+function flushFirstParty() {
+    if (flushTimer !== undefined) clearTimeout(flushTimer);
+    flushTimer = undefined;
+    if (!pendingEvents.length) return;
+
+    const body = pendingEvents.length === 1
+        ? pendingEvents[0]!
+        : `${BATCH_PREFIX}${pendingEvents.join(',')}${BATCH_SUFFIX}`;
+    pendingEvents.length = 0;
+    pendingLength = EMPTY_BATCH_LENGTH;
+    sendFirstParty(body);
 }
 
-/** Join same-turn navigation effects without holding interaction events or adding a timer. */
-function trackNavigation(payload: AnalyticsPayload) {
-    const event = enrich(payload);
-    const pending = pendingNavigation;
-    if (pending && isNavigationPair(pending, event) &&
-        acceptedNavigationFields(pending) && acceptedNavigationFields(event)) {
-        pendingNavigation = null;
-        sendFirstParty({ navigation: [pending, event] });
+/** Send events together during a short window and before a tab goes into the background. */
+function queueFirstParty(payload: AnalyticsPayload) {
+    const event = JSON.stringify(enrich(payload));
+    if (pendingLength + 1 + event.length > MAX_BATCH_CHARACTERS) flushFirstParty();
+    if (EMPTY_BATCH_LENGTH + event.length > MAX_BATCH_CHARACTERS) {
+        sendFirstParty(event);
         return;
     }
-    if (pending) sendFirstParty(pending);
-    pendingNavigation = event;
-    if (!flushQueued) {
-        flushQueued = true;
-        queueMicrotask(() => {
-            flushQueued = false;
-            const queued = pendingNavigation;
-            pendingNavigation = null;
-            if (queued) sendFirstParty(queued);
+
+    pendingLength += event.length + (pendingEvents.length ? 1 : 0);
+    pendingEvents.push(event);
+    if (!listening) {
+        listening = true;
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') flushFirstParty();
         });
+        window.addEventListener('pagehide', flushFirstParty);
+    }
+
+    if (pendingEvents.length >= MAX_ANALYTICS_BATCH_EVENTS || document.visibilityState === 'hidden') {
+        flushFirstParty();
+    } else {
+        flushTimer ??= setTimeout(flushFirstParty, FLUSH_INTERVAL_MS);
     }
 }
 
@@ -129,10 +142,10 @@ const firstParty: AnalyticsAdapter = {
     id: 'first-party',
     isReady: () => true,
     track(payload) {
-        sendFirstParty(enrich(payload));
+        queueFirstParty(payload);
     },
     pageView(path) {
-        trackNavigation({ name: ANALYTICS_EVENTS.pageView, path });
+        queueFirstParty({ name: ANALYTICS_EVENTS.pageView, path });
     },
 };
 
@@ -209,7 +222,7 @@ export function track(payload: AnalyticsPayload): void {
 export function trackContentView(payload: AnalyticsPayload): void {
     if (typeof window === 'undefined') return;
     try {
-        trackNavigation(payload);
+        queueFirstParty(payload);
     } catch {
         /* storage or browser privacy settings must not break navigation */
     }

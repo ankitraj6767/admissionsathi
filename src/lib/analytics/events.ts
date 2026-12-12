@@ -26,6 +26,8 @@ export const ANALYTICS_EVENTS = {
 
 export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
 
+export const MAX_ANALYTICS_BATCH_EVENTS = 10;
+
 export interface AnalyticsPayload {
     name: AnalyticsEventName | string;
     path?: string;

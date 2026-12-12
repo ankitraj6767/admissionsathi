@@ -1,6 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '@/app/api/analytics/collect/route';
+import { MAX_ANALYTICS_BATCH_EVENTS } from '@/lib/analytics/events';
 
 const mocks = vi.hoisted(() => ({
     actor: vi.fn(),
@@ -12,7 +13,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/lib/auth/session', () => ({ getCurrentActor: mocks.actor }));
 vi.mock('@/services/analytics-collector.service', () => ({
     recordAnalyticsEvent: mocks.record,
-    recordNavigationEvents: mocks.recordNavigation,
+    recordAnalyticsEvents: mocks.recordNavigation,
     incrementViewCount: mocks.increment,
 }));
 
@@ -114,5 +115,26 @@ describe('first-party navigation collection', () => {
         ]);
         expect(mocks.record).not.toHaveBeenCalled();
         expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
+    });
+
+    it('stores a mixed browser batch with one actor lookup and one bulk insert', async () => {
+        const college = { name: 'college_view', path: '/colleges/example', entityType: 'college', entityId: 'abc' };
+        const click = { name: 'whatsapp_click', path: '/colleges/example' };
+        await send({ events: [page, content, click, college, { properties: {} }] });
+
+        expect(mocks.actor).toHaveBeenCalledTimes(1);
+        expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith(
+            [page, content, click, college].map((event) => ({ ...event, userId: 'viewer' })),
+        );
+        expect(mocks.increment).toHaveBeenCalledWith('article', 'fixture');
+        expect(mocks.increment).toHaveBeenCalledWith('college', 'abc');
+        expect(mocks.increment).toHaveBeenCalledTimes(2);
+    });
+
+    it('ignores an oversized browser batch before any actor or database work', async () => {
+        await send({ events: Array(MAX_ANALYTICS_BATCH_EVENTS + 1).fill(page) });
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.record).not.toHaveBeenCalled();
+        expect(mocks.recordNavigation).not.toHaveBeenCalled();
     });
 });

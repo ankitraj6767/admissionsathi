@@ -109,9 +109,33 @@ export async function resolveCollegeFilters(
     };
 }
 
+// Directory cards and tiles only need these fields. Leave rich descriptions,
+// banner metadata and unused placement statistics out of the cache payload.
+const COLLEGE_DIRECTORY_PROJECTION = {
+    name: 1,
+    slug: 1,
+    shortName: 1,
+    'logo.url': 1,
+    cityName: 1,
+    stateName: 1,
+    ownership: 1,
+    establishedYear: 1,
+    approvals: 1,
+    accreditation: 1,
+    'feeRange.min': 1,
+    'rating.overall': 1,
+    'rating.count': 1,
+    'ranking.nirfOverall': 1,
+    'placement.averagePackage': 1,
+    'placement.placementPercentage': 1,
+    isFeatured: 1,
+    isVerified: 1,
+} as const;
+
 export const searchColleges = cachePublicFirstPage(
-    async (filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> => toPlain(await listColleges(filters)),
-    'college-search',
+    async (filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> =>
+        toPlain(await listColleges(filters, COLLEGE_DIRECTORY_PROJECTION)),
+    'college-directory-search',
     { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'relevance', emptyFilters: ['ownership', 'approval', 'accreditation', 'hostel'] },
 );
 

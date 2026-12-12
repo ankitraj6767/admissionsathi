@@ -47,13 +47,13 @@ export async function recordAnalyticsEvent(input: RecordEventInput): Promise<voi
     }
 }
 
-/** Store both events from one accepted navigation using a single unordered write. */
-export async function recordNavigationEvents(inputs: readonly RecordEventInput[]): Promise<void> {
+/** Store a browser batch using a single unordered write. */
+export async function recordAnalyticsEvents(inputs: readonly RecordEventInput[]): Promise<void> {
     try {
         await createAnalyticsEvents(inputs.map(analyticsRow));
     } catch (error) {
-        // Unordered insert may have succeeded for one row. Do not replay and double-count it.
-        logger.warn('analytics.navigation_record_failed', {
+        // Some rows may already have been inserted when an unordered write fails.
+        logger.warn('analytics.batch_record_failed', {
             error: error instanceof Error ? error.message : String(error),
         });
     }

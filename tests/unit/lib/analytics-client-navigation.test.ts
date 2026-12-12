@@ -1,33 +1,40 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { MAX_ANALYTICS_BATCH_EVENTS } from '@/lib/analytics/events';
 
 const path = '/articles/example';
 const content = { name: 'article_view', path, entityType: 'article', entityId: 'fixture' };
 
-describe('first-party client navigation batching', () => {
+describe('first-party client batching', () => {
     const beacon = vi.fn();
     const fallback = vi.fn();
     const gtag = vi.fn();
+    let page: EventTarget & { referrer: string; visibilityState: string };
+    let browser: EventTarget;
 
     beforeEach(() => {
         vi.resetModules();
         vi.resetAllMocks();
+        vi.useFakeTimers();
         vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party');
         beacon.mockReturnValue(true);
         fallback.mockResolvedValue(new Response(null, { status: 204 }));
         const storage = { getItem: () => 'fixture-local-id', setItem: vi.fn() };
-        vi.stubGlobal('window', {
+        browser = Object.assign(new EventTarget(), {
             location: { pathname: path },
             innerWidth: 1024,
             localStorage: storage,
             sessionStorage: storage,
             gtag,
         });
+        page = Object.assign(new EventTarget(), { referrer: '', visibilityState: 'visible' });
+        vi.stubGlobal('window', browser);
         vi.stubGlobal('navigator', { sendBeacon: beacon });
-        vi.stubGlobal('document', { referrer: '' });
+        vi.stubGlobal('document', page);
         vi.stubGlobal('fetch', fallback);
     });
 
     afterEach(() => {
+        vi.useRealTimers();
         vi.unstubAllEnvs();
         vi.unstubAllGlobals();
     });
@@ -37,31 +44,34 @@ describe('first-party client navigation batching', () => {
         if (pageFirst) trackPageView(path + '?tag=syntax');
         trackContentView(content);
         if (!pageFirst) trackPageView(path + '?tag=syntax');
-        await Promise.resolve();
+        expect(beacon).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(5_000);
 
         expect(beacon).toHaveBeenCalledTimes(1);
         const [url, blob] = beacon.mock.calls[0] as [string, Blob];
         expect(url).toBe('/api/analytics/collect');
         const body = JSON.parse(await blob.text());
-        expect(body.navigation).toEqual(expect.arrayContaining([
+        expect(body.events).toEqual(expect.arrayContaining([
             expect.objectContaining(content),
             expect.objectContaining({ name: 'page_view', path: path + '?tag=syntax' }),
         ]));
         expect(fallback).not.toHaveBeenCalled();
     });
 
-    it('keeps each path as a single if effects do not refer to the same page', async () => {
-        const { trackPageView, trackContentView } = await import('@/lib/analytics/client');
+    it('batches interactions and views across client-side navigations', async () => {
+        const { trackPageView, trackContentView, track } = await import('@/lib/analytics/client');
         trackContentView(content);
+        vi.advanceTimersByTime(1_000);
         trackPageView('/courses');
-        await Promise.resolve();
+        track({ name: 'search', properties: { term: 'architecture' } });
+        vi.advanceTimersByTime(4_000);
 
-        expect(beacon).toHaveBeenCalledTimes(2);
-        const blobs = beacon.mock.calls.map((call) => call[1] as Blob);
-        const payloads = await Promise.all(blobs.map(async (b) => JSON.parse(await b.text())));
-        expect(payloads).toEqual([
+        expect(beacon).toHaveBeenCalledTimes(1);
+        const body = JSON.parse(await (beacon.mock.calls[0]?.[1] as Blob).text());
+        expect(body.events).toEqual([
             expect.objectContaining(content),
             expect.objectContaining({ name: 'page_view', path: '/courses' }),
+            expect.objectContaining({ name: 'search', properties: { term: 'architecture' } }),
         ]);
     });
 
@@ -70,7 +80,7 @@ describe('first-party client navigation batching', () => {
         beacon.mockReturnValue(false);
         trackContentView(content);
         trackPageView(path);
-        await Promise.resolve();
+        vi.advanceTimersByTime(5_000);
 
         expect(beacon).toHaveBeenCalledTimes(1);
         expect(fallback).toHaveBeenCalledExactlyOnceWith(
@@ -79,7 +89,7 @@ describe('first-party client navigation batching', () => {
         );
     });
 
-    it('keeps click analytics immediate and optional provider semantics unchanged', async () => {
+    it('sends optional providers immediately and first-party only when enabled or counting content', async () => {
         vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'ga');
         const { track, trackPageView, trackContentView } = await import('@/lib/analytics/client');
         trackContentView(content);
@@ -87,9 +97,36 @@ describe('first-party client navigation batching', () => {
         track({ name: 'brochure_download' });
         expect(gtag).toHaveBeenCalledTimes(3);
 
-        await Promise.resolve();
+        vi.advanceTimersByTime(5_000);
         expect(beacon).toHaveBeenCalledTimes(1);
         const payload = JSON.parse(await (beacon.mock.calls[0]?.[1] as Blob).text());
         expect(payload).toEqual(expect.objectContaining(content));
+    });
+
+    it('flushes pending events once when a tab is hidden, then accepts more events', async () => {
+        const { trackPageView } = await import('@/lib/analytics/client');
+        trackPageView(path);
+        page.visibilityState = 'hidden';
+        page.dispatchEvent(new Event('visibilitychange'));
+        browser.dispatchEvent(new Event('pagehide'));
+        vi.advanceTimersByTime(5_000);
+        expect(beacon).toHaveBeenCalledTimes(1);
+
+        page.visibilityState = 'visible';
+        trackPageView('/colleges');
+        browser.dispatchEvent(new Event('pagehide'));
+        expect(beacon).toHaveBeenCalledTimes(2);
+    });
+
+    it('flushes at the maximum batch size before starting a new batch', async () => {
+        const { trackPageView } = await import('@/lib/analytics/client');
+        for (let i = 0; i < MAX_ANALYTICS_BATCH_EVENTS; i += 1) trackPageView(`/courses/${i}`);
+        expect(beacon).toHaveBeenCalledTimes(1);
+        const body = JSON.parse(await (beacon.mock.calls[0]?.[1] as Blob).text());
+        expect(body.events).toHaveLength(MAX_ANALYTICS_BATCH_EVENTS);
+
+        trackPageView('/colleges');
+        vi.advanceTimersByTime(5_000);
+        expect(beacon).toHaveBeenCalledTimes(2);
     });
 });

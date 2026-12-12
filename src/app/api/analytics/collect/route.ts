@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { incrementViewCount, recordAnalyticsEvent, recordNavigationEvents } from '@/services/analytics-collector.service';
-import { contentViewEntity, isNavigationPair } from '@/lib/analytics/events';
+import { incrementViewCount, recordAnalyticsEvent, recordAnalyticsEvents } from '@/services/analytics-collector.service';
+import { contentViewEntity, isNavigationPair, MAX_ANALYTICS_BATCH_EVENTS } from '@/lib/analytics/events';
 import { hasSessionCookie } from '@/lib/auth/session-cookie';
 
 export const runtime = 'nodejs';
@@ -21,12 +21,21 @@ const payloadSchema = z.object({
 });
 
 const navigationSchema = z.object({ navigation: z.tuple([z.unknown(), z.unknown()]) });
+const batchSchema = z.object({ events: z.array(z.unknown()).min(1).max(MAX_ANALYTICS_BATCH_EVENTS) });
 
-/** Accept legacy singles and at most one same-page navigation pair. */
 function parseEvents(json: unknown): z.infer<typeof payloadSchema>[] {
     const single = payloadSchema.safeParse(json);
     if (single.success) return [single.data];
 
+    const batch = batchSchema.safeParse(json);
+    if (batch.success) {
+        return batch.data.events.flatMap((event) => {
+            const parsed = payloadSchema.safeParse(event);
+            return parsed.success ? [parsed.data] : [];
+        });
+    }
+
+    // Older tabs can still be running the previous navigation-pair collector.
     const navigation = navigationSchema.safeParse(json);
     if (!navigation.success) return [];
     const [left, right] = navigation.data.navigation;
@@ -59,12 +68,10 @@ export async function POST(request: NextRequest) {
         if (records.length === 1 && first) {
             await recordAnalyticsEvent(first).catch(() => undefined);
         } else {
-            await recordNavigationEvents(records).catch(() => undefined);
+            await recordAnalyticsEvents(records).catch(() => undefined);
         }
-        // The content counter stays independent even if the event storage is unavailable.
-        for (const event of events) {
-            await recordContentView(event).catch(() => undefined);
-        }
+        // Content counters still run even if the event write fails.
+        await Promise.allSettled(events.map(recordContentView));
     } catch {
         /* never surface analytics failures to the client */
     }
