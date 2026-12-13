@@ -312,7 +312,7 @@ Three files, all explicit Route Handlers:
 | File | Serves | Notes |
 | --- | --- | --- |
 | `src/app/sitemap.xml/route.ts` | `/sitemap.xml` | The fixed `<sitemapindex>`. Static; no fabricated modification dates. |
-| `src/app/sitemaps/[shard]/route.ts` | `/sitemaps/<shard>.xml` | One `<urlset>` per shard. `generateStaticParams()` prerenders all 15, `revalidate = 3600`, `notFound()` for an unknown shard |
+| `src/app/sitemaps/[shard]/route.ts` | `/sitemaps/<shard>.xml` | Dynamic public XML cached at the CDN, with a 404 for unknown shards |
 | `src/services/sitemap-xml.ts` | — | `shardPath()`, `renderSitemapIndex()`, `renderUrlSet()`, `SITEMAP_HEADERS`, plus XML escaping of `& < > " '` |
 
 The Next.js `sitemap.ts` metadata convention with `generateSitemaps()` was replaced because it emits the child sitemaps but no index document, leaving `/sitemap.xml` unserved even though `robots.txt` advertises it. Hand-written handlers give a real index plus one `<urlset>` per shard, and child URLs are **named** (`/sitemaps/static.xml`, `/sitemaps/colleges.xml`, `/sitemaps/pages.xml`, …) rather than numeric.
@@ -329,10 +329,9 @@ Sharding by entity keeps every file far inside the 50,000-URL / 50 MB limit (`SH
 
 | Shard | URL | Contents |
 | --- | --- | --- |
-| `static` | `/sitemaps/static.xml` | 30 hand-listed public routes with explicit priority and change frequency |
+| `static` | `/sitemaps/static.xml` | Manually listed public routes with explicit priority and change frequency |
 | `colleges` | `/sitemaps/colleges.xml` | `/colleges/[slug]` |
-| `college-tabs` | `/sitemaps/college-tabs.xml` | Every `COLLEGE_TAB_SEGMENTS` sub-page, capped at `SHARD_LIMIT / tabs` colleges |
-| `courses` | `/sitemaps/courses.xml` | Course detail + 6 tabs + `/courses/category/[slug]` |
+| `courses` | `/sitemaps/courses.xml` | Course detail + 5 tabs + `/courses/category/[slug]` |
 | `exams` | `/sitemaps/exams.xml` | Exam detail + 10 sections |
 | `predictors` | `/sitemaps/predictors.xml` | `/predictors/[slug]` |
 | `articles` | `/sitemaps/articles.xml` | `/articles/[slug]` |
@@ -678,7 +677,7 @@ Rules that follow from the implementation:
 
 ## College tab contract
 
-`COLLEGE_TABS` in `src/config/constants.ts` is the single source of truth for the college detail sub-navigation. `COLLEGE_TAB_SEGMENTS` is derived from it (the entries with a `segment`, i.e. everything except the overview) and is what the sitemap's `college-tabs` shard iterates. The client component `src/components/colleges/college-tabs.tsx` imports and re-exports it rather than keeping its own copy, so adding a tab means adding one entry plus the route folder — the nav, the sitemap and any existing importer follow.
+`COLLEGE_TABS` defines the college detail navigation and `COLLEGE_TAB_SEGMENTS` supports link validation. The tabs declare the overview URL canonical, so only the overview appears in the sitemap. The former tab sitemap redirects to the colleges shard. Course college listings use `/colleges/course/[slug]` and the former `/courses/[slug]/colleges` address redirects there with its query string.
 
 ## Resource type contract
 

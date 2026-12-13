@@ -58,7 +58,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
     const tabs = [
         { label: 'Overview', href: `/courses/${course.slug}` },
-        { label: 'Colleges', href: `/courses/${course.slug}/colleges` },
+        { label: 'Colleges', href: `/colleges/course/${course.slug}` },
         { label: 'Specialisations', href: `/courses/${course.slug}/specializations` },
         { label: 'Admission', href: `/courses/${course.slug}/admission` },
         { label: 'Syllabus', href: `/courses/${course.slug}/syllabus` },
@@ -99,7 +99,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                 actions={
                     <>
                         <Link
-                            href={`/courses/${course.slug}/colleges`}
+                            href={`/colleges/course/${course.slug}`}
                             className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
                         >
                             {course.collegeCount} colleges
@@ -257,7 +257,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                                 title={`Colleges offering ${course.shortName ?? course.name}`}
                                 icon="Building2"
                                 actions={
-                                    <Link href={`/courses/${course.slug}/colleges`} className="link-more">
+                                    <Link href={`/colleges/course/${course.slug}`} className="link-more">
                                         View all {course.collegeCount} →
                                     </Link>
                                 }

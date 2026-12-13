@@ -70,6 +70,21 @@ const nextConfig: NextConfig = {
         deviceSizes: [360, 390, 430, 640, 768, 1024, 1280, 1440, 1536, 1920],
     },
     typedRoutes: false,
+    async redirects() {
+        return [
+            // Resolve old bookmarks at the routing layer without a page render.
+            {
+                source: '/courses/:slug((?!category/|level/)[a-z0-9-]+)/colleges',
+                destination: '/colleges/course/:slug',
+                permanent: true,
+            },
+            {
+                source: '/sitemaps/college-tabs.xml',
+                destination: '/sitemaps/colleges.xml',
+                permanent: true,
+            },
+        ];
+    },
     async headers() {
         return [
             { source: '/(.*)', headers: securityHeaders },

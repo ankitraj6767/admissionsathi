@@ -69,12 +69,20 @@ export default async function CollegesByCoursePage({
                     { label: `${course.shortName ?? course.name} colleges`, href: `/colleges/course/${course.slug}` },
                 ]}
                 actions={
-                    <Link
-                        href={`/courses/${course.slug}`}
-                        className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
-                    >
-                        Course details
-                    </Link>
+                    <div className="flex flex-wrap gap-2">
+                        <Link
+                            href={`/courses/${course.slug}`}
+                            className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
+                        >
+                            Course details
+                        </Link>
+                        <Link
+                            href={`/colleges?course=${course.slug}`}
+                            className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
+                        >
+                            Open in college finder
+                        </Link>
+                    </div>
                 }
             />
 

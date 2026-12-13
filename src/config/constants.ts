@@ -226,7 +226,7 @@ export type NotificationChannel = (typeof NOTIFICATION_CHANNELS)[number];
 
 /**
  * College detail sub-routes.
- * Single source of truth for the client tab bar, the sitemap and breadcrumbs.
+ * Single source of truth for the client tab bar, link validation and breadcrumbs.
  * An empty segment means the overview page itself.
  */
 export const COLLEGE_TABS = [

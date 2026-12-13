@@ -1,5 +1,6 @@
 'use client';
 
+import { flushFirstParty } from '@/lib/analytics/client';
 import { useEffect, useRef, useState } from 'react';
 import { signOut } from 'next-auth/react';
 import { ChevronDown, LogOut, User } from 'lucide-react';
@@ -107,7 +108,10 @@ export function UserMenu({ actor, isLoading = false }: { actor: UserMenuActor | 
                     <div className="border-t border-line pt-1">
                         <button
                             type="button"
-                            onClick={() => void signOut({ redirectTo: '/' })}
+                            onClick={() => {
+                                flushFirstParty();
+                                void signOut({ redirectTo: '/' });
+                            }}
                             className="flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-semibold text-red-alert hover:bg-red-50"
                         >
                             <LogOut className="h-4 w-4" aria-hidden />

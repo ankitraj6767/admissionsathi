@@ -45,7 +45,7 @@ describe('first-party client batching', () => {
         trackContentView(content);
         if (!pageFirst) trackPageView(path + '?tag=syntax');
         expect(beacon).not.toHaveBeenCalled();
-        vi.advanceTimersByTime(5_000);
+        vi.advanceTimersByTime(15_000);
 
         expect(beacon).toHaveBeenCalledTimes(1);
         const [url, blob] = beacon.mock.calls[0] as [string, Blob];
@@ -64,7 +64,7 @@ describe('first-party client batching', () => {
         vi.advanceTimersByTime(1_000);
         trackPageView('/courses');
         track({ name: 'search', properties: { term: 'architecture' } });
-        vi.advanceTimersByTime(4_000);
+        vi.advanceTimersByTime(14_000);
 
         expect(beacon).toHaveBeenCalledTimes(1);
         const body = JSON.parse(await (beacon.mock.calls[0]?.[1] as Blob).text());
@@ -75,12 +75,38 @@ describe('first-party client batching', () => {
         ]);
     });
 
+    it('sends three navigations six seconds apart in one ordered request', async () => {
+        const { trackPageView } = await import('@/lib/analytics/client');
+        trackPageView('/courses');
+        vi.advanceTimersByTime(6_000);
+        trackPageView('/courses/bca');
+        vi.advanceTimersByTime(6_000);
+        trackPageView('/colleges/course/bca');
+        expect(beacon).not.toHaveBeenCalled();
+        vi.advanceTimersByTime(3_000);
+        expect(beacon).toHaveBeenCalledTimes(1);
+        const body = JSON.parse(await (beacon.mock.calls[0]?.[1] as Blob).text());
+        expect(body.events.map((event: { path: string }) => event.path)).toEqual([
+            '/courses', '/courses/bca', '/colleges/course/bca',
+        ]);
+    });
+
+    it('separates events across a session change', async () => {
+        const { trackPageView, flushFirstParty } = await import('@/lib/analytics/client');
+        trackPageView('/login');
+        flushFirstParty();
+        expect(beacon).toHaveBeenCalledTimes(1);
+        trackPageView('/dashboard');
+        vi.advanceTimersByTime(15_000);
+        expect(beacon).toHaveBeenCalledTimes(2);
+    });
+
     it('sends one keepalive batch when the beacon is refused', async () => {
         const { trackPageView, trackContentView } = await import('@/lib/analytics/client');
         beacon.mockReturnValue(false);
         trackContentView(content);
         trackPageView(path);
-        vi.advanceTimersByTime(5_000);
+        vi.advanceTimersByTime(15_000);
 
         expect(beacon).toHaveBeenCalledTimes(1);
         expect(fallback).toHaveBeenCalledExactlyOnceWith(
@@ -97,7 +123,7 @@ describe('first-party client batching', () => {
         track({ name: 'brochure_download' });
         expect(gtag).toHaveBeenCalledTimes(3);
 
-        vi.advanceTimersByTime(5_000);
+        vi.advanceTimersByTime(15_000);
         expect(beacon).toHaveBeenCalledTimes(1);
         const payload = JSON.parse(await (beacon.mock.calls[0]?.[1] as Blob).text());
         expect(payload).toEqual(expect.objectContaining(content));
@@ -109,7 +135,7 @@ describe('first-party client batching', () => {
         page.visibilityState = 'hidden';
         page.dispatchEvent(new Event('visibilitychange'));
         browser.dispatchEvent(new Event('pagehide'));
-        vi.advanceTimersByTime(5_000);
+        vi.advanceTimersByTime(15_000);
         expect(beacon).toHaveBeenCalledTimes(1);
 
         page.visibilityState = 'visible';
@@ -126,7 +152,7 @@ describe('first-party client batching', () => {
         expect(body.events).toHaveLength(MAX_ANALYTICS_BATCH_EVENTS);
 
         trackPageView('/colleges');
-        vi.advanceTimersByTime(5_000);
+        vi.advanceTimersByTime(15_000);
         expect(beacon).toHaveBeenCalledTimes(2);
     });
 });

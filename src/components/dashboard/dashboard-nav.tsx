@@ -1,5 +1,6 @@
 'use client';
 
+import { flushFirstParty } from '@/lib/analytics/client';
 import { signOut } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
@@ -49,7 +50,10 @@ export function DashboardNav() {
                 <div className="mt-1 hidden border-t border-line pt-1 lg:block">
                     <button
                         type="button"
-                        onClick={() => void signOut({ redirectTo: '/' })}
+                        onClick={() => {
+                            flushFirstParty();
+                            void signOut({ redirectTo: '/' });
+                        }}
                         className="flex min-h-[40px] w-full items-center gap-2 rounded-[10px] px-3 text-[12.5px] font-semibold text-red-alert hover:bg-red-50"
                     >
                         <Icon name="LogOut" className="h-4 w-4" />

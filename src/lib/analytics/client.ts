@@ -86,7 +86,7 @@ function sendFirstParty(body: string) {
     }
 }
 
-const FLUSH_INTERVAL_MS = 5_000;
+const FLUSH_INTERVAL_MS = 15_000;
 // Keep batches under the shared 64 KiB beacon/keepalive quota. JSON UTF-8 uses
 // at most three bytes per JavaScript code unit, including non-ASCII text.
 const MAX_BATCH_CHARACTERS = 16_000;
@@ -98,7 +98,8 @@ let pendingLength = EMPTY_BATCH_LENGTH;
 let flushTimer: ReturnType<typeof setTimeout> | undefined;
 let listening = false;
 
-function flushFirstParty() {
+/** Drain the queue before changing the session used by the collector. */
+export function flushFirstParty() {
     if (flushTimer !== undefined) clearTimeout(flushTimer);
     flushTimer = undefined;
     if (!pendingEvents.length) return;

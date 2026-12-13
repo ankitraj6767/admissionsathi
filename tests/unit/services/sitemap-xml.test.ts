@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { absoluteUrl } from '@/lib/utils';
-import { SITEMAP_SHARDS, type SitemapEntry } from '@/config/sitemap';
+import { getStaticSitemapEntries, SITEMAP_SHARDS, type SitemapEntry } from '@/config/sitemap';
 import { renderSitemapIndex, renderUrlSet } from '@/services/sitemap-xml';
 
 vi.mock('@/lib/utils', async (importOriginal) => {
@@ -18,6 +18,13 @@ describe('sitemap XML', () => {
         vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://admissions.example/');
         const urls = [...renderSitemapIndex().matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
         expect(urls).toEqual(SITEMAP_SHARDS.map((shard) => `https://admissions.example/sitemaps/${shard}.xml`));
+    });
+
+    it('only advertises the canonical college shard and omits the noindex search page', () => {
+        const index = renderSitemapIndex();
+        expect(index).toContain('/sitemaps/colleges.xml');
+        expect(index).not.toContain('/sitemaps/college-tabs.xml');
+        expect(getStaticSitemapEntries().map((row) => row.url)).not.toContain('/search');
     });
 
     it('preserves URL escaping, dates, priority and relative paths', () => {

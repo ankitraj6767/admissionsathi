@@ -1,6 +1,5 @@
 import 'server-only';
 import { connectToDatabase } from '@/db/connect';
-import { COLLEGE_TAB_SEGMENTS } from '@/config/constants';
 import {
     distinctOfferedCourseIds,
     listCollegeSitemapSlugs,
@@ -55,30 +54,14 @@ async function loadShard(shard: SitemapShard): Promise<SitemapEntry[]> {
             }));
         }
 
-        case 'college-tabs': {
-            // Detail sub-pages carry genuinely different content (fees, cut-offs,
-            // placements…), so they are indexed. Capped to the most recently
-            // updated colleges to keep the shard within the URL limit.
-            const perCollege = COLLEGE_TAB_SEGMENTS.length || 1;
-            const rows = await listCollegeSitemapSlugs(Math.floor(SHARD_LIMIT / perCollege));
-
-            return rows.flatMap((row) =>
-                COLLEGE_TAB_SEGMENTS.map((segment) => ({
-                    url: `/colleges/${row.slug}/${segment}`,
-                    lastModified: row.updatedAt,
-                    changeFrequency: 'monthly' as const,
-                    priority: 0.5,
-                })),
-            );
-        }
-
         case 'courses': {
             const [courses, categories] = await Promise.all([
                 listCourseSitemapSlugs(SHARD_LIMIT),
                 listCourseCategorySitemapSlugs(SHARD_LIMIT),
             ]);
 
-            const detailTabs = ['colleges', 'specializations', 'admission', 'syllabus', 'career', 'fees'];
+            // The locations shard already includes /colleges/course/[slug].
+            const detailTabs = ['specializations', 'admission', 'syllabus', 'career', 'fees'];
 
             return [
                 ...courses.flatMap((row) => [
@@ -334,7 +317,7 @@ export const getSitemapShard = cached(
             return [];
         }
     },
-    ['sitemap-shard'],
+    ['sitemap-shard-v2'],
     {
         tags: [
             CACHE_TAGS.colleges,

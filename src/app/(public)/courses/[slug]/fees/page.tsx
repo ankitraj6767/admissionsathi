@@ -67,7 +67,7 @@ export default async function CourseFeesPage({ params }: { params: Promise<{ slu
                                 </table>
                             </div>
                             <Link
-                                href={`/courses/${course.slug}/colleges`}
+                                href={`/colleges/course/${course.slug}`}
                                 className="link-more mt-3 inline-flex"
                             >
                                 See all colleges →

@@ -13,7 +13,7 @@ vi.mock('next/cache', () => ({
         },
 }));
 vi.mock('@/config/sitemap', () => ({
-    SITEMAP_SHARDS: ['static', 'college-tabs', 'news'],
+    SITEMAP_SHARDS: ['static', 'colleges', 'news'],
 }));
 
 describe('ISR write budget', () => {
@@ -26,7 +26,7 @@ describe('ISR write budget', () => {
             const shard = renderUrlSet(rows);
             vi.setSystemTime(new Date('2026-11-27T00:00:00Z'));
             expect(renderSitemapIndex()).toBe(index);
-            expect(index).toContain('/sitemaps/college-tabs.xml');
+            expect(index).toContain('/sitemaps/colleges.xml');
             expect(index).not.toContain('<lastmod>');
             expect(renderUrlSet(rows)).toBe(shard);
             expect(shard.match(/<lastmod>/g)).toHaveLength(1);

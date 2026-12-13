@@ -81,7 +81,7 @@ export function CourseCard({ course }: { course: CourseCardData }) {
 
             <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-3">
                 <Link
-                    href={`/courses/${course.slug}/colleges`}
+                    href={`/colleges/course/${course.slug}`}
                     className="text-[11.5px] font-bold text-navy-600 hover:text-orange"
                 >
                     View colleges

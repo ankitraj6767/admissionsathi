@@ -1,5 +1,6 @@
 'use client';
 
+import { flushFirstParty } from '@/lib/analytics/client';
 import { useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
@@ -36,6 +37,7 @@ export function LoginForm({
 
     const onSubmit = async (values: FormValues) => {
         setServerError(null);
+        flushFirstParty();
         const result = await loginAction(values);
         if (result.ok) {
             router.push(result.data.redirectTo);
@@ -106,7 +108,7 @@ export function LoginForm({
                         <span className="h-px flex-1 bg-line" />
                     </div>
 
-                    <form action={googleSignInAction}>
+                    <form action={googleSignInAction} onSubmit={flushFirstParty}>
                         <Button type="submit" variant="outline" size="lg" full>
                             <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
                                 <path

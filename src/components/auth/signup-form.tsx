@@ -1,5 +1,6 @@
 'use client';
 
+import { flushFirstParty } from '@/lib/analytics/client';
 import { useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
@@ -55,6 +56,7 @@ export function SignupForm() {
         setDone(true);
 
         // Sign the new user straight in.
+        flushFirstParty();
         const login = await loginAction({
             email: values.email,
             password: values.password,

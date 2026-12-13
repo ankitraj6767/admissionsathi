@@ -18,7 +18,6 @@ export interface SitemapEntry {
 export const SITEMAP_SHARDS = [
     'static',
     'colleges',
-    'college-tabs',
     'courses',
     'exams',
     'predictors',
@@ -79,7 +78,6 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/webinars', priority: 0.6, changeFrequency: 'weekly' },
     { path: '/faqs', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/ai-assistant', priority: 0.6, changeFrequency: 'monthly' },
-    { path: '/search', priority: 0.3, changeFrequency: 'monthly' },
 ];
 
 export function getStaticSitemapEntries(): SitemapEntry[] {
