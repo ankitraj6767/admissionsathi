@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { truncate } from '@/lib/utils';
 import { HeroSection } from '@/components/homepage/hero-section';
 import { TopCoursesSection } from '@/components/homepage/top-courses-section';
 import { CompareCollegesWidget } from '@/components/homepage/compare-colleges-widget';
@@ -228,7 +229,14 @@ export default async function HomePage() {
                     </div>
 
                     <div className="grid gap-4 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-                        {trending.isEnabled ? <TrendingPanel section={trending} updates={updates} /> : null}
+                        {trending.isEnabled ? (
+                            <TrendingPanel
+                                section={{ heading: trending.heading, ctaLabel: trending.ctaLabel, ctaUrl: trending.ctaUrl }}
+                                updates={updates.map(({ slug, title, category, badge, publishDate, internalUrl, externalUrl }) => ({
+                                    slug, title, category, badge, publishDate, internalUrl, externalUrl,
+                                }))}
+                            />
+                        ) : null}
 
                         <div className="space-y-4">
                             {aiSection.isEnabled && readBool(settings, 'ai.enabled', true) ? (
@@ -321,9 +329,19 @@ export default async function HomePage() {
                         description={reviewSection.description}
                         ctaLabel={reviewSection.ctaLabel}
                         ctaUrl={reviewSection.ctaUrl}
-                        reviews={reviewData.reviews}
+                        reviews={reviewData.reviews.map((review) => ({
+                            title: review.title,
+                            author: review.isAnonymous ? 'Verified student' : (review.authorName ?? 'Student'),
+                            reviewText: truncate(review.reviewText, 220),
+                            overall: review.ratings?.overall ?? 0,
+                            verificationStatus: review.verificationStatus,
+                            collegeSlug: review.collegeSlug,
+                            collegeName: review.collegeName,
+                            passingYear: review.passingYear,
+                            createdAt: review.createdAt,
+                        }))}
                         aggregate={reviewData.aggregate}
-                        config={reviewSection.config}
+                        config={{ showAggregate: reviewSection.config.showAggregate }}
                     />
                 ) : null}
 
@@ -333,7 +351,10 @@ export default async function HomePage() {
                         description={articleSection.description}
                         ctaLabel={articleSection.ctaLabel}
                         ctaUrl={articleSection.ctaUrl}
-                        articles={articleRows}
+                        articles={articleRows.map(({ slug, title, excerpt, category, authorName, publishedAt, readingTimeMinutes, featuredImage }) => ({
+                            slug, title, excerpt, category, authorName, publishedAt, readingTimeMinutes,
+                            featuredImage: featuredImage?.url ? { url: featuredImage.url, alt: featuredImage.alt } : undefined,
+                        }))}
                     />
                 ) : null}
 
@@ -343,8 +364,12 @@ export default async function HomePage() {
                         description={counsellorSection.description}
                         ctaLabel={counsellorSection.ctaLabel}
                         ctaUrl={counsellorSection.ctaUrl}
-                        counsellors={counsellorRows}
-                        config={counsellorSection.config}
+                        counsellors={counsellorRows.map(({ slug, name, designation, experienceYears, specializations, photo, rating }) => ({
+                            slug, name, designation, experienceYears, specializations: specializations?.slice(0, 2),
+                            photo: photo?.url ? { url: photo.url, alt: photo.alt } : undefined,
+                            rating: rating ? { average: rating.average, count: rating.count } : undefined,
+                        }))}
+                        config={{ showRating: counsellorSection.config.showRating }}
                     />
                 ) : null}
 

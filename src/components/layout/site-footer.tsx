@@ -10,13 +10,12 @@ export async function SiteFooter() {
     const { settings, columns, legal, states, cities } = await getPublicLayout();
 
     const locationLink = ({ id, slug, name }: (typeof states)[number]) => ({ id, slug, name });
-    const menuLink = ({ id, label, url }: (typeof legal)[number]) => ({ id, label, url });
 
     return (
         <SiteFooterView
             branding={resolveBranding(settings)}
-            columns={columns.map(({ id, label, children }) => ({ id, label, children: children.map(menuLink) }))}
-            legal={legal.map(menuLink)}
+            columns={columns}
+            legal={legal}
             states={states.slice(0, 12).map(locationLink)}
             cities={cities.slice(0, 12).map(locationLink)}
             about={readString(settings, 'site.footerAbout', '')}

@@ -39,6 +39,20 @@ describe('first-party client batching', () => {
         vi.unstubAllGlobals();
     });
 
+    it('skips first-party writes for a crawler without suppressing browser views', async () => {
+        const { trackPageView, trackContentView, flushFirstParty } = await import('@/lib/analytics/client');
+        vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (compatible; Googlebot/2.1)', sendBeacon: beacon });
+        trackPageView(path);
+        trackContentView(content);
+        flushFirstParty();
+        expect(beacon).not.toHaveBeenCalled();
+        expect(fallback).not.toHaveBeenCalled();
+        vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 Chrome/120.0', sendBeacon: beacon });
+        trackPageView(path);
+        flushFirstParty();
+        expect(beacon).toHaveBeenCalledTimes(1);
+    });
+
     it.each([true, false])('sends one batch in either effect order (%s)', async (pageFirst) => {
         const { trackPageView, trackContentView } = await import('@/lib/analytics/client');
         if (pageFirst) trackPageView(path + '?tag=syntax');

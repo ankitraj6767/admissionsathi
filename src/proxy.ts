@@ -48,5 +48,14 @@ export default auth((request) => {
 }) as unknown as (request: NextRequest) => NextResponse | Promise<NextResponse>;
 
 export const config = {
-    matcher: ['/admin/:path*', '/dashboard/:path*', '/login', '/signup'],
+    matcher: [
+        '/admin/:path*',
+        '/dashboard/:path*',
+        // Public auth screens only need the signed-in redirect. Match the
+        // cookie name fragment to include secure and chunked Auth.js cookies.
+        {
+            source: '/(login|signup)',
+            has: [{ type: 'header', key: 'cookie', value: '.*authjs\\.session-token.*' }],
+        },
+    ],
 };

@@ -114,6 +114,8 @@ export function flushFirstParty() {
 
 /** Send events together during a short window and before a tab goes into the background. */
 function queueFirstParty(payload: AnalyticsPayload) {
+    // JS-capable crawlers should not trigger a collector invocation or inflate views.
+    if (/\b(?:Googlebot(?:-\w+)?|GoogleOther|Google-InspectionTool|bingbot|Applebot|Baiduspider|YandexBot|DuckDuckBot|facebookexternalhit|Twitterbot)\b/i.test(navigator.userAgent)) return;
     const event = JSON.stringify(enrich(payload));
     if (pendingLength + 1 + event.length > MAX_BATCH_CHARACTERS) flushFirstParty();
     if (EMPTY_BATCH_LENGTH + event.length > MAX_BATCH_CHARACTERS) {

@@ -35,7 +35,7 @@ it('refreshes public layout data for each admin tag and never caches partial fai
         markReadFailure();
         return [];
     });
-    expect((await getPublicLayout()).header.length).toBeGreaterThan(0);
+    expect(JSON.parse((await getPublicLayout()).header).length).toBeGreaterThan(0);
     expect(entries.size).toBe(0);
     expect((await getPublicLayout()).states).toHaveLength(20);
     expect(await getFeaturedStateLinks()).toHaveLength(12);

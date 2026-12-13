@@ -1,6 +1,6 @@
 'use client';
 
-import { IntentLink as Link } from '@/components/ui/intent-link';
+import { useDirectoryNavigation } from '@/hooks/use-directory-navigation';
 import { Card, SectionHeader } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
 import type { DirectoryGeoLinks } from '@/services/home-data.service';
@@ -28,6 +28,7 @@ export function ExploreDirectorySection({
     config: ExploreDirectoryConfig;
     geo: DirectoryGeoLinks;
 }) {
+    const navigate = useDirectoryNavigation();
     const geoColumns = [
         {
             title: 'By state',
@@ -54,7 +55,7 @@ export function ExploreDirectorySection({
         <Card as="section" aria-labelledby="explore-directory-heading">
             <SectionHeader title={heading} description={description} compact />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div onClick={navigate} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {columns.map((column) => (
                     <div key={column.title}>
                         <h3 className="mb-2 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-soft">
@@ -64,22 +65,22 @@ export function ExploreDirectorySection({
                         <ul className="space-y-1">
                             {column.links.map((link) => (
                                 <li key={link.url}>
-                                    <Link
+                                    <a
                                         href={link.url}
                                         className="block truncate text-[12px] text-ink-soft transition-colors hover:text-navy-700"
                                     >
                                         {link.label}
-                                    </Link>
+                                    </a>
                                 </li>
                             ))}
                             {column.allUrl ? (
                                 <li>
-                                    <Link
+                                    <a
                                         href={column.allUrl}
                                         className="text-[12px] font-bold text-navy-600 hover:text-orange"
                                     >
                                         View all →
-                                    </Link>
+                                    </a>
                                 </li>
                             ) : null}
                         </ul>

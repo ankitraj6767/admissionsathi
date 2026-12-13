@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight, Flame } from 'lucide-react';
 import { Card, EmptyState } from '@/components/ui/primitives';
@@ -20,8 +22,8 @@ export function TrendingPanel({
     section,
     updates,
 }: {
-    section: ResolvedSection<TrendingConfig>;
-    updates: NewsPostDoc[];
+    section: Pick<ResolvedSection<TrendingConfig>, 'heading' | 'ctaLabel' | 'ctaUrl'>;
+    updates: Pick<NewsPostDoc, 'slug' | 'title' | 'category' | 'badge' | 'publishDate' | 'internalUrl' | 'externalUrl'>[];
 }) {
     return (
         <Card as="section" aria-labelledby="trending-heading" className="flex h-full flex-col" padded={false}>
@@ -47,7 +49,7 @@ export function TrendingPanel({
                         const href = update.internalUrl ?? update.externalUrl ?? `/news/${update.slug}`;
                         const external = Boolean(update.externalUrl && !update.internalUrl);
                         return (
-                            <li key={String(update._id)}>
+                            <li key={update.slug}>
                                 <Link
                                     href={href}
                                     target={external ? '_blank' : undefined}

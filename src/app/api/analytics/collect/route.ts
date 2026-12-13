@@ -24,11 +24,16 @@ const navigationSchema = z.object({ navigation: z.tuple([z.unknown(), z.unknown(
 const batchSchema = z.object({ events: z.array(z.unknown()).min(1).max(MAX_ANALYTICS_BATCH_EVENTS) });
 
 function parseEvents(json: unknown): z.infer<typeof payloadSchema>[] {
-    const single = payloadSchema.safeParse(json);
-    if (single.success) return [single.data];
+    // Dispatch by envelope so a normal batch never constructs a Zod error
+    // for a missing single-event name. Preserve legacy single-event priority.
+    if (!json || typeof json !== 'object') return [];
+    if ('name' in json) {
+        const single = payloadSchema.safeParse(json);
+        if (single.success) return [single.data];
+    }
 
-    const batch = batchSchema.safeParse(json);
-    if (batch.success) {
+    const batch = 'events' in json && batchSchema.safeParse(json);
+    if (batch && batch.success) {
         return batch.data.events.flatMap((event) => {
             const parsed = payloadSchema.safeParse(event);
             return parsed.success ? [parsed.data] : [];

@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { CalendarCheck } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { isStaff } from '@/lib/auth/rbac';
@@ -13,14 +14,15 @@ import { MobileNav } from './mobile-nav';
 import { UserMenu } from './user-menu';
 
 export function HeaderNavigation({
-    items,
+    menuJson,
     phone,
     branding,
 }: {
-    items: NavNode[];
+    menuJson: string;
     phone: string;
     branding: BrandingConfig;
 }) {
+    const items = useMemo(() => JSON.parse(menuJson) as NavNode[], [menuJson]);
     const { data: session, status } = useSession();
     const isAuthenticated = status === 'authenticated';
     const roles = session?.user?.roles ?? [];

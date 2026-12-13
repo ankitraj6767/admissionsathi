@@ -1,6 +1,6 @@
 'use client';
 
-import { IntentLink as Link } from '@/components/ui/intent-link';
+import { useDirectoryNavigation } from '@/hooks/use-directory-navigation';
 
 /**
  * Directory indexes for the SEO landing pages.
@@ -28,10 +28,11 @@ interface LocationLink {
 }
 
 export function FooterDirectory({ states, cities }: { states: LocationLink[]; cities: LocationLink[] }) {
+    const navigate = useDirectoryNavigation();
     if (!states.length && !cities.length) return null;
 
     return (
-        <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
+        <div onClick={navigate} className="mt-8 space-y-3 border-t border-white/10 pt-6">
             {states.length > 0 ? (
                 <div>
                     <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
@@ -39,13 +40,13 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
                     </p>
                     <div className="flex flex-wrap gap-x-3 gap-y-1.5">
                         {states.map((state) => (
-                            <Link
+                            <a
                                 key={state.id}
                                 href={`/colleges/state/${state.slug}`}
                                 className="text-[11.5px] text-white/60 hover:text-orange"
                             >
                                 Colleges in {state.name}
-                            </Link>
+                            </a>
                         ))}
                     </div>
                 </div>
@@ -58,13 +59,13 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
                     </p>
                     <div className="flex flex-wrap gap-x-3 gap-y-1.5">
                         {cities.map((city) => (
-                            <Link
+                            <a
                                 key={city.id}
                                 href={`/colleges/city/${city.slug}`}
                                 className="text-[11.5px] text-white/60 hover:text-orange"
                             >
                                 Colleges in {city.name}
-                            </Link>
+                            </a>
                         ))}
                     </div>
                 </div>
@@ -78,13 +79,13 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
                 </p>
                 <div className="flex flex-wrap gap-x-3 gap-y-1.5">
                     {DIRECTORY_LINKS.map((link) => (
-                        <Link
+                        <a
                             key={link.href}
                             href={link.href}
                             className="text-[11.5px] text-white/60 hover:text-orange"
                         >
                             {link.label}
-                        </Link>
+                        </a>
                     ))}
                 </div>
             </div>
@@ -99,8 +100,9 @@ interface FooterColumn {
 }
 
 export function FooterColumns({ columns }: { columns: FooterColumn[] }) {
+    const navigate = useDirectoryNavigation();
     return (
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+        <div onClick={navigate} className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
             {columns.map((column) => (
                 <div key={column.id}>
                     <p className="mb-2.5 text-[12px] font-bold uppercase tracking-wider text-white">
@@ -109,12 +111,12 @@ export function FooterColumns({ columns }: { columns: FooterColumn[] }) {
                     <ul className="space-y-1.5">
                         {column.children.map((link) => (
                             <li key={link.id}>
-                                <Link
+                                <a
                                     href={link.url}
                                     className="text-[12.5px] text-white/70 transition-colors hover:text-orange"
                                 >
                                     {link.label}
-                                </Link>
+                                </a>
                             </li>
                         ))}
                     </ul>

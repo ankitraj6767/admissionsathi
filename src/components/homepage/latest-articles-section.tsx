@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
 import { Clock } from 'lucide-react';
@@ -23,7 +25,9 @@ export function LatestArticlesSection({
     description?: string;
     ctaLabel?: string;
     ctaUrl?: string;
-    articles: ArticleDoc[];
+    articles: (Pick<ArticleDoc, 'slug' | 'title' | 'excerpt' | 'category' | 'authorName' | 'publishedAt' | 'readingTimeMinutes'> & {
+        featuredImage?: { url: string; alt?: string };
+    })[];
 }) {
     if (articles.length === 0) return null;
 
@@ -39,7 +43,7 @@ export function LatestArticlesSection({
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {articles.map((article) => (
-                    <li key={String(article._id)}>
+                    <li key={article.slug}>
                         <article className="flex h-full flex-col overflow-hidden rounded-[14px] border border-line bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card">
                             {article.featuredImage?.url ? (
                                 <Link href={`/articles/${article.slug}`} className="relative block aspect-[16/9] bg-muted">

@@ -7,7 +7,7 @@
                 {
                     "type": "header",
                     "key": "user-agent",
-                    "value": ".*\\b(?:[Mm][Ee][Tt][Aa]-(?:[Ww][Ee][Bb][Ii][Nn][Dd][Ee][Xx][Ee][Rr]|[Ee][Xx][Tt][Ee][Rr][Nn][Aa][Ll][Aa][Gg][Ee][Nn][Tt])|[Bb][Yy][Tt][Ee][Ss][Pp][Ii][Dd][Ee][Rr])\\b.*"
+                    "value": ".*\\b(?:[Mm][Ee][Tt][Aa]-(?:[Ww][Ee][Bb][Ii][Nn][Dd][Ee][Xx][Ee][Rr]|[Ee][Xx][Tt][Ee][Rr][Nn][Aa][Ll][Aa][Gg][Ee][Nn][Tt])|[Bb][Yy][Tt][Ee][Ss][Pp][Ii][Dd][Ee][Rr]|[Aa][Hh][Rr][Ee][Ff][Ss][Bb][Oo][Tt]|[Ss][Ee][Mm][Rr][Uu][Ss][Hh][Bb][Oo][Tt]|[Mm][Jj]12[Bb][Oo][Tt]|[Dd][Oo][Tt][Bb][Oo][Tt])\\b.*"
                 }
             ],
             "mitigate": { "action": "deny" }

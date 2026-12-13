@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
 import { Badge, Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
@@ -25,8 +27,11 @@ export function CounsellorsSection({
     description?: string;
     ctaLabel?: string;
     ctaUrl?: string;
-    counsellors: CounsellorDoc[];
-    config: CounsellorsConfig;
+    counsellors: (Pick<CounsellorDoc, 'slug' | 'name' | 'designation' | 'experienceYears' | 'specializations'> & {
+        photo?: { url: string; alt?: string };
+        rating?: { average: number; count: number };
+    })[];
+    config: Pick<CounsellorsConfig, 'showRating'>;
 }) {
     if (counsellors.length === 0) return null;
 
@@ -42,7 +47,7 @@ export function CounsellorsSection({
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {counsellors.map((counsellor) => (
-                    <li key={String(counsellor._id)}>
+                    <li key={counsellor.slug}>
                         <article className="flex h-full flex-col items-start rounded-[14px] border border-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card">
                             {counsellor.photo?.url ? (
                                 <Image

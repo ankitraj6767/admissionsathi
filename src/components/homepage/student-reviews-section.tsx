@@ -1,7 +1,9 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Quote } from 'lucide-react';
 import { Badge, Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
-import { formatDate, initials, truncate } from '@/lib/utils';
+import { formatDate, initials } from '@/lib/utils';
 import type { ReviewDoc } from '@/db/models/content.model';
 import type { StudentReviewsConfig } from '@/schemas/homepage.schema';
 
@@ -26,9 +28,11 @@ export function StudentReviewsSection({
     description?: string;
     ctaLabel?: string;
     ctaUrl?: string;
-    reviews: ReviewDoc[];
+    reviews: (Pick<ReviewDoc, 'title' | 'collegeSlug' | 'collegeName' | 'passingYear' | 'verificationStatus' | 'createdAt'> & {
+        author: string; reviewText: string; overall: number;
+    })[];
     aggregate: { average: number; count: number };
-    config: StudentReviewsConfig;
+    config: Pick<StudentReviewsConfig, 'showAggregate'>;
 }) {
     if (reviews.length === 0) return null;
 
@@ -53,11 +57,11 @@ export function StudentReviewsSection({
             ) : null}
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {reviews.map((review) => {
-                    const author = review.isAnonymous ? 'Verified student' : (review.authorName ?? 'Student');
+                {reviews.map((review, index) => {
+                    const author = review.author;
 
                     return (
-                        <li key={String(review._id)}>
+                        <li key={index}>
                             <article className="flex h-full flex-col rounded-[14px] border border-line bg-white p-3.5">
                                 <Quote className="h-4 w-4 text-navy-200" aria-hidden />
 
@@ -65,13 +69,13 @@ export function StudentReviewsSection({
                                     {review.title}
                                 </h3>
                                 <p className="mt-1 line-clamp-4 text-[12px] leading-relaxed text-ink-soft">
-                                    {truncate(review.reviewText, 220)}
+                                    {review.reviewText}
                                 </p>
 
                                 <div className="mt-2.5 flex items-center gap-1.5">
-                                    <RatingStars value={review.ratings?.overall ?? 0} size="sm" showValue={false} />
+                                    <RatingStars value={review.overall} size="sm" showValue={false} />
                                     <span className="text-[11px] font-bold text-ink">
-                                        {(review.ratings?.overall ?? 0).toFixed(1)}
+                                        {review.overall.toFixed(1)}
                                     </span>
                                     {/* `unverified` gets no badge: claiming verification we
                                         have not done would be the one dishonest thing on

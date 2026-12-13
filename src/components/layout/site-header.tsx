@@ -24,7 +24,7 @@ export async function SiteHeader() {
 
             <HeaderShell>
                 <AuthSessionProvider hasSessionCookie={hasSessionCookie(requestHeaders.get('cookie'))}>
-                    <HeaderNavigation items={headerMenu} phone={phone} branding={branding} />
+                    <HeaderNavigation menuJson={headerMenu} phone={phone} branding={branding} />
                 </AuthSessionProvider>
             </HeaderShell>
         </header>

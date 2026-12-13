@@ -22,17 +22,24 @@ const loadLayout = cached(
             listStates({ featuredOnly: true, limit: 20 }),
             listCities({ featuredOnly: true, limit: 20 }),
         ]);
-        return { settings, menus, states: states.map(geoLink), cities: cities.map(geoLink) };
+        const menu = (key: keyof typeof menus) => menus[key].length ? menus[key] : FALLBACK_MENUS[key] ?? [];
+        const link = ({ id, label, url }: (typeof menus.legal)[number]) => ({ id, label, url });
+        // Serialize the large navigation tree once per tagged refresh. The
+        // client still filters it for the current viewer, including after login.
+        return {
+            settings,
+            header: JSON.stringify(menu('header')),
+            columns: menu('footer').map(({ id, label, children }) => ({ id, label, children: children.map(link) })),
+            legal: menu('legal').map(link),
+            states: states.map(geoLink),
+            cities: cities.map(geoLink),
+        };
     },
-    ['public-layout-v1'],
+    ['public-layout-v2'],
     { tags: [CACHE_TAGS.navigation, CACHE_TAGS.settings, CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 );
 
-export const getPublicLayout = cache(async () => {
-    const { settings, menus, states, cities } = await loadLayout();
-    const menu = (key: keyof typeof menus) => menus[key].length ? menus[key] : FALLBACK_MENUS[key] ?? [];
-    return { settings, header: menu('header'), columns: menu('footer'), legal: menu('legal'), states, cities };
-});
+export const getPublicLayout = cache(loadLayout);
 
 export async function getLayoutSettings() {
     return (await getPublicLayout()).settings;
