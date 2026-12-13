@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight } from 'lucide-react';

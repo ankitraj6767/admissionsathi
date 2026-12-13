@@ -17,6 +17,17 @@ const SECTIONS = [
 ];
 
 test.describe('homepage sections', () => {
+    test('returns the headline and catalog links in HTML before hydration', async ({ request }) => {
+        const response = await request.get('/');
+        expect(response.status()).toBe(200);
+        // Exclude Flight data and JSON-LD so a URL inside a script cannot satisfy the check.
+        const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+        expect(html).toMatch(/<h1\b[^>]*id="hero-heading"/);
+        expect(html).toMatch(/<a\b[^>]*href="\/courses\/category\/[a-z0-9-]+"/);
+        expect(html).toMatch(/<a\b[^>]*href="\/colleges\/[a-z0-9-]+"/);
+        expect(html).toMatch(/<a\b[^>]*href="\/predictors\/[a-z0-9-]+"/);
+    });
+
     test('still renders exactly one h1 with all sections enabled', async ({ page }) => {
         await gotoStable(page, '/');
         await expectSingleH1(page);

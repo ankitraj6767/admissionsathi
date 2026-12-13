@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/primitives';

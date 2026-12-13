@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
 import { HeroSection } from '@/components/homepage/hero-section';
 import { TopCoursesSection } from '@/components/homepage/top-courses-section';
 import { CompareCollegesWidget } from '@/components/homepage/compare-colleges-widget';
@@ -21,7 +20,6 @@ import { WhyChooseUsSection } from '@/components/homepage/why-choose-us-section'
 import { ExploreDirectorySection } from '@/components/homepage/explore-directory-section';
 import { HomeFaqSection } from '@/components/homepage/home-faq-section';
 import { AppDownloadSection } from '@/components/homepage/app-download-section';
-import { CardSkeleton } from '@/components/ui/primitives';
 import { getHomepageSections, getSection } from '@/services/homepage.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readBool, readString } from '@/services/settings.service';
@@ -164,6 +162,8 @@ export default async function HomePage() {
         ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Admission Sathi, I need admission guidance.')}`
         : undefined;
 
+    // These panels still render on the server. Pass only their public display
+    // fields to hydration, never whole Mongo documents or internal IDs.
     return (
         <>
             <JsonLd
@@ -190,9 +190,12 @@ export default async function HomePage() {
                 {topCourses.isEnabled || compare.isEnabled ? (
                     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.52fr)]">
                         {topCourses.isEnabled ? (
-                            <Suspense fallback={<CardSkeleton lines={4} />}>
-                                <TopCoursesSection section={topCourses} categories={categories} />
-                            </Suspense>
+                            <TopCoursesSection
+                                section={{ heading: topCourses.heading, ctaLabel: topCourses.ctaLabel, ctaUrl: topCourses.ctaUrl }}
+                                categories={categories.map(({ slug, name, subtitle, collegeCount, themeColor, icon }) => ({
+                                    slug, name, subtitle, collegeCount, themeColor, icon,
+                                }))}
+                            />
                         ) : null}
 
                         {compare.isEnabled ? (
@@ -213,7 +216,12 @@ export default async function HomePage() {
                 <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.52fr)]">
                     <div className="space-y-4">
                         {predictorSection.isEnabled && predictors.length > 0 ? (
-                            <PredictorStrip section={predictorSection} predictors={predictors} />
+                            <PredictorStrip
+                                section={predictorSection}
+                                predictors={predictors.map(({ slug, name, examShortName, icon, themeColor, ctaLabel }) => ({
+                                    slug, name, examShortName, icon, themeColor, ctaLabel,
+                                }))}
+                            />
                         ) : null}
 
                         {guidance.isEnabled ? <GuidanceToolsSection section={guidance} /> : null}
@@ -267,7 +275,20 @@ export default async function HomePage() {
                         description={featuredColleges.description}
                         ctaLabel={featuredColleges.ctaLabel}
                         ctaUrl={featuredColleges.ctaUrl}
-                        colleges={collegeRows}
+                        colleges={collegeRows.map((row) => ({
+                            slug: row.slug,
+                            name: row.name,
+                            cityName: row.cityName,
+                            stateName: row.stateName,
+                            ownership: row.ownership,
+                            logoUrl: row.logo?.url,
+                            logoAlt: row.logo?.alt,
+                            nirfRank: row.ranking?.nirfOverall,
+                            rating: featuredColleges.config.showRating ? row.rating?.overall : undefined,
+                            ratingCount: featuredColleges.config.showRating ? row.rating?.count : undefined,
+                            feeMin: featuredColleges.config.showFees ? row.feeRange?.min : undefined,
+                            averagePackage: featuredColleges.config.showPlacement ? row.placement?.averagePackage : undefined,
+                        }))}
                         config={featuredColleges.config}
                     />
                 ) : null}

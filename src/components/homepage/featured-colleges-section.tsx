@@ -1,9 +1,10 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
 import { ArrowRight, IndianRupee, MapPin, TrendingUp } from 'lucide-react';
 import { Badge, Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
 import { formatCompactINR } from '@/lib/utils';
-import type { CollegeDoc } from '@/db/models/college.model';
 import type { FeaturedCollegesConfig } from '@/schemas/homepage.schema';
 
 /**
@@ -25,7 +26,20 @@ export function FeaturedCollegesSection({
     description?: string;
     ctaLabel?: string;
     ctaUrl?: string;
-    colleges: CollegeDoc[];
+    colleges: {
+        slug: string;
+        name: string;
+        cityName: string;
+        stateName: string;
+        ownership: string;
+        logoUrl?: string;
+        logoAlt?: string;
+        nirfRank?: number;
+        rating?: number;
+        ratingCount?: number;
+        feeMin?: number;
+        averagePackage?: number;
+    }[];
     config: FeaturedCollegesConfig;
 }) {
     if (colleges.length === 0) return null;
@@ -42,13 +56,13 @@ export function FeaturedCollegesSection({
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {colleges.map((college) => (
-                    <li key={String(college._id)}>
+                    <li key={college.slug}>
                         <article className="flex h-full flex-col rounded-[14px] border border-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card">
                             <div className="flex items-start gap-2.5">
-                                {college.logo?.url ? (
+                                {college.logoUrl ? (
                                     <Image
-                                        src={college.logo.url}
-                                        alt={college.logo.alt ?? `${college.name} logo`}
+                                        src={college.logoUrl}
+                                        alt={college.logoAlt ?? `${college.name} logo`}
                                         width={40}
                                         height={40}
                                         className="h-10 w-10 shrink-0 rounded-[9px] border border-line object-contain p-0.5"
@@ -82,11 +96,11 @@ export function FeaturedCollegesSection({
                                 <Badge tone={college.ownership === 'Government' ? 'navy' : 'purple'}>
                                     {college.ownership}
                                 </Badge>
-                                {college.ranking?.nirfOverall ? (
-                                    <Badge tone="orange">NIRF #{college.ranking.nirfOverall}</Badge>
+                                {college.nirfRank ? (
+                                    <Badge tone="orange">NIRF #{college.nirfRank}</Badge>
                                 ) : null}
-                                {config.showRating && college.rating?.overall ? (
-                                    <RatingStars value={college.rating.overall} size="sm" count={college.rating.count} />
+                                {config.showRating && college.rating ? (
+                                    <RatingStars value={college.rating} size="sm" count={college.ratingCount} />
                                 ) : null}
                             </div>
 
@@ -98,7 +112,7 @@ export function FeaturedCollegesSection({
                                             Annual fee
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-ink">
-                                            {college.feeRange?.min ? `${formatCompactINR(college.feeRange.min)}+` : '—'}
+                                            {college.feeMin ? `${formatCompactINR(college.feeMin)}+` : '—'}
                                         </dd>
                                     </div>
                                 ) : null}
@@ -109,8 +123,8 @@ export function FeaturedCollegesSection({
                                             Avg package
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-green">
-                                            {college.placement?.averagePackage
-                                                ? formatCompactINR(college.placement.averagePackage)
+                                            {college.averagePackage
+                                                ? formatCompactINR(college.averagePackage)
                                                 : '—'}
                                         </dd>
                                     </div>

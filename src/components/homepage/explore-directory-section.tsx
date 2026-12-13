@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Card, SectionHeader } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';

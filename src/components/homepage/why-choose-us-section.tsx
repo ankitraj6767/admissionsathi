@@ -1,3 +1,5 @@
+'use client';
+
 import { Card, IconTile, SectionHeader } from '@/components/ui/primitives';
 import type { WhyChooseUsConfig } from '@/schemas/homepage.schema';
 

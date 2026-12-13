@@ -1,18 +1,19 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Card, EmptyState, SectionHeader, toneStyles } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
 import { cn, formatCompactCount } from '@/lib/utils';
 import type { CourseCategoryDoc } from '@/db/models/course.model';
 import type { ResolvedSection } from '@/services/homepage.service';
-import type { TopCoursesConfig } from '@/schemas/homepage.schema';
 
 /** "Explore Top Courses" — category cards driven by the CourseCategory collection. */
 export function TopCoursesSection({
     section,
     categories,
 }: {
-    section: ResolvedSection<TopCoursesConfig>;
-    categories: CourseCategoryDoc[];
+    section: Pick<ResolvedSection, 'heading' | 'ctaLabel' | 'ctaUrl'>;
+    categories: Pick<CourseCategoryDoc, 'slug' | 'name' | 'subtitle' | 'collegeCount' | 'themeColor' | 'icon'>[];
 }) {
     return (
         <Card as="section" aria-labelledby="top-courses-heading" className="h-full">
@@ -34,7 +35,7 @@ export function TopCoursesSection({
             ) : (
                 <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
                     {categories.map((category) => (
-                        <li key={String(category._id)}>
+                        <li key={category.slug}>
                             <Link
                                 href={`/courses/category/${category.slug}`}
                                 className="group flex h-full min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-[14px] border border-line bg-white px-2 py-3 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised"

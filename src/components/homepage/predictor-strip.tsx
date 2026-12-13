@@ -1,3 +1,5 @@
+'use client';
+
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight } from 'lucide-react';
 import { Icon } from '@/components/ui/icon';
@@ -22,7 +24,7 @@ export function PredictorStrip({
     predictors,
 }: {
     section: ResolvedSection<CollegePredictorConfig>;
-    predictors: PredictorDoc[];
+    predictors: Pick<PredictorDoc, 'slug' | 'name' | 'examShortName' | 'icon' | 'themeColor' | 'ctaLabel'>[];
 }) {
     const config = section.config;
 
@@ -63,7 +65,7 @@ export function PredictorStrip({
                  */}
                 <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">
                     {predictors.slice(0, config.limit).map((predictor) => (
-                        <li key={String(predictor._id)}>
+                        <li key={predictor.slug}>
                             <Link
                                 href={`/predictors/${predictor.slug}`}
                                 className="group flex h-full min-h-[112px] flex-col justify-between gap-2 rounded-[12px] bg-white p-2.5 text-left transition-transform duration-300 hover:-translate-y-0.5"
