@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import {
     getCourseBySlug,
+    getPublishedCourseSummary,
     getCourseBySlugHistory,
     getCourseSectionBySlug,
     type CourseSection,
@@ -73,6 +74,13 @@ export const searchCourses = cachePublicFirstPage(
     'course-search',
     { tags: [CACHE_TAGS.courses], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
+
+// Both course directory URLs and scholarship listings use the same summary.
+export const readCourseBySlug = cache(cached(
+    async (slug: string) => toPlain(await getPublishedCourseSummary(slug)),
+    ['published-course-summary'],
+    { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium },
+));
 
 export const getCourseCategoryOptions = cached(
     async () => toPlain(await listCourseCategories({ limit: 12 })),

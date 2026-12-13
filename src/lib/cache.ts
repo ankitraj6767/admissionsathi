@@ -71,19 +71,36 @@ const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/;
  */
 export function reviveDates<T>(value: T): T {
     if (typeof value === 'string') {
-        return (ISO_TIMESTAMP.test(value) ? new Date(value) : value) as T;
+        return (value.length >= 20 && value.length <= 27 && value[10] === 'T' && ISO_TIMESTAMP.test(value)
+            ? new Date(value) : value) as T;
     }
+    // Cache values are read-only JSON. Copy only paths containing a timestamp,
+    // leaving large lists and rich content without dates untouched.
     if (Array.isArray(value)) {
-        return value.map((item) => reviveDates(item)) as T;
-    }
-    // Plain objects only: anything cached has already been through JSON, so there
-    // are no class instances left to walk into.
-    if (value && typeof value === 'object') {
-        const out: Record<string, unknown> = {};
-        for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-            out[key] = reviveDates(item);
+        let out: unknown[] | undefined;
+        for (let i = 0; i < value.length; i++) {
+            const item: unknown = value[i];
+            const revived = reviveDates(item);
+            if (item !== revived) {
+                out ??= value.slice();
+                out[i] = revived;
+            }
         }
-        return out as T;
+        return (out ?? value) as T;
+    }
+    if (value && typeof value === 'object') {
+        const record = value as Record<string, unknown>;
+        let out: Record<string, unknown> | undefined;
+        for (const key in record) {
+            if (!Object.hasOwn(record, key)) continue;
+            const item = record[key];
+            const revived = reviveDates(item);
+            if (item !== revived) {
+                out ??= { ...record };
+                out[key] = revived;
+            }
+        }
+        return (out ?? value) as T;
     }
     return value;
 }
@@ -141,7 +158,7 @@ export function cached<TArgs extends unknown[], TResult>(
 }
 
 /**
- * Cache exactly one bounded, public first-page query. Deep pages, custom sort
+ * Cache the public first page and optionally one entry per catalog record. Deep pages, custom sort
  * and ad-hoc filters still use the original loader, but do not create a
  * durable key for every query string. Each caller explicitly names inert
  * filters that its repository ignores (e.g. an empty checkbox array).
@@ -155,22 +172,37 @@ export function cachePublicFirstPage<TFilters extends { page?: number; pageSize?
         firstPage: NoInfer<TFilters>;
         defaultSort?: string;
         emptyFilters?: readonly (keyof NoInfer<TFilters>)[];
+        // Only IDs resolved from catalog records, never raw query parameters.
+        singleIdFilters?: readonly (keyof NoInfer<TFilters>)[];
     },
 ): (filters: TFilters) => Promise<TResult> {
     const emptyFilters = new Set<PropertyKey>(options.emptyFilters);
+    const singleIds = new Set<PropertyKey>(options.singleIdFilters);
     const defaultFilters = options.firstPage;
     const loadFirstPage = cached(() => load(defaultFilters), [key], options);
+    const loadDirectory = singleIds.size ? cached(
+        (field: string, id: string) => load({ ...defaultFilters, [field]: id }),
+        [key, 'directory-v1'],
+        options,
+    ) : undefined;
 
     return (filters) => {
         if (filters.pageSize !== defaultFilters.pageSize) return load(filters);
         const entries: [string, unknown][] = Object.entries(filters);
+        let directory: [string, string] | undefined;
         const isFirstPage = entries.every(([name, value]) => {
             if (value === undefined) return true;
             if (name === 'page') return value === 1;
             if (name === 'pageSize') return value === defaultFilters.pageSize;
             if (name === 'sort') return value === options.defaultSort;
+            if (singleIds.has(name)) {
+                if (directory || typeof value !== 'string' || !/^[a-f0-9]{24}$/.test(value)) return false;
+                directory = [name, value];
+                return true;
+            }
             return emptyFilters.has(name) && (value === false || (Array.isArray(value) && value.length === 0));
         });
-        return isFirstPage ? loadFirstPage() : load(filters);
+        if (!isFirstPage) return load(filters);
+        return directory && loadDirectory ? loadDirectory(...directory) : loadFirstPage();
     };
 }

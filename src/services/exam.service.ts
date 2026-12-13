@@ -1,7 +1,6 @@
 import 'server-only';
 import { cache } from 'react';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
-import { isCat2026SamplePaper } from '@/config/cat-2026-sample-paper';
 import {
     getExamBySlug,
     listExamDates,
@@ -79,7 +78,7 @@ const getExamCore = cache(async (slug: string) => reviveDates(await loadExam(slu
 const loadDates = cached(async (examId: string) => toPlain(await listExamDates(examId)),
     ['exam-detail-dates'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
 const loadPapers = cached(async (examId: string) =>
-    toPlain((await listResourcesForExam(examId, 'previous_year_paper', 6)).filter((paper) => !isCat2026SamplePaper(paper))),
+    toPlain(await listResourcesForExam(examId, 'previous_year_paper', 6)),
     ['exam-detail-papers'], { tags: [CACHE_TAGS.exams, CACHE_TAGS.resources], revalidate: CACHE_TTL.examDetail });
 const loadMocks = cached(async (examId: string) => toPlain(await listResourcesForExam(examId, 'mock_test', 4)),
     ['exam-detail-mocks'], { tags: [CACHE_TAGS.exams, CACHE_TAGS.resources], revalidate: CACHE_TTL.examDetail });

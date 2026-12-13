@@ -58,6 +58,35 @@ describe('ISR write budget', () => {
         expect(entries.size).toBe(1);
     });
 
+    it('shares only the matching single catalog directory, including during concurrent misses', async () => {
+        entries.clear();
+        type Filters = {
+            page: number; pageSize: number; courseId?: string; examId?: string; sort?: string;
+            q?: string; hostel?: boolean; excludeLaw2027Demo?: boolean; excludeManagementDemo?: string;
+        };
+        const first = { page: 1, pageSize: 12 };
+        const loader = vi.fn(async (filters: Filters) => filters);
+        const read = cachePublicFirstPage(loader, 'directories', {
+            tags: ['colleges'], firstPage: first, revalidate: 300, defaultSort: 'relevance',
+            singleIdFilters: ['courseId', 'examId'], emptyFilters: ['hostel'],
+        });
+        const id = 'a'.repeat(24);
+        const course = { ...first, courseId: id };
+        const exam = { ...first, examId: id };
+        await Promise.all([read(course), read({ ...course, sort: 'relevance', hostel: false })]);
+        expect(await read(course)).toEqual(course);
+        expect(loader).toHaveBeenCalledTimes(1);
+        expect(await read(exam)).toEqual(exam);
+        expect(await read({ ...course, courseId: 'b'.repeat(24) })).toHaveProperty('courseId', 'b'.repeat(24));
+        expect(await read(first)).toEqual(first);
+        for (const filters of [
+            { ...course, examId: id }, { ...course, courseId: 'unknown' }, { ...course, page: 2 },
+            { ...course, q: 'math' }, { ...course, hostel: true }, { ...course, sort: 'ranking' },
+            { ...exam, excludeLaw2027Demo: true }, { ...exam, excludeManagementDemo: 'cat' },
+        ]) expect(await read(filters)).toEqual(filters);
+        expect(entries.size).toBe(4);
+    });
+
     it('does not persist graceful database outage results on either path', async () => {
         entries.clear();
         const read = cachePublicFirstPage(async (_filters: { page?: number; pageSize?: number; q?: string }) => {

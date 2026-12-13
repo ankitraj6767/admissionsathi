@@ -148,7 +148,14 @@ export const searchColleges = cachePublicFirstPage(
     async (filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> =>
         toPlain(await listColleges(filters, COLLEGE_DIRECTORY_PROJECTION)),
     'college-directory-search',
-    { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'relevance', emptyFilters: ['ownership', 'approval', 'accreditation', 'hostel'] },
+    {
+        tags: [CACHE_TAGS.colleges, CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.geo, CACHE_TAGS.exams],
+        revalidate: CACHE_TTL.medium,
+        firstPage: { page: 1, pageSize: 12 },
+        defaultSort: 'relevance',
+        emptyFilters: ['ownership', 'approval', 'accreditation', 'hostel'],
+        singleIdFilters: ['courseId', 'stateId', 'cityId', 'categoryId', 'examId'],
+    },
 );
 
 export const getCollegeFacets = cache(cached(

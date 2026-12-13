@@ -22,7 +22,7 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 // Share the public lookup between SEO metadata and the page for this request.
-const readExamBySlug = cache(getExamBySlug);
+const readExamBySlug = cache((slug: string) => getExamBySlug(slug, { populateRelatedCourses: false }));
 
 export async function generateMetadata({
     params,

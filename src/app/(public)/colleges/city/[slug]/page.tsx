@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { cache } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -7,15 +6,11 @@ import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { getCityBySlug } from '@/db/repositories/geo.repository';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { getCourseCategoryOptions } from '@/services/course.service';
-import { getStateCityLinks } from '@/services/geo.service';
+import { getStateCityLinks, readCityBySlug } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
-
-// Share the public lookup between SEO metadata and the page for this request.
-const readCityBySlug = cache(getCityBySlug);
 
 export async function generateMetadata({
     params,

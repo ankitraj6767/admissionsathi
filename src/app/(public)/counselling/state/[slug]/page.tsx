@@ -1,21 +1,17 @@
 import type { Metadata } from 'next';
-import { cache } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, KeyValueGrid, LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState, IconTile, RatingStars } from '@/components/ui/primitives';
-import { getStateBySlug, listCities } from '@/db/repositories/geo.repository';
-import { getFeaturedStateLinks } from '@/services/geo.service';
+import { listCities } from '@/db/repositories/geo.repository';
+import { getFeaturedStateLinks, readStateBySlug } from '@/services/geo.service';
 import { listCounsellorsForState } from '@/db/repositories/counsellor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { listRankedCollegeLinks } from '@/db/repositories/college.repository';
 import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
-
-// Share the public lookup between SEO metadata and the page for this request.
-const readStateBySlug = cache(getStateBySlug);
 
 // Only resolved state IDs reach the cache, so arbitrary URLs cannot add keys.
 const getStateDirectory = cached(async (stateId: string) => {

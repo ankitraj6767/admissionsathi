@@ -1,20 +1,16 @@
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
-import { cache } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState } from '@/components/ui/primitives';
-import { getPublishedCourseSummary } from '@/db/repositories/course.repository';
+import { readCourseBySlug } from '@/services/course.service';
 import { searchScholarships, type ScholarshipSearchParams } from '@/services/finance.service';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
-
-// Share the public lookup between SEO metadata and the page for this request.
-const readCourseBySlug = cache(getPublishedCourseSummary);
 
 export async function generateMetadata({
     params,
@@ -44,7 +40,7 @@ export default async function ScholarshipsByCoursePage({
     const course = await readCourseBySlug(slug);
     if (!course) notFound();
 
-    const result = await searchScholarships({ ...query, course: course.slug });
+    const result = await searchScholarships({ ...query, course: course.slug }, String(course._id));
     const basePath = `/scholarships/course/${course.slug}`;
 
     return (

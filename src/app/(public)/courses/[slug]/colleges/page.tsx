@@ -1,18 +1,14 @@
 import type { Metadata } from 'next';
-import { cache } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
 import { EmptyState } from '@/components/ui/primitives';
-import { getPublishedCourseSummary } from '@/db/repositories/course.repository';
+import { readCourseBySlug } from '@/services/course.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
-
-// Share the public lookup between SEO metadata and the page for this request.
-const readCourseBySlug = cache(getPublishedCourseSummary);
 
 export async function generateMetadata({
     params,

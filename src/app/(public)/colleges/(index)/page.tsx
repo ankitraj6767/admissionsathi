@@ -53,7 +53,7 @@ export default async function CollegesPage({
     const managementExam = managementCollegeExam(params.exam);
     const facetsPromise = getCollegeFacets();
     const loadResults = async () => {
-        const exam = isLawCollegeExam(params.exam) ? await getExamBySlug(params.exam) : null;
+        const exam = isLawCollegeExam(params.exam) ? await getExamBySlug(params.exam, { populateRelatedCourses: false }) : null;
         const lawColleges = exam ? law2027CollegeExam(exam.slug, exam.examYear) : null;
         const references = params.state || params.city || params.category ? await facetsPromise : undefined;
         const filters = lawColleges && exam

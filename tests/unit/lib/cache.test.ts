@@ -44,6 +44,14 @@ describe('reviveDates', () => {
         expect(revived.prose).toBe('Exam on 2026-01-02T03:04:05.000Z as scheduled');
     });
 
+    it('copies only changed branches without mutating shared cached records', () => {
+        const input = { cards: [{ slug: 'college' }], dates: ['2026-07-28T04:30:00.123456Z'] };
+        const result = reviveDates(input);
+        expect(result.cards).toBe(input.cards);
+        expect(result.dates[0]).toBeInstanceOf(Date);
+        expect(input.dates[0]).toBe('2026-07-28T04:30:00.123456Z');
+    });
+
     it('passes through primitives and null', () => {
         expect(reviveDates(null)).toBeNull();
         expect(reviveDates(7)).toBe(7);

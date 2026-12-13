@@ -368,7 +368,11 @@ export async function listResourcesForExam(
     return findLean<ResourceDoc>(
         Resource,
         { ...publicResourceFilter(), relatedExam: examId, type },
-        { sort: { year: -1 }, limit },
+        {
+            sort: { year: -1 }, limit,
+            // publicResourceFilter excludes the exact sample before projection.
+            projection: { slug: 1, title: 1, year: 1, fileSizeKb: 1, questionCount: 1, durationMinutes: 1 },
+        },
     );
 }
 

@@ -17,7 +17,6 @@ type MongooseCache = {
 };
 
 declare global {
-    // eslint-disable-next-line no-var
     var __admissionSathiMongoose: MongooseCache | undefined;
 }
 
@@ -68,10 +67,11 @@ async function getConnection(): Promise<Mongoose> {
             .connect(env.MONGODB_URI, {
                 dbName: env.MONGODB_DB_NAME,
                 maxPoolSize: isProduction ? 10 : 5,
-                // One warm socket per production instance. Five per instance can
-                // exhaust a shared Atlas tier as serverless instances scale out.
-                minPoolSize: isProduction ? 1 : 0,
-                maxIdleTimeMS: 60_000,
+                // A nonzero minimum replenishes expired sockets on every replica
+                // member, even without reads. Reuse demand-opened sockets across
+                // quiet intervals, then allow each pool to drain completely.
+                minPoolSize: 0,
+                maxIdleTimeMS: isProduction ? 180_000 : 60_000,
                 connectTimeoutMS: 6_000,
                 serverSelectionTimeoutMS: 6_000,
                 // Never let a saturated/unreachable pool hold a page request

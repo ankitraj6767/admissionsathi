@@ -87,6 +87,7 @@ export interface ScholarshipSearchParams {
 
 export async function searchScholarships(
     params: ScholarshipSearchParams,
+    resolvedCourseId?: string,
 ): Promise<Paginated<ScholarshipDoc>> {
     const filter: Record<string, unknown> = { status: 'published' };
 
@@ -99,7 +100,7 @@ export async function searchScholarships(
     if (params.category) filter.targetCategories = params.category;
     if (params.benefit) filter.benefitType = params.benefit;
     if (params.course) {
-        const courseId = await findCourseIdBySlug(params.course);
+        const courseId = resolvedCourseId ?? await findCourseIdBySlug(params.course);
         if (courseId) filter.targetCourses = courseId;
     }
 
