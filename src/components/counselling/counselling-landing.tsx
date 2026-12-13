@@ -6,8 +6,7 @@ import { IconTile } from '@/components/ui/primitives';
 import { getAvailableSlots } from '@/services/counselling-public.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
-import { getPopularCourseOptions } from '@/services/course-options.service';
-import { getStateOptions } from '@/services/geo.service';
+import { getLeadFormOptions } from '@/services/course-options.service';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import type { BookingFormValues } from '@/schemas/counselling.schema';
 
@@ -31,11 +30,10 @@ export async function CounsellingLanding({
     benefits,
     agenda,
 }: CounsellingLandingProps) {
-    const [settings, slots, courses, states] = await Promise.all([
+    const [settings, slots, { courses, states }] = await Promise.all([
         getLayoutSettings(),
         getAvailableSlots(null, 7),
-        getPopularCourseOptions(),
-        getStateOptions(),
+        getLeadFormOptions(),
     ]);
 
     return (

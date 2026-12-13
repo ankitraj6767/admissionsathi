@@ -25,21 +25,8 @@ import { CardSkeleton } from '@/components/ui/primitives';
 import { getHomepageSections, getSection } from '@/services/homepage.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readBool, readString } from '@/services/settings.service';
-import {
-    getHomeArticles,
-    getHomeCategories,
-    getHomeCounsellors,
-    getHomeDirectoryGeo,
-    getHomeFaqs,
-    getHomeFeaturedColleges,
-    getHomePredictors,
-    getHomeReviews,
-    getHomeScholarships,
-    getHomeTrendingUpdates,
-    getHomeUpcomingDates,
-} from '@/services/home-data.service';
-import { getStateOptions } from '@/services/geo.service';
-import { getPopularCourseOptions } from '@/services/course-options.service';
+import { getHomeCatalog, getHomeFeed, getHomeDirectoryGeo } from '@/services/home-data.service';
+import { getLeadFormOptions } from '@/services/course-options.service';
 import { getHomepageMiniColleges } from '@/services/mini-college.service';
 import { buildFaqJsonLd, buildWebsiteJsonLd, buildOrganizationJsonLd, JsonLd } from '@/lib/seo/json-ld';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -104,82 +91,56 @@ export default async function HomePage() {
     const statsSection = getSection<PlatformStatsConfig>(sections, 'platform_stats');
     const stickySection = getSection<StickyCtaConfig>(sections, 'sticky_cta');
 
-    // Every loader below reads through the data cache, so a warm homepage costs
-    // zero database round trips. Editor changes still appear immediately: each
-    // loader is tagged and the admin actions already revalidate those tags.
+    // Each group uses one tagged data-cache read and keeps its original refresh interval.
     const [
-        categories, courseOptions, stateOptions, predictors, updates,
-        collegeRows, dateRows, scholarshipRows, reviewData, articleRows,
-        counsellorRows, faqRows, directoryGeo, miniColleges,
+        { categories, predictors, collegeRows, scholarshipRows, counsellorRows, faqRows },
+        { updates, dateRows, reviewData, articleRows },
+        { courses: courseOptions, states: stateOptions },
+        directoryGeo,
+        miniColleges,
     ] = await Promise.all([
-        topCourses.isEnabled
-            ? getHomeCategories({
+        getHomeCatalog({
+            categories: topCourses.isEnabled ? {
                 featuredOnly: topCourses.config.categorySlugs.length === 0,
                 slugs: topCourses.config.categorySlugs.length ? topCourses.config.categorySlugs : undefined,
                 limit: topCourses.config.limit,
-            })
-            : Promise.resolve([]),
-        hero.isEnabled ? getPopularCourseOptions() : Promise.resolve([]),
-        hero.isEnabled ? getStateOptions() : Promise.resolve([]),
-        predictorSection.isEnabled
-            ? getHomePredictors({
+            } : null,
+            predictors: predictorSection.isEnabled ? {
                 homepageOnly: predictorSection.config.predictorSlugs.length === 0,
-                slugs: predictorSection.config.predictorSlugs.length
-                    ? predictorSection.config.predictorSlugs
-                    : undefined,
+                slugs: predictorSection.config.predictorSlugs.length ? predictorSection.config.predictorSlugs : undefined,
                 limit: predictorSection.config.limit,
-            })
-            : Promise.resolve([]),
-        trending.isEnabled
-            ? getHomeTrendingUpdates({ limit: trending.config.limit, categories: trending.config.categories })
-            : Promise.resolve([]),
-        // Start below-the-fold reads in the same wave. Disabled sections do no IO.
-        featuredColleges.isEnabled
-            ? getHomeFeaturedColleges({
+            } : null,
+            colleges: featuredColleges.isEnabled ? {
                 limit: featuredColleges.config.limit,
-                slugs: featuredColleges.config.collegeSlugs.length
-                    ? featuredColleges.config.collegeSlugs
-                    : undefined,
-            })
-            : Promise.resolve([]),
-        upcomingDates.isEnabled
-            ? getHomeUpcomingDates({
+                slugs: featuredColleges.config.collegeSlugs.length ? featuredColleges.config.collegeSlugs : undefined,
+            } : null,
+            scholarships: scholarshipSection.isEnabled ? {
+                limit: scholarshipSection.config.limit,
+                slugs: scholarshipSection.config.scholarshipSlugs.length ? scholarshipSection.config.scholarshipSlugs : undefined,
+            } : null,
+            counsellors: counsellorSection.isEnabled ? {
+                limit: counsellorSection.config.limit,
+                slugs: counsellorSection.config.counsellorSlugs.length ? counsellorSection.config.counsellorSlugs : undefined,
+            } : null,
+            faqs: faqSection.isEnabled ? { limit: faqSection.config.limit, scope: faqSection.config.scope } : null,
+        }),
+        getHomeFeed({
+            trending: trending.isEnabled ? { limit: trending.config.limit, categories: trending.config.categories } : null,
+            dates: upcomingDates.isEnabled ? {
                 limit: upcomingDates.config.limit,
                 keyDatesOnly: upcomingDates.config.keyDatesOnly,
-            })
-            : Promise.resolve([]),
-        scholarshipSection.isEnabled
-            ? getHomeScholarships({
-                limit: scholarshipSection.config.limit,
-                slugs: scholarshipSection.config.scholarshipSlugs.length
-                    ? scholarshipSection.config.scholarshipSlugs
-                    : undefined,
-            })
-            : Promise.resolve([]),
-        reviewSection.isEnabled
-            ? getHomeReviews({
+            } : null,
+            reviews: reviewSection.isEnabled ? {
                 limit: reviewSection.config.limit,
                 minRating: reviewSection.config.minRating,
-            })
-            : Promise.resolve({ reviews: [], aggregate: { average: 0, count: 0 } }),
-        articleSection.isEnabled
-            ? getHomeArticles({
+            } : null,
+            articles: articleSection.isEnabled ? {
                 limit: articleSection.config.limit,
                 category: articleSection.config.category,
                 featuredOnly: articleSection.config.featuredOnly,
-            })
-            : Promise.resolve([]),
-        counsellorSection.isEnabled
-            ? getHomeCounsellors({
-                limit: counsellorSection.config.limit,
-                slugs: counsellorSection.config.counsellorSlugs.length
-                    ? counsellorSection.config.counsellorSlugs
-                    : undefined,
-            })
-            : Promise.resolve([]),
-        faqSection.isEnabled
-            ? getHomeFaqs({ limit: faqSection.config.limit, scope: faqSection.config.scope })
-            : Promise.resolve([]),
+            } : null,
+        }),
+        hero.isEnabled ? getLeadFormOptions() : { courses: [], states: [] },
         directorySection.isEnabled
             ? getHomeDirectoryGeo({
                 stateLimit: directorySection.config.stateLimit,

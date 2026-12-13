@@ -27,21 +27,6 @@ import { getPublicLayout } from '@/services/public-layout.service';
 import { listPredictors } from '@/db/repositories/predictor.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 
-/**
- * Cached loaders for the homepage panels.
- *
- * The homepage was issuing six uncached queries per view (categories, a 40-row
- * course page with its count, states, predictors, trending updates) for content
- * that only changes when an editor publishes something. Each loader is tagged, so
- * the existing `revalidateTag` calls in the admin actions still make an edit show
- * up immediately.
- *
- * The data cache serialises with `JSON.stringify`, which turns `Date` into a
- * string. Rather than let a component receive a string where its type says
- * `Date`, every loader that carries a date revives it on the way out — see
- * `withDates`.
- */
-
 /** Restores `Date` instances lost to JSON serialisation in the data cache. */
 function withDates<T>(rows: T[], keys: (keyof T)[]): T[] {
     return rows.map((row) => {
@@ -62,16 +47,8 @@ interface CategoryArgs {
     limit: number;
 }
 
-const loadCategories = cached(
-    async (args: CategoryArgs): Promise<CourseCategoryDoc[]> =>
-        listCourseCategories(args).catch(() => []),
-    ['home-course-categories'],
-    { tags: [CACHE_TAGS.courseCategories], revalidate: CACHE_TTL.long },
-);
-
-export async function getHomeCategories(args: CategoryArgs): Promise<CourseCategoryDoc[]> {
-    return withDates(await loadCategories(args), ['createdAt', 'updatedAt']);
-}
+const loadCategories = async (args: CategoryArgs): Promise<CourseCategoryDoc[]> =>
+    listCourseCategories(args).catch(() => []);
 
 interface PredictorArgs {
     homepageOnly: boolean;
@@ -79,36 +56,14 @@ interface PredictorArgs {
     limit: number;
 }
 
-/** The predictor projection is all primitives, so nothing needs reviving. */
-export const getHomePredictors = cached(
-    async (args: PredictorArgs): Promise<PredictorDoc[]> => listPredictors(args).catch(() => []),
-    ['home-predictors'],
-    { tags: [CACHE_TAGS.predictors], revalidate: CACHE_TTL.long },
-);
+const getHomePredictors = async (args: PredictorArgs): Promise<PredictorDoc[]> => listPredictors(args).catch(() => []);
 
 interface TrendingArgs {
     limit: number;
     categories?: string[];
 }
 
-const loadTrending = cached(
-    async (args: TrendingArgs): Promise<NewsPostDoc[]> => listTrendingUpdates(args).catch(() => []),
-    ['home-trending-updates'],
-    { tags: [CACHE_TAGS.trending, CACHE_TAGS.news], revalidate: CACHE_TTL.medium },
-);
-
-export async function getHomeTrendingUpdates(args: TrendingArgs): Promise<NewsPostDoc[]> {
-    return withDates(await loadTrending(args), ['publishDate']);
-}
-
-/* ------------------------------------------------------------------ *
- * Sections added to the homepage builder
- *
- * Same contract as the loaders above: cached, tagged with whatever an editor
- * would change, and every failure degrades to an empty list so one unavailable
- * collection cannot take the homepage down with it. The section simply does not
- * render when its list comes back empty.
- * ------------------------------------------------------------------ */
+const loadTrending = async (args: TrendingArgs): Promise<NewsPostDoc[]> => listTrendingUpdates(args).catch(() => []);
 
 interface FeaturedCollegesArgs {
     limit: number;
@@ -121,49 +76,31 @@ const HOME_COLLEGE_FIELDS = {
     'rating.overall': 1, 'rating.count': 1, 'feeRange.min': 1, 'placement.averagePackage': 1,
 } as const;
 
-const loadFeaturedColleges = cached(
-    async (args: FeaturedCollegesArgs): Promise<CollegeDoc[]> => {
-        // An explicit slug list is an editorial choice, so it wins over the
-        // `isFeatured` flag and keeps the editor's ordering.
-        if (args.slugs?.length) {
-            const rows = await getCollegesBySlugs(args.slugs, HOME_COLLEGE_FIELDS).catch(() => []);
-            const order = new Map(args.slugs.map((slug, index) => [slug, index]));
-            return rows
-                .slice()
-                .sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99))
-                .slice(0, args.limit);
-        }
-        return listFeaturedColleges(args.limit, HOME_COLLEGE_FIELDS).catch(() => []);
-    },
-    ['home-featured-colleges'],
-    { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
-);
-
-export async function getHomeFeaturedColleges(args: FeaturedCollegesArgs): Promise<CollegeDoc[]> {
-    return loadFeaturedColleges(args);
-}
+const loadFeaturedColleges = async (args: FeaturedCollegesArgs): Promise<CollegeDoc[]> => {
+    // An explicit slug list is an editorial choice, so it wins over the
+    // `isFeatured` flag and keeps the editor's ordering.
+    if (args.slugs?.length) {
+        const rows = await getCollegesBySlugs(args.slugs, HOME_COLLEGE_FIELDS).catch(() => []);
+        const order = new Map(args.slugs.map((slug, index) => [slug, index]));
+        return rows
+            .slice()
+            .sort((a, b) => (order.get(a.slug) ?? 99) - (order.get(b.slug) ?? 99))
+            .slice(0, args.limit);
+    }
+    return listFeaturedColleges(args.limit, HOME_COLLEGE_FIELDS).catch(() => []);
+};
 
 interface UpcomingDatesArgs {
     limit: number;
     keyDatesOnly: boolean;
 }
 
-const loadUpcomingDates = cached(
-    async (args: UpcomingDatesArgs): Promise<ExamDateDoc[]> => {
-        // Over-fetch, then filter, because "key dates only" is a display choice and
-        // the repository query is already sorted by date.
-        const rows = await listUpcomingExamDates(args.limit * 3).catch(() => []);
-        return selectHomeUpcomingDates(rows, args);
-    },
-    ['home-upcoming-dates'],
-    { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.medium },
-);
-
-export async function getHomeUpcomingDates(args: UpcomingDatesArgs): Promise<ExamDateDoc[]> {
-    // Also guard already-cached rows without changing the cache identity or querying again.
-    const rows = (await loadUpcomingDates(args)).filter(isHomeCalendarRowEligible);
-    return withDates(rows, ['startDate', 'endDate']);
-}
+const loadUpcomingDates = async (args: UpcomingDatesArgs): Promise<ExamDateDoc[]> => {
+    // Over-fetch, then filter, because "key dates only" is a display choice and
+    // the repository query is already sorted by date.
+    const rows = await listUpcomingExamDates(args.limit * 3).catch(() => []);
+    return selectHomeUpcomingDates(rows, args);
+};
 
 // MongoDB $in results have no editorial order. Match the slug schema's
 // trim/lowercase setters and retain repeated selections while skipping missing records.
@@ -182,23 +119,13 @@ interface ScholarshipArgs {
     slugs?: string[];
 }
 
-const loadHomeScholarships = cached(
-    async (args: ScholarshipArgs): Promise<ScholarshipDoc[]> => {
-        if (args.slugs?.length) {
-            const rows = await orderedSelections(args.slugs, listSelectedScholarships);
-            return selectHomeScholarships(rows, args.limit, new Date());
-        }
-        return listHomeFeaturedScholarshipRows(args.limit, new Date()).catch(() => []);
-    },
-    ['home-scholarships'],
-    { tags: [CACHE_TAGS.scholarships], revalidate: CACHE_TTL.long },
-);
-
-export async function getHomeScholarships(args: ScholarshipArgs): Promise<ScholarshipDoc[]> {
-    // A warm cache can cross midnight IST; discard yesterday's rows without an extra read.
-    const rows = selectHomeScholarships(await loadHomeScholarships(args), args.limit, new Date());
-    return withDates(rows, ['applicationStart', 'applicationDeadline']);
-}
+export const getHomeScholarships = async (args: ScholarshipArgs): Promise<ScholarshipDoc[]> => {
+    if (args.slugs?.length) {
+        const rows = await orderedSelections(args.slugs, listSelectedScholarships);
+        return selectHomeScholarships(rows, args.limit, new Date());
+    }
+    return listHomeFeaturedScholarshipRows(args.limit, new Date()).catch(() => []);
+};
 
 interface ReviewArgs {
     limit: number;
@@ -210,29 +137,20 @@ export interface HomeReviewsData {
     aggregate: { average: number; count: number };
 }
 
-const loadHomeReviews = cached(
-    async (args: ReviewArgs): Promise<HomeReviewsData> => {
-        const [reviews, aggregate] = await Promise.all([
-            listHelpfulReviewCards(args.minRating, args.limit),
-            aggregateApprovedReviews().catch(() => null),
-        ]);
+const loadHomeReviews = async (args: ReviewArgs): Promise<HomeReviewsData> => {
+    const [reviews, aggregate] = await Promise.all([
+        listHelpfulReviewCards(args.minRating, args.limit),
+        aggregateApprovedReviews().catch(() => null),
+    ]);
 
-        return {
-            reviews,
-            aggregate: {
-                average: aggregate?.average ?? 0,
-                count: aggregate?.total ?? 0,
-            },
-        };
-    },
-    ['home-reviews-without-demo-v1'],
-    { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.medium },
-);
-
-export async function getHomeReviews(args: ReviewArgs): Promise<HomeReviewsData> {
-    const data = await loadHomeReviews(args);
-    return { ...data, reviews: withDates(data.reviews, ['createdAt']) };
-}
+    return {
+        reviews,
+        aggregate: {
+            average: aggregate?.average ?? 0,
+            count: aggregate?.total ?? 0,
+        },
+    };
+};
 
 interface ArticleArgs {
     limit: number;
@@ -240,55 +158,39 @@ interface ArticleArgs {
     featuredOnly: boolean;
 }
 
-const loadHomeArticles = cached(
-    async (args: ArticleArgs): Promise<ArticleDoc[]> => {
-        const articles = await listLatestArticleCards({
-            category: args.category,
-            featured: args.featuredOnly || undefined,
-        }, args.limit);
+const loadHomeArticles = async (args: ArticleArgs): Promise<ArticleDoc[]> => {
+    const articles = await listLatestArticleCards({
+        category: args.category,
+        featured: args.featuredOnly || undefined,
+    }, args.limit);
 
-        // A featured-only filter that matches nothing would leave a heading with no
-        // cards under it, so fall back to the newest articles.
-        if (articles.length > 0) return articles;
-        if (!args.featuredOnly && !args.category) return [];
+    // A featured-only filter that matches nothing would leave a heading with no
+    // cards under it, so fall back to the newest articles.
+    if (articles.length > 0) return articles;
+    if (!args.featuredOnly && !args.category) return [];
 
-        return listLatestArticleCards({}, args.limit);
-    },
-    ['home-articles'],
-    { tags: [CACHE_TAGS.articles], revalidate: CACHE_TTL.medium },
-);
-
-export async function getHomeArticles(args: ArticleArgs): Promise<ArticleDoc[]> {
-    return withDates(await loadHomeArticles(args), ['publishedAt']);
-}
+    return listLatestArticleCards({}, args.limit);
+};
 
 interface CounsellorArgs {
     limit: number;
     slugs?: string[];
 }
 
-const loadHomeCounsellors = cached(
-    async (args: CounsellorArgs): Promise<CounsellorDoc[]> => {
-        if (args.slugs?.length) {
-            const rows = await orderedSelections(args.slugs, listSelectedCounsellors);
-            return rows.slice(0, args.limit);
-        }
-        // Featured first, then top up from the general list so the row is never
-        // half-empty just because nobody has been flagged.
-        const featured = await listCounsellors({ limit: args.limit, featuredOnly: true }).catch(() => []);
-        if (featured.length >= args.limit) return featured;
+export const getHomeCounsellors = async (args: CounsellorArgs): Promise<CounsellorDoc[]> => {
+    if (args.slugs?.length) {
+        const rows = await orderedSelections(args.slugs, listSelectedCounsellors);
+        return rows.slice(0, args.limit);
+    }
+    // Featured first, then top up from the general list so the row is never
+    // half-empty just because nobody has been flagged.
+    const featured = await listCounsellors({ limit: args.limit, featuredOnly: true }).catch(() => []);
+    if (featured.length >= args.limit) return featured;
 
-        const rest = await listCounsellors({ limit: args.limit * 2 }).catch(() => []);
-        const seen = new Set(featured.map((row) => String(row._id)));
-        return [...featured, ...rest.filter((row) => !seen.has(String(row._id)))].slice(0, args.limit);
-    },
-    ['home-counsellors'],
-    { tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.long },
-);
-
-export async function getHomeCounsellors(args: CounsellorArgs): Promise<CounsellorDoc[]> {
-    return withDates(await loadHomeCounsellors(args), ['createdAt', 'updatedAt']);
-}
+    const rest = await listCounsellors({ limit: args.limit * 2 }).catch(() => []);
+    const seen = new Set(featured.map((row) => String(row._id)));
+    return [...featured, ...rest.filter((row) => !seen.has(String(row._id)))].slice(0, args.limit);
+};
 
 interface FaqArgs {
     limit: number;
@@ -301,16 +203,86 @@ interface FaqArgs {
  * Tries the configured scope first and falls back to `global`, so an editor can
  * curate a homepage-specific set without having to before the section works.
  */
-export const getHomeFaqs = cached(
-    async (args: FaqArgs): Promise<FaqDoc[]> => {
-        const scoped = await listFaqs(args.scope, undefined, args.limit).catch(() => []);
-        if (scoped.length > 0) return scoped;
-        if (args.scope === 'global') return [];
-        return listFaqs('global', undefined, args.limit).catch(() => []);
+const getHomeFaqs = async (args: FaqArgs): Promise<FaqDoc[]> => {
+    const scoped = await listFaqs(args.scope, undefined, args.limit).catch(() => []);
+    if (scoped.length > 0) return scoped;
+    if (args.scope === 'global') return [];
+    return listFaqs('global', undefined, args.limit).catch(() => []);
+};
+
+// Only the options that affect each query enter its cache key. A disabled
+// panel has a null option and performs no database reads on a cache miss.
+interface CatalogOptions {
+    categories: CategoryArgs | null;
+    predictors: PredictorArgs | null;
+    colleges: FeaturedCollegesArgs | null;
+    scholarships: ScholarshipArgs | null;
+    counsellors: CounsellorArgs | null;
+    faqs: FaqArgs | null;
+}
+
+const loadCatalog = cached(
+    async (options: CatalogOptions) => Promise.all([
+        options.categories ? loadCategories(options.categories) : [],
+        options.predictors ? getHomePredictors(options.predictors) : [],
+        options.colleges ? loadFeaturedColleges(options.colleges) : [],
+        options.scholarships ? getHomeScholarships(options.scholarships) : [],
+        options.counsellors ? getHomeCounsellors(options.counsellors) : [],
+        options.faqs ? getHomeFaqs(options.faqs) : [],
+    ] as const),
+    ['home-catalog-v1'],
+    {
+        tags: [CACHE_TAGS.homepage, CACHE_TAGS.courseCategories, CACHE_TAGS.predictors,
+            CACHE_TAGS.colleges, CACHE_TAGS.scholarships, CACHE_TAGS.counsellors, CACHE_TAGS.faqs],
+        revalidate: CACHE_TTL.long,
     },
-    ['home-faqs'],
-    { tags: [CACHE_TAGS.faqs], revalidate: CACHE_TTL.long },
 );
+
+export async function getHomeCatalog(options: CatalogOptions) {
+    const [categories, predictors, collegeRows, grants, people, faqRows] = await loadCatalog(options);
+    // Recheck eligibility even on a warm hit crossing midnight in India.
+    const eligible = selectHomeScholarships(grants, options.scholarships?.limit ?? 0, new Date());
+    return {
+        categories: withDates(categories, ['createdAt', 'updatedAt']),
+        predictors,
+        collegeRows,
+        scholarshipRows: withDates(eligible, ['applicationStart', 'applicationDeadline']),
+        counsellorRows: withDates(people, ['createdAt', 'updatedAt']),
+        faqRows,
+    };
+}
+
+interface FeedOptions {
+    trending: TrendingArgs | null;
+    dates: UpcomingDatesArgs | null;
+    reviews: ReviewArgs | null;
+    articles: ArticleArgs | null;
+}
+
+const loadFeed = cached(
+    async (options: FeedOptions) => Promise.all([
+        options.trending ? loadTrending(options.trending) : [],
+        options.dates ? loadUpcomingDates(options.dates) : [],
+        options.reviews ? loadHomeReviews(options.reviews) : { reviews: [], aggregate: { average: 0, count: 0 } },
+        options.articles ? loadHomeArticles(options.articles) : [],
+    ] as const),
+    ['home-feed-v1'],
+    {
+        tags: [CACHE_TAGS.homepage, CACHE_TAGS.trending, CACHE_TAGS.news, CACHE_TAGS.exams,
+            CACHE_TAGS.reviews, CACHE_TAGS.articles],
+        revalidate: CACHE_TTL.medium,
+    },
+);
+
+export async function getHomeFeed(options: FeedOptions) {
+    const [updates, dates, data, articles] = await loadFeed(options);
+    return {
+        updates: withDates(updates, ['publishDate']),
+        dateRows: withDates(dates.filter(isHomeCalendarRowEligible), ['startDate', 'endDate']),
+        reviewData: { ...data, reviews: withDates(data.reviews, ['createdAt']) },
+        articleRows: withDates(articles, ['publishedAt']),
+    };
+}
 
 export interface DirectoryGeoLinks {
     states: { name: string; slug: string; collegeCount: number }[];

@@ -7,8 +7,7 @@ import { Badge } from '@/components/ui/primitives';
 import { getAvailableSlots, getCounsellor, getCounsellorDirectory } from '@/services/counselling-public.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
-import { getPopularCourseOptions } from '@/services/course-options.service';
-import { getStateOptions } from '@/services/geo.service';
+import { getLeadFormOptions } from '@/services/course-options.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -32,11 +31,10 @@ export default async function BookCounsellingPage({
 }) {
     const query = await searchParams;
 
-    const [settings, counsellors, courses, states, counsellor] = await Promise.all([
+    const [settings, counsellors, { courses, states }, counsellor] = await Promise.all([
         getLayoutSettings(),
         getCounsellorDirectory(),
-        getPopularCourseOptions(),
-        getStateOptions(),
+        getLeadFormOptions(),
         query.counsellor ? getCounsellor(query.counsellor) : null,
     ]);
     const slots = await getAvailableSlots(counsellor);

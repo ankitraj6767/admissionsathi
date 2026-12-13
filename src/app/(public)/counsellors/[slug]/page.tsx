@@ -7,8 +7,7 @@ import { Badge } from '@/components/ui/primitives';
 import { getAvailableSlots, getCounsellor } from '@/services/counselling-public.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
-import { getPopularCourseOptions } from '@/services/course-options.service';
-import { getStateOptions } from '@/services/geo.service';
+import { getLeadFormOptions } from '@/services/course-options.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -40,11 +39,10 @@ export default async function CounsellorProfilePage({
     const counsellor = await getCounsellor(slug);
     if (!counsellor) notFound();
 
-    const [slots, settings, courses, states] = await Promise.all([
+    const [slots, settings, { courses, states }] = await Promise.all([
         getAvailableSlots(counsellor),
         getLayoutSettings(),
-        getPopularCourseOptions(),
-        getStateOptions(),
+        getLeadFormOptions(),
     ]);
 
     return (

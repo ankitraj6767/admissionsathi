@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
-import { formatCompactINR, formatCurrency } from '@/lib/utils';
+import { CollegeFeeTable } from '@/components/colleges/college-fee-table';
+import { formatCompactINR } from '@/lib/utils';
 
 export default async function CollegeFeesPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -27,30 +28,9 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
                     ]}
                 />
 
-                <div className="overflow-x-auto">
-                    <table className="w-full text-left text-[12.5px]">
-                        <thead>
-                            <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                <th className="py-2 pr-3">Programme</th>
-                                <th className="py-2 pr-3">Duration</th>
-                                <th className="py-2 pr-3">Annual tuition</th>
-                                <th className="py-2 pr-3">Total tuition</th>
-                                <th className="py-2">Hostel (annual)</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {courses.map((row) => (
-                                <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
-                                    <td className="py-2.5 pr-3 font-semibold text-ink">{row.courseName}</td>
-                                    <td className="py-2.5 pr-3 text-ink-soft">{row.durationLabel}</td>
-                                    <td className="py-2.5 pr-3 font-bold text-ink">{formatCurrency(row.annualFee)}</td>
-                                    <td className="py-2.5 pr-3 text-ink-soft">{formatCurrency(row.totalFee)}</td>
-                                    <td className="py-2.5 text-ink-soft">{row.hostelFee ? formatCurrency(row.hostelFee) : '—'}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
+                <CollegeFeeTable courses={courses.map(({ _id, courseName, durationLabel, annualFee, totalFee, hostelFee }) => ({
+                    id: String(_id), courseName, durationLabel, annualFee, totalFee, hostelFee,
+                }))} />
 
                 <DataNotice className="mt-4" note={college.dataSourceNote} />
             </SectionCard>

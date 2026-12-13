@@ -461,7 +461,10 @@ export async function listCollegeReviews(
                 : args.sort === 'helpful'
                     ? { helpfulCount: -1 }
                     : { createdAt: -1 },
-        projection: { email: 0, ipHash: 0 },
+        projection: {
+            title: 1, 'ratings.overall': 1, reviewText: 1, pros: 1, cons: 1, isAnonymous: 1,
+            authorName: 1, courseName: 1, passingYear: 1, createdAt: 1, verificationStatus: 1,
+        },
     });
 }
 

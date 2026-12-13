@@ -154,7 +154,14 @@ export async function listCutoffsForCollege(
     return findLean<CutoffDoc>(
         Cutoff,
         { collegeSlug, isPublished: true },
-        { sort: { year: -1, round: 1, closingRank: 1 }, limit },
+        {
+            sort: { year: -1, round: 1, closingRank: 1 },
+            limit,
+            projection: {
+                examShortName: 1, branchName: 1, year: 1, round: 1, category: 1,
+                quota: 1, closingRank: 1, closingPercentile: 1, seats: 1,
+            },
+        },
     );
 }
 
