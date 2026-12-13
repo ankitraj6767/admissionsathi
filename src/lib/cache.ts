@@ -11,6 +11,7 @@ import { markReadFailure, UncacheableRead, withHealthyReads } from './db-read-co
  */
 export const CACHE_TAGS = {
     navigation: 'navigation',
+    redirects: 'redirects',
     homepage: 'homepage',
     settings: 'settings',
     courses: 'courses',

@@ -2,8 +2,10 @@ import 'server-only';
 import {
     findExactRedirect,
     incrementRedirectHitBySource,
+    listActiveRedirectRules,
     listRegexRedirects,
 } from '@/db/repositories/site.repository';
+import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { logger } from '@/lib/logger';
 
 export interface ResolvedRedirect {
@@ -19,10 +21,22 @@ export function normalisePath(pathname: string): string {
     return trimmed.toLowerCase();
 }
 
+// A single key for every miss, including arbitrary unknown URLs. Never cache
+// a partial table: fall back to indexed lookup if the complete set is large.
+const loadRules = cached(
+    async () => {
+        const rules = await listActiveRedirectRules(201);
+        if (rules.length > 200 || JSON.stringify(rules).length > 128_000) return null;
+        return rules;
+    },
+    ['active-redirect-rules-v1'],
+    { tags: [CACHE_TAGS.redirects], revalidate: CACHE_TTL.medium },
+);
+
 /**
  * Resolves an admin-managed redirect for a path.
  *
- * Exact (indexed, unique) matches are tried first because they cover almost
+ * Exact matches are tried first because they cover almost
  * every real rule. Regex rules are evaluated afterwards against a bounded set
  * so a bad pattern cannot turn this into an unbounded scan.
  */
@@ -30,7 +44,10 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
     const source = normalisePath(pathname);
     if (!source || source === '/') return null;
 
-    const exact = await findExactRedirect(source);
+    const rules = await loadRules();
+    const exact = rules
+        ? rules.find((rule) => !rule.isRegex && rule.source === source)
+        : await findExactRedirect(source);
 
     if (exact) {
         return {
@@ -40,9 +57,10 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
         };
     }
 
-    const regexRules = await listRegexRedirects();
+    const regexRules = rules ?? await listRegexRedirects();
 
     for (const rule of regexRules) {
+        if (rules && !rule.isRegex) continue;
         try {
             const pattern = new RegExp(rule.source, 'i');
             if (!pattern.test(source)) continue;

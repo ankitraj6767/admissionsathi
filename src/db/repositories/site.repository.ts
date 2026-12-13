@@ -366,6 +366,18 @@ export async function countActiveRedirects(): Promise<number> {
     return countDocs<RedirectDoc>(Redirect, { status: 'active' });
 }
 
+export async function listActiveRedirectRules(limit: number) {
+    return findLean<RedirectDoc>(
+        Redirect,
+        { status: 'active', isRegex: { $in: [true, false] } },
+        {
+            limit,
+            sort: { createdAt: 1 },
+            projection: { _id: 0, source: 1, destination: 1, statusCode: 1, isRegex: 1 },
+        },
+    );
+}
+
 export async function findExactRedirect(source: string): Promise<RedirectDoc | null> {
     return findOneLean<RedirectDoc>(
         Redirect,

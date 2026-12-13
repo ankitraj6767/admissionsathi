@@ -67,8 +67,8 @@ export function resolveBranding(
             settings['site.logoDarkUrl'],
             DEFAULT_BRANDING.logoDarkUrl,
         ),
-        // Older seeds used /favicon.ico even though that file was never
-        // shipped. Transparently repair that legacy value for existing sites.
+        // Keep the scalable default for legacy seeds. The static ICO is for
+        // browsers that request the conventional URL directly.
         faviconUrl:
             faviconUrl === '/favicon.ico'
                 ? DEFAULT_BRANDING.faviconUrl

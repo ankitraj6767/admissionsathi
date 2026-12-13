@@ -88,6 +88,11 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             { source: '/(.*)', headers: securityHeaders },
+            ...['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png', '/brand/og-default.png']
+                .map((source) => ({
+                    source,
+                    headers: [{ key: 'Cache-Control', value: 'public, max-age=86400' }],
+                })),
             {
                 source: '/brand/page-banners/:path*',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],

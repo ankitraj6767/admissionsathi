@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, updateTag } from 'next/cache';
 import { z } from 'zod';
 import { ADMIN_RESOURCES, getAdminResource } from '@/config/admin-resources';
 import type { Permission } from '@/config/permissions';
@@ -41,6 +41,8 @@ function resourceOrThrow(key: string) {
 }
 
 function revalidateResource(key: string, tags?: string[]) {
+    // Do not serve an old permanent redirect after an administrator changes it.
+    if (key === 'redirects') updateTag(CACHE_TAGS.redirects);
     revalidatePath(`/admin/${key}`);
     // `adminCounts` covers the cached sidebar badges, dashboard tiles and listing
     // status chips, so a write is reflected in them immediately instead of after
