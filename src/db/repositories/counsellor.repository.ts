@@ -40,6 +40,14 @@ export async function listCounsellors(options?: {
     );
 }
 
+export function listSelectedCounsellors(slugs: string[]): Promise<CounsellorDoc[]> {
+    return findLean<CounsellorDoc>(
+        Counsellor,
+        { slug: { $in: slugs }, status: 'active' },
+        { sort: {}, limit: slugs.length },
+    );
+}
+
 export async function getCounsellorBySlug(slug: string): Promise<CounsellorDoc | null> {
     return findOneLean<CounsellorDoc>(Counsellor, { slug, status: 'active' });
 }

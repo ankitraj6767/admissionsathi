@@ -14,13 +14,13 @@ import {
     listTrendingUpdates,
 } from '@/db/repositories/content.repository';
 import { getCollegesBySlugs, listFeaturedColleges } from '@/db/repositories/college.repository';
-import { getCounsellorBySlug, listCounsellors } from '@/db/repositories/counsellor.repository';
+import { listSelectedCounsellors, listCounsellors } from '@/db/repositories/counsellor.repository';
 import { listCourseCategories } from '@/db/repositories/course.repository';
 import { isHomeCalendarRowEligible, selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
 import { selectHomeScholarships } from '@/config/home-scholarships';
 import { listUpcomingExamDates } from '@/db/repositories/exam.repository';
 import {
-    getScholarshipBySlug,
+    listSelectedScholarships,
     listHomeFeaturedScholarshipRows,
 } from '@/db/repositories/finance.repository';
 import { getFeaturedLocations } from '@/services/geo.service';
@@ -165,6 +165,18 @@ export async function getHomeUpcomingDates(args: UpcomingDatesArgs): Promise<Exa
     return withDates(rows, ['startDate', 'endDate']);
 }
 
+// MongoDB $in results have no editorial order. Match the slug schema's
+// trim/lowercase setters and retain repeated selections while skipping missing records.
+async function orderedSelections<T extends { slug: string }>(
+    slugs: string[],
+    load: (keys: string[]) => Promise<T[]>,
+): Promise<T[]> {
+    const keys = slugs.map((slug) => slug.trim().toLowerCase());
+    const rows = await load([...new Set(keys)]);
+    const bySlug = new Map(rows.map((row) => [row.slug, row]));
+    return keys.map((key) => bySlug.get(key)).filter((row): row is T => row !== undefined);
+}
+
 interface ScholarshipArgs {
     limit: number;
     slugs?: string[];
@@ -173,7 +185,7 @@ interface ScholarshipArgs {
 const loadHomeScholarships = cached(
     async (args: ScholarshipArgs): Promise<ScholarshipDoc[]> => {
         if (args.slugs?.length) {
-            const rows = await Promise.all(args.slugs.map((slug) => getScholarshipBySlug(slug).catch(() => null)));
+            const rows = await orderedSelections(args.slugs, listSelectedScholarships);
             return selectHomeScholarships(rows, args.limit, new Date());
         }
         return listHomeFeaturedScholarshipRows(args.limit, new Date()).catch(() => []);
@@ -258,8 +270,8 @@ interface CounsellorArgs {
 const loadHomeCounsellors = cached(
     async (args: CounsellorArgs): Promise<CounsellorDoc[]> => {
         if (args.slugs?.length) {
-            const rows = await Promise.all(args.slugs.map((slug) => getCounsellorBySlug(slug).catch(() => null)));
-            return rows.filter((row): row is CounsellorDoc => Boolean(row)).slice(0, args.limit);
+            const rows = await orderedSelections(args.slugs, listSelectedCounsellors);
+            return rows.slice(0, args.limit);
         }
         // Featured first, then top up from the general list so the row is never
         // half-empty just because nobody has been flagged.

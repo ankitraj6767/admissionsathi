@@ -100,6 +100,14 @@ export async function paginateScholarships(args: {
     return paginate<ScholarshipDoc>(Scholarship, args);
 }
 
+export function listSelectedScholarships(slugs: string[]): Promise<ScholarshipDoc[]> {
+    return findLean<ScholarshipDoc>(
+        Scholarship,
+        { slug: { $in: slugs }, status: 'published' },
+        { sort: {}, limit: slugs.length },
+    );
+}
+
 export async function getScholarshipBySlug(slug: string): Promise<ScholarshipDoc | null> {
     return findOneLean<ScholarshipDoc>(Scholarship, { slug, status: 'published' });
 }
