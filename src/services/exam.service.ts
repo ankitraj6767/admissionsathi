@@ -56,20 +56,21 @@ export const searchExams = cachePublicFirstPage(
     { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
 
-export const buildExamFilterGroups = cached(
-    async (): Promise<FilterGroup[]> => [
-        {
-            key: 'category',
-            label: 'Category',
-            type: 'radio',
-            options: EXAM_CATEGORIES.map((c) => ({ label: c, value: c })),
-        },
-        { key: 'level', label: 'Level', type: 'checkbox', options: EXAM_LEVELS.map((l) => ({ label: l, value: l })) },
-        { key: 'mode', label: 'Mode', type: 'radio', options: EXAM_MODES.map((m) => ({ label: m, value: m })) },
-    ],
-    ['exam-filter-groups'],
-    { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.day },
-);
+// These filters come entirely from code. No remote cache lookup is needed.
+const examFilterGroups: FilterGroup[] = [
+    {
+        key: 'category',
+        label: 'Category',
+        type: 'radio',
+        options: EXAM_CATEGORIES.map((c) => ({ label: c, value: c })),
+    },
+    { key: 'level', label: 'Level', type: 'checkbox', options: EXAM_LEVELS.map((l) => ({ label: l, value: l })) },
+    { key: 'mode', label: 'Mode', type: 'radio', options: EXAM_MODES.map((m) => ({ label: m, value: m })) },
+];
+
+export function buildExamFilterGroups() {
+    return examFilterGroups;
+}
 
 const loadExam = cached(async (slug: string) => toPlain(await getExamBySlug(slug, { populateRelatedCourses: false })),
     ['exam-detail-core'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });

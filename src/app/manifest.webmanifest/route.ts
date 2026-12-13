@@ -1,4 +1,4 @@
-import type { MetadataRoute } from 'next';
+import { buildManifest, manifestVersion } from '@/lib/web-manifest';
 import { siteConfig } from '@/config/site';
 import { getSettings, readString } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
@@ -6,45 +6,24 @@ import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 
 export const dynamic = 'force-dynamic';
 
-async function buildManifest(): Promise<MetadataRoute.Manifest> {
+async function loadManifest() {
     const settings = await getSettings();
-    const branding = resolveBranding(settings);
-
-    return {
-        name: `${branding.name} — ${branding.tagline}`,
-        short_name: branding.name,
-        description: readString(
-            settings,
-            'seo.defaultDescription',
-            siteConfig.description,
-        ),
-        start_url: '/',
-        scope: '/',
-        display: 'standalone',
-        orientation: 'portrait-primary',
-        background_color: '#F5F8FD',
-        theme_color: siteConfig.themeColor,
-        lang: 'en-IN',
-        categories: ['education', 'productivity'],
-        icons: [
-            { src: branding.logoUrl, sizes: 'any', purpose: 'any' },
-            { src: branding.faviconUrl, sizes: 'any', purpose: 'maskable' },
-        ],
-        shortcuts: [
-            { name: 'Find Colleges', url: '/colleges' },
-            { name: 'College Predictor', url: '/predictors' },
-            { name: 'Book Free Counselling', url: '/book-counselling' },
-        ],
-    };
+    return buildManifest(resolveBranding(settings), readString(settings, 'seo.defaultDescription', siteConfig.description));
 }
 
 /** The manifest uses public branding and can be served directly from the CDN. */
-export async function GET(): Promise<Response> {
+export async function GET(request: Request): Promise<Response> {
     const headers = { 'Content-Type': 'application/manifest+json; charset=utf-8' };
     try {
-        const manifest = await withHealthyReads(buildManifest);
+        const manifest = await withHealthyReads(loadManifest);
+        // Only cache an exact content match for a day. Old URLs and the stable
+        // installed-app endpoint must still pick up branding changes promptly.
+        const query = new URL(request.url).search;
+        const cacheControl = query === `?v=${manifestVersion(manifest)}`
+            ? 'public, max-age=3600, s-maxage=86400'
+            : query ? 'no-store' : 'public, max-age=60, s-maxage=300';
         return Response.json(manifest, {
-            headers: { ...headers, 'Cache-Control': 'public, max-age=60, s-maxage=300' },
+            headers: { ...headers, 'Cache-Control': cacheControl },
         });
     } catch (error) {
         if (!(error instanceof UncacheableRead)) throw error;

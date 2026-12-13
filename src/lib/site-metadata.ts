@@ -1,3 +1,4 @@
+import { buildManifest, manifestVersion } from '@/lib/web-manifest';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import { resolveBranding } from '@/lib/branding';
@@ -18,7 +19,7 @@ export function siteMetadata(settings: Record<string, unknown> = {}): Metadata {
         },
         description,
         applicationName: branding.name,
-        manifest: '/manifest.webmanifest',
+        manifest: `/manifest.webmanifest?v=${manifestVersion(buildManifest(branding, description))}`,
         keywords: [
             'college admission',
             'career counselling',
