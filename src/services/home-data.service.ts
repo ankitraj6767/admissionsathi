@@ -23,7 +23,7 @@ import {
     listSelectedScholarships,
     listHomeFeaturedScholarshipRows,
 } from '@/db/repositories/finance.repository';
-import { getFeaturedLocations } from '@/services/geo.service';
+import { getPublicLayout } from '@/services/public-layout.service';
 import { listPredictors } from '@/db/repositories/predictor.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 
@@ -321,7 +321,7 @@ export async function getHomeDirectoryGeo(
     { stateLimit, cityLimit }: { stateLimit: number; cityLimit: number },
 ): Promise<DirectoryGeoLinks> {
     if (!stateLimit && !cityLimit) return { states: [], cities: [] };
-    const { states, cities } = await getFeaturedLocations();
+    const { states, cities } = await getPublicLayout();
     return {
         states: states.slice(0, stateLimit),
         cities: cities.slice(0, cityLimit).filter((city) => city.collegeCount > 0),

@@ -4,7 +4,8 @@ import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { BookingForm } from '@/components/counselling/booking-form';
 import { IconTile } from '@/components/ui/primitives';
 import { getAvailableSlots } from '@/services/counselling-public.service';
-import { getSettings, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 import { getPopularCourseOptions } from '@/services/course-options.service';
 import { getStateOptions } from '@/services/geo.service';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
@@ -31,7 +32,7 @@ export async function CounsellingLanding({
     agenda,
 }: CounsellingLandingProps) {
     const [settings, slots, courses, states] = await Promise.all([
-        getSettings(),
+        getLayoutSettings(),
         getAvailableSlots(null, 7),
         getPopularCourseOptions(),
         getStateOptions(),

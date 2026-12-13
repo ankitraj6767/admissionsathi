@@ -254,6 +254,16 @@ export function Divider({ className }: { className?: string }) {
 
 /* ------------------------------ Rating stars ----------------------------- */
 
+// Six immutable silhouettes cover all five-star ratings. Group equal fills
+// into one path so cards do not render five separate SVG trees on every hit.
+const starPaths = Array.from({ length: 5 }, (_, index) =>
+    `M${10 + index * 20} 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.6-5.2 2.6 1-5.8-4.3-4.1 5.9-.9 2.6-5.3z`,
+);
+const ratingPaths = Array.from({ length: 6 }, (_, count) => ({
+    filled: starPaths.slice(0, count).join(''),
+    empty: starPaths.slice(count).join(''),
+}));
+
 export function RatingStars({
     value,
     size = 'md',
@@ -267,18 +277,21 @@ export function RatingStars({
     count?: number;
     className?: string;
 }) {
-    const dim = size === 'sm' ? 'h-3 w-3' : 'h-3.5 w-3.5';
-    const rounded = Math.round(value * 2) / 2;
+    // Match the original half-step rounding followed by whole-star display.
+    const countFilled = Math.floor(Math.round(value * 2) / 2);
+    const paths = ratingPaths[Math.min(5, Math.max(0, countFilled || 0))]!;
 
     return (
         <span className={cn('inline-flex items-center gap-1', className)}>
-            <span className="inline-flex" aria-hidden>
-                {[1, 2, 3, 4, 5].map((i) => (
-                    <svg key={i} className={cn(dim, i <= rounded ? 'text-amber-alert' : 'text-line')} viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 15l-5.2 2.6 1-5.8L1.5 7.7l5.9-.9L10 1.5z" />
-                    </svg>
-                ))}
-            </span>
+            <svg
+                aria-hidden="true"
+                className={size === 'sm' ? 'h-3 w-15' : 'h-3.5 w-17.5'}
+                viewBox="0 0 100 20"
+                fill="currentColor"
+            >
+                {paths.filled ? <path className="text-amber-alert" d={paths.filled} /> : null}
+                {paths.empty ? <path className="text-line" d={paths.empty} /> : null}
+            </svg>
             {showValue ? (
                 <span className="text-[11.5px] font-bold text-ink">
                     {value ? value.toFixed(1) : '—'}

@@ -7,7 +7,8 @@ import { getCollegeDetail } from '@/services/college.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildCollegeJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
-import { getSettings, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -57,7 +58,7 @@ export async function generateMetadata({
 
 export default async function CollegeLayout({ children, params }: LayoutProps) {
     const { slug } = await params;
-    const [detail, settings] = await Promise.all([getCollegeDetail(slug), getSettings()]);
+    const [detail, settings] = await Promise.all([getCollegeDetail(slug), getLayoutSettings()]);
 
     if (!detail) notFound();
     if ('redirectTo' in detail) redirect(`/colleges/${detail.redirectTo}`);

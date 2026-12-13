@@ -1,5 +1,4 @@
 import 'server-only';
-import { cache } from 'react';
 import type { NavigationItemDoc } from '@/db/models/site.model';
 import {
     deleteNavigationItem,
@@ -11,8 +10,6 @@ import {
     setNavigationItemOrder,
     upsertNavigationItem,
 } from '@/db/repositories/site.repository';
-import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
-import { FALLBACK_MENUS } from '@/config/navigation-fallback';
 import type { NavNode } from '@/types/navigation';
 export { filterNavForViewer } from '@/types/navigation';
 export type { NavNode } from '@/types/navigation';
@@ -56,22 +53,13 @@ function buildTree(items: NavigationItemDoc[]): NavNode[] {
     return roots;
 }
 
-const getPublicMenus = cache(cached(
-    async () => {
-        const items = await listPublicMenuItems();
-        return {
-            header: buildTree(items.header),
-            footer: buildTree(items.footer),
-            legal: buildTree(items.legal),
-        };
-    },
-    ['public-navigation-menus'],
-    { tags: [CACHE_TAGS.navigation], revalidate: CACHE_TTL.long },
-));
-
-export async function getMenu(menuKey: 'header' | 'footer' | 'legal'): Promise<NavNode[]> {
-    const menu = (await getPublicMenus())[menuKey];
-    return menu.length ? menu : FALLBACK_MENUS[menuKey] ?? [];
+export async function readPublicMenus() {
+    const items = await listPublicMenuItems();
+    return {
+        header: buildTree(items.header),
+        footer: buildTree(items.footer),
+        legal: buildTree(items.legal),
+    };
 }
 
 /* ------------------------------- admin writes ----------------------------- */
@@ -192,7 +180,7 @@ export interface NavigationBuilderMenu {
 /**
  * Every menu with its items, including inactive ones.
  *
- * Unlike `getMenu`, this is intentionally uncached and unfiltered: the builder
+ * Unlike public layout data, this is intentionally uncached and unfiltered: the builder
  * must show exactly what is stored, including items hidden from the public site.
  */
 export async function getNavigationBuilderData(): Promise<NavigationBuilderMenu[]> {

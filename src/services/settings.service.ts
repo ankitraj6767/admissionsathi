@@ -7,25 +7,28 @@ import {
 } from '@/db/repositories/settings.repository';
 import { SETTING_DEFAULTS } from '@/config/settings-schema';
 import { readSubmittedSettingValue } from '@/lib/settings-payload';
-import { sanitizeRichText } from '@/lib/html/sanitize';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
+import { markReadFailure } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 
 export type PublicSettings = Record<string, unknown>;
 
+export async function readPublicSettings(): Promise<PublicSettings> {
+    try {
+        const stored = await getPublicSettings();
+        return { ...SETTING_DEFAULTS, ...stored };
+    } catch (error) {
+        markReadFailure();
+        logger.error('settings.load_failed', {
+            error: error instanceof Error ? error.message : String(error),
+        });
+        return { ...SETTING_DEFAULTS };
+    }
+}
+
+// Settings-only consumers include the manifest, auth screens and admin area.
 const loadPublicSettings = cached(
-    async (): Promise<PublicSettings> => {
-        try {
-            const stored = await getPublicSettings();
-            return { ...SETTING_DEFAULTS, ...stored };
-        } catch (error) {
-            // The site must still render if MongoDB is unreachable.
-            logger.error('settings.load_failed', {
-                error: error instanceof Error ? error.message : String(error),
-            });
-            return { ...SETTING_DEFAULTS };
-        }
-    },
+    readPublicSettings,
     ['public-settings'],
     { tags: [CACHE_TAGS.settings], revalidate: CACHE_TTL.long },
 );
@@ -109,6 +112,7 @@ export async function saveSettings(
         } else if (definition.valueType === 'richtext') {
             // Public settings are rendered as HTML (the footer summary), so the
             // same allow-list that guards resource content has to apply here.
+            const { sanitizeRichText } = await import('@/lib/html/sanitize');
             value = sanitizeRichText(raw) ?? '';
         } else value = typeof raw === 'string' ? raw : String(raw ?? '');
 

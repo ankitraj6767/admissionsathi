@@ -5,7 +5,8 @@ import { KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { BookingForm } from '@/components/counselling/booking-form';
 import { Badge } from '@/components/ui/primitives';
 import { getAvailableSlots, getCounsellor } from '@/services/counselling-public.service';
-import { getSettings, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 import { getPopularCourseOptions } from '@/services/course-options.service';
 import { getStateOptions } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -41,7 +42,7 @@ export default async function CounsellorProfilePage({
 
     const [slots, settings, courses, states] = await Promise.all([
         getAvailableSlots(counsellor),
-        getSettings(),
+        getLayoutSettings(),
         getPopularCourseOptions(),
         getStateOptions(),
     ]);

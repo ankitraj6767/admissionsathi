@@ -4,8 +4,8 @@ import { HeaderShell } from './header-shell';
 import { HeaderNavigation } from './header-navigation';
 import { UtilityBar } from './utility-bar';
 import { AuthSessionProvider } from '@/components/auth/session-provider';
-import { getMenu } from '@/services/navigation.service';
-import { getSettings, readString } from '@/services/settings.service';
+import { getPublicLayout } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
 
 /**
@@ -14,11 +14,7 @@ import { resolveBranding } from '@/lib/branding';
  * change them without a deploy.
  */
 export async function SiteHeader() {
-    const [settings, headerMenu, requestHeaders] = await Promise.all([
-        getSettings(),
-        getMenu('header'),
-        headers(),
-    ]);
+    const [{ settings, header: headerMenu }, requestHeaders] = await Promise.all([getPublicLayout(), headers()]);
     const phone = readString(settings, 'contact.phone', '');
     const branding = resolveBranding(settings);
 

@@ -5,7 +5,8 @@ import { PageHeader } from '@/components/shared/page-header';
 import { FaqAccordion, SectionCard } from '@/components/shared/content-blocks';
 import { PredictorRunner } from '@/components/predictors/predictor-runner';
 import { getPredictor, getPredictorList, getPredictorOptions } from '@/services/predictor.service';
-import { getSettings, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 
@@ -33,7 +34,7 @@ export default async function PredictorPage({ params }: { params: Promise<{ slug
 
     const [options, settings, others] = await Promise.all([
         getPredictorOptions(String(predictor._id)),
-        getSettings(),
+        getLayoutSettings(),
         getPredictorList(),
     ]);
 

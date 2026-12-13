@@ -4,7 +4,8 @@ import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { ContactForm } from '@/components/forms/contact-form';
-import { getSettings, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 import { siteConfig } from '@/config/site';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo/json-ld';
@@ -26,7 +27,7 @@ function dialable(value: string): string {
 }
 
 export default async function ContactPage() {
-    const settings = await getSettings();
+    const settings = await getLayoutSettings();
 
     const phone = readString(settings, 'contact.phone', siteConfig.defaults.supportPhone);
     const email = readString(settings, 'contact.email', siteConfig.defaults.supportEmail);

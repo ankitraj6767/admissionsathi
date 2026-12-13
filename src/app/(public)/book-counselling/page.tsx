@@ -5,7 +5,8 @@ import { SectionCard } from '@/components/shared/content-blocks';
 import { BookingForm } from '@/components/counselling/booking-form';
 import { Badge } from '@/components/ui/primitives';
 import { getAvailableSlots, getCounsellor, getCounsellorDirectory } from '@/services/counselling-public.service';
-import { getSettings, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readString } from '@/services/settings.service';
 import { getPopularCourseOptions } from '@/services/course-options.service';
 import { getStateOptions } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -32,7 +33,7 @@ export default async function BookCounsellingPage({
     const query = await searchParams;
 
     const [settings, counsellors, courses, states, counsellor] = await Promise.all([
-        getSettings(),
+        getLayoutSettings(),
         getCounsellorDirectory(),
         getPopularCourseOptions(),
         getStateOptions(),

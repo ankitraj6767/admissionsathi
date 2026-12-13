@@ -23,7 +23,8 @@ import { HomeFaqSection } from '@/components/homepage/home-faq-section';
 import { AppDownloadSection } from '@/components/homepage/app-download-section';
 import { CardSkeleton } from '@/components/ui/primitives';
 import { getHomepageSections, getSection } from '@/services/homepage.service';
-import { getSettings, readBool, readString } from '@/services/settings.service';
+import { getLayoutSettings } from '@/services/public-layout.service';
+import { readBool, readString } from '@/services/settings.service';
 import {
     getHomeArticles,
     getHomeCategories,
@@ -68,7 +69,7 @@ import type {
 } from '@/schemas/homepage.schema';
 
 export async function generateMetadata(): Promise<Metadata> {
-    const settings = await getSettings();
+    const settings = await getLayoutSettings();
     return buildMetadata({
         title: readString(settings, 'seo.defaultTitle', 'Admission Sathi'),
         description: readString(settings, 'seo.defaultDescription', ''),
@@ -78,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-    const [sections, settings] = await Promise.all([getHomepageSections(), getSettings()]);
+    const [sections, settings] = await Promise.all([getHomepageSections(), getLayoutSettings()]);
 
     const hero = getSection<HeroConfig>(sections, 'hero');
     const quickActions = getSection<QuickActionsConfig>(sections, 'quick_actions');
