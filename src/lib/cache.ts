@@ -1,5 +1,6 @@
 import 'server-only';
 import { unstable_cache } from 'next/cache';
+import { after } from 'next/server';
 import { createHash } from 'node:crypto';
 import { markReadFailure, UncacheableRead, withHealthyReads } from './db-read-context';
 
@@ -142,7 +143,15 @@ export function cached<TArgs extends unknown[], TResult>(
 
     return async (...args: TArgs): Promise<TResult> => {
         try {
-            return await load(...args);
+            const result = await load(...args);
+            // A stale hit can return while the loader still has a Mongo checkout
+            // in flight. Register that same work with the request lifetime. Next
+            // owns the cache write and error handling, so never retry it here.
+            if (pending.size) {
+                const refresh = pending.get(JSON.stringify(args));
+                if (refresh) after(Promise.allSettled([refresh]).then(() => undefined));
+            }
+            return result;
         } catch (error) {
             if (!(error instanceof UncacheableRead)) throw error;
             markReadFailure();
