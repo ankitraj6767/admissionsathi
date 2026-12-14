@@ -2,10 +2,8 @@
 
 import { SessionProvider } from 'next-auth/react';
 
-/** Resolve sessions in the browser only when the request carried a session cookie. */
-export function AuthSessionProvider({ children, hasSessionCookie }: {
-    children: React.ReactNode;
-    hasSessionCookie: boolean;
-}) {
-    return <SessionProvider session={hasSessionCookie ? undefined : null}>{children}</SessionProvider>;
+// Public HTML must be identical for every visitor. Auth.js resolves the
+// viewer after hydration. Guest session reads are routed to static JSON.
+export function AuthSessionProvider({ children }: { children: React.ReactNode }) {
+    return <SessionProvider>{children}</SessionProvider>;
 }

@@ -38,6 +38,27 @@ const securityHeaders = [
     { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ];
 
+// Only public documents whose server output is independent of the viewer.
+// Never match dashboard, admin, search, account, actions or private APIs.
+// Keep browser no-store and Next's Vary headers. Only Vercel gets a TTL.
+const publicDocuments = [
+    '/',
+    '/:directory(colleges|courses|exams)',
+    '/:directory(colleges|courses|exams)/:slug([a-z0-9-]+)',
+    '/colleges/:slug([a-z0-9-]+)/:tab(admissions|courses|cutoff|facilities|fees|gallery|placements|scholarships)',
+    '/exams/:slug([a-z0-9-]+)/:section([a-z0-9-]+)',
+];
+const filters = [
+    'q', 'page', 'sort', 'state', 'city', 'course', 'category', 'exam', 'ownership', 'approval',
+    'accreditation', 'ranking', 'feeMax', 'mode', 'rating', 'hostel', 'placement', 'duration', 'level', 'year',
+];
+const excludeFromDocumentCache = [
+    ...['rsc', 'next-action', 'next-router-prefetch', 'next-router-state-tree', 'authorization']
+        .map((key) => ({ type: 'header' as const, key })),
+    ...filters.map((key) => ({ type: 'query' as const, key })),
+    { type: 'header' as const, key: 'cookie', value: '.*(?:authjs\\.session-token|__prerender_bypass).*' },
+];
+
 const nextConfig: NextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
@@ -70,6 +91,19 @@ const nextConfig: NextConfig = {
         deviceSizes: [360, 390, 430, 640, 768, 1024, 1280, 1440, 1536, 1920],
     },
     typedRoutes: false,
+    async rewrites() {
+        return {
+            beforeFiles: [{
+                source: '/api/auth/session',
+                // Match both secure and split Auth.js session cookies. A
+                // signed-in request must always reach the real session handler.
+                missing: [{ type: 'header', key: 'cookie', value: '.*authjs\\.session-token.*' }],
+                destination: '/guest-session.json',
+            }],
+            afterFiles: [],
+            fallback: [],
+        };
+    },
     async redirects() {
         return [
             // Resolve old bookmarks at the routing layer without a page render.
@@ -88,6 +122,15 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             { source: '/(.*)', headers: securityHeaders },
+            ...publicDocuments.map((source) => ({
+                source,
+                missing: excludeFromDocumentCache,
+                headers: [{ key: 'Vercel-CDN-Cache-Control', value: 'public, max-age=120' }],
+            })),
+            {
+                source: '/api/auth/session',
+                headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
+            },
             ...['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png', '/brand/og-default.png']
                 .map((source) => ({
                     source,
