@@ -317,11 +317,12 @@ Three files, all explicit Route Handlers:
 
 The Next.js `sitemap.ts` metadata convention with `generateSitemaps()` was replaced because it emits the child sitemaps but no index document, leaving `/sitemap.xml` unserved even though `robots.txt` advertises it. Hand-written handlers give a real index plus one `<urlset>` per shard, and child URLs are **named** (`/sitemaps/static.xml`, `/sitemaps/colleges.xml`, `/sitemaps/pages.xml`, …) rather than numeric.
 
-Every sitemap response carries `SITEMAP_HEADERS`:
+Healthy sitemap responses use `SITEMAP_HEADERS`. A database failure on a dynamic shard overrides the cache policy with `no-store`.
 
 ```
 Content-Type: application/xml; charset=utf-8
-Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=86400
+Cache-Control: public, max-age=0, s-maxage=43200, stale-while-revalidate=3600
+Vercel-Cache-Tag: as-public-sitemaps
 X-Content-Type-Options: nosniff
 ```
 

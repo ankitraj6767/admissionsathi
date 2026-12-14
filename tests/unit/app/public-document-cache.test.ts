@@ -13,14 +13,33 @@ async function route(path: string, headers = {}, cookies = {}) {
 }
 
 const cdn = 'Vercel-CDN-Cache-Control';
-it('only permits a short shared TTL for public documents', async () => {
-    for (const path of ['/', '/colleges', '/courses/bca', '/exams/ailet/dates', '/colleges/example/fees']) {
+it('sets route-specific CDN lifetimes and publication tags for public documents', async () => {
+    for (const [path, seconds, tag] of [
+        ['/', 3600, 'homepage'],
+        ['/colleges', 21600, 'colleges'],
+        ['/colleges?course=llb', 21600, 'colleges'],
+        ['/colleges/course/llb', 43200, 'courses'],
+        ['/colleges/city/mumbai', 43200, 'geo'],
+        ['/courses/bca', 43200, 'courses'],
+        ['/courses/b-tech/fees', 43200, 'courses'],
+        ['/exams/ailet/dates', 10800, 'exams'],
+        ['/colleges/example/fees', 43200, 'colleges'],
+        ['/colleges/example/reviews', 3600, 'reviews'],
+        ['/articles', 7200, 'articles'],
+        ['/news', 900, 'news'],
+        ['/book-counselling', 3600, 'counsellors'],
+    ] as const) {
         const response = await route(path);
-        expect(response.headers.get(cdn), path).toBe('public, max-age=120');
+        expect(response.headers.get(cdn), path).toBe('public, max-age=' + seconds);
+        expect(response.headers.get('Vercel-Cache-Tag')?.split(',')).toContain('as-public-' + tag);
         expect(response.headers.get('cache-control')).toBeNull();
     }
+});
+
+it('bypasses personal, live, search and framework requests', async () => {
     for (const path of ['/admin', '/dashboard', '/account', '/login', '/api/auth/session', '/api/analytics/collect',
-        '/search', '/colleges?q=delhi', '/exams?page=2', '/courses?level=ug', '/colleges/example/reviews']) {
+        '/search', '/colleges?q=delhi', '/exams?page=2', '/courses?sort=name', '/book-counselling?counsellor=a',
+        '/articles?_rsc=abc']) {
         expect((await route(path)).headers.has(cdn), path).toBe(false);
     }
     for (const name of ['authorization', 'next-action', 'rsc', 'next-router-prefetch', 'next-router-state-tree']) {

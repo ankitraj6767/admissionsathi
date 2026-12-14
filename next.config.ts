@@ -41,22 +41,50 @@ const securityHeaders = [
 // Only public documents whose server output is independent of the viewer.
 // Never match dashboard, admin, search, account, actions or private APIs.
 // Keep browser no-store and Next's Vary headers. Only Vercel gets a TTL.
-const publicDocuments = [
-    '/',
-    '/:directory(colleges|courses|exams)',
-    '/:directory(colleges|courses|exams)/:slug([a-z0-9-]+)',
-    '/colleges/:slug([a-z0-9-]+)/:tab(admissions|courses|cutoff|facilities|fees|gallery|placements|scholarships)',
-    '/exams/:slug([a-z0-9-]+)/:section([a-z0-9-]+)',
-];
-// Vercel accepts at most 16 conditions per rule. Skip free-text searches,
-// pagination, sorting and common filters. Other public facets are keyed by
-// their full query string, just like the document URL.
-const filters = ['q', 'page', 'sort', 'state', 'city', 'course', 'category', 'exam', 'level'];
+// Match only published, viewer-independent routes. The CDN keys each
+// query string separately. Searches, pagination, sorted lists and live
+// counsellor calendars still go to the origin.
 const excludeFromDocumentCache = [
-    ...['rsc', 'next-action', 'next-router-prefetch', 'next-router-state-tree', 'authorization']
-        .map((key) => ({ type: 'header' as const, key })),
-    ...filters.map((key) => ({ type: 'query' as const, key })),
+    ...['rsc', 'next-action', 'next-router-prefetch', 'next-router-segment-prefetch',
+        'next-router-state-tree', 'authorization'].map((key) => ({ type: 'header' as const, key })),
+    ...['q', 'page', 'sort', 'counsellor', '_rsc'].map((key) => ({ type: 'query' as const, key })),
     { type: 'header' as const, key: 'cookie', value: '.*(?:authjs\\.session-token|__prerender_bypass).*' },
+];
+
+function publicDocument(source: string, seconds: number, tags: string[]) {
+    return {
+        source,
+        missing: excludeFromDocumentCache,
+        headers: [
+            { key: 'Vercel-CDN-Cache-Control', value: 'public, max-age=' + seconds },
+            { key: 'Vercel-Cache-Tag', value: ['settings', 'navigation', 'geo', ...tags]
+                .map((tag) => 'as-public-' + tag).join(',') },
+        ],
+    };
+}
+
+const hour = 3600;
+const catalog = ['colleges', 'courses', 'exams', 'course-categories', 'reviews', 'articles'];
+const publicDocuments = [
+    publicDocument('/', hour, [...catalog, 'homepage', 'news', 'predictors', 'scholarships', 'counsellors', 'faqs']),
+    publicDocument('/:directory(colleges|courses)', 6 * hour, catalog),
+    publicDocument('/:directory(colleges|courses)/:slug([a-z0-9-]+)', 12 * hour, catalog),
+    publicDocument('/colleges/:group(state|city|exam|course)/:name([a-z0-9-]+)', 12 * hour, catalog),
+    publicDocument('/colleges/:slug([a-z0-9-]+)/:tab(admissions|courses|cutoff|facilities|fees|gallery|placements|scholarships)',
+        12 * hour, [...catalog, 'predictors', 'scholarships']),
+    publicDocument('/colleges/:slug([a-z0-9-]+)/reviews', hour, catalog),
+    publicDocument('/courses/:group(category|level)/:name([a-z0-9-]+)', 12 * hour, catalog),
+    publicDocument('/courses/:slug([a-z0-9-]+)/:tab(admission|career|fees|specializations|syllabus)', 12 * hour, catalog),
+    publicDocument('/exams', hour, catalog),
+    publicDocument('/exams/:slug([a-z0-9-]+)', 3 * hour, [...catalog, 'resources', 'news']),
+    publicDocument('/exams/:slug([a-z0-9-]+)/:section([a-z0-9-]+)', 3 * hour, [...catalog, 'resources', 'news']),
+    publicDocument('/articles', 2 * hour, ['articles']),
+    publicDocument('/articles/:slug([a-z0-9-]+)', 6 * hour, ['articles']),
+    publicDocument('/news', 900, ['news']),
+    publicDocument('/news/:slug([a-z0-9-]+)', 900, ['news']),
+    publicDocument('/book-counselling', hour, ['counsellors', 'courses']),
+    publicDocument('/:page(counselling|career-counselling|college-counselling|course-counselling|counsellors)',
+        hour, ['counsellors', 'courses', 'colleges', 'faqs']),
 ];
 
 const nextConfig: NextConfig = {
@@ -122,11 +150,7 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             { source: '/(.*)', headers: securityHeaders },
-            ...publicDocuments.map((source) => ({
-                source,
-                missing: excludeFromDocumentCache,
-                headers: [{ key: 'Vercel-CDN-Cache-Control', value: 'public, max-age=120' }],
-            })),
+            ...publicDocuments,
             {
                 source: '/api/auth/session',
                 headers: [{ key: 'Cache-Control', value: 'private, no-store' }],

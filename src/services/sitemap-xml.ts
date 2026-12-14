@@ -83,6 +83,7 @@ export function renderUrlSet(entries: SitemapEntry[]): string {
 /** Shared response headers. Sitemaps are public and safe to cache at the edge. */
 export const SITEMAP_HEADERS = {
     'Content-Type': 'application/xml; charset=utf-8',
-    'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+    'Cache-Control': 'public, max-age=0, s-maxage=43200, stale-while-revalidate=3600',
+    'Vercel-Cache-Tag': 'as-public-sitemaps',
     'X-Content-Type-Options': 'nosniff',
 } as const;

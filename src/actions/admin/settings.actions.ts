@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath, updateTag } from 'next/cache';
+import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { saveSettings } from '@/services/settings.service';
 import {
@@ -54,8 +54,7 @@ export async function updateSettingsAction(input: unknown): Promise<ActionResult
         // Admin saves require read-after-write freshness. `revalidateTag(...,
         // 'max')` is stale-while-revalidate and can serve the old settings on
         // the first public request, so use the Server Action-only immediate API.
-        updateTag(CACHE_TAGS.settings);
-        updateTag(CACHE_TAGS.homepage);
+        invalidateTags([CACHE_TAGS.settings, CACHE_TAGS.homepage]);
         revalidatePath('/', 'layout');
         revalidatePath('/manifest.webmanifest');
         revalidatePath('/admin/settings');

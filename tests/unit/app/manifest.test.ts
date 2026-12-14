@@ -26,7 +26,8 @@ describe('dynamic web manifest', () => {
     it('uses the saved branding values and icons', async () => {
         const response = await GET(request());
         expect(response.headers.get('content-type')).toContain('application/manifest+json');
-        expect(response.headers.get('cache-control')).toContain('s-maxage=300');
+        expect(response.headers.get('cache-control')).toContain('s-maxage=21600');
+        expect(response.headers.get('vercel-cache-tag')).toBe('as-public-settings');
         const result = await response.json();
 
         expect(result).toMatchObject({

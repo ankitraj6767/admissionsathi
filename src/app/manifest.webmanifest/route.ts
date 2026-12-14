@@ -21,9 +21,9 @@ export async function GET(request: Request): Promise<Response> {
         const query = new URL(request.url).search;
         const cacheControl = query === `?v=${manifestVersion(manifest)}`
             ? 'public, max-age=3600, s-maxage=86400'
-            : query ? 'no-store' : 'public, max-age=60, s-maxage=300';
+            : query ? 'no-store' : 'public, max-age=60, s-maxage=21600';
         return Response.json(manifest, {
-            headers: { ...headers, 'Cache-Control': cacheControl },
+            headers: { ...headers, 'Cache-Control': cacheControl, 'Vercel-Cache-Tag': 'as-public-settings' },
         });
     } catch (error) {
         if (!(error instanceof UncacheableRead)) throw error;
