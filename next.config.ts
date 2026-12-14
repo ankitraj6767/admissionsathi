@@ -48,10 +48,10 @@ const publicDocuments = [
     '/colleges/:slug([a-z0-9-]+)/:tab(admissions|courses|cutoff|facilities|fees|gallery|placements|scholarships)',
     '/exams/:slug([a-z0-9-]+)/:section([a-z0-9-]+)',
 ];
-const filters = [
-    'q', 'page', 'sort', 'state', 'city', 'course', 'category', 'exam', 'ownership', 'approval',
-    'accreditation', 'ranking', 'feeMax', 'mode', 'rating', 'hostel', 'placement', 'duration', 'level', 'year',
-];
+// Vercel accepts at most 16 conditions per rule. Skip free-text searches,
+// pagination, sorting and common filters. Other public facets are keyed by
+// their full query string, just like the document URL.
+const filters = ['q', 'page', 'sort', 'state', 'city', 'course', 'category', 'exam', 'level'];
 const excludeFromDocumentCache = [
     ...['rsc', 'next-action', 'next-router-prefetch', 'next-router-state-tree', 'authorization']
         .map((key) => ({ type: 'header' as const, key })),

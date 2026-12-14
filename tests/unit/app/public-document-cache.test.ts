@@ -40,3 +40,9 @@ it('keeps sessions private and routes only guests to the static null response', 
         expect(session.headers.get('cache-control')).toContain('no-store');
     }
 });
+
+it('keeps route conditions within the Vercel deployment limit', async () => {
+    for (const rule of await nextConfig.headers!()) {
+        expect((rule.missing?.length ?? 0) + (rule.has?.length ?? 0), rule.source).toBeLessThanOrEqual(16);
+    }
+});
