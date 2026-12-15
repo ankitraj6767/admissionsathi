@@ -1,0 +1,32 @@
+import 'server-only';
+import { connectToDatabase } from '@/db/connect';
+import { College } from '@/db/models/college.model';
+import { Course, CourseCategory } from '@/db/models/course.model';
+import { Exam } from '@/db/models/exam.model';
+import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
+import { Article, Resource } from '@/db/models/content.model';
+import { State, City } from '@/db/models/geo.model';
+
+// Sitemaps omit noIndex records. Those pages still have to work by URL.
+// Query the published set directly, without a listing limit or outage fallback.
+const models = { college: College, course: Course, category: CourseCategory, resource: Resource, exam: Exam, article: Article, state: State, city: City };
+
+export async function publishedParams(kind: keyof typeof models, resourceType?: string) {
+    if (!process.env.MONGODB_URI && !process.env.VERCEL) return [];
+    await connectToDatabase();
+    const status = kind === 'state' || kind === 'city' || kind === 'category' ? 'active' : 'published';
+    const rows = await models[kind].collection.find<{ slug: string; slugHistory?: { slug: string }[] }>(
+        {
+            status,
+            isDeleted: { $ne: true },
+            ...(kind === 'resource' && { $nor: [{ ...CAT_2026_SAMPLE_PAPER }] }),
+            ...(resourceType && { type: resourceType }),
+        },
+        { projection: { slug: 1, ...(kind === 'college' && { 'slugHistory.slug': 1 }) } },
+    ).toArray();
+    const slugs = new Set(rows.map(row => row.slug));
+    for (const row of rows) {
+        for (const old of row.slugHistory ?? []) slugs.add(old.slug);
+    }
+    return Array.from(slugs, slug => ({ slug }));
+}

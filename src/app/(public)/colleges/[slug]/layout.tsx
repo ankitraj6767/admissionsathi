@@ -125,3 +125,9 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
         </>
     );
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return publishedParams('college');
+}

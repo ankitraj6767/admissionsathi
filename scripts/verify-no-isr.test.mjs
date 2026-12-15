@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { findIsrRoutes } from './verify-no-isr.mjs';
+import { findIsrRoutes, verifyStaticCatalog } from './verify-no-isr.mjs';
 
 test('immutable static output and fully request-time routes need no durable ISR writes', () => {
     assert.deepEqual(findIsrRoutes({
@@ -32,4 +32,10 @@ test('unexpected manifest structure fails closed', () => {
     for (const invalid of [null, { version: 5 }, { version: 4, routes: [], dynamicRoutes: {} }]) {
         assert.throws(() => findIsrRoutes(invalid), /Unrecognized Next\.js prerender manifest/);
     }
+});
+
+test('production must include actual catalog pages, even if the ISR policy passes', () => {
+    const empty = { version: 4, routes: {}, dynamicRoutes: {} };
+    assert.deepEqual(findIsrRoutes(empty), []);
+    assert.throws(() => verifyStaticCatalog(empty), /Missing prebuilt public routes/);
 });

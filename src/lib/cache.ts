@@ -124,6 +124,20 @@ export function cached<TArgs extends unknown[], TResult>(
         .update('\0')
         .update(process.env.MONGODB_DB_NAME ?? '')
         .digest('hex');
+    // A timed unstable_cache read would opt every static parent into ISR.
+    // Share successful reads only within this build worker, never across builds.
+    if (process.env.NEXT_PHASE === 'phase-production-build' && process.env.MONGODB_URI) {
+        const builds = new Map<string, Promise<TResult>>();
+        return (...args: TArgs): Promise<TResult> => {
+            const key = JSON.stringify(args);
+            let result = builds.get(key);
+            if (!result) {
+                result = withHealthyReads(() => fn(...args));
+                builds.set(key, result);
+            }
+            return result;
+        };
+    }
     const pending = new Map<string, Promise<TResult>>();
     const load = unstable_cache(async (...args: TArgs): Promise<TResult> => {
         const key = JSON.stringify(args);

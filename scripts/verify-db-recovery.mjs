@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:net';
@@ -34,11 +34,19 @@ const origin = `http://localhost:${port}`;
   fs.mkdirSync(new URL('../.playwright', import.meta.url), { recursive: true });
   const logPath = new URL('../.playwright/db-recovery-server.log', import.meta.url);
   const log = fs.openSync(logPath, 'w', 0o600);
-  const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], {
-    cwd: root,
-    env: { ...process.env, MONGODB_URI: mongoUri, MONGODB_DB_NAME: 'recovery-verification',
+  const env = { ...process.env, MONGODB_URI: mongoUri, MONGODB_DB_NAME: 'recovery-verification',
       AUTH_SECRET: 'isolated-recovery-verification-secret', AUTH_URL: origin,
-      NEXT_PUBLIC_SITE_URL: origin, NODE_ENV: 'production' },
+      NEXT_PUBLIC_SITE_URL: origin, NODE_ENV: 'production' };
+  // Build with the same fixture used by the live server. Static paths are
+  // fixed at deployment, so inserting the fixture after a build is too late.
+  try {
+    execFileSync('npm', ['run', 'build'], { cwd: root, env, stdio: 'inherit' });
+  } catch (error) {
+    await mongo.stop();
+    throw error;
+  }
+  const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', String(port)], {
+    cwd: root, env,
     stdio: ['ignore', log, log],
   });
   const read = async (pathname) => {
@@ -52,7 +60,7 @@ const origin = `http://localhost:${port}`;
       catch { await new Promise(resolve => setTimeout(resolve, 250)); }
     }
     assert(healthy?.body.includes('Recovery Probe University'), 'Isolated fixture must render');
-    console.log('PASS healthy MongoDB → repository → server cache → rendered college card');
+    console.log('PASS healthy MongoDB → repository → static page → rendered college card');
 
     await mongo.stop({ doCleanup: false, force: false });
     const warmDuringOutage = await read('/colleges');
@@ -65,8 +73,9 @@ const origin = `http://localhost:${port}`;
     console.log('PASS cold outage returns graceful fallback without crashing');
 
     const detailDuringOutage = await read('/colleges/recovery-probe-university');
-    assert.notEqual(detailDuringOutage.status, 404, 'An unavailable database must not create a false 404');
-    console.log('PASS unavailable detail lookup is not reported as a nonexistent college');
+    assert.equal(detailDuringOutage.status, 200);
+    assert(detailDuringOutage.body.includes('Recovery Probe University'));
+    console.log('PASS prebuilt detail page still works during a database outage');
 
     await mongo.start(true);
     await new Promise(resolve => setTimeout(resolve, 1100));

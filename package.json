@@ -28,7 +28,7 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "analyze": "ANALYZE=true next build",
-    "test:recovery": "npm run build && node scripts/verify-db-recovery.mjs"
+    "test:recovery": "node scripts/verify-db-recovery.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "^2.0.74",

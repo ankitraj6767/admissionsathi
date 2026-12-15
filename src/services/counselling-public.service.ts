@@ -1,4 +1,5 @@
 import 'server-only';
+import { pooledAvailability, pooledSlots } from '@/lib/pooled-slots';
 import { cache } from 'react';
 import type { CounsellorDoc } from '@/db/models/counselling.model';
 import { toPlain } from '@/db/repositories/base.repository';
@@ -28,10 +29,6 @@ export interface SlotOption {
 
 type Availability = Pick<NonNullable<CounsellorDoc['availability']>[number], 'weekday' | 'startTime' | 'isActive'>;
 
-const pooledAvailability = [1, 2, 3, 4, 5, 6].flatMap((weekday) =>
-    ['10:00', '11:30', '15:00', '16:30', '18:00'].map((startTime) => ({ weekday, startTime, isActive: true })),
-);
-
 let slotTime: Intl.DateTimeFormat | undefined;
 let slotDay: Intl.DateTimeFormat | undefined;
 
@@ -56,26 +53,15 @@ function formatSlots(start: Date, days: number, availability: Availability[], ta
     return slots;
 }
 
-// The pooled timetable is derived entirely from code and tomorrow's date. Keep
-// one computed result per warm instance and rebuild it at the day boundary.
-const noBookings = new Set<number>();
-let pooledSlots: { start: number; days: number; slots: SlotOption[] } | undefined;
-
 export async function getAvailableSlots(
     counsellor: Pick<CounsellorDoc, '_id' | 'availability'> | null,
     days = 7,
 ): Promise<SlotOption[]> {
     if (days < 1) return [];
+    if (!counsellor) return pooledSlots(days);
     const start = new Date();
     start.setHours(0, 0, 0, 0);
     start.setDate(start.getDate() + 1);
-
-    if (!counsellor) {
-        if (pooledSlots?.start !== start.getTime() || pooledSlots.days !== days) {
-            pooledSlots = { start: start.getTime(), days, slots: formatSlots(start, days, pooledAvailability, noBookings) };
-        }
-        return pooledSlots.slots;
-    }
 
     const end = new Date(start);
     end.setDate(end.getDate() + days);

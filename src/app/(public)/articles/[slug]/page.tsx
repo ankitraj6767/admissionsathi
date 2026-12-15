@@ -171,3 +171,9 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
         </>
     );
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return publishedParams('article');
+}

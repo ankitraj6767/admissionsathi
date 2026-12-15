@@ -55,8 +55,6 @@ export async function updateSettingsAction(input: unknown): Promise<ActionResult
         // 'max')` is stale-while-revalidate and can serve the old settings on
         // the first public request, so use the Server Action-only immediate API.
         invalidateTags([CACHE_TAGS.settings, CACHE_TAGS.homepage]);
-        revalidatePath('/', 'layout');
-        revalidatePath('/manifest.webmanifest');
         revalidatePath('/admin/settings');
 
         return succeed({ updated: result.updated }, `${result.updated} setting(s) saved.`);
@@ -86,7 +84,6 @@ const navItemSchema = z.object({
 
 function refreshNavigation() {
     invalidateTags([CACHE_TAGS.navigation]);
-    revalidatePath('/', 'layout');
     revalidatePath('/admin/navigation');
 }
 

@@ -14,3 +14,9 @@ export default async function EbooksDetailPage({ params }: { params: Promise<{ s
   const { slug } = await params;
   return <ResourceDetail slug={slug} basePath="/ebooks" />;
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return publishedParams('resource', 'ebook');
+}

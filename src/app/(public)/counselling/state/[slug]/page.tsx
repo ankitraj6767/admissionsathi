@@ -241,3 +241,9 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
         </>
     );
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return publishedParams('state');
+}

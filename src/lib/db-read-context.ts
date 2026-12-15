@@ -10,6 +10,9 @@ const reads = new AsyncLocalStorage<ReadState>();
 
 /** A handled database failure is still a failure for the persistent data cache. */
 export function markReadFailure(): void {
+    if (process.env.NEXT_PHASE === 'phase-production-build' && process.env.MONGODB_URI) {
+        throw new Error('Refusing to publish static content after a database read failed.');
+    }
     let state = reads.getStore();
     while (state) {
         state.failed = true;

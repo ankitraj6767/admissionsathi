@@ -1,9 +1,8 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
-import { BookingForm } from '@/components/counselling/booking-form';
+import { PublicBookingForm } from '@/components/counselling/booking-form';
 import { IconTile } from '@/components/ui/primitives';
-import { getAvailableSlots } from '@/services/counselling-public.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
 import { getLeadFormOptions } from '@/services/course-options.service';
@@ -30,9 +29,8 @@ export async function CounsellingLanding({
     benefits,
     agenda,
 }: CounsellingLandingProps) {
-    const [settings, slots, { courses, states }] = await Promise.all([
+    const [settings, { courses, states }] = await Promise.all([
         getLayoutSettings(),
-        getAvailableSlots(null, 7),
         getLeadFormOptions(),
     ]);
 
@@ -101,8 +99,7 @@ export async function CounsellingLanding({
                     </div>
 
                     <div id="book">
-                        <BookingForm
-                            slots={slots}
+                        <PublicBookingForm
                             courses={courses}
                             states={states}
                             consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}

@@ -9,6 +9,8 @@ import { toPlain } from '@/db/repositories/base.repository';
 import { formatDate } from '@/lib/utils';
 import { RATING_FIELDS } from '@/schemas/review.schema';
 
+export const dynamic = 'force-dynamic';
+
 export default async function CollegeReviewsPage({
     params,
     searchParams,

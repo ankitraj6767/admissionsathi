@@ -1,3 +1,4 @@
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
@@ -6,6 +7,8 @@ import { getLayoutSettings } from '@/services/public-layout.service';
 import { siteMetadata } from '@/lib/site-metadata';
 
 export async function generateMetadata() {
+    // Offline builds must never freeze the empty database fallback.
+    if (!process.env.MONGODB_URI) await connection();
     return siteMetadata(await getLayoutSettings());
 }
 

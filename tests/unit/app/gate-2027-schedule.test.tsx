@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import ExamDetailPage from '@/app/(public)/exams/[slug]/page';
 import ExamSectionPage from '@/app/(public)/exams/[slug]/[section]/page';
-import ExamsPage from '@/app/(public)/exams/(index)/page';
+import ExamsPage from '@/app/(public)/filtered/exams/page';
 import ExamsByCategoryPage from '@/app/(public)/exams/category/[slug]/page';
 import { getExamDetail, searchExams } from '@/services/exam.service';
 

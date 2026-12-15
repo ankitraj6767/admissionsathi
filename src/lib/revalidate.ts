@@ -3,11 +3,6 @@ import { revalidatePath, updateTag } from 'next/cache';
 import { after } from 'next/server';
 import { logger } from './logger';
 
-const sitemapInputs = new Set([
-    'colleges', 'courses', 'course-categories', 'exams', 'predictors', 'articles',
-    'news', 'resources', 'scholarships', 'loan-providers', 'counsellors', 'geo', 'pages',
-]);
-
 export function invalidateTag(tag: string): void {
     invalidateTags([tag]);
 }
@@ -23,7 +18,6 @@ export function invalidateTags(tags: string[]): void {
     if (process.env.VERCEL !== '1') return;
     const content = unique.filter((tag) => tag !== 'admin-counts' && tag !== 'link-health');
     if (content.length === 0) return;
-    if (content.some((tag) => sitemapInputs.has(tag))) content.push('sitemaps');
     after(async () => {
         try {
             const { dangerouslyDeleteByTag } = await import('@vercel/functions');

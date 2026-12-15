@@ -17,13 +17,13 @@ afterEach(() => {
     vi.clearAllMocks();
 });
 
-it('expires data before evicting only related public documents and sitemaps', async () => {
+it('expires data before evicting only related public documents', async () => {
     vi.stubEnv('VERCEL', '1');
     invalidateTags(['courses', 'courses', 'admin-counts']);
     expect(mocks.update.mock.calls).toEqual([['courses'], ['admin-counts']]);
     expect(mocks.purge).not.toHaveBeenCalled();
     await mocks.after.mock.calls[0][0]();
-    expect(mocks.purge).toHaveBeenCalledWith(['as-public-courses', 'as-public-sitemaps']);
+    expect(mocks.purge).toHaveBeenCalledWith(['as-public-courses']);
 });
 
 it('skips CDN work locally and for admin-only updates', () => {

@@ -23,7 +23,6 @@ import type { ActionResult } from '@/types/common';
 
 function refreshHomepage() {
     invalidateTag(CACHE_TAGS.homepage);
-    revalidatePath('/');
     revalidatePath('/admin/homepage');
 }
 

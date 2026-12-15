@@ -51,3 +51,11 @@ describe('public counselling availability', () => {
         expect(bookedSlotsInRange).not.toHaveBeenCalled();
     });
 });
+
+it('rolls the pooled timetable at India midnight regardless of the host time zone', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-14T18:29:59Z'));
+    expect((await getAvailableSlots(null))[0].iso).toBe('2026-12-15T04:30:00.000Z');
+    vi.setSystemTime(new Date('2026-12-14T18:30:00Z'));
+    expect((await getAvailableSlots(null))[0].iso).toBe('2026-12-16T04:30:00.000Z');
+});

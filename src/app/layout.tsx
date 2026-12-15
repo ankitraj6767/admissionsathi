@@ -5,9 +5,6 @@ import { siteConfig } from '@/config/site';
 import { AnalyticsProvider } from '@/components/analytics/analytics-provider';
 import { siteMetadata } from '@/lib/site-metadata';
 
-// No durable route ISR: render pages on demand, keeping the explicit data cache.
-export const revalidate = 0;
-
 const inter = localFont({
     src: './fonts/inter-latin.woff2',
     display: 'swap',

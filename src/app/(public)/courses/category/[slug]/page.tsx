@@ -134,3 +134,9 @@ export default async function CourseCategoryPage({
         </>
     );
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return publishedParams('category');
+}

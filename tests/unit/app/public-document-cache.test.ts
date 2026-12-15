@@ -65,3 +65,16 @@ it('keeps route conditions within the Vercel deployment limit', async () => {
         expect((rule.missing?.length ?? 0) + (rule.has?.length ?? 0), rule.source).toBeLessThanOrEqual(16);
     }
 });
+
+it('routes only live filters and named availability away from static files', async () => {
+    for (const path of ['/colleges', '/colleges?utm_source=test', '/colleges/course/llb',
+        '/book-counselling?college=example&type=college', '/articles', '/courses', '/exams']) {
+        expect((await route(path)).headers.has('x-middleware-rewrite'), path).toBe(false);
+    }
+    for (const path of ['/colleges?q=delhi', '/colleges?placement=1', '/colleges/course/llb?page=2',
+        '/colleges/state/bihar?sort=ranking', '/courses?level=ug', '/exams?year=2027',
+        '/articles?tag=test', '/book-counselling?counsellor=example']) {
+        const target = (await route(path)).headers.get('x-middleware-rewrite');
+        expect(target, path).toContain('/filtered' + path.split('?')[0]);
+    }
+});

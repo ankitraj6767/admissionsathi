@@ -1,8 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Overview from '@/app/(public)/exams/[slug]/page';
-import CollegeByExam, { generateMetadata as collegeExamMetadata } from '@/app/(public)/colleges/exam/[slug]/page';
-import Colleges from '@/app/(public)/colleges/(index)/page';
+import CollegeByExam, { generateMetadata as collegeExamMetadata } from '@/app/(public)/filtered/colleges/exam/[slug]/page';
+import Colleges from '@/app/(public)/filtered/colleges/page';
 import { buildCollegeFilter } from '@/db/repositories/college.repository';
 import { getExamBySlug } from '@/db/repositories/exam.repository';
 import { getExamDetail } from '@/services/exam.service';

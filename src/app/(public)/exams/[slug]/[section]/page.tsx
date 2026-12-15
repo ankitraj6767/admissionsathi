@@ -298,3 +298,9 @@ export default async function ExamSectionPage({
         </>
     );
 }
+
+export const dynamicParams = false;
+export function generateStaticParams({ params }: { params: { slug?: string } }) {
+    if (!params.slug) return [];
+    return EXAM_SECTION_SEGMENTS.map(section => ({ section }));
+}

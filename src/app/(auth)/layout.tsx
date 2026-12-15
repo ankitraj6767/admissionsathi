@@ -5,6 +5,8 @@ import { getSettings, readString } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
 import { siteMetadata } from '@/lib/site-metadata';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata() {
     return siteMetadata(await getSettings());
 }

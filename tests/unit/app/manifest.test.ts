@@ -20,11 +20,9 @@ import { GET } from '@/app/manifest.webmanifest/route';
 import { getSettings } from '@/services/settings.service';
 import { markReadFailure } from '@/lib/db-read-context';
 
-const request = (path = '/manifest.webmanifest') => new Request(new URL(path, 'https://example.com'));
-
-describe('dynamic web manifest', () => {
+describe('deployment web manifest', () => {
     it('uses the saved branding values and icons', async () => {
-        const response = await GET(request());
+        const response = await GET();
         expect(response.headers.get('content-type')).toContain('application/manifest+json');
         expect(response.headers.get('cache-control')).toContain('s-maxage=21600');
         expect(response.headers.get('vercel-cache-tag')).toBe('as-public-settings');
@@ -49,22 +47,12 @@ describe('dynamic web manifest', () => {
         });
     });
 
-    it('only extends caching for the exact current public document', async () => {
+    it('versions the static URL when public branding changes', async () => {
         const settings = await getSettings();
         const url = String(siteMetadata(settings).manifest);
         expect(url).toMatch(/^\/manifest\.webmanifest\?v=[a-f0-9]{24}$/);
-        const response = await GET(request(url));
-        expect(response.headers.get('cache-control')).toContain('s-maxage=86400');
-        expect(await response.json()).toEqual(await (await GET(request())).json());
         expect(siteMetadata({ ...settings, 'contact.phone': 'new number' }).manifest).toBe(url);
-        expect((await GET(request(url + '&other=1'))).headers.get('cache-control')).toBe('no-store');
-
-        const updated = { ...settings, 'site.name': 'New name' };
-        expect(siteMetadata(updated).manifest).not.toBe(url);
-        vi.mocked(getSettings).mockResolvedValueOnce(updated);
-        const stale = await GET(request(url));
-        expect(stale.headers.get('cache-control')).toBe('no-store');
-        expect(await stale.json()).toMatchObject({ short_name: 'New name' });
+        expect(siteMetadata({ ...settings, 'site.name': 'New name' }).manifest).not.toBe(url);
     });
 
     it('serves fallback branding without caching it during a failed read', async () => {
@@ -72,7 +60,7 @@ describe('dynamic web manifest', () => {
             markReadFailure();
             return {};
         });
-        const response = await GET(request());
+        const response = await GET();
         expect(response.status).toBe(200);
         expect(response.headers.get('cache-control')).toBe('no-store');
         expect(await response.json()).toMatchObject({ short_name: 'Admission Sathi' });

@@ -87,6 +87,15 @@ const publicDocuments = [
         hour, ['counsellors', 'courses', 'colleges', 'faqs']),
 ];
 
+// Keep default directories static, including visits with tracking parameters.
+// Any filter understood by the listings must go to the live renderer. Each
+// key is an independent match (OR), with the original URL and query retained.
+const collegeKeys = ['q', 'state', 'city', 'course', 'category', 'exam', 'ownership', 'approval',
+    'accreditation', 'ranking', 'feeMax', 'mode', 'rating', 'hostel', 'placement', 'sort', 'page'];
+function filtered(source: string, keys: string[], destination = '/filtered' + source) {
+    return keys.map(key => ({ source, has: [{ type: 'query' as const, key }], destination }));
+}
+
 const nextConfig: NextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
@@ -121,13 +130,21 @@ const nextConfig: NextConfig = {
     typedRoutes: false,
     async rewrites() {
         return {
-            beforeFiles: [{
-                source: '/api/auth/session',
-                // Match both secure and split Auth.js session cookies. A
-                // signed-in request must always reach the real session handler.
-                missing: [{ type: 'header', key: 'cookie', value: '.*authjs\\.session-token.*' }],
-                destination: '/guest-session.json',
-            }],
+            beforeFiles: [
+                {
+                    source: '/api/auth/session',
+                    // Match both secure and split Auth.js session cookies. A
+                    // signed-in request must always reach the real session handler.
+                    missing: [{ type: 'header', key: 'cookie', value: '.*authjs\\.session-token.*' }],
+                    destination: '/guest-session.json',
+                },
+                ...filtered('/colleges', collegeKeys),
+                ...filtered('/colleges/:group(course|exam|state|city)/:slug', collegeKeys, '/filtered/colleges/:group/:slug'),
+                ...filtered('/courses', ['q', 'category', 'level', 'mode', 'duration', 'exam', 'feeMax', 'sort', 'page']),
+                ...filtered('/exams', ['q', 'category', 'level', 'mode', 'year', 'sort', 'page']),
+                ...filtered('/book-counselling', ['counsellor']),
+                ...filtered('/articles', ['q', 'category', 'tag', 'page', 'sort']),
+            ],
             afterFiles: [],
             fallback: [],
         };

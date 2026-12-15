@@ -169,7 +169,6 @@ export async function datasetStateAction(input: unknown): Promise<ActionResult<{
 
         invalidateTags([CACHE_TAGS.predictors]);
         revalidatePath('/admin/cutoff-datasets');
-        revalidatePath('/predictors');
 
         return succeed({ datasetId: dataset.datasetId }, `Dataset ${data.action} complete.`);
     });

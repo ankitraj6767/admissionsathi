@@ -11,8 +11,12 @@ import { getSitemapShard } from '@/services/sitemap.service';
  * a crawler re-fetch only the section that changed. `/sitemap.xml` is the index
  * that links them.
  */
-// Explicit shared HTTP cache headers below; no durable Next.js route ISR.
-export const revalidate = 0;
+export const dynamic = 'force-static';
+export const dynamicParams = false;
+export function generateStaticParams() {
+    if (!process.env.MONGODB_URI) return [];
+    return SITEMAP_SHARDS.filter(id => id !== 'static').map(id => ({ shard: id + '.xml' }));
+}
 
 export async function GET(
     _request: Request,

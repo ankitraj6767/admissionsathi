@@ -8,46 +8,30 @@ attribute writes to individual routes.
 
 ## Current policy: no durable page ISR
 
-- The app layout uses `revalidate = 0` so HTML and RSC are rendered at request
-  time. Explicitly cached public data reads are a separate layer and remain
-  enabled with their existing TTLs, per-request deduplication, and invalidation.
-  Do not switch the root to `force-dynamic` just to disable route output caching.
-- Catalog, exam and content URLs no longer generate static parameters or schedule
-  route regeneration. Existing slugs, SEO metadata, not-found behavior and
-  editorial invalidation remain in place. No blanket shared cache is applied
-  to pages, logged-in state, API responses or personalized requests.
-- The sitemap index remains immutable build output. Its data-backed XML shards
-  render on demand with a 12-hour shared HTTP cache lifetime.
-  They no longer write durable ISR entries.
-- The production build runs `scripts/verify-no-isr.mjs`. It rejects expiring
-  or partial page output and any dynamic prerender fallback. Immutable build
-  output, such as the sitemap index and robots.txt, is still allowed.
-- Shared public navigation links do not speculatively fetch destinations on
-  viewport entry, hover, focus, or touch; activation still uses ordinary Next.js
-  navigation. Other links retain their own prefetch settings. Monitor Function invocations, active CPU and MongoDB latency after
-  switching from ISR to request-time rendering.
+The production build reads MongoDB and emits immutable HTML and RSC files for
+the homepage, default directories, published college and course profiles and tabs,
+exam sections, articles, resource details and public information pages. It also
+builds the manifest and sitemap shards. Dynamic parameters use a fixed allowlist
+and no on-demand fallback. Timed data caching is bypassed inside build workers.
+A failed database read or missing core catalog blocks a production release.
 
-Vercel's already-metered usage cannot be reset by a code deployment. To verify
-new writes, select **AdmissionSathi** in Vercel Usage and use an interval
-entirely after the verified production cutover. Earlier deployment traffic
-or other projects are outside this build's control.
+**Rebuild after publication, removal or correction.** A saved edit, including an
+unpublish, does not replace a deployed static file. Deploy a fresh build against
+the updated database. Do not promote an old preview built against a different
+database. Local offline builds without a database cannot enumerate catalog
+slugs. Use `npm run test:recovery` for a build with an isolated database.
 
-## Public CDN caching and CPU
+Directory filters, pagination and named counsellors use rewrites to live pages.
+When adding filters, update the rewrite keys and the routing tests together.
+The generic booking form reads referral fields in the browser and computes
+its seven-day timetable in India time. Named appointments, accounts, admin,
+search, moderation, news, analytics and submissions still use server functions.
+Their total CPU varies with traffic. No daily CPU limit is enforced.
 
-The allowlist in `next.config.ts` gives Vercel a separate HTML lifetime from
-15 minutes for news to 12 hours for catalog details. It leaves the browser
-policy unchanged. Session requests, Server Actions, RSC, searches, pagination,
-custom sorting and named counsellor availability are excluded from the rules.
-Public filters use distinct URLs. Each cold URL or region can still invoke a
-function. A cache lifetime cannot enforce a daily CPU ceiling.
-
-Publication actions expire the affected data and request eviction of related
-`as-public-*` CDN tags after the response. Direct database edits bypass those
-actions. On a failed purge, check `cdn.public_refresh_failed` in the logs.
-An old page or a temporary fallback delivered as successful HTML can persist
-until eviction or expiry. Check a repeat GET in the same region after more
-than two minutes for `x-vercel-cache: HIT` and an increasing `age`. Compare
-the project's production Active CPU and cache hits over full days after deployment.
+The production build runs `scripts/verify-no-isr.mjs`. It rejects expiring
+or partial output and on-demand prerender fallbacks. Review the immutable route
+count in deployment logs. Compare production Function invocations and Active CPU
+over a full day after the cutover. Historical usage remains in the billing window.
 
 ## Earlier mitigations
 

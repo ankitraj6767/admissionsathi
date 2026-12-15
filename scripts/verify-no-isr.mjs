@@ -25,6 +25,18 @@ export function findIsrRoutes(manifest) {
     return routes.sort();
 }
 
+export function verifyStaticCatalog(manifest) {
+    const required = ['/', '/colleges', '/courses', '/exams', '/articles', '/book-counselling',
+        '/manifest.webmanifest', '/sitemaps/colleges.xml', '/sitemaps/courses.xml', '/sitemaps/exams.xml'];
+    const sources = new Set(Object.values(manifest.routes).map(entry => entry.srcRoute));
+    const missing = required.filter(path => !Object.hasOwn(manifest.routes, path));
+    for (const pattern of ['/colleges/[slug]', '/colleges/[slug]/fees', '/colleges/course/[slug]',
+        '/courses/[slug]', '/courses/[slug]/admission', '/courses/[slug]/fees', '/exams/[slug]', '/exams/[slug]/[section]']) {
+        if (!sources.has(pattern)) missing.push(pattern);
+    }
+    if (missing.length) throw new Error('Missing prebuilt public routes: ' + missing.join(', '));
+}
+
 function isTable(value) {
     return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -38,6 +50,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
         for (const route of routes) console.error('  ' + route);
         process.exitCode = 1;
     } else {
+        if (process.env.VERCEL_ENV === 'production') verifyStaticCatalog(manifest);
+        console.log('Immutable routes:', Object.keys(manifest.routes).length);
         console.log('ISR build gate passed: no revalidating or on-demand prerendered routes.');
     }
 }

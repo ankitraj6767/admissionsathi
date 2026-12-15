@@ -1,8 +1,10 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { pooledSlots } from '@/lib/pooled-slots';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarCheck, CheckCircle2 } from 'lucide-react';
 import {
@@ -32,6 +34,37 @@ export interface BookingFormProps {
     courseSlug?: string;
 }
 
+const subscribe = (refresh: () => void) => {
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+};
+const readSlots = () => pooledSlots();
+const noBuildSlots = () => null;
+
+type PublicProps = Omit<BookingFormProps, 'slots'> & { slots?: SlotOption[] };
+
+/** The generic form can read its referral context without rendering a new page per college. */
+export function ReferredBookingForm(props: PublicProps) {
+    const query = useSearchParams();
+    const type = COUNSELLING_TYPES.find(item => item.value === query.get('type'))?.value ?? 'general';
+    return <PublicBookingForm
+        key={query.toString()}
+        {...props}
+        defaultType={type}
+        collegeSlug={query.get('college') ?? undefined}
+        courseSlug={query.get('course') ?? undefined}
+        examSlug={query.get('exam') ?? undefined}
+    />;
+}
+
+/** Only named counsellors need a live database calendar. */
+export function PublicBookingForm({ slots, ...props }: PublicProps) {
+    const pooled = useSyncExternalStore(subscribe, readSlots, noBuildSlots);
+    const options = slots ?? pooled;
+    if (!options) return <div role="status">Loading available times…</div>;
+    return <BookingForm {...props} slots={options} />;
+}
+
 /** Booking form with a slot picker; creates a real booking + CRM lead. */
 export function BookingForm({
     slots,
@@ -47,10 +80,7 @@ export function BookingForm({
 }: BookingFormProps) {
     const [success, setSuccess] = useState<BookingSuccess | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
-    const idempotencyKey = useMemo(
-        () => `bk_${Math.random().toString(36).slice(2, 12)}${Date.now().toString(36)}`,
-        [],
-    );
+    const [idempotencyKey] = useState(() => 'bk_' + crypto.randomUUID());
 
     const grouped = useMemo(() => {
         const map = new Map<string, SlotOption[]>();
@@ -61,7 +91,7 @@ export function BookingForm({
     const {
         register,
         handleSubmit,
-        watch,
+        control,
         setValue,
         setError,
         formState: { errors, isSubmitting },
@@ -85,7 +115,8 @@ export function BookingForm({
         },
     });
 
-    const selectedSlot = watch('scheduledAt');
+    const selectedSlot = useWatch({ control, name: 'scheduledAt' });
+    const selectedType = useWatch({ control, name: 'type' });
 
     const onSubmit = async (values: BookingFormValues) => {
         setServerError(null);
@@ -170,7 +201,7 @@ export function BookingForm({
                             key={type.value}
                             className={cn(
                                 'cursor-pointer rounded-[10px] border px-3 py-2.5 text-[12.5px] transition-colors',
-                                watch('type') === type.value
+                                selectedType === type.value
                                     ? 'border-orange bg-orange-50 text-orange-700'
                                     : 'border-line hover:border-navy-200',
                             )}

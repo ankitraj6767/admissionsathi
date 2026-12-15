@@ -84,6 +84,5 @@ export function renderUrlSet(entries: SitemapEntry[]): string {
 export const SITEMAP_HEADERS = {
     'Content-Type': 'application/xml; charset=utf-8',
     'Cache-Control': 'public, max-age=0, s-maxage=43200, stale-while-revalidate=3600',
-    'Vercel-Cache-Tag': 'as-public-sitemaps',
     'X-Content-Type-Options': 'nosniff',
 } as const;
