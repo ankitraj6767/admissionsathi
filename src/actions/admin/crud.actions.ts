@@ -117,7 +117,7 @@ export async function updateResourceAction(
         revalidatePath(`/admin/${resourceKey}/${id}`);
         // Static detail files belong to a deployment. Do not turn an edit into
         // an on-demand regeneration of one page in a frozen catalog.
-        if (resource.publicPath && !['colleges', 'courses', 'exams', 'articles', 'states', 'cities', 'course-categories'].includes(resourceKey)) {
+        if (resource.publicPath && ['news', 'counsellors'].includes(resourceKey)) {
             revalidatePath(resource.publicPath(previous));
         }
 

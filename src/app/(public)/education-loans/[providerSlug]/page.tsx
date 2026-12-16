@@ -249,3 +249,9 @@ export default async function LoanProviderPage({
         </>
     );
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return (await publishedParams('provider')).map(({ slug }) => ({ providerSlug: slug }));
+}

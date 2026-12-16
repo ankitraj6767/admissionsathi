@@ -1,28 +1,6 @@
-import type { Metadata } from 'next';
-import { ResourceListing } from '@/components/resources/resource-listing';
-import { buildMetadata } from '@/lib/seo/metadata';
+import Listing from '../filtered/mock-tests/page';
+export { metadata } from '../filtered/mock-tests/page';
 
-export const metadata: Metadata = buildMetadata({
-    title: 'Free Mock Tests — Full-Length Entrance Exam Practice',
-    description:
-        'Attempt full-length mock tests matching the latest exam pattern for engineering, medical, management and law entrance exams.',
-    path: '/mock-tests',
-});
-
-export default async function MockTestsPage({
-    searchParams,
-}: {
-    searchParams: Promise<{ q?: string; year?: string; page?: string }>;
-}) {
-    const params = await searchParams;
-    return (
-        <ResourceListing
-            type="mock_test"
-            basePath="/mock-tests"
-            eyebrow="Exam preparation"
-            title="Mock tests"
-            description="Timed, full-length tests that mirror the current exam pattern. Review every mistake in an error log."
-            searchParams={params}
-        />
-    );
+export default function Directory() {
+    return <Listing searchParams={Promise.resolve({})} />;
 }

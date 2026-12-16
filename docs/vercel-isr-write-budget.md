@@ -21,7 +21,14 @@ the updated database. Do not promote an old preview built against a different
 database. Local offline builds without a database cannot enumerate catalog
 slugs. Use `npm run test:recovery` for a build with an isolated database.
 
-Directory filters, pagination and named counsellors use rewrites to live pages.
+The build creates up to 600 directory views from published names, tags, facets
+and common combinations used in public links. The generated routing table is
+local to the build. Use `npm run build` so the table and HTML are built together.
+Unknown searches, additional filters, overflow and named counsellors use live
+routes. The build also includes standalone pages, loan providers, predictor
+forms, scholarship details, course levels, exam categories and resource indexes.
+Redeploy when those change, including after changing predictor dropdown options.
+Predictor calculations, review moderation and booking availability stay live.
 When adding filters, update the rewrite keys and the routing tests together.
 The generic booking form reads referral fields in the browser and computes
 its seven-day timetable in India time. Named appointments, accounts, admin,

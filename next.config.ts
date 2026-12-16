@@ -1,3 +1,5 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { directoryKeys, viewRules } from './src/config/directory-views';
 import type { NextConfig } from 'next';
 
 const isProd = process.env.NODE_ENV === 'production';
@@ -96,6 +98,9 @@ function filtered(source: string, keys: string[], destination = '/filtered' + so
     return keys.map(key => ({ source, has: [{ type: 'query' as const, key }], destination }));
 }
 
+const examKeys = ['q', 'category', 'level', 'mode', 'year', 'sort', 'page'];
+const scholarshipKeys = ['q', 'provider', 'level', 'category', 'course', 'benefit', 'sort', 'page'];
+
 const nextConfig: NextConfig = {
     reactStrictMode: true,
     poweredByHeader: false,
@@ -138,12 +143,22 @@ const nextConfig: NextConfig = {
                     missing: [{ type: 'header', key: 'cookie', value: '.*authjs\\.session-token.*' }],
                     destination: '/guest-session.json',
                 },
-                ...filtered('/colleges', collegeKeys),
+                // Route unsupported keys first so the snapshot conditions stay below Vercel's limit.
+                ...filtered('/colleges', collegeKeys.filter(key => !directoryKeys.colleges.includes(key))),
+                ...viewRules(isProd && existsSync('.directory-views.json')
+                    ? JSON.parse(readFileSync('.directory-views.json', 'utf8')) : []),
+                ...filtered('/colleges', directoryKeys.colleges),
                 ...filtered('/colleges/:group(course|exam|state|city)/:slug', collegeKeys, '/filtered/colleges/:group/:slug'),
-                ...filtered('/courses', ['q', 'category', 'level', 'mode', 'duration', 'exam', 'feeMax', 'sort', 'page']),
-                ...filtered('/exams', ['q', 'category', 'level', 'mode', 'year', 'sort', 'page']),
+                ...filtered('/courses', directoryKeys.courses),
+                ...filtered('/exams', examKeys),
+                ...filtered('/exams/category/:slug', examKeys),
+                ...filtered('/courses/level/:slug', directoryKeys.courses),
+                ...filtered('/scholarships', scholarshipKeys),
+                ...filtered('/scholarships/course/:slug', scholarshipKeys),
+                ...filtered('/:section(resources|mock-tests|previous-year-papers|guides|ebooks|webinars)',
+                    ['q', 'page', 'year', 'type'], '/filtered/:section'),
                 ...filtered('/book-counselling', ['counsellor']),
-                ...filtered('/articles', ['q', 'category', 'tag', 'page', 'sort']),
+                ...filtered('/articles', directoryKeys.articles),
             ],
             afterFiles: [],
             fallback: [],

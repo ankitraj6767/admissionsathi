@@ -27,10 +27,10 @@ export function findIsrRoutes(manifest) {
 
 export function verifyStaticCatalog(manifest) {
     const required = ['/', '/colleges', '/courses', '/exams', '/articles', '/book-counselling',
-        '/manifest.webmanifest', '/sitemaps/colleges.xml', '/sitemaps/courses.xml', '/sitemaps/exams.xml'];
+        '/resources', '/previous-year-papers', '/scholarships', '/manifest.webmanifest', '/sitemaps/colleges.xml', '/sitemaps/courses.xml', '/sitemaps/exams.xml'];
     const sources = new Set(Object.values(manifest.routes).map(entry => entry.srcRoute));
     const missing = required.filter(path => !Object.hasOwn(manifest.routes, path));
-    for (const pattern of ['/colleges/[slug]', '/colleges/[slug]/fees', '/colleges/course/[slug]',
+    for (const pattern of ['/directory-view/[id]', '/colleges/[slug]', '/colleges/[slug]/fees', '/colleges/course/[slug]',
         '/courses/[slug]', '/courses/[slug]/admission', '/courses/[slug]/fees', '/exams/[slug]', '/exams/[slug]/[section]']) {
         if (!sources.has(pattern)) missing.push(pattern);
     }
@@ -50,7 +50,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
         for (const route of routes) console.error('  ' + route);
         process.exitCode = 1;
     } else {
-        if (process.env.VERCEL_ENV === 'production') verifyStaticCatalog(manifest);
+        if (process.env.VERCEL_ENV === 'production') {
+            verifyStaticCatalog(manifest);
+            const views = JSON.parse(readFileSync('.directory-views.json', 'utf8'));
+            for (const id of views.keys()) {
+                if (!manifest.routes['/directory-view/' + id]) throw new Error('Missing directory view ' + id);
+            }
+            console.log('Prebuilt directory views:', views.length);
+        }
         console.log('Immutable routes:', Object.keys(manifest.routes).length);
         console.log('ISR build gate passed: no revalidating or on-demand prerendered routes.');
     }

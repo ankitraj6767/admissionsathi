@@ -546,7 +546,7 @@ Reads:
 - `src/lib/cache.ts` exposes `cached(fn, keyParts, { tags, revalidate })` around `unstable_cache`, plus the `CACHE_TAGS` catalogue (static tags such as `homepage`, `colleges`, `courses`, `settings`, `navigation`, `pages`, `faqs`, and per-slug tags like `college:${slug}` and `page:${slug}`) and `CACHE_TTL` (`short` 60s, `medium` 300s, `long` 1800s, `day` 86400s). Default revalidate is `medium`.
 - Use it only for public, non-personalised reads. Per-request memoisation of session data uses React `cache()` instead (`getCurrentActor`, `getHomepageSections`).
 
-`/[pageSlug]` is the reference case for choosing per-request rendering with cached data instead of ISR. The route declares `export const dynamic = 'force-dynamic'` and has no `generateStaticParams()` and no `revalidate`: `SiteHeader`, rendered by the shared public layout, reads the session through `getCurrentActor()` → cookies, and combining that with ISR made any slug that was not prerendered fail with `DYNAMIC_SERVER_USAGE` instead of resolving. Content is still cached — `getPublishedPage()` is wrapped in `cached()` under the `pages` tag with the 30-minute `long` TTL — so the database is not hit per request.
+Published standalone pages and their known historical slugs are built at deployment. The catch-all route checks active redirect rules for unmatched paths. Public navigation resolves the viewer in the browser.
 
 Writes:
 

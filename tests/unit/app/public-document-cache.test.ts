@@ -73,7 +73,8 @@ it('routes only live filters and named availability away from static files', asy
     }
     for (const path of ['/colleges?q=delhi', '/colleges?placement=1', '/colleges/course/llb?page=2',
         '/colleges/state/bihar?sort=ranking', '/courses?level=ug', '/exams?year=2027',
-        '/articles?tag=test', '/book-counselling?counsellor=example']) {
+        '/resources?type=guide', '/scholarships/course/b-tech?level=Diploma', '/previous-year-papers?year=2026',
+        '/courses/level/undergraduate?sort=fee-low', '/exams/category/engineering?page=2', '/articles?tag=test', '/book-counselling?counsellor=example']) {
         const target = (await route(path)).headers.get('x-middleware-rewrite');
         expect(target, path).toContain('/filtered' + path.split('?')[0]);
     }

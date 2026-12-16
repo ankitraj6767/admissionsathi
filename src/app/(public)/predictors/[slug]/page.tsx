@@ -132,3 +132,9 @@ export default async function PredictorPage({ params }: { params: Promise<{ slug
         </>
     );
 }
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return publishedParams('predictor');
+}

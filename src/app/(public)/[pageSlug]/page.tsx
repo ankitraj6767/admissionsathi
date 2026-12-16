@@ -9,11 +9,6 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import { formatDate, truncate } from '@/lib/utils';
 
-/**
- * Public pages are cached as they are visited and refreshed after five minutes.
- * The shared public layout resolves the signed-in menu on the client, so this
- * content route can use the same server cache as the other public pages.
- */
 export async function generateMetadata({
     params,
 }: {
@@ -40,9 +35,7 @@ export async function generateMetadata({
 /**
  * Editor-managed standalone page (about, contact-adjacent, careers, legal…).
  *
- * This single-segment dynamic route matches before `[...unmatched]`, so it also
- * owns the redirect fallback for unknown one-segment URLs — otherwise renaming a
- * top-level page would 404 instead of following its redirect rule.
+ * The catch-all still handles redirects outside the prebuilt page list.
  */
 export default async function StaticContentPage({
     params,
@@ -120,4 +113,10 @@ export default async function StaticContentPage({
             </div>
         </>
     );
+}
+
+export const dynamicParams = false;
+export async function generateStaticParams() {
+    const { publishedParams } = await import('@/services/static-catalog');
+    return (await publishedParams('page')).map(({ slug }) => ({ pageSlug: slug }));
 }

@@ -26,3 +26,6 @@ tsconfig.tsbuildinfo
 # Locally uploaded media (STORAGE_PROVIDER=local). Never deployed — the
 # serverless filesystem is ephemeral, so production must use Cloudinary.
 /public/uploads
+
+# Generated from published records at build time
+/.directory-views.json
