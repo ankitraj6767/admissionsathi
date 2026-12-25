@@ -63,6 +63,7 @@ import {
 } from '@/actions/admin/lead.actions';
 import { rescanLinkHealthAction } from '@/actions/admin/seo.actions';
 import { updateRolePermissionsAction } from '@/actions/admin/role.actions';
+import { roleRevision } from '@/lib/auth/role-revision';
 import { updateSettingsAction } from '@/actions/admin/settings.actions';
 import { moderateReviewAction } from '@/actions/review.actions';
 import { College } from '@/db/models/college.model';
@@ -307,6 +308,7 @@ describe('admin/role.actions — roles.manage', () => {
         const result = await updateRolePermissionsAction({
             roleKey: 'content_editor',
             permissions: ['article.read', 'article.update'],
+            expectedRevision: roleRevision({ id: String(role._id), permissions: role.permissions, updatedAt: role.updatedAt }),
         });
 
         expect(result.ok).toBe(true);
@@ -314,6 +316,18 @@ describe('admin/role.actions — roles.manage', () => {
             'article.read',
             'article.update',
         ]);
+        expect(await AuditLog.countDocuments({ action: 'role.update_permissions' })).toBe(1);
+    });
+
+    it('refuses a second stale role update based on the same initial snapshot', async () => {
+        const role = await seedRole();
+        session.actor = SUPER_ADMIN;
+        const expectedRevision = roleRevision({ id: String(role._id), permissions: role.permissions, updatedAt: role.updatedAt });
+        const first = await updateRolePermissionsAction({ roleKey: 'content_editor', permissions: ['article.update'], expectedRevision });
+        expect(first.ok).toBe(true);
+        const stale = await updateRolePermissionsAction({ roleKey: 'content_editor', permissions: ['users.manage'], expectedRevision });
+        expect(refusalCode(stale)).toBe('STALE');
+        expect((await Role.findById(role._id).lean())?.permissions).toEqual(['article.update']);
         expect(await AuditLog.countDocuments({ action: 'role.update_permissions' })).toBe(1);
     });
 

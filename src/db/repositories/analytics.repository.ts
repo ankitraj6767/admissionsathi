@@ -1,4 +1,5 @@
 import 'server-only';
+import { NORMALIZED_SAFE_SEARCH_TOPICS, OTHER_SEARCH_TOPIC } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { aggregateAnalytics, aggregateSearchQueries } from './system.repository';
 
@@ -41,7 +42,7 @@ export async function aggregateEventTrend(eventName: string, since: Date): Promi
 export async function aggregateTopPages(since: Date, limit: number): Promise<CountedRow[]> {
     return aggregateAnalytics<CountedRow>([
         { $match: { name: ANALYTICS_EVENTS.pageView, createdAt: { $gte: since } } },
-        { $group: { _id: '$path', count: { $sum: 1 } } },
+        { $group: { _id: { $arrayElemAt: [{ $split: [{ $arrayElemAt: [{ $split: [{ $ifNull: ['$path', ''] }, '?'] }, 0] }, '#'] }, 0] }, count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: limit },
     ]);
@@ -57,13 +58,15 @@ export async function aggregateEventCounts(since: Date, limit: number): Promise<
     ]);
 }
 
+const safeTopicGroup = { $cond: [{ $in: ['$normalizedTerm', NORMALIZED_SAFE_SEARCH_TOPICS] }, '$normalizedTerm', OTHER_SEARCH_TOPIC.toLowerCase()] };
+
 /** Top searched terms with their zero-result share, for the search insights screen. */
 export async function aggregateTopSearchTerms(since: Date, limit: number): Promise<SearchTermRow[]> {
     return aggregateSearchQueries<SearchTermRow>([
         { $match: { createdAt: { $gte: since } } },
         {
             $group: {
-                _id: '$normalizedTerm',
+                _id: safeTopicGroup,
                 count: { $sum: 1 },
                 zero: { $sum: { $cond: ['$zeroResults', 1, 0] } },
             },
@@ -77,7 +80,7 @@ export async function aggregateTopSearchTerms(since: Date, limit: number): Promi
 export async function aggregateZeroResultTerms(since: Date, limit: number): Promise<CountedRow[]> {
     return aggregateSearchQueries<CountedRow>([
         { $match: { zeroResults: true, createdAt: { $gte: since } } },
-        { $group: { _id: '$normalizedTerm', count: { $sum: 1 } } },
+        { $group: { _id: safeTopicGroup, count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $limit: limit },
     ]);

@@ -8,6 +8,7 @@ import {
     updateProfileSchema,
 } from '@/schemas/auth.schema';
 import { requireActor } from '@/lib/auth/session';
+import { isStaff } from '@/lib/auth/rbac';
 import {
     buildDataExport,
     closeAccount,
@@ -109,7 +110,7 @@ export async function updateNotificationPreferencesAction(
 export async function exportMyDataAction(): Promise<ActionResult<{ json: string }>> {
     return runAction({ action: 'account.export' }, async () => {
         const actor = await requireActor();
-        const json = await buildDataExport(actor.id, actor.email);
+        const json = await buildDataExport(actor.id);
 
         await recordAudit({
             actor,
@@ -127,6 +128,9 @@ export async function exportMyDataAction(): Promise<ActionResult<{ json: string 
 export async function deleteMyAccountAction(): Promise<ActionResult<null>> {
     return runAction({ action: 'account.delete' }, async () => {
         const actor = await requireActor();
+        if (isStaff(actor)) {
+            return fail('Staff accounts must be closed by another authorised administrator.', 'FORBIDDEN');
+        }
         await closeAccount(actor.id);
 
         await recordAudit({

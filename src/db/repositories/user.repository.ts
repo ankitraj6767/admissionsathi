@@ -1,6 +1,8 @@
 import 'server-only';
 import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
+import { STAFF_ROLES } from '@/config/permissions';
+import { AuthorizationError } from '@/lib/auth/rbac';
 import {
     User,
     VerificationToken,
@@ -62,7 +64,7 @@ export async function createUser(values: Record<string, unknown>): Promise<strin
 
 export async function updateUser(id: string, values: Record<string, unknown>): Promise<void> {
     await connectToDatabase();
-    await User.updateOne({ _id: id }, { $set: values }).exec();
+    await User.updateOne({ _id: id, isDeleted: { $ne: true } }, { $set: values }).exec();
 }
 
 /**
@@ -149,22 +151,30 @@ export async function registerSuccessfulLogin(id: string): Promise<void> {
  */
 export async function anonymiseUser(id: string): Promise<void> {
     await connectToDatabase();
-    await User.updateOne(
-        { _id: id },
+    const result = await User.updateOne(
+        {
+            _id: id, status: 'active', isDeleted: { $ne: true },
+            // The DB predicate protects against promotion between the session
+            // check and the actual deletion.
+            roles: { $nin: [...STAFF_ROLES] },
+        },
         {
             $set: {
                 name: 'Deleted user',
                 email: `deleted-${id}@deleted.invalid`,
-                phone: undefined,
-                image: undefined,
-                passwordHash: undefined,
                 status: 'suspended',
                 roles: [],
+                extraPermissions: [],
+                deniedPermissions: [],
                 isDeleted: true,
                 deletedAt: new Date(),
             },
+            $unset: { phone: '', image: '', passwordHash: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
         },
     ).exec();
+    if (result.matchedCount !== 1) {
+        throw new AuthorizationError('Staff, inactive or changed accounts cannot be closed through self-service.');
+    }
 }
 
 /* --------------------------- verification tokens -------------------------- */

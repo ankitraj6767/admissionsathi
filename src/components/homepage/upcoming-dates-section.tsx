@@ -101,8 +101,8 @@ export function UpcomingDatesSection({
             <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
                 Calendar listings can change. Confirm the date and any cutoff time on the conducting body&rsquo;s
                 official portal before taking action.{' '}
-                <Link href="/exams" className="font-semibold text-navy-600 hover:text-orange">
-                    See every exam we track
+                <Link href="/admission-calendar" className="font-semibold text-navy-600 hover:text-orange">
+                    Explore the official-source admission calendar
                 </Link>
                 .
             </p>

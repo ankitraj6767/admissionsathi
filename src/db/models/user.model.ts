@@ -16,6 +16,8 @@ export interface UserDoc {
     roles: string[];
     extraPermissions: string[];
     deniedPermissions: string[];
+    /** Internal write fence for transactional owner recovery mutations. */
+    adminAccessRevision?: number;
     status: 'active' | 'suspended' | 'pending';
     profile: {
         city?: Types.ObjectId;
@@ -78,6 +80,7 @@ const userSchema = new Schema<UserDoc>(
         },
         extraPermissions: { type: [String], default: [] },
         deniedPermissions: { type: [String], default: [] },
+        adminAccessRevision: { type: Number, default: 0, min: 0 },
         status: {
             type: String,
             enum: ['active', 'suspended', 'pending'],

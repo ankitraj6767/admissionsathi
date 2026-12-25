@@ -21,37 +21,37 @@ export const HOMEPAGE_FAQ_SEEDS: HomepageFaqSeed[] = [
     {
         question: 'Is the counselling really free, or is there a catch?',
         answerHtml:
-            '<p>The first one-to-one session is genuinely free, and you are not asked for card details to book it. Our counsellors are salaried rather than paid per admission, so nobody has a reason to push you towards a particular college. Longer paid sessions with senior counsellors exist, and their price is shown before you book.</p>',
+            '<p>Use the counselling booking form to request guidance. Review the session details and any charges shown before confirming. Contact support if you need clarification.</p>',
         category: 'Counselling',
     },
     {
         question: 'How accurate is the college predictor?',
         answerHtml:
-            '<p>It compares your rank or percentile against imported previous-year closing data for the category, quota and round you select, then reports a probability band. It is an estimate built on past cycles, not a guaranteed seat — seat matrices, reservation splits and applicant numbers all move each year. Treat it as a way to order your choice list, then confirm with a counsellor.</p>',
+            '<p>Historical cutoffs can help you research a choice list when verified data exists for the selected exam, category, quota and round. Availability varies. Past ranks are not a guaranteed admission outcome; verify current rules with the counselling authority.</p>',
         category: 'Predictors',
     },
     {
         question: 'Where do your fees, cut-offs and placement figures come from?',
         answerHtml:
-            '<p>From public sources: institute disclosures, NIRF submissions and counselling authority documents. Every record shows the year it applies to, and where we could not verify something we leave it blank rather than guess. Always confirm the final fee with the institute before you pay.</p>',
+            '<p>Source-linked records identify the institution or issuing authority and the relevant year when available. Missing figures are not treated as zero. Confirm current fees, cutoffs and placement details with the official source before acting.</p>',
         category: 'Data',
     },
     {
         question: 'Do colleges pay to appear higher in the listings?',
         answerHtml:
-            '<p>No. Ranking and sort order come from the data you choose to sort by. Sponsored placements, where they exist, are labelled as such, and they never affect predictor output or review moderation.</p>',
+            '<p>Use the filters and sort controls to compare the records available. A displayed listing is not an endorsement or a guarantee of admission. Check the source, course and admission requirements before making your shortlist.</p>',
         category: 'Platform',
     },
     {
         question: 'Can you help with education loans and scholarships too?',
         answerHtml:
-            '<p>Yes. You can compare lender interest rates, check eligibility, and model the EMI including the moratorium period before you commit. Scholarships are listed with their eligibility and deadline, and a finance counsellor can help you sequence a scholarship application alongside a loan.</p>',
+            '<p>Explore recorded scholarships, lender information and the EMI calculator. Eligibility, deadlines and financial terms depend on the issuing organization; confirm them directly before applying or borrowing.</p>',
         category: 'Finance',
     },
     {
         question: 'What happens to my phone number after I submit a form?',
         answerHtml:
-            '<p>It goes to the counsellor assigned to your enquiry so they can call you back, and it is used to send the acknowledgement and any reminders you agreed to. We do not sell it. You can ask us to delete your account and data from your dashboard at any time.</p>',
+            '<p>Submit contact information only when you agree to the stated contact consent. Review the privacy notice and use account settings or contact support for data and account requests.</p>',
         category: 'Privacy',
     },
 ];

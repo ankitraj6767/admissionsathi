@@ -1,9 +1,10 @@
 import 'server-only';
-import mongoose, { type FilterQuery, type Model } from 'mongoose';
+import mongoose, { type ClientSession, type FilterQuery, type Model } from 'mongoose';
 // Registers every model so a name-based lookup resolves however this module is reached.
 import '@/db/models';
 import { connectToDatabase } from '@/db/connect';
 import { escapeRegex } from '@/lib/utils';
+import { StaleDataError } from '@/lib/action-helpers';
 import { paginate } from './base.repository';
 import type { Paginated } from '@/types/common';
 
@@ -47,7 +48,7 @@ export async function findAdminMutationDocs(
 ): Promise<AdminDoc[]> {
     await connectToDatabase();
     return model.find({ _id: { $in: ids } })
-        .select(['_id', 'updatedAt', 'status', 'isVerified', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', ...additionalFields].join(' '))
+        .select(['_id', 'updatedAt', 'status', 'isVerified', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', ...additionalFields].join(' '))
         .lean<AdminDoc[]>().exec();
 }
 
@@ -116,7 +117,7 @@ export async function setAdminDocValues(
     model: Model<AdminDoc>,
     id: string,
     values: AdminDoc,
-    options?: { guard?: FilterQuery<AdminDoc>; push?: AdminDoc },
+    options?: { guard?: FilterQuery<AdminDoc>; push?: AdminDoc; session?: ClientSession },
 ): Promise<boolean> {
     await connectToDatabase();
 
@@ -134,7 +135,7 @@ export async function setAdminDocValues(
     if (options?.push) update.$push = options.push;
     if (Object.keys(update).length === 0) return true;
 
-    const result = await model.updateOne({ ...options?.guard, _id: id }, update).exec();
+    const result = await model.updateOne({ ...options?.guard, _id: id }, update, { session: options?.session }).exec();
     return result.matchedCount === 1;
 }
 
@@ -160,9 +161,11 @@ export async function bulkSetAdminDocValues(
     ids: string[],
     values: AdminDoc,
     guard?: FilterQuery<AdminDoc>,
+    options?: { session?: ClientSession; requireAll?: boolean },
 ): Promise<number> {
     await connectToDatabase();
-    const result = await model.updateMany({ ...guard, _id: { $in: ids } }, { $set: values }).exec();
+    const result = await model.updateMany({ ...guard, _id: { $in: ids } }, { $set: values }, { session: options?.session }).exec();
+    if (options?.requireAll && result.matchedCount !== new Set(ids).size) throw new StaleDataError();
     return result.modifiedCount;
 }
 

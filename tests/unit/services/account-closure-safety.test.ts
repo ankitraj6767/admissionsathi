@@ -1,0 +1,37 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { anonymiseUser } from '@/db/repositories/user.repository';
+import { deleteMyAccountAction } from '@/actions/account.actions';
+const id = '6a647bb04a9a6303e5d22078';
+const mocks = vi.hoisted(() => ({ actor: vi.fn(), update: vi.fn(), exec: vi.fn(), close: vi.fn(), audit: vi.fn() }));
+vi.mock('@/db/connect', () => ({ connectToDatabase: vi.fn() }));
+vi.mock('@/db/models/user.model', () => ({ User: { updateOne: mocks.update }, VerificationToken: {} }));
+vi.mock('@/lib/auth/session', () => ({ requireActor: mocks.actor }));
+vi.mock('@/services/account.service', () => ({ closeAccount: mocks.close }));
+vi.mock('@/services/audit.service', () => ({ recordAudit: mocks.audit }));
+beforeEach(() => {
+    mocks.update.mockReturnValue({ exec: mocks.exec });
+    mocks.exec.mockResolvedValue({ matchedCount: 1 });
+    mocks.actor.mockResolvedValue({ id, email: 'owner@example.invalid', roles: ['super_admin'], permissions: ['users.manage'] });
+});
+describe('self-service closure safety', () => {
+    it('refuses a signed-in staff account before any closure or audit', async () => {
+        expect(await deleteMyAccountAction()).toMatchObject({ ok: false, code: 'FORBIDDEN' });
+        expect(mocks.close).not.toHaveBeenCalled();
+        expect(mocks.audit).not.toHaveBeenCalled();
+    });
+    it('preserves student closure and audit', async () => {
+        mocks.actor.mockResolvedValue({ id, email: 'student@example.invalid', roles: ['student'], permissions: [] });
+        expect(await deleteMyAccountAction()).toMatchObject({ ok: true });
+        expect(mocks.close).toHaveBeenCalledWith(id);
+        expect(mocks.audit).toHaveBeenCalledOnce();
+    });
+    it('uses an atomic no-staff predicate and actual unsets for login credentials and identifiers', async () => {
+        await anonymiseUser(id);
+        expect(mocks.update).toHaveBeenCalledWith({
+            _id: id, status: 'active', isDeleted: { $ne: true },
+            roles: { $nin: expect.arrayContaining(['super_admin', 'admin', 'content_editor']) },
+        }, expect.objectContaining({ $unset: expect.objectContaining({ passwordHash: '', phone: '', image: '' }) }));
+        mocks.exec.mockResolvedValueOnce({ matchedCount: 0 });
+        await expect(anonymiseUser(id)).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    });
+});

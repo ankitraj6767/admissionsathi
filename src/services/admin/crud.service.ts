@@ -1,5 +1,5 @@
 import 'server-only';
-import mongoose, { Types, type FilterQuery, type Model } from 'mongoose';
+import mongoose, { Types, type ClientSession, type FilterQuery, type Model } from 'mongoose';
 import { z } from 'zod';
 import '@/db/models';
 import {
@@ -26,6 +26,8 @@ import { resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
 import { readLiveRolePermissions } from '@/db/repositories/live-access.repository';
 import { knownRoleKeys, resolveLiveAccess } from '@/lib/auth/live-permissions';
 import { hasSourceClaimPolicy, isSourceClaimField, sourceClaimGuardFields, validateSourceClaimMutation } from '@/lib/admin/source-claims';
+import { requiresRetainedOwner } from '@/lib/auth/owner-safety';
+import { withRetainedRecoveryOwner } from '@/db/repositories/owner-safety.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import type { Paginated } from '@/types/common';
@@ -386,7 +388,7 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
     // Match both the timestamp and authorization-relevant values. Explicit
     // field guards also cover a concurrent write within the same millisecond.
     const fields = resource.model === 'User'
-        ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted']
+        ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision']
         : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model)];
     return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
 }
@@ -519,11 +521,20 @@ export async function updateResourceDoc(
 
     if (payload.status === 'published' && !existing.publishedAt) payload.publishedAt = new Date();
 
-    const matched = await setAdminDocValues(model, id, { ...payload, updatedBy: actor.id }, {
-        guard: mutationGuard(resource, existing),
-        push,
-    });
-    if (!matched) throw new StaleDataError();
+    const write = async (session?: ClientSession) => {
+        const matched = await setAdminDocValues(model, id, { ...payload, updatedBy: actor.id }, {
+            guard: mutationGuard(resource, existing),
+            push,
+            ...(session ? { session } : {}),
+        });
+        if (!matched) throw new StaleDataError();
+        return matched;
+    };
+    if (resource.model === 'User' && requiresRetainedOwner(existing, payload, 'update')) {
+        await withRetainedRecoveryOwner(actor.id, [id], write);
+    } else {
+        await write();
+    }
 
     const label = String(payload[resource.titleField] ?? existing[resource.titleField] ?? id);
     return { id, label, previous: existing };
@@ -543,13 +554,21 @@ export async function deleteResourceDoc(
     const label = String(existing[resource.titleField] ?? id);
 
     if (resource.softDelete) {
-        const matched = await setAdminDocValues(model, id, {
-            isDeleted: true,
-            deletedAt: new Date(),
-            deletedBy: actor.id,
-            status: resource.model === 'User' ? 'suspended' : 'archived',
-        }, { guard: mutationGuard(resource, existing) });
-        if (!matched) throw new StaleDataError();
+        const write = async (session?: ClientSession) => {
+            const matched = await setAdminDocValues(model, id, {
+                isDeleted: true,
+                deletedAt: new Date(),
+                deletedBy: actor.id,
+                status: resource.model === 'User' ? 'suspended' : 'archived',
+            }, { guard: mutationGuard(resource, existing), ...(session ? { session } : {}) });
+            if (!matched) throw new StaleDataError();
+            return matched;
+        };
+        if (resource.model === 'User' && requiresRetainedOwner(existing, {}, 'delete')) {
+            await withRetainedRecoveryOwner(actor.id, [id], write);
+        } else {
+            await write();
+        }
         return { id, label, softDeleted: true };
     }
 
@@ -602,6 +621,10 @@ export async function bulkUpdateStatus(
     const guard = {
         $or: existing.map((record) => ({ _id: record._id, ...mutationGuard(resource, record) })),
     };
+    if (resource.model === 'User' && existing.some((record) => requiresRetainedOwner(record, { status }, 'update'))) {
+        return withRetainedRecoveryOwner(actor.id, unique, (session) =>
+            bulkSetAdminDocValues(model, unique, { status, updatedBy: actor.id }, guard, { session, requireAll: true }));
+    }
     return bulkSetAdminDocValues(model, unique, { status, updatedBy: actor.id }, guard);
 }
 

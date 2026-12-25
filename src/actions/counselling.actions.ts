@@ -14,10 +14,10 @@ import {
     rescheduleBooking,
     submitBookingFeedback,
 } from '@/services/counselling.service';
-import { getCurrentActor } from '@/lib/auth/session';
+import { getCurrentActor, requireActor } from '@/lib/auth/session';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
-import { AuthorizationError } from '@/lib/auth/rbac';
+import { can, isStaff } from '@/lib/auth/rbac';
 import type { ActionResult } from '@/types/common';
 
 export interface BookingSuccess {
@@ -64,16 +64,20 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
 export async function rescheduleBookingAction(input: unknown): Promise<ActionResult<{ id: string }>> {
     return runAction({ action: 'booking.reschedule' }, async () => {
         const data = rescheduleBookingSchema.parse(input);
-        const actor = await getCurrentActor();
+        const actor = await requireActor();
 
         const booking = await getBookingOwner(data.bookingId);
         if (!booking) throw new NotFoundError('Booking not found.');
 
-        const isOwner = actor && booking.userId && booking.userId === actor.id;
-        const isStaff = actor?.permissions.includes('counselling.manage');
-        if (!isOwner && !isStaff) throw new AuthorizationError('You cannot modify this booking.');
+        const staff = isStaff(actor) && can(actor, 'counselling.manage');
+        if (booking.userId !== actor.id && !staff) throw new NotFoundError('Booking not found.');
+        const ownerId = staff ? undefined : actor.id;
 
-        await rescheduleBooking(data.bookingId, new Date(data.scheduledAt), data.reason);
+        const scheduled = new Date(data.scheduledAt);
+        if (!Number.isFinite(scheduled.getTime()) || scheduled.getTime() <= Date.now()) {
+            return fail('Choose a slot in the future.', 'VALIDATION', { scheduledAt: ['Pick a valid slot'] });
+        }
+        await rescheduleBooking(data.bookingId, scheduled, data.reason, ownerId);
         revalidatePath('/dashboard/bookings');
         revalidatePath('/admin/counselling');
         return succeed({ id: data.bookingId }, 'Session rescheduled.');
@@ -83,16 +87,16 @@ export async function rescheduleBookingAction(input: unknown): Promise<ActionRes
 export async function cancelBookingAction(input: unknown): Promise<ActionResult<{ id: string }>> {
     return runAction({ action: 'booking.cancel' }, async () => {
         const data = cancelBookingSchema.parse(input);
-        const actor = await getCurrentActor();
+        const actor = await requireActor();
 
         const booking = await getBookingOwner(data.bookingId);
         if (!booking) throw new NotFoundError('Booking not found.');
 
-        const isOwner = actor && booking.userId && booking.userId === actor.id;
-        const isStaff = actor?.permissions.includes('counselling.manage');
-        if (!isOwner && !isStaff) throw new AuthorizationError('You cannot cancel this booking.');
+        const staff = isStaff(actor) && can(actor, 'counselling.manage');
+        if (booking.userId !== actor.id && !staff) throw new NotFoundError('Booking not found.');
+        const ownerId = staff ? undefined : actor.id;
 
-        await cancelBooking(data.bookingId, data.reason);
+        await cancelBooking(data.bookingId, data.reason, ownerId);
         revalidatePath('/dashboard/bookings');
         revalidatePath('/admin/counselling');
         return succeed({ id: data.bookingId }, 'Session cancelled.');
@@ -104,13 +108,18 @@ export async function submitBookingFeedbackAction(
 ): Promise<ActionResult<{ id: string }>> {
     return runAction({ action: 'booking.feedback' }, async () => {
         const data = bookingFeedbackSchema.parse(input);
+        const actor = await requireActor();
+        // Feedback is the completed-session student's own opinion, never a staff proxy.
+        const booking = await getBookingOwner(data.bookingId);
+        if (!booking || booking.userId !== actor.id) throw new NotFoundError('Booking not found.');
 
         const stored = await submitBookingFeedback({
             bookingId: data.bookingId,
+            ownerId: actor.id,
             rating: data.rating,
             comment: data.comment,
         });
-        if (!stored) throw new NotFoundError('Booking not found.');
+        if (!stored) return fail('Feedback is available once per completed session.', 'CONFLICT');
 
         revalidatePath('/dashboard/bookings');
         return succeed({ id: data.bookingId }, 'Thanks for the feedback.');

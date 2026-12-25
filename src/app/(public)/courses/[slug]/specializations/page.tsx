@@ -3,6 +3,7 @@ import { SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 import { GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
+import { specializationCareerEvidence } from '@/lib/course-career-evidence';
 
 export async function generateMetadata({
     params,
@@ -24,15 +25,17 @@ export default async function CourseSpecializationsPage({
         <CourseSubpage slug={slug} kind="specializations">
             {(detail) => {
                 if ('redirectTo' in detail) return null;
-                const { specializations } = detail;
+                const { course, specializations } = detail;
 
                 return (
-                    <SectionCard title="Catalogue specialisations" icon="ListChecks" description="Availability, duration and indicative salaries vary by institution and have not necessarily been verified for every programme.">
+                    <SectionCard title="Catalogue specialisations" icon="ListChecks" description="Confirm available specialisations, duration and outcomes with individual institutions. Catalogue salary fields do not have structured source, currency or pay-period metadata.">
                         {specializations.length === 0 ? (
                             <EmptyState icon="ListChecks" title="No specialisations recorded" description="Confirm available specialisations directly with the institution." />
                         ) : (
                             <ul className="grid gap-3 sm:grid-cols-2">
-                                {specializations.map((spec) => (
+                                {specializations.map((spec) => {
+                                    const evidence = specializationCareerEvidence(course, spec);
+                                    return (
                                     <li key={String(spec._id)} className="rounded-[12px] border border-line p-3.5">
                                         <h3 className="text-[13.5px] font-extrabold text-ink">{spec.name}</h3>
                                         {spec.description ? (
@@ -46,18 +49,17 @@ export default async function CourseSpecializationsPage({
                                                     value: spec.durationMonths != null && spec.durationMonths > 0 ? `${spec.durationMonths} months` : 'Not recorded',
                                                 },
                                                 {
-                                                    label: 'Recorded salary range',
-                                                    value: spec.averageSalary?.min != null || spec.averageSalary?.max != null
-                                                        ? `${recordedGuideAmount(spec.averageSalary?.min, 'INR')} – ${recordedGuideAmount(spec.averageSalary?.max, 'INR')}`
-                                                        : 'Not recorded',
+                                                    label: evidence.salary ? 'Recorded salary (source not supplied)' : 'Salary information',
+                                                    value: evidence.salary ? `${recordedGuideAmount(evidence.salary.min)} – ${recordedGuideAmount(evidence.salary.max)}` : 'Not recorded',
                                                 },
                                             ]}
                                         />
-                                        {spec.careerScope ? (
-                                            <p className="mt-2 text-[11.5px] text-ink-soft">{spec.careerScope}</p>
+                                        {evidence.careerScope ? (
+                                            <p className="mt-2 text-[11.5px] text-ink-soft">{evidence.careerScope}</p>
                                         ) : null}
                                     </li>
-                                ))}
+                                    );
+                                })}
                             </ul>
                         )}
                     </SectionCard>

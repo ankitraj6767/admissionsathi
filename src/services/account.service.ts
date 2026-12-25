@@ -10,7 +10,8 @@ import {
     updateUser,
 } from '@/db/repositories/user.repository';
 import { listSavedItemsForUser } from '@/db/repositories/system.repository';
-import { listLeadsForEmail } from '@/db/repositories/lead.repository';
+import { listBookingsForUserExport } from '@/db/repositories/counsellor.repository';
+import { listLeadsForUser } from '@/db/repositories/lead.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { hashPassword } from '@/lib/auth/password';
 import { purgeSavedItems } from '@/services/saved.service';
@@ -152,11 +153,12 @@ export async function completePasswordReset(
 /* --------------------------- export and deletion -------------------------- */
 
 /** Everything the platform holds for one account, as portable JSON. */
-export async function buildDataExport(userId: string, email: string): Promise<string> {
-    const [user, saved, leads] = await Promise.all([
+export async function buildDataExport(userId: string): Promise<string> {
+    const [user, saved, leads, bookings] = await Promise.all([
         findUserById(userId),
         listSavedItemsForUser(userId, { limit: 500 }),
-        listLeadsForEmail(email),
+        listLeadsForUser(userId),
+        listBookingsForUserExport(userId),
     ]);
 
     return JSON.stringify(
@@ -165,6 +167,8 @@ export async function buildDataExport(userId: string, email: string): Promise<st
             account: user ? toPlain({ ...user, passwordHash: undefined }) : null,
             savedItems: toPlain(saved),
             enquiries: toPlain(leads),
+            counsellingBookings: toPlain(bookings),
+            note: 'Enquiries made as a guest or before account ownership was recorded are not automatically linked by email.',
         },
         null,
         2,

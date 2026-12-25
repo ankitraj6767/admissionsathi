@@ -8,7 +8,8 @@ import { directoryHref } from '@/lib/directory-query';
 import { Icon } from '@/components/ui/icon';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useRecentSearches } from '@/hooks/use-recent-searches';
-import { firstPartyAnalyticsEnabled, getAnonymousId, track } from '@/lib/analytics/client';
+import { firstPartyAnalyticsEnabled, track } from '@/lib/analytics/client';
+import { searchAnalyticsTopic } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 
 interface SearchHit {
@@ -123,7 +124,6 @@ export function SearchBox({
         if (!batchLog) {
             // Sites without first-party events still use the private logging path.
             params.set('log', '1');
-            params.set('aid', getAnonymousId());
         }
 
         fetch(`/api/search/suggest?${params}`, { signal: controller.signal })
@@ -135,7 +135,7 @@ export function SearchBox({
                 if (!data || data.unavailable) return;
                 track({
                     name: data.total === 0 ? ANALYTICS_EVENTS.searchZeroResults : ANALYTICS_EVENTS.search,
-                    properties: { term, results: data.total, ...(batchLog ? { scope: 'autocomplete' } : {}) },
+                    properties: { term: searchAnalyticsTopic(term), results: data.total, ...(batchLog ? { scope: 'autocomplete' } : {}) },
                 });
             })
             .catch(() => {
@@ -158,7 +158,7 @@ export function SearchBox({
             push(term);
             track({
                 name: ANALYTICS_EVENTS.searchResultClick,
-                properties: { term, type: hit.type, url: hit.url },
+                properties: { term: searchAnalyticsTopic(term), type: hit.type },
             });
             setOpen(false);
             onNavigate?.();

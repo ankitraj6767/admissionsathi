@@ -188,17 +188,17 @@ describe('globalSearch', () => {
 });
 
 describe('logSearchQuery', () => {
-    it('stores the term, its normalised form and the result count', async () => {
-        await logSearchQuery({ term: '  Delhi Colleges ', resultCount: 7, scope: 'header' });
+    it('stores only a reviewed educational topic, normalized form and count', async () => {
+        await logSearchQuery({ term: '  Delhi ', resultCount: 7, scope: 'search_page' });
 
         const row = await SearchQuery.findOne({}).lean();
         // The schema trims `term`; `normalizedTerm` is also lowercased.
         expect(row).toMatchObject({
-            term: 'Delhi Colleges',
-            normalizedTerm: 'delhi colleges',
+            term: 'Delhi',
+            normalizedTerm: 'delhi',
             resultCount: 7,
             zeroResults: false,
-            scope: 'header',
+            scope: 'search_page',
         });
     });
 
@@ -208,16 +208,16 @@ describe('logSearchQuery', () => {
         expect((await SearchQuery.findOne({}).lean())?.zeroResults).toBe(true);
     });
 
-    it('records the anonymous id when there is no signed-in user', async () => {
+    it('drops identifiers even when supplied by the caller', async () => {
         await logSearchQuery({ term: 'delhi', resultCount: 1, anonymousId: 'anon-9' });
 
         const row = await SearchQuery.findOne({}).lean();
-        expect(row?.anonymousId).toBe('anon-9');
+        expect(row?.anonymousId).toBeUndefined();
         expect(row?.user).toBeUndefined();
     });
 
     it('never throws when the write fails', async () => {
-        // A term longer than the schema maximum is rejected by validation.
+        // Long user input is reduced to a fixed anonymous category.
         await expect(
             logSearchQuery({ term: 'x'.repeat(500), resultCount: 1 }),
         ).resolves.toBeUndefined();
@@ -242,9 +242,10 @@ describe('autocomplete reporting', () => {
         expect(rows).toHaveLength(2);
         expect(rows[0]).toMatchObject({
             term: 'Delhi', normalizedTerm: 'delhi', resultCount: 2, zeroResults: false,
-            anonymousId: 'anon-7', scope: 'autocomplete',
+            scope: 'autocomplete',
         });
         expect(rows[0]?.user).toBeUndefined();
-        expect(rows[1]).toMatchObject({ term: 'xyz', zeroResults: true, resultCount: 0 });
+        expect(rows[0]?.anonymousId).toBeUndefined();
+        expect(rows[1]).toMatchObject({ term: 'Other search', zeroResults: true, resultCount: 0 });
     });
 });

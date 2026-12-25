@@ -60,6 +60,7 @@ export default async function AdminRolesPage() {
                     name: role.name,
                     permissions: role.permissions,
                     isSystem: role.isSystem,
+                    revision: role.revision,
                 }))}
                 groups={groups}
             />

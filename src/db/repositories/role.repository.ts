@@ -3,6 +3,7 @@ import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { Permission, Role, type PermissionDoc, type RoleDoc } from '@/db/models/role.model';
 import { findLean, findOneLean } from './base.repository';
+import type { RoleSnapshot } from '@/lib/auth/role-revision';
 
 export async function listRoles(limit = 60): Promise<RoleDoc[]> {
     return findLean<RoleDoc>(Role, {}, { sort: { isStaff: -1, name: 1 }, limit });
@@ -27,22 +28,25 @@ export async function listPermissions(limit = 300): Promise<PermissionDoc[]> {
  * `super_admin` is refused at the data layer, not just in the UI: it must always
  * keep the full permission set or the platform can be locked out. Guarding on
  * `isSystem` instead is not an option because every seeded role is a system
- * role, which would make the whole matrix read-only. Returns `false` when
- * nothing matched.
+ * role, which would make the whole matrix read-only. Returns null if the exact snapshot no longer matches.
  */
 export async function setRolePermissions(
     key: string,
     permissions: string[],
+    expected: RoleSnapshot,
     actorId?: string,
-): Promise<boolean> {
-    if (key === 'super_admin') return false;
+): Promise<RoleDoc | null> {
+    if (key === 'super_admin' || (key === 'student' && permissions.length)) return null;
 
     await connectToDatabase();
-    const result = await Role.updateOne(
-        { key },
+    return Role.findOneAndUpdate(
+        {
+            _id: expected.id, key, permissions: [...expected.permissions],
+            updatedAt: expected.updatedAt ? new Date(expected.updatedAt) : { $exists: false },
+        },
         { $set: { permissions, updatedBy: actorId } },
-    ).exec();
-    return result.matchedCount > 0;
+        { new: true, runValidators: true },
+    ).lean<RoleDoc>().exec();
 }
 
 export async function upsertRole(key: string, values: Record<string, unknown>): Promise<void> {

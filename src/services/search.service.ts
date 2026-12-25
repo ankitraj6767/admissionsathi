@@ -8,7 +8,6 @@ import {
     findSynonymsForTerm,
     listAllSynonyms,
     listRecentSearchQueries,
-    listTrendingSearchTerms,
 } from '@/db/repositories/system.repository';
 import { collegeAutocomplete } from '@/db/repositories/college.repository';
 import { courseAutocomplete } from '@/db/repositories/course.repository';
@@ -20,6 +19,7 @@ import { scholarshipAutocomplete } from '@/db/repositories/finance.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { formatCompactINR } from '@/lib/utils';
 import { logger } from '@/lib/logger';
+import { SEARCH_EXAMPLES, searchAnalyticsTopic } from '@/lib/search-privacy';
 import { boundedSearchTerms } from '@/lib/catalog-search';
 import type { SearchEntityType } from '@/config/constants';
 
@@ -302,15 +302,15 @@ export async function logSearchQuery(input: {
     anonymousId?: string;
     scope?: string;
 }): Promise<void> {
+    if (!Number.isInteger(input.resultCount) || input.resultCount < 0 || input.resultCount > 160) return;
+    const topic = searchAnalyticsTopic(input.term);
     try {
         await createSearchQuery({
-            term: input.term.slice(0, 200),
-            normalizedTerm: input.term.trim().toLowerCase().slice(0, 200),
+            term: topic,
+            normalizedTerm: topic.toLowerCase(),
             resultCount: input.resultCount,
             zeroResults: input.resultCount === 0,
-            user: input.userId,
-            anonymousId: input.anonymousId,
-            scope: input.scope,
+            scope: input.scope === 'autocomplete' ? 'autocomplete' : input.scope === 'search_page' ? 'search_page' : undefined,
         });
     } catch (error) {
         logger.warn('search.log_failed', {
@@ -322,7 +322,7 @@ export async function logSearchQuery(input: {
 export interface SearchInsights {
     topTerms: { _id: string; count: number; zero: number }[];
     zeroTerms: { _id: string; count: number }[];
-    recent: SearchQueryDoc[];
+    recent: Pick<SearchQueryDoc, '_id' | 'term' | 'resultCount' | 'zeroResults' | 'createdAt'>[];
     synonyms: SearchSynonymDoc[];
 }
 
@@ -339,16 +339,14 @@ export async function getSearchInsights(): Promise<SearchInsights> {
         listAllSynonyms(50),
     ]);
 
-    return { topTerms, zeroTerms, recent: toPlain(recent), synonyms: toPlain(synonyms) };
+    return {
+        topTerms, zeroTerms,
+        recent: toPlain(recent.map(row => ({ _id: row._id, term: searchAnalyticsTopic(row.term), resultCount: row.resultCount, zeroResults: row.zeroResults, createdAt: row.createdAt }))),
+        synonyms: toPlain(synonyms),
+    };
 }
 
-/** Trending searches for the empty state of the search box. */
-export async function getTrendingSearches(limit = 6): Promise<string[]> {
-    try {
-        const since = new Date(Date.now() - 7 * 24 * 3600 * 1000);
-        const rows = await listTrendingSearchTerms(since, limit);
-        return rows.map((r) => r._id).filter(Boolean);
-    } catch {
-        return [];
-    }
+/** Editorial examples cannot expose visitor-provided strings, including legacy rows. */
+export function getSearchExamples(limit = 6): string[] {
+    return SEARCH_EXAMPLES.slice(0, Math.max(0, Math.min(SEARCH_EXAMPLES.length, limit)));
 }

@@ -2,6 +2,7 @@ import 'server-only';
 import type { AdminResource } from '@/config/admin-resources';
 import { PERMISSIONS, ROLES, type Permission } from '@/config/permissions';
 import { ConflictError } from '@/lib/action-helpers';
+import { changesLoginEmail } from './owner-safety';
 import { AuthorizationError, can, isStaff, resolvePermissions, type SessionActor } from './rbac';
 
 type Values = Record<string, unknown>;
@@ -80,6 +81,9 @@ export function authorizeAdminMutation(
 
     if (resource.model !== 'User') return;
 
+    if (Object.hasOwn(values, 'email') && (typeof values.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))) {
+        throw new ConflictError('Enter a valid account email address.');
+    }
     const oldRoles = roles(previous?.roles);
     const oldExtras = roles(previous?.extraPermissions);
     const oldDenied = roles(previous?.deniedPermissions);
@@ -118,9 +122,9 @@ export function authorizeAdminMutation(
     }
 
     if (previous && String(previous._id) === actor.id && (
-        operation === 'delete' || accessChanged || (typeof values.status === 'string' && values.status !== 'active')
+        operation === 'delete' || accessChanged || changesLoginEmail(previous, values) || (typeof values.status === 'string' && values.status !== 'active')
     )) {
-        throw new AuthorizationError('Ask another authorised administrator to change your own account access or deactivate your account.');
+        throw new AuthorizationError('Ask another authorised administrator to change your own login email, account access or deactivate your account.');
     }
 }
 

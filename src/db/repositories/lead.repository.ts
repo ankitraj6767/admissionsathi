@@ -290,6 +290,15 @@ export async function listLeadsForEmail(email: string, limit = 200): Promise<Lea
     });
 }
 
+/** Only enquiries directly associated with a verified session. Old or guest
+ * rows are intentionally not claimed by a matching email string. */
+export async function listLeadsForUser(userId: string, limit = 200): Promise<LeadDoc[]> {
+    return findLean<LeadDoc>(Lead, { user: userId, isDeleted: { $ne: true } } as FilterQuery<LeadDoc>, {
+        sort: { createdAt: -1 }, limit,
+        projection: 'reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName message preferredTimeLabel source status createdAt updatedAt',
+    });
+}
+
 /** Existing newsletter signup for an email, used to keep subscribing idempotent. */
 export async function findNewsletterSubscription(email: string): Promise<LeadDoc | null> {
     return findOneLean<LeadDoc>(

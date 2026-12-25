@@ -67,9 +67,27 @@ describe('first-party client batching', () => {
         const body = JSON.parse(await blob.text());
         expect(body.events).toEqual(expect.arrayContaining([
             expect.objectContaining(content),
-            expect.objectContaining({ name: 'page_view', path: path + '?tag=syntax' }),
+            expect.objectContaining({ name: 'page_view', path }),
         ]));
         expect(fallback).not.toHaveBeenCalled();
+    });
+
+    it('never sends raw visitor queries, query-string paths, or search identifiers to analytics', async () => {
+        vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party,ga');
+        const { track, trackPageView, flushFirstParty } = await import('@/lib/analytics/client');
+        page.referrer = 'https://example.com/search?q=private-secret';
+        trackPageView('/search?q=private-secret#private-fragment');
+        track({ name: 'search', properties: { term: 'private-secret', results: 0, scope: 'autocomplete' }, path: '/search?q=private-secret' });
+        track({ name: 'search_result_click', properties: { term: 'private-secret', type: 'college', url: 'https://example.com/private-secret' } });
+        flushFirstParty();
+        const raw = await (beacon.mock.calls[0]?.[1] as Blob).text();
+        expect(raw).not.toContain('private-secret');
+        expect(raw).not.toContain('private-fragment');
+        const { events } = JSON.parse(raw);
+        expect(events[0]).toMatchObject({ path: '/search', referrer: 'https://example.com' });
+        expect(events[1]).toEqual({ name: 'search', properties: { term: 'Other search', results: 0, scope: 'autocomplete' } });
+        expect(events[2]).toEqual({ name: 'search_result_click', properties: { term: 'Other search', type: 'college' } });
+        expect(JSON.stringify(gtag.mock.calls)).not.toContain('private-secret');
     });
 
     it('batches interactions and views across client-side navigations', async () => {
@@ -85,7 +103,7 @@ describe('first-party client batching', () => {
         expect(body.events).toEqual([
             expect.objectContaining(content),
             expect.objectContaining({ name: 'page_view', path: '/courses' }),
-            expect.objectContaining({ name: 'search', properties: { term: 'architecture' } }),
+            expect.objectContaining({ name: 'search', properties: { term: 'Architecture' } }),
         ]);
     });
 

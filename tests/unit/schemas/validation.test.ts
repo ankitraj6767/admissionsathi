@@ -195,10 +195,11 @@ describe('bookingFormSchema', () => {
 
 describe('cancelBookingSchema', () => {
     it('requires a reason of at least three characters', () => {
-        expect(cancelBookingSchema.safeParse({ bookingId: 'b1', reason: 'Clash with exam' }).success).toBe(
+        expect(cancelBookingSchema.safeParse({ bookingId: '507f1f77bcf86cd799439011', reason: 'Clash with exam' }).success).toBe(
             true,
         );
-        const result = cancelBookingSchema.safeParse({ bookingId: 'b1', reason: 'no' });
+        expect(cancelBookingSchema.safeParse({ bookingId: 'malformed-id', reason: 'Clash with exam' }).success).toBe(false);
+        const result = cancelBookingSchema.safeParse({ bookingId: '507f1f77bcf86cd799439011', reason: 'no' });
         expect(result.success).toBe(false);
         if (!result.success) {
             expect(fieldErrors(result.error).reason).toBe('Tell us why so we can improve');

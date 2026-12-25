@@ -1,79 +1,49 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState } from '@/components/ui/primitives';
+import { Badge } from '@/components/ui/primitives';
+import { DashboardEmpty, DashboardIntro } from '@/components/dashboard/dashboard-ui';
 import { SavedItemRemoveButton } from '@/components/dashboard/saved-item-remove';
 import { requireAuthPage } from '@/lib/auth/session';
 import { listSavedItemsGrouped } from '@/services/saved.service';
 import { formatDate } from '@/lib/utils';
-
-const GROUP_ICONS: Record<string, string> = {
-    college: 'Building2',
-    course: 'GraduationCap',
-    exam: 'FileText',
-    article: 'Newspaper',
-    scholarship: 'Award',
-    resource: 'FileStack',
-    comparison: 'GitCompare',
-};
+import { dashboardInternalLink, savedTypeMeta } from '@/lib/dashboard-presentation';
 
 export default async function SavedItemsPage() {
     const actor = await requireAuthPage();
     const grouped = await listSavedItemsGrouped(actor.id);
-    const groups = Object.entries(grouped);
-
-    if (groups.length === 0) {
-        return (
-            <SectionCard title="Saved items" icon="Bookmark">
-                <EmptyState
-                    icon="Bookmark"
-                    title="You have not saved anything yet"
-                    description="Use the Save button on any college, course or exam page to build your shortlist."
-                    action={
-                        <Link
-                            href="/colleges"
-                            className="inline-flex h-10 items-center rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white"
-                        >
-                            Browse colleges
-                        </Link>
-                    }
-                />
-            </SectionCard>
-        );
-    }
+    const groups = Object.entries(grouped).filter(([, items]) => items.length > 0);
+    const shown = groups.reduce((total, [, items]) => total + items.length, 0);
 
     return (
-        <div className="space-y-4">
-            {groups.map(([type, items]) => (
-                <SectionCard
-                    key={type}
-                    title={`Saved ${type}s`}
-                    icon={GROUP_ICONS[type] ?? 'Bookmark'}
-                    description={`${items.length} item${items.length === 1 ? '' : 's'}`}
-                >
-                    <ul className="space-y-2">
-                        {items.map((item) => (
-                            <li
-                                key={item.id}
-                                className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-line px-3 py-2.5"
-                            >
-                                <div className="min-w-0">
-                                    <Link
-                                        href={item.href}
-                                        className="block truncate text-[12.5px] font-bold text-ink hover:text-navy-700"
-                                    >
-                                        {item.entityName}
-                                    </Link>
-                                    <p className="text-[11px] text-ink-soft">Saved {formatDate(item.createdAt)}</p>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <Badge tone="neutral">{item.entityType}</Badge>
-                                    <SavedItemRemoveButton id={item.id} />
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </SectionCard>
-            ))}
+        <div className="min-w-0 space-y-4">
+            <DashboardIntro title="Your saved items" description={`${shown} recent ${shown === 1 ? 'item' : 'items'} shown, up to 100 from this account. Use your shortlist to research, compare and make a plan.`} actions={[{ label: 'Browse colleges', href: '/colleges' }, { label: 'Find matches', href: '/college-match' }, { label: 'Open admission planner', href: '/admission-planner' }]} />
+            {groups.length === 0 ? (
+                <DashboardEmpty icon="Bookmark" title="You have not saved anything yet" description="Use Save on a college profile to build a shortlist linked to your account. Your personal planner and choice worksheet are separate, browser-based tools." actions={[{ label: 'Explore colleges', href: '/colleges' }, { label: 'Compare priorities', href: '/college-decision' }]} />
+            ) : groups.map(([type, items]) => {
+                const meta = savedTypeMeta(type);
+                return (
+                    <SectionCard key={type} title={meta.plural} icon={meta.icon} description={`${items.length} recent ${items.length === 1 ? 'item' : 'items'} shown`}>
+                        <ul className="space-y-2">
+                            {items.map((item) => {
+                                const href = dashboardInternalLink(item.href);
+                                return (
+                                    <li key={item.id} className="flex min-w-0 flex-wrap items-start justify-between gap-3 rounded-2xl border border-line bg-white p-3 sm:items-center">
+                                        <div className="min-w-0 flex-1">
+                                            {href ? <Link href={href} className="block break-words text-sm font-bold leading-snug text-navy-900 hover:text-navy-600 hover:underline">{item.entityName}</Link> : <p className="break-words text-sm font-bold text-navy-900">{item.entityName}</p>}
+                                            <p className="mt-1 text-xs text-ink-soft">Saved {formatDate(item.createdAt)}</p>
+                                            {!href ? <p className="mt-1 text-xs text-ink-soft">Saved link unavailable</p> : null}
+                                        </div>
+                                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                                            <Badge tone="neutral">{meta.label}</Badge>
+                                            <SavedItemRemoveButton id={item.id} name={item.entityName} />
+                                        </div>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </SectionCard>
+                );
+            })}
         </div>
     );
 }

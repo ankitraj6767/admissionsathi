@@ -2,6 +2,7 @@ import 'server-only';
 import { Types } from 'mongoose';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { createAnalyticsEvent, createAnalyticsEvents, createSearchQueries } from '@/db/repositories/system.repository';
+import { isSearchAnalyticsEvent, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties, searchAnalyticsTopic } from '@/lib/search-privacy';
 import { logger } from '@/lib/logger';
 
 export interface RecordEventInput {
@@ -19,16 +20,20 @@ export interface RecordEventInput {
 }
 
 function analyticsRow(input: RecordEventInput): Record<string, unknown> {
+    // Protect older clients and direct public API callers as well as the new UI.
+    if (isSearchAnalyticsEvent(input.name)) {
+        return { name: input.name, properties: safeSearchAnalyticsProperties(input.name, input.properties) };
+    }
     return {
         name: input.name,
-        path: input.path,
+        path: safeAnalyticsPath(input.path),
         entityType: input.entityType,
         entityId:
             input.entityId && Types.ObjectId.isValid(input.entityId)
                 ? new Types.ObjectId(input.entityId)
                 : undefined,
         entitySlug: input.entitySlug,
-        referrer: input.referrer,
+        referrer: safeAnalyticsReferrer(input.referrer),
         user: input.userId && Types.ObjectId.isValid(input.userId) ? input.userId : undefined,
         anonymousId: input.anonymousId,
         sessionId: input.sessionId,
@@ -40,17 +45,18 @@ function analyticsRow(input: RecordEventInput): Record<string, unknown> {
 // Search insights remain anonymous even when analytics resolves a signed-in actor.
 // Only new autocomplete events carry the marker. Older tabs log at the GET endpoint.
 export async function recordAutocompleteQueries(events: readonly RecordEventInput[]): Promise<void> {
-    const rows = events.flatMap(({ name, properties, anonymousId }) => {
+    const rows = events.flatMap(({ name, properties }) => {
         if (name !== ANALYTICS_EVENTS.search && name !== ANALYTICS_EVENTS.searchZeroResults) return [];
         if (properties?.scope !== 'autocomplete' || typeof properties.term !== 'string') return [];
-        const term = properties.term.trim().slice(0, 200);
+        const rawTerm = properties.term.trim();
+        const term = searchAnalyticsTopic(rawTerm);
         const resultCount = properties.results;
-        if (term.length < 2 || typeof resultCount !== 'number' || !Number.isInteger(resultCount) ||
+        if (rawTerm.length < 2 || typeof resultCount !== 'number' || !Number.isInteger(resultCount) ||
             resultCount < 0 || resultCount > 45 ||
             (resultCount === 0) !== (name === ANALYTICS_EVENTS.searchZeroResults)) return [];
         return [{
             term, normalizedTerm: term.toLowerCase(), resultCount, zeroResults: resultCount === 0,
-            anonymousId, scope: 'autocomplete',
+            scope: 'autocomplete',
         }];
     });
     if (rows.length) await createSearchQueries(rows);

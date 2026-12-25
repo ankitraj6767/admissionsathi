@@ -123,7 +123,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         displayOrder: 5,
         heading: 'Predict Your College',
         description:
-            'Use our advanced predictors to check the best colleges you can get based on your score.',
+            'Explore available historical admission data. Estimates are not guarantees; results depend on verified data coverage.',
         ctaLabel: 'View All Predictors',
         ctaUrl: '/predictors',
         config: {
@@ -148,7 +148,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
                     ctaUrl: '/counselling',
                     items: [
                         { title: 'Career Counselling', subtitle: 'Get help from experts', icon: 'Compass', url: '/career-counselling', tone: 'blue' },
-                        { title: 'Course Recommendation', subtitle: 'Find best course for you', icon: 'ListChecks', url: '/course-counselling', tone: 'teal' },
+                        { title: 'Course Recommendation', subtitle: 'Explore course options', icon: 'ListChecks', url: '/course-counselling', tone: 'teal' },
                         { title: 'Admission Process', subtitle: 'Step by step guidance', icon: 'Route', url: '/guides/admission-process', tone: 'purple' },
                         { title: 'State & Entrance Updates', subtitle: 'Latest notifications', icon: 'BellRing', url: '/news', tone: 'orange' },
                     ],
@@ -159,9 +159,9 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
                     ctaLabel: 'Explore Loans',
                     ctaUrl: '/education-loans',
                     items: [
-                        { title: 'Loan Eligibility Check', subtitle: 'Check how much loan you can get', icon: 'ShieldCheck', url: '/education-loans/eligibility', tone: 'green' },
+                        { title: 'Loan Eligibility Check', subtitle: 'Review lender eligibility information', icon: 'ShieldCheck', url: '/education-loans/eligibility', tone: 'green' },
                         { title: 'Loan Calculator', subtitle: 'Calculate EMI & interest', icon: 'Calculator', url: '/education-loans/calculator', tone: 'blue' },
-                        { title: 'Top Education Loans', subtitle: 'Compare banks & interest rates', icon: 'Landmark', url: '/education-loans/compare', tone: 'purple' },
+                        { title: 'Top Education Loans', subtitle: 'Compare available lender information', icon: 'Landmark', url: '/education-loans/compare', tone: 'purple' },
                         { title: 'Documents Required', subtitle: 'Check list of documents', icon: 'FileCheck', url: '/education-loans#documents', tone: 'orange' },
                     ],
                 },
@@ -171,10 +171,10 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
                     ctaLabel: 'Start Practicing',
                     ctaUrl: '/mock-tests',
                     items: [
-                        { title: 'Previous Year Papers', subtitle: 'Download past 10 years papers', icon: 'FileStack', url: '/previous-year-papers', tone: 'blue' },
-                        { title: 'Mock Tests', subtitle: 'Take full length mock tests', icon: 'ClipboardList', url: '/mock-tests', tone: 'teal' },
-                        { title: 'Exam Syllabus', subtitle: 'Detailed syllabus & pattern', icon: 'BookOpenCheck', url: '/exams', tone: 'purple' },
-                        { title: 'Preparation Tips', subtitle: 'Topper tips & study material', icon: 'Lightbulb', url: '/resources?type=guide', tone: 'orange' },
+                        { title: 'Previous Year Papers', subtitle: 'Explore available previous-year papers', icon: 'FileStack', url: '/previous-year-papers', tone: 'blue' },
+                        { title: 'Mock Tests', subtitle: 'Browse available mock tests', icon: 'ClipboardList', url: '/mock-tests', tone: 'teal' },
+                        { title: 'Exam Syllabus', subtitle: 'Check recorded syllabus and exam pattern', icon: 'BookOpenCheck', url: '/exams', tone: 'purple' },
+                        { title: 'Preparation Tips', subtitle: 'Explore available preparation guidance', icon: 'Lightbulb', url: '/resources?type=guide', tone: 'orange' },
                     ],
                 },
                 {
@@ -183,7 +183,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
                     ctaLabel: 'Explore Tools',
                     ctaUrl: '/predictors',
                     items: [
-                        { title: 'College Predictor', subtitle: 'Rule based college predictions', icon: 'Target', url: '/predictors', tone: 'blue' },
+                        { title: 'College Predictor', subtitle: 'Explore historical admission estimates', icon: 'Target', url: '/predictors', tone: 'blue' },
                         { title: 'College Compare', subtitle: 'Compare up to 4 colleges', icon: 'GitCompare', url: '/compare-colleges', tone: 'teal' },
                         { title: 'College Reviews', subtitle: 'Ratings & student reviews', icon: 'Star', url: '/college-reviews', tone: 'purple' },
                         { title: 'Scholarships', subtitle: 'Find scholarships for you', icon: 'Award', url: '/scholarships', tone: 'pink' },
@@ -208,7 +208,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         isEnabled: true,
         displayOrder: 8,
         heading: 'Ask Admission Sathi AI',
-        description: 'Get instant answers to all your admission & career related questions.',
+        description: 'Ask questions about admissions and careers; confirm important details with official sources.',
         config: {
             suggestions: [
                 'Which colleges can I get with 92 percentile in JEE Main?',
@@ -248,7 +248,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         name: 'Featured colleges',
         isEnabled: true,
         displayOrder: 11,
-        heading: 'Top Colleges Students Are Shortlisting',
+        heading: 'Explore featured colleges',
         description:
             'Compare fees, ranking, accreditation and placement records before you fill your choice list.',
         ctaLabel: 'View All Colleges',
@@ -270,7 +270,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         description:
             'Registration windows, exam days and result dates for the exams we track. Always confirm on the official portal.',
         ctaLabel: 'Full Exam Calendar',
-        ctaUrl: '/exams',
+        ctaUrl: '/admission-calendar',
         config: { limit: 6, keyDatesOnly: true, showTentativeBadge: true },
     },
     {
@@ -278,7 +278,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         name: 'Scholarship spotlight',
         isEnabled: true,
         displayOrder: 13,
-        heading: 'Scholarships Closing Soon',
+        heading: 'Explore scholarships',
         description: 'Government, private and institute schemes with the deadline shown up front.',
         ctaLabel: 'All Scholarships',
         ctaUrl: '/scholarships',

@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
+import { replaceLegacyHomepageCopy } from '@/config/homepage-sources';
 import type { GuidanceToolsConfig } from '@/schemas/homepage.schema';
 import type { ResolvedSection } from '@/services/homepage.service';
 
@@ -73,7 +74,7 @@ export function GuidanceToolsSection({ section }: { section: ResolvedSection<Gui
                                             </span>
                                             {item.subtitle ? (
                                                 <span className="mt-1 block break-words text-xs leading-relaxed text-ink-soft">
-                                                    {item.subtitle}
+                                                    {replaceLegacyHomepageCopy(item.subtitle)}
                                                 </span>
                                             ) : null}
                                         </span>

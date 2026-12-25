@@ -1,5 +1,6 @@
 'use client';
 
+import { isSearchAnalyticsEvent, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS, MAX_ANALYTICS_BATCH_EVENTS, type AnalyticsPayload } from './events';
 
 /**
@@ -52,14 +53,20 @@ function deviceType(): 'mobile' | 'tablet' | 'desktop' {
     return 'desktop';
 }
 
+function privacySafePayload(payload: AnalyticsPayload): AnalyticsPayload {
+    if (isSearchAnalyticsEvent(payload.name)) return { name: payload.name, properties: safeSearchAnalyticsProperties(payload.name, payload.properties) };
+    return { ...payload, path: safeAnalyticsPath(payload.path) };
+}
+
 function enrich(payload: AnalyticsPayload) {
+    if (isSearchAnalyticsEvent(payload.name)) return privacySafePayload(payload);
     return {
         ...payload,
-        path: payload.path ?? window.location.pathname,
+        path: safeAnalyticsPath(payload.path ?? window.location.pathname),
         anonymousId: getAnonymousId(),
         sessionId: getSessionId(),
         device: deviceType(),
-        referrer: document.referrer || undefined,
+        referrer: safeAnalyticsReferrer(document.referrer),
     };
 }
 
@@ -169,7 +176,7 @@ const ga: AnalyticsAdapter = {
         });
     },
     pageView(path) {
-        (window as WindowWithTrackers).gtag?.('event', 'page_view', { page_path: path });
+        (window as WindowWithTrackers).gtag?.('event', 'page_view', { page_path: path, page_location: window.location.origin + path, page_referrer: safeAnalyticsReferrer(document.referrer) ?? '' });
     },
 };
 
@@ -214,7 +221,7 @@ export function track(payload: AnalyticsPayload): void {
     if (typeof window === 'undefined') return;
     for (const adapter of enabledProviders()) {
         try {
-            if (adapter.isReady()) adapter.track(payload);
+            if (adapter.isReady()) adapter.track(privacySafePayload(payload));
         } catch {
             /* analytics must never break the UI */
         }
@@ -229,14 +236,14 @@ export function track(payload: AnalyticsPayload): void {
 export function trackContentView(payload: AnalyticsPayload): void {
     if (typeof window === 'undefined') return;
     try {
-        queueFirstParty(payload);
+        queueFirstParty(privacySafePayload(payload));
     } catch {
         /* storage or browser privacy settings must not break navigation */
     }
     for (const adapter of enabledProviders()) {
         if (adapter.id === 'first-party') continue;
         try {
-            if (adapter.isReady()) adapter.track(payload);
+            if (adapter.isReady()) adapter.track(privacySafePayload(payload));
         } catch {
             /* analytics must never break the UI */
         }
@@ -247,7 +254,7 @@ export function trackPageView(path: string): void {
     if (typeof window === 'undefined') return;
     for (const adapter of enabledProviders()) {
         try {
-            if (adapter.isReady()) adapter.pageView(path);
+            if (adapter.isReady()) adapter.pageView(safeAnalyticsPath(path) ?? '/');
         } catch {
             /* noop */
         }

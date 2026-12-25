@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { truncate } from '@/lib/utils';
-import { replaceLegacyHomepageCopy } from '@/config/homepage-sources';
+import { replaceLegacyHomepageCopy, replaceLegacyHomepageFaq } from '@/config/homepage-sources';
 import { HeroSection } from '@/components/homepage/hero-section';
 import { TopCoursesSection } from '@/components/homepage/top-courses-section';
 import { CompareCollegesWidget } from '@/components/homepage/compare-colleges-widget';
@@ -152,9 +152,10 @@ export default async function HomePage() {
             : Promise.resolve([]),
     ]);
 
+    const reviewedFaqRows = faqRows.map(faq => ({ ...faq, answerHtml: replaceLegacyHomepageFaq(faq.answerHtml) }));
     const faqJsonLd =
         faqSection.isEnabled && faqSection.config.emitStructuredData
-            ? buildFaqJsonLd(faqRows.map((faq) => ({ question: faq.question, answer: faq.answerHtml })))
+            ? buildFaqJsonLd(reviewedFaqRows.map((faq) => ({ question: faq.question, answer: faq.answerHtml })))
             : null;
 
     const consentText = readString(settings, 'legal.consentText', 'I agree to be contacted.');
@@ -280,7 +281,7 @@ export default async function HomePage() {
                 {/* ---------- Discovery: colleges, dates, money ---------- */}
                 {featuredColleges.isEnabled ? (
                     <FeaturedCollegesSection
-                        heading={featuredColleges.heading ?? 'Featured colleges'}
+                        heading={replaceLegacyHomepageCopy(featuredColleges.heading) ?? 'Featured colleges'}
                         description={featuredColleges.description}
                         ctaLabel={featuredColleges.ctaLabel}
                         ctaUrl={featuredColleges.ctaUrl}
@@ -307,7 +308,7 @@ export default async function HomePage() {
                         heading={upcomingDates.heading ?? 'Upcoming dates'}
                         description={upcomingDates.description}
                         ctaLabel={upcomingDates.ctaLabel}
-                        ctaUrl={upcomingDates.ctaUrl}
+                        ctaUrl={upcomingDates.ctaLabel === 'Full Exam Calendar' && upcomingDates.ctaUrl === '/exams' ? '/admission-calendar' : upcomingDates.ctaUrl}
                         dates={dateRows}
                         config={upcomingDates.config}
                     />
@@ -315,7 +316,7 @@ export default async function HomePage() {
 
                 {scholarshipSection.isEnabled ? (
                     <ScholarshipsSection
-                        heading={scholarshipSection.heading ?? 'Scholarships'}
+                        heading={replaceLegacyHomepageCopy(scholarshipSection.heading) ?? 'Scholarships'}
                         description={scholarshipSection.description}
                         ctaLabel={scholarshipSection.ctaLabel}
                         ctaUrl={scholarshipSection.ctaUrl}
@@ -398,7 +399,7 @@ export default async function HomePage() {
                         description={faqSection.description}
                         ctaLabel={faqSection.ctaLabel}
                         ctaUrl={faqSection.ctaUrl}
-                        faqs={faqRows}
+                        faqs={reviewedFaqRows}
                     />
                 ) : null}
 

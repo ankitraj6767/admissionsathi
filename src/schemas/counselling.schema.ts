@@ -26,18 +26,18 @@ export type BookingFormInput = z.infer<typeof bookingFormSchema>;
 export type BookingFormValues = z.input<typeof bookingFormSchema>;
 
 export const rescheduleBookingSchema = z.object({
-    bookingId: z.string().min(1),
+    bookingId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid booking ID'),
     scheduledAt: z.string().min(8),
     reason: z.string().max(400).optional(),
 });
 
 export const cancelBookingSchema = z.object({
-    bookingId: z.string().min(1),
+    bookingId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid booking ID'),
     reason: z.string().min(3, 'Tell us why so we can improve').max(400),
 });
 
 export const bookingFeedbackSchema = z.object({
-    bookingId: z.string().min(1),
+    bookingId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid booking ID'),
     rating: z.coerce.number().int().min(1).max(5),
     comment: z.string().max(2000).optional(),
 });

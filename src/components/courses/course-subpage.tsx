@@ -26,7 +26,7 @@ const LABELS: Record<CourseSubpageKind, { title: string; description: string }> 
     },
     career: {
         title: 'Career & scope',
-        description: 'Job roles, top recruiters, salary progression and higher-study options.',
+        description: 'Recorded career information and source-linked pathways to investigate; no salary or job guarantees.',
     },
     fees: {
         title: 'Fees',

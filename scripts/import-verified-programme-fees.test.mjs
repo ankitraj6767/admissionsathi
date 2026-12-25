@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { ObjectId, BSON } from 'mongodb';
 import mongoose from 'mongoose';
 import { validateFeeData, makeFeePlan, digestFeePlan, backupFeeSnapshot } from './import-verified-programme-fees.mjs';
-import { storedFeeScheduleListSchema, feeEvidenceNotice, FEE_BASIS_LABELS, formatFeeEvidenceAmount } from '../src/lib/programme-fee-evidence.ts';
+import * as evidenceModule from '../src/lib/programme-fee-evidence.ts';
+const { storedFeeScheduleListSchema, feeEvidenceNotice, FEE_BASIS_LABELS, formatFeeEvidenceAmount } = evidenceModule.default ?? evidenceModule;
 
 const input=JSON.parse(readFileSync('data/verified/programme-fee-evidence-1.json','utf8'));
 const cohort=JSON.parse(readFileSync('data/verified/programmes-1.json','utf8'));

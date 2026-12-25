@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { SearchBox } from '@/components/search/search-box';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState, IconTile } from '@/components/ui/primitives';
-import { getTrendingSearches, globalSearch, logSearchQuery } from '@/services/search.service';
+import { getSearchExamples, globalSearch, logSearchQuery } from '@/services/search.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
@@ -23,14 +23,9 @@ const TYPE_ICONS: Record<string, string> = {
     state: 'Map',
 };
 
-export async function generateMetadata({
-    searchParams,
-}: {
-    searchParams: Promise<{ q?: string }>;
-}): Promise<Metadata> {
-    const { q } = await searchParams;
+export async function generateMetadata(): Promise<Metadata> {
     return buildMetadata({
-        title: q ? `Search results for “${q}”` : 'Search Admission Sathi',
+        title: 'Search Admission Sathi',
         description:
             'Search colleges, courses, exams, predictors, scholarships and articles across Admission Sathi.',
         path: '/search',
@@ -46,13 +41,13 @@ export default async function SearchPage({
     const { q } = await searchParams;
     const term = typeof q === 'string' ? q.trim().slice(0, 80) : '';
 
-    const [result, trending] = await Promise.all([
+    const result = await (
         term.length >= 2 ? withHealthyReads(() => globalSearch(term, { limitPerGroup: 8 })).catch((error: unknown) => {
             if (!(error instanceof UncacheableRead)) throw error;
             return { ...(error.getFallback() as SearchResponse), unavailable: true };
-        }) : Promise.resolve(null),
-        getTrendingSearches(8),
-    ]);
+        }) : Promise.resolve(null)
+    );
+    const examples = getSearchExamples(8);
 
     if (result && !result.unavailable) {
         void logSearchQuery({ term, resultCount: result.total, scope: 'search_page' });
@@ -99,12 +94,12 @@ export default async function SearchPage({
                     </div>
                 </nav>
                 {!term ? (
-                    <SectionCard title="Trending searches" icon="Flame">
-                        {trending.length === 0 ? (
+                    <SectionCard title="Search examples" icon="Search">
+                        {examples.length === 0 ? (
                             <p className="text-[13px] text-ink-soft">Start typing above to search the platform.</p>
                         ) : (
                             <div className="flex flex-wrap gap-1.5">
-                                {trending.map((item) => (
+                                {examples.map((item) => (
                                     <Link key={item} href={`/search?q=${encodeURIComponent(item)}`} className="chip">
                                         {item}
                                     </Link>

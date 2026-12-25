@@ -8,7 +8,7 @@ import {
     FaqAccordion,
     SectionCard,
 } from '@/components/shared/content-blocks';
-import { Badge } from '@/components/ui/primitives';
+import { CourseCareerEvidence } from '@/components/courses/course-career-evidence';
 import { CourseCard, toCourseCard } from '@/components/courses/course-card';
 import { getCourseDetail } from '@/services/course.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
@@ -185,50 +185,8 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             <GuideContent html={course.syllabusHtml} missing="The syllabus is not recorded. Confirm the curriculum from each university’s current programme handbook." />
                         </SectionCard>
 
-                        <SectionCard title="Career & salary" icon="TrendingUp" description="Recorded indicative figures vary by role, institution, geography and experience; they are not placement guarantees.">
-                            <GuideFacts
-                                className="mb-3"
-                                items={[
-                                    {
-                                        label: 'Recorded salary (from)',
-                                        value: recordedGuideAmount(course.averageSalary?.min, 'INR'),
-                                    },
-                                    {
-                                        label: 'Recorded salary (up to)',
-                                        value: recordedGuideAmount(course.averageSalary?.max, 'INR'),
-                                    },
-                                ]}
-                            />
-                            <GuideContent html={course.careerHtml} missing="Detailed career guidance is not yet recorded for this programme." />
-                            <DataNotice className="mt-3" note={course.averageSalary?.note} />
-
-                            {course.jobRoles?.length ? (
-                                <div className="mt-3">
-                                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-soft">Job roles</p>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {course.jobRoles.map((role) => (
-                                            <Badge key={role} tone="navy" size="lg">
-                                                {role}
-                                            </Badge>
-                                        ))}
-                                    </div>
-                                </div>
-                            ) : null}
-
-                            {course.topRecruiters?.length ? (
-                                <div className="mt-3">
-                                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-soft">
-                                        Top recruiters
-                                    </p>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {course.topRecruiters.map((recruiter) => (
-                                            <Badge key={recruiter} tone="neutral" size="lg">
-                                                {recruiter}
-                                            </Badge>
-                                        ))}
-                                    </div>
-                                </div>
-                            ) : null}
+                        <SectionCard title="Career guidance and recorded outcomes" icon="Compass" description="Investigate career directions, not salary or placement guarantees.">
+                            <CourseCareerEvidence course={course} />
                         </SectionCard>
 
                         {colleges.length > 0 ? (

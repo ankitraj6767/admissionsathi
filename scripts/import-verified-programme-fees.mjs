@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual as eq } from 'node:util';
 import { MongoClient, BSON } from 'mongodb';
-import { programmeFeeDatasetSchema, storedFeeScheduleListSchema, OFFICIAL_FEE_DOMAINS, isOfficialFeeEvidenceUrl } from '../src/lib/programme-fee-evidence.ts';
+import * as evidenceModule from '../src/lib/programme-fee-evidence.ts';
+const { programmeFeeDatasetSchema, storedFeeScheduleListSchema, OFFICIAL_FEE_DOMAINS, isOfficialFeeEvidenceUrl } = evidenceModule.default ?? evidenceModule;
 
 const hash=x=>createHash('sha256').update(x).digest('hex');
 const ejson=x=>BSON.EJSON.stringify(x,{relaxed:false});

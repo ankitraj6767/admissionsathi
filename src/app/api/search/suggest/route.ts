@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { globalSearch, logSearchQuery } from '@/services/search.service';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { SEARCH_ENTITY_TYPES, type SearchEntityType } from '@/config/constants';
+import { publicSearchTopic, searchAnalyticsTopic } from '@/lib/search-privacy';
 import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 
 export const runtime = 'nodejs';
@@ -44,11 +45,11 @@ export async function GET(request: NextRequest) {
     const rawTerm = (request.nextUrl.searchParams.get('q') ?? '').trim();
     const term = rawTerm.slice(0, 80);
     const typeParam = request.nextUrl.searchParams.get('types');
-    const anonymousId = request.nextUrl.searchParams.get('aid') ?? undefined;
+    const hasLegacyVisitorId = request.nextUrl.searchParams.has('aid');
     const log = request.nextUrl.searchParams.get('log') === '1';
 
     if (term.length < 2) {
-        return NextResponse.json({ term, groups: [], total: 0, tookMs: 0 });
+        return NextResponse.json({ term, groups: [], total: 0, tookMs: 0 }, { headers: { 'Cache-Control': 'no-store' } });
     }
 
     const limited = await rateLimit(RATE_LIMITS.search);
@@ -65,12 +66,11 @@ export async function GET(request: NextRequest) {
     let result: Suggestions;
     let cacheControl = 'no-store';
     try {
-        result = await getSuggestions(term, types);
+        const editorialTopic = publicSearchTopic(term);
+        result = await (editorialTopic ? getSuggestions(editorialTopic, types) : withHealthyReads(() => globalSearch(term, { limitPerGroup: 5, types })));
         // Requests with visitor-specific parameters or logging stay out of the shared CDN cache.
-        if (!log && anonymousId === undefined && rawTerm === term) {
+        if (editorialTopic && !log && !hasLegacyVisitorId && rawTerm === term) {
             cacheControl = 'public, max-age=20, s-maxage=60';
-        } else {
-            cacheControl = 'private, max-age=20, stale-while-revalidate=60';
         }
     } catch (error) {
         if (!(error instanceof UncacheableRead)) throw error;
@@ -78,7 +78,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (log && !result.unavailable) {
-        void logSearchQuery({ term: rawTerm, resultCount: result.total, anonymousId, scope: 'autocomplete' });
+        void logSearchQuery({ term: searchAnalyticsTopic(term), resultCount: result.total, scope: 'autocomplete' });
     }
     return NextResponse.json({ ...result, term }, {
         headers: { 'Cache-Control': cacheControl },

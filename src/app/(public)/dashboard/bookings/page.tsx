@@ -1,102 +1,72 @@
-import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState } from '@/components/ui/primitives';
+import { Badge } from '@/components/ui/primitives';
+import { SafeLink } from '@/components/shared/safe-link';
 import { BookingActions } from '@/components/dashboard/booking-actions';
+import { DashboardEmpty, DashboardIntro } from '@/components/dashboard/dashboard-ui';
 import { requireAuthPage } from '@/lib/auth/session';
 import { getBookingsForUser } from '@/services/counselling.service';
-import { formatDate } from '@/lib/utils';
-
-const STATUS_TONE: Record<string, 'green' | 'amber' | 'red' | 'neutral' | 'navy'> = {
-    confirmed: 'green',
-    requested: 'amber',
-    rescheduled: 'amber',
-    completed: 'navy',
-    cancelled: 'red',
-    no_show: 'red',
-};
+import { bookingDateLabel, bookingStatus, dashboardWebLink, groupDashboardBookings, isUpcomingBooking } from '@/lib/dashboard-presentation';
 
 export default async function BookingsPage() {
     const actor = await requireAuthPage();
     const bookings = await getBookingsForUser(actor.id);
-
-    if (bookings.length === 0) {
-        return (
-            <SectionCard title="My bookings" icon="CalendarCheck">
-                <EmptyState
-                    icon="CalendarCheck"
-                    title="No counselling sessions yet"
-                    description="Book a free session — our counsellors work on live admissions every season."
-                    action={
-                        <Link
-                            href="/book-counselling"
-                            className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white"
-                        >
-                            Book free counselling
-                        </Link>
-                    }
-                />
-            </SectionCard>
-        );
-    }
+    // The authenticated dashboard is request-dynamic; take one server-time snapshot.
+    // eslint-disable-next-line react-hooks/purity
+    const now = Date.now();
+    const { upcoming, unscheduled, history } = groupDashboardBookings(bookings, now);
+    const groups = [
+        { key: 'upcoming', title: 'Upcoming scheduled sessions', rows: upcoming, icon: 'CalendarCheck', description: 'Nearest scheduled sessions first. Times are displayed in IST.' },
+        { key: 'unscheduled', title: 'Active bookings without a recorded time', rows: unscheduled, icon: 'Clock', description: 'An active booking without a recorded time does not tell you when a session will occur. Check confirmation details.' },
+        { key: 'history', title: 'Past and other bookings', rows: history, icon: 'History', description: 'Review the actual status and previous session details.' },
+    ];
 
     return (
-        <SectionCard title="My bookings" icon="CalendarCheck" description={`${bookings.length} sessions`}>
-            <ul className="space-y-3">
-                {bookings.map((booking) => {
-                    const upcoming =
-                        booking.scheduledAt &&
-                        new Date(booking.scheduledAt).getTime() > Date.now() &&
-                        !['cancelled', 'completed'].includes(booking.status);
-
-                    return (
-                        <li key={String(booking._id)} className="rounded-[12px] border border-line p-3.5">
-                            <div className="flex flex-wrap items-start justify-between gap-2">
-                                <div className="min-w-0">
-                                    <p className="text-[13px] font-extrabold capitalize text-ink">
-                                        {booking.type} counselling
-                                        {booking.counsellorName ? ` • ${booking.counsellorName}` : ''}
-                                    </p>
-                                    <p className="mt-0.5 text-[11.5px] text-ink-soft">
-                                        {formatDate(booking.scheduledAt, {
-                                            weekday: 'short',
-                                            day: '2-digit',
-                                            month: 'short',
-                                            hour: '2-digit',
-                                            minute: '2-digit',
-                                        })}{' '}
-                                        • {booking.durationMinutes} min • {booking.mode}
-                                    </p>
-                                    <p className="mt-0.5 text-[11px] text-ink-soft">Reference {booking.reference}</p>
-                                </div>
-                                <Badge tone={STATUS_TONE[booking.status] ?? 'neutral'}>{booking.status.replace('_', ' ')}</Badge>
-                            </div>
-
-                            {booking.studentSummary ? (
-                                <p className="mt-2 rounded-[9px] bg-muted/60 px-3 py-2 text-[12px] text-ink">
-                                    <span className="font-bold">Counsellor summary: </span>
-                                    {booking.studentSummary}
-                                </p>
-                            ) : null}
-
-                            <div className="mt-3 flex flex-wrap items-center gap-2">
-                                {upcoming && booking.meetingLink ? (
-                                    <a
-                                        href={booking.meetingLink}
-                                        className="inline-flex h-9 items-center rounded-[9px] bg-navy px-3.5 text-[12px] font-bold text-white hover:bg-navy-800"
-                                    >
-                                        Join session
-                                    </a>
-                                ) : null}
-                                <BookingActions
-                                    bookingId={String(booking._id)}
-                                    canModify={Boolean(upcoming)}
-                                    canReview={booking.status === 'completed' && !booking.feedback?.rating}
-                                />
-                            </div>
-                        </li>
-                    );
-                })}
-            </ul>
-        </SectionCard>
+        <div className="min-w-0 space-y-4">
+            <DashboardIntro title="My counselling bookings" description={`${bookings.length} recent ${bookings.length === 1 ? 'booking' : 'bookings'} shown, up to 50. Check the actual status, scheduled time and reference of your sessions.`} actions={[{ label: 'Book free counselling', href: '/book-counselling' }, { label: 'Admission planner', href: '/admission-planner' }]} />
+            {bookings.length === 0 ? (
+                <DashboardEmpty icon="CalendarCheck" title="No counselling sessions yet" description="Request free guidance on college choices, admission steps or career decisions. A booking status and reference will appear here once a request is recorded." actions={[{ label: 'Book free counselling', href: '/book-counselling' }, { label: 'Explore career guidance', href: '/career-counselling' }]} />
+            ) : groups.filter(group => group.rows.length > 0).map(group => (
+                <SectionCard key={group.key} title={group.title} icon={group.icon} description={group.description}>
+                    <ul className="space-y-3">
+                        {group.rows.map((booking) => {
+                            const status = bookingStatus(booking.status);
+                            const active = isUpcomingBooking(booking, now);
+                            const meetingUrl = dashboardWebLink(booking.meetingLink);
+                            return (
+                                <li key={String(booking._id)} className="min-w-0 rounded-2xl border border-line bg-white p-3.5 sm:p-4">
+                                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
+                                        <div className="min-w-0 flex-1">
+                                            <h3 className="break-words text-base font-extrabold capitalize text-navy-900">{booking.type} counselling{booking.counsellorName ? ` · ${booking.counsellorName}` : ''}</h3>
+                                            <p className="mt-1.5 break-words text-sm font-semibold text-ink">{bookingDateLabel(booking.scheduledAt)}</p>
+                                            <p className="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-xs text-ink-soft">
+                                                {booking.durationMinutes > 0 ? <span>{booking.durationMinutes} min</span> : null}
+                                                {booking.mode ? <span>{booking.mode}</span> : null}
+                                                {group.key === 'unscheduled' && booking.preferredTimeLabel ? <span>Preferred: {booking.preferredTimeLabel}</span> : null}
+                                            </p>
+                                            <p className="mt-1 break-all text-xs text-ink-soft">Reference <span className="font-semibold text-ink">{booking.reference}</span></p>
+                                        </div>
+                                        <Badge tone={status.tone}>{status.label}</Badge>
+                                    </div>
+                                    {booking.studentSummary ? (
+                                        <div className="mt-3 rounded-xl bg-muted/65 p-3 text-sm leading-relaxed text-ink">
+                                            <p className="font-bold text-navy-900">Counsellor summary</p>
+                                            <p className="mt-1 whitespace-pre-wrap break-words">{booking.studentSummary}</p>
+                                        </div>
+                                    ) : null}
+                                    {active || (booking.status === 'completed' && !booking.feedback?.rating) ? (
+                                        <div className="mt-3 space-y-2 border-t border-line pt-3">
+                                            {active && meetingUrl ? (
+                                                <SafeLink href={meetingUrl} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800">{booking.status === 'requested' ? 'Open meeting link' : 'Join session'}</SafeLink>
+                                            ) : active ? <p className="text-xs leading-relaxed text-ink-soft">Meeting link not recorded. Check your booking details or contact support if it is needed.</p> : null}
+                                            <BookingActions bookingId={String(booking._id)} canModify={active} canReview={booking.status === 'completed' && !booking.feedback?.rating} />
+                                        </div>
+                                    ) : null}
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </SectionCard>
+            ))}
+        </div>
     );
 }

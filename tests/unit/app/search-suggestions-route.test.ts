@@ -19,7 +19,7 @@ describe('autocomplete caching', () => {
         mocks.limit.mockResolvedValue({ success: true });
     });
 
-    it('shares a concurrent lookup and keeps logging requests private and individually counted', async () => {
+    it('shares a concurrent lookup and keeps legacy logging requests uncached and individually counted without visitor IDs', async () => {
         const [publicResponse, first, second] = await Promise.all([
             suggest('q=college&types=college,course'),
             suggest('q=College&types=course,college&log=1&aid=one'),
@@ -28,11 +28,11 @@ describe('autocomplete caching', () => {
         expect(mocks.search).toHaveBeenCalledTimes(1);
         expect(mocks.limit).toHaveBeenCalledTimes(3);
         expect(publicResponse.headers.get('cache-control')).toBe('public, max-age=20, s-maxage=60');
-        expect(first.headers.get('cache-control')).toMatch(/^private/);
-        expect(second.headers.get('cache-control')).toMatch(/^private/);
+        expect(first.headers.get('cache-control')).toBe('no-store');
+        expect(second.headers.get('cache-control')).toBe('no-store');
         expect(await first.json()).toMatchObject({ term: 'College' });
         expect(await second.json()).toMatchObject({ term: 'COLLEGE' });
-        expect(mocks.log.mock.calls.map(([event]) => event.anonymousId)).toEqual(['one', 'two']);
+        expect(mocks.log.mock.calls).toEqual([[{ term: 'College', resultCount: 0, scope: 'autocomplete' }], [{ term: 'College', resultCount: 0, scope: 'autocomplete' }]]);
     });
 
     it('retries after a handled database outage and only caches the recovered result', async () => {
@@ -40,9 +40,20 @@ describe('autocomplete caching', () => {
             markReadFailure();
             return { term, groups: [], total: 0, tookMs: 1 };
         });
-        expect((await suggest('q=recovery')).headers.get('cache-control')).toBe('no-store');
-        expect((await suggest('q=recovery')).headers.get('cache-control')).toContain('s-maxage=60');
+        expect((await suggest('q=JEE+Main')).headers.get('cache-control')).toBe('no-store');
+        expect((await suggest('q=JEE+Main')).headers.get('cache-control')).toContain('s-maxage=60');
         expect(mocks.search).toHaveBeenCalledTimes(2);
+    });
+
+    it('never caches or logs arbitrary query text or a supplied visitor ID', async () => {
+        const query = new URLSearchParams({ q: 'student@example.com', log: '1', aid: 'private-identifier' });
+        const first = await suggest(query.toString());
+        const second = await suggest(query.toString());
+        expect(first.headers.get('cache-control')).toBe('no-store');
+        expect(second.headers.get('cache-control')).toBe('no-store');
+        expect(mocks.search).toHaveBeenCalledTimes(2);
+        expect(await first.json()).toMatchObject({ term: 'student@example.com' });
+        expect(mocks.log.mock.calls).toEqual([[{ term: 'Other search', resultCount: 0, scope: 'autocomplete' }], [{ term: 'Other search', resultCount: 0, scope: 'autocomplete' }]]);
     });
 
     it('labels an unavailable search without logging a false zero-result event', async () => {
@@ -57,9 +68,9 @@ describe('autocomplete caching', () => {
     });
 
     it('checks the rate limit on every origin request before consulting the recent results', async () => {
-        await suggest('q=rate-limited');
+        await suggest('q=MBA');
         mocks.limit.mockResolvedValueOnce({ success: false, retryAfterSeconds: 42 });
-        const response = await suggest('q=rate-limited');
+        const response = await suggest('q=MBA');
         expect(response.status).toBe(429);
         expect(response.headers.get('retry-after')).toBe('42');
         expect(mocks.search).toHaveBeenCalledTimes(1);

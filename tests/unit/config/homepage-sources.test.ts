@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { HOMEPAGE_DRAFT_MAP } from '@/config/homepage-defaults';
-import { hasHomepageSource, replaceLegacyHomepageCopy } from '@/config/homepage-sources';
+import { hasHomepageSource, replaceLegacyHomepageCopy, replaceLegacyHomepageFaq } from '@/config/homepage-sources';
 import { parseSectionConfig } from '@/schemas/homepage.schema';
 
 describe('homepage evidence labels', () => {
@@ -42,5 +42,10 @@ describe('homepage evidence labels', () => {
         expect(replaceLegacyHomepageCopy('Free, unbiased counselling')).toBe('Personal guidance');
         expect(replaceLegacyHomepageCopy('Custom editorial text')).toBe('Custom editorial text');
         expect(replaceLegacyHomepageCopy(undefined)).toBeUndefined();
+        expect(replaceLegacyHomepageCopy('Top Colleges Students Are Shortlisting')).toBe('Explore featured colleges');
+        expect(replaceLegacyHomepageCopy('Download past 10 years papers')).toBe('Explore available previous-year papers');
+        expect(replaceLegacyHomepageFaq('<p>Custom admin answer.</p>')).toBe('<p>Custom admin answer.</p>');
+        const legacy = '<p>The first one-to-one session is genuinely free, and you are not asked for card details to book it. Our counsellors are salaried rather than paid per admission, so nobody has a reason to push you towards a particular college. Longer paid sessions with senior counsellors exist, and their price is shown before you book.</p>';
+        expect(replaceLegacyHomepageFaq(legacy)).not.toMatch(/salaried|paid sessions|guarantee/);
     });
 });

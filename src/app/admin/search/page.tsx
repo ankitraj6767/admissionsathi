@@ -25,7 +25,7 @@ export default async function AdminSearchPage({
         <>
             <AdminPageHeader
                 title="Search insights"
-                description="What visitors search for, which searches return nothing, and the synonym / promoted-result rules that fix them."
+                description="Anonymous educational search categories and zero-result counts. Other queries are grouped to protect visitor privacy."
                 icon="Search"
                 breadcrumbs={[{ label: 'Search insights' }]}
                 actions={
@@ -42,20 +42,20 @@ export default async function AdminSearchPage({
             />
 
             <div className="grid gap-4 lg:grid-cols-2">
-                <SectionCard title="Top searches — last 30 days" icon="TrendingUp">
+                <SectionCard title="Search categories — last 30 days" icon="TrendingUp">
                     {topTerms.length === 0 ? (
                         <EmptyState icon="Search" title="No searches recorded yet" className="py-8" />
                     ) : (
                         <ul className="divide-y divide-line text-[12.5px]">
                             {topTerms.map((term) => (
                                 <li key={term._id} className="flex items-center justify-between gap-2 py-2">
-                                    <Link
+                                    {term._id === 'other search' ? <span className="truncate font-semibold text-ink">Other search</span> : <Link
                                         href={`/search?q=${encodeURIComponent(term._id)}`}
                                         target="_blank"
                                         className="truncate font-semibold text-ink hover:text-navy-700"
                                     >
                                         {term._id}
-                                    </Link>
+                                    </Link>}
                                     <span className="flex shrink-0 items-center gap-2">
                                         {term.zero > 0 ? <Badge tone="red">{term.zero} zero-result</Badge> : null}
                                         <span className="font-bold text-navy-700">{term.count}</span>
@@ -69,7 +69,7 @@ export default async function AdminSearchPage({
                 <SectionCard
                     title="Zero-result searches"
                     icon="AlertTriangle"
-                    description="Fix these with a synonym, promoted result or new content"
+                    description="Review known public topics; other searches are grouped to protect privacy."
                 >
                     {zeroTerms.length === 0 ? (
                         <EmptyState icon="CheckCircle2" title="No zero-result searches" className="py-8" />
@@ -85,7 +85,7 @@ export default async function AdminSearchPage({
                     )}
                 </SectionCard>
 
-                <SectionCard title="Recent searches" icon="Clock">
+                <SectionCard title="Recent anonymous search categories" icon="Clock">
                     {recent.length === 0 ? (
                         <EmptyState icon="Search" title="No recent searches" className="py-8" />
                     ) : (

@@ -206,6 +206,14 @@ export async function listBookingsForUser(
     );
 }
 
+/** Owner-only, student-facing export fields, with operational notes omitted. */
+export async function listBookingsForUserExport(userId: string, limit = 200): Promise<CounsellingBookingDoc[]> {
+    return findLean<CounsellingBookingDoc>(CounsellingBooking, { user: userId }, {
+        sort: { scheduledAt: -1 }, limit,
+        projection: 'reference type mode studentName phone email counsellorName courseInterest scheduledAt durationMinutes timezone status cancellationReason studentSummary feedback createdAt updatedAt',
+    });
+}
+
 export async function updateBooking(
     id: string,
     update: Partial<CounsellingBookingDoc>,
@@ -238,33 +246,48 @@ export async function findBookingOwner(
     return { id: String(booking._id), userId: booking.user ? String(booking.user) : undefined };
 }
 
-export async function setBookingFeedback(
+// Compare-and-set using the actual scheduled date prevents concurrent stale changes
+// and refuses completed, cancelled, no-show or past sessions.
+export async function updateUpcomingBooking(
     id: string,
-    feedback: { rating: number; comment?: string; submittedAt: Date },
-): Promise<void> {
+    previousSchedule: Date | undefined,
+    ownerId: string | undefined,
+    update: Partial<CounsellingBookingDoc>,
+): Promise<CounsellingBookingDoc | null> {
+    if (!previousSchedule || previousSchedule.getTime() <= Date.now()) return null;
     await connectToDatabase();
-    await CounsellingBooking.updateOne({ _id: id }, { $set: { feedback } }).exec();
+    return CounsellingBooking.findOneAndUpdate({
+        _id: id, ...(ownerId ? { user: ownerId } : {}),
+        status: { $in: ['requested', 'confirmed', 'rescheduled'] },
+        scheduledAt: { $eq: previousSchedule, $gt: new Date() },
+    }, { $set: update }, { new: true }).lean<CounsellingBookingDoc>().exec();
 }
 
-/**
- * Folds one session rating into a counsellor's running average.
- * No-ops when the counsellor row is gone so feedback is never lost to an error.
- */
+/** Atomic first rating: only the owning student can rate a completed session. */
+export async function setBookingFeedback(
+    id: string,
+    ownerId: string,
+    feedback: { rating: number; comment?: string; submittedAt: Date },
+): Promise<CounsellingBookingDoc | null> {
+    await connectToDatabase();
+    return CounsellingBooking.findOneAndUpdate({
+        _id: id, user: ownerId, status: 'completed',
+        'feedback.rating': { $exists: false },
+    }, { $set: { feedback } }, { new: true }).lean<CounsellingBookingDoc>().exec();
+}
+
+/** Atomically fold in one accepted rating so simultaneous distinct sessions do
+ * not overwrite each other's counsellor counts. */
 export async function addCounsellorRating(counsellorId: string, rating: number): Promise<void> {
     await connectToDatabase();
-    const counsellor = await Counsellor.findById(counsellorId)
-        .select('rating')
-        .lean<{ rating: { average: number; count: number } }>()
-        .exec();
-    if (!counsellor) return;
-
-    const count = counsellor.rating.count + 1;
-    const average = (counsellor.rating.average * counsellor.rating.count + rating) / count;
-
-    await Counsellor.updateOne(
-        { _id: counsellorId },
-        { $set: { rating: { average: Number(average.toFixed(2)), count } } },
-    ).exec();
+    const count = { $ifNull: ['$rating.count', 0] };
+    const average = { $ifNull: ['$rating.average', 0] };
+    await Counsellor.updateOne({ _id: counsellorId }, [{
+        $set: {
+            'rating.count': { $add: [count, 1] },
+            'rating.average': { $divide: [{ $add: [{ $multiply: [average, count] }, rating] }, { $add: [count, 1] }] },
+        },
+    }]).exec();
 }
 
 /** Slots already taken for a counsellor in a half-open date range. */

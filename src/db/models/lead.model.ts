@@ -18,6 +18,8 @@ export interface UtmParams {
 export interface LeadDoc {
     _id: Types.ObjectId;
     reference: string;
+    /** Trusted session owner, never inferred from supplied contact details. */
+    user?: Types.ObjectId;
     name: string;
     phone: string;
     phoneNormalized: string;
@@ -79,6 +81,7 @@ const utmSchema = new Schema<UtmParams>(
 const leadSchema = new Schema<LeadDoc>(
     {
         reference: { type: String, required: true, unique: true, trim: true, uppercase: true },
+        user: { type: Schema.Types.ObjectId, ref: 'User', index: true },
         name: { type: String, required: true, trim: true, maxlength: 140 },
         phone: { type: String, required: true, trim: true, maxlength: 20 },
         /** digits only, last 10 kept — used for duplicate detection */

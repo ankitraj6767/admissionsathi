@@ -130,6 +130,21 @@ export function HeroSection({
                                     'relative min-w-0 overflow-hidden rounded-b-[24px] bg-linear-to-br from-navy-50 to-orange-50 lg:m-2 lg:ml-0 lg:rounded-[22px]',
                                     hasSameImage ? 'h-40 sm:h-52 lg:h-auto' : 'hidden lg:block',
                                 )}>
+                                    {showQuickActions && image.url === PHOTO_HERO_URL ? (
+                                        <div className="absolute inset-x-4 top-5 z-10 hidden space-y-2 lg:block">
+                                            <p className="px-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-700">Make your next decision</p>
+                                            <Link href="/college-match" className="flex items-center gap-2 rounded-xl border border-white/80 bg-white/80 px-3 py-2 text-xs font-bold text-navy-900 shadow-sm transition hover:bg-white">
+                                                <Compass className="h-4 w-4 shrink-0 text-orange-700" aria-hidden />
+                                                <span className="flex-1">Find my college match</span>
+                                                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                                            </Link>
+                                            <Link href="/admission-calendar" className="flex items-center gap-2 rounded-xl border border-white/80 bg-white/80 px-3 py-2 text-xs font-bold text-navy-900 shadow-sm transition hover:bg-white">
+                                                <CalendarDays className="h-4 w-4 shrink-0 text-orange-700" aria-hidden />
+                                                <span className="flex-1">Check official admission dates</span>
+                                                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                                            </Link>
+                                        </div>
+                                    ) : null}
                                     <Image
                                         src={image.url}
                                         alt={image.alt ?? ''}

@@ -173,7 +173,7 @@ export function CompareCollegesWidget({
                             <span className="mt-0.5 text-[9px] text-ink-soft">{college.ownership}</span>
 
                             <span className="mt-1.5">
-                                <RatingStars value={college.rating} size="sm" showValue />
+                                {college.ratingCount > 0 && college.rating > 0 ? <RatingStars value={college.rating} size="sm" showValue count={college.ratingCount} /> : <span className="text-[10px] text-ink-soft">No rating recorded</span>}
                             </span>
 
                             <span className="mt-1 text-[9.5px] font-semibold text-ink-soft">

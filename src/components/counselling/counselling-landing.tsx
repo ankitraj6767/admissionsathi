@@ -91,9 +91,9 @@ export async function CounsellingLanding({
 
                         <CtaBanner
                             title="Explore on your own first?"
-                            description="Use the predictors and comparison tools, then bring your shortlist to the session."
-                            ctaLabel="Open predictors"
-                            ctaUrl="/predictors"
+                            description={type === 'career' ? "Explore source-linked career pathways and practical learning activities, then bring your shortlist to the session." : "Use the predictors and comparison tools, then bring your shortlist to the session."}
+                            ctaLabel={type === 'career' ? "Open career explorer" : "Open predictors"}
+                            ctaUrl={type === 'career' ? "/career-explorer" : "/predictors"}
                             tone="teal"
                         />
                     </div>

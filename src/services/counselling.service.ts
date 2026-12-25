@@ -11,10 +11,11 @@ import {
     listBookingsForUser,
     pickCounsellorForAssignment,
     setBookingFeedback,
-    updateBooking,
+    updateUpcomingBooking,
 } from '@/db/repositories/counsellor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { addLeadActivity } from '@/db/repositories/lead.repository';
+import { ConflictError, NotFoundError } from '@/lib/action-helpers';
+import { addLeadActivity, normalizePhone } from '@/db/repositories/lead.repository';
 import { createLeadFromForm } from '@/services/lead.service';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit } from '@/services/audit.service';
@@ -38,6 +39,12 @@ export async function createBookingFromForm(
 ): Promise<CreateBookingResult> {
     const existing = await findBookingByIdempotencyKey(input.idempotencyKey);
     if (existing) {
+        // Never return a different account's booking, or a guest booking with different contact details.
+        if ((existing.user ? String(existing.user) : undefined) !== input.userId
+            || normalizePhone(existing.phone) !== normalizePhone(input.phone)
+            || (existing.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
+            throw new ConflictError('Unable to reuse this booking request. Please start a new booking.');
+        }
         return {
             reference: existing.reference,
             scheduledAt: existing.scheduledAt ?? new Date(),
@@ -177,12 +184,13 @@ export async function createBookingFromForm(
 export async function rescheduleBooking(
     bookingId: string,
     scheduledAt: Date,
-    reason?: string,
+    reason: string | undefined,
+    ownerId?: string,
 ): Promise<void> {
     const booking = await getBookingById(bookingId);
-    if (!booking) throw new Error('Booking not found');
+    if (!booking || (ownerId && String(booking.user) !== ownerId)) throw new NotFoundError('Booking not found.');
 
-    await updateBooking(bookingId, {
+    const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, {
         rescheduledFrom: booking.scheduledAt,
         scheduledAt,
         rescheduleCount: (booking.rescheduleCount ?? 0) + 1,
@@ -191,6 +199,8 @@ export async function rescheduleBooking(
             ? { internalNotes: `${booking.internalNotes ?? ''}\nRescheduled: ${reason}`.trim() }
             : {}),
     });
+
+    if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
 
     const whenLabel = scheduledAt.toLocaleString('en-IN', {
         dateStyle: 'medium',
@@ -213,11 +223,12 @@ export async function rescheduleBooking(
     });
 }
 
-export async function cancelBooking(bookingId: string, reason: string): Promise<void> {
+export async function cancelBooking(bookingId: string, reason: string, ownerId?: string): Promise<void> {
     const booking = await getBookingById(bookingId);
-    if (!booking) throw new Error('Booking not found');
+    if (!booking || (ownerId && String(booking.user) !== ownerId)) throw new NotFoundError('Booking not found.');
 
-    await updateBooking(bookingId, { status: 'cancelled', cancellationReason: reason });
+    const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, { status: 'cancelled', cancellationReason: reason });
+    if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
 
     // The student must be told, whoever cancelled. A silently cancelled session is
     // someone turning up to an empty meeting link.
@@ -269,17 +280,17 @@ export async function getBookingOwner(
  */
 export async function submitBookingFeedback(input: {
     bookingId: string;
+    ownerId: string;
     rating: number;
     comment?: string;
 }): Promise<boolean> {
-    const booking = await getBookingById(input.bookingId);
-    if (!booking) return false;
-
-    await setBookingFeedback(input.bookingId, {
+    const booking = await setBookingFeedback(input.bookingId, input.ownerId, {
         rating: input.rating,
         comment: input.comment,
         submittedAt: new Date(),
     });
+
+    if (!booking) return false;
 
     if (booking.counsellor) {
         await addCounsellorRating(String(booking.counsellor), input.rating);

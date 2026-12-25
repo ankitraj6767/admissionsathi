@@ -4,6 +4,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight } from 'lucide-react';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
+import { replaceLegacyHomepageCopy } from '@/config/homepage-sources';
 import type { PredictorDoc } from '@/db/models/predictor.model';
 import type { ResolvedSection } from '@/services/homepage.service';
 import type { CollegePredictorConfig } from '@/schemas/homepage.schema';
@@ -39,7 +40,7 @@ export function PredictorStrip({
                         {section.heading ?? 'Predict Your College'}
                     </h2>
                     {section.description ? (
-                        <p className="mt-1.5 text-[11.5px] leading-relaxed text-white/70">{section.description}</p>
+                        <p className="mt-1.5 text-[11.5px] leading-relaxed text-white/70">{replaceLegacyHomepageCopy(section.description)}</p>
                     ) : null}
                     {section.ctaLabel && section.ctaUrl ? (
                         <Link

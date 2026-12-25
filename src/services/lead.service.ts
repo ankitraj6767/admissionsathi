@@ -20,6 +20,7 @@ import { getSettings, readBool, readString } from '@/services/settings.service';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit } from '@/services/audit.service';
 import { clientFingerprint } from '@/lib/rate-limit';
+import { ConflictError } from '@/lib/action-helpers';
 import { logger } from '@/lib/logger';
 import type { LeadFormInput } from '@/schemas/lead.schema';
 import type { LeadDoc } from '@/db/models/lead.model';
@@ -66,6 +67,11 @@ export async function createLeadFromForm(
     // 1. Idempotency — a resubmitted form returns the original lead.
     const existing = await findLeadByIdempotencyKey(input.idempotencyKey);
     if (existing) {
+        if ((existing.user ? String(existing.user) : undefined) !== input.userId
+            || existing.phoneNormalized !== normalizePhone(input.phone)
+            || (existing.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
+            throw new ConflictError('Unable to reuse this enquiry request. Please start a new enquiry.');
+        }
         return { lead: existing, isDuplicate: false };
     }
 
@@ -99,6 +105,7 @@ export async function createLeadFromForm(
 
     const lead = await createLead({
         reference,
+        user: toObjectId(input.userId),
         name: input.name,
         phone: input.phone,
         phoneNormalized,
