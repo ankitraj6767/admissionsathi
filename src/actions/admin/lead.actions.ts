@@ -5,13 +5,13 @@ import {
     adminLeadCreateSchema,
     adminLeadUpdateSchema,
     bulkLeadUpdateSchema,
-    leadFilterSchema,
+    leadExportFilterSchema,
 } from '@/schemas/lead.schema';
 import {
     applyBulkLeadUpdate,
     applyLeadWorkflow,
     createLeadManually,
-    exportLeadsCsv,
+    buildLeadCsvExport,
 } from '@/services/admin/lead-admin.service';
 import { requirePermission } from '@/lib/auth/session';
 import { fail, runAction, succeed } from '@/lib/action-helpers';
@@ -91,14 +91,15 @@ export async function createLeadAction(
  */
 export async function exportLeadsAction(
     input: unknown,
-): Promise<ActionResult<{ csv: string; filename: string }>> {
+): Promise<ActionResult<{ csv: string; filename: string; count: number }>> {
     return runAction({ action: 'admin.lead.export' }, async () => {
         const actor = await requirePermission('lead.export');
-        const filters = leadFilterSchema.partial().parse(input ?? {});
+        await requirePermission('lead.read');
+        const filters = leadExportFilterSchema.parse(input ?? {});
 
-        const csv = await exportLeadsCsv(filters, actor);
+        const { csv, count } = await buildLeadCsvExport(filters, actor);
         const stamp = new Date().toISOString().slice(0, 10);
 
-        return succeed({ csv, filename: `leads-${stamp}.csv` }, 'Export ready.');
+        return succeed({ csv, filename: `leads-${stamp}.csv`, count }, `${count} lead(s) exported.`);
     });
 }

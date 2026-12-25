@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
+import { DataNotice, SectionCard } from '@/components/shared/content-blocks';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
-import { formatCompactINR, formatCurrency } from '@/lib/utils';
+import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 
 export async function generateMetadata({
     params,
@@ -24,48 +24,35 @@ export default async function CourseFeesPage({ params }: { params: Promise<{ slu
 
                 return (
                     <>
-                        <SectionCard title="Fee range" icon="IndianRupee">
-                            <KeyValueGrid
-                                columns={3}
+                        <SectionCard title="Recorded course fee range" icon="IndianRupee" description="Catalogue values are indicative and do not state a current official institutional fee schedule.">
+                            <GuideFacts
                                 items={[
-                                    { label: 'Lowest reported fee', value: formatCurrency(course.averageFee?.min) },
-                                    { label: 'Highest reported fee', value: formatCurrency(course.averageFee?.max) },
-                                    { label: 'Duration', value: course.durationLabel },
+                                    { label: 'Recorded fee (from)', value: recordedGuideAmount(course.averageFee?.min, course.averageFee?.currency) },
+                                    { label: 'Recorded fee (up to)', value: recordedGuideAmount(course.averageFee?.max, course.averageFee?.currency) },
+                                    { label: 'Duration', value: course.durationLabel || 'Not recorded' },
                                 ]}
                             />
                             <DataNotice className="mt-3" note={course.averageFee?.note} />
                         </SectionCard>
 
-                        <SectionCard title="Fees by college" icon="Building2" description="Annual tuition reported per college">
-                            <div className="overflow-x-auto">
-                                <table className="w-full text-left text-[12.5px]">
-                                    <thead>
-                                        <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                            <th className="py-2 pr-3">College</th>
-                                            <th className="py-2 pr-3">Seats</th>
-                                            <th className="py-2 pr-3">Annual fee</th>
-                                            <th className="py-2">Total fee</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {colleges.map((row) => (
-                                            <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
-                                                <td className="py-2.5 pr-3">
-                                                    <Link
-                                                        href={`/colleges/${row.collegeSlug}`}
-                                                        className="font-semibold text-ink hover:text-navy-700"
-                                                    >
-                                                        {row.collegeName}
-                                                    </Link>
-                                                </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{row.totalSeats ?? '—'}</td>
-                                                <td className="py-2.5 pr-3 font-bold text-ink">{formatCompactINR(row.annualFee)}</td>
-                                                <td className="py-2.5 text-ink-soft">{formatCompactINR(row.totalFee)}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                        <SectionCard title="Recorded fees by college" icon="Building2" description="Catalogue amounts are separate from official programme fee schedules. Select an institution to see its own source-linked notices when available.">
+                            {colleges.length === 0 ? (
+                                <GuideContent missing="No college-level fee records are published for this course. This is not evidence that fees are zero or that the course is unavailable." />
+                            ) : (
+                                <ul className="grid gap-3 sm:grid-cols-2">
+                                    {colleges.map((row) => (
+                                        <li key={String(row._id)} className="min-w-0 rounded-2xl border border-line p-4">
+                                            <Link href={`/colleges/${row.collegeSlug}`} className="break-words text-sm font-extrabold text-navy-900 hover:underline">{row.collegeName}</Link>
+                                            <GuideFacts className="mt-3" items={[
+                                                { label: 'Recorded annual fee', value: recordedGuideAmount(row.annualFee, 'INR') },
+                                                { label: 'Recorded total fee', value: recordedGuideAmount(row.totalFee, 'INR') },
+                                                { label: 'Seats recorded', value: row.totalSeats ?? 'Not recorded' },
+                                            ]} />
+                                            <Link href={`/colleges/${row.collegeSlug}/fees`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">View college fee sources →</Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                             <Link
                                 href={`/colleges/course/${course.slug}`}
                                 className="link-more mt-3 inline-flex"

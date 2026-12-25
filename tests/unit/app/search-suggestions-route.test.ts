@@ -45,6 +45,17 @@ describe('autocomplete caching', () => {
         expect(mocks.search).toHaveBeenCalledTimes(2);
     });
 
+    it('labels an unavailable search without logging a false zero-result event', async () => {
+        mocks.search.mockImplementationOnce(async (term: string) => {
+            markReadFailure();
+            return { term, groups: [], total: 0, tookMs: 1 };
+        });
+        const response = await suggest('q=outage&log=1&aid=one');
+        expect(await response.json()).toMatchObject({ unavailable: true, total: 0 });
+        expect(response.headers.get('cache-control')).toBe('no-store');
+        expect(mocks.log).not.toHaveBeenCalled();
+    });
+
     it('checks the rate limit on every origin request before consulting the recent results', async () => {
         await suggest('q=rate-limited');
         mocks.limit.mockResolvedValueOnce({ success: false, retryAfterSeconds: 42 });

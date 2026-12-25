@@ -1,6 +1,7 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound, redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
+import { CourseTabs } from '@/components/courses/course-tabs';
 import { CtaBanner } from '@/components/shared/content-blocks';
 import { getCourseSection } from '@/services/course.service';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -13,7 +14,7 @@ export type { CourseSubpageKind };
 const LABELS: Record<CourseSubpageKind, { title: string; description: string }> = {
     specializations: {
         title: 'Specialisations',
-        description: 'Popular specialisations, focus areas and expected salary ranges.',
+        description: 'Catalogue specialisations, focus areas and recorded salary ranges.',
     },
     admission: {
         title: 'Admission process',
@@ -21,7 +22,7 @@ const LABELS: Record<CourseSubpageKind, { title: string; description: string }> 
     },
     syllabus: {
         title: 'Syllabus',
-        description: 'Semester-wise curriculum outline, core papers and practical work.',
+        description: 'Curriculum outline and skills where recorded; confirm the institution handbook.',
     },
     career: {
         title: 'Career & scope',
@@ -29,7 +30,7 @@ const LABELS: Record<CourseSubpageKind, { title: string; description: string }> 
     },
     fees: {
         title: 'Fees',
-        description: 'Indicative fee ranges, additional costs and financing options.',
+        description: 'Recorded indicative amounts and institution-specific fee checks.',
     },
 };
 
@@ -78,7 +79,8 @@ export async function CourseSubpage({
             />
 
             <PageHeader
-                eyebrow={course.categoryName}
+                variant="directory"
+                eyebrow={course.categoryName || "Course guide"}
                 title={`${course.name} — ${meta.title}`}
                 description={meta.description}
                 breadcrumbs={[
@@ -89,15 +91,17 @@ export async function CourseSubpage({
                 ]}
                 actions={
                     <Link
-                        href={`/courses/${course.slug}`}
-                        className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
+                        href="/admission-planner"
+                        className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800"
                     >
-                        Full course overview
+                        Open admission planner
                     </Link>
                 }
-            />
+            >
+                <CourseTabs slug={course.slug} />
+            </PageHeader>
 
-            <div className="shell space-y-4 py-6">
+            <div className="shell min-w-0 space-y-5 py-6">
                 {children(detail)}
 
                 <CtaBanner

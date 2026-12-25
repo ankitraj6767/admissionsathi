@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { getRoleByKey, updateRolePermissions } from '@/services/role.service';
 import { PERMISSIONS, ROLES } from '@/config/permissions';
 import { requirePermission } from '@/lib/auth/session';
+import { can, AuthorizationError } from '@/lib/auth/rbac';
 import { recordAudit } from '@/services/audit.service';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
 import type { ActionResult } from '@/types/common';
@@ -33,6 +34,15 @@ export async function updateRolePermissionsAction(
         if (!role) throw new NotFoundError('Role not found.');
 
         const previous = role.permissions;
+        if (data.roleKey === 'student' && data.permissions.length) {
+            return fail('Student accounts cannot hold administrative permissions.', 'CONFLICT');
+        }
+        if (!actor.roles.includes('super_admin')) {
+            if (actor.roles.includes(data.roleKey) || [...previous, ...data.permissions].some((permission) => !actor.permissions.includes(permission))) {
+                throw new AuthorizationError('You cannot edit your own role or permissions beyond your access.');
+            }
+            if (!can(actor, 'roles.manage')) throw new AuthorizationError();
+        }
 
         // The data layer refuses the immutable super admin row; anything else that
         // fails to match here disappeared between the read and the write.
@@ -53,7 +63,7 @@ export async function updateRolePermissionsAction(
 
         return succeed(
             { roleKey: data.roleKey, count: data.permissions.length },
-            `${role.name} now has ${data.permissions.length} permission(s). Users must sign in again for changes to take effect in their session.`,
+            `${role.name} now has ${data.permissions.length} permission(s). Changes take effect on the next protected server request.`,
         );
     });
 }

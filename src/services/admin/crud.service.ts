@@ -22,7 +22,9 @@ import { parseVideoUrl, toEmbedUrl } from '@/lib/media/video';
 import { safeWebUrl } from '@/lib/url';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } from '@/lib/auth/admin-mutation';
-import type { SessionActor } from '@/lib/auth/rbac';
+import { resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
+import { readLiveRolePermissions } from '@/db/repositories/live-access.repository';
+import { knownRoleKeys, resolveLiveAccess } from '@/lib/auth/live-permissions';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import type { Paginated } from '@/types/common';
@@ -430,6 +432,14 @@ async function applyDenormalisation(
     }
 }
 
+/** Use the same live role definitions for target grants as for the calling actor. */
+async function mutationPermissionResolver(resource: AdminResource, records: Record<string, unknown>[]) {
+    if (resource.model !== 'User') return resolvePermissions;
+    const roleRows = await readLiveRolePermissions(records.flatMap((record) => knownRoleKeys(record.roles)));
+    return (roles: string[], extras: string[] = [], denied: string[] = []) =>
+        resolveLiveAccess(roles, extras, denied, roleRows).permissions;
+}
+
 export async function createResourceDoc(
     resource: AdminResource,
     values: Record<string, unknown>,
@@ -438,7 +448,7 @@ export async function createResourceDoc(
     const model = modelFor(resource);
 
     const payload = toUpdatePayload(resource, values);
-    authorizeAdminMutation(actor, resource, null, payload, 'create');
+    authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
 
     // auto slug when the resource has one and the field is empty
     if (resource.slugField && !payload[resource.slugField]) {
@@ -473,7 +483,7 @@ export async function updateResourceDoc(
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
     const payload = toUpdatePayload(resource, values);
-    authorizeAdminMutation(actor, resource, existing, payload, 'update');
+    authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
     await applyDenormalisation(resource, payload);
 
     // Slug history is included in the same authorised/guarded write.
@@ -509,7 +519,7 @@ export async function deleteResourceDoc(
     const existing = await findAdminDocById(model, id);
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
-    authorizeAdminMutation(actor, resource, existing, {}, 'delete');
+    authorizeAdminMutation(actor, resource, existing, {}, 'delete', await mutationPermissionResolver(resource, [existing]));
     const label = String(existing[resource.titleField] ?? id);
 
     if (resource.softDelete) {
@@ -536,7 +546,7 @@ export async function restoreResourceDoc(
     const model = modelFor(resource);
     const existing = await findAdminDocById(model, id, true);
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
-    authorizeAdminMutation(actor, resource, existing, {}, 'restore');
+    authorizeAdminMutation(actor, resource, existing, {}, 'restore', await mutationPermissionResolver(resource, [existing]));
     const matched = await setAdminDocValues(model, id, {
         isDeleted: false, deletedAt: null, deletedBy: null, updatedBy: actor.id,
     }, { guard: mutationGuard(resource, existing) });
@@ -563,7 +573,8 @@ export async function bulkUpdateStatus(
     const unique = [...new Set(ids)];
     const existing = await findAdminMutationDocs(model, unique);
     if (existing.length !== unique.length) throw new NotFoundError('One or more selected records no longer exist.');
-    for (const record of existing) authorizeAdminMutation(actor, resource, record, { status }, 'update');
+    const resolveEffective = await mutationPermissionResolver(resource, existing);
+    for (const record of existing) authorizeAdminMutation(actor, resource, record, { status }, 'update', resolveEffective);
     const guard = {
         $or: existing.map((record) => ({ _id: record._id, ...mutationGuard(resource, record) })),
     };

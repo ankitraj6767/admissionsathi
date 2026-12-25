@@ -1,0 +1,238 @@
+'use client';
+
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { Button } from '@/components/ui/button';
+import { IntentLink as Link } from '@/components/ui/intent-link';
+import {
+    ADMISSION_CATEGORIES, admissionEventStatus, admissionPrecisionNote, admissionStatusLabel,
+    filterAdmissionCalendar, formatAdmissionDate, formatAdmissionRange, indianCalendarDay,
+    type AdmissionCalendarData, type AdmissionCalendarEvent, type AdmissionCalendarFilters,
+} from '@/lib/admission-calendar';
+import { downloadAdmissionCalendar } from '@/lib/admission-calendar-ics';
+
+const subscribeHydration = () => () => undefined;
+const clientReady = () => true;
+const serverReady = () => false;
+
+const fieldClass = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink focus:border-navy-500';
+const defaultFilters: AdmissionCalendarFilters = { view: 'upcoming', category: 'all', confidence: 'all', query: '' };
+
+function CalendarEventCard({
+    event,
+    now,
+    selected,
+    interactive,
+    onSelect,
+}: {
+    event: AdmissionCalendarEvent;
+    now: number;
+    selected: boolean;
+    interactive: boolean;
+    onSelect: (id: string) => void;
+}) {
+    const status = admissionEventStatus(event, now);
+    const statusStyle = status === 'past' ? 'bg-muted text-ink-soft'
+        : status === 'current' ? 'bg-green-50 text-ink' : 'bg-navy-50 text-navy-700';
+
+    return (
+        <article className="flex min-w-0 flex-col rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
+            <div className="flex flex-wrap gap-2">
+                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${statusStyle}`}>{admissionStatusLabel(event, now)}</span>
+                <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${event.tentative ? 'bg-orange-50 text-orange-700' : 'bg-navy-50 text-navy-700'}`}>
+                    {event.tentative ? 'Tentative in source' : 'Issuer-listed date'}
+                </span>
+            </div>
+            <p className="mt-3 text-xs font-bold uppercase tracking-wider text-navy-600">{event.category} • {event.cycle}</p>
+            <h3 className="mt-1 break-words text-lg font-extrabold leading-snug text-navy-800">{event.subject}</h3>
+            <p className="mt-1 break-words text-sm font-semibold text-ink">{event.title}</p>
+            <p className="mt-1 text-xs leading-relaxed text-ink-soft">{event.authority}</p>
+
+            <dl className="mt-4 rounded-xl border border-navy-100 bg-navy-50 p-3">
+                <dt className="text-xs font-bold uppercase tracking-wide text-navy-600">Recorded date{event.end ? 's' : ''}</dt>
+                <dd className="mt-1 break-words text-base font-extrabold leading-snug text-navy-800">{formatAdmissionRange(event)}</dd>
+                <dd className="mt-1 text-xs leading-relaxed text-navy-700">{admissionPrecisionNote(event)}</dd>
+            </dl>
+            {event.note && <p className="mt-3 break-words text-sm leading-relaxed text-ink-soft">{event.note}</p>}
+            <p className="mt-3 text-xs text-ink-soft">Source reviewed {formatAdmissionDate(event.reviewedOn)}. Check subsequent official notices.</p>
+            <div className="mt-1 flex flex-wrap gap-x-3">
+                <a className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-4"
+                    href={event.sourceUrl} target="_blank" rel="noopener noreferrer">Official date source ↗</a>
+                {event.portalUrl !== event.sourceUrl && (
+                    <a className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-4"
+                        href={event.portalUrl} target="_blank" rel="noopener noreferrer">{event.kind === 'scholarship' ? 'NSP student portal' : 'Official exam portal'} ↗</a>
+                )}
+                <Link href={event.detailHref} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 hover:underline">
+                    {event.kind === 'scholarship' ? 'Scholarship directory' : 'Exam details'} →
+                </Link>
+            </div>
+            <label className={`mt-auto flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold ${selected ? 'border-navy-700 bg-navy-50 text-navy-800' : 'border-line text-ink hover:bg-muted'}`}>
+                <input type="checkbox" checked={selected} disabled={!interactive} className="h-5 w-5 shrink-0 accent-navy-700"
+                    onChange={() => onSelect(event.id)}
+                    aria-label={`Select ${event.subject}: ${event.title} for calendar export`} />
+                <span>{selected ? 'Selected for export' : 'Select for calendar export'}</span>
+            </label>
+        </article>
+    );
+}
+
+export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCalendarData; initialNow: number }) {
+    const hydrated = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
+    const [now, setNow] = useState(initialNow);
+    const [filters, setFilters] = useState<AdmissionCalendarFilters>(defaultFilters);
+    const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const [notice, setNotice] = useState('');
+
+    useEffect(() => {
+        const tick = window.setInterval(() => setNow(Date.now()), 30_000);
+        return () => window.clearInterval(tick);
+    }, []);
+
+    const visible = filterAdmissionCalendar(data.events, filters, now);
+    const selected = data.events.filter((event) => selectedIds.includes(event.id));
+    const selectedHidden = selected.filter((event) => !visible.some((row) => row.id === event.id)).length;
+    const selectedTentative = selected.filter((event) => event.tentative).length;
+    const upcoming = data.events.filter((event) => admissionEventStatus(event, now) !== 'past').length;
+    const tentativeCount = data.events.filter((event) => event.tentative).length;
+    const today = indianCalendarDay(now);
+    const noteQuery = filters.query.trim().toLowerCase();
+    const visibleCycles = data.examCycles.filter((exam) =>
+        (filters.category === 'all' || filters.category === exam.category)
+        && (!noteQuery || [exam.subject, exam.category, exam.note].join(' ').toLowerCase().includes(noteQuery)));
+
+    function toggleEvent(id: string) {
+        setSelectedIds((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+        setNotice('');
+    }
+
+    function exportSelection() {
+        if (!selected.length) return;
+        try {
+            downloadAdmissionCalendar(selected);
+            setNotice('Calendar file generated on this device. Import it manually if you choose. No calendar was connected or reminder scheduled.');
+        } catch {
+            setNotice('Could not download the calendar file in this browser. Your selections have not changed.');
+        }
+    }
+
+    return (
+        <div className="min-w-0 space-y-5" aria-busy={!hydrated}>
+            <div className="grid gap-3 sm:grid-cols-3" aria-label="Reviewed calendar summary">
+                {[
+                    { label: 'Upcoming / current', value: upcoming, detail: 'According to recorded dates in India time' },
+                    { label: 'Tentative entries', value: tentativeCount, detail: 'Clearly marked, subject to issuer updates' },
+                    { label: 'Reviewed date entries', value: data.events.length, detail: '2027 exams and AY 2026–27 scholarships' },
+                ].map((stat) => (
+                    <div key={stat.label} className="rounded-panel border border-line bg-white p-4 shadow-card">
+                        <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">{stat.label}</p>
+                        <p className="mt-1 text-3xl font-extrabold text-navy-800">{stat.value}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{stat.detail}</p>
+                    </div>
+                ))}
+            </div>
+
+            <aside className="rounded-xl border border-navy-100 bg-navy-50 p-4 text-sm leading-relaxed text-navy-800">
+                <strong>Reviewed snapshot, not a live deadline guarantee.</strong> Exam source review: {formatAdmissionDate(data.examReviewDate)}.
+                Scholarship source review: {formatAdmissionDate(data.scholarshipReviewDate)}. Today in India: {formatAdmissionDate(today)}.
+                The 2027 exam/admission cycle includes events that occurred in 2026. Scholarship dates are AY 2026–27 student windows; eligibility, renewal and award decisions are separate.
+                Source issuers may revise dates; always verify the latest notice before registering or applying.
+            </aside>
+
+            <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="calendar-filters-heading">
+                <h2 id="calendar-filters-heading" className="text-lg font-extrabold text-navy-800">Find admission dates</h2>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <label className="min-w-0 text-sm font-bold text-ink">
+                        Date view
+                        <select disabled={!hydrated} className={`${fieldClass} mt-1.5 font-normal`} value={filters.view}
+                            onChange={(event) => setFilters((previous) => ({ ...previous, view: event.target.value as AdmissionCalendarFilters['view'] }))}>
+                            <option value="upcoming">Upcoming / current</option>
+                            <option value="past">Past recorded dates</option>
+                            <option value="all">All reviewed dates</option>
+                        </select>
+                    </label>
+                    <label className="min-w-0 text-sm font-bold text-ink">
+                        Category
+                        <select disabled={!hydrated} className={`${fieldClass} mt-1.5 font-normal`} value={filters.category}
+                            onChange={(event) => setFilters((previous) => ({ ...previous, category: event.target.value as AdmissionCalendarFilters['category'] }))}>
+                            <option value="all">All categories</option>
+                            {ADMISSION_CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
+                        </select>
+                    </label>
+                    <label className="min-w-0 text-sm font-bold text-ink">
+                        Source status
+                        <select disabled={!hydrated} className={`${fieldClass} mt-1.5 font-normal`} value={filters.confidence}
+                            onChange={(event) => setFilters((previous) => ({ ...previous, confidence: event.target.value as AdmissionCalendarFilters['confidence'] }))}>
+                            <option value="all">All source statuses</option>
+                            <option value="confirmed">Issuer-listed (not tentative)</option>
+                            <option value="tentative">Tentative in source</option>
+                        </select>
+                    </label>
+                    <label className="min-w-0 text-sm font-bold text-ink">
+                        Find exam or scholarship
+                        <input type="search" disabled={!hydrated} maxLength={100} value={filters.query} placeholder="e.g. GATE or Pragati"
+                            className={`${fieldClass} mt-1.5 font-normal`}
+                            onChange={(event) => setFilters((previous) => ({ ...previous, query: event.target.value }))} />
+                    </label>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                    <p role="status" className="text-sm font-medium text-ink-soft">Showing {visible.length} of {data.events.length} reviewed dates</p>
+                    <Button type="button" variant="ghost" size="md" disabled={!hydrated} onClick={() => setFilters(defaultFilters)}>Reset filters</Button>
+                </div>
+            </section>
+
+            <section aria-labelledby="calendar-export-heading" className="rounded-panel border border-navy-100 bg-navy-50 p-4 sm:p-5">
+                <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1 basis-56">
+                        <h2 id="calendar-export-heading" className="text-lg font-extrabold text-navy-800">Export selected dates · {selected.length}</h2>
+                        <p className="mt-1 text-sm leading-relaxed text-navy-800">
+                            Choose dates below, then download a local .ics file. Application windows export boundary markers; scholarship selections export the student deadline date. Tentative selections remain clearly marked.
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-navy-700">
+                            {selectedHidden > 0 && <span className="font-bold">{selectedHidden} selected outside current filters. </span>}
+                            {selectedTentative > 0 && <span className="font-bold">{selectedTentative} tentative selected. </span>}
+                            No account, calendar synchronization or automatic reminders.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                        <Button type="button" variant="navy" size="md" disabled={!hydrated || selected.length === 0} onClick={exportSelection}>Download selected (.ics)</Button>
+                        <Button type="button" variant="outlineNavy" size="md" disabled={!hydrated || selected.length === 0}
+                            onClick={() => { setSelectedIds([]); setNotice('Selection cleared.'); }}>Clear selection</Button>
+                    </div>
+                </div>
+                <p role="status" className={notice ? 'mt-3 rounded-lg bg-white p-3 text-sm font-semibold text-navy-800' : 'sr-only'}>{notice}</p>
+            </section>
+
+            {visible.length === 0 ? (
+                <div className="rounded-panel border border-dashed border-navy-200 bg-white p-8 text-center">
+                    <h2 className="text-lg font-extrabold text-navy-800">No reviewed dates match this view</h2>
+                    <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">Try a different date view, category or search. Some exam cycles do not yet have a verified issuer date in this snapshot.</p>
+                    <Button type="button" variant="outlineNavy" size="md" className="mt-4" disabled={!hydrated} onClick={() => setFilters(defaultFilters)}>Reset filters</Button>
+                </div>
+            ) : (
+                <section aria-label="Reviewed dates" className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                    {visible.map((event) => <CalendarEventCard key={event.id} event={event} now={now} selected={selectedIds.includes(event.id)} interactive={hydrated} onSelect={toggleEvent} />)}
+                </section>
+            )}
+
+            {visibleCycles.length > 0 && (
+                <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="calendar-cycle-notes-heading">
+                    <h2 id="calendar-cycle-notes-heading" className="text-lg font-extrabold text-navy-800">Exam cycle source notes</h2>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">An exam without a verified date cannot be exported. Review the relevant issuer portal for newer notices or a later session.</p>
+                    <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                        {visibleCycles.map((exam) => (
+                            <details key={exam.subject} className="min-w-0 rounded-xl border border-line px-3">
+                                <summary className="min-h-11 cursor-pointer py-3 text-sm font-bold text-navy-800">
+                                    {exam.subject} <span className="font-medium text-ink-soft">· {exam.datedCount ? `${exam.datedCount} reviewed date${exam.datedCount === 1 ? '' : 's'}` : 'No verified date'}</span>
+                                </summary>
+                                <p className="break-words pb-2 text-xs leading-relaxed text-ink-soft">{exam.note}</p>
+                                <div className="flex flex-wrap gap-x-3">
+                                    <a href={exam.portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline">Official portal ↗</a>
+                                    {exam.sourceUrl !== exam.portalUrl && <a href={exam.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline">Reviewed source ↗</a>}
+                                </div>
+                            </details>
+                        ))}
+                    </div>
+                </section>
+            )}
+        </div>
+    );
+}

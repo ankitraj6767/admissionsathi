@@ -125,6 +125,16 @@ export const leadFilterSchema = z.object({
 
 export type LeadFilterInput = z.infer<typeof leadFilterSchema>;
 
+const exportDate = z.iso.date().optional();
+export const leadExportFilterSchema = leadFilterSchema.omit({ page: true, pageSize: true }).extend({
+    q: z.string().trim().max(120).optional(),
+    assignedTo: z.string().regex(/^[0-9a-f]{24}$/i, 'Choose a valid counsellor').optional(),
+    from: exportDate,
+    to: exportDate,
+}).refine((data) => !data.from || !data.to || data.from <= data.to, {
+    message: 'The start date must be on or before the end date.', path: ['from'],
+});
+
 export const bulkLeadUpdateSchema = z.object({
     ids: z.array(z.string().min(1)).min(1).max(200),
     status: z.enum(LEAD_STATUSES).optional(),

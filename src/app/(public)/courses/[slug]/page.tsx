@@ -6,15 +6,14 @@ import {
     CtaBanner,
     DataNotice,
     FaqAccordion,
-    KeyValueGrid,
-    RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
 import { CourseCard, toCourseCard } from '@/components/courses/course-card';
 import { getCourseDetail } from '@/services/course.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
-import { formatCompactINR, formatCurrency } from '@/lib/utils';
+import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
+import { CourseTabs } from '@/components/courses/course-tabs';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildCourseJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 
@@ -56,15 +55,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
     const faqJson = buildFaqJsonLd((course.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
 
-    const tabs = [
-        { label: 'Overview', href: `/courses/${course.slug}` },
-        { label: 'Colleges', href: `/colleges/course/${course.slug}` },
-        { label: 'Specialisations', href: `/courses/${course.slug}/specializations` },
-        { label: 'Admission', href: `/courses/${course.slug}/admission` },
-        { label: 'Syllabus', href: `/courses/${course.slug}/syllabus` },
-        { label: 'Fees', href: `/courses/${course.slug}/fees` },
-        { label: 'Career', href: `/courses/${course.slug}/career` },
-    ];
+
 
     return (
         <>
@@ -88,9 +79,10 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             />
 
             <PageHeader
-                eyebrow={course.categoryName}
+                variant="directory"
+                eyebrow={course.categoryName || "Course guide"}
                 title={course.name}
-                description={course.overview ? undefined : `${course.level} • ${course.durationLabel}`}
+                description={[course.level, course.durationLabel].filter(Boolean).join(" · ") || "Explore this programme, institution-level requirements and your next steps."}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Courses', href: '/courses' },
@@ -100,58 +92,45 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                     <>
                         <Link
                             href={`/colleges/course/${course.slug}`}
-                            className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
+                            className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800"
                         >
-                            {course.collegeCount} colleges
+                            Browse colleges
                         </Link>
                         <Link
-                            href={`/book-counselling?course=${course.slug}`}
-                            className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
+                            href="/admission-planner"
+                            className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 hover:bg-navy-50"
                         >
-                            Get free guidance
+                            Open admission planner
                         </Link>
                     </>
                 }
             >
-                <nav aria-label="Course sections" className="overflow-x-auto no-scrollbar">
-                    <ul className="flex min-w-max gap-1.5">
-                        {tabs.map((tab) => (
-                            <li key={tab.href}>
-                                <Link
-                                    href={tab.href}
-                                    className="inline-flex h-8 items-center rounded-pill border border-white/20 bg-white/10 px-3 text-[11.5px] font-semibold text-white hover:bg-white/20"
-                                >
-                                    {tab.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
+                <CourseTabs slug={course.slug} />
             </PageHeader>
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <div className="space-y-4">
+                <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+                    <div className="min-w-0 space-y-5">
                         <SectionCard title="Course overview" icon={course.icon ?? 'GraduationCap'}>
-                            <KeyValueGrid
-                                columns={4}
+                            <GuideFacts
                                 className="mb-4"
                                 items={[
-                                    { label: 'Level', value: course.level },
-                                    { label: 'Duration', value: course.durationLabel },
-                                    { label: 'Study modes', value: course.studyModes?.join(', ') || '—' },
-                                    { label: 'Colleges', value: course.collegeCount },
+                                    { label: 'Level', value: course.level || 'Not recorded' },
+                                    { label: 'Duration', value: course.durationLabel || 'Not recorded' },
+                                    { label: 'Study modes', value: course.studyModes?.join(', ') || 'Not recorded' },
+                                    { label: 'Catalogue college count', value: course.collegeCount ?? 'Not recorded' },
                                 ]}
                             />
-                            <RichText html={course.overview} />
+                            <GuideContent html={course.overview} missing="A detailed overview is not published in our catalogue. Check the exact curriculum and award with individual institutions." />
                         </SectionCard>
 
                         <SectionCard title="Eligibility" icon="ShieldCheck">
-                            <RichText html={course.eligibility} />
+                            <GuideContent html={course.eligibility} missing="Eligibility requirements are not recorded. Verify your qualification, subjects and category against each institution’s official admission notice." />
+                            <Link href={`/courses/${course.slug}/admission`} className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">Review admission requirements →</Link>
                         </SectionCard>
 
                         <SectionCard title="Admission process" icon="Route">
-                            <RichText html={course.admissionProcess} />
+                            <GuideContent html={course.admissionProcess} missing="The admission route is not recorded. Individual institutions may use different entrance exams, merit lists or counselling rounds." />
                             {exams.length > 0 ? (
                                 <div className="mt-3 flex flex-wrap gap-1.5">
                                     {exams.map((exam) => (
@@ -163,23 +142,23 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             ) : null}
                         </SectionCard>
 
-                        <SectionCard title="Fees" icon="IndianRupee">
-                            <KeyValueGrid
-                                columns={3}
+                        <SectionCard title="Recorded course fee range" icon="IndianRupee" description="Indicative catalogue amounts, not a current institutional fee quote. Verify the applicable academic cycle, fee basis and category.">
+                            <GuideFacts
                                 items={[
-                                    { label: 'Average fee (from)', value: formatCurrency(course.averageFee?.min) },
-                                    { label: 'Average fee (up to)', value: formatCurrency(course.averageFee?.max) },
-                                    { label: 'Currency', value: course.averageFee?.currency ?? 'INR' },
+                                    { label: 'Recorded fee (from)', value: recordedGuideAmount(course.averageFee?.min, course.averageFee?.currency) },
+                                    { label: 'Recorded fee (up to)', value: recordedGuideAmount(course.averageFee?.max, course.averageFee?.currency) },
+                                    { label: 'Currency', value: course.averageFee?.currency || 'Not recorded' },
                                 ]}
                             />
                             <DataNotice className="mt-3" note={course.averageFee?.note} />
+                            <Link href={`/courses/${course.slug}/fees`} className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">Compare recorded college fees →</Link>
                         </SectionCard>
 
                         {specializations.length > 0 ? (
                             <SectionCard
                                 title="Specialisations"
                                 icon="ListChecks"
-                                description={`${specializations.length} popular specialisations`}
+                                description={`${specializations.length} catalogue specialisations`}
                                 actions={
                                     <Link href={`/courses/${course.slug}/specializations`} className="link-more">
                                         View all →
@@ -203,25 +182,25 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                         ) : null}
 
                         <SectionCard title="Syllabus" icon="BookOpenCheck">
-                            <RichText html={course.syllabusHtml} />
+                            <GuideContent html={course.syllabusHtml} missing="The syllabus is not recorded. Confirm the curriculum from each university’s current programme handbook." />
                         </SectionCard>
 
-                        <SectionCard title="Career & salary" icon="TrendingUp">
-                            <KeyValueGrid
-                                columns={2}
+                        <SectionCard title="Career & salary" icon="TrendingUp" description="Recorded indicative figures vary by role, institution, geography and experience; they are not placement guarantees.">
+                            <GuideFacts
                                 className="mb-3"
                                 items={[
                                     {
-                                        label: 'Average starting salary',
-                                        value: course.averageSalary?.min ? formatCompactINR(course.averageSalary.min) : '—',
+                                        label: 'Recorded salary (from)',
+                                        value: recordedGuideAmount(course.averageSalary?.min, 'INR'),
                                     },
                                     {
-                                        label: 'Experienced salary (up to)',
-                                        value: course.averageSalary?.max ? formatCompactINR(course.averageSalary.max) : '—',
+                                        label: 'Recorded salary (up to)',
+                                        value: recordedGuideAmount(course.averageSalary?.max, 'INR'),
                                     },
                                 ]}
                             />
-                            <RichText html={course.careerHtml} />
+                            <GuideContent html={course.careerHtml} missing="Detailed career guidance is not yet recorded for this programme." />
+                            <DataNotice className="mt-3" note={course.averageSalary?.note} />
 
                             {course.jobRoles?.length ? (
                                 <div className="mt-3">
@@ -258,33 +237,36 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                                 icon="Building2"
                                 actions={
                                     <Link href={`/colleges/course/${course.slug}`} className="link-more">
-                                        View all {course.collegeCount} →
+                                        Browse directory →
                                     </Link>
                                 }
                             >
                                 <ul className="divide-y divide-line">
                                     {colleges.slice(0, 6).map((row) => (
-                                        <li key={String(row._id)} className="flex items-center justify-between gap-3 py-2.5">
+                                        <li key={String(row._id)} className="flex flex-wrap items-start justify-between gap-3 py-3">
                                             <div className="min-w-0">
                                                 <Link
                                                     href={`/colleges/${row.collegeSlug}`}
-                                                    className="block truncate text-[13px] font-bold text-ink hover:text-navy-700"
+                                                    className="block break-words text-sm font-bold text-ink hover:text-navy-700"
                                                 >
                                                     {row.collegeName}
                                                 </Link>
                                                 <p className="text-[11px] text-ink-soft">
-                                                    {row.durationLabel} • {row.studyMode}
-                                                    {row.totalSeats ? ` • ${row.totalSeats} seats` : ''}
+                                                    {row.durationLabel || 'Duration not recorded'} · {row.studyMode || 'Mode not recorded'}
+                                                    {row.totalSeats != null ? ` · ${row.totalSeats} seats recorded` : ' · Seats not recorded'}
                                                 </p>
                                             </div>
-                                            <span className="shrink-0 text-[12.5px] font-bold text-ink">
-                                                {formatCompactINR(row.annualFee)}/yr
-                                            </span>
+                                            <Link href={`/colleges/${row.collegeSlug}/fees`} className="min-w-0 rounded-xl bg-navy-50 px-3 py-2 text-xs font-semibold text-navy-700 hover:underline"><span className="block">Recorded annual fee</span><span className="block font-bold">{recordedGuideAmount(row.annualFee, 'INR')}</span><span className="block mt-1">College fee sources →</span></Link>
                                         </li>
                                     ))}
                                 </ul>
                             </SectionCard>
-                        ) : null}
+                        ) : (
+                            <SectionCard title="College options" icon="Building2">
+                                <GuideContent missing="No college programme records are linked in this catalogue. That does not mean the course is unavailable. Check institution websites and browse related courses." />
+                                <Link href="/college-match" className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">Find matching colleges →</Link>
+                            </SectionCard>
+                        )}
 
                         {course.faqs?.length ? (
                             <SectionCard title="FAQs" icon="CircleHelp">
@@ -300,24 +282,32 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                         />
                     </div>
 
-                    <aside className="space-y-4">
+                    <aside className="min-w-0 space-y-4">
+                        <SectionCard title="Plan your next step" icon="ListChecks" description="Build a shortlist and confirm the official requirements.">
+                            <div className="grid gap-2">
+                                <Link href={`/courses/${course.slug}/admission`} className="flex min-h-11 items-center justify-between rounded-xl bg-navy px-3 py-2 text-sm font-bold text-white hover:bg-navy-800">Check eligibility →</Link>
+                                <Link href="/college-match" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Find matching colleges →</Link>
+                                <Link href="/scholarships" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore scholarships →</Link>
+                                <Link href={`/book-counselling?course=${course.slug}`} className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Get free guidance →</Link>
+                            </div>
+                        </SectionCard>
                         <SectionCard title="Quick facts" icon="Info">
                             <ul className="space-y-2 text-[12.5px]">
                                 <li className="flex items-center justify-between gap-2">
                                     <span className="text-ink-soft">Category</span>
-                                    <span className="font-bold text-ink">{course.categoryName}</span>
+                                    <span className="font-bold text-ink">{course.categoryName || 'Not recorded'}</span>
                                 </li>
                                 <li className="flex items-center justify-between gap-2">
                                     <span className="text-ink-soft">Level</span>
-                                    <span className="font-bold text-ink">{course.level}</span>
+                                    <span className="font-bold text-ink">{course.level || 'Not recorded'}</span>
                                 </li>
                                 <li className="flex items-center justify-between gap-2">
                                     <span className="text-ink-soft">Duration</span>
-                                    <span className="font-bold text-ink">{course.durationLabel}</span>
+                                    <span className="font-bold text-ink">{course.durationLabel || 'Not recorded'}</span>
                                 </li>
                                 <li className="flex items-center justify-between gap-2">
-                                    <span className="text-ink-soft">Colleges</span>
-                                    <span className="font-bold text-ink">{course.collegeCount}</span>
+                                    <span className="text-ink-soft">Catalogue college count</span>
+                                    <span className="font-bold text-ink">{course.collegeCount ?? 'Not recorded'}</span>
                                 </li>
                             </ul>
                         </SectionCard>

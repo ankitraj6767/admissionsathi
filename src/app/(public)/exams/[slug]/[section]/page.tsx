@@ -1,13 +1,13 @@
-import { isNimcet2027Demo, nimcet2027PendingCopy } from '@/config/nimcet-2027-demo';
+import { isNimcet2027Demo, nimcet2027PendingCopy, nimcetOfficialPortal } from '@/config/nimcet-2027-demo';
 import { Nimcet2027Pending } from '@/components/exams/nimcet-2027-pending';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { isCat2027 } from '@/config/cat-2027';
+import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { Cat2027Schedule } from '@/components/exams/cat-2027-schedule';
 import { Engineering2027Schedule } from '@/components/exams/engineering-2027-schedule';
 import { engineering2027Schedule } from '@/config/engineering-2027';
-import { isXat2027, Xat2027Eligibility, Xat2027Pattern, Xat2027ProgrammeSelection, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
-import { Gate2027Schedule, isGate2027 } from '@/components/exams/gate-2027-schedule';
+import { isXat2027, xat2027, Xat2027Eligibility, Xat2027Pattern, Xat2027ProgrammeSelection, Xat2027Schedule } from '@/components/exams/xat-2027-schedule';
+import { Gate2027Schedule, gate2027Portal, isGate2027 } from '@/components/exams/gate-2027-schedule';
 import { Law2027AdmitCard, Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -20,15 +20,15 @@ import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } f
 import { EXAM_SECTION_SEGMENTS } from '@/config/exam-sections';
 import {
     CtaBanner,
-    KeyValueGrid,
-    RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { getExamDetail } from '@/services/exam.service';
 import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
 import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
-import { formatCurrency } from '@/lib/utils';
+import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
+import { SafeLink } from '@/components/shared/safe-link';
+import { safeWebUrl } from '@/lib/url';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -99,6 +99,7 @@ export default async function ExamSectionPage({
     const jeeScheduleSection = isOfficialScheduleSection ? verifiedSchedule : null;
     const iniScheduleSection = isOfficialScheduleSection || section === 'counselling' ? iniSchedule : null;
     const meta = SECTION_META[section]!;
+    const portalHref = safeWebUrl(isNimcet2027Demo(exam) ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite));
 
     const htmlBySection: Record<string, string | undefined> = {
         eligibility: exam.eligibilityHtml,
@@ -123,6 +124,7 @@ export default async function ExamSectionPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow={`${exam.shortName} ${exam.examYear}`}
                 title={`${exam.shortName} ${meta.title}`}
                 description={nimcetDemoSection ? nimcet2027PendingCopy : meta.description}
@@ -132,11 +134,22 @@ export default async function ExamSectionPage({
                     { label: exam.shortName, href: `/exams/${exam.slug}` },
                     { label: meta.title },
                 ]}
+                actions={
+                    <>
+                        <SafeLink href={portalHref} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800">Official portal</SafeLink>
+                        <Link href="/admission-planner" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold text-navy-700 hover:bg-navy-50">Open admission planner</Link>
+                    </>
+                }
             >
                 <ExamTabs base={`/exams/${exam.slug}`} />
             </PageHeader>
 
-            <div className="shell space-y-4 py-6">
+            <div className="shell min-w-0 space-y-5 py-6">
+                {isOfficialScheduleSection ? (
+                    <p className="rounded-xl border border-navy-100 bg-white px-4 py-3 text-sm leading-relaxed text-ink-soft">
+                        Confirm the cycle, category, exact fee and deadline using the conducting body’s official notice; unrecorded dates are not evidence that an application is closed.
+                    </p>
+                ) : null}
                 {catScheduleSection ? <Cat2027Schedule /> : null}
                 {iniScheduleSection ? <IniCetJanuary2027Schedule schedule={iniScheduleSection} showExam={section !== 'dates' || !hasSourcedDates} /> : null}
                 {pendingScheduleSection && !hasSourcedDates ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}
@@ -158,7 +171,7 @@ export default async function ExamSectionPage({
                 {(section === 'dates' || section === 'application') && engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
                 {(hasSourcedDates && sectionDates.length > 0 && !lawAdmitCard) ? <SourceExamSchedule dates={sectionDates} /> : null}
                 {section === 'dates' && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule && !hasSourcedDates ? (
-                    calendar.length ? <SourceExamSchedule dates={calendar} /> : <SectionCard title="Full schedule" icon="CalendarDays"><EmptyState icon="CalendarDays" title="Schedule not published yet" /></SectionCard>
+                    calendar.length ? <SourceExamSchedule dates={calendar} /> : <SectionCard title="Schedule not published yet in this catalogue" icon="CalendarDays"><GuideContent missing="No examination dates are recorded for this cycle. Check the issuer’s official portal for current notifications." /></SectionCard>
                 ) : null}
 
                 {section === 'application' && xatSchedule ? (
@@ -171,12 +184,11 @@ export default async function ExamSectionPage({
                 ) : null}
                 {section === 'application' && !nimcetDemoSection && !catSchedule && !verifiedSchedule && !iniSchedule && !pendingSchedule && !xatSchedule && !engineeringSchedule ? (
                     <SectionCard title="Application fee" icon="IndianRupee">
-                        <KeyValueGrid
-                            columns={3}
+                        <GuideFacts
                             items={[
-                                { label: 'General', value: formatCurrency(exam.applicationFee?.general) },
-                                { label: 'Reserved categories', value: formatCurrency(exam.applicationFee?.reserved) },
-                                { label: 'Note', value: exam.applicationFee?.note ?? '—' },
+                                { label: 'Recorded General fee', value: recordedGuideAmount(exam.applicationFee?.general, 'INR') },
+                                { label: 'Recorded Reserved fee', value: recordedGuideAmount(exam.applicationFee?.reserved, 'INR') },
+                                { label: 'Note', value: exam.applicationFee?.note || 'Not recorded' },
                             ]}
                         />
                     </SectionCard>
@@ -196,7 +208,7 @@ export default async function ExamSectionPage({
                                                 className="flex items-center justify-between gap-2 rounded-[10px] border border-line px-3 py-2.5 transition-colors hover:border-navy-200 hover:bg-muted/50"
                                             >
                                                 <span className="min-w-0">
-                                                    <span className="block truncate text-[12.5px] font-bold text-ink">{paper.title}</span>
+                                                    <span className="block break-words text-[12.5px] font-bold text-ink">{paper.title}</span>
                                                     <span className="block text-[11px] text-ink-soft">
                                                         {paper.year} • {paper.fileSizeKb ? `${paper.fileSizeKb} KB` : 'PDF'}
                                                     </span>
@@ -221,7 +233,7 @@ export default async function ExamSectionPage({
                                                 className="flex items-center justify-between gap-2 rounded-[10px] border border-line px-3 py-2.5 transition-colors hover:border-navy-200 hover:bg-muted/50"
                                             >
                                                 <span className="min-w-0">
-                                                    <span className="block truncate text-[12.5px] font-bold text-ink">{mock.title}</span>
+                                                    <span className="block break-words text-[12.5px] font-bold text-ink">{mock.title}</span>
                                                     <span className="block text-[11px] text-ink-soft">
                                                         {mock.questionCount ?? '—'} questions • {mock.durationMinutes ?? '—'} min
                                                     </span>
@@ -243,17 +255,9 @@ export default async function ExamSectionPage({
                     <SectionCard title="XAT 2027 exam pattern" icon="ClipboardList"><Xat2027Pattern /></SectionCard>
                 ) : null}
 
-                {!nimcetDemoSection && !(xatSchedule && ['eligibility', 'pattern'].includes(section)) && htmlBySection[section] !== undefined && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {!nimcetDemoSection && !(xatSchedule && ['eligibility', 'pattern'].includes(section)) && Object.hasOwn(htmlBySection, section) && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
-                        {htmlBySection[section] ? (
-                            <RichText html={htmlBySection[section]} />
-                        ) : (
-                            <EmptyState
-                                icon="FileText"
-                                title="This section is being prepared"
-                                description="Our editorial team updates exam content as official notifications are released."
-                            />
-                        )}
+                        <GuideContent html={htmlBySection[section]} missing="This information is not recorded for the cycle. Check the conducting body’s current official bulletin for requirements and instructions." />
                     </SectionCard>
                 ) : null}
 

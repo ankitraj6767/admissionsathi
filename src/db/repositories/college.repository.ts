@@ -14,7 +14,7 @@ import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
-import { escapeRegex } from '@/lib/utils';
+import { catalogQuery, rankCatalogCandidates } from '@/lib/catalog-search';
 import { DEMO_COLLEGE_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     aggregateLean,
@@ -113,8 +113,7 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
     const filter: FilterQuery<CollegeDoc> = { ...PUBLISHED };
 
     if (filters.q) {
-        const rx = new RegExp(escapeRegex(filters.q), 'i');
-        filter.$or = [{ name: rx }, { shortName: rx }, { cityName: rx }, { stateName: rx }, { aliases: rx }];
+        Object.assign(filter, catalogQuery([filters.q], 'college'));
     }
     if (filters.stateId) filter.state = filters.stateId;
     if (filters.cityId) filter.city = filters.cityId;
@@ -230,27 +229,20 @@ export async function listSimilarColleges(
     );
 }
 
-export async function collegeAutocomplete(term: string, limit = 6): Promise<CollegeDoc[]> {
-    const rx = new RegExp(`${escapeRegex(term)}`, 'i');
-    return findLean<CollegeDoc>(
+export async function collegeAutocomplete(terms: string | readonly string[], limit = 6): Promise<CollegeDoc[]> {
+    const queries = typeof terms === 'string' ? [terms] : terms;
+    const rows = await findLean<CollegeDoc>(
         College,
-        { ...PUBLISHED, $or: [{ name: rx }, { shortName: rx }, { aliases: rx }] },
+        { ...PUBLISHED, isDeleted: { $ne: true }, ...catalogQuery(queries, 'college') },
         {
-            sort: { isFeatured: -1, 'rating.overall': -1 },
-            limit,
+            sort: { name: 1, slug: 1 },
+            limit: Math.min(120, Math.max(40, limit * 12)),
             projection: {
-                name: 1,
-                slug: 1,
-                shortName: 1,
-                cityName: 1,
-                stateName: 1,
-                logo: 1,
-                ownership: 1,
-                'rating.overall': 1,
-                'feeRange.min': 1,
+                name: 1, slug: 1, shortName: 1, aliases: 1, cityName: 1, stateName: 1, ownership: 1,
             },
         },
     );
+    return rankCatalogCandidates(rows, queries, 'college', limit);
 }
 
 export async function countPublishedColleges(filter: FilterQuery<CollegeDoc> = {}): Promise<number> {

@@ -24,7 +24,7 @@ export default async function AdminAuditLogsPage({
         <>
             <AdminPageHeader
                 title="Audit logs"
-                description="Every admin mutation with actor, entity, before/after values, hashed IP, user agent and request id. Passwords, tokens and secrets are never stored here."
+                description="Recorded administrative activity with actor, entity, before/after values, hashed IP and request ID. Known credential fields are redacted on display; legacy entries may predate the current safeguards."
                 icon="Eye"
                 breadcrumbs={[{ label: 'Audit logs' }]}
             />

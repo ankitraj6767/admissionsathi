@@ -39,10 +39,8 @@ export const authConfig = {
         authorized({ auth, request }) {
             const { pathname } = request.nextUrl;
             const isLoggedIn = Boolean(auth?.user);
-            const roles = (auth?.user as { roles?: string[] } | undefined)?.roles ?? [];
-            const isStaff = roles.some((r) => r !== 'student');
-
-            if (pathname.startsWith('/admin')) return isLoggedIn && isStaff;
+            // The token establishes identity only. Server layouts/actions verify live roles.
+            if (pathname.startsWith('/admin')) return isLoggedIn;
             if (pathname.startsWith('/dashboard')) return isLoggedIn;
             return true;
         },

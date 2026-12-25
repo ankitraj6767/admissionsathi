@@ -74,10 +74,10 @@ export async function GET(request: NextRequest) {
         }
     } catch (error) {
         if (!(error instanceof UncacheableRead)) throw error;
-        result = error.getFallback();
+        result = { ...(error.getFallback() as Suggestions), unavailable: true };
     }
 
-    if (log) {
+    if (log && !result.unavailable) {
         void logSearchQuery({ term: rawTerm, resultCount: result.total, anonymousId, scope: 'autocomplete' });
     }
     return NextResponse.json({ ...result, term }, {

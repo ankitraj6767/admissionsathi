@@ -145,6 +145,25 @@ describe('globalSearch', () => {
         });
     });
 
+    it('actually searches admin synonym alternatives and deduplicates an exact hit', async () => {
+        await seedCollege({ shortName: 'DTU' });
+        await SearchSynonym.create({
+            term: 'engineering-campus',
+            synonyms: ['Delhi Technological University', 'DTU'],
+            status: 'active',
+        });
+        const response = await globalSearch('engineering-campus', { types: ['college'] });
+        expect(response.total).toBe(1);
+        expect(response.groups[0]?.hits[0]?.url).toBe('/colleges/delhi-technological-university');
+    });
+
+    it('matches published Indian acronyms plus city variants and never draft records', async () => {
+        await seedCollege({ name: 'Indian Institute of Technology Bombay', cityName: 'Mumbai', slug: 'iit-bombay' });
+        await seedCollege({ name: 'Indian Institute of Technology Bombay (draft)', cityName: 'Mumbai', slug: 'draft-iit', status: 'draft' });
+        const response = await globalSearch('IIT Mumbai', { types: ['college'] });
+        expect(response.groups[0]?.hits.map((hit) => hit.url)).toEqual(['/colleges/iit-bombay']);
+    });
+
     it('ignores an inactive synonym rule', async () => {
         await seedCollege();
         await SearchSynonym.create({

@@ -128,11 +128,11 @@ export function SearchBox({
 
         fetch(`/api/search/suggest?${params}`, { signal: controller.signal })
             .then((res) => (res.ok ? res.json() : null))
-            .then((data: { groups: SearchGroup[]; total: number } | null) => {
+            .then((data: { groups: SearchGroup[]; total: number; unavailable?: boolean } | null) => {
                 if (controller.signal.aborted) return;
-                setSuggestions({ term, groups: data?.groups ?? [], typeFilter, unavailable: data === null });
+                setSuggestions({ term, groups: data?.groups ?? [], typeFilter, unavailable: data === null || data.unavailable });
                 setActiveIndex(-1);
-                if (!data) return;
+                if (!data || data.unavailable) return;
                 track({
                     name: data.total === 0 ? ANALYTICS_EVENTS.searchZeroResults : ANALYTICS_EVENTS.search,
                     properties: { term, results: data.total, ...(batchLog ? { scope: 'autocomplete' } : {}) },
@@ -307,7 +307,7 @@ export function SearchBox({
                         <div className="px-3 py-6 text-center">
                             <p className="text-[13px] font-semibold text-ink">{suggestions?.unavailable ? "Suggestions unavailable" : `No matches for “${term.trim()}”`}</p>
                             <p className="mt-1 text-[12px] text-ink-soft">
-                                Try a shorter keyword, or{' '}
+                                {suggestions?.unavailable ? 'Retry shortly, or ' : 'Try an abbreviation such as IIT Delhi or a course such as B.Tech, or '}
                                 <button
                                     type="button"
                                     className="font-semibold text-orange hover:underline"

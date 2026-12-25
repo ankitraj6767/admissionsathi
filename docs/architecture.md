@@ -393,7 +393,7 @@ Points worth knowing:
 - **Clearing an assignment uses `$unset`.** `$set: { field: undefined }` is a no-op in MongoDB and silently leaves the old counsellor in place, so `updateLead` takes an explicit `unset` list.
 - **Assignment is a separate permission.** `lead.update` covers stage, priority, follow-up and notes; reassigning requires `lead.assign` and exporting requires `lead.export`. The actions check each independently, and the workflow form only sends `assignedTo` when the actor may change it.
 - **Counsellor load stays honest.** Assigning increments the new counsellor's `activeLeadCount` and decrements the previous one, so the round-robin in `pickCounsellorForAssignment` does not drift.
-- **The CSV export goes through a Server Action, not a file URL**, so it sits behind the same permission check as every mutation, is audited, is capped at 5,000 projected rows, and never includes the consent IP hash. Cells are quote-escaped and values starting `= + - @` are prefixed with an apostrophe to defuse spreadsheet formula injection.
+- **The CSV export goes through a Server Action, not a file URL**, so it sits behind the same permission check as every mutation, requires both lead.read and lead.export, succeeds only after a durable audit record, refuses results exceeding 5,000 matching projected rows rather than silently truncating, and never includes the consent IP hash. Cells are quote-escaped and suspicious formula prefixes are neutralised.
 - **Drag-and-drop is native HTML DnD** with a status `<select>` on every card, so the board is fully operable from the keyboard.
 
 ## Auth and RBAC flow

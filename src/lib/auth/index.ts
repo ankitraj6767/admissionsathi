@@ -4,7 +4,8 @@ import Google from 'next-auth/providers/google';
 import { z } from 'zod';
 import { authConfig } from './auth.config';
 import { verifyPassword } from './password';
-import { resolvePermissions } from './rbac';
+import { resolveLiveAccess } from './live-permissions';
+import { readLiveRolePermissions } from '@/db/repositories/live-access.repository';
 import { connectToDatabase } from '@/db/connect';
 import { User } from '@/db/models/user.model';
 import { env } from '@/lib/env';
@@ -33,7 +34,7 @@ const LOCK_MINUTES = 15;
  * the login action then relabelled "Invalid email or password". Copying the
  * arrays out of the proxy and coercing the scalars keeps the payload cloneable.
  */
-function toSessionUser(user: {
+async function toSessionUser(user: {
     _id: unknown;
     name: string;
     email: string;
@@ -49,12 +50,7 @@ function toSessionUser(user: {
         name: String(user.name),
         email: String(user.email),
         image: user.image ? String(user.image) : null,
-        roles,
-        permissions: resolvePermissions(
-            roles,
-            Array.from(user.extraPermissions ?? [], String),
-            Array.from(user.deniedPermissions ?? [], String),
-        ).map((permission) => String(permission)),
+        ...resolveLiveAccess(roles, user.extraPermissions, user.deniedPermissions, await readLiveRolePermissions(roles)),
     };
 }
 
@@ -147,7 +143,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                 // Same DataCloneError trap as the credentials path: never assign a
                 // Mongoose array onto the object that becomes the JWT payload.
-                const session = toSessionUser(created);
+                const session = await toSessionUser(created);
                 user.id = session.id;
                 user.roles = session.roles;
                 user.permissions = session.permissions;
@@ -158,7 +154,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
             await User.updateOne({ _id: existing._id }, { $set: { lastLoginAt: new Date() } });
 
-            const session = toSessionUser(existing);
+            const session = await toSessionUser(existing);
             user.id = session.id;
             user.roles = session.roles;
             user.permissions = session.permissions;

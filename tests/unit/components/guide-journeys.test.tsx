@@ -1,0 +1,129 @@
+// @vitest-environment jsdom
+import { render, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { GuideContent, recordedGuideAmount } from '@/components/shared/guide-content';
+import { CourseTabs } from '@/components/courses/course-tabs';
+import { ExamTabs } from '@/components/exams/exam-tabs';
+import CourseDetailPage from '@/app/(public)/courses/[slug]/page';
+import ExamDetailPage from '@/app/(public)/exams/[slug]/page';
+import ExamSectionPage from '@/app/(public)/exams/[slug]/[section]/page';
+
+const controls = vi.hoisted(() => ({
+    pathname: '/courses/fixture',
+    course: {} as Record<string, unknown>,
+    exam: {} as Record<string, unknown>,
+    dates: [] as unknown[],
+    collegeRows: [] as unknown[],
+}));
+vi.mock('next/navigation', () => ({
+    usePathname: () => controls.pathname,
+    useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
+    notFound: () => { throw Error('not found'); },
+    redirect: () => { throw Error('redirect'); },
+}));
+vi.mock('@/components/analytics/view-count-tracker', () => ({ ViewCountTracker: () => null }));
+vi.mock('@/services/course.service', () => ({
+    getCourseDetail: async () => ({ course: controls.course, specializations: [], colleges: controls.collegeRows, related: [], articles: [] }),
+}));
+vi.mock('@/services/exam.service', () => ({
+    getExamDetail: async () => ({ exam: controls.exam, dates: controls.dates, colleges: { items: [] }, papers: [], mocks: [], articles: [], predictors: [] }),
+}));
+
+beforeEach(() => {
+    controls.pathname = '/courses/fixture';
+    controls.course = {
+        _id: 'course', slug: 'fixture', name: 'Fixture programme', categoryName: 'Engineering',
+        level: 'UG', durationLabel: '', overview: '<p><br></p>', collegeCount: 0, studyModes: [],
+        averageFee: { currency: 'USD', min: 0, max: 2500, note: 'Recorded catalogue figure' },
+    };
+    controls.exam = {
+        _id: 'exam', slug: 'fixture-exam', name: 'Fixture entrance examination', shortName: 'Fixture',
+        examYear: 2027, level: 'National', category: 'Engineering', conductingBody: 'Example exam body',
+        mode: [], officialWebsite: 'javascript:alert(1)', acceptedByCollegeCount: 0,
+    };
+    controls.dates = [];
+    controls.collegeRows = [];
+});
+
+describe('source-first guide journeys', () => {
+    it('preserves actual zero, currency, decimal amounts and missing values without inventing fees', () => {
+        expect(recordedGuideAmount(undefined, 'INR')).toBe('Not recorded');
+        expect(recordedGuideAmount(-1, 'INR')).toBe('Not recorded');
+        expect(recordedGuideAmount(0, 'INR')).toBe('₹0');
+        expect(recordedGuideAmount(2500.5, 'USD')).toContain('2,500.5');
+        expect(recordedGuideAmount(2500, undefined)).toBe('2,500 (currency not recorded)');
+    });
+
+    it('keeps admin-authored text and image-only content; blank rich text has an explicit replacement', () => {
+        const { container, rerender } = render(<GuideContent html="<p><br></p>" missing="Not recorded yet" />);
+        expect(screen.getByText('Not recorded yet')).toBeInTheDocument();
+        rerender(<GuideContent html="<p>Official notice text</p>" missing="Not recorded yet" />);
+        expect(screen.getByText('Official notice text')).toBeInTheDocument();
+        expect(screen.queryByText('Not recorded yet')).not.toBeInTheDocument();
+        rerender(<GuideContent html={'<img src="/brand/logo.svg" alt="CMS image" />'} missing="Not recorded yet" />);
+        expect(container.querySelector('img')).toHaveAttribute('alt', 'CMS image');
+        expect(screen.queryByText('Not recorded yet')).not.toBeInTheDocument();
+    });
+
+    it('marks active course and exam deep links while preserving every section destination', () => {
+        controls.pathname = '/courses/fixture/fees';
+        const { rerender } = render(<CourseTabs slug="fixture" />);
+        let nav = screen.getByRole('navigation', { name: 'Course sections' });
+        expect(within(nav).getAllByRole('link')).toHaveLength(7);
+        expect(within(nav).getByRole('link', { name: 'Fees' })).toHaveAttribute('aria-current', 'page');
+        expect(within(nav).getByRole('link', { name: 'Colleges' })).toHaveAttribute('href', '/colleges/course/fixture');
+        controls.pathname = '/exams/fixture-exam/admit-card';
+        rerender(<ExamTabs base="/exams/fixture-exam" />);
+        nav = screen.getByRole('navigation', { name: 'Exam sections' });
+        expect(within(nav).getAllByRole('link')).toHaveLength(11);
+        expect(within(nav).getByRole('link', { name: 'Admit Card' })).toHaveAttribute('aria-current', 'page');
+    });
+
+    it('course overview offers next steps and distinguishes a missing eligibility/duration from recorded fee', async () => {
+        render(await CourseDetailPage({ params: Promise.resolve({ slug: 'fixture' }) }));
+        expect(screen.getByRole('heading', { level: 1, name: 'Fixture programme' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Open admission planner' })).toHaveAttribute('href', '/admission-planner');
+        expect(screen.getByText(/Eligibility requirements are not recorded/)).toBeInTheDocument();
+        expect(screen.getByText(/No college programme records are linked/)).toBeInTheDocument();
+        expect(screen.getByText('Recorded catalogue figure')).toBeInTheDocument();
+        expect(screen.getByText(/US\$2,500|\$2,500/)).toBeInTheDocument();
+        expect(screen.getAllByText('Not recorded').length).toBeGreaterThan(1);
+    });
+
+    it('an exact college fee link is reachable and an unknown annual fee is not formatted as an amount', async () => {
+        controls.collegeRows = [{ _id: 'college', collegeSlug: 'example-college', collegeName: 'Example college', totalSeats: 0 }];
+        render(await CourseDetailPage({ params: Promise.resolve({ slug: 'fixture' }) }));
+        expect(screen.getByRole('link', { name: /College fee sources/ })).toHaveAttribute('href', '/colleges/example-college/fees');
+        expect(screen.getByText(/0 seats recorded/)).toBeInTheDocument();
+    });
+
+    it('exam overview gives explicit no-date/eligibility states and never exposes an unsafe portal', async () => {
+        controls.pathname = '/exams/fixture-exam';
+        const { container } = render(await ExamDetailPage({ params: Promise.resolve({ slug: 'fixture-exam' }) }));
+        expect(screen.getByText(/No examination dates are recorded/)).toBeInTheDocument();
+        expect(screen.getByText('Official portal not recorded.')).toBeInTheDocument();
+        expect(screen.getByText(/Eligibility is not recorded here/)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Check exam dates' })).toHaveAttribute('href', '/exams/fixture-exam/dates');
+        expect(screen.getByRole('link', { name: /Explore official admission calendar/ })).toHaveAttribute('href', '/admission-calendar');
+        expect(container.innerHTML).not.toContain('javascript:');
+    });
+
+    it('exam overview preserves real issuer-linked date rows ahead of overview and links official portal', async () => {
+        controls.pathname = '/exams/fixture-exam';
+        controls.exam.officialWebsite = 'https://jeemain.nta.nic.in/';
+        controls.dates = [{ _id: 'official', examShortName: 'JEE Main', event: 'Fixture registration', examYear: 2027, startDate: '2027-01-01', description: 'Issuer: https://www.nta.gov.in/official.pdf; reviewed 2026-12-25.', isTentative: true, isKeyDate: true }];
+        render(await ExamDetailPage({ params: Promise.resolve({ slug: 'fixture-exam' }) }));
+        expect(screen.getByText(/Issuer-linked catalogue dates are shown below/)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Issuer notice/ })).toHaveAttribute('href', 'https://www.nta.gov.in/official.pdf');
+        expect(screen.getByText('Tentative')).toBeInTheDocument();
+        const calendar = screen.getByRole('heading', { name: 'Exam calendar' });
+        const overview = screen.getByRole('heading', { name: 'Overview' });
+        expect(calendar.compareDocumentPosition(overview) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('missing exam section displays an actionable no-data state, not an empty decorative panel', async () => {
+        controls.pathname = '/exams/fixture-exam/eligibility';
+        render(await ExamSectionPage({ params: Promise.resolve({ slug: 'fixture-exam', section: 'eligibility' }) }));
+        expect(screen.getByText(/This information is not recorded for the cycle/)).toBeInTheDocument();
+    });
+});

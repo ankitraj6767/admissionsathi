@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import { RichText, SectionCard } from '@/components/shared/content-blocks';
+import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
+import { GuideContent } from '@/components/shared/guide-content';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 
 export async function generateMetadata({
@@ -24,7 +25,7 @@ export default async function CourseSyllabusPage({ params }: { params: Promise<{
                 return (
                     <>
                         <SectionCard title="Curriculum outline" icon="BookOpenCheck">
-                            <RichText html={course.syllabusHtml} />
+                            <GuideContent html={course.syllabusHtml} missing="The curriculum is not recorded in this catalogue. Consult your institution’s current official programme handbook." />
                         </SectionCard>
 
                         {course.skills?.length ? (
@@ -39,7 +40,7 @@ export default async function CourseSyllabusPage({ params }: { params: Promise<{
                             </SectionCard>
                         ) : null}
 
-                        <SectionCard title="Assessment pattern" icon="ClipboardList">
+                        <SectionCard title="Examples of assessment methods" icon="ClipboardList" description="General examples vary by course and institution; these are not the published examination pattern.">
                             <ul className="list-disc space-y-1.5 pl-5 text-[12.5px] text-ink-soft">
                                 <li>Internal assessment through assignments, quizzes and mid-term tests</li>
                                 <li>End-semester theory and practical examinations</li>

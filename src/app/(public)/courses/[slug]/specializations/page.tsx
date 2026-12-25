@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
+import { SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
-import { formatCompactINR } from '@/lib/utils';
+import { GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 
 export async function generateMetadata({
     params,
@@ -27,9 +27,9 @@ export default async function CourseSpecializationsPage({
                 const { specializations } = detail;
 
                 return (
-                    <SectionCard title="Available specialisations" icon="ListChecks">
+                    <SectionCard title="Catalogue specialisations" icon="ListChecks" description="Availability, duration and indicative salaries vary by institution and have not necessarily been verified for every programme.">
                         {specializations.length === 0 ? (
-                            <EmptyState icon="ListChecks" title="Specialisations are being added" />
+                            <EmptyState icon="ListChecks" title="No specialisations recorded" description="Confirm available specialisations directly with the institution." />
                         ) : (
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {specializations.map((spec) => (
@@ -38,19 +38,18 @@ export default async function CourseSpecializationsPage({
                                         {spec.description ? (
                                             <p className="mt-1 text-[12px] leading-relaxed text-ink-soft">{spec.description}</p>
                                         ) : null}
-                                        <KeyValueGrid
+                                        <GuideFacts
                                             className="mt-3"
-                                            columns={2}
                                             items={[
                                                 {
                                                     label: 'Duration',
-                                                    value: spec.durationMonths ? `${spec.durationMonths} months` : '—',
+                                                    value: spec.durationMonths != null && spec.durationMonths > 0 ? `${spec.durationMonths} months` : 'Not recorded',
                                                 },
                                                 {
-                                                    label: 'Salary range',
-                                                    value: spec.averageSalary?.min
-                                                        ? `${formatCompactINR(spec.averageSalary.min)} – ${formatCompactINR(spec.averageSalary.max)}`
-                                                        : '—',
+                                                    label: 'Recorded salary range',
+                                                    value: spec.averageSalary?.min != null || spec.averageSalary?.max != null
+                                                        ? `${recordedGuideAmount(spec.averageSalary?.min, 'INR')} – ${recordedGuideAmount(spec.averageSalary?.max, 'INR')}`
+                                                        : 'Not recorded',
                                                 },
                                             ]}
                                         />

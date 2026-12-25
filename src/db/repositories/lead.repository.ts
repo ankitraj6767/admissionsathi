@@ -199,13 +199,17 @@ export async function leadBoardColumns(
  * into an unbounded scan, and the consent IP hash is operational data that has no
  * place in a spreadsheet.
  */
-export async function listLeadsForExport(query: LeadQuery, limit = 5_000): Promise<LeadDoc[]> {
-    return findLean<LeadDoc>(Lead, { ...buildLeadFilter(query), isDeleted: { $ne: true } }, {
-        sort: { createdAt: -1 },
-        limit,
-        projection:
-            'reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName source sourceDetail campaign status priority score assignedToName followUpAt lastContactedAt contactAttempts isDuplicate convertedAt lostReason createdAt utm.source utm.medium utm.campaign',
-    });
+export async function listLeadsForExport(query: LeadQuery, limit = 5_001): Promise<LeadDoc[]> {
+    await connectToDatabase();
+    // Strict, direct read: findLean swallows outages and caps at 500 rows.
+    // An extra sentinel row tells the service whether the export would be incomplete.
+    return Lead.find({ ...buildLeadFilter(query), isDeleted: { $ne: true } })
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(Math.max(1, Math.min(5_001, Math.floor(limit))))
+        .select('reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName source campaign status priority score assignedToName followUpAt contactAttempts isDuplicate lostReason createdAt utm.source utm.medium')
+        .maxTimeMS(8_000)
+        .lean<LeadDoc[]>()
+        .exec();
 }
 
 export async function leadCountsByStatus(): Promise<Record<string, number>> {

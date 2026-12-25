@@ -10,7 +10,7 @@ import {
 } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
-import { escapeRegex } from '@/lib/utils';
+import { catalogQuery, rankCatalogCandidates } from '@/lib/catalog-search';
 import {
     countDocs,
     findLean,
@@ -119,8 +119,7 @@ export async function listCourses(filters: CourseListFilters): Promise<Paginated
     const filter: FilterQuery<CourseDoc> = { ...PUBLISHED };
 
     if (filters.q) {
-        const rx = new RegExp(escapeRegex(filters.q), 'i');
-        filter.$or = [{ name: rx }, { shortName: rx }, { categoryName: rx }];
+        Object.assign(filter, catalogQuery([filters.q], 'course'));
     }
     if (filters.categoryId) filter.category = filters.categoryId;
     if (filters.categorySlug && !filters.categoryId) {
@@ -300,13 +299,18 @@ export async function findCourseBySlugOrId(
     );
 }
 
-export async function courseAutocomplete(term: string, limit = 6): Promise<CourseDoc[]> {
-    const rx = new RegExp(`^${escapeRegex(term)}|\\b${escapeRegex(term)}`, 'i');
-    return findLean<CourseDoc>(
+export async function courseAutocomplete(terms: string | readonly string[], limit = 6): Promise<CourseDoc[]> {
+    const queries = typeof terms === 'string' ? [terms] : terms;
+    const rows = await findLean<CourseDoc>(
         Course,
-        { ...PUBLISHED, $or: [{ name: rx }, { shortName: rx }] },
-        { sort: { collegeCount: -1 }, limit, projection: { name: 1, slug: 1, categoryName: 1, level: 1 } },
+        { ...PUBLISHED, isDeleted: { $ne: true }, ...catalogQuery(queries, 'course') },
+        {
+            sort: { name: 1, slug: 1 },
+            limit: Math.min(120, Math.max(40, limit * 12)),
+            projection: { name: 1, shortName: 1, slug: 1, categoryName: 1, level: 1 },
+        },
     );
+    return rankCatalogCandidates(rows, queries, 'course', limit);
 }
 
 /* ----------------------------- specializations --------------------------- */

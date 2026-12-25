@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import { KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
+import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
+import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
-import { formatCompactINR } from '@/lib/utils';
 
 export async function generateMetadata({
     params,
@@ -24,17 +24,16 @@ export default async function CourseCareerPage({ params }: { params: Promise<{ s
 
                 return (
                     <>
-                        <SectionCard title="Salary expectations" icon="TrendingUp">
-                            <KeyValueGrid
-                                columns={2}
+                        <SectionCard title="Recorded salary range" icon="TrendingUp" description="Indicative catalogue figures, not guaranteed salaries or verified placement outcomes. Confirm with specific institutions.">
+                            <GuideFacts
                                 items={[
                                     {
-                                        label: 'Typical starting salary',
-                                        value: course.averageSalary?.min ? formatCompactINR(course.averageSalary.min) : '—',
+                                        label: 'Recorded salary (from)',
+                                        value: recordedGuideAmount(course.averageSalary?.min, 'INR'),
                                     },
                                     {
-                                        label: 'With experience (up to)',
-                                        value: course.averageSalary?.max ? formatCompactINR(course.averageSalary.max) : '—',
+                                        label: 'Recorded salary (up to)',
+                                        value: recordedGuideAmount(course.averageSalary?.max, 'INR'),
                                     },
                                 ]}
                             />
@@ -44,7 +43,7 @@ export default async function CourseCareerPage({ params }: { params: Promise<{ s
                         </SectionCard>
 
                         <SectionCard title="Career scope" icon="Compass">
-                            <RichText html={course.careerHtml} />
+                            <GuideContent html={course.careerHtml} missing="Career guidance is not recorded for this course. Check institution-specific outcomes before making decisions." />
                         </SectionCard>
 
                         {course.jobRoles?.length ? (

@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { auth } from './index';
+import { loadLiveActor } from './live-actor';
 import {
     AuthenticationError,
     AuthorizationError,
@@ -20,14 +21,8 @@ export const getCurrentActor = cache(async (): Promise<SessionActor | null> => {
     const session = await auth();
     if (!session?.user?.id) return null;
 
-    return {
-        id: session.user.id,
-        name: session.user.name ?? 'User',
-        email: session.user.email ?? '',
-        image: session.user.image ?? null,
-        roles: session.user.roles ?? ['student'],
-        permissions: session.user.permissions ?? [],
-    };
+    // The JWT establishes identity only. All operational access is checked live.
+    return loadLiveActor(session.user.id);
 });
 
 /** Throws when unauthenticated. Use inside Server Actions. */
@@ -40,7 +35,7 @@ export async function requireActor(): Promise<SessionActor> {
 /** Throws when the actor lacks the permission. Server-side enforcement. */
 export async function requirePermission(permission: Permission): Promise<SessionActor> {
     const actor = await requireActor();
-    if (!can(actor, permission)) {
+    if (!isStaff(actor) || !can(actor, permission)) {
         throw new AuthorizationError(`Missing permission: ${permission}`);
     }
     return actor;
@@ -48,7 +43,7 @@ export async function requirePermission(permission: Permission): Promise<Session
 
 export async function requireAnyPermission(permissions: Permission[]): Promise<SessionActor> {
     const actor = await requireActor();
-    if (!canAny(actor, permissions)) {
+    if (!isStaff(actor) || !canAny(actor, permissions)) {
         throw new AuthorizationError(`Missing one of: ${permissions.join(', ')}`);
     }
     return actor;

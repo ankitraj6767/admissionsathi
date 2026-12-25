@@ -24,15 +24,15 @@ import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } f
 import {
     CtaBanner,
     FaqAccordion,
-    KeyValueGrid,
-    RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
 import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
 import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
 import { getExamDetail } from '@/services/exam.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
-import { formatCurrency } from '@/lib/utils';
+import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
+import { SafeLink } from '@/components/shared/safe-link';
+import { safeWebUrl } from '@/lib/url';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
     JsonLd,
@@ -89,6 +89,8 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const officialWebsite = nimcetDemo ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
     const calendar = selectExamCalendar(dates, exam.examYear);
     const hasSourcedDates = calendar.some(examDateSource);
+    const hasSpecialSchedule = Boolean(nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule);
+    const portalHref = safeWebUrl(officialWebsite);
     const keyDates = hasSourcedDates ? calendar : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : calendar.filter((d) => d.isKeyDate).slice(0, 6);
     // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
     const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : xatSchedule ? xat2027Faqs : (exam.faqs ?? []);
@@ -118,7 +120,8 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
             />
 
             <PageHeader
-                eyebrow={`${exam.level} • ${exam.category}`}
+                variant="directory"
+                eyebrow={[exam.level, exam.category].filter(Boolean).join(" · ") || "Exam guide"}
                 title={`${exam.shortName} ${exam.examYear}`}
                 description={conductingBody ? `${exam.name}, conducted by ${conductingBody}.` : exam.name}
                 breadcrumbs={[
@@ -127,41 +130,28 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                     { label: exam.shortName },
                 ]}
                 actions={
-                    predictors.length > 0 ? (
-                        <Link
-                            href={`/predictors/${predictors[0]!.slug}`}
-                            className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
-                        >
-                            Run {exam.shortName} predictor
-                        </Link>
-                    ) : undefined
+                    <>
+                        <Link href={`/exams/${exam.slug}/dates`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800">Check exam dates</Link>
+                        <SafeLink href={portalHref} className="min-h-11 rounded-xl border border-line bg-white px-4 text-sm font-semibold text-navy-700 hover:bg-navy-50">Official portal</SafeLink>
+                        <Link href="/admission-planner" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold text-navy-700 hover:bg-navy-50">Open admission planner</Link>
+                    </>
                 }
             >
                 <ExamTabs base={`/exams/${exam.slug}`} />
             </PageHeader>
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <div className="space-y-4">
-                        <SectionCard title="Overview" icon="FileText">
-                            <KeyValueGrid
-                                columns={4}
-                                className="mb-4"
-                                items={[
-                                    { label: 'Conducting body', value: conductingBody ?? 'Not verified for 2027' },
-                                    { label: 'Level', value: exam.level },
-                                    { label: 'Mode', value: exam.mode?.join(', ') || '—' },
-                                    { label: 'Frequency', value: exam.frequencyPerYear ? `${exam.frequencyPerYear}× per year` : '—' },
-                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: formatCurrency(xat2027.fee) }] : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || engineeringSchedule) ? [] : [
-                                        { label: 'Application fee (General)', value: formatCurrency(exam.applicationFee?.general) },
-                                        { label: 'Application fee (Reserved)', value: formatCurrency(exam.applicationFee?.reserved) },
-                                    ]),
-                                    ...(!nimcetDemo && !lawColleges && !managementExam ? [{ label: 'Colleges accepting', value: exam.acceptedByCollegeCount }] : []),
-                                    { label: 'Exam year', value: exam.examYear },
-                                ]}
-                            />
-                            {!nimcetDemo ? <RichText html={exam.overviewHtml} /> : null}
-                        </SectionCard>
+                <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+                    <div className="min-w-0 space-y-5">
+                        <div className="rounded-2xl border border-navy-100 bg-white p-4 shadow-card sm:p-5">
+                            <p className="text-xs font-bold uppercase tracking-[0.1em] text-navy-700">Start with the issuer</p>
+                            <h2 className="mt-1 font-display text-lg font-extrabold text-navy-900">Exam dates & application notices</h2>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">{hasSourcedDates ? 'Issuer-linked catalogue dates are shown below with their cited notices; check for changes before applying.' : hasSpecialSchedule ? 'Review the cycle-specific source or pending-status notice below before planning your application.' : keyDates.length ? 'Listed catalogue dates are not issuer-verified here. Confirm the current schedule directly with the conducting body.' : 'No examination dates are recorded in our catalogue for this cycle. Check the conducting body for current notices.'}</p>
+                            <div className="mt-3 flex flex-wrap items-center gap-2">
+                                <SafeLink href={portalHref} className="min-h-10 rounded-xl bg-navy-50 px-3 text-sm font-bold text-navy-700 hover:underline" fallback={<span className="text-xs text-ink-soft">Official portal not recorded.</span>}>Open official portal</SafeLink>
+                                <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Application guide →</Link>
+                            </div>
+                        </div>
 
                         {catSchedule ? <Cat2027Schedule /> : null}
                         {verifiedSchedule ? (
@@ -181,20 +171,40 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
                         {keyDates.length > 0 ? <SourceExamSchedule dates={keyDates} title="Exam calendar" /> : null}
 
+                        <SectionCard title="Overview" icon="FileText">
+                            <GuideFacts
+                                className="mb-4"
+                                items={[
+                                    { label: 'Conducting body', value: conductingBody || (nimcetDemo ? 'Not verified for 2027' : 'Not recorded') },
+                                    { label: 'Level', value: exam.level || 'Not recorded' },
+                                    { label: 'Mode', value: exam.mode?.join(', ') || 'Not recorded' },
+                                    { label: 'Frequency', value: exam.frequencyPerYear ? `${exam.frequencyPerYear}× per year` : 'Not recorded' },
+                                    ...(xatSchedule ? [{ label: 'XAT registration fee', value: recordedGuideAmount(xat2027.fee, 'INR') }] : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || engineeringSchedule) ? [] : [
+                                        { label: 'Recorded application fee (General)', value: recordedGuideAmount(exam.applicationFee?.general, 'INR') },
+                                        { label: 'Recorded application fee (Reserved)', value: recordedGuideAmount(exam.applicationFee?.reserved, 'INR') },
+                                    ]),
+                                    ...(!nimcetDemo && !lawColleges && !managementExam ? [{ label: 'Catalogue college count', value: exam.acceptedByCollegeCount ?? 'Not recorded' }] : []),
+                                    { label: 'Exam year', value: exam.examYear },
+                                ]}
+                            />
+                            {!nimcetDemo ? <GuideContent html={exam.overviewHtml} missing="A detailed overview is not recorded. Check the official issuer’s current information bulletin." /> : <p className="text-sm text-ink-soft">See the cycle verification notice above for the latest source information.</p>}
+                            <p className="mt-3 text-xs leading-relaxed text-ink-soft">Catalogue details and fees may change by category, session and year. The issuer’s current bulletin governs your application.</p>
+                        </SectionCard>
+
                         {!nimcetDemo ? <>
                         <SectionCard title="Eligibility" icon="ShieldCheck">
-                            {xatSchedule ? <Xat2027Eligibility /> : <RichText html={exam.eligibilityHtml} />}
+                            {xatSchedule ? <Xat2027Eligibility /> : <GuideContent html={exam.eligibilityHtml} missing="Eligibility is not recorded here. Confirm your qualifications, age, subjects and category in the issuer’s current bulletin." />}
                         </SectionCard>
 
                         {xatSchedule ? (
                             <SectionCard title="Applying to XLRI through XAT" icon="IndianRupee"><Xat2027ProgrammeSelection /></SectionCard>
                         ) : null}
                         <SectionCard title="Exam pattern" icon="ClipboardList">
-                            {xatSchedule ? <Xat2027Pattern /> : <RichText html={exam.patternHtml} />}
+                            {xatSchedule ? <Xat2027Pattern /> : <GuideContent html={exam.patternHtml} missing="The format and marking scheme are not recorded. Check the official information bulletin before preparing." />}
                         </SectionCard>
 
                         <SectionCard title="Preparation tips" icon="Lightbulb">
-                            <RichText html={exam.preparationTipsHtml} />
+                            <GuideContent html={exam.preparationTipsHtml} missing="No preparation guidance is recorded. Use the official syllabus and available previous-year papers to plan your study." />
                         </SectionCard>
                         </> : null}
 
@@ -218,7 +228,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                                 href={`/colleges/${college.slug}`}
                                                 className="block rounded-[10px] border border-line px-3 py-2.5 transition-colors hover:border-navy-200 hover:bg-muted/50"
                                             >
-                                                <span className="block truncate text-[12.5px] font-bold text-ink">{college.name}</span>
+                                                <span className="block break-words text-sm font-bold text-ink">{college.name}</span>
                                                 <span className="mt-0.5 block text-[11px] text-ink-soft">
                                                     {college.cityName}, {college.stateName}
                                                 </span>
@@ -243,7 +253,16 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         />
                     </div>
 
-                    <aside className="space-y-4">
+                    <aside className="min-w-0 space-y-4">
+                        <SectionCard title="Your exam checklist" icon="ListChecks" description="Read the current rules before committing to deadlines or paying.">
+                            <div className="grid gap-2">
+                                <Link href={`/exams/${exam.slug}/eligibility`} className="flex min-h-11 items-center rounded-xl bg-navy px-3 text-sm font-bold text-white hover:bg-navy-800">Check eligibility →</Link>
+                                <Link href={`/exams/${exam.slug}/syllabus`} className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Read syllabus →</Link>
+                                <Link href="/admission-calendar" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore official admission calendar →</Link>
+                                <Link href="/admission-planner" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Plan application deadlines →</Link>
+                                <Link href="/college-match" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore college preferences →</Link>
+                            </div>
+                        </SectionCard>
                         {predictors.length > 0 ? (
                             <SectionCard title="Predictors" icon="Target">
                                 <ul className="space-y-1.5">
@@ -303,16 +322,10 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </SectionCard>
                         ) : null}
 
-                        {officialWebsite ? (
-                            <SectionCard title="Official website" icon="Globe">
-                                <a
-                                    href={officialWebsite}
-                                    target="_blank"
-                                    rel="noopener noreferrer nofollow"
-                                    className="break-all text-[12.5px] font-semibold text-navy-600 hover:text-orange"
-                                >
-                                    {officialWebsite}
-                                </a>
+                        {portalHref ? (
+                            <SectionCard title="Issuer website" icon="Globe">
+                                <p className="mb-2 text-xs leading-relaxed text-ink-soft">Confirm notices, exact application fees and schedule updates here.</p>
+                                <SafeLink href={portalHref} labelFromHost className="break-all text-sm font-semibold text-navy-700 hover:underline" />
                             </SectionCard>
                         ) : null}
                     </aside>

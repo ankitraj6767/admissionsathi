@@ -20,6 +20,7 @@ import { scholarshipAutocomplete } from '@/db/repositories/finance.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { formatCompactINR } from '@/lib/utils';
 import { logger } from '@/lib/logger';
+import { boundedSearchTerms } from '@/lib/catalog-search';
 import type { SearchEntityType } from '@/config/constants';
 
 export interface SearchHit {
@@ -44,6 +45,7 @@ export interface SearchResponse {
     groups: SearchGroup[];
     total: number;
     tookMs: number;
+    unavailable?: boolean;
 }
 
 const GROUP_LABELS: Record<SearchEntityType, string> = {
@@ -76,7 +78,7 @@ const getPredictorSearchCandidates = cached(async () => (await listPredictorSear
  * later without touching callers.
  */
 async function resolveSynonyms(term: string): Promise<{ terms: string[]; promoted: SearchHit[] }> {
-    const normalized = term.trim().toLowerCase();
+    const normalized = term.trim().toLowerCase().replace(/\s+/g, ' ');
     const rows = await findSynonymsForTerm(normalized, 5).catch(() => [] as SearchSynonymDoc[]);
 
     const terms = new Set<string>([normalized]);
@@ -97,7 +99,7 @@ async function resolveSynonyms(term: string): Promise<{ terms: string[]; promote
         }
     });
 
-    return { terms: Array.from(terms), promoted };
+    return { terms: boundedSearchTerms(Array.from(terms)), promoted };
 }
 
 async function searchScholarships(term: string, limit = 3): Promise<SearchHit[]> {
@@ -133,24 +135,36 @@ export async function globalSearch(
         logger.warn('search.database_unavailable', {
             error: error instanceof Error ? error.message : String(error),
         });
-        return { term, groups: [], total: 0, tookMs: Date.now() - started };
+        return { term, groups: [], total: 0, tookMs: Date.now() - started, unavailable: true };
     }
-    const limit = options.limitPerGroup ?? 5;
+    const limit = Math.max(1, Math.min(20, options.limitPerGroup ?? 5));
     const types = options.types;
     const want = (t: SearchEntityType) => !types || types.includes(t);
 
     const { terms, promoted } = await resolveSynonyms(term);
-    const primary = terms[0] ?? term;
+    const searchTerms = terms.length ? terms : [term];
+    // Other entity types retain their native matching; only try alternatives when the first
+    // query found too few results, cap the number of reads, and deduplicate by stable identity.
+    async function alternatives<T>(lookup: (query: string, count: number) => Promise<T[]>, max: number, id: (row: T) => string): Promise<T[]> {
+        const found = new Map<string, T>();
+        for (const query of searchTerms.slice(0, 3)) {
+            for (const row of await lookup(query, max)) {
+                if (!found.has(id(row))) found.set(id(row), row);
+            }
+            if (found.size >= max) break;
+        }
+        return [...found.values()].slice(0, max);
+    }
 
     const [colleges, courses, exams, articles, scholarships, cities, states, predictors] =
         await Promise.all([
-            want('college') ? collegeAutocomplete(primary, limit) : Promise.resolve([]),
-            want('course') ? courseAutocomplete(primary, limit) : Promise.resolve([]),
-            want('exam') ? examAutocomplete(primary, limit) : Promise.resolve([]),
-            want('article') ? articleAutocomplete(primary, 3) : Promise.resolve([]),
-            want('scholarship') ? searchScholarships(primary, 3) : Promise.resolve([]),
-            want('city') ? cityAutocomplete(primary, 3) : Promise.resolve([]),
-            want('state') ? stateAutocomplete(primary, 2) : Promise.resolve([]),
+            want('college') ? collegeAutocomplete(searchTerms, limit) : Promise.resolve([]),
+            want('course') ? courseAutocomplete(searchTerms, limit) : Promise.resolve([]),
+            want('exam') ? alternatives(examAutocomplete, limit, (row) => String(row._id)) : Promise.resolve([]),
+            want('article') ? alternatives(articleAutocomplete, 3, (row) => String(row._id)) : Promise.resolve([]),
+            want('scholarship') ? alternatives(searchScholarships, 3, (row) => row.id) : Promise.resolve([]),
+            want('city') ? alternatives(cityAutocomplete, 3, (row) => String(row._id)) : Promise.resolve([]),
+            want('state') ? alternatives(stateAutocomplete, 2, (row) => String(row._id)) : Promise.resolve([]),
             want('predictor') ? getPredictorSearchCandidates() : Promise.resolve([]),
         ]);
 
@@ -166,7 +180,7 @@ export async function globalSearch(
                 label: c.name,
                 sublabel: [c.cityName, c.stateName].filter(Boolean).join(', '),
                 url: `/colleges/${c.slug}`,
-                meta: c.rating?.overall ? `★ ${c.rating.overall.toFixed(1)}` : c.ownership,
+                meta: c.ownership,
             })),
         });
     }
@@ -202,7 +216,7 @@ export async function globalSearch(
     }
 
     const matchedPredictors = predictors
-        .filter((p) => p.matchName.includes(primary) || p.matchExam.includes(primary))
+        .filter((p) => searchTerms.some((query) => p.matchName.includes(query.toLowerCase()) || p.matchExam.includes(query.toLowerCase())))
         .slice(0, 3);
 
     if (matchedPredictors.length) {
@@ -264,13 +278,20 @@ export async function globalSearch(
         });
     }
 
-    if (promoted.length) {
-        groups.unshift({ type: promoted[0]!.type, label: 'Suggested', hits: promoted });
-    }
+    const scopedPromotions = promoted.filter((hit) => want(hit.type) && hit.url.startsWith('/') && !hit.url.startsWith('//') && !hit.url.includes('\\') && !/\s/.test(hit.url));
+    const seenPromotions = new Set<string>();
+    const uniquePromotions = scopedPromotions.filter((hit) => {
+        if (seenPromotions.has(hit.url)) return false;
+        seenPromotions.add(hit.url);
+        return true;
+    });
+    for (const group of groups) group.hits = group.hits.filter((hit) => !seenPromotions.has(hit.url));
+    const visible = groups.filter((group) => group.hits.length);
+    if (uniquePromotions.length) visible.unshift({ type: uniquePromotions[0]!.type, label: 'Suggested', hits: uniquePromotions });
 
-    const total = groups.reduce((sum, g) => sum + g.hits.length, 0);
+    const total = visible.reduce((sum, g) => sum + g.hits.length, 0);
 
-    return { term, groups, total, tookMs: Date.now() - started };
+    return { term, groups: visible, total, tookMs: Date.now() - started };
 }
 
 /** Fire-and-forget analytics write; zero-result terms are flagged for the admin report. */

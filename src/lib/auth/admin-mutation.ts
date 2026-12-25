@@ -64,6 +64,7 @@ export function validateBulkAdminStatus(resource: AdminResource, status: string)
  */
 export function authorizeAdminMutation(
     actor: SessionActor, resource: AdminResource, previous: Values | null, values: Values, operation: Mutation,
+    resolveEffective = resolvePermissions,
 ): void {
     ensureAdminStaff(actor);
     if (Object.hasOwn(values, 'status') && typeof values.status === 'string') {
@@ -87,8 +88,8 @@ export function authorizeAdminMutation(
     const nextDenied = Object.hasOwn(values, 'deniedPermissions') ? roles(values.deniedPermissions) : oldDenied;
     const managesRoles = can(actor, 'roles.manage');
     const superAdmin = actor.roles.includes('super_admin');
-    const oldEffective = resolvePermissions(oldRoles, oldExtras, oldDenied);
-    const nextEffective = resolvePermissions(nextRoles, nextExtras, nextDenied);
+    const oldEffective = resolveEffective(oldRoles, oldExtras, oldDenied);
+    const nextEffective = resolveEffective(nextRoles, nextExtras, nextDenied);
     const accessChanged = !sameSet(oldRoles, nextRoles) || !sameSet(oldExtras, nextExtras) || !sameSet(oldDenied, nextDenied);
     const ordinaryCreation = operation === 'create' && sameSet(nextRoles, ['student']) && !nextExtras.length && !nextDenied.length;
 

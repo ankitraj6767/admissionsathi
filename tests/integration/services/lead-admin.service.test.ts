@@ -1,5 +1,9 @@
 import { Types } from 'mongoose';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('next/headers', () => ({
+    headers: async () => new Headers({ 'x-forwarded-for': '203.0.113.12', 'user-agent': 'vitest' }),
+}));
 import { Lead, LeadActivity } from '@/db/models/lead.model';
 import { Counsellor } from '@/db/models/counselling.model';
 import { Notification } from '@/db/models/system.model';

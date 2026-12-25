@@ -24,6 +24,7 @@ export function LeadToolbar({
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [filtersOpen, setFiltersOpen] = useState(false);
+    const [exportNotice, setExportNotice] = useState<string | null>(null);
 
     const push = (mutate: (params: URLSearchParams) => void) => {
         const params = new URLSearchParams(searchParams?.toString() ?? '');
@@ -39,7 +40,9 @@ export function LeadToolbar({
         });
 
     const runExport = () => {
+        if (!window.confirm('Export matching leads, including names and contact details? The download is confidential and your export will be audited.')) return;
         setError(null);
+        setExportNotice(null);
         startTransition(async () => {
             const filters = Object.fromEntries(searchParams?.entries() ?? []);
             const result = await exportLeadsAction(filters);
@@ -55,7 +58,8 @@ export function LeadToolbar({
             link.href = url;
             link.download = result.data.filename;
             link.click();
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            setExportNotice(`${result.data.count.toLocaleString('en-IN')} lead(s) downloaded. Store the file securely.`);
         });
     };
 
@@ -235,6 +239,7 @@ export function LeadToolbar({
                 />
             </div>
 
+            {exportNotice ? <p role="status" className="mt-2 text-[12px] font-semibold text-green">{exportNotice}</p> : null}
             {error ? (
                 <p role="alert" className="mt-2 text-[12px] font-semibold text-red-alert">
                     {error}

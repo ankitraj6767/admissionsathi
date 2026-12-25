@@ -46,19 +46,18 @@ describe('buildCollegeFilter', () => {
     it('searches name, short name, city, state and aliases for a free-text term', () => {
         const filter = buildCollegeFilter({ q: 'iit' });
 
-        expect(filter.$or).toEqual([
-            { name: /iit/i },
-            { shortName: /iit/i },
-            { cityName: /iit/i },
-            { stateName: /iit/i },
-            { aliases: /iit/i },
-        ]);
+        const concept = filter.$or?.[0]?.$and?.[0]?.$or;
+        expect(concept?.map((field) => Object.keys(field)[0])).toEqual(['name', 'shortName', 'aliases', 'cityName', 'stateName', 'slug']);
+        expect(concept?.[0]?.name.test('Indian Institute of Technology Delhi')).toBe(true);
+        expect(concept?.[0]?.name.test('IIT Delhi')).toBe(true);
     });
 
     it('escapes regex metacharacters in the free-text term', () => {
-        const filter = buildCollegeFilter({ q: 'a.b*' });
+        const filter = buildCollegeFilter({ q: '.*' });
 
-        expect(filter.$or?.[0]).toEqual({ name: /a\.b\*/i });
+        const pattern = filter.$or?.[0]?.$and?.[0]?.$or?.[0]?.name;
+        expect(pattern).toBeInstanceOf(RegExp);
+        expect(pattern.test('Indian Institute of Technology Delhi')).toBe(false);
     });
 
     it('maps reference ids onto their document fields', () => {

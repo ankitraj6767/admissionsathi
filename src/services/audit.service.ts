@@ -9,33 +9,10 @@ import { toPlain } from '@/db/repositories/base.repository';
 import { clientFingerprint } from '@/lib/rate-limit';
 import { escapeRegex } from '@/lib/utils';
 import { logger, newRequestId } from '@/lib/logger';
+import { sanitizeAuditPayload } from '@/lib/audit-redaction';
 import type { AuditLogDoc } from '@/db/models/system.model';
 import type { SessionActor } from '@/lib/auth/rbac';
 import type { Paginated } from '@/types/common';
-
-const SENSITIVE_FIELDS = [
-    'passwordHash',
-    'password',
-    'token',
-    'secret',
-    'apiKey',
-    'accessToken',
-    'refreshToken',
-    'idempotencyKey',
-];
-
-function sanitize(values?: Record<string, unknown> | null): Record<string, unknown> | undefined {
-    if (!values) return undefined;
-    const out: Record<string, unknown> = {};
-    for (const [key, value] of Object.entries(values)) {
-        if (SENSITIVE_FIELDS.some((f) => key.toLowerCase().includes(f.toLowerCase()))) continue;
-        if (value instanceof Date) out[key] = value.toISOString();
-        else if (typeof value === 'object' && value !== null) {
-            out[key] = JSON.parse(JSON.stringify(value)) as unknown;
-        } else out[key] = value;
-    }
-    return out;
-}
 
 export interface AuditInput {
     actor?: SessionActor | null;
@@ -50,36 +27,55 @@ export interface AuditInput {
     requestId?: string;
 }
 
-/** Writes an audit record. Never throws — auditing must not break a mutation. */
+/** Shared persistence: a sensitive data release may require this write to succeed. */
+async function persistAudit(input: AuditInput, requestId: string): Promise<void> {
+    const { ipHash, userAgent } = await clientFingerprint();
+    await createAuditLog({
+        actor: input.actor?.id,
+        actorName: input.actor?.name,
+        actorRoles: input.actor?.roles ?? [],
+        action: input.action,
+        entity: input.entity,
+        entityId: input.entityId,
+        entityLabel: input.entityLabel,
+        previousValues: sanitizeAuditPayload(input.previousValues),
+        newValues: sanitizeAuditPayload(input.newValues),
+        ipHash,
+        userAgent: userAgent.slice(0, 400),
+        requestId,
+        outcome: input.outcome ?? 'success',
+        message: input.message,
+    });
+}
+
+function reportAuditFailure(input: AuditInput, requestId: string): void {
+    // Raw database errors may include a failed payload containing private fields.
+    logger.error('audit.write_failed', { action: input.action, entity: input.entity, requestId });
+}
+
+/** Best-effort audit for mutations that may already have completed. */
 export async function recordAudit(input: AuditInput): Promise<void> {
     const requestId = input.requestId ?? newRequestId();
-    try {
-        const { ipHash, userAgent } = await clientFingerprint();
+    try { await persistAudit(input, requestId); }
+    catch { reportAuditFailure(input, requestId); }
+}
 
-        await createAuditLog({
-            actor: input.actor?.id,
-            actorName: input.actor?.name,
-            actorRoles: input.actor?.roles ?? [],
-            action: input.action,
-            entity: input.entity,
-            entityId: input.entityId,
-            entityLabel: input.entityLabel,
-            previousValues: sanitize(input.previousValues),
-            newValues: sanitize(input.newValues),
-            ipHash,
-            userAgent: userAgent.slice(0, 400),
-            requestId,
-            outcome: input.outcome ?? 'success',
-            message: input.message,
-        });
-    } catch (error) {
-        logger.error('audit.write_failed', {
-            action: input.action,
-            entity: input.entity,
-            requestId,
-            error: error instanceof Error ? error.message : String(error),
-        });
+/** Private exports must not return records unless their release can be audited. */
+export async function recordRequiredAudit(input: AuditInput): Promise<void> {
+    const requestId = input.requestId ?? newRequestId();
+    try { await persistAudit(input, requestId); }
+    catch {
+        reportAuditFailure(input, requestId);
+        throw new Error('Required audit write failed; private export was blocked.');
     }
+}
+
+function safeAuditLog(log: AuditLogDoc): AuditLogDoc {
+    return {
+        ...log,
+        previousValues: sanitizeAuditPayload(log.previousValues),
+        newValues: sanitizeAuditPayload(log.newValues),
+    };
 }
 
 /* --------------------------------- reading -------------------------------- */
@@ -114,7 +110,7 @@ export async function getAuditLogScreenData(
         auditEntityNames(),
     ]);
 
-    return { result: toPlain(result), entities };
+    return { result: toPlain({ ...result, items: result.items.map(safeAuditLog) }), entities };
 }
 
 /** Change history for a single record, shown on admin edit screens. */
@@ -123,5 +119,5 @@ export async function getEntityAuditTrail(
     entityId: string,
     limit = 20,
 ): Promise<AuditLogDoc[]> {
-    return toPlain(await listAuditLogsForEntity(entity, entityId, limit));
+    return toPlain((await listAuditLogsForEntity(entity, entityId, limit)).map(safeAuditLog));
 }

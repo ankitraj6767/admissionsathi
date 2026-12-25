@@ -26,11 +26,11 @@ import {
 } from '@/db/repositories/counsellor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { queueNotification } from '@/services/notification.service';
-import { recordAudit } from '@/services/audit.service';
-import { NotFoundError } from '@/lib/action-helpers';
+import { recordAudit, recordRequiredAudit } from '@/services/audit.service';
+import { ConflictError, NotFoundError } from '@/lib/action-helpers';
 import { formatDate } from '@/lib/utils';
 import type { LeadActivityDoc, LeadDoc } from '@/db/models/lead.model';
-import type { SessionActor } from '@/lib/auth/rbac';
+import { AuthorizationError, can, isStaff, type SessionActor } from '@/lib/auth/rbac';
 import type { AdminLeadCreateInput, AdminLeadUpdateInput, BulkLeadUpdateInput } from '@/schemas/lead.schema';
 import type { Paginated } from '@/types/common';
 
@@ -510,24 +510,55 @@ const EXPORT_COLUMNS: { key: string; label: string; get: (lead: LeadDoc) => stri
  * without it a lead named `=HYPERLINK(...)` would execute when the export is
  * opened in a spreadsheet.
  */
-function csvCell(value: string): string {
-    const guarded = /^[=+\-@\t\r]/.test(value) ? `'${value}` : value;
+export function csvCell(value: string): string {
+    const guarded = /^(?:[\s\u0000-\u001f\u007f-\u009f]*[=+\-@＝＋－＠]|[\t\r\n])/.test(value) ? `'${value}` : value;
     return `"${guarded.replace(/"/g, '""')}"`;
 }
 
-export async function exportLeadsCsv(query: LeadQuery, actor: SessionActor): Promise<string> {
-    const leads = await listLeadsForExport(query, 5_000);
+const EXPORT_LIMIT = 5_000;
+
+export async function buildLeadCsvExport(query: LeadQuery, actor: SessionActor): Promise<{ csv: string; count: number }> {
+    if (!isStaff(actor) || !can(actor, 'lead.read') || !can(actor, 'lead.export')) {
+        throw new AuthorizationError('Private lead export requires lead.read and lead.export.');
+    }
+    let leads: LeadDoc[];
+    try {
+        leads = await listLeadsForExport(query, EXPORT_LIMIT + 1);
+    } catch {
+        // Do not surface raw DB/read errors containing the private search term.
+        throw new Error('Private lead export read failed.');
+    }
+    if (leads.length > EXPORT_LIMIT) {
+        throw new ConflictError('More than 5,000 leads match. Narrow the date range or other filters before exporting.');
+    }
 
     const header = EXPORT_COLUMNS.map((column) => csvCell(column.label)).join(',');
     const rows = leads.map((lead) => EXPORT_COLUMNS.map((column) => csvCell(column.get(lead))).join(','));
+    const csv = [header, ...rows].join('\n');
+    // Preserve a safe margin below serverless JSON response limits.
+    if (Buffer.byteLength(JSON.stringify(csv), 'utf8') > 3_000_000) {
+        throw new ConflictError('The export is too large. Narrow the date range or other filters before exporting.');
+    }
 
-    await recordAudit({
+    await recordRequiredAudit({
         actor,
         action: 'lead.export',
         entity: 'Lead',
         entityLabel: `${leads.length} lead(s)`,
-        newValues: { count: leads.length, filters: { ...query } },
+        newValues: {
+            count: leads.length,
+            filters: {
+                // Search text may contain a student's phone, name or email.
+                hasSearch: Boolean(query.q), status: query.status, priority: query.priority,
+                source: query.source, assignedTo: query.assignedTo, from: query.from, to: query.to,
+            },
+        },
     });
 
-    return [header, ...rows].join('\n');
+    return { csv, count: leads.length };
+}
+
+/** Compatibility for internal callers; it uses the same mandatory audit gate. */
+export async function exportLeadsCsv(query: LeadQuery, actor: SessionActor): Promise<string> {
+    return (await buildLeadCsvExport(query, actor)).csv;
 }

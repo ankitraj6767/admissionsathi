@@ -7,6 +7,8 @@ import { EmptyState, IconTile } from '@/components/ui/primitives';
 import { getTrendingSearches, globalSearch, logSearchQuery } from '@/services/search.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
+import type { SearchResponse } from '@/services/search.service';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,11 +47,14 @@ export default async function SearchPage({
     const term = typeof q === 'string' ? q.trim().slice(0, 80) : '';
 
     const [result, trending] = await Promise.all([
-        term.length >= 2 ? globalSearch(term, { limitPerGroup: 8 }) : Promise.resolve(null),
+        term.length >= 2 ? withHealthyReads(() => globalSearch(term, { limitPerGroup: 8 })).catch((error: unknown) => {
+            if (!(error instanceof UncacheableRead)) throw error;
+            return { ...(error.getFallback() as SearchResponse), unavailable: true };
+        }) : Promise.resolve(null),
         getTrendingSearches(8),
     ]);
 
-    if (result) {
+    if (result && !result.unavailable) {
         void logSearchQuery({ term, resultCount: result.total, scope: 'search_page' });
     }
 
@@ -67,7 +72,9 @@ export default async function SearchPage({
                 eyebrow="Search"
                 title={term ? `Results for “${term}”` : 'Search Admission Sathi'}
                 description={
-                    result
+                    result?.unavailable
+                        ? 'Some search results are temporarily unavailable. Try again shortly or browse the directories.'
+                        : result
                         ? `Showing ${result.total} suggested matches across the platform. Browse a directory to see more and filter by your needs.`
                         : 'Search across colleges, courses, exams, predictors, scholarships, articles, cities and states.'
                 }
@@ -110,10 +117,13 @@ export default async function SearchPage({
                 ) : result && result.total === 0 ? (
                     <EmptyState
                         icon="Search"
-                        title={`No matches for “${term}”`}
-                        description="No published matches appeared. Try another spelling, a shorter keyword, or browse the directories directly."
+                        title={result.unavailable ? "Search is temporarily unavailable" : `No matches for “${term}”`}
+                        description={result.unavailable ? "Try again shortly. The catalogue could not be fully searched." : "Try a shorter name, a familiar abbreviation, or a city. Explore a directory if the institution or course has not been published yet."}
                         action={
                             <div className="flex flex-wrap justify-center gap-2">
+                                {!result.unavailable ? ['IIT Delhi', 'IIM Bangalore', 'B.Tech', 'B.Pharm'].filter((example) => example.toLowerCase() !== term.toLowerCase()).map((example) => (
+                                    <Link key={example} href={`/search?q=${encodeURIComponent(example)}`} className="chip min-h-11">{example}</Link>
+                                )) : null}
                                 <Link href="/colleges" className="chip">
                                     Browse colleges
                                 </Link>

@@ -358,6 +358,8 @@ export const RESERVED_PAGE_SLUGS = [
     'admission-planner',
     'college-match',
     'josaa-cutoffs',
+    'admission-calendar',
+    'education-funding',
     'api',
     'articles',
     'book-counselling',
