@@ -60,6 +60,7 @@ export interface EmailLayoutInput {
     title: string;
     body: string;
     action?: { label: string; url: string };
+    secondaryAction?: { label: string; url: string };
     /** Small print under the divider, e.g. a booking reference. */
     footnote?: string;
     brandName?: string;
@@ -89,6 +90,9 @@ export function renderEmailHtml(input: EmailLayoutInput): string {
         )}</p>`
         : '';
 
+    const secondary = input.secondaryAction
+        ? `<p style="margin:14px 0 0;font-size:13px;"><a href="${escapeHtml(absoluteEmailUrl(input.secondaryAction.url))}" style="color:${COLORS.navy};text-decoration:underline;">${escapeHtml(input.secondaryAction.label)}</a></p>`
+        : '';
     const preferences = input.showPreferencesLink
         ? `<p style="margin:6px 0 0;font-size:11px;color:${COLORS.inkSoft};">
         Manage optional alerts and offers in your
@@ -116,6 +120,7 @@ export function renderEmailHtml(input: EmailLayoutInput): string {
         <h1 style="margin:0 0 12px;font-size:19px;line-height:26px;font-weight:800;color:${COLORS.navyDark};">${heading}</h1>
         ${paragraphs(input.body)}
         ${button}
+        ${secondary}
         ${footnote}
       </td></tr>
       <tr><td style="padding:16px 24px 22px;background:${COLORS.page};border-top:1px solid ${COLORS.border};">
@@ -135,6 +140,7 @@ export function renderEmailHtml(input: EmailLayoutInput): string {
 export function renderEmailText(input: EmailLayoutInput): string {
     const lines = [input.title, '', input.body];
     if (input.action) lines.push('', `${input.action.label}: ${absoluteEmailUrl(input.action.url)}`);
+    if (input.secondaryAction) lines.push('', `${input.secondaryAction.label}: ${absoluteEmailUrl(input.secondaryAction.url)}`);
     if (input.footnote) lines.push('', input.footnote);
     if (input.showPreferencesLink) lines.push('', `Optional alert and offer preferences: ${absoluteEmailUrl('/dashboard/profile')}`);
     lines.push('', `— ${input.brandName ?? siteConfig.name}`);

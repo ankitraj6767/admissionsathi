@@ -5,6 +5,8 @@ import type { NotificationDoc } from '@/db/models/system.model';
 import { renderEmailHtml } from '@/emails/layout';
 import { notificationPreferencesSchema, signUpSchema } from '@/schemas/auth.schema';
 
+vi.mock('@/services/newsletter.service', () => ({ processNewsletterConfirmations: vi.fn(async () => ({ processed: 0, sent: 0, failed: 0, cancelled: 0 })) }));
+
 const mocks = vi.hoisted(() => ({
     due: vi.fn(), contact: vi.fn(), sent: vi.fn(), cancelled: vi.fn(), failed: vi.fn(),
     emailTemplate: vi.fn(), whatsappTemplate: vi.fn(), createNotification: vi.fn(),

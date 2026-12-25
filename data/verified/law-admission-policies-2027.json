@@ -1,0 +1,223 @@
+{
+  "reviewedOn": "2026-12-26",
+  "cycle": "2027–28",
+  "clatRoster": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+  "clatUg": "https://clat2027.consortiumofnlus.ac.in/clat-2027/ug-instructions.html",
+  "clatPg": "https://clat2027.consortiumofnlus.ac.in/clat-2027/pg-instructions.html",
+  "clatFaq": "https://clat2027.consortiumofnlus.ac.in/clat-2027/FAQs.html",
+  "ailetPortal": "https://nationallawuniversitydelhi.in/",
+  "ailetFaq": "https://nationallawuniversitydelhi.in/faq.html",
+  "ailetInvitation": "https://nationallawuniversitydelhi.in/notification/Counselling_Invitees_AILET_2027.pdf",
+  "entries": [
+    {
+      "id": "nlsiu",
+      "institution": "National Law School of India University",
+      "city": "Bengaluru",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://www.nls.ac.in/programme/ba-llb-hons/"
+        },
+        {
+          "level": "PG",
+          "name": "LL.M.",
+          "source": "https://www.nls.ac.in/programme/llm/"
+        }
+      ],
+      "note": "The current roster lists NLSIU; its standing programme pages distinguish the five-year integrated degree and LL.M. from other admissions processes. Check the 2027 brochure for exact intake and categories."
+    },
+    {
+      "id": "nalsar",
+      "institution": "NALSAR University of Law",
+      "city": "Hyderabad",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/"
+        },
+        {
+          "level": "PG",
+          "name": "One-year LL.M.",
+          "source": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/"
+        }
+      ],
+      "note": "Both standing programme pages state the CLAT route. Older cycle figures and instructions on those pages are not carried forward here; verify current category and document rules."
+    },
+    {
+      "id": "wbnujs",
+      "institution": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://www.nujs.edu/home/admissions/undergraduate-programme5-year-b-a-ll-b-hons/"
+        }
+      ],
+      "note": "The institutional programme page explicitly connects admission to CLAT. Only the five-year B.A. LL.B. route is covered here; check the applicable current brochure."
+    },
+    {
+      "id": "hnlu",
+      "institution": "Hidayatullah National Law University",
+      "city": "Raipur",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://hnlu.ac.in/wp-content/uploads/2021/01/Ordinance_B.A.LL_.B.Hons_..pdf"
+        },
+        {
+          "level": "PG",
+          "name": "One-year LL.M.",
+          "source": "https://hnlu.ac.in/wp-content/uploads/2021/01/Ordinance_One_Year_LL.M.Trimester.pdf"
+        }
+      ],
+      "note": "The university ordinances establish the programme routes; the current Consortium roster establishes participation. Historical ordinance figures are not treated as the current intake or criteria."
+    },
+    {
+      "id": "gnlu",
+      "institution": "Gujarat National Law University",
+      "city": "Gandhinagar",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current programme brochure",
+      "routeSource": "https://gnlu.ac.in/Content/gnlu/pdf/admission-2027-28/GNLU%20Final%20Brochure%20for%20CLAT%202027-28%20for%20GNLU%20Gandhinagar%20and%20GNLU%20Silvassa.pdf",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://gnlu.ac.in/Content/gnlu/pdf/admission-2027-28/GNLU%20Final%20Brochure%20for%20CLAT%202027-28%20for%20GNLU%20Gandhinagar%20and%20GNLU%20Silvassa.pdf#page=4"
+        },
+        {
+          "level": "PG",
+          "name": "LL.M.",
+          "source": "https://gnlu.ac.in/Content/gnlu/pdf/admission-2027-28/GNLU%20Final%20Brochure%20for%20CLAT%202027-28%20for%20GNLU%20Gandhinagar%20and%20GNLU%20Silvassa.pdf#page=4"
+        }
+      ],
+      "note": "The 2027–28 brochure distinguishes Gandhinagar and Silvassa campuses, central CLAT allocation and separately administered categories. This entry covers Gandhinagar only, and two selected programmes."
+    },
+    {
+      "id": "nluo",
+      "institution": "National Law University Odisha",
+      "city": "Cuttack",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current programme brochure",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLUO.pdf",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://clat2027.consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLUO.pdf#page=14"
+        },
+        {
+          "level": "UG",
+          "name": "B.B.A., LL.B. (Hons.)",
+          "source": "https://clat2027.consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLUO.pdf#page=14"
+        },
+        {
+          "level": "PG",
+          "name": "One-year LL.M.",
+          "source": "https://clat2027.consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLUO.pdf#page=15"
+        }
+      ],
+      "note": "The Consortium's 2027 brochure lists the two integrated undergraduate law programmes and one-year LL.M.; it distinguishes central allocation from separately administered categories."
+    },
+    {
+      "id": "cnlu",
+      "institution": "Chanakya National Law University",
+      "city": "Patna",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://cnlu.ac.in/wp-content/uploads/2025/05/Revised-Academic-Regulations-for-2022-27-2023-28.pdf"
+        }
+      ],
+      "note": "The current roster lists CNLU. The institutional academic regulations identify the integrated B.A. LL.B. programme; they cover earlier batches, not 2027-specific selection rules or intake."
+    },
+    {
+      "id": "nusrl",
+      "institution": "National University of Study and Research in Law",
+      "city": "Ranchi",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://nusrlranchi.ac.in/ug_course_description/"
+        }
+      ],
+      "note": "The current roster lists NUSRL and its standing course description confirms the five-year integrated programme. No prior vacancy notice is treated as current availability."
+    },
+    {
+      "id": "tnnlu",
+      "institution": "Tamil Nadu National Law University",
+      "city": "Tiruchirappalli",
+      "exam": "CLAT",
+      "cycle": "2027–28",
+      "sourceType": "Current roster + programme reference",
+      "routeSource": "https://clat2027.consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://www.tnnlu.ac.in/Course/Undergraduate-Programmes"
+        },
+        {
+          "level": "UG",
+          "name": "B.Com., LL.B. (Hons.)",
+          "source": "https://www.tnnlu.ac.in/Course/Undergraduate-Programmes"
+        }
+      ],
+      "note": "The institution's programme page describes the two integrated routes and CLAT. The 2027 roster confirms participation; exact updated programme-specific rules remain with the issuer."
+    },
+    {
+      "id": "nlu-delhi",
+      "institution": "National Law University Delhi",
+      "city": "New Delhi",
+      "exam": "AILET",
+      "cycle": "2027–28",
+      "sourceType": "Current counselling notice",
+      "routeSource": "https://nationallawuniversitydelhi.in/notification/Counselling_Invitees_AILET_2027.pdf",
+      "programmes": [
+        {
+          "level": "UG",
+          "name": "B.A., LL.B. (Hons.)",
+          "source": "https://nationallawuniversitydelhi.in/faq.html"
+        },
+        {
+          "level": "PG",
+          "name": "One-year LL.M.",
+          "source": "https://nationallawuniversitydelhi.in/faq.html"
+        }
+      ],
+      "note": "The AILET 2027 FAQ identifies the undergraduate and postgraduate routes. The current counselling notice explicitly separates invitations to register from a subsequent provisional merit list. Neither guarantees admission."
+    }
+  ]
+}

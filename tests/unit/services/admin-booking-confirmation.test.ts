@@ -22,7 +22,7 @@ beforeEach(()=>{
     mocks.create.mockResolvedValue({_id:id,reference:'BKTEST'});
     mocks.update.mockResolvedValue(true);mocks.remove.mockResolvedValue(true);
     mocks.ref.mockResolvedValue('Legacy name');
-    mocks.cancel.mockResolvedValue(undefined);mocks.enqueue.mockResolvedValue(0);
+    mocks.cancel.mockResolvedValue(undefined);mocks.enqueue.mockResolvedValue({queued:0});
     mocks.fence.mockImplementation(async (_reservation:unknown,_id:unknown,operation:(session:unknown,name:string)=>Promise<unknown>)=>operation(session,'Active counsellor'));
 });
 describe('actual generic admin booking reservation boundaries',()=>{
@@ -61,6 +61,16 @@ describe('actual generic admin booking reservation boundaries',()=>{
         await deleteResourceDoc(ADMIN_RESOURCES.counselling,id,actor);
         expect(mocks.remove).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({status:'requested',scheduledAt:start}));
         expect(mocks.cancel).toHaveBeenCalledWith(id,undefined,undefined);
+    });
+    it('returns only the confirmed transaction receipt for the post-commit targeted dispatch',async()=>{
+        const ticket={bookingId:id,revision:'a'.repeat(32),status:'confirmed',scheduledAt:start.toISOString(),digest:'b'.repeat(64)};
+        mocks.enqueue.mockResolvedValueOnce({queued:2,confirmation:ticket});
+        const result=await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'confirmed',meetingLink:values.meetingLink},actor);
+        expect(result.appointmentDispatch).toEqual(ticket);
+        expect(mocks.enqueue).toHaveBeenCalledWith(id,session);
+        mocks.enqueue.mockResolvedValueOnce({queued:0});
+        const manual=await createResourceDoc(ADMIN_RESOURCES.counselling,values,actor);
+        expect(manual.appointmentDispatch).toBeUndefined();
     });
     it('propagates an outbox insertion failure instead of reporting confirmation success',async()=>{
         mocks.enqueue.mockRejectedValueOnce(new Error('outbox unavailable'));

@@ -39,6 +39,7 @@ interface FooterProps extends ComponentProps<typeof FooterColumns>, ComponentPro
     copyright: string;
     dataNotice: string;
     newsletterEnabled: boolean;
+    newsletterAvailable?: boolean;
     androidUrl: string;
     iosUrl: string;
     socialUrls: Record<string, string>;
@@ -47,7 +48,7 @@ interface FooterProps extends ComponentProps<typeof FooterColumns>, ComponentPro
 /** Full first-load HTML, with links and contact details drawn from the public settings. */
 export function SiteFooterView({
     columns, states, cities, legal, branding, about, phone, email, address, copyright,
-    dataNotice, newsletterEnabled, androidUrl, iosUrl, socialUrls,
+    dataNotice, newsletterEnabled, newsletterAvailable, androidUrl, iosUrl, socialUrls,
 }: FooterProps) {
     const contactPhone = publicPhone(phone);
     const contactAddress = address.trim() === LEGACY_ADDRESS ? '' : address;
@@ -129,7 +130,7 @@ export function SiteFooterView({
                                 Browse current source-linked dates and choose whether to receive optional account alerts.
                             </p>
                         </div>
-                        <NewsletterForm />
+                        <NewsletterForm available={newsletterAvailable} />
                     </div>
                 ) : null}
 

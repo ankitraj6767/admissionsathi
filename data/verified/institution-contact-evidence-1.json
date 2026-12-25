@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "public institution-issued admission office references only; not admissions status or personalised contact advice",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "offices": [
+        {
+          "label": "JEE Office – undergraduate admissions",
+          "sourceUrl": "https://ugadmissions.iitm.ac.in/",
+          "sourceNote": "Institute undergraduate admission enquiries; not a central JEE examination helpline.",
+          "email": "ugadmissions@iitm.ac.in",
+          "phone": "+914422578220",
+          "address": "JEE Office, IIT Madras, Chennai 600036"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "institutionName": "Indian Institute of Technology Delhi",
+      "offices": [
+        {
+          "label": "Office of Academics (UG)",
+          "sourceUrl": "https://home.iitd.ac.in/",
+          "sourceNote": "Undergraduate admissions contact listed in the institution FAQ.",
+          "email": "arugs@admin.iitd.ac.in",
+          "phone": "+911126591718"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "institutionName": "Indian Institute of Technology Kanpur",
+      "offices": [
+        {
+          "label": "Dean of Academic Affairs office",
+          "sourceUrl": "https://iitk.ac.in/contact-iitk",
+          "sourceNote": "Institute integrated M.Sc., B.Tech, dual degree, M.Tech and Ph.D. admission matters; not JEE examination applications.",
+          "email": "doaa@iitk.ac.in",
+          "phone": "05122597199"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8890",
+      "institutionName": "Indian Institute of Management Ahmedabad",
+      "offices": [
+        {
+          "label": "Admissions Office (PGP and PGP-FABM)",
+          "sourceUrl": "https://iima.ac.in/academics/mba/admissions",
+          "sourceNote": "Postgraduate programme and food and agribusiness management enquiries; not the one-year PGPX programme.",
+          "email": "admission@iima.ac.in",
+          "phone": "+917971524631",
+          "address": "Admissions Office (PGP & PGP-FABM), IIM Ahmedabad, Vastrapur, Ahmedabad, Gujarat 380015, India"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "offices": [
+        {
+          "label": "Admissions Office",
+          "sourceUrl": "https://iimk.ac.in/contact",
+          "sourceNote": "Postgraduate management programme admissions office; check programme-specific routes elsewhere before assuming this contact covers them.",
+          "email": "admissions@iimk.ac.in",
+          "phone": "+914952809219"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "offices": [
+        {
+          "label": "PGP Admissions Office",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/pgp-indore-admissions-details/",
+          "sourceNote": "Contact listed with the PGP admission details, not other programme admissions.",
+          "email": "pgpadmission@iimidr.ac.in",
+          "phone": "07312439685",
+          "address": "Admissions Office, IIM Indore, Prabandh Shikhar, Rau-Pithampur Road, Indore 453556, Madhya Pradesh, India",
+          "cycleLabel": "PGP 2027–29"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "offices": [
+        {
+          "label": "LL.M admissions enquiries",
+          "sourceUrl": "https://www.nls.ac.in/wp-content/uploads/2020/09/CLAT-2027-Admission-Notification-LLM-First-Round-1.pdf#page=1",
+          "sourceNote": "Mailbox published for questions concerning the LL.M first allotment notice dated 23 December 2026; do not assume other programme coverage.",
+          "email": "admissions@nls.ac.in",
+          "cycleLabel": "LL.M 2027–28 first allotment"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "offices": [
+        {
+          "label": "Admissions Enquiries",
+          "sourceUrl": "https://nludelhi.ac.in/important-links/telephone-directory/",
+          "sourceNote": "Admissions office telephone published in the official university directory.",
+          "phone": "01128034257"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "offices": [
+        {
+          "label": "B.A. LL.B. and one-year LL.M admissions",
+          "sourceUrl": "https://nalsar.ac.in/contact-us/",
+          "sourceNote": "Institution directory entries for these two law programmes; other programmes may have separate contacts.",
+          "email": "admissions@nalsar.ac.in",
+          "phone": "04023498105"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "offices": [
+        {
+          "label": "Registrar, Christian Medical College",
+          "sourceUrl": "https://admissions.cmcvellore.ac.in/",
+          "sourceNote": "Academic admissions office, not patient appointments or hospital services.",
+          "email": "registrar@cmcvellore.ac.in",
+          "phone": "+914162284255",
+          "address": "Registrar, Christian Medical College Vellore, India 632002"
+        },
+        {
+          "label": "Registrar, College of Nursing",
+          "sourceUrl": "https://admissions.cmcvellore.ac.in/",
+          "sourceNote": "Separate nursing academic admissions office.",
+          "email": "registrarcon@cmcvellore.ac.in",
+          "phone": "04162287013",
+          "address": "Registrar, College of Nursing, Christian Medical College Vellore, Ida Scudder Road, Vellore, India 632004"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "offices": [
+        {
+          "label": "Admission Enquiries",
+          "sourceUrl": "https://cept.ac.in/admission-at-cept",
+          "sourceNote": "Institution admissions portal; telephone listed as toll-free.",
+          "email": "admissions@cept.ac.in",
+          "phone": "18002704030"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "institutionName": "Jamia Hamdard",
+      "offices": [
+        {
+          "label": "Admission Cell",
+          "sourceUrl": "https://www.jamiahamdard.ac.in/contactadmissionsection",
+          "sourceNote": "Shared institutional admission-section mailbox.",
+          "email": "admissions@jamiahamdard.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "institutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "offices": [
+        {
+          "label": "Admission Cell",
+          "sourceUrl": "https://www.niftem.ac.in/contact/directory",
+          "sourceNote": "Kundli institution admissions mailbox; not NIFTEM Thanjavur.",
+          "email": "admission@niftem.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "offices": [
+        {
+          "label": "Admissions enquiries",
+          "sourceUrl": "https://spav.ac.in/help.php",
+          "sourceNote": "Official help page specifies a shared email for admissions.",
+          "email": "admission@spav.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "institutionName": "Kerala Agricultural University, Thrissur",
+      "offices": [
+        {
+          "label": "Admission prospectus enquiries",
+          "sourceUrl": "https://admissions.kau.in/kauonline/main/prospectus_view.php?id=200#page=7",
+          "sourceNote": "Contact published in an official admission prospectus; check the applicable new-cycle prospectus before relying on it.",
+          "email": "admissions@kau.in",
+          "phone": "+914872438143"
+        }
+      ]
+    }
+  ]
+}

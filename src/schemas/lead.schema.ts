@@ -66,10 +66,7 @@ export const PREFERRED_TIME_OPTIONS = [
     { label: 'Anytime', value: 'anytime' },
 ];
 
-export const newsletterSchema = z.object({
-    email: z.string().trim().toLowerCase().email('Enter a valid email address'),
-    name: z.string().trim().max(120).optional(),
-});
+export { newsletterOptInSchema as newsletterSchema } from './newsletter.schema';
 
 /* ------------------------------- admin side ------------------------------ */
 

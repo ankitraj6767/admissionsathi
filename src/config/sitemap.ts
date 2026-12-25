@@ -71,6 +71,8 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/maharashtra-cap-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/wbjee-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/institution-admission-notices', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/mba-admission-policies', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/law-admission-policies', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/college-reviews', priority: 0.6, changeFrequency: 'daily' },
     { path: '/counselling', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/career-counselling', priority: 0.7, changeFrequency: 'monthly' },

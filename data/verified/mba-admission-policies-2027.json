@@ -1,0 +1,177 @@
+{
+  "reviewedOn": "2026-12-26",
+  "entries": [
+    {
+      "id": "iim-ahmedabad",
+      "institution": "Indian Institute of Management Ahmedabad",
+      "programme": "Post Graduate Programme in Management (MBA)",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1009_2026.pdf",
+      "admissions": "https://iima.ac.in/academics/mba/admissions",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "The application rating and CAT-based composite score are used in shortlisting for the writing test and interview. The published initial filters are not an interview invitation.",
+      "scope": "Domestic CAT applicant route"
+    },
+    {
+      "id": "iim-calcutta",
+      "institution": "Indian Institute of Management Calcutta",
+      "programme": "MBA",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://www.iimcal.ac.in/programs/pgp/admission/admission-policy/admission-procedure-for-domestic-candidates",
+      "admissions": "https://www.iimcal.ac.in/programs/mba",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "The first screening stage checks CAT section-wise and overall requirements. The next stage determines interview consideration, and final selection has a separate set of criteria.",
+      "scope": "Domestic CAT applicant route"
+    },
+    {
+      "id": "iim-kozhikode",
+      "institution": "Indian Institute of Management Kozhikode",
+      "programme": "Post Graduate Programme in Management (PGP)",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://iimk.ac.in/uploads/programsmenu/PGP%20Admissions%20Policy%2027-29%20%281%29_20261208042925.pdf",
+      "admissions": "https://iimk.ac.in/academic-programmes/pgp/admissions",
+      "stages": [
+        "Eligibility",
+        "Registration",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "The first step is registration for those meeting published eligibility. The shortlist uses a separate index incorporating CAT and profile factors. Final offers use a subsequent merit list.",
+      "scope": "Domestic CAT applicant route"
+    },
+    {
+      "id": "iim-lucknow",
+      "institution": "Indian Institute of Management Lucknow",
+      "programme": "MBA",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf",
+      "admissions": "https://www.iiml.ac.in/",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "Stage 1a sets minimum CAT requirements, while stage 1b uses a composite score for shortlisting. The policy separately defines writing-test and interview-based final selection and distinct criteria for MBA-ABM and MBA-SM.",
+      "scope": "Flagship MBA; not MBA-ABM or MBA-SM"
+    },
+    {
+      "id": "iim-indore",
+      "institution": "Indian Institute of Management Indore",
+      "programme": "Two-Year Post Graduate Programme in Management (PGP)",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+      "admissions": "https://iimidr.ac.in/",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "The document distinguishes eligibility, personal interview shortlist and final selection. Meeting minimum overall and sectional CAT requirements only permits further consideration.",
+      "scope": "CAT 2026 applicant route"
+    },
+    {
+      "id": "iim-udaipur",
+      "institution": "Indian Institute of Management Udaipur",
+      "programme": "Two-Year MBA",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://mba.iimu.ac.in/admissions/",
+      "admissions": "https://mba.iimu.ac.in/admissions/",
+      "stages": [
+        "Eligibility",
+        "Registration",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "Eligible candidates complete registration before a CAT-and-profile shortlist. The institute may adjust published minimum score levels depending on the shortlist size; the initial figures do not predict an invitation.",
+      "scope": "CAT 2026 applicant route"
+    },
+    {
+      "id": "iim-amritsar",
+      "institution": "Indian Institute of Management Amritsar",
+      "programme": "MBA",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Selection policy",
+      "source": "https://www.iimamritsar.ac.in/academics/mba/admission",
+      "admissions": "https://www.iimamritsar.ac.in/academics/mba/admission",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "A first CAT-based screen precedes separate profile-based processing and interview shortlisting. Admission decisions follow the next stage, rather than the initial minimum CAT percentiles.",
+      "scope": "MBA; CAT 2026 route"
+    },
+    {
+      "id": "iift",
+      "institution": "Indian Institute of Foreign Trade",
+      "programme": "MBA (International Business)",
+      "cycle": "2027–29",
+      "exam": "CAT",
+      "examYear": 2026,
+      "sourceType": "Admission route",
+      "source": "https://www.iift.ac.in/admission-2027",
+      "admissions": "https://www.iift.ac.in/admission-2027",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Final selection"
+      ],
+      "note": "The official application page confirms that CAT 2026 is used for shortlisting and selection. It is a route reference; this directory has not verified a complete stage-by-stage selection policy.",
+      "scope": "MBA (IB); MBA (BA) also listed separately on issuer page"
+    },
+    {
+      "id": "xlri",
+      "institution": "XLRI – Xavier School of Management",
+      "programme": "PGDM (Business Management)",
+      "cycle": "2027 intake",
+      "exam": "XAT",
+      "examYear": 2027,
+      "sourceType": "Admission route",
+      "source": "https://xlri.ac.in/academic-programmes/admission-procedure/overview/xat",
+      "admissions": "https://xlri.ac.in/academic-programmes/admission-procedure/overview/xat",
+      "stages": [
+        "Eligibility",
+        "Shortlisting",
+        "Interview / assessment",
+        "Final selection"
+      ],
+      "note": "The official XAT 2027 page lists the BM route and interview stage; selection considers more than test performance. Different PGDM programmes and overseas routes may have different requirements.",
+      "scope": "Indian applicants; PGDM (BM) only; batch end year not stated"
+    }
+  ]
+}

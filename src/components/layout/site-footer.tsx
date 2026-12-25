@@ -1,6 +1,7 @@
 import { getPublicLayout } from '@/services/public-layout.service';
 import { readBool, readString } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
+import { newsletterCollectionAvailable } from '@/services/newsletter.service';
 import { SiteFooterView } from './site-footer-view';
 
 const socialKeys = ['facebook', 'instagram', 'youtube', 'linkedin', 'twitter', 'telegram'];
@@ -25,6 +26,7 @@ export async function SiteFooter() {
             copyright={readString(settings, 'site.copyright', '')}
             dataNotice={readString(settings, 'legal.dataNotice', '')}
             newsletterEnabled={readBool(settings, 'features.newsletterEnabled', true)}
+            newsletterAvailable={readBool(settings, 'features.newsletterEnabled', true) && await newsletterCollectionAvailable()}
             androidUrl={readString(settings, 'app.androidUrl', '')}
             iosUrl={readString(settings, 'app.iosUrl', '')}
             socialUrls={Object.fromEntries(socialKeys.map((key) => [

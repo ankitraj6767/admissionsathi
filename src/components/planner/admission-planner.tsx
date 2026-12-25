@@ -1,13 +1,14 @@
 'use client';
 
-import { Suspense, useEffect, useId, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PlannerCatalogueImportFromLocation, type PlannerAddResult } from '@/components/planner/planner-catalogue-import';
+import { createPlannerLocalStore } from '@/lib/planner-local-store';
 import { calendarEligiblePlans, downloadPlannerCalendar } from '@/lib/planner-calendar';
 import {
-    createPlan, decodePlans, encodePlans, isActivePlan, isDuplicatePlan, isPastTarget,
+    createPlan, isActivePlan, isDuplicatePlan, isPastTarget,
     MAX_PLAN_ITEMS, MAX_PLAN_TEXT, PLAN_STATUSES, PLAN_STEPS, PLANNER_STORAGE_KEY,
-    sortPlans, todayDate, togglePlanStep, validatePlanInput,
+    sortPlans, todayDate, validatePlanInput,
     type PlanInput, type PlanItem, type PlanStatus,
 } from '@/lib/admission-planner';
 
@@ -65,19 +66,23 @@ function displayDate(date: string) {
 
 function PlanCard({
     item,
-    items,
     today,
     onUpdate,
     onRemove,
 }: {
     item: PlanItem;
-    items: PlanItem[];
     today: string;
-    onUpdate: (item: PlanItem) => void;
+    onUpdate: (transform: (current: PlanItem, all: PlanItem[]) => PlanItem | string) => PlannerAddResult;
     onRemove: () => void;
 }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState<PlanInput>(item);
+    const [editBase, setEditBase] = useState<PlanInput>(item);
+    const editButton = useRef<HTMLButtonElement>(null);
+    const editForm = useRef<HTMLFormElement>(null);
+    const removeButton = useRef<HTMLButtonElement>(null);
+    const removeConfirm = useRef<HTMLButtonElement>(null);
+    const editPanel = useId();
     const [error, setError] = useState('');
     const [confirmRemove, setConfirmRemove] = useState(false);
     const heading = useId();
@@ -88,14 +93,24 @@ function PlanCard({
     function saveEdit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const validation = validatePlanInput(draft);
-        if (validation || isDuplicatePlan(items, draft, item.id)) {
-            setError(validation ?? 'This college and programme are already on your plan.');
-            return;
-        }
-        onUpdate({ ...item, college: draft.college.trim(), programme: draft.programme.trim(), targetDate: draft.targetDate, catalogueSlug: draft.catalogueSlug });
+        if (validation) { setError(validation); return; }
+        const result = onUpdate((current, all) => {
+            if (current.college !== editBase.college || current.programme !== editBase.programme
+                || current.targetDate !== editBase.targetDate || current.catalogueSlug !== editBase.catalogueSlug) {
+                return 'Details changed in another tab. Cancel editing and reopen the latest details.';
+            }
+            if (isDuplicatePlan(all, draft, item.id)) return 'This college and programme are already on your plan.';
+            return { ...current, college: draft.college.trim(), programme: draft.programme.trim(), targetDate: draft.targetDate,
+                catalogueSlug: draft.catalogueSlug };
+        });
+        if (!result.ok) { setError(result.error); return; }
         setEditing(false);
         setError('');
+        editButton.current?.focus();
     }
+
+    useEffect(() => { if (editing) editForm.current?.querySelector('input')?.focus(); }, [editing]);
+    useEffect(() => { if (confirmRemove) removeConfirm.current?.focus(); }, [confirmRemove]);
 
     return (
         <article aria-labelledby={heading} className="min-w-0 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
@@ -110,9 +125,10 @@ function PlanCard({
                     </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
-                    <button type="button" aria-expanded={editing} className={secondaryButton}
+                    <button type="button" ref={editButton} aria-expanded={editing} aria-controls={editing ? editPanel : undefined} className={secondaryButton}
                         onClick={() => {
                             setDraft(item);
+                            setEditBase(item);
                             setEditing(!editing);
                             setError('');
                             setConfirmRemove(false);
@@ -122,7 +138,7 @@ function PlanCard({
                 </div>
             </div>
             {editing && (
-                <form onSubmit={saveEdit} className="mt-4 space-y-3 rounded-xl border border-line bg-muted p-3">
+                <form id={editPanel} ref={editForm} onSubmit={saveEdit} className="mt-4 space-y-3 rounded-xl border border-line bg-muted p-3">
                     <PlanFields input={draft} onChange={(value) => { setDraft(value); setError(''); }} />
                     {error && <p role="alert" className="text-sm font-semibold text-red-alert">{error}</p>}
                     <button className={primaryButton} type="submit">Save details</button>
@@ -132,7 +148,7 @@ function PlanCard({
                 <div>
                     <label htmlFor={statusLabel} className="mb-1.5 block text-xs font-bold text-ink">Application status</label>
                     <select id={statusLabel} value={item.status} className={inputClass}
-                        onChange={(event) => onUpdate({ ...item, status: event.target.value as PlanStatus })}>
+                        onChange={(event) => { const status = event.target.value as PlanStatus; onUpdate((current) => ({ ...current, status })); }}>
                         {PLAN_STATUSES.map((status) => <option key={status.id} value={status.id}>{status.label}</option>)}
                     </select>
                 </div>
@@ -152,7 +168,7 @@ function PlanCard({
                         <li key={step.id}>
                             <label className="flex min-h-11 cursor-pointer items-center gap-3 py-2 text-sm text-ink hover:text-navy-700">
                                 <input type="checkbox" checked={item.completed.includes(step.id)}
-                                    onChange={() => onUpdate(togglePlanStep(item, step.id))}
+                                    onChange={(event) => { const checked = event.target.checked; onUpdate((current) => ({ ...current, completed: checked ? [...new Set([...current.completed, step.id])] : current.completed.filter((value) => value !== step.id) })); }}
                                     className="h-5 w-5 shrink-0 accent-navy-700" />
                                 <span className={item.completed.includes(step.id) ? 'text-ink-soft line-through' : ''}>{step.label}</span>
                             </label>
@@ -165,12 +181,12 @@ function PlanCard({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-xs font-medium">Remove this college and its checklist?</p>
                         <div className="flex flex-wrap gap-2">
-                            <button type="button" onClick={() => setConfirmRemove(false)} className={secondaryButton}>Keep it</button>
+                            <button type="button" ref={removeConfirm} onClick={() => { setConfirmRemove(false); requestAnimationFrame(() => removeButton.current?.focus()); }} className={secondaryButton}>Keep it</button>
                             <button type="button" onClick={onRemove} className="min-h-11 rounded-xl bg-red-alert px-3 text-sm font-bold text-white">Remove plan</button>
                         </div>
                     </div>
                 ) : (
-                    <button type="button" onClick={() => setConfirmRemove(true)} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-red-alert hover:bg-red-50">
+                    <button type="button" ref={removeButton} onClick={() => setConfirmRemove(true)} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-red-alert hover:bg-red-50">
                         Remove from planner
                     </button>
                 )}
@@ -183,50 +199,37 @@ type Filter = 'all' | 'active' | 'past-target' | 'closed';
 
 export function AdmissionPlanner() {
     // Initial render is server-safe and never overwrites storage before hydration.
-    const [items, setItems] = useState<PlanItem[] | null>(null);
-    const [storageAvailable, setStorageAvailable] = useState(true);
+    const [store] = useState(() => createPlannerLocalStore(() => window.localStorage));
+    const { items, storageAvailable } = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
     const [input, setInput] = useState<PlanInput>(emptyInput);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const [calendarNotice, setCalendarNotice] = useState('');
     const [filter, setFilter] = useState<Filter>('all');
     const [query, setQuery] = useState('');
-    const today = todayDate();
+    const [today, setToday] = useState('');
+    const plansHeading = useRef<HTMLHeadingElement>(null);
 
     useEffect(() => {
-        function read(raw: string | null) {
-            const decoded = decodePlans(raw);
-            if (decoded === null) {
-                setStorageAvailable(false);
-                setItems((previous) => previous ?? []);
-            } else {
-                setStorageAvailable(true);
-                setItems(decoded);
-            }
-        }
-
-        try {
-            read(window.localStorage.getItem(PLANNER_STORAGE_KEY));
-        } catch {
-            setStorageAvailable(false);
-            setItems([]);
-        }
-
+        const refreshDate = () => setToday(todayDate());
+        const refresh = () => { refreshDate(); store.refresh(); };
+        refreshDate();
+        const ticker = window.setInterval(refreshDate, 60_000);
         function sync(event: StorageEvent) {
-            if (event.key === PLANNER_STORAGE_KEY || event.key === null) read(event.key === null ? null : event.newValue);
+            if (event.key !== PLANNER_STORAGE_KEY && event.key !== null) return;
+            try {
+                if (event.storageArea && event.storageArea !== window.localStorage) return;
+            } catch { /* Let the store handle blocked browser storage. */ }
+            store.refresh();
         }
         window.addEventListener('storage', sync);
-        return () => window.removeEventListener('storage', sync);
-    }, []);
-
-    useEffect(() => {
-        if (items === null || !storageAvailable) return;
-        try {
-            window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans(items));
-        } catch {
-            setStorageAvailable(false);
-        }
-    }, [items, storageAvailable]);
+        window.addEventListener('focus', refresh);
+        return () => {
+            window.clearInterval(ticker);
+            window.removeEventListener('storage', sync);
+            window.removeEventListener('focus', refresh);
+        };
+    }, [store]);
 
     const all = items ?? [];
     const activeCount = all.filter(isActivePlan).length;
@@ -243,22 +246,17 @@ export function AdmissionPlanner() {
     function addNewPlan(candidate: PlanInput): PlannerAddResult {
         if (items === null) return { ok: false, error: 'Wait for your planner to finish loading.' };
         const validation = validatePlanInput(candidate);
-        if (validation || isDuplicatePlan(items, candidate)) {
-            return { ok: false, error: validation ?? 'This college and programme are already on your plan.' };
-        }
-        if (items.length >= MAX_PLAN_ITEMS) {
-            return { ok: false, error: `You can keep up to ${MAX_PLAN_ITEMS} colleges. Remove a plan to add another.` };
-        }
+        if (validation) return { ok: false, error: validation };
         const id = typeof globalThis.crypto?.randomUUID === 'function'
             ? globalThis.crypto.randomUUID()
             : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
         const item = createPlan(candidate, id);
-        // Recheck the latest state so a quick or concurrent add cannot
-        // duplicate an imported plan or replace progress in an existing one.
-        setItems((previous) => {
-            if (previous === null || previous.length >= MAX_PLAN_ITEMS || isDuplicatePlan(previous, candidate)) return previous;
-            return [...previous, item];
+        const result = store.mutate((latest) => {
+            if (isDuplicatePlan(latest, candidate)) return { ok: false, error: 'This college and programme are already on your plan.' };
+            if (latest.length >= MAX_PLAN_ITEMS) return { ok: false, error: `You can keep up to ${MAX_PLAN_ITEMS} colleges. Remove a plan to add another.` };
+            return { ok: true, items: [...latest, item] };
         });
+        if (!result.ok) return result;
         setFilter('all');
         setQuery('');
         setNotice(`${item.college} added to your planner.`);
@@ -277,9 +275,10 @@ export function AdmissionPlanner() {
     }
 
     function onExportCalendar() {
-        if (calendarCount === 0) return;
+        const latest = store.refresh();
+        if (calendarEligiblePlans(latest).length === 0) { setCalendarNotice('No active plans have a personal target date now.'); return; }
         try {
-            downloadPlannerCalendar(all);
+            downloadPlannerCalendar(latest);
             setCalendarNotice('Personal calendar file generated. Import it into your calendar if you choose; no calendar was connected or updated.');
         } catch {
             setCalendarNotice('Could not download the calendar file in this browser. Your planner has not changed.');
@@ -288,16 +287,16 @@ export function AdmissionPlanner() {
 
     return (
         <div className="space-y-5">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3" aria-label="Planner summary">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Planner summary">
                 {[
                     { label: 'Active plans', value: activeCount, help: 'Your open admission journeys' },
                     { label: 'Submitted', value: submittedCount, help: 'Marked as submitted or applied' },
                     { label: 'Passed targets', value: pastTargetCount, help: 'Personal dates to revisit' },
                 ].map((stat) => (
-                    <div key={stat.label} className="rounded-panel border border-line bg-white p-4 shadow-card">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">{stat.label}</p>
-                        <p className="mt-1 text-3xl font-extrabold text-navy-800">{items === null ? '–' : stat.value}</p>
-                        <p className="mt-1 text-xs text-ink-soft">{stat.help}</p>
+                    <div key={stat.label} className="rounded-panel border border-line bg-white p-2.5 shadow-card sm:p-4">
+                        <p className="text-[11px] leading-snug font-semibold uppercase tracking-wide sm:text-xs text-ink-soft">{stat.label}</p>
+                        <p className="mt-1 text-2xl font-extrabold sm:text-3xl text-navy-800">{items === null ? '–' : stat.value}</p>
+                        <p className="mt-1 hidden text-xs text-ink-soft sm:block">{stat.help}</p>
                     </div>
                 ))}
             </div>
@@ -309,10 +308,11 @@ export function AdmissionPlanner() {
             </div>
             {!storageAvailable && (
                 <p role="alert" className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm font-medium text-orange-700">
-                    Browser storage is unavailable or could not be read. You can still plan in this session, but changes may be lost when you leave.
+                    Browser storage is unavailable or could not be read. Changes now stay only in this session. Reload to retry storage; this may discard unsaved session changes.
                 </p>
             )}
-            <p role="status" className="sr-only">{notice}</p>
+            <p role="status" className={notice ? 'rounded-xl border border-navy-100 bg-white px-3 py-2 text-sm font-semibold text-navy-800' : 'sr-only'}>{notice}</p>
+            <div className="flex flex-wrap gap-2"><a href="#my-plans-heading" className={secondaryButton}>My plans ({items === null ? "–" : all.length})</a><a href="#add-plan-heading" className={secondaryButton}>Add manually</a><a href="#catalogue-import" className={secondaryButton}>Import shortlist</a><Link href="/admission-calendar" className={secondaryButton}>Official date calendar →</Link></div>
 
             <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4" aria-labelledby="planner-calendar-heading">
                 <div className="min-w-0 flex-1">
@@ -335,7 +335,7 @@ export function AdmissionPlanner() {
 
             <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
                 <section aria-labelledby="add-plan-heading" className="rounded-panel border border-line bg-white p-4 shadow-card lg:sticky lg:top-24">
-                    <h2 id="add-plan-heading" className="text-lg font-extrabold text-navy-800">Add a college</h2>
+                    <h2 id="add-plan-heading" tabIndex={-1} className="scroll-mt-24 text-lg font-extrabold text-navy-800">Add a college</h2>
                     <p className="mb-4 mt-1 text-sm text-ink-soft">Start a separate checklist for each college and programme.</p>
                     <form onSubmit={onAdd} className="space-y-3">
                         <fieldset disabled={items === null} className="space-y-3">
@@ -354,7 +354,7 @@ export function AdmissionPlanner() {
 
                 <section className="min-w-0" aria-labelledby="my-plans-heading">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                        <h2 id="my-plans-heading" className="text-xl font-extrabold text-navy-800">My application plans</h2>
+                        <h2 id="my-plans-heading" tabIndex={-1} ref={plansHeading} className="scroll-mt-24 text-xl font-extrabold text-navy-800">My application plans</h2>
                         {all.length > 0 && (
                             <div className="flex w-full flex-wrap gap-2 sm:w-auto">
                                 <input type="search" aria-label="Find a plan" placeholder="Find a plan" value={query}
@@ -383,11 +383,21 @@ export function AdmissionPlanner() {
                     ) : (
                         <div className="grid gap-3 xl:grid-cols-2">
                             {visible.map((item) => (
-                                <PlanCard key={item.id} item={item} today={today} items={all}
-                                    onUpdate={(updated) => setItems((previous) => (previous ?? []).map((current) => current.id === item.id ? updated : current))}
+                                <PlanCard key={item.id} item={item} today={today} onUpdate={(transform) => {
+                                        const result = store.mutate((latest) => {
+                                            const current = latest.find((plan) => plan.id === item.id);
+                                            if (!current) return { ok: false, error: 'This plan was removed in another tab.' };
+                                            const updated = transform(current, latest);
+                                            if (typeof updated === 'string') return { ok: false, error: updated };
+                                            return { ok: true, items: latest.map((plan) => plan.id === item.id ? updated : plan) };
+                                        });
+                                        if (!result.ok) setNotice(result.error);
+                                        return result.ok ? { ok: true } : result;
+                                    }}
                                     onRemove={() => {
-                                        setItems((previous) => (previous ?? []).filter((current) => current.id !== item.id));
-                                        setNotice(`${item.college} removed from your planner.`);
+                                        const result = store.mutate((latest) => ({ ok: true, items: latest.filter((current) => current.id !== item.id) }));
+                                        setNotice(result.ok ? `${item.college} removed from your planner.` : result.error);
+                                        plansHeading.current?.focus();
                                     }} />
                             ))}
                         </div>

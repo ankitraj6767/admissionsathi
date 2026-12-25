@@ -1,0 +1,11 @@
+# Post-commit booking confirmation dispatch
+
+An eligible new/rescheduled reservation now returns an internal confirmation ticket only after its counsellor/booking/outbox transaction has committed. Ticket fields are the persisted booking ID, reservation revision, confirmed/rescheduled status, scheduled instant and binding digest; they contain no recipient address or meeting/passcode.
+
+The admin Server Action registers a best-effort Next.js `after()` callback. It does not call a mail provider inside the transaction, delay the successful booking response for a provider, expose the ticket to the client, drain the global notification queue, run the newsletter/reset workers, or claim a reminder. The callback claims at most one account confirmation and one email confirmation for that exact ticket, one channel at a time. Each claim atomically transitions the deterministic ID/key, event, channel and exact payload binding from queued to processing, with due-time and attempt limits. Daily cron and concurrent callbacks share that atomic row fence. If one worker already claimed a row, another cannot dispatch it.
+
+Delivery uses the exact same claimed-row processor and final current account/linked-consent/revision guard as the global notification worker. A changed/released/expired appointment cannot pass the current-state check. An ambiguous external provider attempt is still parked for manual review instead of being retried automatically. A callback interruption leaves any **unclaimed** rows queued for the daily cron; already-claimed ambiguous rows must not be replayed blindly.
+
+The daily cron remains the fallback. The callback can be unavailable, delayed or fail due to infrastructure/provider configuration. No timely delivery or recipient receipt is guaranteed, and booking state is visible immediately even when notices are pending. Staff should inspect the queue and follow up manually when needed. No plan, provider or cron configuration was changed.
+
+Focused mock regressions exercise isolated target selection, claim races, stale revision, ambiguous acceptance and after registration failures. A disposable replica-set test stages the actual atomic target claim with concurrent claims and preserves reminders/previous revisions; running it requires the explicit local test flag documented by the booking outbox.

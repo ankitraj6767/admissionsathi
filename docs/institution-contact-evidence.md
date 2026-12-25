@@ -1,0 +1,7 @@
+# Official institution admission contact references
+
+Reviewed 2026-12-26. The manifest records 15 exact previously reviewed NIRF identities and 16 institutional admissions offices, using the linked issuer contact pages or explicitly scoped admission notices. Only public shared institutional office mailboxes and complete telephone numbers are retained. No staff names, staff-specific/mobile contact, inferred extensions, personal addresses, inferred opening hours, application promises or automated contact actions. Cycle-specific contacts are scoped to the cited cycle and programme; the KAU prospectus contact is not proof of new-cycle availability. CMC academic and nursing admission offices remain separate; neither is patient support. No unsupported general SPA phone, stale BITS-only contact or ambiguous central examination support was added.
+
+The public section uses the existing exact verified programme-institution matcher (published, not deleted, exact NIRF marker/name/location/website including separately reviewed aliases). Source rows are not MongoDB records and do not modify admin contact fields. No display for an unmatched profile or invalid manifest. The official reference should be rechecked before sharing documents or payment information.
+
+Apply the narrow admissions page integration.patch after copying the manifest, helper and component. No database migration, no sending email or making calls.

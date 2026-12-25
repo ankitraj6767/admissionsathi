@@ -46,7 +46,7 @@ describe('public counselling forms', () => {
         expect(screen.getByText(/Requested time:/i)).toHaveTextContent(/10:00.*IST/i);
         expect(screen.getByText('REQ123')).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: /meeting/i })).not.toBeInTheDocument();
-        expect(screen.getByRole('status')).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('status')).toHaveFocus());
         expect(mocks.book.mock.calls[0][0].idempotencyKey).toMatch(/^bk_/);
     });
 

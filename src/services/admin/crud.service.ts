@@ -34,7 +34,7 @@ import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
 import { BOOKING_SLOT_FIELDS, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
 import { cancelLegacyAdminBookingNotices, newAdminBookingReference, withConfirmedBookingReservation } from '@/db/repositories/booking-reservation.repository';
 import { enqueueReservedAppointmentNotices } from '@/db/repositories/appointment-notice.repository';
-import { newReservationRevision } from '@/lib/counselling/appointment-notice';
+import { newReservationRevision, type AppointmentDispatchTicket } from '@/lib/counselling/appointment-notice';
 import { logger } from '@/lib/logger';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
@@ -487,7 +487,7 @@ export async function createResourceDoc(
     resource: AdminResource,
     values: Record<string, unknown>,
     actor: SessionActor,
-): Promise<{ id: string; label: string }> {
+): Promise<{ id: string; label: string; appointmentDispatch?: AppointmentDispatchTicket }> {
     const model = modelFor(resource);
 
     const payload = toUpdatePayload(resource, values);
@@ -518,13 +518,14 @@ export async function createResourceDoc(
         const fields = { ...payload, createdBy: actor.id, updatedBy: actor.id, ...(counsellorName ? { counsellorName } : {}) };
         return session ? createAdminDoc(model, fields, { session }) : createAdminDoc(model, fields);
     };
-    const doc = reservation ? await withConfirmedBookingReservation(reservation, undefined, async (session, counsellorName) => {
+    const { doc, appointmentDispatch } = reservation ? await withConfirmedBookingReservation(reservation, undefined, async (session, counsellorName) => {
         const saved = await write(session, counsellorName);
-        await enqueueReservedAppointmentNotices(String(saved._id), session);
-        return saved;
-    }) : await write();
-
-    return { id: String(doc._id), label: String(doc[resource.titleField] ?? doc._id) };
+        const receipt = await enqueueReservedAppointmentNotices(String(saved._id), session);
+        return { doc: saved, appointmentDispatch: receipt.confirmation };
+    }) : { doc: await write(), appointmentDispatch: undefined };
+    // The transaction callback result is returned only after commit. Do not
+    // expose a ticket created by a failed/retried transaction attempt.
+    return { id: String(doc._id), label: String(doc[resource.titleField] ?? doc._id), ...(appointmentDispatch ? { appointmentDispatch } : {}) };
 }
 
 export async function updateResourceDoc(
@@ -532,7 +533,7 @@ export async function updateResourceDoc(
     id: string,
     values: Record<string, unknown>,
     actor: SessionActor,
-): Promise<{ id: string; label: string; previous: Record<string, unknown> }> {
+): Promise<{ id: string; label: string; previous: Record<string, unknown>; appointmentDispatch?: AppointmentDispatchTicket }> {
     const model = modelFor(resource);
 
     const existing = await findAdminDocById(model, id);
@@ -578,13 +579,14 @@ export async function updateResourceDoc(
         if (!matched) throw new StaleDataError();
         return matched;
     };
+    let appointmentDispatch: AppointmentDispatchTicket | undefined;
     if (reservation) {
-        await withConfirmedBookingReservation(reservation, id, async (session, counsellorName) => {
-            const saved = await write(session, counsellorName);
+        appointmentDispatch = (await withConfirmedBookingReservation(reservation, id, async (session, counsellorName) => {
+            await write(session, counsellorName);
             await cancelLegacyAdminBookingNotices(id, session, previousRevision);
-            await enqueueReservedAppointmentNotices(id, session);
-            return saved;
-        });
+            const receipt = await enqueueReservedAppointmentNotices(id, session);
+            return receipt.confirmation ?? null;
+        })) ?? undefined;
     } else if (resource.model === 'User' && requiresRetainedOwner(existing, payload, 'update')) {
         await withRetainedRecoveryOwner(actor.id, [id], write);
     } else {
@@ -595,7 +597,7 @@ export async function updateResourceDoc(
     }
 
     const label = String(payload[resource.titleField] ?? existing[resource.titleField] ?? id);
-    return { id, label, previous: existing };
+    return { id, label, previous: existing, ...(appointmentDispatch ? { appointmentDispatch } : {}) };
 }
 
 export async function deleteResourceDoc(

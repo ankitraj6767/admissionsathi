@@ -4,6 +4,8 @@ import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-bl
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
 import { SafeLink } from '@/components/shared/safe-link';
+import { InstitutionAdmissionContacts } from '@/components/colleges/institution-admission-contacts';
+import { getInstitutionContactEvidence } from '@/lib/institution-contact-evidence';
 
 export default async function CollegeAdmissionsPage({
     params,
@@ -15,6 +17,7 @@ export default async function CollegeAdmissionsPage({
     if (!detail || 'redirectTo' in detail) notFound();
 
     const { college } = detail;
+    const institutionContacts = getInstitutionContactEvidence(college);
     const [courses, exams] = await Promise.all([
         getCollegeDetailCourses(String(college._id)),
         getCollegeExamLinks((college.examsAccepted ?? []).map(String)),
@@ -26,6 +29,8 @@ export default async function CollegeAdmissionsPage({
                 {college.admissionsHtml ? <RichText html={college.admissionsHtml} /> : <p className="text-sm text-ink-soft">The current admission process is not independently verified. Follow the institution’s official admissions information before applying.</p>}
                 <SafeLink href={college.contact?.website} className="mt-3 font-semibold text-navy-700 underline underline-offset-2">Official institution website</SafeLink>
             </SectionCard>
+
+            <InstitutionAdmissionContacts rows={institutionContacts} />
 
             <SectionCard title="Eligibility" icon="ShieldCheck">
                 {college.eligibilityHtml ? <RichText html={college.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Programme-specific eligibility is not yet verified. Confirm requirements with the institution.</p>}

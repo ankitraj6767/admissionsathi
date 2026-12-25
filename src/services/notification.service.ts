@@ -14,12 +14,13 @@ import {
     paginateNotifications,
 } from '@/db/repositories/system.repository';
 import { notificationDeliveryDecision } from '@/lib/notification-preference-policy';
-import { isAppointmentNoticeEvent } from '@/lib/counselling/appointment-notice';
-import { resolveCurrentAppointmentNotice } from '@/db/repositories/appointment-notice.repository';
+import { appointmentConfirmationClaimTarget, isAppointmentNoticeEvent, type AppointmentDispatchTicket } from '@/lib/counselling/appointment-notice';
+import { claimAppointmentConfirmationNotice, resolveCurrentAppointmentNotice } from '@/db/repositories/appointment-notice.repository';
 import { findUserContact } from '@/db/repositories/user.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { absoluteEmailUrl, renderEmailHtml } from '@/emails/layout';
 import { env } from '@/lib/env';
+import { processNewsletterConfirmations } from '@/services/newsletter.service';
 import { logger } from '@/lib/logger';
 import type { NotificationChannel } from '@/config/constants';
 import type { NotificationDoc } from '@/db/models/system.model';
@@ -396,17 +397,15 @@ async function resolveCopy(notification: NotificationDoc): Promise<ResolvedCopy>
     return fallback;
 }
 
-/** Processes queued notifications. Called by the cron Route Handler. */
-export async function processNotificationQueue(limit = 25): Promise<{
-    processed: number;
-    sent: number;
-    failed: number;
-    cancelled: number;
-}> {
-    // Claiming marks the batch as processing and increments its attempt counter,
-    // so a second worker run cannot pick the same rows up again.
-    const due = await claimDueNotifications(limit, MAX_ATTEMPTS);
+/** Explicit Resend-only sender, separate from general notification event routing. */
+export async function dispatchNewsletterConfirmations(opts: { limit?: number; id?: string } = {}) {
+    return processNewsletterConfirmations((message) => resendAdapter.send(message), opts);
+}
 
+type QueueCounts = { processed: number; sent: number; failed: number; cancelled: number };
+
+/** Only already-claimed rows enter this shared delivery path. */
+async function processClaimedNotifications(due: NotificationDoc[]): Promise<QueueCounts> {
     let sent = 0;
     let failed = 0;
     let cancelled = 0;
@@ -511,6 +510,42 @@ export async function processNotificationQueue(limit = 25): Promise<{
     }
 
     return { processed: due.length, sent, failed, cancelled };
+}
+
+/**
+ * Target only the new committed confirmation. Claim each channel immediately
+ * before its delivery; if the callback is interrupted, the unclaimed remainder
+ * stays queued for daily cron. No reminder, newsletter or unrelated queue work.
+ */
+export async function dispatchAppointmentConfirmation(ticket: AppointmentDispatchTicket): Promise<QueueCounts> {
+    const counts = { processed: 0, sent: 0, failed: 0, cancelled: 0 };
+    for (const channel of ['in_app', 'email'] as const) {
+        const row = await claimAppointmentConfirmationNotice(ticket, channel, MAX_ATTEMPTS);
+        if (!row) continue;
+        const target = appointmentConfirmationClaimTarget(ticket, channel);
+        if (!target || String(row._id) !== target._id || row.dedupeKey !== target.dedupeKey || row.event !== target.event || row.channel !== channel) {
+            // A targeted processor must never route a mismatched claimed row
+            // to the general notification pipeline, even on a repository defect.
+            throw new Error('Appointment claim does not match the committed ticket');
+        }
+        const result = await processClaimedNotifications([row]);
+        counts.processed += result.processed;
+        counts.sent += result.sent;
+        counts.failed += result.failed;
+        counts.cancelled += result.cancelled;
+    }
+    return counts;
+}
+
+/** Daily cron preserves the existing bounded global queue and separate newsletter fallback. */
+export async function processNotificationQueue(limit = 25): Promise<QueueCounts> {
+    const due = await claimDueNotifications(limit, MAX_ATTEMPTS);
+    const counts = await processClaimedNotifications(due);
+    let newsletter = { processed: 0, sent: 0, failed: 0, cancelled: 0 };
+    try { newsletter = await dispatchNewsletterConfirmations({ limit: 25 }); }
+    catch { logger.warn('newsletter.worker_failed'); }
+    return { processed: counts.processed + newsletter.processed, sent: counts.sent + newsletter.sent,
+        failed: counts.failed + newsletter.failed, cancelled: counts.cancelled + newsletter.cancelled };
 }
 
 /* ------------------------------------------------------------------ *

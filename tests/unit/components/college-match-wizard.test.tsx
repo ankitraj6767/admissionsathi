@@ -22,6 +22,7 @@ describe('CollegeMatchWizard', () => {
         fireEvent.change(screen.getByLabelText('Area of interest'), { target: { value: 'engineering' } });
         fireEvent.change(screen.getByLabelText(/Institution ownership/), { target: { value: 'Government' } });
         fireEvent.click(screen.getByRole('button', { name: /Continue/ }));
+        expect(screen.getByRole('heading', {name:'Where would you prefer to study?'})).toHaveFocus();
         fireEvent.change(screen.getByLabelText('Preferred state'), { target: { value: 'delhi' } });
         const city = screen.getByLabelText(/Preferred city/);
         expect(within(city).queryByRole('option', { name: 'Patna' })).not.toBeInTheDocument();
@@ -41,6 +42,33 @@ describe('CollegeMatchWizard', () => {
         fireEvent.click(screen.getByRole('button', { name: /2 Location/ }));
         fireEvent.change(screen.getByLabelText('Preferred state'), { target: { value: 'bihar' } });
         expect(screen.getByLabelText(/Preferred city/)).toHaveValue('');
+        expect(screen.getByRole('status')).toHaveTextContent('The previous city was cleared');
         expect(within(screen.getByLabelText(/Preferred city/)).getByRole('option', { name: 'Patna' })).toBeInTheDocument();
     });
+
+    it('does not confuse an invalid draft with no target, and preserves a real zero-rupee target', () => {
+        const view = render(<CollegeMatchWizard options={options} initial={EMPTY_MATCH_PREFERENCES} submitted={false} />);
+        fireEvent.click(screen.getByRole('button',{name:/3 Budget/}));
+        const heading = screen.getByRole('heading',{name:'What is your annual tuition target?'});
+        expect(heading).toHaveFocus();
+        const input = screen.getByLabelText(/Maximum annual tuition/);
+        fireEvent.change(input,{target:{value:'1,000'}});
+        expect(screen.getByText('Invalid — review budget')).toBeInTheDocument();
+        expect(input).toHaveAttribute('aria-invalid','true');
+        expect(fireEvent.submit(view.container.querySelector('form')!)).toBe(false);
+        expect(input).toHaveFocus();
+        fireEvent.change(input,{target:{value:'0'}});
+        expect(screen.getByText('₹ 0')).toBeInTheDocument();
+        expect(input).not.toHaveAttribute('aria-invalid');
+        expect(new FormData(view.container.querySelector('form')!).get('budget')).toBe('0');
+    });
+
+    it('shows that edited values are drafts until the submitted match is rerun', () => {
+        render(<CollegeMatchWizard options={options} initial={{...EMPTY_MATCH_PREFERENCES,annualBudget:100000}} submitted />);
+        expect(screen.getByText('₹ 1,00,000')).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText(/Maximum annual tuition/),{target:{value:'200000'}});
+        expect(screen.getByRole('status')).toHaveTextContent('Draft changed');
+        expect(screen.getByText('₹ 2,00,000')).toBeInTheDocument();
+    });
+
 });

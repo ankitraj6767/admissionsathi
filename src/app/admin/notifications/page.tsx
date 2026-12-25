@@ -124,7 +124,7 @@ export default async function AdminNotificationsPage({
             <SectionCard className="mt-4" title="Background worker" icon="Cog">
                 <p className="text-[12.5px] text-ink-soft">
                     The worker endpoint is <code className="font-mono text-[11.5px]">POST /api/cron/notifications</code>{' '}
-                    protected by the <code className="font-mono text-[11.5px]">CRON_SECRET</code> bearer token. The configured Vercel cron is once daily (02:00 UTC / 07:30 IST). Confirmation and reminder processing may be delayed; a past or revised appointment notice is not sent. Eligible reminders become due 24 hours before the session. Ambiguous appointment provider attempts require manual review rather than automatic repeated email.
+                    protected by the <code className="font-mono text-[11.5px]">CRON_SECRET</code> bearer token. Eligible new booking confirmations attempt a targeted background dispatch after the reservation commits. The configured Vercel fallback cron is once daily (02:00 UTC / 07:30 IST). Confirmation and reminder processing may still be delayed; a past or revised appointment notice is not sent. Eligible reminders become due 24 hours before the session. Ambiguous appointment provider attempts require manual review rather than automatic repeated email.
                 </p>
             </SectionCard>
         </>

@@ -19,3 +19,4 @@ export * from './lead.model';
 export * from './content.model';
 export * from './site.model';
 export * from './system.model';
+export * from './newsletter.model';

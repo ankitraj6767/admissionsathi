@@ -143,8 +143,9 @@ describe('leadFormSchema', () => {
 
 describe('newsletterSchema', () => {
     it('accepts a valid email and rejects a bad one', () => {
-        expect(newsletterSchema.safeParse({ email: 'a@b.co' }).success).toBe(true);
-        const bad = newsletterSchema.safeParse({ email: 'nope' });
+        expect(newsletterSchema.safeParse({ email: 'a@b.co', consent: true }).success).toBe(true);
+        expect(newsletterSchema.safeParse({ email: 'a@b.co' }).success).toBe(false);
+        const bad = newsletterSchema.safeParse({ email: 'nope', consent: true });
         expect(bad.success).toBe(false);
         if (!bad.success) expect(bad.error.issues[0]?.message).toBe('Enter a valid email address');
     });

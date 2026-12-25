@@ -5,7 +5,7 @@ import { Counsellor, CounsellingBooking, type CounsellorDoc, type CounsellingBoo
 import { Lead, type LeadDoc } from '@/db/models/lead.model';
 import { Notification, type NotificationDoc } from '@/db/models/system.model';
 import { reserveConfirmedBookingOnConnection } from '@/db/repositories/booking-reservation.repository';
-import { enqueueReservedAppointmentNoticesOnConnection } from '@/db/repositories/appointment-notice.repository';
+import { enqueueReservedAppointmentNoticesWithReceiptOnConnection, claimAppointmentConfirmationNoticeOnConnection } from '@/db/repositories/appointment-notice.repository';
 import { appointmentQueuedNoticeFilter } from '@/lib/counselling/appointment-notice';
 import { istDayWindow } from '@/lib/admin/booking-time';
 
@@ -49,20 +49,36 @@ describe.runIf(process.env.RUN_BOOKING_REPLSET === '1')('transactional appointme
         }, String(booking._id), async session => {
             await bookings.updateOne({ _id: booking._id }, { $set: { counsellor: counsellor._id, status: previous ? 'rescheduled' : 'confirmed', reservationRevision: revision } }, { session });
             if (previous) await notifications.updateMany(appointmentQueuedNoticeFilter(String(booking._id), previous), { $set: { state: 'cancelled' } }, { session });
-            const queued = await enqueueReservedAppointmentNoticesOnConnection(connection, String(booking._id), session);
+            const queued = await enqueueReservedAppointmentNoticesWithReceiptOnConnection(connection, String(booking._id), session);
             if (fail) throw new Error('Forced transaction rollback');
             return queued;
         });
         await expect(reserve('a'.repeat(32), true)).rejects.toThrow('Forced transaction rollback');
         expect((await bookings.findById(booking._id))?.status).toBe('requested');
         expect(await notifications.countDocuments({})).toBe(0);
-        await expect(reserve('a'.repeat(32))).resolves.toBe(2);
+        const first = await reserve('a'.repeat(32));
+        expect(first.queued).toBe(2);
+        expect(first.confirmation).toBeDefined();
         expect((await bookings.findById(booking._id))?.reservationRevision).toBe('a'.repeat(32));
         expect(await notifications.countDocuments({ state: 'queued' })).toBe(2);
-        await expect(reserve('b'.repeat(32), false, 'a'.repeat(32))).resolves.toBe(2);
+        const second = await reserve('b'.repeat(32), false, 'a'.repeat(32));
+        expect(second.queued).toBe(2);
+        expect(second.confirmation).toBeDefined();
         expect(await notifications.countDocuments({ state: 'cancelled' })).toBe(2);
         const current = await notifications.find({ state: 'queued' }).lean();
         expect(current.map(row => row.event).sort()).toEqual(['booking.reminder', 'booking.rescheduled']);
         expect(current.every(row => row.dedupeKey?.includes('b'.repeat(32)))).toBe(true);
+        // A targeted callback races with another worker but can never claim a
+        // cancelled old revision, reminder, or already-processing confirmation.
+        await expect(claimAppointmentConfirmationNoticeOnConnection(connection, first.confirmation!, 'email')).resolves.toBeNull();
+        const claims = await Promise.all([
+            claimAppointmentConfirmationNoticeOnConnection(connection, second.confirmation!, 'email'),
+            claimAppointmentConfirmationNoticeOnConnection(connection, second.confirmation!, 'email'),
+        ]);
+        expect(claims.filter(Boolean)).toHaveLength(1);
+        expect(claims.find(Boolean)).toMatchObject({ event: 'booking.rescheduled', channel: 'email', state: 'processing' });
+        expect(await notifications.countDocuments({ state: 'queued', event: 'booking.reminder' })).toBe(1);
+        expect(await notifications.countDocuments({ state: 'cancelled' })).toBe(2);
+
     });
 });

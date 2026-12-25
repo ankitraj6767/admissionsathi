@@ -1,5 +1,6 @@
 'use server';
 
+import { requestNewsletterOptInAction } from '@/actions/newsletter.actions';
 import { leadFormSchema } from '@/schemas/lead.schema';
 import { createLeadFromForm } from '@/services/lead.service';
 import { getCurrentActor } from '@/lib/auth/session';
@@ -59,12 +60,6 @@ export async function submitLeadAction(input: unknown): Promise<ActionResult<Lea
     });
 }
 
-export async function subscribeNewsletterAction(
-    input: unknown,
-): Promise<ActionResult<{ email: string }>> {
-    // Legacy guest signups were only CRM records. Pause collection until a
-    // verified subscription, delivery and unsubscribe workflow is implemented.
-    // Old cached forms or direct calls cannot bypass the pause.
-    void input;
-    return fail('Guest email subscriptions are paused. Manage account alerts in your profile, or contact support about previous email signups.', 'VALIDATION');
+export async function subscribeNewsletterAction(input: unknown): Promise<ActionResult<null>> {
+    return requestNewsletterOptInAction(input);
 }

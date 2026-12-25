@@ -20,6 +20,7 @@ import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
+import { scheduleAppointmentConfirmationDispatch } from '@/lib/counselling/appointment-dispatch-after';
 import type { ActionResult } from '@/types/common';
 
 /**
@@ -75,7 +76,8 @@ export async function createResourceAction(
         }
 
         const data = prepareAdminMutationValues(resource, values, parsed.data, 'create');
-        const { id, label } = await createResourceDoc(resource, data, actor);
+        const { id, label, appointmentDispatch } = await createResourceDoc(resource, data, actor);
+        scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 
         await recordAudit({
             actor,
@@ -108,7 +110,8 @@ export async function updateResourceAction(
         }
 
         const data = preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'));
-        const { label, previous } = await updateResourceDoc(resource, id, data, actor);
+        const { label, previous, appointmentDispatch } = await updateResourceDoc(resource, id, data, actor);
+        scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 
         const changedKeys = Object.keys(data).filter(
             (key) => JSON.stringify(previous[key]) !== JSON.stringify(data[key]),

@@ -370,6 +370,8 @@ export const RESERVED_PAGE_SLUGS = [
     'maharashtra-cap-cutoffs',
     'wbjee-historical-ranks',
     'institution-admission-notices',
+    'mba-admission-policies',
+    'law-admission-policies',
     'api',
     'articles',
     'book-counselling',

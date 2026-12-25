@@ -2,6 +2,8 @@ import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { processNotificationQueue } from '@/services/notification.service';
 import { env } from '@/lib/env';
 
+vi.mock('@/services/newsletter.service', () => ({ processNewsletterConfirmations: vi.fn(async () => ({ processed: 0, sent: 0, failed: 0, cancelled: 0 })) }));
+
 const mocks = vi.hoisted(() => ({
     due: vi.fn(), sent: vi.fn(), cancelled: vi.fn(), failed: vi.fn(), account: vi.fn(), current: vi.fn(),
     emailTemplate: vi.fn(), whatsappTemplate: vi.fn(), create: vi.fn(),

@@ -21,6 +21,8 @@ const publicChecks = [
     ['/maharashtra-cap-cutoffs', 'Maharashtra'],
     ['/wbjee-historical-ranks', 'WBJEE'],
     ['/institution-admission-notices', 'Institution'],
+    ['/mba-admission-policies', 'MBA'],
+    ['/law-admission-policies', 'Law'],
 ];
 const protectedChecks = ['/dashboard', '/admin'];
 

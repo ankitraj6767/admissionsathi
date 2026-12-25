@@ -21,6 +21,14 @@ export interface AppointmentBinding {
     bookingId: string; revision: string; status: 'confirmed' | 'rescheduled'; scheduledAt: string;
     counsellorId: string; durationMinutes: number; mode: 'Video Call' | 'Phone Call'; digest: string;
 }
+/** Internal post-commit handoff. Contains only opaque slot identity, not contact/link. */
+export type AppointmentDispatchTicket = Pick<AppointmentBinding, 'bookingId' | 'revision' | 'status' | 'scheduledAt' | 'digest'>;
+export type AppointmentConfirmationChannel = NoticeChannel;
+export interface AppointmentOutboxReceipt {
+    queued: number;
+    confirmation?: AppointmentDispatchTicket;
+}
+
 interface AppointmentNotification {
     _id: unknown; event: string; channel: string; audience: string; user?: unknown; dedupeKey?: string;
     payload?: Record<string, unknown>;
@@ -68,6 +76,27 @@ export function appointmentBinding(booking: AppointmentBooking): AppointmentBind
 
 export function appointmentNoticeKey(binding: Pick<AppointmentBinding, 'bookingId' | 'revision'>, event: AppointmentEvent, channel: NoticeChannel): string {
     return `appointment-v1-${binding.bookingId}-${binding.revision}-${event.slice('booking.'.length)}-${channel}`;
+}
+
+export function appointmentConfirmationTicket(binding: AppointmentBinding): AppointmentDispatchTicket {
+    return { bookingId: binding.bookingId, revision: binding.revision, status: binding.status, scheduledAt: binding.scheduledAt, digest: binding.digest };
+}
+
+/** Exact, immutable confirmation target only. No reminder, other revision, or global queue filter. */
+export function appointmentConfirmationClaimTarget(ticket: AppointmentDispatchTicket, channel: AppointmentConfirmationChannel) {
+    if (!ticket || !OBJECT_ID.test(ticket.bookingId) || !REVISION.test(ticket.revision) || !/^[a-f0-9]{64}$/.test(ticket.digest)
+        || (ticket.status !== 'confirmed' && ticket.status !== 'rescheduled') || (channel !== 'email' && channel !== 'in_app')
+        || typeof ticket.scheduledAt !== 'string') return null;
+    const start = new Date(ticket.scheduledAt);
+    if (!Number.isFinite(start.getTime()) || start.toISOString() !== ticket.scheduledAt) return null;
+    const event = ticket.status === 'confirmed' ? 'booking.confirmed' : 'booking.rescheduled';
+    const dedupeKey = appointmentNoticeKey(ticket, event, channel);
+    return {
+        _id: hash(dedupeKey).slice(0, 24), dedupeKey, event, channel, audience: 'user',
+        'payload.appointment.bookingId': ticket.bookingId, 'payload.appointment.revision': ticket.revision,
+        'payload.appointment.status': ticket.status, 'payload.appointment.scheduledAt': ticket.scheduledAt,
+        'payload.appointment.digest': ticket.digest,
+    };
 }
 
 export function appointmentQueuedNoticeFilter(bookingId: string, revision?: string) {
