@@ -1,8 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
+import { signOut } from 'next-auth/react';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Icon } from '@/components/ui/icon';
@@ -12,242 +13,137 @@ import { BrandLogo } from './brand-logo';
 import type { NavNode } from '@/types/navigation';
 import type { BrandingConfig } from '@/lib/branding';
 import { publicPhone } from '@/lib/public-settings';
+import { flushFirstParty } from '@/lib/analytics/client';
+import { isActiveNavSection, isCurrentNavPage, navBranchItems, navigationHref } from './navigation-presentation';
+import { NavBranch } from './nav-branch';
+import { headerOverlayAlreadyOpen, useHeaderOverlayFocus } from './header-overlay-focus';
+import { HEADER_ACCOUNT_LINKS } from './header-account-links';
 
-/** Mobile drawer navigation with accordion sub-menus and a locked body scroll. */
-export function MobileNav({
-    items,
-    phone,
-    isAuthenticated,
-    isStaff,
-    isSessionLoading,
-    branding,
-}: {
+interface MobileNavProps {
     items: NavNode[];
     phone?: string;
     isAuthenticated: boolean;
     isStaff: boolean;
     isSessionLoading: boolean;
     branding: BrandingConfig;
-}) {
-    const [openForPath, setOpenForPath] = useState<string | null>(null);
-    const [expanded, setExpanded] = useState<string | null>(null);
+}
+
+export function MobileNav(props: MobileNavProps) {
     const pathname = usePathname();
+    // Reset actual drawer state on navigation, rather than hiding a stale path
+    // token that would reopen the drawer if history returns to that page.
+    return <MobileNavForLocation key={pathname} {...props} pathname={pathname} />;
+}
+
+function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessionLoading, branding, pathname }: MobileNavProps & { pathname: string }) {
+    const [open, setOpen] = useState(false);
+    const [expanded, setExpanded] = useState<string | null>(null);
+    const [panel, setPanel] = useState<HTMLDivElement | null>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
-    const dialogRef = useRef<HTMLDivElement>(null);
-    // The portal mounts after the parent effect. Focus when its actual DOM node arrives.
-    const attachDialog = useCallback((node: HTMLDivElement | null) => {
-        dialogRef.current = node;
-        if (node) node.querySelector<HTMLElement>('[data-drawer-close]')?.focus();
-    }, []);
-    const open = openForPath === pathname;
+    const menuId = useId();
+    const close = useCallback(() => setOpen(false), []);
     const contactPhone = publicPhone(phone);
+    useHeaderOverlayFocus(panel, triggerRef, '[data-drawer-close]', close);
 
     useEffect(() => {
         if (!open) return;
-        const previous = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        const trigger = triggerRef.current;
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                setOpenForPath(null);
-                return;
-            }
-            if (e.key !== 'Tab' || !dialogRef.current) return;
-            const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
-                'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-            )).filter((element) => element.getClientRects().length > 0);
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (!first || !last) return;
-            if (e.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
-                e.preventDefault();
-                first.focus();
-            }
-        };
-        document.addEventListener('keydown', onKey);
         const media = window.matchMedia?.('(min-width: 1280px)');
-        const closeForDesktop = (event: MediaQueryListEvent) => { if (event.matches) setOpenForPath(null); };
+        const closeForDesktop = (event: MediaQueryListEvent) => { if (event.matches) close(); };
         media?.addEventListener?.('change', closeForDesktop);
-        return () => {
-            document.body.style.overflow = previous;
-            document.removeEventListener('keydown', onKey);
-            media?.removeEventListener?.('change', closeForDesktop);
-            if (trigger?.getClientRects().length) trigger.focus();
-        };
-    }, [open]);
+        return () => media?.removeEventListener?.('change', closeForDesktop);
+    }, [open, close]);
+
+    const openMenu = () => {
+        if (headerOverlayAlreadyOpen()) return;
+        const active = items.find((item) => item.children.length > 0 && isActiveNavSection(item, pathname));
+        setExpanded(active?.id ?? null);
+        setOpen(true);
+    };
+    const navigate = (event: React.MouseEvent<HTMLAnchorElement>) => {
+        if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.currentTarget.target !== '_blank') close();
+    };
 
     return (
         <>
-            <button
-                type="button"
-                ref={triggerRef}
-                onClick={() => setOpenForPath(pathname)}
-                aria-label="Open menu"
-                aria-controls={open ? "mobile-site-menu" : undefined}
-                aria-expanded={open}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line bg-white text-navy-700 xl:hidden"
-            >
+            <button type="button" ref={triggerRef} onClick={openMenu} aria-label="Open menu"
+                aria-controls={open ? menuId : undefined} aria-expanded={open} data-header-overlay-open={open} aria-haspopup="dialog"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-600 xl:hidden">
                 <Menu className="h-5 w-5" aria-hidden />
             </button>
 
-            {/*
-             * Portalled to <body>. Declared inside the header, this overlay was
-             * trapped by the header's `backdrop-blur-md` (a backdrop-filter makes
-             * an element the containing block for fixed descendants), so
-             * `fixed inset-0` covered only the header strip and the drawer body
-             * was clipped to nothing.
-             */}
-            {open ? (
-                <Portal>
-                    <div className="fixed inset-0 z-[70] xl:hidden">
-                        <button
-                            type="button"
-                            aria-label="Close menu overlay"
-                            tabIndex={-1}
-                            onClick={() => setOpenForPath(null)}
-                            className="absolute inset-0 bg-navy-900/45 backdrop-blur-[2px]"
-                        />
-                        <div
-                            ref={attachDialog}
-                            id="mobile-site-menu"
-                            role="dialog"
-                            aria-modal="true"
-                            aria-label="Site menu"
-                            className="absolute right-0 top-0 flex h-full w-[92vw] max-w-[400px] animate-[slideInRight_.24s_var(--ease-premium)] flex-col bg-white shadow-pop"
-                        >
-                            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 py-3">
-                                <BrandLogo compact showTagline={false} branding={branding} />
-                                <button
-                                    type="button"
-                                    onClick={() => setOpenForPath(null)}
-                                    aria-label="Close menu"
-                                    data-drawer-close
-                                    className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink"
-                                >
-                                    <X className="h-5 w-5" aria-hidden />
-                                </button>
-                            </div>
-
-                            <nav aria-label="Mobile" className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-                                <ul className="space-y-1">
-                                    {items.map((item) => {
-                                        const hasChildren = item.children.length > 0;
-                                        const isOpen = expanded === item.id;
-                                        return (
-                                            <li key={item.id}>
-                                                {hasChildren ? (
-                                                    <>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => setExpanded(isOpen ? null : item.id)}
-                                                            aria-expanded={isOpen}
-                                                            className="flex min-h-[46px] w-full items-center justify-between rounded-[10px] px-3 text-[14px] font-semibold text-ink hover:bg-muted"
-                                                        >
-                                                            {item.label}
-                                                            <ChevronDown
-                                                                className={cn(
-                                                                    'h-4 w-4 text-ink-soft transition-transform',
-                                                                    isOpen && 'rotate-180',
-                                                                )}
-                                                                aria-hidden
-                                                            />
-                                                        </button>
-                                                        {isOpen ? (
-                                                            <ul className="mb-1 ml-2 border-l border-line pl-2">
-                                                                {item.children.map((child) => (
-                                                                    <li key={child.id}>
-                                                                        <Link
-                                                                            href={child.url}
-                                                                            onClick={() => setOpenForPath(null)}
-                                                                            target={child.openInNewTab ? '_blank' : undefined}
-                                                                            rel={child.openInNewTab ? 'noopener noreferrer' : undefined}
-                                                                            aria-current={pathname === child.url ? "page" : undefined}
-                                                                            className="flex min-h-[44px] items-center gap-2 rounded-[10px] px-3 text-[13px] font-medium text-ink-soft hover:bg-muted hover:text-navy-700"
-                                                                        >
-                                                                            {child.icon ? (
-                                                                                <Icon
-                                                                                    name={child.icon}
-                                                                                    className="h-4 w-4 shrink-0"
-                                                                                />
-                                                                            ) : null}
-                                                                            <span className="min-w-0 break-words">{child.label}</span>
-                                                                            {child.isNew ? (
-                                                                                <span className="rounded-pill bg-orange-50 px-1.5 text-[9px] font-bold uppercase text-orange-700">
-                                                                                    New
-                                                                                </span>
-                                                                            ) : null}
-                                                                        </Link>
-                                                                    </li>
-                                                                ))}
-                                                            </ul>
-                                                        ) : null}
-                                                    </>
-                                                ) : (
-                                                    <Link
-                                                        href={item.url}
-                                                        onClick={() => setOpenForPath(null)}
-                                                        target={item.openInNewTab ? '_blank' : undefined}
-                                                        rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                                                        aria-current={pathname === item.url ? "page" : undefined}
-                                                        className="flex min-h-[46px] items-center rounded-[10px] px-3 text-[14px] font-semibold text-ink hover:bg-muted"
-                                                    >
-                                                        {item.label}
-                                                    </Link>
-                                                )}
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-
-                                <div className="mt-4 space-y-2 border-t border-line pt-4">
-                                    <Button asChild variant="primary" full size="md">
-                                        <Link href="/book-counselling">Book Free Counselling</Link>
-                                    </Button>
-                                    {isStaff ? (
-                                        <Button asChild variant="navy" full size="md">
-                                            <Link href="/admin">
-                                                <Icon name="Shield" className="h-4 w-4" />
-                                                Admin Dashboard
-                                            </Link>
-                                        </Button>
-                                    ) : null}
-                                    {isSessionLoading ? (
-                                        <div className="flex min-h-[44px] w-full items-center justify-center rounded-[10px] border border-line">
-                                            <span className="h-4 w-24 animate-pulse rounded bg-muted" aria-hidden />
-                                        </div>
-                                    ) : (
-                                        <Button asChild variant="outline" full size="md">
-                                            <Link href={isAuthenticated ? '/dashboard' : '/login'}>
-                                                {isAuthenticated ? (
-                                                    <>
-                                                        <Icon name="LayoutDashboard" className="h-4 w-4" />
-                                                        {isStaff ? 'User Dashboard' : 'My Dashboard'}
-                                                    </>
-                                                ) : (
-                                                    'Login / Sign up'
-                                                )}
-                                            </Link>
-                                        </Button>
-                                    )}
-                                    {contactPhone ? (
-                                        <a
-                                            href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}
-                                            className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-green-50 text-[13px] font-bold text-green"
-                                        >
-                                            <Phone className="h-4 w-4" aria-hidden />
-                                            {contactPhone}
-                                        </a>
-                                    ) : null}
-                                </div>
-                            </nav>
+            {open ? <Portal>
+                <div data-header-overlay className="fixed inset-0 z-[70] xl:hidden">
+                    <button type="button" aria-hidden="true" tabIndex={-1} onClick={close}
+                        className="absolute inset-0 bg-navy-900/45 backdrop-blur-[2px]" />
+                    <div ref={setPanel} id={menuId} role="dialog" aria-modal="true" aria-label="Site menu" tabIndex={-1}
+                        className="absolute right-0 top-0 flex h-dvh w-full min-w-0 max-w-[400px] flex-col overflow-hidden bg-white pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] shadow-pop outline-none sm:w-[92vw] motion-safe:animate-[slideInRight_.24s_var(--ease-premium)]">
+                        <div className="flex min-w-0 shrink-0 items-center justify-between gap-2 border-b border-line px-3 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-4">
+                            <BrandLogo compact showTagline={false} branding={branding} onNavigate={navigate} />
+                            <button type="button" onClick={close} aria-label="Close menu" data-drawer-close
+                                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line text-ink focus-visible:outline-2 focus-visible:outline-navy-600">
+                                <X className="h-5 w-5" aria-hidden />
+                            </button>
                         </div>
+
+                        <nav aria-label="Mobile" className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 py-3">
+                            <ul className="space-y-1">
+                                {items.map((item) => {
+                                    const hasChildren = item.children.length > 0;
+                                    const isOpen = expanded === item.id;
+                                    const active = isActiveNavSection(item, pathname);
+                                    const href = navigationHref(item);
+                                    const panelId = menuId + '-' + item.id;
+                                    return <li key={item.id} className="min-w-0">
+                                        {hasChildren ? <>
+                                            <button type="button" onClick={() => setExpanded(isOpen ? null : item.id)} aria-expanded={isOpen} aria-controls={isOpen ? panelId : undefined}
+                                                className={cn('flex min-h-12 w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm font-semibold focus-visible:outline-2 focus-visible:outline-navy-600',
+                                                    active ? 'bg-navy-50 text-navy-800 ring-1 ring-navy-100' : 'text-ink hover:bg-muted')}>
+                                                <span className="min-w-0 break-words [overflow-wrap:anywhere]">{item.label}</span>
+                                                <ChevronDown className={cn('h-4 w-4 shrink-0 text-ink-soft transition-transform', isOpen && 'rotate-180')} aria-hidden />
+                                            </button>
+                                            {isOpen && <div id={panelId} className="mb-1 ml-2 min-w-0 border-l border-line pl-2">
+                                                <NavBranch items={navBranchItems(item)} pathname={pathname} onNavigate={navigate} mode="mobile" />
+                                            </div>}
+                                        </> : href ? <Link href={href} onClick={navigate} target={item.openInNewTab ? '_blank' : undefined}
+                                            rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
+                                            aria-current={isCurrentNavPage(item, pathname) ? 'page' : undefined}
+                                            className={cn('flex min-h-12 min-w-0 items-center break-words rounded-xl px-3 py-2 text-sm font-semibold [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-navy-600',
+                                                active ? 'bg-navy-50 text-navy-800' : 'text-ink hover:bg-muted')}>
+                                            {item.label}
+                                        </Link> : <span className="block break-words px-3 py-2 text-xs font-bold text-ink-soft">{item.label}</span>}
+                                    </li>;
+                                })}
+                            </ul>
+
+                            <div className="mt-4 min-w-0 space-y-2 border-t border-line pt-4">
+                                <Button asChild variant="primary" full size="md"><Link href="/book-counselling" onClick={navigate}>Book Free Counselling</Link></Button>
+                                {isStaff && <Button asChild variant="navy" full size="md"><Link href="/admin" onClick={navigate}>
+                                    <Icon name="Shield" className="h-4 w-4" /> Admin Dashboard
+                                </Link></Button>}
+                                {isSessionLoading ? <div role="status" className="flex min-h-11 items-center justify-center rounded-xl border border-line text-xs text-ink-soft">Checking account…</div>
+                                : isAuthenticated ? <>
+                                    <p className="px-3 pt-2 text-xs font-bold uppercase tracking-wide text-ink-soft">Your account</p>
+                                    {HEADER_ACCOUNT_LINKS.map((link) => <Link key={link.url} href={link.url} onClick={navigate}
+                                        aria-current={pathname === link.url ? 'page' : undefined}
+                                        className={cn('flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-navy-600',
+                                            pathname === link.url ? 'bg-navy-50 text-navy-800' : 'text-ink hover:bg-muted')}>
+                                        <Icon name={link.icon} className="h-4 w-4 shrink-0" />
+                                        <span className="min-w-0 break-words">{isStaff && link.url === '/dashboard' ? 'User Dashboard' : link.label}</span>
+                                    </Link>)}
+                                    <button type="button" onClick={() => { close(); flushFirstParty(); void signOut({ redirectTo: '/' }); }}
+                                        className="flex min-h-11 w-full items-center gap-2 rounded-xl px-3 text-sm font-bold text-red-alert hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-red-alert">
+                                        <Icon name="LogOut" className="h-4 w-4" /> Sign out
+                                    </button>
+                                </> : <Button asChild variant="outline" full size="md"><Link href="/login" onClick={navigate}>Login / Sign up</Link></Button>}
+                                {contactPhone && <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}
+                                    className="flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl bg-green-50 p-2 text-sm font-bold text-green">
+                                    <Phone className="h-4 w-4 shrink-0" aria-hidden /><span className="min-w-0 break-words">{contactPhone}</span>
+                                </a>}
+                            </div>
+                        </nav>
                     </div>
-                </Portal>
-            ) : null}
+                </div>
+            </Portal> : null}
         </>
     );
 }

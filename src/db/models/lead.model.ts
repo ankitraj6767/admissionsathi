@@ -139,6 +139,9 @@ leadSchema.index({ source: 1, createdAt: -1 });
 leadSchema.index({ name: 'text', email: 'text', phone: 'text' }, { name: 'lead_search' });
 leadSchema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
 leadSchema.index({ phoneNormalized: 1, source: 1, createdAt: -1 });
+// Duplicate lookup intentionally crosses sources; the existing source key interrupts date ordering.
+leadSchema.index({ phoneNormalized: 1, createdAt: -1 }, { name: 'recent_phone_duplicate_v1' });
+leadSchema.index({ createdAt: -1, _id: -1 }, { name: 'crm_recent_stable_v1' });
 
 export const Lead = registerModel<LeadDoc, Model<LeadDoc>>('Lead', leadSchema);
 

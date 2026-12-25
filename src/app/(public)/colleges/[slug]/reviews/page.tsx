@@ -7,6 +7,7 @@ import { getCollegeDetail } from '@/services/college.service';
 import { listCollegeReviews } from '@/db/repositories/content.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { formatDate } from '@/lib/utils';
+import { validPublicReviewRating } from '@/lib/review-privacy';
 import { RATING_FIELDS } from '@/schemas/review.schema';
 
 export const dynamic = 'force-dynamic';
@@ -35,9 +36,9 @@ export default async function CollegeReviewsPage({
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
             <div className="space-y-4">
                 <SectionCard
-                    title="Student reviews"
+                    title="College reviews"
                     icon="Star"
-                    description={`${reviews.total} approved reviews`}
+                    description={`${reviews.total} approved reviews · Student status is not independently verified`}
                 >
                     {(college.rating?.count ?? 0) > 0 && <div className="mb-4 grid gap-3 rounded-[12px] border border-line bg-muted/40 p-3 sm:grid-cols-[auto_1fr]">
                         <div className="text-center sm:pr-4">
@@ -49,7 +50,8 @@ export default async function CollegeReviewsPage({
                         </div>
                         <dl className="grid gap-1.5 sm:grid-cols-2">
                             {RATING_FIELDS.filter((f) => f.key !== 'overall').map((field) => {
-                                const value = (college.rating?.[field.key as keyof typeof college.rating] as number) ?? 0;
+                                const value = college.rating?.[field.key as keyof typeof college.rating];
+                                const recorded = validPublicReviewRating(value);
                                 return (
                                     <div key={field.key} className="flex items-center justify-between gap-2">
                                         <dt className="text-[11.5px] text-ink-soft">{field.label}</dt>
@@ -57,10 +59,10 @@ export default async function CollegeReviewsPage({
                                             <span className="h-1.5 w-20 overflow-hidden rounded-full bg-line">
                                                 <span
                                                     className="block h-full rounded-full bg-navy-600"
-                                                    style={{ width: `${(value / 5) * 100}%` }}
+                                                    style={{ width: recorded ? `${(value / 5) * 100}%` : '0%' }}
                                                 />
                                             </span>
-                                            <span className="w-6 text-[11.5px] font-bold text-ink">{value.toFixed(1)}</span>
+                                            <span className="w-6 text-[11.5px] font-bold text-ink">{recorded ? value.toFixed(1) : '—'}</span>
                                         </dd>
                                     </div>
                                 );
@@ -103,14 +105,12 @@ export default async function CollegeReviewsPage({
 
                                     <p className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-soft">
                                         <span className="font-semibold text-ink">
-                                            {review.isAnonymous ? 'Anonymous student' : review.authorName}
+                                            {review.isAnonymous ? 'Anonymous reviewer' : review.authorName}
                                         </span>
-                                        {review.courseName ? <span>• {review.courseName}</span> : null}
-                                        {review.passingYear ? <span>• Batch of {review.passingYear}</span> : null}
+                                        {!review.isAnonymous && review.courseName ? <span>• {review.courseName}</span> : null}
+                                        {!review.isAnonymous && review.passingYear ? <span>• Batch of {review.passingYear}</span> : null}
                                         <span>• {formatDate(review.createdAt)}</span>
-                                        {review.verificationStatus !== 'unverified' ? (
-                                            <span className="rounded-pill bg-green-50 px-1.5 py-0.5 font-bold text-green">Verified</span>
-                                        ) : null}
+                                        <span className="rounded-pill bg-muted px-1.5 py-0.5">Moderated submission</span>
                                     </p>
                                 </li>
                             ))}

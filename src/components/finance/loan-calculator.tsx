@@ -6,7 +6,7 @@ import { calculateEmi, type EmiResult } from '@/lib/finance/emi';
 import { calculateLoanAction } from '@/actions/finance.actions';
 import { Field, Input } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
-import { KeyValueGrid } from '@/components/shared/content-blocks';
+import { KeyValueGrid } from '@/components/shared/section-views';
 import { formatCompactINR, formatCurrency } from '@/lib/utils';
 import { getAnonymousId } from '@/lib/analytics/client';
 

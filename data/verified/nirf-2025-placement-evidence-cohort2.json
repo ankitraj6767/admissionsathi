@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "publisher": "National Institutional Ranking Framework, Ministry of Education, Government of India",
+  "sourceBasis": "Data submitted by the institution for India Rankings 2025; placement and higher-study rows, not ranking scores",
+  "currency": "INR",
+  "salaryBasis": "annual median salary of placed graduates only",
+  "placementShareFormula": "placed / graduatingInMinimumTime * 100, rounded to 2 decimal places; calculated from the same source row; not a recruitment participation rate",
+  "publicationPolicy": "historical programme-group-specific evidence; do not populate institution-wide highest, average, median or generic placement percentage fields",
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0573",
+      "institutionName": "Indian Institute of Technology Kharagpur",
+      "city": "Kharagpur",
+      "state": "West Bengal",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0573.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 679,
+          "placed": 517,
+          "medianAnnualSalaryInr": 1976000,
+          "selectedForHigherStudies": 83,
+          "placementSharePercent": 76.14,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 638,
+          "placed": 442,
+          "medianAnnualSalaryInr": 2043000,
+          "selectedForHigherStudies": 97,
+          "placementSharePercent": 69.28,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 815,
+          "placed": 471,
+          "medianAnnualSalaryInr": 1400000,
+          "selectedForHigherStudies": 160,
+          "placementSharePercent": 57.79,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.iitkgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+    },
+    {
+      "sourceId": "IR-E-U-0053",
+      "institutionName": "Indian Institute of Technology Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0053.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 856,
+          "placed": 658,
+          "medianAnnualSalaryInr": 1948000,
+          "selectedForHigherStudies": 179,
+          "placementSharePercent": 76.87,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 599,
+          "placed": 440,
+          "medianAnnualSalaryInr": 1100000,
+          "selectedForHigherStudies": 134,
+          "placementSharePercent": 73.46,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.iitg.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+    },
+    {
+      "sourceId": "IR-E-U-0273",
+      "institutionName": "Indian Institute of Technology Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0273.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 331,
+          "placed": 234,
+          "medianAnnualSalaryInr": 1948000,
+          "selectedForHigherStudies": 27,
+          "placementSharePercent": 70.69,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 153,
+          "placed": 63,
+          "medianAnnualSalaryInr": 1000000,
+          "selectedForHigherStudies": 49,
+          "placementSharePercent": 41.18,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.iiti.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+    },
+    {
+      "sourceId": "IR-M-S-8959",
+      "institutionName": "Indian Institute of Management Lucknow",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8959.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 614,
+          "placed": 614,
+          "medianAnnualSalaryInr": 3000000,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 100.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.iiml.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html"
+    },
+    {
+      "sourceId": "IR-M-S-8931",
+      "institutionName": "Indian Institute of Management, Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8931.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 536,
+          "placed": 536,
+          "medianAnnualSalaryInr": 3300000,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 100.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://iimmumbai.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html"
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-C-45654.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 98,
+          "placed": 98,
+          "medianAnnualSalaryInr": 476905,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 100.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2022-23",
+          "notes": "The latest graduating academic year listed in this programme-group table is 2022-23; no 2023-24 row was inferred."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 1,
+          "placed": 1,
+          "medianAnnualSalaryInr": 763685,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 100.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24",
+          "notes": "One on-time graduate and one placed graduate are reported; the annual median is a one-person cohort figure."
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 177,
+          "placed": 175,
+          "medianAnnualSalaryInr": 1210300,
+          "selectedForHigherStudies": 2,
+          "placementSharePercent": 98.87,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.cmch-vellore.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html"
+    },
+    {
+      "sourceId": "IR-D-U-0368",
+      "institutionName": "Jawaharlal Institute of Post Graduate Medical Education & Research",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0368.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 186,
+          "placed": 76,
+          "medianAnnualSalaryInr": 1200000,
+          "selectedForHigherStudies": 110,
+          "placementSharePercent": 40.86,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2022-23",
+          "notes": "The latest graduating academic year listed in this programme-group table is 2022-23; no 2023-24 row was inferred."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 4,
+          "placed": 3,
+          "medianAnnualSalaryInr": 2400000,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 75.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24",
+          "notes": "The 2023-24 row reports 3 placed graduates from 4 on-time graduates; earlier-year printed salary discrepancy was not used."
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 245,
+          "placed": 183,
+          "medianAnnualSalaryInr": 2600000,
+          "selectedForHigherStudies": 62,
+          "placementSharePercent": 74.69,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://jipmer.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html"
+    },
+    {
+      "sourceId": "IR-O-U-0220",
+      "institutionName": "Indian Institute of Science",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0220.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 96,
+          "placed": 1,
+          "medianAnnualSalaryInr": 300000,
+          "selectedForHigherStudies": 95,
+          "placementSharePercent": 1.04,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24",
+          "notes": "The reported median relates to one placed graduate only; the disclosure also records 95 students selected for higher studies."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 539,
+          "placed": 418,
+          "medianAnnualSalaryInr": 2250000,
+          "selectedForHigherStudies": 46,
+          "placementSharePercent": 77.55,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 18,
+          "placed": 9,
+          "medianAnnualSalaryInr": 3250000,
+          "selectedForHigherStudies": 7,
+          "placementSharePercent": 50.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.iisc.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0238.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 85,
+          "placed": 70,
+          "medianAnnualSalaryInr": 1600000,
+          "selectedForHigherStudies": 2,
+          "placementSharePercent": 82.35,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 1 year",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 90,
+          "placed": 77,
+          "medianAnnualSalaryInr": 700000,
+          "selectedForHigherStudies": 1,
+          "placementSharePercent": 85.56,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [1 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.nls.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+    },
+    {
+      "sourceId": "IR-P-U-0391",
+      "institutionName": "Birla Institute of Technology  & Science -Pilani",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-U-0391.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 64,
+          "placed": 49,
+          "medianAnnualSalaryInr": 1370000,
+          "selectedForHigherStudies": 14,
+          "placementSharePercent": 76.56,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 70,
+          "placed": 70,
+          "medianAnnualSalaryInr": 557100,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 100.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.bits-pilani.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "institutionName": "Maulana Azad Institute of Dental Sciences",
+      "city": "Delhi",
+      "state": "Delhi",
+      "sourceCategory": "Dental",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Dental/IR-N-C-28507.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 50,
+          "placed": 20,
+          "medianAnnualSalaryInr": 1475400,
+          "selectedForHigherStudies": 25,
+          "placementSharePercent": 40.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 22,
+          "placed": 10,
+          "medianAnnualSalaryInr": 1857800,
+          "selectedForHigherStudies": 12,
+          "placementSharePercent": 45.45,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://maids.delhi.gov.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html"
+    }
+  ]
+}

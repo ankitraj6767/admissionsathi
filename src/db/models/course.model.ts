@@ -194,6 +194,7 @@ courseSchema.index({ status: 1, category: 1, level: 1 });
 courseSchema.index({ status: 1, isFeatured: -1, displayOrder: 1 });
 courseSchema.index({ 'averageFee.min': 1 });
 courseSchema.index({ entranceExams: 1 });
+courseSchema.index({ status: 1, displayOrder: 1, isFeatured: -1, collegeCount: -1 }, { name: 'directory_default_v1' });
 
 export const Course = registerModel<CourseDoc, Model<CourseDoc>>('Course', courseSchema);
 

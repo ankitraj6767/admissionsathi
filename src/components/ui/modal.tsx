@@ -33,7 +33,16 @@ export interface ModalProps {
 }
 
 const FOCUSABLE =
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), iframe, video[controls], audio[controls], summary, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
+
+function focusableNodes(panel: HTMLElement): HTMLElement[] {
+    const canMeasure = panel.getClientRects().length > 0;
+    return Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((node) =>
+        node.tabIndex >= 0 && !node.closest('[hidden], [inert], [aria-hidden="true"]')
+        && (!canMeasure || node.getClientRects().length > 0)
+        && window.getComputedStyle(node).visibility !== 'hidden',
+    );
+}
 
 export function Modal({
     open,
@@ -57,20 +66,44 @@ export function Modal({
      */
     const [panel, setPanel] = React.useState<HTMLDivElement | null>(null);
     const restoreFocusTo = React.useRef<HTMLElement | null>(null);
+    const pointerStartedOutside = React.useRef(false);
     const titleId = React.useId();
     const descriptionId = React.useId();
 
-    /* Remember the trigger, then move focus into the panel. */
+    /* Focus the close control, isolate the background from the tab order and
+     * accessibility tree, and restore its exact prior state on close. */
     React.useEffect(() => {
         if (!open || !panel) return;
 
         restoreFocusTo.current = document.activeElement as HTMLElement | null;
-        const first = panel.querySelector<HTMLElement>(FOCUSABLE);
-        (first ?? panel).focus();
+        (focusableNodes(panel)[0] ?? panel).focus();
+        const overlay = panel.parentElement;
+        const siblings = Array.from(document.body.children).filter((element): element is HTMLElement =>
+            element instanceof HTMLElement && element !== overlay && !element.contains(panel)
+            && !['SCRIPT', 'STYLE', 'LINK'].includes(element.tagName),
+        );
+        const prior = siblings.map((element) => ({
+            element, inert: element.hasAttribute('inert'), aria: element.getAttribute('aria-hidden'),
+        }));
+        for (const { element } of prior) {
+            element.setAttribute('inert', '');
+            element.setAttribute('aria-hidden', 'true');
+        }
 
+        const containFocus = (event: FocusEvent) => {
+            if (event.target instanceof Node && !panel.contains(event.target)) {
+                (focusableNodes(panel)[0] ?? panel).focus();
+            }
+        };
+        document.addEventListener('focusin', containFocus);
         return () => {
-            // Returning focus is what makes a keyboard user not lose their place.
-            restoreFocusTo.current?.focus?.();
+            document.removeEventListener('focusin', containFocus);
+            for (const { element, inert, aria } of prior) {
+                if (!inert) element.removeAttribute('inert');
+                if (aria === null) element.removeAttribute('aria-hidden');
+                else element.setAttribute('aria-hidden', aria);
+            }
+            if (restoreFocusTo.current?.isConnected) restoreFocusTo.current.focus();
         };
     }, [open, panel]);
 
@@ -88,22 +121,23 @@ export function Modal({
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
         if (event.key === 'Escape') {
+            event.preventDefault();
             event.stopPropagation();
             onClose();
             return;
         }
 
         if (event.key === 'Tab') {
-            const nodes = Array.from(panel?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
-            if (nodes.length === 0) return;
+            const nodes = panel ? focusableNodes(panel) : [];
+            if (nodes.length === 0) { event.preventDefault(); panel?.focus(); return; }
 
             const first = nodes[0]!;
             const last = nodes[nodes.length - 1]!;
 
-            if (!event.shiftKey && document.activeElement === last) {
+            if (!event.shiftKey && (document.activeElement === last || !panel?.contains(document.activeElement))) {
                 event.preventDefault();
                 first.focus();
-            } else if (event.shiftKey && document.activeElement === first) {
+            } else if (event.shiftKey && (document.activeElement === first || document.activeElement === panel || !panel?.contains(document.activeElement))) {
                 event.preventDefault();
                 last.focus();
             }
@@ -120,12 +154,13 @@ export function Modal({
                 role="presentation"
                 onKeyDown={handleKeyDown}
                 className={cn(
-                    'fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-5',
+                    'fixed inset-0 z-[100] flex min-w-0 items-center justify-center pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] sm:p-5',
                     isDark ? 'bg-black/85' : 'bg-navy-900/50 backdrop-blur-sm',
                 )}
-                onMouseDown={(event) => {
-                    // Only a click that both starts and ends on the backdrop closes.
-                    if (event.target === event.currentTarget) onClose();
+                onPointerDown={(event) => { pointerStartedOutside.current = event.target === event.currentTarget; }}
+                onClick={(event) => {
+                    if (pointerStartedOutside.current && event.target === event.currentTarget) onClose();
+                    pointerStartedOutside.current = false;
                 }}
             >
                 <div
@@ -136,7 +171,7 @@ export function Modal({
                     aria-describedby={description ? descriptionId : undefined}
                     tabIndex={-1}
                     className={cn(
-                        'flex max-h-full w-full flex-col overflow-hidden outline-none',
+                        'flex max-h-full min-h-0 min-w-0 w-full flex-col overflow-hidden outline-none',
                         size === 'md' && 'max-w-lg',
                         size === 'lg' && 'max-w-4xl',
                         size === 'full' && 'max-w-6xl',
@@ -156,7 +191,7 @@ export function Modal({
                             <h2
                                 id={titleId}
                                 className={cn(
-                                    'text-[15px] font-extrabold',
+                                    'break-words text-[15px] font-extrabold',
                                     hideTitle && 'sr-only',
                                     isDark ? 'text-white' : 'text-navy-800',
                                 )}
@@ -182,7 +217,7 @@ export function Modal({
                             onClick={onClose}
                             aria-label="Close"
                             className={cn(
-                                'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] transition-colors',
+                                'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange',
                                 isDark
                                     ? 'bg-white/10 text-white hover:bg-white/20'
                                     : 'text-ink-soft hover:bg-muted hover:text-ink',
@@ -192,7 +227,7 @@ export function Modal({
                         </button>
                     </div>
 
-                    <div className={cn('min-h-0 flex-1 overflow-y-auto', !isDark && 'px-4 py-3')}>
+                    <div className={cn('min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain', !isDark && 'px-4 py-3')}>
                         {children}
                     </div>
 

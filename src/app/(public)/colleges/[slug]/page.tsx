@@ -1,3 +1,4 @@
+import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, FaqAccordion, RichText, SectionCard } from '@/components/shared/content-blocks';
@@ -5,7 +6,7 @@ import { Badge, RatingStars } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
 import { safeWebUrl } from '@/lib/url';
-import { ProgrammeFeeScheduleLink, publicProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
+import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import { JsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 import { comparisonSourceStatus } from '@/lib/college-comparison';
@@ -113,7 +114,7 @@ export default async function CollegeOverviewPage({
                                         <div><dt className="text-ink-soft">Seats</dt><dd className="mt-1 font-bold text-ink">{row.totalSeats ?? 'Not recorded'}</dd></div>
                                     </dl>
                                     <div className="mt-2">
-                                        <ProgrammeFeeScheduleLink collegeSlug={college.slug} id={String(row._id)} count={publicProgrammeFeeSchedules(row).length} />
+                                        <ProgrammeFeeScheduleLink collegeSlug={college.slug} id={String(row._id)} count={resolveProgrammeFeeSchedules(college, row).schedules.length} />
                                     </div>
                                     <div className="mt-1">
                                         <SafeLink href={safeWebUrl(row.provenance?.programmeSourceUrl)} className="min-h-9 text-xs font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="py-2 text-xs text-ink-soft">Programme source not recorded</p>}>Programme source</SafeLink>
@@ -235,8 +236,8 @@ export default async function CollegeOverviewPage({
                                     </div>
                                     <p className="mt-1.5 line-clamp-3 text-[12.5px] text-ink-soft">{review.reviewText}</p>
                                     <p className="mt-2 text-[11px] text-ink-soft">
-                                        {review.isAnonymous ? 'Anonymous student' : review.authorName}
-                                        {review.passingYear ? ` • Batch of ${review.passingYear}` : ''} •{' '}
+                                        {review.isAnonymous ? 'Anonymous reviewer' : review.authorName}
+                                        {!review.isAnonymous && review.passingYear ? ` • Batch of ${review.passingYear}` : ''} •{' '}
                                         {formatDate(review.createdAt)}
                                     </p>
                                 </li>

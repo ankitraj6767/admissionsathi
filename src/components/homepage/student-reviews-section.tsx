@@ -2,13 +2,13 @@
 
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Quote } from 'lucide-react';
-import { Badge, Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
+import { Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
 import { formatDate, initials } from '@/lib/utils';
 import type { ReviewDoc } from '@/db/models/content.model';
 import type { StudentReviewsConfig } from '@/schemas/homepage.schema';
 
 /**
- * Verified student reviews.
+ * Moderated review submissions; enrollment is not independently established.
  *
  * Social proof from the `Review` collection rather than invented testimonials —
  * every card links to the college it is about so the claim is checkable, and the
@@ -39,12 +39,14 @@ export function StudentReviewsSection({
     return (
         <Card as="section" aria-labelledby="student-reviews-heading">
             <SectionHeader
-                title={heading}
-                description={description}
+                title={/verified|authentic|genuine/i.test(heading) ? 'Moderated college reviews' : heading}
+                description={description && /verified|authentic|genuine/i.test(description) ? 'Published after moderation; student status is not independently verified.' : description}
                 ctaLabel={ctaLabel}
                 ctaUrl={ctaUrl}
                 compact
             />
+
+            <p className="mb-3 text-xs text-ink-soft">Reviewers describe their own experience; moderation is not proof of student status.</p>
 
             {config.showAggregate && aggregate.count > 0 ? (
                 <div className="mb-3 flex flex-wrap items-center gap-2 rounded-[10px] border border-line bg-muted/50 px-3 py-2">
@@ -58,7 +60,7 @@ export function StudentReviewsSection({
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {reviews.map((review, index) => {
-                    const author = review.author;
+                    const author = /^Anonymous student$/i.test(review.author) ? 'Anonymous reviewer' : review.author;
 
                     return (
                         <li key={index}>
@@ -77,14 +79,7 @@ export function StudentReviewsSection({
                                     <span className="text-[11px] font-bold text-ink">
                                         {review.overall.toFixed(1)}
                                     </span>
-                                    {/* `unverified` gets no badge: claiming verification we
-                                        have not done would be the one dishonest thing on
-                                        an otherwise checkable card. */}
-                                    {review.verificationStatus === 'document_verified' ? (
-                                        <Badge tone="green">Document verified</Badge>
-                                    ) : review.verificationStatus === 'email_verified' ? (
-                                        <Badge tone="teal">Email verified</Badge>
-                                    ) : null}
+                                    <span className="rounded-full bg-muted px-2 py-1 text-[10px] font-semibold text-ink-soft">Moderated</span>
                                 </div>
 
                                 <div className="mt-auto flex items-center gap-2 border-t border-line pt-2.5">
@@ -107,7 +102,7 @@ export function StudentReviewsSection({
                                             ) : (
                                                 review.collegeName
                                             )}
-                                            {review.passingYear ? ` • Class of ${review.passingYear}` : ''}
+                                            {!/^Anonymous(?: reviewer| student)?$/i.test(author) && review.passingYear ? ` • Class of ${review.passingYear}` : ''}
                                         </span>
                                     </span>
                                     <span className="ml-auto shrink-0 text-[10px] text-ink-soft">

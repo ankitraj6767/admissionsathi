@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "programme-specific regulator records only; no institution-wide approval claim",
+  "rows": [
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.cmch-vellore.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "programmeName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "programmeSourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf#page=23",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "NMC",
+      "evidenceKind": "dated-intake-list",
+      "sourceUrl": "https://nmc.org.in/final-seat-matrix#page=22",
+      "relatedOfficialUrls": [
+        "https://nmc.org.in/information-desk-college-and-course-search"
+      ],
+      "regulatorReferences": [
+        "TN/008/P/4"
+      ],
+      "sourceLocator": "AY 2026–27 MBBS seat matrix (excluding INIs), Tamil Nadu row 593, as on 18 September 2026.",
+      "summary": "The dated NMC matrix includes Christian Medical College, Vellore for MBBS in the 2026–27 session.",
+      "limitation": "The notice says the matrix may be revised by competent authorities. This is dated programme-level intake-list evidence, not a seat count, universal recognition, a current open admission or guarantee for another year.",
+      "academicYear": "2026-27",
+      "sourceAsOf": "2026-09-18"
+    },
+    {
+      "sourceId": "IR-D-N-15",
+      "institutionName": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.aiims.edu/?lang=en",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "programmeName": "Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)",
+      "programmeSourceUrl": "https://docs.aiimsexams.ac.in/sites/Prospectus%20of%20MBBS%202025_0001.pdf#page=3",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "NMC",
+      "evidenceKind": "verification-only",
+      "sourceUrl": "https://nmc.org.in/list-of-website-of-institute-of-national-importance",
+      "relatedOfficialUrls": [
+        "https://nmc.org.in/information-desk-college-and-course-search",
+        "https://nmc.org.in/recognition-circular-regards-to-institute-of-national-importance"
+      ],
+      "regulatorReferences": [],
+      "sourceLocator": "NMC Institute of National Importance website directory, row 1 (AIIMS, Ansari Nagar, New Delhi).",
+      "summary": "NMC identifies AIIMS New Delhi in its separate Institute of National Importance website directory; its AY 2026–27 general MBBS seat matrix expressly excludes INIs.",
+      "limitation": "The INI directory does not itself establish a specific year-wise MBBS approval or intake. Verify the programme and applicable recognition rules through the institution and NMC INI circulars; exclusion from the general matrix is not evidence of nonrecognition."
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "institutionName": "Jamia Hamdard",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.jamiahamdard.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "programmeName": "Bachelor of Pharmacy (B. Pharm.)",
+      "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "PCI",
+      "evidenceKind": "dated-extension",
+      "sourceUrl": "https://www.pci.gov.in/en/approved-institute/approved-degree-institutions-us-12/",
+      "relatedOfficialUrls": [
+        "https://www.pci.gov.in/media/documents/POLICY-14011_19_2025-POLICY_.pdf#page=1"
+      ],
+      "regulatorReferences": [
+        "PCI-624",
+        "PCI-630"
+      ],
+      "sourceLocator": "Approved degree institutions under section 12; School of Pharmaceutical Education and Research, Jamia Hamdard, New Delhi, and separate SFS track.",
+      "summary": "The reviewed PCI register contains explicit B.Pharm approval extensions through academic session 2026–27 for both the main entry (PCI-624) and the separately listed SFS entry (PCI-630).",
+      "limitation": "The SFS extension expressly includes staffing and ongoing inspection conditions. The two tracks must not be combined or assumed interchangeable. Verify the exact admission track, conditions, affiliation and any newer decision; no seat total or later-year permission is inferred.",
+      "academicYear": "2026-27"
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "institutionName": "Jamia Hamdard",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.jamiahamdard.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "programmeName": "M. Pharm. (Pharmaceutics)",
+      "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "PCI",
+      "evidenceKind": "verification-only",
+      "sourceUrl": "https://www.pci.gov.in/en/approved-institute/approved-institutions-for-m-pharm-courses/",
+      "relatedOfficialUrls": [
+        "https://www.pci.gov.in/media/documents/POLICY-14011_19_2025-POLICY_.pdf#page=1"
+      ],
+      "regulatorReferences": [
+        "PCI-624"
+      ],
+      "sourceLocator": "Approved institutions for M.Pharm courses; Jamia Hamdard PCI-624, M.Pharm (Pharmaceutics) entry.",
+      "summary": "The official PCI postgraduate register includes a Jamia Hamdard entry naming M.Pharm (Pharmaceutics).",
+      "limitation": "No academic-year-specific approval decision or validity period was displayed for this specialisation in the reviewed register. Confirm the relevant academic year, specialisation and affiliation directly before applying."
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "institutionName": "Jamia Hamdard",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.jamiahamdard.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "programmeName": "M. Pharm. (Pharmacology)",
+      "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "PCI",
+      "evidenceKind": "verification-only",
+      "sourceUrl": "https://www.pci.gov.in/en/approved-institute/approved-institutions-for-m-pharm-courses/",
+      "relatedOfficialUrls": [
+        "https://www.pci.gov.in/media/documents/POLICY-14011_19_2025-POLICY_.pdf#page=1"
+      ],
+      "regulatorReferences": [
+        "PCI-624"
+      ],
+      "sourceLocator": "Approved institutions for M.Pharm courses; Jamia Hamdard PCI-624, M.Pharm (Pharmacology) entry.",
+      "summary": "The official PCI postgraduate register includes a Jamia Hamdard entry naming M.Pharm (Pharmacology).",
+      "limitation": "No academic-year-specific approval decision or validity period was displayed for this specialisation in the reviewed register. Confirm the relevant academic year, specialisation and affiliation directly before applying."
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "institutionName": "Panjab University",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "officialWebsite": "https://www.puchd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "programmeName": "Bachelors in Pharmacy",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "PCI",
+      "evidenceKind": "verification-only",
+      "sourceUrl": "https://www.pci.gov.in/en/approved-institute/approved-degree-institutions-us-12/",
+      "relatedOfficialUrls": [
+        "https://www.pci.gov.in/media/documents/POLICY-14011_19_2025-POLICY_.pdf#page=1"
+      ],
+      "regulatorReferences": [
+        "PCI-2536"
+      ],
+      "sourceLocator": "Approved degree institutions under section 12; University Institute of Pharmaceutical Sciences, Panjab University, Chandigarh.",
+      "summary": "The official register identifies the university pharmacy institute, but the reviewed decision field contains general institutional compliance directions rather than an explicit B.Pharm session extension.",
+      "limitation": "No current-year B.Pharm approval assertion is made. Verify the particular course and relevant academic year, not just the institute’s list presence."
+    },
+    {
+      "sourceId": "IR-P-U-0391",
+      "institutionName": "Birla Institute of Technology  & Science -Pilani",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "officialWebsite": "https://www.bits-pilani.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "programmeName": "B.Pharm. (Pharmacy)",
+      "programmeSourceUrl": "https://www.bits-pilani.ac.in/academics/integrated-first-degree/b-pharm-pharmacy/",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "PCI",
+      "evidenceKind": "verification-only",
+      "sourceUrl": "https://www.pci.gov.in/en/approved-institute/approved-degree-institutions-us-12/",
+      "relatedOfficialUrls": [
+        "https://www.pci.gov.in/media/documents/POLICY-14011_19_2025-POLICY_.pdf#page=1"
+      ],
+      "regulatorReferences": [
+        "PCI-470"
+      ],
+      "sourceLocator": "Approved degree institutions under section 12; Department of Pharmacy, Birla Institute of Tech and Sciences, Pilani, Rajasthan.",
+      "summary": "The PCI entry names the Pilani pharmacy department, but its current decision field contains general compliance directions and the examining-authority field references a differently located institution in Mesra, Ranchi.",
+      "limitation": "The conflicting examining-authority information is unresolved; do not treat this listing as verification of current programme approval or affiliation. Ask PCI and the institution for the current B.Pharm decision for the Pilani campus."
+    },
+    {
+      "sourceId": "IR-A-U-0116",
+      "institutionName": "School of Planning and Architecture New Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://spa.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "programmeName": "Bachelor of Architecture (B.Arch.)",
+      "programmeSourceUrl": "https://www.spa.ac.in/admissionsunder-graduate-programs/bachelor-of-architecture",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "CoA",
+      "evidenceKind": "dated-approval-list",
+      "sourceUrl": "https://ecoa.in/academic/public/Approved-Institution-UG-2026",
+      "relatedOfficialUrls": [
+        "https://coa.gov.in/architectural_institutions.php"
+      ],
+      "regulatorReferences": [
+        "DL01"
+      ],
+      "sourceLocator": "School of Planning Architecture, Delhi (row 15; New Delhi) in the 2026–27 approved undergraduate institutions list.",
+      "summary": "The Council of Architecture undergraduate list explicitly identifies this institution and Bachelor of Architecture for approval period 2026–27.",
+      "limitation": "The recorded period applies to B.Arch only. Check the latest official approval conditions and applicable affiliation for the intended admission year; no seat count, B.Plan, other degree or future approval is inferred.",
+      "academicYear": "2026-27",
+      "sourceAsOf": "2026-12-26"
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://cept.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "programmeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-architecture",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "CoA",
+      "evidenceKind": "dated-approval-list",
+      "sourceUrl": "https://ecoa.in/academic/public/Approved-Institution-UG-2026",
+      "relatedOfficialUrls": [
+        "https://coa.gov.in/architectural_institutions.php"
+      ],
+      "regulatorReferences": [
+        "GJ02"
+      ],
+      "sourceLocator": "Faculty of Architecture, CEPT University (row 24; Ahmedabad) in the 2026–27 approved undergraduate institutions list.",
+      "summary": "The Council of Architecture undergraduate list explicitly identifies this institution and Bachelor of Architecture for approval period 2026–27.",
+      "limitation": "The recorded period applies to B.Arch only. Check the latest official approval conditions and applicable affiliation for the intended admission year; no seat count, B.Plan, other degree or future approval is inferred.",
+      "academicYear": "2026-27",
+      "sourceAsOf": "2026-12-26"
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://spav.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "programmeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://spav.ac.in/courseoffered.php",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "CoA",
+      "evidenceKind": "dated-approval-list",
+      "sourceUrl": "https://ecoa.in/academic/public/Approved-Institution-UG-2026",
+      "relatedOfficialUrls": [
+        "https://coa.gov.in/architectural_institutions.php"
+      ],
+      "regulatorReferences": [
+        "AP18"
+      ],
+      "sourceLocator": "School Of Planning And Architecture, Vijayawada (row 4) in the 2026–27 approved undergraduate institutions list.",
+      "summary": "The Council of Architecture undergraduate list explicitly identifies this institution and Bachelor of Architecture for approval period 2026–27.",
+      "limitation": "The recorded period applies to B.Arch only. Check the latest official approval conditions and applicable affiliation for the intended admission year; no seat count, B.Plan, other degree or future approval is inferred.",
+      "academicYear": "2026-27",
+      "sourceAsOf": "2026-12-26"
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "institutionName": "College of Engineering Trivandrum",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "officialWebsite": "https://www.cet.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "programmeName": "B.Arch.",
+      "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+      "programmeRetrievedOn": "2026-12-25",
+      "regulator": "CoA",
+      "evidenceKind": "dated-approval-list",
+      "sourceUrl": "https://ecoa.in/academic/public/Approved-Institution-UG-2026",
+      "relatedOfficialUrls": [
+        "https://coa.gov.in/architectural_institutions.php"
+      ],
+      "regulatorReferences": [
+        "KL01"
+      ],
+      "sourceLocator": "Department of Architecture, College Of Engineering, Thiruvananthapuram (row 101) in the 2026–27 approved undergraduate institutions list.",
+      "summary": "The Council of Architecture undergraduate list explicitly identifies this institution and Bachelor of Architecture for approval period 2026–27.",
+      "limitation": "The recorded period applies to B.Arch only. Check the latest official approval conditions and applicable affiliation for the intended admission year; no seat count, B.Plan, other degree or future approval is inferred.",
+      "academicYear": "2026-27",
+      "sourceAsOf": "2026-12-26"
+    }
+  ]
+}

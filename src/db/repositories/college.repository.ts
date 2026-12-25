@@ -12,6 +12,8 @@ import { City, State } from '@/db/models/geo.model';
 import { CourseCategory } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
+import { markReadFailure } from '@/lib/db-read-context';
+import { logger } from '@/lib/logger';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
 import { catalogQuery, rankCatalogCandidates } from '@/lib/catalog-search';
@@ -377,11 +379,26 @@ export async function listCollegeCourses(
             sort: { level: 1, courseName: 1 },
             limit,
             projection: {
+                college: 1, collegeName: 1, collegeSlug: 1, status: 1,
                 courseName: 1, level: 1, durationLabel: 1, durationMonths: 1, studyMode: 1, totalSeats: 1, provenance: 1, feeEvidence: 1,
                 annualFee: 1, totalFee: 1, hostelFee: 1, admissionOpen: 1, applicationDeadline: 1,
             },
         },
     );
+}
+
+/** Distinguish authoritative absence from a degraded database read. No
+ * status filter: inactive/archived records also suppress source fallback. */
+export async function hasStoredCollegeCourseRelations(collegeId: string): Promise<boolean | null> {
+    try {
+        await connectToDatabase();
+        const exists = await CollegeCourse.exists({ college: collegeId }).maxTimeMS(8_000).exec();
+        return exists !== null;
+    } catch (error) {
+        markReadFailure();
+        logger.warn('db.college_course_existence_failed', { error: error instanceof Error ? error.message : String(error) });
+        return null;
+    }
 }
 
 /** How many active programmes a college lists. */
@@ -456,13 +473,13 @@ export async function adjustCollegeSavedCount(collegeId: string, delta: 1 | -1):
 }
 
 /**
- * Minimal identity lookup by id, including unpublished colleges.
+ * Minimal public college identity lookup by id.
  * Review submission needs the denormalised name/slug it stamps on the review.
  */
 export async function findCollegeIdentity(
     id: string,
 ): Promise<Pick<CollegeDoc, '_id' | 'name' | 'slug'> | null> {
-    return findOneLean<CollegeDoc>(College, { _id: id }, { projection: { name: 1, slug: 1 } });
+    return findOneLean<CollegeDoc>(College, { _id: id, status: 'published', isDeleted: { $ne: true } }, { projection: { name: 1, slug: 1 } });
 }
 
 export interface CollegeRatingValues {

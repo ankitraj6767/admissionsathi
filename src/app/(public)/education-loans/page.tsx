@@ -1,3 +1,5 @@
+import { OfficialLoanReferences } from '@/components/finance/official-loan-references';
+import { readLoanCatalogue } from '@/lib/finance/loan-catalogue-read';
 import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
 import { loanProviderIdentityEvidence, hasRecordedLoanTerms } from '@/lib/finance/loan-provider-evidence';
 import type { Metadata } from 'next';
@@ -7,7 +9,7 @@ import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState, IconTile } from '@/components/ui/primitives';
 import { listLoanProviders } from '@/services/finance.service';
 import { LOAN_DOCUMENT_CHECKLIST } from '@/config/finance';
-import { isDemoLoanProvider, recordedLoanRange, recordedLoanMoney, recordedLoanDuration, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
+import { recordedLoanRange, recordedLoanMoney, recordedLoanDuration, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
@@ -26,7 +28,7 @@ const TOOLS = [
 ];
 
 export default async function EducationLoansPage() {
-    const providers = (await listLoanProviders()).filter(provider => !isDemoLoanProvider(provider));
+    const { providers, available } = await readLoanCatalogue(listLoanProviders);
 
     return (
         <>
@@ -36,10 +38,10 @@ export default async function EducationLoansPage() {
                         { label: 'Home', href: '/' },
                         { label: 'Education loans', href: '/education-loans' },
                     ]),
-                    buildItemListJsonLd(
+                    ...(providers.length > 0 ? [buildItemListJsonLd(
                         providers.map((p) => ({ name: p.name, url: `/education-loans/${p.slug}` })),
                         'Education loan providers',
-                    ),
+                    )] : []),
                 ]}
             />
 
@@ -82,16 +84,16 @@ export default async function EducationLoansPage() {
                 </div>
 
                 <SectionCard
-                    title={`${providers.length} catalogue lender profiles`}
+                    title={available ? `${providers.length} catalogue lender profiles` : 'Catalogue lender profiles temporarily unavailable'}
                     icon="Landmark"
-                    actions={
+                    actions={providers.length > 0 ? (
                         <Link href="/education-loans/compare" className="link-more">
                             Compare all →
                         </Link>
-                    }
+                    ) : undefined}
                 >
                     {providers.length === 0 ? (
-                        <EmptyState icon="Landmark" title="No non-demonstration lender profiles published" />
+                        <EmptyState icon="Landmark" title={available ? "No non-demonstration lender profiles published" : "We could not confirm current catalogue availability"} />
                     ) : (
                         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {providers.map((provider) => {
@@ -157,6 +159,8 @@ export default async function EducationLoansPage() {
                         </ul>
                     )}
                 </SectionCard>
+
+                {providers.length === 0 ? <OfficialLoanReferences /> : null}
 
                 <SectionCard id="documents" title="Documents to ask your lender about" icon="FileCheck">
                     <ul className="grid gap-2 sm:grid-cols-2">

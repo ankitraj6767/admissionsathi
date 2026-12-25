@@ -100,7 +100,7 @@ function ScheduleCard({ schedule }: { schedule: StoredProgrammeFeeSchedule }) {
     );
 }
 
-export function ProgrammeFeeSchedules({ programmes }: { programmes: { id: string; name: string; schedules: StoredProgrammeFeeSchedule[] }[] }) {
+export function ProgrammeFeeSchedules({ programmes }: { programmes: { id: string; name: string; schedules: StoredProgrammeFeeSchedule[]; snapshot?: boolean }[] }) {
     const published = programmes.filter((programme) => programme.schedules.length > 0);
     if (!published.length) return (
         <div className="rounded-2xl border border-dashed border-line bg-muted/40 p-4">
@@ -114,6 +114,7 @@ export function ProgrammeFeeSchedules({ programmes }: { programmes: { id: string
             {published.map((programme) => (
                 <section key={programme.id} id={programmeFeeAnchor(programme.id)} className="min-w-0 scroll-mt-32 space-y-3 rounded-panel border border-line p-3 sm:p-4">
                     <h3 className="break-words text-base font-extrabold text-navy-900">{programme.name}</h3>
+                    {programme.snapshot ? <p className="rounded-lg bg-navy-50 p-2 text-xs text-navy-800">Reviewed official source snapshot · not a stored programme fee record. The stated cycle and category still apply.</p> : null}
                     {programme.schedules.filter((schedule) => !schedule.historical).map((schedule) => <ScheduleCard key={schedule.evidenceId} schedule={schedule} />)}
                     {programme.schedules.some((schedule) => schedule.historical) ? (
                         <div className="space-y-3 border-t border-orange-200 pt-3">

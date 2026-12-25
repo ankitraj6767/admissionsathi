@@ -1,3 +1,4 @@
+import { safeCmsDestination, safeWebUrl } from '@/lib/url';
 import { cache } from 'react';
 import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -47,18 +48,18 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
                     { label: resource.title },
                 ]}
                 actions={
-                    resource.fileUrl ? (
+                    safeCmsDestination(resource.fileUrl) ? (
                         <a
-                            href={resource.fileUrl}
+                            href={safeCmsDestination(resource.fileUrl) ?? undefined}
                             download
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                             data-analytics="resource_download"
                         >
                             Download
                         </a>
-                    ) : resource.externalUrl ? (
+                    ) : safeWebUrl(resource.externalUrl) ? (
                         <a
-                            href={resource.externalUrl}
+                            href={safeWebUrl(resource.externalUrl) ?? undefined}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"

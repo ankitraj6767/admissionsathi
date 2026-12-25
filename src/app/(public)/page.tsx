@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { CounsellingForm } from '@/components/forms/counselling-form';
 import { truncate } from '@/lib/utils';
 import { replaceLegacyHomepageCopy, replaceLegacyHomepageFaq } from '@/config/homepage-sources';
 import { HeroSection } from '@/components/homepage/hero-section';
@@ -65,9 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
     });
 }
 
-export default async function HomePage() {
-    const [sections, settings] = await Promise.all([getHomepageSections(), getLayoutSettings()]);
-
+function resolveHomeSections(sections: Awaited<ReturnType<typeof getHomepageSections>>) {
     const hero = getSection<HeroConfig>(sections, 'hero');
     const quickActions = getSection<QuickActionsConfig>(sections, 'quick_actions');
     const topCourses = getSection<TopCoursesConfig>(sections, 'top_courses');
@@ -91,15 +91,19 @@ export default async function HomePage() {
     const statsSection = getSection<PlatformStatsConfig>(sections, 'platform_stats');
     const stickySection = getSection<StickyCtaConfig>(sections, 'sticky_cta');
 
-    // Each group uses one tagged data-cache read and keeps its original refresh interval.
-    const [
-        { categories, predictors, collegeRows, scholarshipRows, counsellorRows, faqRows },
-        { updates, dateRows, reviewData, articleRows },
-        { courses: courseOptions, states: stateOptions },
-        directoryGeo,
-        miniColleges,
-    ] = await Promise.all([
-        getHomeCatalog({
+    return { hero, quickActions, topCourses, compare, predictorSection, guidance, trending, aiSection, loanPromo, whatsappSection, featuredColleges, upcomingDates, scholarshipSection, reviewSection, articleSection, counsellorSection, whyChooseUs, directorySection, faqSection, appSection, statsSection, stickySection };
+}
+
+export default async function HomePage() {
+    const [sections, settings] = await Promise.all([getHomepageSections(), getLayoutSettings()]);
+
+    const config = resolveHomeSections(sections);
+    const { hero, quickActions, topCourses, compare, predictorSection, trending, featuredColleges, upcomingDates, scholarshipSection, reviewSection, articleSection, counsellorSection, directorySection, faqSection, stickySection } = config;
+
+    // Start independent readers together but never hold the critical hero and
+    // search UI behind the below-the-fold catalogue/feed data.
+    const data = {
+        catalog: getHomeCatalog({
             categories: topCourses.isEnabled ? {
                 featuredOnly: topCourses.config.categorySlugs.length === 0,
                 slugs: topCourses.config.categorySlugs.length ? topCourses.config.categorySlugs : undefined,
@@ -124,7 +128,7 @@ export default async function HomePage() {
             } : null,
             faqs: faqSection.isEnabled ? { limit: faqSection.config.limit, scope: faqSection.config.scope } : null,
         }),
-        getHomeFeed({
+        feed: getHomeFeed({
             trending: trending.isEnabled ? { limit: trending.config.limit, categories: trending.config.categories } : null,
             dates: upcomingDates.isEnabled ? {
                 limit: upcomingDates.config.limit,
@@ -133,6 +137,7 @@ export default async function HomePage() {
             reviews: reviewSection.isEnabled ? {
                 limit: reviewSection.config.limit,
                 minRating: reviewSection.config.minRating,
+                showAggregate: reviewSection.config.showAggregate,
             } : null,
             articles: articleSection.isEnabled ? {
                 limit: articleSection.config.limit,
@@ -140,23 +145,24 @@ export default async function HomePage() {
                 featuredOnly: articleSection.config.featuredOnly,
             } : null,
         }),
-        hero.isEnabled ? getLeadFormOptions() : { courses: [], states: [] },
-        directorySection.isEnabled
+        directory: directorySection.isEnabled
             ? getHomeDirectoryGeo({
                 stateLimit: directorySection.config.stateLimit,
                 cityLimit: directorySection.config.cityLimit,
             })
             : Promise.resolve({ states: [], cities: [] }),
-        compare.isEnabled
+        mini: compare.isEnabled
             ? getHomepageMiniColleges(compare.config.defaultCollegeSlugs)
             : Promise.resolve([]),
-    ]);
+    };
+    const form = hero.isEnabled ? hero.config.form : undefined;
+    const formOptions = form ? getLeadFormOptions({ includeStates: form.showState }) : null;
 
-    const reviewedFaqRows = faqRows.map(faq => ({ ...faq, answerHtml: replaceLegacyHomepageFaq(faq.answerHtml) }));
-    const faqJsonLd =
-        faqSection.isEnabled && faqSection.config.emitStructuredData
-            ? buildFaqJsonLd(reviewedFaqRows.map((faq) => ({ question: faq.question, answer: faq.answerHtml })))
-            : null;
+    // A real-database static build must still fail rather than embed a streamed
+    // outage fallback. On-demand renders can release the critical shell first.
+    if (process.env.NEXT_PHASE === 'phase-production-build' && process.env.MONGODB_URI) {
+        await Promise.all([data.catalog, data.feed, data.directory, data.mini, formOptions]);
+    }
 
     const consentText = readString(settings, 'legal.consentText', 'I agree to be contacted.');
     const supportPhone = readString(settings, 'contact.phone', '');
@@ -165,29 +171,102 @@ export default async function HomePage() {
         ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Admission Sathi, I need admission guidance.')}`
         : undefined;
 
-    // These panels still render on the server. Pass only their public display
-    // fields to hydration, never whole Mongo documents or internal IDs.
     return (
         <>
-            <JsonLd
-                data={[
-                    buildOrganizationJsonLd(settings),
-                    buildWebsiteJsonLd(settings),
-                    ...(faqJsonLd ? [faqJsonLd] : []),
-                ]}
-            />
-
+            <JsonLd data={[buildOrganizationJsonLd(settings), buildWebsiteJsonLd(settings)]} />
             {hero.isEnabled ? (
                 <HeroSection
                     hero={hero}
                     quickActions={quickActions}
-                    courses={courseOptions}
-                    states={stateOptions}
-                    consentText={consentText}
                     showQuickActions={quickActions.isEnabled}
+                    formContent={form && formOptions ? (
+                        <Suspense fallback={<HeroFormFallback form={form} />}>
+                            <HomeHeroForm form={form} options={formOptions} consentText={consentText} />
+                        </Suspense>
+                    ) : null}
                 />
             ) : null}
+            <Suspense fallback={<HomeSectionsFallback />}>
+                <HomeSections config={config} settings={settings} data={data} />
+            </Suspense>
+            {stickySection.isEnabled && readBool(settings, 'features.stickyCtaEnabled', true) ? (
+                <StickyCta
+                    heading={stickySection.heading ?? 'Still Confused? Talk to our expert counsellors'}
+                    description={stickySection.description}
+                    ctaLabel={stickySection.ctaLabel ?? 'Book Free Counselling Now'}
+                    ctaUrl={stickySection.ctaUrl ?? '/book-counselling'}
+                    phone={supportPhone}
+                    whatsappUrl={whatsappChatUrl}
+                    showCall={stickySection.config.showCall}
+                    showWhatsapp={stickySection.config.showWhatsapp}
+                    callLabel={stickySection.config.callLabel}
+                    whatsappLabel={stickySection.config.whatsappLabel}
+                    whatsappSubLabel={stickySection.config.whatsappSubLabel}
+                />
+            ) : null}
+        </>
+    );
+}
 
+
+async function HomeHeroForm({ form, options, consentText }: {
+    form: NonNullable<HeroConfig['form']>;
+    options: ReturnType<typeof getLeadFormOptions>;
+    consentText: string;
+}) {
+    const { courses, states } = await options;
+    return <CounsellingForm title={form.title} subtitle={form.subtitle} submitLabel={form.submitLabel}
+        badges={form.badges} courses={courses} states={states} showEmail={form.showEmail} showState={form.showState}
+        consentText={consentText} source="homepage_counselling_form" sourceDetail="hero" variant="dark"
+        className="rounded-[24px] lg:rounded-[28px]" />;
+}
+
+function HeroFormFallback({ form }: { form: NonNullable<HeroConfig['form']> }) {
+    const fields = 4 + Number(form.showEmail) + Number(form.showState);
+    return <div role="status" className="min-h-[30rem] rounded-[24px] bg-navy-800 p-5 text-white lg:rounded-[28px]">
+        <p className="text-sm font-semibold">Loading counselling request form…</p>
+        <div aria-hidden className="mt-5 space-y-4">
+            {Array.from({ length: fields }, (_, index) => <div key={index} className="h-11 rounded-xl bg-white/15" />)}
+        </div>
+    </div>;
+}
+
+function HomeSectionsFallback() {
+    return <div role="status" className="shell space-y-3 pb-10">
+        <p className="text-sm text-ink-soft">Loading more admission resources…</p>
+        <div aria-hidden className="grid gap-3 sm:grid-cols-2">
+            {[0, 1].map((index) => <div key={index} className="h-52 rounded-panel border border-line bg-white" />)}
+        </div>
+    </div>;
+}
+
+async function HomeSections({ config, settings, data }: {
+    config: ReturnType<typeof resolveHomeSections>;
+    settings: Awaited<ReturnType<typeof getLayoutSettings>>;
+    data: {
+        catalog: ReturnType<typeof getHomeCatalog>;
+        feed: ReturnType<typeof getHomeFeed>;
+        directory: ReturnType<typeof getHomeDirectoryGeo>;
+        mini: ReturnType<typeof getHomepageMiniColleges>;
+    };
+}) {
+    const { topCourses, compare, predictorSection, guidance, trending, aiSection, loanPromo, whatsappSection, featuredColleges, upcomingDates, scholarshipSection, reviewSection, articleSection, counsellorSection, whyChooseUs, directorySection, faqSection, appSection, statsSection } = config;
+    const [
+        { categories, predictors, collegeRows, scholarshipRows, counsellorRows, faqRows },
+        { updates, dateRows, reviewData, articleRows },
+        directoryGeo,
+        miniColleges,
+    ] = await Promise.all([data.catalog, data.feed, data.directory, data.mini]);
+    const reviewedFaqRows = faqRows.map(faq => ({ ...faq, answerHtml: replaceLegacyHomepageFaq(faq.answerHtml) }));
+    const faqJsonLd =
+        faqSection.isEnabled && faqSection.config.emitStructuredData
+            ? buildFaqJsonLd(reviewedFaqRows.map((faq) => ({ question: faq.question, answer: faq.answerHtml })))
+            : null;
+
+
+    return (
+        <>
+            {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
             <div className="shell space-y-5 pb-10 sm:space-y-6 lg:space-y-8">
                 {/* ---------- Courses + comparison ---------- */}
                 {topCourses.isEnabled || compare.isEnabled ? (
@@ -422,22 +501,6 @@ export default async function HomePage() {
                     />
                 ) : null}
             </div>
-
-            {stickySection.isEnabled && readBool(settings, 'features.stickyCtaEnabled', true) ? (
-                <StickyCta
-                    heading={stickySection.heading ?? 'Still Confused? Talk to our expert counsellors'}
-                    description={stickySection.description}
-                    ctaLabel={stickySection.ctaLabel ?? 'Book Free Counselling Now'}
-                    ctaUrl={stickySection.ctaUrl ?? '/book-counselling'}
-                    phone={supportPhone}
-                    whatsappUrl={whatsappChatUrl}
-                    showCall={stickySection.config.showCall}
-                    showWhatsapp={stickySection.config.showWhatsapp}
-                    callLabel={stickySection.config.callLabel}
-                    whatsappLabel={stickySection.config.whatsappLabel}
-                    whatsappSubLabel={stickySection.config.whatsappSubLabel}
-                />
-            ) : null}
         </>
     );
 }

@@ -1,9 +1,10 @@
+import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
 import { CollegeFeeTable } from '@/components/colleges/college-fee-table';
 import { formatCompactINR } from '@/lib/utils';
-import { ProgrammeFeeSchedules, publicProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
+import { ProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
 import { SafeLink } from '@/components/shared/safe-link';
 import { safeWebUrl } from '@/lib/url';
 
@@ -16,12 +17,12 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     const courses = await getCollegeDetailCourses(String(college._id));
     const hostelMin = college.hostelFeeRange?.min;
     const hostelMax = college.hostelFeeRange?.max;
-    const programmes = courses.map((course) => ({ id: String(course._id), name: course.courseName, schedules: publicProgrammeFeeSchedules(course) }));
+    const programmes = courses.map((course) => ({ id: String(course._id), name: course.courseName, ...resolveProgrammeFeeSchedules(college, course) }));
     const scheduleCount = programmes.reduce((total, programme) => total + programme.schedules.length, 0);
 
     return (
         <div className="space-y-4">
-            <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} published fee schedules · amounts retain their exact academic cycle, category, currency and fee basis.`}>
+            <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · amounts retain their exact academic cycle, category, currency and fee basis.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />
                 {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
             </SectionCard>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeRichText, stripHtmlTags } from '@/lib/html/sanitize';
+import { sanitizeDisplayHtml, sanitizeRichText, stripHtmlTags } from '@/lib/html/sanitize';
 import { isBlankHtml, isSafeUrl } from '@/lib/html/policy';
 
 describe('sanitizeRichText — stored XSS vectors', () => {
@@ -194,5 +194,21 @@ describe('isBlankHtml', () => {
 
     it('recognises real content', () => {
         expect(isBlankHtml('<p>a</p>')).toBe(false);
+    });
+});
+
+describe('safe legacy display images', () => {
+    it('keeps controlled bundled images in display without broadening the editor write policy', () => {
+        const image = '<img src="/brand/logo.svg" alt="CMS image" onerror="alert(1)">';
+        expect(sanitizeRichText(image)).toBeUndefined();
+        expect(sanitizeDisplayHtml(image)).toContain('src="/brand/logo.svg"');
+        expect(sanitizeDisplayHtml(image)).toContain('alt="CMS image"');
+        expect(sanitizeDisplayHtml(image)).not.toContain('onerror');
+    });
+    it('rejects untrusted remote, data, path traversal and legacy uploaded SVG images', () => {
+        for (const src of ['https://example.invalid/track.png','data:image/svg+xml,x','/brand/../private.png','/uploads/unsafe.svg']) {
+            expect(sanitizeDisplayHtml('<img src="'+src+'">')).toBeUndefined();
+        }
+        expect(sanitizeDisplayHtml('<img src="/uploads/official-photo.webp" alt="Recorded image">')).toContain('/uploads/official-photo.webp');
     });
 });

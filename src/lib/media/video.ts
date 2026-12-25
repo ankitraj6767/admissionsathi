@@ -1,3 +1,5 @@
+import { safeWebUrl } from '@/lib/url';
+
 /**
  * Video URL parsing, shared by the admin editor and the public gallery.
  *
@@ -25,7 +27,7 @@ export interface ParsedVideo {
     sourceUrl: string;
 }
 
-const YOUTUBE_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'];
+const YOUTUBE_HOSTS = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be', 'youtube-nocookie.com', 'www.youtube-nocookie.com'];
 const VIMEO_HOSTS = ['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'];
 
 const VIDEO_FILE_PATTERN = /\.(mp4|webm|ogg|mov|m4v)$/i;
@@ -64,7 +66,7 @@ function vimeoIdFrom(url: URL): string | undefined {
  * `iframe src`.
  */
 export function parseVideoUrl(input: string): ParsedVideo | null {
-    const trimmed = input?.trim();
+    const trimmed = safeWebUrl(input);
     if (!trimmed) return null;
 
     let url: URL;
@@ -76,6 +78,7 @@ export function parseVideoUrl(input: string): ParsedVideo | null {
 
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
 
+    if (url.username || url.password || url.port) return null;
     const host = url.hostname.toLowerCase();
 
     if (YOUTUBE_HOSTS.includes(host)) {
@@ -114,24 +117,11 @@ export function isSupportedVideoUrl(input: string): boolean {
 }
 
 /**
- * Accepts either a bare embed URL already stored on a record or a watch URL.
- *
- * Legacy `College.videoUrl` values were stored as raw embed URLs, so re-parsing
- * has to be tolerant: if the value is not recognisable as a provider URL but is
- * a plain https URL, it is passed through as a file/iframe source unchanged.
+ * Canonical provider embeds and direct video files only. Caller must render
+ * direct files with a native video element, never as an arbitrary iframe.
  */
 export function toEmbedUrl(input?: string | null): string | null {
-    if (!input) return null;
-
-    const parsed = parseVideoUrl(input);
-    if (parsed) return parsed.embedUrl;
-
-    try {
-        const url = new URL(input.trim());
-        return url.protocol === 'https:' ? url.toString() : null;
-    } catch {
-        return null;
-    }
+    return input ? parseVideoUrl(input)?.embedUrl ?? null : null;
 }
 
 /** Human label for the admin UI. */

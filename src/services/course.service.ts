@@ -7,12 +7,12 @@ import {
     getCourseSectionBySlug,
     type CourseSection,
     getCourseCategoryBySlug,
-    listCourseCategories,
     listCourses,
     listRelatedCourses,
     listSpecializations,
     type CourseListFilters,
 } from '@/db/repositories/course.repository';
+import { listHomeCategoryCards } from '@/db/repositories/home-card.repository';
 import { listCourseCollegeFeeOptions } from '@/db/repositories/college.repository';
 import { listArticlesForEntity } from '@/db/repositories/content.repository';
 import { findExamIdBySlug, listPublishedExamOptions } from '@/db/repositories/exam.repository';
@@ -82,11 +82,11 @@ export const readCourseBySlug = cache(cached(
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium },
 ));
 
-export const getCourseCategoryOptions = cached(
-    async () => toPlain(await listCourseCategories({ limit: 12 })),
-    ['course-category-options'],
+export const getCourseCategoryOptions = cache(cached(
+    async () => toPlain(await listHomeCategoryCards({ limit: 12 })),
+    ['course-category-options-public-card-v2'],
     { tags: [CACHE_TAGS.courseCategories], revalidate: CACHE_TTL.long },
-);
+));
 
 export const buildCourseFilterGroups = cached(
     async (): Promise<FilterGroup[]> => {

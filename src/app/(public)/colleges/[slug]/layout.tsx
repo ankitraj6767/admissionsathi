@@ -10,6 +10,7 @@ import { JsonLd, buildBreadcrumbJsonLd, buildCollegeJsonLd } from '@/lib/seo/jso
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { comparisonSourceStatus } from '@/lib/college-comparison';
 import { readString } from '@/services/settings.service';
+import { collegeProfileImage } from '@/lib/media/college-gallery-source';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -52,7 +53,7 @@ export async function generateMetadata({
             college.seo?.description ??
             `${college.name} in ${college.cityName}: courses, fee structure, admission process, cut-offs, placements, facilities and student reviews.`,
         path: `/colleges/${college.slug}`,
-        ogImage: college.banner?.url ?? college.logo?.url,
+        ogImage: collegeProfileImage(college, 'banner') ?? collegeProfileImage(college, 'logo') ?? undefined,
         noIndex: college.seo?.noIndex || comparisonSourceStatus(college.isVerified, college.dataSourceNote) === 'demonstration',
         noFollow: college.seo?.noFollow,
     });
@@ -78,7 +79,7 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
                         name: college.name,
                         slug: college.slug,
                         description: college.description,
-                        logoUrl: college.logo?.url,
+                        logoUrl: collegeProfileImage(college, 'logo') ?? undefined,
                         cityName: college.cityName,
                         stateName: college.stateName,
                         address: college.address,

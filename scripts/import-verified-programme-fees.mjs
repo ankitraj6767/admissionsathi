@@ -11,7 +11,7 @@ const hash=x=>createHash('sha256').update(x).digest('hex');
 const ejson=x=>BSON.EJSON.stringify(x,{relaxed:false});
 const oid=(a,b)=>a!=null&&b!=null&&String(a)===String(b);
 const norm=x=>String(x??'').normalize('NFKD').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]/g,'');
-const rankingCategory={E:'Engineering',D:'Medical',M:'Management',L:'Law'};
+const rankingCategory={E:'Engineering',D:'Medical',M:'Management',L:'Law',P:'Pharmacy',A:'Architecture',G:'Agriculture',N:'Dental',C:'College'};
 const allowed=isOfficialFeeEvidenceUrl;
 const sameWebsite=(a,b)=>{try{const x=new URL(a),y=new URL(b);return x.protocol==='https:'&&y.protocol==='https:'&&!x.username&&!x.password&&!x.port&&x.hostname.replace(/^www\./,'')===y.hostname.replace(/^www\./,'')&&x.pathname.replace(/\/$/,'')===y.pathname.replace(/\/$/,'');}catch{return false;}};
 const hasNirf=(note,sourceId)=>{
@@ -43,7 +43,21 @@ const mappings=[
   [['B.A., LL.B. (Hons.)','B.A.LL.B.(Hons.)'],'ba-llb','BA LLB (Hons)','Integrated'],
   [['LL.M. (Master of Laws)','LL.M. (One Year)'],'llm','LLM'],
 ];
-function mapping(programme){return mappings.find(m=>m[0].includes(programme));}
+const feeCohort2Mappings=JSON.parse(readFileSync(new URL('../data/verified/programme-fee-evidence-2-mapping.json',import.meta.url),'utf8')).programmeMappings;
+const newFeeIds=new Set(feeCohort2Mappings.map(m=>m.sourceId));
+function mapping(row,p){
+  if(!newFeeIds.has(row.sourceId))return mappings.find(m=>m[0].includes(row.programmeName));
+  const m=feeCohort2Mappings.find(x=>x.sourceId===row.sourceId&&x.exactInstitutionName===row.institutionName&&
+    x.exactProgrammeName===row.programmeName&&x.programmeSourceUrl===row.programmeSourceUrl&&
+    x.feeSourceUrl===row.sourceUrl&&x.feeAcademicCycle===row.academicCycle&&
+    (!p||(x.durationMonths===p.durationMonths&&x.normalizedStudyMode===(p.studyMode?'Full Time':undefined))));
+  return m?[[m.exactProgrammeName],m.canonicalCourseSlug,m.canonicalCourseName,m.level,true]:undefined;
+}
+function matchWebsite(c,i){
+  if(sameWebsite(c,i.officialWebsite))return true;
+  // Exact NIPER Mohali official directory alias already reviewed by programme importer; no rewrite.
+  return i.sourceId==='IR-P-U-0380'&&sameWebsite(i.officialWebsite,'https://www.niper.ac.in/')&&sameWebsite(c,'https://niper.gov.in/');
+}
 const scheduleIdentity=row=>[row.sourceId,row.programmeName,row.academicCycle,row.campus??''];
 const evidenceId=row=>hash(JSON.stringify(scheduleIdentity(row)));
 // Canonical content hash independent of object key insertion order, preserving array order.
@@ -66,7 +80,7 @@ export function validateFeeData(input,cohort){
     const i=cohort.institutions.filter(x=>x.sourceId===row.sourceId&&x.name===row.institutionName&&x.city===row.city&&x.state===row.state);
     if(i.length!==1||!allowed(i[0].officialWebsite,row.sourceId))throw new Error('Exact institution not found in original verified programme cohort');
     const p=i[0].programmes.filter(x=>x.programmeName===row.programmeName&&x.programmeSourceUrl===row.programmeSourceUrl);
-    if(p.length!==1||!mapping(row.programmeName))throw new Error('Exact mapped programme evidence not in original cohort');
+    if(p.length!==1||!mapping(row,p[0]))throw new Error('Exact mapped programme evidence not in original cohort');
     const facts=new Set();
     for(const f of row.fees){
       const factKey=JSON.stringify([f.feeType,f.currency,f.basis,f.applicableCategory,f.appliesToYears??[],f.appliesToCourseYears??[]]);
@@ -85,8 +99,8 @@ export function makeFeePlan(input,cohort,docs){
     const block=reason=>skipped.push({sourceId:row.sourceId,programmeName:row.programmeName,academicCycle:row.academicCycle,reason});
     const identity=cohort.institutions.find(i=>i.sourceId===row.sourceId);
     const p=identity.programmes.find(p=>p.programmeName===row.programmeName);
-    const m=mapping(row.programmeName), expectedLevel=m[3]??p.level;
-    const colleges=docs.colleges.filter(c=>c.status==='published'&&c.isDeleted===false&&c.name===identity.name&&c.cityName===identity.city&&c.stateName===identity.state&&sameWebsite(c.contact?.website,identity.officialWebsite)&&hasNirf(c.dataSourceNote,identity.sourceId));
+    const m=mapping(row,p), expectedLevel=m[3]??p.level;
+    const colleges=docs.colleges.filter(c=>c.status==='published'&&c.isDeleted===false&&c.name===identity.name&&c.cityName===identity.city&&c.stateName===identity.state&&matchWebsite(c.contact?.website,identity)&&hasNirf(c.dataSourceNote,identity.sourceId));
     if(colleges.length!==1){block('Exact published NIRF institution not unique or unavailable');continue;}
     const c=colleges[0];
     const relations=docs.collegecourses.filter(x=>oid(x.college,c._id)&&x.courseName===row.programmeName);
@@ -98,7 +112,7 @@ export function makeFeePlan(input,cohort,docs){
       block('Active relation, exact programme provenance, level/duration/mode or College.courses association changed');continue;
     }
     const matches=docs.courses.filter(x=>oid(x._id,rel.course));
-    if(matches.length!==1||matches[0].status!=='published'||matches[0].isDeleted!==false||matches[0].slug!==m[1]||norm(matches[0].name)!==norm(m[2])||
+    if(matches.length!==1||matches[0].status!=='published'||matches[0].isDeleted!==false||matches[0].slug!==m[1]||(m[4]?matches[0].name!==m[2]:norm(matches[0].name)!==norm(m[2]))||
       matches[0].level!==expectedLevel||matches[0].durationMonths!==p.durationMonths||(rel.studyMode&&!matches[0].studyModes?.includes(rel.studyMode))){
       block('Published canonical Course reference/mapping conflict');continue;
     }
@@ -127,7 +141,7 @@ export function digestFeePlan(data,cohort,docs,plan,database){
     courses:docs.courses.map(x=>pick(x,['_id','name','slug','status','isDeleted','level','durationMonths','studyModes'])),
     collegecourses:docs.collegecourses.map(x=>pick(x,['_id','college','collegeName','collegeSlug','course','courseName','specialization','status','level','durationMonths','studyMode','provenance','feeEvidence','annualFee','totalFee','hostelFee'])),
   };
-  return hash(ejson({data,cohort,snapshot,plan,database,version:1}));
+  return hash(ejson({data,cohort,snapshot,plan,database,version:2,feeCohort2Mappings}));
 }
 function outside(v){return v!==''&&(isAbsolute(v)||v==='..'||v.startsWith('..'+sep));}
 export function backupFeeSnapshot(folder,database,docs,digest){
@@ -171,7 +185,9 @@ async function main(){
   if(args.some(a=>!/^--(?:file|programmes|snapshot|database|expect-digest|backup-dir)=/.test(a)&&a!=='--apply'&&a!=='--validate-only'))throw new Error('Unknown flag');
   const apply=args.includes('--apply'), database=get('database'),expected=get('expect-digest'), folder=get('backup-dir'), snapshot=get('snapshot');
   const dataFile=get('file')??'data/verified/programme-fee-evidence-1.json', programmeFile=get('programmes')??'data/verified/programmes-1.json';
-  const cohort=readJson(programmeFile), data=validateFeeData(readJson(dataFile),cohort);
+  const programmeFiles=programmeFile.split(',');
+  const cohort=programmeFiles.length===1?readJson(programmeFiles[0]):{institutions:programmeFiles.flatMap(file=>readJson(file).institutions)};
+  const data=validateFeeData(readJson(dataFile),cohort);
   if(apply&&(!database||!expected||!(/^[a-f0-9]{64}$/.test(expected))||!folder||snapshot||args.includes('--validate-only')))throw new Error('Apply requires --database, --expect-digest and private --backup-dir; no offline snapshot apply');
   if(args.includes('--validate-only')||(!database&&!snapshot)){
     console.log(JSON.stringify({mode:'validate-only',schedules:data.rows.length,feeFacts:data.rows.reduce((n,r)=>n+r.fees.length,0),sourceBlockers:data.blockers},null,2));return;

@@ -7,6 +7,7 @@ import {
 } from '@/db/repositories/site.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { logger } from '@/lib/logger';
+import { safeInternalPath } from '@/lib/url';
 
 export interface ResolvedRedirect {
     destination: string;
@@ -50,8 +51,10 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
         : await findExactRedirect(source);
 
     if (exact) {
+        const destination = safeInternalPath(exact.destination);
+        if (!destination) return null;
         return {
-            destination: exact.destination,
+            destination,
             statusCode: exact.statusCode,
             permanent: exact.statusCode === 301 || exact.statusCode === 308,
         };
@@ -65,8 +68,10 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
             const pattern = new RegExp(rule.source, 'i');
             if (!pattern.test(source)) continue;
 
+            const destination = safeInternalPath(source.replace(pattern, rule.destination));
+            if (!destination) continue;
             return {
-                destination: source.replace(pattern, rule.destination),
+                destination,
                 statusCode: rule.statusCode,
                 permanent: rule.statusCode === 301 || rule.statusCode === 308,
             };

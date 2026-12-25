@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "policy": "Official institution programme pages and exact historical JoSAA name are verified. These are not published catalogue Course relations; no DB import enabled or inferred.",
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0184",
+      "institutionName": "Indian Institute of Technology Mandi",
+      "city": "Mandi",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://iitmandi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Mandi",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://scee.iitmandi.ac.in/BTech.php",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0273",
+      "institutionName": "Indian Institute of Technology Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.iiti.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Indore",
+      "programmeName": "B.Tech. Program in Computer Science Engineering",
+      "programmeSourceUrl": "https://cse.iiti.ac.in/btech_program.php",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0573",
+      "institutionName": "Indian Institute of Technology Kharagpur",
+      "city": "Kharagpur",
+      "state": "West Bengal",
+      "officialWebsite": "https://www.iitkgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Kharagpur",
+      "programmeName": "B.Tech. in Computer Science & Engineering",
+      "programmeSourceUrl": "https://cse.iitkgp.ac.in/?academicprograms.html=",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "institutionName": "Indian Institute of Technology Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://iith.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Hyderabad",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://iith.ac.in/academics/under-graduate/",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0395",
+      "institutionName": "Indian Institute of Technology Jodhpur",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "officialWebsite": "https://www.iitj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Jodhpur",
+      "programmeName": "B.Tech in Computer Science & Engineering",
+      "programmeSourceUrl": "https://www.iitj.ac.in/office-of-academics/en/list-of-academic-programs",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0064",
+      "institutionName": "Indian Institute of Technology Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "officialWebsite": "https://www.iitp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Patna",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://www.iitp.ac.in/departments/computer-science-engineering",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0560",
+      "institutionName": "Indian Institute of Technology Roorkee",
+      "city": "Roorkee",
+      "state": "Uttarakhand",
+      "officialWebsite": "https://iitr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Roorkee",
+      "programmeName": "B. Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://www.iitr.ac.in/Departments/Computer%20Science%20and%20Engineering%20Department/Academics/Programmes.html",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0205",
+      "institutionName": "Indian Institute of Technology (Indian School of Mines)",
+      "city": "Dhanbad",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.iitism.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology (ISM) Dhanbad",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://www.iitism.ac.in/about-the-program-cse",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0701",
+      "institutionName": "Indian Institute of Technology (Banaras Hindu University) Varanasi",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://www.iitbhu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology (BHU) Varanasi",
+      "programmeName": "B.Tech. programme in Computer Science and Engineering",
+      "programmeSourceUrl": "https://www.iitbhu.ac.in/dept/cse",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    },
+    {
+      "sourceId": "IR-E-U-0053",
+      "institutionName": "Indian Institute of Technology Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "officialWebsite": "https://www.iitg.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "reportedInstituteName": "Indian Institute of Technology Guwahati",
+      "programmeName": "B.Tech. programme in Computer Science & Engineering",
+      "programmeSourceUrl": "https://www.iitg.ac.in/cse/btechcsecoursestructure.php",
+      "reportedAcademicProgramName": "Computer Science and Engineering (4 Years, Bachelor of Technology)"
+    }
+  ]
+}

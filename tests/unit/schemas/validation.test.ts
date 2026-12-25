@@ -208,7 +208,7 @@ describe('cancelBookingSchema', () => {
 });
 
 const validReview = {
-    collegeId: 'c1',
+    collegeId: '507f1f77bcf86cd799439011',
     collegeSlug: 'iit-bombay',
     authorName: 'Ankit Raj',
     email: 'ankit@example.com',
@@ -226,6 +226,17 @@ const validReview = {
 };
 
 describe('reviewFormSchema', () => {
+    it('accepts anonymous review without a public display name and blank optional passing year', () => {
+        expect(reviewFormSchema.safeParse({ ...validReview, isAnonymous: true, authorName: undefined, passingYear: '' }).success).toBe(true);
+        expect(reviewFormSchema.safeParse({ ...validReview, isAnonymous: false, authorName: undefined }).success).toBe(false);
+    });
+    it('rejects private contact details in public text and noninteger or boolean ratings', () => {
+        expect(reviewFormSchema.safeParse({ ...validReview, title: 'Reach me at student@example.com' }).success).toBe(false);
+        expect(reviewFormSchema.safeParse({ ...validReview, pros: 'Call 9876543210' }).success).toBe(false);
+        expect(reviewFormSchema.safeParse({ ...validReview, ratings: { ...validReview.ratings, overall: 4.5 } }).success).toBe(false);
+        expect(reviewFormSchema.safeParse({ ...validReview, ratings: { ...validReview.ratings, overall: true } }).success).toBe(false);
+        expect(reviewFormSchema.safeParse({ ...validReview, collegeId: 'c1' }).success).toBe(false);
+    });
     it('accepts a complete review and defaults isAnonymous to false', () => {
         const result = reviewFormSchema.safeParse(validReview);
         expect(result.success).toBe(true);

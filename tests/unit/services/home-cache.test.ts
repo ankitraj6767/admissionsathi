@@ -9,6 +9,10 @@ const mocks = vi.hoisted(() => ({
     categories: vi.fn(),
     news: vi.fn(),
     grants: vi.fn(),
+    reviews: vi.fn(),
+    aggregate: vi.fn(),
+    states: vi.fn(),
+    people: vi.fn(),
 }));
 vi.mock('next/cache', () => ({
     unstable_cache: (loader: (...args: unknown[]) => Promise<unknown>, keys: string[], config: unknown) =>
@@ -21,12 +25,15 @@ vi.mock('next/cache', () => ({
 }));
 vi.mock('@/services/public-layout.service', () => ({}));
 vi.mock('@/db/repositories/course.repository', () => ({
-    listCourseCategories: mocks.categories,
     listPopularCourseOptions: async () => [{ label: 'Course', value: 'course' }],
 }));
-vi.mock('@/db/repositories/geo.repository', () => ({ listStates: async () => [{ name: 'State', _id: 123 }] }));
-vi.mock('@/db/repositories/content.repository', () => ({ listTrendingUpdates: mocks.news }));
-vi.mock('@/db/repositories/finance.repository', () => ({ listHomeFeaturedScholarshipRows: mocks.grants }));
+vi.mock('@/db/repositories/geo.repository', () => ({ listStates: mocks.states }));
+vi.mock('@/db/repositories/content.repository', () => ({ listTrendingUpdates: mocks.news, listHelpfulReviewCards: mocks.reviews, aggregateApprovedReviews: mocks.aggregate }));
+vi.mock('@/db/repositories/home-card.repository', () => ({
+    listHomeCategoryCards: mocks.categories,
+    listHomeScholarshipCards: mocks.grants,
+    listHomeCounsellorCards: mocks.people,
+}));
 vi.mock('@/db/repositories/college.repository', () => ({}));
 vi.mock('@/db/repositories/exam.repository', () => ({}));
 vi.mock('@/db/repositories/counsellor.repository', () => ({}));
@@ -42,6 +49,10 @@ describe('public homepage cache', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mocks.entries.clear();
+        mocks.states.mockResolvedValue([{ name: 'State', _id: 123 }]);
+        mocks.reviews.mockResolvedValue([]);
+        mocks.aggregate.mockResolvedValue({ average: 4, total: 2 });
+        mocks.people.mockResolvedValue([]);
     });
 
     it('reads once per refresh group, skips disabled panels and restores dates on hits', async () => {
@@ -92,4 +103,27 @@ describe('public homepage cache', () => {
             vi.useRealTimers();
         }
     });
+    it('avoids all cache/repository reads when groups are disabled, and state reads for a hidden state field', async () => {
+        await getHomeCatalog({ categories: null, predictors: null, colleges: null, scholarships: null, counsellors: null, faqs: null });
+        await getHomeFeed({ trending: null, dates: null, reviews: null, articles: null });
+        expect(mocks.read).not.toHaveBeenCalled();
+        expect(await getLeadFormOptions({ includeStates: false })).toEqual({
+            courses: [{ label: 'Course', value: 'course' }], states: [],
+        });
+        expect(mocks.states).not.toHaveBeenCalled();
+    });
+
+    it('skips the review aggregate when the admin disables it and loads featured counsellor cards in one read', async () => {
+        const noAggregate = await getHomeFeed({ ...feed, trending: null, reviews: { limit: 2, minRating: 3, showAggregate: false } });
+        expect(noAggregate.reviewData.aggregate.count).toBe(0);
+        expect(mocks.reviews).toHaveBeenCalledExactlyOnceWith(3, 2);
+        expect(mocks.aggregate).not.toHaveBeenCalled();
+        const withAggregate = await getHomeFeed({ ...feed, trending: null, reviews: { limit: 2, minRating: 3, showAggregate: true } });
+        expect(withAggregate.reviewData.aggregate).toEqual({ average: 4, count: 2 });
+        expect(mocks.aggregate).toHaveBeenCalledTimes(1);
+
+        await getHomeCatalog({ ...catalog, categories: null, counsellors: { limit: 4 } });
+        expect(mocks.people).toHaveBeenCalledExactlyOnceWith(4);
+    });
+
 });

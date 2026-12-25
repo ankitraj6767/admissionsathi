@@ -172,6 +172,12 @@ export default async function CatalogueQualityPage({ searchParams }: { searchPar
     return (
         <div className="mx-auto max-w-[1500px] space-y-5">
             <AdminPageHeader title="Catalogue quality" icon="ShieldCheck" description="Review evidence, identify missing student-critical data and prepare careful editorial corrections." breadcrumbs={[{ label: 'Colleges', href: '/admin/colleges' }, { label: 'Catalogue quality' }]} />
+            <Link href="/admin/catalogue-quality/inventory" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
+                <Icon name="ShieldCheck" /> Cross-catalogue evidence inventory <Icon name="ChevronRight" />
+            </Link>
+            <Link href="/admin/catalogue-quality/imports" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
+                <Icon name="BookOpenCheck" /> Verified-source import review <Icon name="ChevronRight" />
+            </Link>
             <SectionCard title="Evidence-first editorial workflow" icon="BookOpenCheck">
                 <div className="grid gap-3 md:grid-cols-3">
                     {[

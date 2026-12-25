@@ -1,3 +1,5 @@
+import { safeRichTextHref } from '@/lib/url';
+
 /**
  * The single allow-list for admin-authored rich text.
  *
@@ -43,6 +45,9 @@ export const ALLOWED_TAGS = [
 /** Attributes permitted per tag. Everything else is stripped. */
 export const ALLOWED_ATTRIBUTES: Record<string, readonly string[]> = {
     a: ['href', 'title', 'target', 'rel'],
+    h2: ['id'],
+    h3: ['id'],
+    h4: ['id'],
     th: ['colspan', 'rowspan', 'scope'],
     td: ['colspan', 'rowspan'],
 };
@@ -109,19 +114,7 @@ export function allowedAttributesFor(tag: string): readonly string[] {
  * `java\tscript:` are both parsed as `javascript:` by browsers.
  */
 export function isSafeUrl(value: string): boolean {
-    const cleaned = value.replace(/[\u0000-\u001F\u007F-\u009F]/g, '').trim();
-
-    // Protocol-relative: `//evil.test` inherits the page scheme and resolves
-    // off-site. Rejected before the "no scheme means relative" branch below.
-    if (cleaned.startsWith('//')) return false;
-
-    // Relative, root-relative and anchor links carry no scheme and are safe.
-    if (/^[/#?]/.test(cleaned)) return true;
-
-    const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(cleaned)?.[1]?.toLowerCase();
-    if (!scheme) return true;
-
-    return (ALLOWED_SCHEMES as readonly string[]).includes(scheme);
+    return safeRichTextHref(value) !== null;
 }
 
 /** True when the value contains no markup at all. */

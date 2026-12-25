@@ -121,8 +121,48 @@ test.describe('header search dialog', () => {
             await expect(dialog).toBeVisible({ timeout: 1_000 });
         }).toPass({ timeout: 15_000 });
 
-        const box = await dialog.boundingBox();
-        // Same containing-block bug would have clamped this to the header strip.
+        const box = await page.locator('[data-header-overlay]').boundingBox();
+        // Real overlay covers the viewport; the semantic dialog is its panel.
         expect(box!.height).toBeGreaterThan(600);
+        await expect(dialog.getByRole('combobox')).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await expect(trigger).toBeFocused();
     });
+});
+
+test('320px drawer stays within viewport and keyboard focus never reaches the page behind it', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 720 });
+    await gotoStable(page, '/');
+    const trigger = page.getByRole('button', { name: 'Open menu' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Site menu' });
+    await expect(dialog.getByRole('button', { name: 'Close menu' })).toBeFocused();
+    const bounds = await dialog.boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(321);
+    await expectNoHorizontalOverflow(page, 'drawer @320');
+    await page.keyboard.press('Control+k');
+    await expect(page.getByRole('dialog', { name: 'Site search' })).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+});
+
+test('desktop first click pins a hovered menu and its panel remains inside the viewport', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await gotoStable(page, '/');
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    const trigger = nav.getByRole('button', { name: 'More', exact: true });
+    test.skip(!await trigger.isVisible(), 'CMS does not expose this menu');
+    await trigger.hover();
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const panel = nav.getByRole('group', { name: 'More' });
+    const bounds = await panel.boundingBox();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(1281);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(721);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toBeFocused();
 });

@@ -32,12 +32,12 @@ export async function generateMetadata({
 
     return buildMetadata({
         title: collegeName
-            ? `${collegeName} Student Reviews — Admission Sathi`
+            ? `${collegeName} College Reviews — Admission Sathi`
             : page > 1
                 ? `College Reviews — Page ${page}`
-                : 'College Reviews by Students — Ratings, Pros & Cons',
+                : 'College Reviews — Ratings, Pros & Cons',
         description:
-            'Verified student reviews of Indian colleges: placements, faculty, infrastructure, campus life and value for money, with pros and cons in the students’ own words.',
+            'Explore moderated college review submissions covering placements, faculty, infrastructure, campus life and value. Student status is not independently verified.',
         path: '/college-reviews',
     });
 }
@@ -76,8 +76,8 @@ export default async function CollegeReviewsHubPage({
 
             <PageHeader
                 eyebrow="Student voices"
-                title="College reviews by students"
-                description="Moderated, first-hand reviews from students and alumni. Every review is published only after our team checks it."
+                title="College reviews"
+                description="Browse moderated submissions about college experience. Moderation does not independently establish enrollment, identity or the accuracy of every claim."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'College Reviews' }]}
                 actions={
                     <Button asChild variant="primary" size="sm">

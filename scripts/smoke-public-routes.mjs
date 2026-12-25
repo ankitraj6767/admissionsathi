@@ -1,0 +1,85 @@
+import { performance } from 'node:perf_hooks';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const publicChecks = [
+    ['/', 'Admission Sathi'],
+    ['/colleges', 'Colleges'],
+    ['/search', 'Search'],
+    ['/admission-planner', 'Admission planner'],
+    ['/college-match', 'College match'],
+    ['/josaa-cutoffs', 'JoSAA'],
+    ['/admission-calendar', 'Admission calendar'],
+    ['/education-funding', 'Funding'],
+    ['/college-decision', 'College choice worksheet'],
+    ['/official-exam-resources', 'Official'],
+    ['/career-explorer', 'Career explorer'],
+    ['/scholarship-finder', 'Scholarship'],
+    ['/counselling-authorities', 'Counselling'],
+    ['/institution-verification', 'Verification'],
+];
+const protectedChecks = ['/dashboard', '/admin'];
+
+export function parsePublicOrigin(value) {
+    const u = new URL(value);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port || u.pathname !== '/' || u.search || u.hash) {
+        throw new Error('Expected an explicit HTTPS deployment origin, without credentials, path, port or query.');
+    }
+    return u.origin;
+}
+
+export function isLoginRedirect(origin, location) {
+    if (!location) return false;
+    try {
+        const u = new URL(location, origin);
+        return u.origin === origin && u.pathname === '/login';
+    } catch { return false; }
+}
+
+/** A small sequential public-only deployment smoke check, not a load test. */
+export async function smokePublicRoutes(originInput, request = fetch) {
+    const origin = parsePublicOrigin(originInput);
+    const result = [];
+    async function inspect(path, marker, protectedRoute = false) {
+        const started = performance.now();
+        try {
+            const response = await request(new URL(path, origin), {
+                method: 'GET', redirect: 'manual', headers: { Accept: 'text/html' },
+                signal: AbortSignal.timeout(30_000),
+            });
+            const ttfb = Math.round(performance.now() - started);
+            if (protectedRoute) {
+                const passed = [301,302,303,307,308].includes(response.status)
+                    && isLoginRedirect(origin, response.headers.get('location'));
+                // Never read data bodies from authenticated/protected routes.
+                await response.body?.cancel();
+                return { path, status: response.status, ttfbMs: ttfb, passed, check: 'same-origin login redirect' };
+            }
+            if (response.status !== 200) {
+                await response.body?.cancel();
+                return { path, status: response.status, ttfbMs: ttfb, passed: false, check: 'HTTP 200 and expected public page' };
+            }
+            const contentType = response.headers.get('content-type') ?? '';
+            const content = contentType.includes('text/html') ? await response.text() : '';
+            if (!content) await response.body?.cancel();
+            const passed = content.toLowerCase().includes(marker.toLowerCase())
+                && !content.includes('Demonstration data — figures shown are illustrative samples for development');
+            return { path, status: response.status, ttfbMs: ttfb, totalMs: Math.round(performance.now()-started), passed, check: 'expected public content; no canonical demo marker' };
+        } catch {
+            return {path, passed:false, check: 'request failed or timed out'};
+        }
+    }
+    for(const [path,marker] of publicChecks) result.push(await inspect(path,marker));
+    for(const path of protectedChecks) result.push(await inspect(path,'',true));
+    return result;
+}
+async function main() {
+    if(process.argv.length!==3)throw new Error('Usage: node scripts/smoke-public-routes.mjs https://YOUR_DEPLOYMENT_DOMAIN');
+    const results=await smokePublicRoutes(process.argv[2]);
+    console.log(JSON.stringify({checkedAt:new Date().toISOString(),passed:results.every(row=>row.passed),results},null,2));
+    if(results.some(row=>!row.passed))process.exitCode=1;
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) main().catch(error=>{
+    console.error(error instanceof Error?error.message:'Smoke check failed');
+    process.exitCode=1;
+});

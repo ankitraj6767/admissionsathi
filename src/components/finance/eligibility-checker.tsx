@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { estimateRepaymentBudget, type RepaymentBudgetResult } from '@/lib/finance/emi';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
-import { KeyValueGrid } from '@/components/shared/content-blocks';
+import { KeyValueGrid } from '@/components/shared/section-views';
 import { formatCurrency } from '@/lib/utils';
 
 const schema = z.object({

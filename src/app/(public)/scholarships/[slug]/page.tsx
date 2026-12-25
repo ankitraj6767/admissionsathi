@@ -1,3 +1,4 @@
+import { safeWebUrl } from '@/lib/url';
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -85,9 +86,9 @@ export default async function ScholarshipDetailPage({
                     { label: scholarship.name },
                 ]}
                 actions={
-                    scholarship.applicationUrl ? (
+                    safeWebUrl(scholarship.applicationUrl) ? (
                         <a
-                            href={scholarship.applicationUrl}
+                            href={safeWebUrl(scholarship.applicationUrl) ?? undefined}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"

@@ -284,6 +284,9 @@ collegeSchema.index({ examsAccepted: 1, status: 1 });
 collegeSchema.index({ courses: 1, status: 1 });
 collegeSchema.index({ categories: 1, status: 1 });
 collegeSchema.index({ 'placement.averagePackage': -1 });
+// Directory default sort and explicit ranking order are different index shapes.
+collegeSchema.index({ status: 1, isFeatured: -1, 'ranking.nirfOverall': 1, 'rating.overall': -1 }, { name: 'directory_relevance_v1' });
+collegeSchema.index({ status: 1, 'ranking.nirfOverall': 1 }, { name: 'directory_rank_v1' });
 
 collegeSchema.virtual('locationLabel').get(function (this: CollegeDoc) {
     return [this.cityName, this.stateName].filter(Boolean).join(', ');
@@ -386,6 +389,7 @@ collegeCourseSchema.plugin(auditPlugin);
 collegeCourseSchema.index({ college: 1, course: 1, specialization: 1 }, { unique: true });
 collegeCourseSchema.index({ course: 1, annualFee: 1 });
 collegeCourseSchema.index({ course: 1, status: 1 });
+collegeCourseSchema.index({ college: 1, status: 1, level: 1, courseName: 1 }, { name: 'college_programmes_active_v1' });
 
 export const CollegeCourse = registerModel<CollegeCourseDoc, Model<CollegeCourseDoc>>(
     'CollegeCourse',

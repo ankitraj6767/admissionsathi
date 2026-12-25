@@ -14,6 +14,8 @@ import { HOMEPAGE_SECTION_KEYS, type HomepageSectionKey } from '@/config/constan
 import { safeSectionConfig } from '@/schemas/homepage.schema';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { logger } from '@/lib/logger';
+import { safeCmsDestination } from '@/lib/url';
+import { ConflictError } from '@/lib/action-helpers';
 
 export interface ResolvedSection<TConfig = Record<string, unknown>> {
     key: HomepageSectionKey;
@@ -47,7 +49,7 @@ function resolve(
         subheading: row?.subheading ?? draft?.subheading,
         description: row?.description ?? draft?.description,
         ctaLabel: row?.ctaLabel ?? draft?.ctaLabel,
-        ctaUrl: row?.ctaUrl ?? draft?.ctaUrl,
+        ctaUrl: safeCmsDestination(row?.ctaUrl ?? draft?.ctaUrl) ?? undefined,
         config: safeSectionConfig(
             key as keyof typeof import('@/schemas/homepage.schema').HOMEPAGE_CONFIG_SCHEMAS,
             rawConfig,
@@ -75,7 +77,7 @@ const loadSections = cached(
         }
         return toPlain(map);
     },
-    ['homepage-sections'],
+    ['homepage-sections-v2-safe-links'],
     { tags: [CACHE_TAGS.homepage], revalidate: CACHE_TTL.medium },
 );
 
@@ -163,7 +165,11 @@ export async function saveHomepageSection(
     if (input.subheading !== undefined) values.subheading = input.subheading;
     if (input.description !== undefined) values.description = input.description;
     if (input.ctaLabel !== undefined) values.ctaLabel = input.ctaLabel;
-    if (input.ctaUrl !== undefined) values.ctaUrl = input.ctaUrl;
+    if (input.ctaUrl !== undefined) {
+        const destination = input.ctaUrl.trim() ? safeCmsDestination(input.ctaUrl) : '';
+        if (destination === null) throw new ConflictError('Enter a safe internal path or HTTP(S) CTA destination.');
+        values.ctaUrl = destination;
+    }
 
     if (input.config) {
         if (input.saveAsDraft) {

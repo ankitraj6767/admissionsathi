@@ -219,6 +219,8 @@ counsellingBookingSchema.plugin(auditPlugin);
 counsellingBookingSchema.index({ status: 1, scheduledAt: 1 });
 counsellingBookingSchema.index({ counsellor: 1, scheduledAt: 1 });
 counsellingBookingSchema.index({ phone: 1, createdAt: -1 });
+counsellingBookingSchema.index({ counsellor: 1, status: 1, scheduledAt: 1 }, { name: 'counsellor_reservation_window_v1' });
+counsellingBookingSchema.index({ user: 1, scheduledAt: -1 }, { name: 'student_booking_history_v1' });
 counsellingBookingSchema.index(
     { idempotencyKey: 1 },
     { unique: true, sparse: true, name: 'booking_idempotency' },

@@ -129,14 +129,10 @@ describe('toEmbedUrl', () => {
         expect(toEmbedUrl(toEmbedUrl(embed))).toBe(embed);
     });
 
-    /**
-     * Legacy `College.videoUrl` values were stored as raw provider embed URLs, so
-     * an unrecognised-but-https URL passes through rather than breaking on save.
-     */
-    it('passes an unrecognised https URL through unchanged', () => {
-        expect(toEmbedUrl('https://example.org/embed/custom-player')).toBe(
-            'https://example.org/embed/custom-player',
-        );
+    it('rejects an arbitrary HTTPS URL rather than treating it as a trusted embed', () => {
+        expect(toEmbedUrl('https://example.org/embed/custom-player')).toBeNull();
+        expect(toEmbedUrl('https://youtube.com.evil.test/embed/dQw4w9WgXcQ')).toBeNull();
+        expect(toEmbedUrl('https://user:pass@youtube.com/watch?v=dQw4w9WgXcQ')).toBeNull();
     });
 
     it('refuses a non-https unrecognised URL', () => {

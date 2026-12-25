@@ -80,8 +80,8 @@ describe('listApprovedReviews', () => {
         const [review] = (await listApprovedReviews()).items;
 
         expect(review).toBeDefined();
-        expect(review?.email).toBeUndefined();
-        expect(review?.ipHash).toBeUndefined();
+        expect(review).not.toHaveProperty('email');
+        expect(review).not.toHaveProperty('ipHash');
     });
 
     it('excludes soft-deleted reviews', async () => {

@@ -18,6 +18,10 @@ export const OFFICIAL_FEE_DOMAINS: Readonly<Record<string, readonly string[]>> =
     'IR-E-U-0456': ['iitm.ac.in'], 'IR-E-I-1074': ['iitd.ac.in'], 'IR-E-U-0306': ['iitb.ac.in'], 'IR-E-I-1075': ['iitk.ac.in'],
     'IR-M-S-8890': ['iima.ac.in'], 'IR-M-S-8903': ['iimb.ac.in'], 'IR-M-S-8909': ['iimk.ac.in'], 'IR-M-S-8959': ['iiml.ac.in'],
     'IR-D-N-15': ['aiims.edu', 'aiimsexams.ac.in'], 'IR-D-C-45654': ['cmch-vellore.edu', 'cmcvellore.ac.in'],
+    'IR-L-N-18': ['nalsar.ac.in'], 'IR-A-U-0127': ['cept.ac.in'],
+    'IR-E-U-0467': ['nitt.edu'], 'IR-M-S-8918': ['iimidr.ac.in'], 'IR-M-U-1006': ['iimbg.ac.in'],
+    'IR-P-U-0380': ['niper.ac.in', 'niper.gov.in'], 'IR-P-N-14': ['niperahm.ac.in', 'niper.gov.in'],
+    'IR-G-C-45375': ['niftem-t.ac.in'],
     'IR-L-U-0238': ['nls.ac.in'], 'IR-L-U-0111': ['nludelhi.ac.in', 'nationallawuniversitydelhi.in'],
 };
 export function isOfficialFeeEvidenceUrl(value: string, sourceId: string): boolean {

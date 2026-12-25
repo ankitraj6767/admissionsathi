@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parsePublicOrigin, isLoginRedirect, smokePublicRoutes } from './smoke-public-routes.mjs';
+
+test('accepts only explicit HTTPS origin without embedded credentials or path', () => {
+    assert.equal(parsePublicOrigin('https://example.invalid/'),'https://example.invalid');
+    for(const bad of ['http://example.invalid','https://user:pass@example.invalid','https://example.invalid/path','https://example.invalid/?q=x','https://example.invalid:444']) assert.throws(()=>parsePublicOrigin(bad));
+});
+test('protected redirect must remain on same origin and expected login page', () => {
+    assert.equal(isLoginRedirect('https://example.invalid','/login?callbackUrl=%2Fdashboard'),true);
+    assert.equal(isLoginRedirect('https://example.invalid','https://other.invalid/login'),false);
+    assert.equal(isLoginRedirect('https://example.invalid','/dashboard'),false);
+});
+test('checks public HTML markers and never reads response data for protected routes', async () => {
+    let secretBodyRead=false;
+    const requests=[];
+    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification';
+    const results=await smokePublicRoutes('https://example.invalid',async (url,options)=>{
+        requests.push({path:url.pathname,options});
+        if(['/dashboard','/admin'].includes(url.pathname))return {
+            status:307,headers:new Headers({location:'/login'}),
+            body:{cancel:async()=>{}},text:async()=>{secretBodyRead=true;return 'not expected';}
+        };
+        return new Response(allMarkers,{status:200,headers:{'content-type':'text/html'}});
+    });
+    assert.ok(results.length>=16);
+    assert.ok(results.every(x=>x.passed));
+    assert.equal(secretBodyRead,false);
+    assert.ok(requests.every(r=>r.options.redirect==='manual'));
+    assert.ok(requests.every(r=>!r.options.headers.Authorization));
+});
+test('reports canonical demonstrative marker and redirects as failures', async () => {
+    const results=await smokePublicRoutes('https://example.invalid',async url=>url.pathname==='/'?
+        new Response('Admission Sathi Demonstration data — figures shown are illustrative samples for development',{headers:{'content-type':'text/html'}}):
+        new Response('',{status:503}));
+    assert.equal(results.every(x=>!x.passed),true);
+});

@@ -80,7 +80,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                 </div>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                     <FilterSelect id="josaa-institute" label="Institute" value={filters.institute}
-                        options={[{ value: 'all', label: 'All 4 IITs' }, ...options.institutes]} onChange={value => set('institute', value)} />
+                        options={[{ value: 'all', label: 'All '+options.institutes.length+' IITs' }, ...options.institutes]} onChange={value => set('institute', value)} />
                     <FilterSelect id="josaa-programme" label="Academic programme" value={filters.programme}
                         options={[{ value: 'all', label: 'All programmes in this cohort' }, ...options.programmes]} onChange={value => set('programme', value)} />
                     <FilterSelect id="josaa-seat-type" label="Seat type / category" value={filters.seatType}
@@ -115,7 +115,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                     <div className="p-8 text-center">
                         <p className="font-bold text-ink">No reported rows match these filters.</p>
                         <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-ink-soft">
-                            This is a limited 4-IIT cohort. Absence here is not evidence that a seat or category was unavailable.
+                            This is a limited {options.institutes.length}-IIT cohort. Absence here is not evidence that a seat or category was unavailable.
                         </p>
                     </div>
                 ) : (
@@ -135,7 +135,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                                     {matching.map(row => (
                                         <tr key={row.sourceId + '|' + row.reportedAcademicProgramName} className="align-top hover:bg-muted/30">
                                             <th scope="row" className="px-5 py-3.5 text-sm font-bold text-ink">
-                                                {row.institutionName.replace('Indian Institute of Technology ', 'IIT ')}
+                                                {(row.reportedInstituteName ?? row.institutionName).replace('Indian Institute of Technology ', 'IIT ')}
                                                 <span className="mt-0.5 block text-[11px] font-normal text-ink-soft">{row.city}, {row.state}</span>
                                             </th>
                                             <td className="px-4 py-3.5"><ProgrammeLabel row={row} /></td>
@@ -149,7 +149,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                         <ul className="grid gap-3 p-3 md:hidden" aria-label="Matching historical records">
                             {matching.map(row => (
                                 <li key={row.sourceId + '|' + row.reportedAcademicProgramName} className="rounded-xl border border-line bg-white p-3.5">
-                                    <p className="text-xs font-extrabold uppercase tracking-wide text-navy-700">{row.institutionName.replace('Indian Institute of Technology ', 'IIT ')}</p>
+                                    <p className="text-xs font-extrabold uppercase tracking-wide text-navy-700">{(row.reportedInstituteName ?? row.institutionName).replace('Indian Institute of Technology ', 'IIT ')}</p>
                                     <div className="mt-1 text-sm"><ProgrammeLabel row={row} /></div>
                                     <p className="mt-1 text-xs text-ink-soft">{row.city}, {row.state}</p>
                                     <dl className="mt-3 grid grid-cols-2 gap-3 rounded-lg bg-muted/60 p-3">

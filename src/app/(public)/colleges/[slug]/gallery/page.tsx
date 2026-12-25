@@ -1,76 +1,39 @@
 import { notFound } from 'next/navigation';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
-import { GalleryView, type GalleryTile } from '@/components/colleges/gallery-view';
+import { SafeLink } from '@/components/shared/safe-link';
+import { GalleryView } from '@/components/colleges/gallery-view';
 import { getCollegeDetail } from '@/services/college.service';
-import { toEmbedUrl } from '@/lib/media/video';
+import { collegeGalleryMedia } from '@/lib/media/college-gallery-source';
+import { safeWebUrl } from '@/lib/url';
 
-export default async function CollegeGalleryPage({
-    params,
-}: {
-    params: Promise<{ slug: string }>;
-}) {
+export default async function CollegeGalleryPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
     const { college } = detail;
-
-    /**
-     * Rows written before videos were supported have no `kind`, so it is defaulted
-     * here as well as in the schema — a college whose gallery predates this feature
-     * still renders as photos rather than disappearing.
-     */
-    const ordered: GalleryTile[] = (college.gallery ?? [])
-        .map((item, index) => ({
-            kind: item.kind === 'video' ? ('video' as const) : ('image' as const),
-            url: item.url,
-            alt: item.alt,
-            caption: item.caption,
-            width: item.width,
-            height: item.height,
-            blurDataUrl: item.blurDataUrl,
-            embedUrl: item.embedUrl,
-            thumbnailUrl: item.thumbnailUrl,
-            videoProvider: item.videoProvider,
-            // Legacy rows have no `displayOrder`; fall back to array position so
-            // their original order is preserved rather than collapsing to 0.
-            sortKey: item.displayOrder ?? index,
-        }))
-        .filter((item) => Boolean(item.url))
-        .sort((a, b) => a.sortKey - b.sortKey)
-        .map(({ sortKey: _sortKey, ...tile }) => tile);
-
-    const tourEmbedUrl = toEmbedUrl(college.videoUrl);
-    const photoCount = ordered.filter((item) => item.kind === 'image').length;
-    const videoCount = ordered.length - photoCount;
-
+    const { items, withheld } = collegeGalleryMedia(college);
+    const photoCount = items.filter((item) => item.kind === 'image').length;
+    const videoCount = items.length - photoCount;
     const summary = [
-        photoCount > 0 ? `${photoCount} photo${photoCount === 1 ? '' : 's'}` : null,
-        videoCount > 0 ? `${videoCount} video${videoCount === 1 ? '' : 's'}` : null,
-    ]
-        .filter(Boolean)
-        .join(' • ');
+        photoCount ? `${photoCount} photo${photoCount === 1 ? '' : 's'}` : null,
+        videoCount ? `${videoCount} video${videoCount === 1 ? '' : 's'}` : null,
+    ].filter(Boolean).join(' • ');
+    const website = safeWebUrl(college.contact?.website);
 
     return (
-        <div className="space-y-4">
-            <SectionCard
-                title="Campus gallery"
-                icon="Palette"
-                description={summary || undefined}
-            >
-                {ordered.length === 0 && !tourEmbedUrl ? (
-                    <EmptyState
-                        icon="Palette"
-                        title="No campus photos or videos yet"
-                        description="Photos and video tours are added by the content team from the admin media library."
-                    />
-                ) : (
-                    <GalleryView
-                        items={ordered}
-                        collegeName={college.name}
-                        tourEmbedUrl={tourEmbedUrl}
-                    />
-                )}
+        <div className="min-w-0 space-y-4">
+            <SectionCard title="Gallery" icon="Palette" description={summary || undefined}>
+                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50 p-3 text-sm leading-relaxed text-navy-800">
+                    Media is supplied for this listing. It is not independent proof of the campus, facilities or capture date.
+                    {website ? <> Check the <SafeLink href={website} className="font-bold underline">institution website</SafeLink> for current campus information.</> : ' Confirm current campus information directly with the institution.'}
+                </p>
+                {withheld > 0 && <p className="mb-3 text-xs text-ink-soft">Some older or unsupported media is withheld rather than presented as a campus photograph.</p>}
+                {items.length === 0 ? (
+                    <EmptyState icon="Palette" title="No published campus media available"
+                        description="We do not have suitable gallery photos or videos to display for this listing."
+                        action={website ? <SafeLink href={website} className="inline-flex min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Visit institution website</SafeLink> : undefined} />
+                ) : <GalleryView items={items} collegeName={college.name} />}
             </SectionCard>
         </div>
     );

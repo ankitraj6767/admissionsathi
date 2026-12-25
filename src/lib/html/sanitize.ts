@@ -1,5 +1,6 @@
 import 'server-only';
 import sanitizeHtml from 'sanitize-html';
+import { safeRichTextHref } from '@/lib/url';
 import {
     ALLOWED_ATTRIBUTES,
     ALLOWED_SCHEMES,
@@ -46,7 +47,12 @@ const DISCARDED_TAGS = [
  * keep their default behaviour so in-app navigation is not forced into a new tab.
  */
 function transformAnchor(tagName: string, attribs: Record<string, string>) {
-    const href = attribs.href ?? '';
+    const href = safeRichTextHref(attribs.href);
+    if (!href) {
+        const { href: _href, target: _target, rel: _rel, ...rest } = attribs;
+        return { tagName, attribs: rest };
+    }
+    attribs = { ...attribs, href };
     const isExternal = /^https?:\/\//i.test(href);
 
     if (!isExternal) {
@@ -64,6 +70,15 @@ function transformAnchor(tagName: string, attribs: Record<string, string>) {
  * `div`/`span` are unwrapped for web content but kept for email, where they are
  * the only available layout primitives.
  */
+function transformHeading(tagName: string, attribs: Record<string, string>) {
+    // Preserve editorial table-of-contents anchors, but not arbitrary attributes
+    // or special DOM-clobbering names.
+    const { id, ...rest } = attribs;
+    const safeId = typeof id === 'string' && /^[a-z][a-z0-9-]{0,99}$/i.test(id)
+        && !/^(?:constructor|prototype|__proto__|location|document|window|name|forms|images|attributes|children)$/i.test(id);
+    return { tagName, attribs: safeId ? { ...rest, id } : rest };
+}
+
 function replacementsFor(policy: HtmlPolicy): Record<string, string> {
     const entries = Object.entries(TAG_REPLACEMENTS).filter(
         ([from, replacement]) =>
@@ -118,6 +133,10 @@ function optionsFor(policy: HtmlPolicy): sanitizeHtml.IOptions {
             // than deleting the words inside it.
             ...replacementsFor(policy),
             a: transformAnchor,
+            h2: transformHeading, h3: transformHeading, h4: transformHeading,
+            h1: (_, attribs) => transformHeading('h2', attribs),
+            h5: (_, attribs) => transformHeading('h4', attribs),
+            h6: (_, attribs) => transformHeading('h4', attribs),
         },
     };
 }
@@ -126,6 +145,48 @@ const OPTIONS_BY_POLICY: Record<HtmlPolicy, sanitizeHtml.IOptions> = {
     web: optionsFor('web'),
     email: optionsFor('email'),
 };
+
+/**
+ * Public display of older editor-authored image-only content. The web write
+ * policy stays unchanged: arbitrary images, event attributes and embeds are
+ * not accepted. Bundled brand assets and canonical local/public image-host
+ * uploads are the only allowed image sources here.
+ */
+function safeDisplayImage(value: string | undefined): string | null {
+    if (!value || value.length > 2000 || Array.from(value).some(char => char === '\\' || char.charCodeAt(0) <= 32)) return null;
+    if (/^\/(?:brand|uploads)\/[a-z0-9_./-]+\.(?:png|jpe?g|webp|avif|gif|svg)$/i.test(value)
+        && !value.includes('..') && !value.includes('//')
+        && (!/\.svg$/i.test(value) || value.startsWith('/brand/'))) return value;
+    try {
+        const url = new URL(value);
+        return url.protocol === 'https:' && !url.username && !url.password && !url.port
+            && url.hostname === 'res.cloudinary.com'
+            && /^\/[a-z0-9_-]+\/image\/upload\//i.test(url.pathname)
+            && /\.(?:png|jpe?g|webp|avif|gif)$/i.test(url.pathname) ? url.href : null;
+    } catch { return null; }
+}
+const webDisplayOptions: sanitizeHtml.IOptions = {
+    ...OPTIONS_BY_POLICY.web,
+    allowedTags: [...ALLOWED_TAGS, 'img'],
+    allowedAttributes: { ...OPTIONS_BY_POLICY.web.allowedAttributes,
+        img: ['src', 'alt', 'width', 'height', 'loading', 'decoding', 'referrerpolicy'] },
+    transformTags: {
+        ...OPTIONS_BY_POLICY.web.transformTags,
+        img: (_, attrs) => {
+            const src = safeDisplayImage(attrs.src);
+            if (!src) return { tagName: 'span', attribs: {} };
+            const dimension = (value: string | undefined) => value && /^\d{1,4}$/.test(value) && Number(value) > 0 && Number(value) <= 4096 ? value : undefined;
+            const width = dimension(attrs.width), height = dimension(attrs.height);
+            return { tagName: 'img', attribs: { src, alt: (attrs.alt ?? '').slice(0, 500), loading: 'lazy',
+                decoding: 'async', referrerpolicy: 'no-referrer', ...(width ? { width } : {}), ...(height ? { height } : {}) } };
+        },
+    },
+};
+export function sanitizeDisplayHtml(value: unknown): string | undefined {
+    if (typeof value !== 'string' || !value.trim()) return undefined;
+    const cleaned = sanitizeHtml(value, webDisplayOptions).trim();
+    return !isBlankHtml(cleaned) || /<img\b/i.test(cleaned) ? cleaned : undefined;
+}
 
 /**
  * Sanitises one rich-text value.

@@ -17,11 +17,61 @@ export const LINK_SCHEMES = ['http', 'https', 'mailto', 'tel'] as const;
 export const WEB_SCHEMES = ['http', 'https'] as const;
 
 /**
- * Strips characters browsers ignore when resolving a scheme.
+ * Rejects characters browsers ignore or reinterpret when resolving a scheme.
  * `java\tscript:` and `java\0script:` are both read as `javascript:`.
  */
 function normalise(value: string): string {
-    return value.replace(/[\u0000-\u001F\u007F-\u009F]/g, '').trim();
+    // Reject rather than reinterpret controls or backslash separators. WHATWG
+    // treats backslashes in HTTP and relative addresses as slash separators.
+    return /[\u0000-\u001F\u007F-\u009F\\]/.test(value) ? '' : value.trim();
+}
+
+const LINK_BASE = 'https://cms-relative.invalid';
+
+/** Root-relative redirect paths only, including safe query/fragment suffixes. */
+export function safeInternalPath(value: unknown): string | null {
+    if (typeof value !== 'string') return null;
+    const cleaned = normalise(value);
+    if (!cleaned.startsWith('/') || cleaned.startsWith('//')) return null;
+    // Repeated encoding should not introduce a path separator at the beginning,
+    // a backslash or a control character when a framework decodes URL segments.
+    let path = cleaned.split(/[?#]/, 1)[0];
+    for (let depth = 0; depth < 3; depth++) {
+        if (path.startsWith('//') || /[\u0000-\u001F\u007F-\u009F\\]/.test(path)) return null;
+        let next: string;
+        try { next = decodeURIComponent(path); } catch { return null; }
+        if (next === path) break;
+        path = next;
+    }
+    if (path.startsWith('//') || /[\u0000-\u001F\u007F-\u009F\\]/.test(path) || /%(?:25|2f|5c|0[0-9a-f]|1[0-9a-f])/i.test(path)) return null;
+    try {
+        const parsed = new URL(cleaned, LINK_BASE);
+        const decoded = new URL(path, LINK_BASE);
+        return parsed.origin === LINK_BASE && decoded.origin === LINK_BASE
+            && !parsed.pathname.startsWith('//') && !decoded.pathname.startsWith('//') ? cleaned : null;
+    } catch { return null; }
+}
+
+function safeExplicitWebUrl(value: string): string | null {
+    if (!/^https?:\/\//i.test(value) || /^https?:\/\/\//i.test(value)) return null;
+    try {
+        const parsed = new URL(value);
+        return parsed.hostname && !parsed.username && !parsed.password ? value : null;
+    } catch { return null; }
+}
+
+/** Rich-text links also support ordinary document-relative paths without guessing a domain. */
+export function safeRichTextHref(value: unknown): string | null {
+    if (typeof value !== 'string') return null;
+    const cleaned = normalise(value);
+    if (!cleaned) return null;
+    if (cleaned.startsWith('/')) return safeInternalPath(cleaned);
+    if (/^[#?]/.test(cleaned)) return cleaned;
+    const scheme = schemeOf(cleaned);
+    if (scheme === 'http' || scheme === 'https') return safeExplicitWebUrl(cleaned);
+    if (scheme === 'mailto' || scheme === 'tel') return cleaned;
+    if (scheme) return null;
+    try { return new URL(cleaned, LINK_BASE).origin === LINK_BASE ? cleaned : null; } catch { return null; }
 }
 
 function schemeOf(value: string): string | undefined {
@@ -36,7 +86,7 @@ function schemeOf(value: string): string | undefined {
  * silently emitting a link to somewhere unintended.
  */
 export function safeHref(value?: string | null): string | null {
-    if (!value) return null;
+    if (typeof value !== 'string' || !value) return null;
 
     const cleaned = normalise(value);
     if (!cleaned) return null;
@@ -45,7 +95,8 @@ export function safeHref(value?: string | null): string | null {
     if (cleaned.startsWith('//')) return null;
 
     // Relative and anchor links are in-app and carry no scheme.
-    if (/^[/#?]/.test(cleaned)) return cleaned;
+    if (cleaned.startsWith('/')) return safeInternalPath(cleaned);
+    if (/^[#?]/.test(cleaned)) return cleaned;
 
     const scheme = schemeOf(cleaned);
 
@@ -55,10 +106,11 @@ export function safeHref(value?: string | null): string | null {
          * field. Treated as https rather than rejected, because rejecting it would
          * mean the value is stored and then silently never linked.
          */
-        return /^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(cleaned) ? `https://${cleaned}` : null;
+        return /^[a-z0-9-]+(\.[a-z0-9-]+)+(?=[/?#:]|$)/i.test(cleaned) ? safeExplicitWebUrl(`https://${cleaned}`) : null;
     }
 
-    return (LINK_SCHEMES as readonly string[]).includes(scheme) ? cleaned : null;
+    if (scheme === 'http' || scheme === 'https') return safeExplicitWebUrl(cleaned);
+    return scheme === 'mailto' || scheme === 'tel' ? cleaned : null;
 }
 
 /**
@@ -91,4 +143,11 @@ export function displayHost(value?: string | null): string {
     } catch {
         return href;
     }
+}
+
+/** CMS navigation and CTA destinations cannot launch arbitrary native schemes. */
+export function safeCmsDestination(value: unknown): string | null {
+    if (typeof value !== 'string') return null;
+    const href = safeHref(value);
+    return href && (/^[\/#?]/.test(href) || /^https?:\/\//i.test(href)) ? href : null;
 }

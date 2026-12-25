@@ -3,7 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { invalidateTag } from '@/lib/revalidate';
 import { moderateReviewSchema, reviewFormSchema } from '@/schemas/review.schema';
-import { markReviewHelpful, moderateReview, submitReview } from '@/services/review.service';
+import { moderateReview, submitReview } from '@/services/review.service';
+import { reviewRateIdentity } from '@/lib/review-guard-key';
 import { getCurrentActor, requirePermission } from '@/lib/auth/session';
 import { RATE_LIMITS, clientFingerprint, rateLimit } from '@/lib/rate-limit';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
@@ -17,12 +18,18 @@ export async function submitReviewAction(input: unknown): Promise<ActionResult<{
         const data = reviewFormSchema.parse(input);
         if (data.website) return succeed({ id: 'ignored' }, 'Thanks! Your review is under moderation.');
 
-        const limited = await rateLimit({ ...RATE_LIMITS.reviewCreate, identifier: data.email });
+        const deviceLimit = await rateLimit({ key: 'review:create:device', limit: 12, windowSeconds: 3600 });
+        if (!deviceLimit.success) return fail('Too many review requests. Try again later.', 'RATE_LIMITED');
+        const limited = await rateLimit({ ...RATE_LIMITS.reviewCreate, identifier: reviewRateIdentity('email', data.email) });
         if (!limited.success) {
             return fail('You have submitted several reviews recently. Try again later.', 'RATE_LIMITED');
         }
 
         const actor = await getCurrentActor();
+        if (actor) {
+            const accountLimit = await rateLimit({ key: 'review:create:account', limit: 6, windowSeconds: 3600, identifier: reviewRateIdentity('account', actor.id) });
+            if (!accountLimit.success) return fail('Too many review requests. Try again later.', 'RATE_LIMITED');
+        }
         const { ipHash } = await clientFingerprint();
 
         const outcome = await submitReview({ ...data, userId: actor?.id, ipHash });
@@ -44,7 +51,7 @@ export async function submitReviewAction(input: unknown): Promise<ActionResult<{
         revalidatePath(`/colleges/${outcome.collegeSlug}/reviews`);
         return succeed(
             { id: outcome.id },
-            'Thanks! Your review has been submitted and will appear after moderation.',
+            'Review received for moderation. Publication is not guaranteed.',
         );
     });
 }
@@ -69,16 +76,10 @@ export async function moderateReviewAction(input: unknown): Promise<ActionResult
         });
 
         invalidateTag(CACHE_TAGS.reviews);
+        invalidateTag(CACHE_TAGS.colleges);
         revalidatePath(`/colleges/${review.collegeSlug}/reviews`);
         revalidatePath('/admin/reviews');
 
         return succeed({ id: review.id }, 'Review updated.');
-    });
-}
-
-export async function markReviewHelpfulAction(id: string): Promise<ActionResult<{ id: string }>> {
-    return runAction({ action: 'review.helpful' }, async () => {
-        await markReviewHelpful(id);
-        return succeed({ id }, 'Thanks for the feedback.');
     });
 }

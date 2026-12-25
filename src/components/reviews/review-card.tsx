@@ -1,9 +1,9 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { BadgeCheck, GraduationCap, ThumbsUp } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { REVIEW_SUB_RATINGS } from '@/services/review.service';
 import { formatDate, truncate } from '@/lib/utils';
-import type { ReviewDoc } from '@/db/models/content.model';
+import { validPublicReviewRating, type PublicReview } from '@/lib/review-privacy';
 
 /** Length at which the review body is trimmed on the hub (full text lives on the college page). */
 const EXCERPT_LENGTH = 420;
@@ -13,9 +13,8 @@ const EXCERPT_LENGTH = 420;
  * Takes an already-projected plain object (no `email`/`ipHash`), so this component
  * cannot leak reviewer PII even if a caller passes a wider document.
  */
-export function ReviewCard({ review }: { review: ReviewDoc }) {
+export function ReviewCard({ review }: { review: PublicReview }) {
     const excerpt = truncate(review.reviewText, EXCERPT_LENGTH);
-    const verified = review.verificationStatus !== 'unverified';
 
     return (
         <article className="rounded-panel border border-line bg-white p-4 shadow-card transition-shadow hover:shadow-raised">
@@ -56,7 +55,8 @@ export function ReviewCard({ review }: { review: ReviewDoc }) {
 
             <dl className="mt-3 grid gap-1.5 rounded-[10px] border border-line bg-muted/50 p-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {REVIEW_SUB_RATINGS.map((field) => {
-                    const value = review.ratings[field.key as keyof typeof review.ratings] ?? 0;
+                    const value = review.ratings[field.key];
+                    const recorded = validPublicReviewRating(value);
                     return (
                         <div key={field.key} className="flex items-center justify-between gap-2">
                             <dt className="truncate text-[11px] text-ink-soft">{field.label}</dt>
@@ -64,10 +64,10 @@ export function ReviewCard({ review }: { review: ReviewDoc }) {
                                 <span className="h-1.5 w-14 overflow-hidden rounded-full bg-line">
                                     <span
                                         className="block h-full rounded-full bg-navy-600"
-                                        style={{ width: `${(value / 5) * 100}%` }}
+                                        style={{ width: recorded ? `${(value / 5) * 100}%` : '0%' }}
                                     />
                                 </span>
-                                <span className="w-6 text-[11px] font-bold text-ink">{value.toFixed(1)}</span>
+                                <span className="w-6 text-[11px] font-bold text-ink">{recorded ? value.toFixed(1) : '—'}</span>
                             </dd>
                         </div>
                     );
@@ -76,26 +76,17 @@ export function ReviewCard({ review }: { review: ReviewDoc }) {
 
             <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-ink-soft">
                 <span className="font-semibold text-ink">
-                    {review.isAnonymous ? 'Anonymous' : review.authorName}
+                    {review.isAnonymous ? 'Anonymous reviewer' : review.authorName}
                 </span>
-                {verified ? (
-                    <span className="inline-flex items-center gap-1 rounded-pill bg-green-50 px-1.5 py-0.5 font-bold text-green">
-                        <BadgeCheck className="h-3 w-3" aria-hidden />
-                        Verified
-                    </span>
-                ) : null}
-                {review.courseName ? (
+                <span className="rounded-pill bg-muted px-1.5 py-0.5">Moderated submission</span>
+                {!review.isAnonymous && review.courseName ? (
                     <span className="inline-flex items-center gap-1">
                         <GraduationCap className="h-3 w-3" aria-hidden />
                         {review.courseName}
                     </span>
                 ) : null}
-                {review.passingYear ? <span>• Batch of {review.passingYear}</span> : null}
+                {!review.isAnonymous && review.passingYear ? <span>• Batch of {review.passingYear}</span> : null}
                 <span>• {formatDate(review.createdAt)}</span>
-                <span className="inline-flex items-center gap-1">
-                    <ThumbsUp className="h-3 w-3" aria-hidden />
-                    {review.helpfulCount ?? 0} found this helpful
-                </span>
             </div>
         </article>
     );

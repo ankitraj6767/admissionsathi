@@ -1,28 +1,21 @@
 'use client';
 
+import { useEffect, useId, useRef, useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { CalendarCheck, MessageCircle, Phone } from 'lucide-react';
+import { CalendarCheck, ChevronDown, ChevronUp, MessageCircle, Phone } from 'lucide-react';
 import { track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { publicDestination, publicPhone } from '@/lib/public-settings';
+import { cn } from '@/lib/utils';
 
-/**
- * Sticky bottom counselling CTA.
- * Always stays at the bottom of the homepage while its matching body offset
- * keeps the footer reachable above it.
- */
+function safeAction(value?: string): string {
+    return value && !/[\\\u0000-\u001f\u007f]/.test(value) ? publicDestination(value) : '';
+}
+
+/** Homepage-only support shortcut. Visitors can compact it while exploring,
+ * and the measured offset keeps footer links and keyboard focus unobscured. */
 export function StickyCta({
-    heading,
-    description,
-    ctaLabel,
-    ctaUrl,
-    phone,
-    whatsappUrl,
-    showCall,
-    showWhatsapp,
-    callLabel,
-    whatsappLabel,
-    whatsappSubLabel,
+    heading, description, ctaLabel, ctaUrl, phone, whatsappUrl, showCall, showWhatsapp, callLabel, whatsappLabel, whatsappSubLabel,
 }: {
     heading: string;
     description?: string;
@@ -37,69 +30,73 @@ export function StickyCta({
     whatsappSubLabel: string;
 }) {
     const contactPhone = publicPhone(phone);
-    const contactWhatsapp = publicDestination(whatsappUrl);
+    const contactWhatsapp = safeAction(whatsappUrl);
+    const configuredCta = safeAction(ctaUrl);
+    const [expanded, setExpanded] = useState(true);
+    const controlsId = useId();
+    const regionRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const region = regionRef.current;
+        if (!region) return;
+        const root = document.documentElement;
+        const previous = root.style.getPropertyValue('--home-sticky-cta-height');
+        const resize = () => {
+            root.style.setProperty('--home-sticky-cta-height', `${Math.ceil(region.getBoundingClientRect().height)}px`);
+        };
+        resize();
+        const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+        observer?.observe(region);
+        window.addEventListener('resize', resize);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener('resize', resize);
+            if (previous) root.style.setProperty('--home-sticky-cta-height', previous);
+            else root.style.removeProperty('--home-sticky-cta-height');
+        };
+    }, [expanded]);
+
     return (
-        <div
-            className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/40 bg-navy-800/98 pb-[env(safe-area-inset-bottom)] backdrop-blur"
-            role="region"
-            aria-label="Counselling call to action"
-            data-home-sticky-cta
+        <div ref={regionRef}
+            className={cn('fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]',
+                expanded ? 'border-t border-navy-900/40 bg-navy-800/98 backdrop-blur' : 'pointer-events-none')}
+            role="region" aria-label="Counselling call to action" data-home-sticky-cta data-expanded={expanded}
         >
-            <div className="shell flex items-center justify-between gap-3 py-2.5">
-                <div className="hidden min-w-0 md:block">
-                    <p className="truncate text-[13px] font-extrabold text-white">{heading}</p>
-                    {description ? (
-                        <p className="truncate text-[11px] text-white/70">{description}</p>
-                    ) : null}
-                </div>
-
-                <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end">
+            <div className={cn('shell flex min-w-0 items-center gap-2', expanded ? 'py-2 sm:gap-3' : 'justify-end py-1')}>
+                {expanded && (
+                    <div className="hidden min-w-0 flex-1 md:block">
+                        <p className="line-clamp-2 break-words text-sm font-extrabold text-white">{heading}</p>
+                        {description ? <p className="line-clamp-2 break-words text-xs text-white/80">{description}</p> : null}
+                    </div>
+                )}
+                <div id={controlsId} hidden={!expanded} className={cn('min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:gap-2 md:flex-none', expanded ? 'flex' : 'hidden')}>
                     {showCall && contactPhone ? (
-                        <a
-                            href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}
-                            aria-label={callLabel + ': ' + contactPhone}
+                        <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`} aria-label={callLabel + ': ' + contactPhone}
                             onClick={() => track({ name: ANALYTICS_EVENTS.phoneClick, properties: { placement: 'sticky_cta' } })}
-                            className="flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-white"
-                        >
-                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/12">
-                                <Phone className="h-3.5 w-3.5" aria-hidden />
-                            </span>
-                            <span className="hidden leading-tight sm:block">
-                                <span className="block text-[9.5px] text-white/60">{callLabel}</span>
-                                <span className="block text-[11.5px] font-bold">{contactPhone}</span>
-                            </span>
+                            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white/10 px-2 text-white focus-visible:outline-2 focus-visible:outline-white">
+                            <Phone className="h-4 w-4 shrink-0" aria-hidden />
+                            <span className="hidden max-w-[8rem] break-words text-xs leading-tight lg:block">{callLabel}<span className="block font-bold">{contactPhone}</span></span>
                         </a>
                     ) : null}
-
                     {showWhatsapp && contactWhatsapp ? (
-                        <a
-                            href={contactWhatsapp}
-                            aria-label={whatsappLabel + ': ' + whatsappSubLabel}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() =>
-                                track({ name: ANALYTICS_EVENTS.whatsappClick, properties: { placement: 'sticky_cta' } })
-                            }
-                            className="flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-white"
-                        >
-                            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-green/25">
-                                <MessageCircle className="h-3.5 w-3.5 text-green" aria-hidden />
-                            </span>
-                            <span className="hidden leading-tight sm:block">
-                                <span className="block text-[9.5px] text-white/60">{whatsappLabel}</span>
-                                <span className="block text-[11.5px] font-bold">{whatsappSubLabel}</span>
-                            </span>
+                        <a href={contactWhatsapp} aria-label={whatsappLabel + ': ' + whatsappSubLabel} target="_blank" rel="noopener noreferrer"
+                            onClick={() => track({ name: ANALYTICS_EVENTS.whatsappClick, properties: { placement: 'sticky_cta' } })}
+                            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white/10 px-2 text-white focus-visible:outline-2 focus-visible:outline-white">
+                            <MessageCircle className="h-4 w-4 shrink-0 text-green" aria-hidden />
+                            <span className="hidden max-w-[8rem] break-words text-xs leading-tight lg:block">{whatsappLabel}<span className="block font-bold">{whatsappSubLabel}</span></span>
                         </a>
                     ) : null}
-
-                    <Link
-                        href={ctaUrl}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[10px] bg-orange-700 px-4 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(255,107,23,0.9)] transition-colors hover:bg-orange-600 md:flex-none"
-                    >
-                        {ctaLabel}
-                        <CalendarCheck className="h-4 w-4" aria-hidden />
+                    <Link href={configuredCta || '/book-counselling'}
+                        className="inline-flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-orange-700 px-2.5 py-2 text-center text-xs font-bold leading-tight text-white shadow-sm transition-colors hover:bg-orange-600 focus-visible:outline-2 focus-visible:outline-white sm:px-4 sm:text-sm md:max-w-[19rem]">
+                        <span className="min-w-0 break-words [overflow-wrap:anywhere]">{configuredCta ? ctaLabel : 'Request counselling'}</span>
+                        <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden />
                     </Link>
                 </div>
+                <button type="button" onClick={() => setExpanded((wasExpanded) => !wasExpanded)} aria-expanded={expanded} aria-controls={controlsId}
+                    aria-label={expanded ? 'Compact counselling shortcuts' : 'Show counselling shortcuts'}
+                    className={cn('inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange',
+                        expanded ? 'bg-white/10' : 'pointer-events-auto bg-navy-800 px-4 text-sm shadow-raised')}>
+                    {expanded ? <ChevronDown className="h-5 w-5" aria-hidden /> : <><ChevronUp className="h-4 w-4" aria-hidden /><span>Counselling</span></>}
+                </button>
             </div>
         </div>
     );

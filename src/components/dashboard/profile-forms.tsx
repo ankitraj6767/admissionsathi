@@ -13,7 +13,7 @@ import {
 } from '@/actions/account.actions';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Select } from '@/components/ui/field';
-import { SectionCard } from '@/components/shared/content-blocks';
+import { SectionCard } from '@/components/shared/section-views';
 import { GENDERS, RESERVATION_CATEGORIES } from '@/config/constants';
 import type { SelectOption } from '@/types/common';
 import type { z } from 'zod';

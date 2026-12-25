@@ -1,6 +1,8 @@
 import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
+import supplemental from '../../data/verified/nirf-2025-placement-evidence-cohort2.json';
 
-export type NirfPlacementEvidence = typeof evidence.institutions[number];
+export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number];
+const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions];
 export type NirfPlacementCohort = NirfPlacementEvidence['cohorts'][number];
 
 type PlacementFields = {
@@ -51,7 +53,7 @@ function sameWebsite(a?: string | null, b?: string | null): boolean {
 /** Fail closed: don't join by slug, substring, ranking alone or a name alias. */
 export function getNirfPlacementFallback(college: CollegeIdentity): NirfPlacementEvidence | null {
     if (hasPublishedPlacementData(college.placement) || college.status !== 'published' || college.isDeleted !== false) return null;
-    const candidates = evidence.institutions.filter((institution) => {
+    const candidates = reviewedInstitutions.filter((institution) => {
         if (college.name !== institution.institutionName || college.cityName !== institution.city
             || college.stateName !== institution.state || !sameWebsite(college.contact?.website, institution.officialWebsite)
             || typeof college.dataSourceNote !== 'string') return false;

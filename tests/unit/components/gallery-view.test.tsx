@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { GalleryView, type GalleryTile } from '@/components/colleges/gallery-view';
@@ -53,12 +53,14 @@ describe('GalleryView — grid', () => {
         expect(screen.getByText('Library wing 1')).toBeInTheDocument();
     });
 
-    it('features the campus tour above the grid when one is set', () => {
-        renderGallery([photo(1)], 'https://www.youtube-nocookie.com/embed/abc');
-
-        const tour = screen.getByTitle('Silverpeak Institute campus tour');
-        expect(tour).toBeInTheDocument();
-        expect(tour).toHaveAttribute('loading', 'lazy');
+    it('features a validated tour as a video tile and does not mount its player before explicit loading', async () => {
+        const user = userEvent.setup();
+        renderGallery([photo(1)], 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
+        expect(document.querySelectorAll('iframe')).toHaveLength(0);
+        await user.click(screen.getByText('Play video 1 of 2'));
+        expect(document.querySelectorAll('iframe')).toHaveLength(0);
+        await user.click(screen.getByRole('button', { name: /Load video player/i }));
+        expect(within(screen.getByRole('dialog')).getByTitle('Campus tour supplied for this listing')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ');
     });
 
     /**
@@ -172,10 +174,12 @@ describe('GalleryView — lightbox', () => {
 
         await user.click(screen.getByText('Play video 1 of 1'));
 
+        expect(document.querySelectorAll('iframe')).toHaveLength(0);
+        await user.click(screen.getByRole('button', { name: /Load video player/i }));
         const iframe = within(screen.getByRole('dialog')).getByTitle('Campus walkthrough');
         expect(iframe).toHaveAttribute(
             'src',
-            'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1',
+            'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ',
         );
     });
 
@@ -193,6 +197,7 @@ describe('GalleryView — lightbox', () => {
 
         await user.click(screen.getByText('Play video 1 of 1'));
 
+        await user.click(screen.getByRole('button', { name: /Load video player/i }));
         expect(screen.getByRole('dialog').querySelector('video')).toHaveAttribute(
             'src',
             'https://cdn.example.org/tour.mp4',
@@ -209,4 +214,47 @@ describe('GalleryView — lightbox', () => {
         await user.keyboard('{Escape}');
         expect(document.body.style.overflow).not.toBe('hidden');
     });
+
+    it('traps forward/backward tab, hides the background, and restores focus to the original tile', async () => {
+        const user = userEvent.setup();
+        const { container } = renderGallery([photo(1), photo(2)]);
+        const trigger = screen.getByRole('button', { name: /Open photo 1 of 2/ });
+        await user.click(trigger);
+        const dialog = screen.getByRole('dialog');
+        const close = within(dialog).getByRole('button', { name: 'Close' });
+        expect(close).toHaveFocus();
+        expect(container).toHaveAttribute('inert');
+        expect(container).toHaveAttribute('aria-hidden', 'true');
+        await user.tab({ shift: true });
+        expect(within(dialog).getByRole('link', { name: /Open media file/ })).toHaveFocus();
+        await user.tab();
+        expect(close).toHaveFocus();
+        await user.keyboard('{Escape}');
+        expect(trigger).toHaveFocus();
+        expect(container).not.toHaveAttribute('inert');
+        expect(container).not.toHaveAttribute('aria-hidden');
+    });
+
+    it('shows a source-only card for unsupported image hosts and never loads unsafe media', async () => {
+        const user = userEvent.setup();
+        renderGallery([
+            { kind: 'image', url: 'javascript:alert(1)' },
+            { kind: 'video', url: 'https://malicious.example/page', embedUrl: 'https://malicious.example/page' },
+            { kind: 'image', url: 'https://faculty.example.edu/photos/campus.jpg', caption: 'External photo' },
+        ], 'https://untrusted.example/page');
+        expect(screen.getAllByRole('listitem')).toHaveLength(1);
+        expect(document.querySelector('img')).toBeNull();
+        expect(document.querySelector('iframe')).toBeNull();
+        await user.click(screen.getByText('Open photo 1 of 1 full screen'));
+        expect(screen.getByRole('link', { name: /Open original source/ })).toHaveAttribute('href', 'https://faculty.example.edu/photos/campus.jpg');
+        expect(screen.getByRole('dialog')).toHaveTextContent('Image hosted externally');
+    });
+
+    it('keeps the gallery usable when a supplied image fails to load', () => {
+        const { container } = renderGallery([photo(1)]);
+        fireEvent.error(container.querySelector('img')!);
+        expect(screen.getByText('Image preview unavailable')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Open photo 1 of 1/ })).toBeInTheDocument();
+    });
+
 });

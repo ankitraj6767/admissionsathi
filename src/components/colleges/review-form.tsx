@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, Star } from 'lucide-react';
-import { RATING_FIELDS, reviewFormSchema, type ReviewFormValues } from '@/schemas/review.schema';
+import { RATING_FIELDS, reviewFormSchema, type ReviewFormValues, type ReviewFormInput } from '@/schemas/review.schema';
 import { submitReviewAction } from '@/actions/review.actions';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Textarea } from '@/components/ui/field';
@@ -27,16 +27,16 @@ export function ReviewForm({
         register,
         handleSubmit,
         setValue,
-        watch,
+        control,
         formState: { errors, isSubmitting },
-    } = useForm<ReviewFormValues>({
+    } = useForm<ReviewFormValues, unknown, ReviewFormInput>({
         resolver: zodResolver(reviewFormSchema),
         defaultValues: {
             collegeId,
             collegeSlug,
             authorName: '',
             email: '',
-            isAnonymous: false,
+            isAnonymous: true,
             title: '',
             reviewText: '',
             ratings: {
@@ -52,13 +52,17 @@ export function ReviewForm({
         },
     });
 
-    const ratings = watch('ratings');
+    const ratings = useWatch({ control, name: 'ratings' });
+    const anonymous = useWatch({ control, name: 'isAnonymous' });
 
-    const onSubmit = async (values: ReviewFormValues) => {
+    const onSubmit = async (values: ReviewFormInput) => {
         setServerError(null);
-        const result = await submitReviewAction(values);
-        if (result.ok) setDone(result.message ?? 'Review submitted for moderation.');
-        else setServerError(result.error);
+        try {
+            const submission = values.isAnonymous ? { ...values, authorName: undefined, courseName: undefined, passingYear: undefined } : values;
+            const result = await submitReviewAction(submission);
+            if (result.ok) setDone(result.message ?? 'Review submitted for moderation.');
+            else setServerError(result.error);
+        } catch { setServerError('Could not confirm that the review was received. Please retry later.'); }
     };
 
     if (done) {
@@ -96,6 +100,7 @@ export function ReviewForm({
                                             key={star}
                                             type="button"
                                             aria-label={`${field.label}: ${star} star${star > 1 ? 's' : ''}`}
+                                            aria-pressed={star === value}
                                             onClick={() => setValue(`ratings.${field.key}`, star, { shouldValidate: true })}
                                             className="p-0.5"
                                         >
@@ -113,26 +118,27 @@ export function ReviewForm({
                         );
                     })}
                 </div>
-                {errors.ratings?.overall ? (
+                {errors.ratings ? (
                     <p role="alert" className="mt-1 text-[11.5px] font-semibold text-red-alert">
-                        Please rate the overall experience.
+                        Please select a rating for every criterion.
                     </p>
                 ) : null}
             </fieldset>
 
             <div className="grid gap-3 sm:grid-cols-2">
-                <Field label="Your name" htmlFor="review-name" required error={errors.authorName?.message}>
+                {!anonymous ? <Field label="Public display name (a nickname is fine)" htmlFor="review-name" required error={errors.authorName?.message}>
                     <Input id="review-name" invalid={Boolean(errors.authorName)} {...register('authorName')} />
-                </Field>
+                </Field> : null}
                 <Field label="Email (not published)" htmlFor="review-email" required error={errors.email?.message}>
                     <Input id="review-email" type="email" invalid={Boolean(errors.email)} {...register('email')} />
                 </Field>
-                <Field label="Course studied" htmlFor="review-course" error={errors.courseName?.message}>
+                {!anonymous ? <>
+                <Field label="Course studied (public, optional)" htmlFor="review-course" error={errors.courseName?.message}>
                     <Input id="review-course" placeholder="e.g. B.Tech CSE" {...register('courseName')} />
                 </Field>
-                <Field label="Passing year" htmlFor="review-year" error={errors.passingYear?.message}>
+                <Field label="Passing year (public, optional)" htmlFor="review-year" error={errors.passingYear?.message}>
                     <Input id="review-year" type="number" inputMode="numeric" placeholder="e.g. 2024" {...register('passingYear')} />
-                </Field>
+                </Field></> : null}
             </div>
 
             <Field label="Headline" htmlFor="review-title" required error={errors.title?.message}>
@@ -169,12 +175,12 @@ export function ReviewForm({
 
             <label className="flex items-start gap-2 text-[12px] text-ink-soft">
                 <Checkbox {...register('isAnonymous')} />
-                Publish my review anonymously
+                Publish anonymously (hide public name, course and passing year)
             </label>
 
             <label className="flex items-start gap-2 text-[12px] text-ink-soft">
                 <Checkbox invalid={Boolean(errors.consent)} {...register('consent')} />
-                I confirm this review is based on my own experience and contains no abusive or defamatory content.
+                I confirm this review is based on my own experience, contains no abusive or defamatory content, and does not disclose personal contact details or identifying information about others.
             </label>
             {errors.consent ? (
                 <p role="alert" className="text-[11.5px] font-semibold text-red-alert">
@@ -192,7 +198,7 @@ export function ReviewForm({
                 Submit review
             </Button>
             <p className="text-[11px] text-ink-soft">
-                Reviews are moderated before publishing. We never publish your email address.
+                Contact email is not displayed. Do not add phone numbers, email, IDs or private details in public text. Moderation does not independently verify student status and publication is not guaranteed.
             </p>
         </form>
     );

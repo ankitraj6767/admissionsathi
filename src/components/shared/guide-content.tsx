@@ -1,5 +1,5 @@
 import { RichText } from '@/components/shared/content-blocks';
-import { isBlankHtml } from '@/lib/html/policy';
+import { sanitizeDisplayHtml } from '@/lib/html/sanitize';
 import { cn } from '@/lib/utils';
 
 /** Catalogue fields are not current admission promises or guaranteed costs. */
@@ -12,7 +12,7 @@ export function recordedGuideAmount(value: number | null | undefined, currency?:
 
 /** Rich text already goes through the existing CMS sanitiser; keep legitimate media-only entries. */
 export function GuideContent({ html, missing }: { html?: string; missing: string }) {
-    const hasContent = !isBlankHtml(html) || /<(?:img|video|table)\b/i.test(html ?? '');
+    const hasContent = Boolean(sanitizeDisplayHtml(html));
     return hasContent ? <RichText html={html} className="min-w-0 break-words" /> : (
         <p className="rounded-xl border border-dashed border-line bg-muted/35 p-3.5 text-sm leading-relaxed text-ink-soft">{missing}</p>
     );

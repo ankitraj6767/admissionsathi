@@ -6,9 +6,9 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
-const categories = new Set(['Engineering','Management','Medical','University']);
+const categories = new Set(['Engineering','Management','Medical','University','Law','Pharmacy','Dental']);
 const groupNames = new Set(['UG 3 years','UG 4 years','UG 5 years','PG 1 year','PG 2 years','PG 3 years']);
-const categoryPrefix={Engineering:'E',Management:'M',Medical:'D',University:'O'};
+const categoryPrefix={Engineering:'E',Management:'M',Medical:'D',University:'O',Law:'L',Pharmacy:'P',Dental:'N'};
 const fields = [
   'sourceId','institutionName','city','state','sourceCategory','submissionEdition','sourceUrl',
   'cohorts','officialWebsite','rankingSource',

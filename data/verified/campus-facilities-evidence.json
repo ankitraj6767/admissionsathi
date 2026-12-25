@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "notes": [
+    "Official institution pages describe presence or support remit only; no guarantees about availability, capacity, safety, treatment, accessibility of all spaces, prices, accommodation assignment or service hours. Unlisted facilities are unknown.",
+    "Source review date is not the source publication date. Explicit historical source periods are identified; check contemporary access and arrangements directly."
+  ],
+  "institutions": [
+    {
+      "sourceId": "IR-M-S-8890",
+      "institutionName": "Indian Institute of Management Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://www.iima.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Vikram Sarabhai Library",
+          "detail": "The institute describes its library and information resources, including assistive facilities.",
+          "sourceUrl": "https://library.iima.ac.in/facility/visually-impaired-users.html",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "accessibility",
+          "title": "Assistive library technology",
+          "detail": "The library lists screen-reading software and book-scanning/text-reading equipment for visually impaired users; ask library staff about arrangements.",
+          "sourceUrl": "https://library.iima.ac.in/facility/visually-impaired-users.html",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student dormitories",
+          "detail": "The campus life page describes student dormitories and residential facilities across the institute.",
+          "sourceUrl": "https://www.iima.ac.in/student-life/life-at-iima",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Indoor and outdoor recreation",
+          "detail": "The institute lists outdoor courts and fields, indoor games and exercise spaces.",
+          "sourceUrl": "https://www.iima.ac.in/student-life/life-at-iima",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "officialWebsite": "https://www.iimk.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Nalanda Library and Information Centre",
+          "detail": "The institute describes a library with learning resources and digital information services.",
+          "sourceUrl": "https://library.iimk.ac.in/general/1",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student hostels",
+          "detail": "The institute describes student residences and internet-connected rooms. Room allotment is not verified.",
+          "sourceUrl": "https://iimk.ac.in/campus-hostels",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Hostel-area recreation",
+          "detail": "The hostel page lists indoor games, courts, a football field and gym facilities.",
+          "sourceUrl": "https://iimk.ac.in/campus-hostels",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.nls.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Campus library",
+          "detail": "The campus life page identifies the library in the academic and community facilities.",
+          "sourceUrl": "https://www.nls.ac.in/campus/campus-life/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student housing",
+          "detail": "NLSIU describes campus hostels and additional off-campus residential facilities. Which students are assigned accommodation is not verified.",
+          "sourceUrl": "https://www.nls.ac.in/campus/campus-life/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health centre",
+          "detail": "The university lists a health centre among campus facilities; contact the institution about services and arrangements.",
+          "sourceUrl": "https://www.nls.ac.in/campus/campus-life/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Sports and fitness",
+          "detail": "The university lists fields, courts, indoor table tennis and gym facilities.",
+          "sourceUrl": "https://www.nls.ac.in/campus/campus-life/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "accessibility",
+          "title": "Academic and exam accommodations",
+          "detail": "NLSIU describes a process through student welfare and academic administration for reasonable accommodations and exam support. Individual arrangements require confirmation.",
+          "sourceUrl": "https://www.nls.ac.in/campus/accessibility/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://nalsar.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Campus library",
+          "detail": "The campus page lists physical and electronic legal research resources.",
+          "sourceUrl": "https://nalsar.ac.in/campus/explore-nalsar-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Residential campus",
+          "detail": "The university describes residential complexes and dining areas at its campus.",
+          "sourceUrl": "https://nalsar.ac.in/campus/explore-nalsar-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Campus sport facilities",
+          "detail": "NALSAR lists a stadium and sports areas, including a football field and indoor sports facilities.",
+          "sourceUrl": "https://nalsar.ac.in/campus/explore-nalsar-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health centre",
+          "detail": "NALSAR describes an on-campus centre supporting primary medical care and student health. No treatment availability is guaranteed.",
+          "sourceUrl": "https://nalsar.ac.in/campus/student-wellbeing-and-equity/medical-facilities/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://nludelhi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Justice T. P. S. Chawla Library",
+          "detail": "The Dwarka campus lists a dedicated library building and a library internet centre.",
+          "sourceUrl": "https://nludelhi.ac.in/about/facilities/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Halls of residence",
+          "detail": "The university describes residence buildings on its Dwarka campus; housing offers and allotment are not established by this listing.",
+          "sourceUrl": "https://nludelhi.ac.in/about/facilities/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus medical room",
+          "detail": "The official facilities page describes a medical room and nursing service; confirm current service arrangements directly.",
+          "sourceUrl": "https://nludelhi.ac.in/about/facilities/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "institutionName": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "officialWebsite": "https://www.nujs.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "NUJS Library",
+          "detail": "The university identifies its library in the academic block of its Kolkata campus.",
+          "sourceUrl": "https://www.nujs.edu/home/about-nujs/university-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student hostels",
+          "detail": "The university campus page identifies student hostels and hostel kitchens.",
+          "sourceUrl": "https://www.nujs.edu/home/about-nujs/university-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus healthcare",
+          "detail": "The campus description includes healthcare facilities, without a verified treatment schedule.",
+          "sourceUrl": "https://www.nujs.edu/home/about-nujs/university-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Campus recreation",
+          "detail": "The university lists sports facilities and a gym among its campus amenities.",
+          "sourceUrl": "https://www.nujs.edu/home/about-nujs/university-campus/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://cept.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Lilavati Lalbhai Library",
+          "detail": "The library office describes architecture and built-environment resources, study spaces and digital access.",
+          "sourceUrl": "https://cept.ac.in/offices/library",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Student Services Office",
+          "detail": "The office describes support for academic, medical, housing and other student needs, including international and exchange students. This does not establish a medical clinic.",
+          "sourceUrl": "https://cept.ac.in/offices/student-services-office",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "CEPT Residency",
+          "detail": "The university describes the student residence at AES-endowed premises and scheduled transport connecting it to campus. Individual eligibility and allotment require confirmation.",
+          "sourceUrl": "https://cept.ac.in/offices/cept-residency",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0116",
+      "institutionName": "School of Planning and Architecture New Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://spa.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Planning and Architecture campus libraries",
+          "detail": "The school lists libraries at both teaching campuses and electronic research support.",
+          "sourceUrl": "https://spa.ac.in/index.php/en/resources",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "School hostels",
+          "detail": "The resources page lists hostels and identifies residential internet facilities at its named hostel campuses. No allocation is implied.",
+          "sourceUrl": "https://spa.ac.in/index.php/en/resources",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Sports resources",
+          "detail": "The school includes sports among its resources. Confirm current activities with the institution.",
+          "sourceUrl": "https://spa.ac.in/index.php/en/resources",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Academic laboratories and workshops",
+          "detail": "The resources page describes material testing and surveying laboratories supporting practical teaching.",
+          "sourceUrl": "https://spa.ac.in/index.php/en/resources",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0381",
+      "institutionName": "Punjab Agricultural University",
+      "city": "Ludhiana",
+      "state": "Punjab",
+      "officialWebsite": "https://pau.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "University hostels",
+          "detail": "The 2025–26 hostel rules describe residential facilities for eligible regular students and explicitly acknowledge some students may need other arrangements. Current rules and allotment require confirmation.",
+          "sourceUrl": "https://pau.edu/content/registrar/Semester_Hostel_Rules_2025-26.pdf#page=24",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Sports complex and fields",
+          "detail": "The university lists athletics facilities, play fields and indoor gym facilities in Ludhiana.",
+          "sourceUrl": "https://pau.edu/index.php/content/banner/msrlibrary/pauhospital/potato/msrlibrary/index.php?DO=subSubSubLink&_act=manageLink&intMainID=3&intSubID=12&intSubSubID=48&intSubSubID=101",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Student medical support",
+          "detail": "The university student-services page describes medical services for bona fide students. Current service scope should be confirmed directly.",
+          "sourceUrl": "https://new.pau.edu/index.php?DO=subSubSubLink&_act=manageLink&intMainID=3&intSubID=12&intSubSubID=48&intSubSubID=112",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0171",
+      "institutionName": "ICAR - National Dairy Research Institute",
+      "city": "Karnal",
+      "state": "Haryana",
+      "officialWebsite": "https://www.ndri.res.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "National Library in Dairying",
+          "detail": "ICAR-NDRI describes dairy research resources, electronic books and library catalogue services for students and institute members.",
+          "sourceUrl": "https://www.ndri.res.in/national-library-dairying",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student hostels",
+          "detail": "The institute describes hostel rooms, shared facilities and dining; its rules require a separate hostel application.",
+          "sourceUrl": "https://ndri.res.in/hostel",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Karnal campus recreation",
+          "detail": "The institute describes sports and leisure facilities for students and employees.",
+          "sourceUrl": "https://ndri.res.in/icar-national-dairy-research-institute",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0109",
+      "institutionName": "Jawaharlal Nehru University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.jnu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University Library",
+          "detail": "JNU identifies its central library among the academic campus facilities.",
+          "sourceUrl": "https://www.jnu.ac.in/node/159898188",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Campus student hostels",
+          "detail": "The university describes hostel clusters arranged around its campus. Housing eligibility and allotment require confirmation.",
+          "sourceUrl": "https://www.jnu.ac.in/node/159898188",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "University Health Centre",
+          "detail": "JNU describes general outpatient support and a campus health centre; it also describes seeking care elsewhere when closed.",
+          "sourceUrl": "https://www.jnu.ac.in/sllcs/crs_health",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0108",
+      "institutionName": "Jamia Millia Islamia",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://jmi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Dr. Zakir Husain Library",
+          "detail": "The central library describes printed collections, electronic journals, databases and study resources.",
+          "sourceUrl": "https://jmi.ac.in/zhlibrary",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Limited hostel accommodation",
+          "detail": "Jamia describes hostel facilities with limited accommodation and an admission evaluation process. A room is not guaranteed.",
+          "sourceUrl": "https://www.jmi.ac.in/hostels",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Equal Opportunity Cell",
+          "detail": "The cell states objectives for academic mentoring and socio-emotional support for disadvantaged groups. The page describes the support remit, not guaranteed individual services.",
+          "sourceUrl": "https://jmi.ac.in/ADMINISTRATION/Equal-Opportunity-Cell/Objectives",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "institutionName": "Maulana Azad Institute of Dental Sciences",
+      "city": "Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://maids.delhi.gov.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Institute library",
+          "detail": "The MAIDS student-facilities page lists the institute library and dental learning resources.",
+          "sourceUrl": "https://maids.delhi.gov.in/maids/student-facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Medical college hostel arrangement",
+          "detail": "MAIDS describes accommodation and mess arrangements through MAM College specifically for students from outside Delhi; individual eligibility and allotment require confirmation.",
+          "sourceUrl": "https://maids.delhi.gov.in/maids/student-facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Recreation and table tennis",
+          "detail": "The student-facilities page describes recreation spaces and table tennis.",
+          "sourceUrl": "https://maids.delhi.gov.in/maids/student-facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Student counselling cell",
+          "detail": "The official student-facilities page identifies a counselling cell. Confirm current arrangements with the institute.",
+          "sourceUrl": "https://maids.delhi.gov.in/maids/student-facilities",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.cmch-vellore.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Bagayam college campus libraries",
+          "detail": "The institution’s 2024–25 yearbook lists libraries at its Bagayam college campus. Verify current access arrangements.",
+          "sourceUrl": "https://www.cmch-vellore.edu/donate/wp-content/uploads/sites/34/2026/10/CMC-Year-Book-2024-2025.pdf#page=30",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Bagayam student residences",
+          "detail": "The college campus page identifies specific MBBS and allied-health residences. This describes programmes served, not entitlement to a room.",
+          "sourceUrl": "https://www.cmch-vellore.edu/our-campuses/college-campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Bagayam sport and fitness",
+          "detail": "The college campus page describes game and athletics facilities and a gym.",
+          "sourceUrl": "https://www.cmch-vellore.edu/our-campuses/college-campus/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-I-1077",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://www.niperhyd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library Information Centre",
+          "detail": "NIPER Hyderabad describes pharmaceutical research collections and literature and borrowing services.",
+          "sourceUrl": "https://www.niperhyd.ac.in/Facilities_NIPER_Hyderabad.html",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "IDPL Township hostel",
+          "detail": "The institute describes residential facilities outside its Balanagar teaching campus, with transport between the hostel and campus. Room availability not established.",
+          "sourceUrl": "https://www.niperhyd.ac.in/Hostels_at_NIPER_Hyderabad.html",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Hostel medical support",
+          "detail": "The institute student-facilities page describes medical advice and a practitioner attending the hostel. Current staffing and hours must be confirmed directly.",
+          "sourceUrl": "https://www.niperhyd.ac.in/Facilities_for_Students_at_NIPER_Hyderabad.html",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

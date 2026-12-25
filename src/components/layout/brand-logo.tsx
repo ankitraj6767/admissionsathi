@@ -17,6 +17,7 @@ export function BrandLogo({
     compact = false,
     href = '/',
     branding = DEFAULT_BRANDING,
+    onNavigate,
 }: {
     className?: string;
     variant?: 'light' | 'dark';
@@ -24,6 +25,7 @@ export function BrandLogo({
     compact?: boolean;
     href?: string | null;
     branding?: BrandingConfig;
+    onNavigate?: React.MouseEventHandler<HTMLAnchorElement>;
 }) {
     const assetUrl = variant === 'dark' ? branding.logoDarkUrl : branding.logoUrl;
     // The bundled SVGs are complete wordmarks, not square emblems. Render
@@ -65,8 +67,8 @@ export function BrandLogo({
 
             <span className="flex min-w-0 flex-col leading-none">
                 <span className={cn('flex min-w-0 flex-wrap items-baseline gap-x-1 gap-y-0.5 font-display text-[17px] font-extrabold tracking-tight', compact && 'text-sm sm:text-[17px]')}>
-                    <span data-brand-name className="min-w-0 break-words uppercase" style={{ color: navy }}>{primary}</span>
-                    {accent ? <span data-brand-name className="min-w-0 break-words uppercase text-orange">{accent}</span> : null}
+                    <span data-brand-name className="min-w-0 break-words uppercase [overflow-wrap:anywhere]" style={{ color: navy }}>{primary}</span>
+                    {accent ? <span data-brand-name className="min-w-0 break-words uppercase text-orange [overflow-wrap:anywhere]">{accent}</span> : null}
                 </span>
                 {showTagline ? (
                     <span className={cn('mt-1 truncate text-[10px] font-medium tracking-wide', compact && 'hidden sm:block')} style={{ color: soft }}>
@@ -80,7 +82,7 @@ export function BrandLogo({
     if (!href) return content;
 
     return (
-        <Link href={href} className={cn('inline-flex min-w-0 max-w-full items-center')} aria-label={`${branding.name} home`}>
+        <Link href={href} onClick={onNavigate} className={cn('inline-flex min-w-0 max-w-full items-center')} aria-label={`${branding.name} home`}>
             {content}
         </Link>
     );

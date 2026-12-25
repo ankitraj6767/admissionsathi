@@ -1,12 +1,17 @@
+import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
-import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
+import { getCollegeDetail, getCollegeDetailCourses, checkCollegeProgrammeRelations } from '@/services/college.service';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import { safeWebUrl } from '@/lib/url';
-import { ProgrammeFeeScheduleLink, publicProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
+import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
+import { ProgrammeRecognitionEvidence } from '@/components/colleges/programme-recognition-evidence';
+import { getProgrammeRecognitionEvidence } from '@/lib/programme-recognition-evidence';
+import { OfficialProgrammeReferences } from '@/components/colleges/official-programme-references';
+import { resolveProgrammeReferences } from '@/lib/programme-reference-fallback';
 
 export default async function CollegeCoursesPage({
     params,
@@ -29,7 +34,9 @@ export default async function CollegeCoursesPage({
     const levels = Array.from(groups.entries());
     const sourced = courses.filter((course) => safeWebUrl(course.provenance?.programmeSourceUrl)).length;
     const websiteHref = safeWebUrl(college.contact?.website);
-    const scheduleCounts = new Map(courses.map((course) => [String(course._id), publicProgrammeFeeSchedules(course).length]));
+    const scheduleCounts = new Map(courses.map((course) => [String(course._id), resolveProgrammeFeeSchedules(college, course).schedules.length]));
+    const recognition = getProgrammeRecognitionEvidence(college, courses);
+    const programmeReferences = await resolveProgrammeReferences(college, courses, (id) => checkCollegeProgrammeRelations(id));
 
     return (
         <div className="space-y-4">
@@ -128,6 +135,9 @@ export default async function CollegeCoursesPage({
                     </div>
                 )}
             </SectionCard>
+
+            <OfficialProgrammeReferences programmes={programmeReferences} />
+            <ProgrammeRecognitionEvidence rows={recognition} />
 
             {courses.length > 0 ? <SectionCard title="Explore related courses" icon="BookOpen" description="Search the wider course directory for comparable programmes. These searches are not institution-specific admissions pages.">
                 <div className="flex flex-wrap gap-1.5">

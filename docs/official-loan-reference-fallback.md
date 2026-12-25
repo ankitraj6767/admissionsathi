@@ -1,0 +1,5 @@
+# Official lender information references
+
+The public education-loans landing page can provide the seven already-reviewed lender information links in `data/verified/loan-providers-1.json` even before the identity-only database importer can run. These are source references, not catalogue entries. No comparison data, financial terms, loan eligibility, approval, fabricated IDs, detail routes or ItemList schema are generated from them. Identity classification and issuer review dates are displayed; SBI's issuer-indexed but not directly retrieved source is explicitly labelled.
+
+Any real public stored lender profile takes precedence and suppresses the reference section. The existing exact demonstration guard is applied first. The read wrapper reuses the current AsyncLocalStorage database health context, so guarded failed reads are labelled temporarily unavailable instead of "zero published"; the existing no-cache-on-failure policy and intentional production build failure remain unchanged. No second query, DB writes or importer invocation. Compare page remains catalogue-only.

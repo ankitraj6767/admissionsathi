@@ -1,5 +1,5 @@
 import 'server-only';
-import { Types, type FilterQuery } from 'mongoose';
+import { Types, type FilterQuery, type PipelineStage } from 'mongoose';
 import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
 import { DEMO_RESOURCE_FINGERPRINTS } from '@/config/demo-catalog';
 import { demoReviewExclusions } from '@/config/demo-reviews';
@@ -17,6 +17,8 @@ import {
     type ReviewDoc,
 } from '@/db/models/content.model';
 import { connectToDatabase } from '@/db/connect';
+import { College, type CollegeDoc } from '@/db/models/college.model';
+import { publicReviewView, type PublicReview } from '@/lib/review-privacy';
 import { escapeRegex } from '@/lib/utils';
 import {
     aggregateLean,
@@ -428,56 +430,40 @@ export async function searchFaqPassages(
 /* --------------------------------- reviews ------------------------------- */
 
 /** One predicate for public rows, pagination counts and rating calculations. */
-function publicApprovedReviewFilter(): FilterQuery<ReviewDoc> {
+function publicApprovedReviewFilter(minRating = 1): FilterQuery<ReviewDoc> {
     return {
         moderationStatus: 'approved',
         isDeleted: { $ne: true },
         $nor: demoReviewExclusions(),
+        'ratings.overall': { $type: 'number', $gte: Math.max(1, minRating), $lte: 5 },
     };
 }
 
-// The college's rating aggregation already counts these same approved reviews.
-export function listCollegeReviewPreviews(collegeId: string) {
-    return findLean<ReviewDoc>(Review, { ...publicApprovedReviewFilter(), college: collegeId }, {
-        sort: { createdAt: -1 },
-        limit: 3,
-        projection: {
-            title: 1, 'ratings.overall': 1, reviewText: 1, isAnonymous: 1,
-            authorName: 1, passingYear: 1, createdAt: 1,
-        },
-    });
+/** A bounded equality join on the college's indexed _id, with only one
+ * matching published identity and no private college document fields. Applies
+ * to global lists and their counts before any page limit. Missing, draft,
+ * archived, or deleted institutions fail closed. */
+function publicReviewCollegeJoin(): PipelineStage[] {
+    return [
+        { $lookup: {
+            from: College.collection.name, localField: 'college', foreignField: '_id', as: 'publicCollege',
+            pipeline: [
+                { $match: { status: 'published', isDeleted: { $ne: true } } },
+                { $project: { _id: 1, name: 1, slug: 1 } },
+                { $limit: 1 },
+            ],
+        } },
+        { $match: { 'publicCollege.0': { $exists: true } } },
+        { $set: {
+            collegeName: { $arrayElemAt: ['$publicCollege.name', 0] },
+            collegeSlug: { $arrayElemAt: ['$publicCollege.slug', 0] },
+        } },
+        { $unset: 'publicCollege' },
+    ];
 }
 
-export async function listCollegeReviews(
-    collegeId: string,
-    args: { page?: number; pageSize?: number; sort?: string } = {},
-): Promise<Paginated<ReviewDoc>> {
-    return paginate<ReviewDoc>(Review, {
-        filter: { ...publicApprovedReviewFilter(), college: collegeId },
-        page: args.page,
-        pageSize: args.pageSize ?? 10,
-        sort:
-            args.sort === 'rating-high'
-                ? { 'ratings.overall': -1 }
-                : args.sort === 'helpful'
-                    ? { helpfulCount: -1 }
-                    : { createdAt: -1 },
-        projection: {
-            title: 1, 'ratings.overall': 1, reviewText: 1, pros: 1, cons: 1, isAnonymous: 1,
-            authorName: 1, courseName: 1, passingYear: 1, createdAt: 1, verificationStatus: 1,
-        },
-    });
-}
-
-export async function listRecentApprovedReviews(limit = 6): Promise<ReviewDoc[]> {
-    return findLean<ReviewDoc>(
-        Review,
-        publicApprovedReviewFilter(),
-        { sort: { createdAt: -1 }, limit, projection: { email: 0, ipHash: 0 } },
-    );
-}
-
-/** Fields the cross-college reviews hub renders. Excludes PII (email, ipHash). */
+// Explicit positive projection for every public review read. Private
+// identifiers, moderation notes and unsupported historical flags stay in CRM.
 export const REVIEW_CARD_PROJECTION = {
     collegeName: 1,
     collegeSlug: 1,
@@ -490,11 +476,34 @@ export const REVIEW_CARD_PROJECTION = {
     pros: 1,
     cons: 1,
     ratings: 1,
-    helpfulCount: 1,
-    verificationStatus: 1,
     isFeatured: 1,
     createdAt: 1,
 } as const;
+
+export async function listCollegeReviewPreviews(collegeId: string): Promise<PublicReview[]> {
+    const rows = await findLean<ReviewDoc>(Review, { ...publicApprovedReviewFilter(), college: collegeId }, {
+        sort: { createdAt: -1 }, limit: 3, projection: REVIEW_CARD_PROJECTION,
+    });
+    return rows.map(publicReviewView);
+}
+
+export async function listCollegeReviews(
+    collegeId: string,
+    args: { page?: number; pageSize?: number; sort?: string } = {},
+): Promise<Paginated<PublicReview>> {
+    const result = await paginate<ReviewDoc>(Review, {
+        filter: { ...publicApprovedReviewFilter(), college: collegeId },
+        page: args.page,
+        pageSize: args.pageSize ?? 10,
+        sort: args.sort === 'rating-high' ? { 'ratings.overall': -1, createdAt: -1 } : { createdAt: -1 },
+        projection: REVIEW_CARD_PROJECTION,
+    });
+    return { ...result, items: result.items.map(publicReviewView) };
+}
+
+export async function listRecentApprovedReviews(limit = 6): Promise<PublicReview[]> {
+    return listHelpfulReviewCards(1, limit);
+}
 
 export interface ApprovedReviewFilters {
     collegeSlug?: string;
@@ -504,38 +513,54 @@ export interface ApprovedReviewFilters {
     pageSize?: number;
 }
 
-export function listHelpfulReviewCards(minRating: number, limit: number) {
-    const filter = publicApprovedReviewFilter();
-    if (minRating) filter['ratings.overall'] = { $gte: minRating };
-    return findLean<ReviewDoc>(Review, filter, {
-        sort: { helpfulCount: -1, createdAt: -1 }, projection: REVIEW_CARD_PROJECTION, limit,
-    });
+function boundedReviewLimit(value: number | undefined, fallback: number, max: number): number {
+    return typeof value === 'number' && Number.isFinite(value) ? Math.max(1, Math.min(max, Math.floor(value))) : fallback;
 }
 
-/**
- * Approved reviews across every college, for `/college-reviews`.
- * `hidden` is a distinct moderation status, so matching `approved` already
- * excludes hidden and rejected rows; soft-deleted rows are filtered by the plugin.
- */
+/** Legacy caller name; no unverified helpful-vote ranking is exposed. The
+ * equality lookup is limited to one college per review, and the card limit is
+ * applied only after visibility. */
+export async function listHelpfulReviewCards(minRating: number, limit: number): Promise<PublicReview[]> {
+    const rows = await aggregateLean<ReviewDoc>(Review, [
+        { $match: publicApprovedReviewFilter(minRating || 1) },
+        { $sort: { createdAt: -1, _id: -1 } },
+        { $project: { ...REVIEW_CARD_PROJECTION, college: 1 } },
+        ...publicReviewCollegeJoin(),
+        { $limit: boundedReviewLimit(limit, 6, 100) },
+        { $project: REVIEW_CARD_PROJECTION },
+    ]);
+    return rows.map(publicReviewView);
+}
+
+/** Global pagination uses a single bounded facet so total and rows share the
+ * current published-college predicate. Filtered requests first resolve the
+ * indexed canonical college slug, never trust denormalized legacy slugs. */
 export async function listApprovedReviews(
     filters: ApprovedReviewFilters = {},
-): Promise<Paginated<ReviewDoc>> {
-    const filter = publicApprovedReviewFilter();
-    if (filters.collegeSlug) filter.collegeSlug = filters.collegeSlug;
-    if (filters.minRating) filter['ratings.overall'] = { $gte: filters.minRating };
-
-    return paginate<ReviewDoc>(Review, {
-        filter,
-        page: filters.page,
-        pageSize: filters.pageSize ?? 10,
-        sort:
-            filters.sort === 'rating-high'
-                ? { 'ratings.overall': -1, createdAt: -1 }
-                : filters.sort === 'helpful'
-                    ? { helpfulCount: -1, createdAt: -1 }
-                    : { createdAt: -1 },
-        projection: REVIEW_CARD_PROJECTION,
-    });
+): Promise<Paginated<PublicReview>> {
+    const page = boundedReviewLimit(filters.page, 1, 1000);
+    const pageSize = boundedReviewLimit(filters.pageSize, 10, 100);
+    const filter = publicApprovedReviewFilter(filters.minRating || 1);
+    if (filters.collegeSlug) {
+        const identity = await findOneLean<CollegeDoc>(College, { slug: filters.collegeSlug, status: 'published', isDeleted: { $ne: true } }, { projection: { _id: 1 } });
+        if (!identity) return { items: [], total: 0, page, pageSize, totalPages: 1, hasNext: false, hasPrev: page > 1 };
+        filter.college = identity._id;
+    }
+    const sort: Record<string, 1 | -1> = filters.sort === 'rating-high'
+        ? { 'ratings.overall': -1, createdAt: -1, _id: -1 } : { createdAt: -1, _id: -1 };
+    const rows = await aggregateLean<{ items: ReviewDoc[]; totals: { count: number }[] }>(Review, [
+        { $match: filter },
+        { $project: { ...REVIEW_CARD_PROJECTION, college: 1 } },
+        ...publicReviewCollegeJoin(),
+        { $facet: {
+            items: [{ $sort: sort }, { $skip: (page - 1) * pageSize }, { $limit: pageSize }, { $project: REVIEW_CARD_PROJECTION }],
+            totals: [{ $count: 'count' }],
+        } },
+    ]);
+    const result = rows[0];
+    const total = result?.totals[0]?.count ?? 0;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    return { items: (result?.items ?? []).map(publicReviewView), total, page, pageSize, totalPages, hasNext: page < totalPages, hasPrev: page > 1 };
 }
 
 export interface ApprovedReviewAggregate {
@@ -548,6 +573,8 @@ export interface ApprovedReviewAggregate {
 export async function aggregateApprovedReviews(): Promise<ApprovedReviewAggregate> {
     const rows = await aggregateLean<{ _id: number; count: number; sum: number }>(Review, [
         { $match: publicApprovedReviewFilter() },
+        { $project: { college: 1, 'ratings.overall': 1 } },
+        ...publicReviewCollegeJoin(),
         {
             $group: {
                 _id: { $round: ['$ratings.overall', 0] },
@@ -577,20 +604,17 @@ export async function findReviewById(id: string): Promise<ReviewDoc | null> {
     return findOneLean<ReviewDoc>(Review, { _id: id } as FilterQuery<ReviewDoc>);
 }
 
-/**
- * Duplicate guard for public submissions: the same email may only review a
- * college once inside the cooling-off window.
- */
-export async function findRecentReviewByEmail(
-    collegeId: string,
-    email: string,
-    since: Date,
-): Promise<ReviewDoc | null> {
-    return findOneLean<ReviewDoc>(
-        Review,
-        { college: collegeId, email, createdAt: { $gte: since } } as FilterQuery<ReviewDoc>,
-        { projection: { _id: 1 } },
-    );
+/** Rolling duplicate read under the identity lease. Fail closed on DB
+ * errors rather than converting a failed read into a missing review. */
+export async function findRecentReviewByIdentity(
+    collegeId: string, email: string, since: Date, userId?: string,
+): Promise<Pick<ReviewDoc, '_id'> | null> {
+    await connectToDatabase();
+    const identities = [{ email }, ...(userId ? [{ user: userId }] : [])];
+    return Review.findOne({
+        college: collegeId, isDeleted: { $ne: true }, createdAt: { $gte: since },
+        $or: identities,
+    }).select('_id').lean<Pick<ReviewDoc, '_id'>>().exec();
 }
 
 export async function createReview(values: Record<string, unknown>): Promise<string> {
@@ -606,7 +630,8 @@ export async function createReview(values: Record<string, unknown>): Promise<str
 export async function updateReviewModeration(
     id: string,
     values: Record<string, unknown>,
-): Promise<void> {
+    expected: { status: ReviewDoc['moderationStatus']; updatedAt?: Date },
+): Promise<boolean> {
     await connectToDatabase();
 
     const set: Record<string, unknown> = {};
@@ -616,10 +641,11 @@ export async function updateReviewModeration(
         else set[key] = value;
     }
 
-    await Review.updateOne({ _id: id }, {
+    const result = await Review.updateOne({ _id: id, isDeleted: { $ne: true }, moderationStatus: expected.status, updatedAt: expected.updatedAt ?? { $exists: false } }, {
         ...(Object.keys(set).length > 0 ? { $set: set } : {}),
         ...(Object.keys(unset).length > 0 ? { $unset: unset } : {}),
     }).exec();
+    return result.matchedCount === 1;
 }
 
 /** Only approved reviews can collect helpful votes. */
@@ -651,17 +677,21 @@ export async function aggregateCollegeRating(
 ): Promise<CollegeRatingStats | null> {
     await connectToDatabase();
 
+    const average = (criterion: string) => {
+        const value = '$ratings.' + criterion;
+        return { $avg: { $cond: [{ $and: [{ $isNumber: value }, { $gte: [value, 1] }, { $lte: [value, 5] }] }, value, null] } };
+    };
     const rows = await Review.aggregate<{ _id: null } & CollegeRatingStats>([
         { $match: { ...publicApprovedReviewFilter(), college: new Types.ObjectId(collegeId) } },
         {
             $group: {
                 _id: null,
                 overall: { $avg: '$ratings.overall' },
-                placement: { $avg: '$ratings.placement' },
-                faculty: { $avg: '$ratings.faculty' },
-                infrastructure: { $avg: '$ratings.infrastructure' },
-                campusLife: { $avg: '$ratings.campusLife' },
-                valueForMoney: { $avg: '$ratings.valueForMoney' },
+                placement: average('placement'),
+                faculty: average('faculty'),
+                infrastructure: average('infrastructure'),
+                campusLife: average('campusLife'),
+                valueForMoney: average('valueForMoney'),
                 count: { $sum: 1 },
             },
         },
@@ -670,7 +700,10 @@ export async function aggregateCollegeRating(
     const row = rows[0];
     if (!row) return null;
     const { _id, ...rating } = row;
-    return rating;
+    // Missing sub-ratings stay an internal zero sentinel, not a displayed score.
+    return { ...rating, placement: rating.placement ?? 0, faculty: rating.faculty ?? 0,
+        infrastructure: rating.infrastructure ?? 0, campusLife: rating.campusLife ?? 0,
+        valueForMoney: rating.valueForMoney ?? 0 };
 }
 
 /** Colleges that actually have approved reviews — used for the hub filter. */
@@ -679,6 +712,8 @@ export async function listReviewedColleges(
 ): Promise<{ slug: string; name: string; count: number }[]> {
     const rows = await aggregateLean<{ _id: string; name: string; count: number }>(Review, [
         { $match: publicApprovedReviewFilter() },
+        { $project: { college: 1 } },
+        ...publicReviewCollegeJoin(),
         { $group: { _id: '$collegeSlug', name: { $first: '$collegeName' }, count: { $sum: 1 } } },
         { $sort: { count: -1, name: 1 } },
         { $limit: Math.min(limit, 100) },

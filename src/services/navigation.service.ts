@@ -11,6 +11,8 @@ import {
     upsertNavigationItem,
 } from '@/db/repositories/site.repository';
 import type { NavNode } from '@/types/navigation';
+import { safeCmsDestination } from '@/lib/url';
+import { ConflictError } from '@/lib/action-helpers';
 export { filterNavForViewer } from '@/types/navigation';
 export type { NavNode } from '@/types/navigation';
 
@@ -18,7 +20,7 @@ function toNode(item: NavigationItemDoc): NavNode {
     return {
         id: String(item._id),
         label: item.label,
-        url: item.url,
+        url: safeCmsDestination(item.url) ?? '#',
         icon: item.icon,
         description: item.description,
         itemType: item.itemType,
@@ -94,6 +96,8 @@ export interface SaveNavigationItemInput {
 export async function saveNavigationItem(
     input: SaveNavigationItemInput,
 ): Promise<{ id: string } | null> {
+    const destination = safeCmsDestination(input.url);
+    if (!destination) throw new ConflictError('Enter a safe internal path or HTTP(S) navigation destination.');
     const menu = await findNavigationMenuByKey(input.menuKey);
     if (!menu) return null;
 
@@ -102,7 +106,7 @@ export async function saveNavigationItem(
         menuKey: input.menuKey,
         parent: input.parentId || null,
         label: input.label,
-        url: input.url,
+        url: destination,
         icon: input.icon || undefined,
         description: input.description || undefined,
         itemType: input.itemType,

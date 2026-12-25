@@ -2,6 +2,7 @@ import { Types } from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { College } from '@/db/models/college.model';
 import { Review } from '@/db/models/content.model';
+import { aggregateApprovedReviews, listApprovedReviews, listHelpfulReviewCards, listReviewedColleges } from '@/db/repositories/content.repository';
 import {
     moderateReview,
     recomputeCollegeRating,
@@ -88,21 +89,24 @@ describe('submitReview', () => {
         expect(stored?.verificationStatus).toBe('unverified');
     });
 
-    it('marks a signed-in submission as email verified', async () => {
+    it('never infers email or student verification from a signed-in submission', async () => {
         const college = await seedCollege();
         const userId = String(new Types.ObjectId());
 
         await submitReview({ ...reviewInput(String(college._id)), userId });
 
-        expect((await Review.findOne({}).lean())?.verificationStatus).toBe('email_verified');
+        expect((await Review.findOne({}).lean())?.verificationStatus).toBe('unverified');
     });
 
-    it('replaces the author name when the review is anonymous', async () => {
+    it('does not store name or cohort details when anonymous', async () => {
         const college = await seedCollege();
 
-        await submitReview({ ...reviewInput(String(college._id)), isAnonymous: true });
+        await submitReview({ ...reviewInput(String(college._id)), isAnonymous: true, courseName: 'Rare programme', passingYear: 2023 });
 
-        expect((await Review.findOne({}).lean())?.authorName).toBe('Anonymous student');
+        const row = await Review.findOne({}).lean();
+        expect(row?.authorName).toBe('Anonymous reviewer');
+        expect(row?.courseName).toBeUndefined();
+        expect(row?.passingYear).toBeUndefined();
     });
 
     it('refuses a second review from the same email inside the 30-day window', async () => {
@@ -140,10 +144,31 @@ describe('submitReview', () => {
         expect(outcome.status).toBe('created');
     });
 
-    it('accepts a review for a college that is not published yet', async () => {
+    it('refuses an account reusing a different email under the rolling window', async () => {
+        const college = await seedCollege();
+        const userId = String(new Types.ObjectId());
+        const first = await submitReview({ ...reviewInput(String(college._id)), userId });
+        expect(first.status).toBe('created');
+        expect(await submitReview({ ...reviewInput(String(college._id), { email: 'another@example.com' }), userId })).toEqual({ status: 'duplicate' });
+    });
+
+    it('admits only one of simultaneous guest submissions with the same contact', async () => {
+        const college = await seedCollege();
+        const attempts = await Promise.all([submitReview(reviewInput(String(college._id))), submitReview(reviewInput(String(college._id)))]);
+        expect(attempts.filter(result => result.status === 'created')).toHaveLength(1);
+        expect(attempts.filter(result => result.status === 'duplicate')).toHaveLength(1);
+        expect(await Review.countDocuments({})).toBe(1);
+    });
+
+    it('rejects inconsistent public college ID and slug', async () => {
+        const college = await seedCollege();
+        expect(await submitReview(reviewInput(String(college._id), { collegeSlug: 'another-college' }))).toEqual({ status: 'college_not_found' });
+    });
+
+    it('rejects a draft college', async () => {
         const college = await seedCollege({ status: 'draft' });
 
-        expect((await submitReview(reviewInput(String(college._id)))).status).toBe('created');
+        expect((await submitReview(reviewInput(String(college._id)))).status).toBe('college_not_found');
     });
 });
 
@@ -220,6 +245,18 @@ describe('moderateReview', () => {
         expect(rating).toMatchObject({ overall: 4, count: 1 });
     });
 
+    it('cannot feature a hidden review and excludes invalid ratings from public aggregation', async () => {
+        const college = await seedCollege();
+        const keep = await seedReview(college._id, { ratings: { ...RATINGS, overall: 4 }, isFeatured: true });
+        const malformed = await seedReview(college._id, { email: 'broken@example.com' });
+        await Review.collection.updateOne({ _id: malformed._id }, { $set: { 'ratings.overall': 999 } });
+        await recomputeCollegeRating(String(college._id));
+        expect((await College.findById(college._id).lean())?.rating).toMatchObject({ overall: 4, count: 1 });
+        await moderateReview({ id: String(keep._id), moderationStatus: 'hidden', moderatorId: MODERATOR_ID, isFeatured: true });
+        expect((await Review.findById(keep._id).lean())?.isFeatured).toBe(false);
+        expect((await College.findById(college._id).lean())?.rating).toMatchObject({ overall: 0, count: 0 });
+    });
+
     it('can feature a review as part of the decision', async () => {
         const college = await seedCollege();
         const review = await seedReview(college._id);
@@ -288,5 +325,31 @@ describe('recomputeCollegeRating', () => {
         await recomputeCollegeRating(String(college._id));
 
         expect((await College.findById(college._id).lean())?.rating.count).toBe(0);
+    });
+});
+
+
+describe('published college review visibility', () => {
+    it('excludes draft, archived, soft-deleted and missing colleges before paging and totals', async () => {
+        const publicCollege = await seedCollege({ name: 'Current Name', slug: 'current-slug' });
+        const draft = await seedCollege({ name: 'Draft college', slug: 'draft-college', status: 'draft' });
+        const archived = await seedCollege({ name: 'Archived college', slug: 'archived-college', status: 'archived' });
+        const deleted = await seedCollege({ name: 'Deleted college', slug: 'deleted-college', isDeleted: true });
+        await seedReview(publicCollege._id, { collegeName: 'Old Name', collegeSlug: 'old-slug' });
+        await seedReview(publicCollege._id, { collegeName: 'Old Name', collegeSlug: 'old-slug', email: 'second@example.com' });
+        await seedReview(draft._id);
+        await seedReview(archived._id);
+        await seedReview(deleted._id);
+        await seedReview(new Types.ObjectId());
+        const page = await listApprovedReviews({ page: 1, pageSize: 1 });
+        expect(page).toMatchObject({ total: 2, totalPages: 2, hasNext: true });
+        expect(page.items).toHaveLength(1);
+        expect(page.items[0]).toMatchObject({ collegeName: 'Current Name', collegeSlug: 'current-slug' });
+        expect((await listApprovedReviews({ collegeSlug: 'current-slug' })).total).toBe(2);
+        expect((await listApprovedReviews({ collegeSlug: 'draft-college' })).total).toBe(0);
+        expect((await listHelpfulReviewCards(1, 10)).map(row => row.collegeSlug)).toEqual(['current-slug', 'current-slug']);
+        expect(await aggregateApprovedReviews()).toMatchObject({ total: 2, average: 4 });
+        expect(await listReviewedColleges()).toEqual([{ slug: 'current-slug', name: 'Current Name', count: 2 }]);
+        expect(await Review.countDocuments()).toBe(6);
     });
 });

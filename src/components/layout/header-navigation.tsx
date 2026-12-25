@@ -48,7 +48,7 @@ export function HeaderNavigation({
 
             <DesktopNav items={visibleItems} />
 
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
                 <HeaderSearch />
 
                 <UserMenu actor={actor} isLoading={status === 'loading'} />

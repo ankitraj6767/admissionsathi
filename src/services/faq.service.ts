@@ -1,6 +1,7 @@
 import 'server-only';
 import { listFaqs } from '@/db/repositories/content.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
+import { sanitizeRichText } from '@/lib/html/sanitize';
 import { slugify, stripHtml, truncate } from '@/lib/utils';
 
 /** RSC-safe FAQ shape — no ObjectIds or Dates cross the service boundary. */
@@ -38,11 +39,12 @@ function toView(faq: {
     isFeatured?: boolean;
     displayOrder?: number;
 }): FaqItemView {
+    const answerHtml = sanitizeRichText(faq.answerHtml) ?? '';
     return {
         id: String(faq._id),
         question: faq.question,
-        answerHtml: faq.answerHtml,
-        answerText: truncate(stripHtml(faq.answerHtml), 1200),
+        answerHtml,
+        answerText: truncate(stripHtml(answerHtml), 1200),
         category: faq.category,
         isFeatured: Boolean(faq.isFeatured),
         displayOrder: faq.displayOrder ?? 0,
@@ -68,7 +70,7 @@ const loadGlobalFaqs = cached(
             groups,
         };
     },
-    ['global-faqs'],
+    ['global-faqs-v2-safe-html'],
     { tags: [CACHE_TAGS.faqs], revalidate: CACHE_TTL.long },
 );
 

@@ -19,7 +19,7 @@ import { escapeRegex, slugify } from '@/lib/utils';
 import { sanitizeRichText } from '@/lib/html/sanitize';
 import { isSafeUrl } from '@/lib/html/policy';
 import { parseVideoUrl, toEmbedUrl } from '@/lib/media/video';
-import { safeWebUrl } from '@/lib/url';
+import { safeInternalPath, safeWebUrl } from '@/lib/url';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } from '@/lib/auth/admin-mutation';
 import { resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
@@ -262,7 +262,9 @@ export function buildResourceSchema(resource: AdminResource) {
     resource.fields
         .filter((field) => !field.readOnly)
         .forEach((field) => {
-            shape[field.name] = fieldSchema(field);
+            shape[field.name] = resource.model === 'Redirect' && field.name === 'destination'
+                ? z.string().trim().min(1).max(2000).refine((value) => safeInternalPath(value) !== null, 'Use a same-site destination path beginning with one slash.')
+                : fieldSchema(field);
         });
     return z.object(shape);
 }

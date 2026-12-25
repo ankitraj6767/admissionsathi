@@ -1,0 +1,1303 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-25",
+  "purpose": "Reviewed official fee evidence for programme cohorts 2 and 3; no live data writes.",
+  "notes": [
+    "Fee amounts as published; partial sets are labeled and no missing components are inferred. No scalar annualFee/totalFee/hostelFee imports.",
+    "Compound amounts and deposits may overlap; each is explicitly labelled rather than summed.",
+    "Cycle 2026-27 or batch 2026-28 is not a claim for admission 2027; verify current source before applying. All amounts scoped to category, basis and programme."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "programmeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-architecture",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://cept.ac.in/programs/bachelors-in-architecture/admissions",
+      "sourceSection": "Fees for academic year 2026-27",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Published programme fee",
+          "amount": 508000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026-27 programme applicants covered by published admission page",
+          "appliesToYears": [
+            "2026-27"
+          ]
+        }
+      ],
+      "sourceNotes": [
+        "The page states an annual approved amount but does not break out tuition, hostel, deposits or nationality-related exceptions; no such amounts inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "programmeName": "Bachelor of Urban Design",
+      "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-urban-design",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://cept.ac.in/programs/bachelors-in-urban-design/admissions",
+      "sourceSection": "Fees for academic year 2026-27",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Published programme fee",
+          "amount": 508000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026-27 programme applicants covered by published admission page",
+          "appliesToYears": [
+            "2026-27"
+          ]
+        }
+      ],
+      "sourceNotes": [
+        "The page states an annual approved amount but does not break out tuition, hostel, deposits or nationality-related exceptions; no such amounts inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.A., LL.B. (Hons.)",
+      "programmeSourceUrl": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://nalsar.ac.in/wp-content/uploads/2026/04/3-Fee-Structure-B.A-LLB-Hons.pdf#page=1",
+      "sourceSection": "First-year fee particulars",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 165000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Other academic charges",
+          "amount": 15000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "User charges",
+          "amount": 67000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Admission and campus development charges",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort"
+        },
+        {
+          "feeType": "Mess advance",
+          "amount": 40000,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort"
+        },
+        {
+          "feeType": "Refundable deposits",
+          "amount": 20000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic CLAT 2026 candidates other than SC/ST",
+          "refundable": true
+        },
+        {
+          "feeType": "Refundable deposits",
+          "amount": 14000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic CLAT 2026 SC/ST candidates",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "First-year source only; later years, fee revision and foreign national schedule not inferred. Mess advance is not a final meal charge; counselling fee credits are separate."
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://nalsar.ac.in/wp-content/uploads/2026/04/3-Fee-Structure-LLM.pdf#page=1",
+      "sourceSection": "First-year fee particulars",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 65000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Other academic charges",
+          "amount": 13000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "User charges",
+          "amount": 67000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Admission and campus development charges",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort"
+        },
+        {
+          "feeType": "Mess advance",
+          "amount": 40000,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Domestic CLAT 2026 admission cohort"
+        },
+        {
+          "feeType": "Refundable deposits",
+          "amount": 20000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic CLAT 2026 candidates other than SC/ST",
+          "refundable": true
+        },
+        {
+          "feeType": "Refundable deposits",
+          "amount": 14000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic CLAT 2026 SC/ST candidates",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "First-year source only; later years, fee revision and foreign national schedule not inferred. Mess advance is not a final meal charge; counselling fee credits are separate."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "programmeName": "Bachelor of Technology (Civil Engineering)",
+      "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nitt.edu/home/academics/fees_section/ug_courses_fee_structure/B.Tech%202026.pdf",
+      "sourceSection": "2026 admission batch, pages 1-4 by category",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 62500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "OPEN / OPEN-EWS / OBC-NCL / ICCR / DASA (CIWG), before applicable remission"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "OPEN / OPEN-EWS / OBC-NCL with eligible family income below INR 100000",
+          "waiver": "Full tuition remission with required income certificate"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 2000,
+          "currency": "USD",
+          "basis": "per_semester",
+          "applicableCategory": "DASA / SII (SAARC)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 4000,
+          "currency": "USD",
+          "basis": "per_semester",
+          "applicableCategory": "DASA / SII (non-SAARC)"
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 27750,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 30450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            2
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 33450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            3
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 36800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            4
+          ]
+        },
+        {
+          "feeType": "One-time institute charges total",
+          "amount": 35300,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "includes": "Includes refundable institute and library deposits; do not add these again."
+        },
+        {
+          "feeType": "Institute deposit",
+          "amount": 6500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "refundable": true,
+          "note": "Part of one-time total above."
+        },
+        {
+          "feeType": "Library deposit",
+          "amount": 2600,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "refundable": true,
+          "note": "Part of one-time total above."
+        }
+      ],
+      "sourceNotes": [
+        "SC/ST/all PwD table displays a dash for tuition, rather than numeric zero; not converted to a fee amount. Eligible Open/EWS/OBC-NCL family income INR 100000–500000 receives two-thirds tuition remission; the remaining amount is not estimated. Other costs including hostel/mess are not inferred. USD and INR facts are kept separate."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "programmeName": "Bachelor of Technology (Mechanical Engineering)",
+      "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nitt.edu/home/academics/fees_section/ug_courses_fee_structure/B.Tech%202026.pdf",
+      "sourceSection": "2026 admission batch, pages 1-4 by category",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 62500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "OPEN / OPEN-EWS / OBC-NCL / ICCR / DASA (CIWG), before applicable remission"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "OPEN / OPEN-EWS / OBC-NCL with eligible family income below INR 100000",
+          "waiver": "Full tuition remission with required income certificate"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 2000,
+          "currency": "USD",
+          "basis": "per_semester",
+          "applicableCategory": "DASA / SII (SAARC)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 4000,
+          "currency": "USD",
+          "basis": "per_semester",
+          "applicableCategory": "DASA / SII (non-SAARC)"
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 27750,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 30450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            2
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 33450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            3
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 36800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            4
+          ]
+        },
+        {
+          "feeType": "One-time institute charges total",
+          "amount": 35300,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "includes": "Includes refundable institute and library deposits; do not add these again."
+        },
+        {
+          "feeType": "Institute deposit",
+          "amount": 6500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "refundable": true,
+          "note": "Part of one-time total above."
+        },
+        {
+          "feeType": "Library deposit",
+          "amount": 2600,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "refundable": true,
+          "note": "Part of one-time total above."
+        }
+      ],
+      "sourceNotes": [
+        "SC/ST/all PwD table displays a dash for tuition, rather than numeric zero; not converted to a fee amount. Eligible Open/EWS/OBC-NCL family income INR 100000–500000 receives two-thirds tuition remission; the remaining amount is not estimated. Other costs including hostel/mess are not inferred. USD and INR facts are kept separate."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "programmeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nitt.edu/home/academics/fees_section/ug_courses_fee_structure/B.Arch%202026.pdf",
+      "sourceSection": "2026 admission batch, pages 1-4 by category",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 62500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "OPEN / OPEN-EWS / OBC-NCL / ICCR / DASA (CIWG), before applicable remission"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "OPEN / OPEN-EWS / OBC-NCL with eligible family income below INR 100000",
+          "waiver": "Full tuition remission with required income certificate"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 2000,
+          "currency": "USD",
+          "basis": "per_semester",
+          "applicableCategory": "DASA / SII (SAARC)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 4000,
+          "currency": "USD",
+          "basis": "per_semester",
+          "applicableCategory": "DASA / SII (non-SAARC)"
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 27750,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            1
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 30450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            2
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 33450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            3
+          ]
+        },
+        {
+          "feeType": "Published total of annual institute charges (excluding tuition and one-time charges)",
+          "amount": 36800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "All categories on the published fee schedule",
+          "appliesToCourseYears": [
+            4,
+            5
+          ]
+        },
+        {
+          "feeType": "One-time institute charges total",
+          "amount": 35300,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "includes": "Includes refundable institute and library deposits; do not add these again."
+        },
+        {
+          "feeType": "Institute deposit",
+          "amount": 6500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "refundable": true,
+          "note": "Part of one-time total above."
+        },
+        {
+          "feeType": "Library deposit",
+          "amount": 2600,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All categories on the published fee schedule",
+          "refundable": true,
+          "note": "Part of one-time total above."
+        }
+      ],
+      "sourceNotes": [
+        "SC/ST/all PwD table displays a dash for tuition, rather than numeric zero; not converted to a fee amount. Eligible Open/EWS/OBC-NCL family income INR 100000–500000 receives two-thirds tuition remission; the remaining amount is not estimated. Other costs including hostel/mess are not inferred. USD and INR facts are kept separate."
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "institutionName": "National Institute of Pharmaceutical Education and Research, Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "programmeName": "M.S.(Pharm.) – Pharmaceutics",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=45",
+      "sourceSection": "Section 4.1.1, joint NIPER JEE 2026 master programme charges",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 26022,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS (non-sponsored)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC / ST (non-sponsored)",
+          "waiver": "Published tuition amount zero for this group"
+        },
+        {
+          "feeType": "Admission",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)"
+        },
+        {
+          "feeType": "Refundable security",
+          "amount": 27500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "refundable": true
+        },
+        {
+          "feeType": "Group insurance",
+          "amount": 4000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "note": "Covers two years as published"
+        },
+        {
+          "feeType": "Hostel admission",
+          "amount": 3496,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 4593,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Electricity",
+          "amount": 4500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        }
+      ],
+      "sourceNotes": [
+        "Joint prospectus explicitly lists both campuses and M.S. (Pharm.) schedules. Tuition is not the whole programme cost. Other institute charges and sponsored candidates’ aggregate are not inferred. Non-hostellers do not pay hostel admission, electricity or room rent."
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "institutionName": "National Institute of Pharmaceutical Education and Research, Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "programmeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=45",
+      "sourceSection": "Section 4.1.1, joint NIPER JEE 2026 master programme charges",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 26022,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS (non-sponsored)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC / ST (non-sponsored)",
+          "waiver": "Published tuition amount zero for this group"
+        },
+        {
+          "feeType": "Admission",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)"
+        },
+        {
+          "feeType": "Refundable security",
+          "amount": 27500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "refundable": true
+        },
+        {
+          "feeType": "Group insurance",
+          "amount": 4000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "note": "Covers two years as published"
+        },
+        {
+          "feeType": "Hostel admission",
+          "amount": 3496,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 4593,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Electricity",
+          "amount": 4500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        }
+      ],
+      "sourceNotes": [
+        "Joint prospectus explicitly lists both campuses and M.S. (Pharm.) schedules. Tuition is not the whole programme cost. Other institute charges and sponsored candidates’ aggregate are not inferred. Non-hostellers do not pay hostel admission, electricity or room rent."
+      ]
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "programmeName": "M.S.(Pharm.) – Pharmaceutics",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=45",
+      "sourceSection": "Section 4.1.1, joint NIPER JEE 2026 master programme charges",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 26022,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS (non-sponsored)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC / ST (non-sponsored)",
+          "waiver": "Published tuition amount zero for this group"
+        },
+        {
+          "feeType": "Admission",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)"
+        },
+        {
+          "feeType": "Refundable security",
+          "amount": 27500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "refundable": true
+        },
+        {
+          "feeType": "Group insurance",
+          "amount": 4000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "note": "Covers two years as published"
+        },
+        {
+          "feeType": "Hostel admission",
+          "amount": 3496,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 4593,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Electricity",
+          "amount": 4500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        }
+      ],
+      "sourceNotes": [
+        "Joint prospectus explicitly lists both campuses and M.S. (Pharm.) schedules. Tuition is not the whole programme cost. Other institute charges and sponsored candidates’ aggregate are not inferred. Non-hostellers do not pay hostel admission, electricity or room rent."
+      ]
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "programmeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=45",
+      "sourceSection": "Section 4.1.1, joint NIPER JEE 2026 master programme charges",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 26022,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS (non-sponsored)"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC / ST (non-sponsored)",
+          "waiver": "Published tuition amount zero for this group"
+        },
+        {
+          "feeType": "Admission",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)"
+        },
+        {
+          "feeType": "Refundable security",
+          "amount": 27500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "refundable": true
+        },
+        {
+          "feeType": "Group insurance",
+          "amount": 4000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored)",
+          "note": "Covers two years as published"
+        },
+        {
+          "feeType": "Hostel admission",
+          "amount": 3496,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 4593,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        },
+        {
+          "feeType": "Electricity",
+          "amount": 4500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "General / OBC / EWS / SC / ST (non-sponsored); hostellers only"
+        }
+      ],
+      "sourceNotes": [
+        "Joint prospectus explicitly lists both campuses and M.S. (Pharm.) schedules. Tuition is not the whole programme cost. Other institute charges and sponsored candidates’ aggregate are not inferred. Non-hostellers do not pay hostel admission, electricity or room rent."
+      ]
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "institutionName": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "programmeName": "BTech (Food Technology)",
+      "programmeSourceUrl": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf#page=15",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf#page=37",
+      "sourceSection": "BTech Food Technology academic fees 2026-27",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 46170,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Standard tuition before any applicable waiver"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC/ST students",
+          "waiver": "Full tuition remission"
+        },
+        {
+          "feeType": "Combined published academic semester fee",
+          "amount": 75000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Standard schedule before tuition remission",
+          "includes": "Tuition and additional academic charges; not additive with tuition.",
+          "note": "Medical/insurance amount may change.",
+          "provisional": true
+        },
+        {
+          "feeType": "Combined one-time academic fees",
+          "amount": 24500,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All students",
+          "includes": "Includes refundable caution and library deposits; not additive with those deposits."
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 4350,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All students",
+          "refundable": true
+        },
+        {
+          "feeType": "Library deposit",
+          "amount": 650,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "All students",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Some other-category students receive income-based tuition remission limited to 5% of total intake; individual value not inferred. Hostel and mess not included."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "programmeName": "Post Graduate Programme in Management (PGP)",
+      "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/feestructure/",
+      "sourceSection": "Programme batch 2026–28, academic years 2026-27 and 2027-28",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Course fee",
+          "amount": 1200000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian students through CAT",
+          "appliesToYears": [
+            "2026-27",
+            "2027-28"
+          ],
+          "installments": 3
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 50000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian students through CAT",
+          "refundable": true,
+          "note": "Insurance premium adjustment against deposit applies."
+        },
+        {
+          "feeType": "Mess deposit",
+          "amount": 54000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian students through CAT",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "installments": 3,
+          "note": "Subject to actual mess bill; not final meal cost."
+        }
+      ],
+      "sourceNotes": [
+        "Other fee categories, including NRI/foreign candidates on the PGP page, are excluded. The final instalment includes an alumni fee of INR 11800, not represented as an admission payment. No whole-programme amount inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "programmeName": "Post Graduate Programme in Human Resource Management (PGP-HRM)",
+      "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-human-resource-management-pgp-hrm/",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-human-resource-management-pgp-hrm/fee-structure/",
+      "sourceSection": "Programme batch 2026–28, academic years 2026-27 and 2027-28",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Course fee",
+          "amount": 1035000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026-28 PGP-HRM published cohort",
+          "appliesToYears": [
+            "2026-27",
+            "2027-28"
+          ],
+          "installments": 3
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 50000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026-28 PGP-HRM published cohort",
+          "refundable": true,
+          "note": "Insurance premium adjustment against deposit applies."
+        },
+        {
+          "feeType": "Mess deposit",
+          "amount": 54000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026-28 PGP-HRM published cohort",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "installments": 3,
+          "note": "Subject to actual mess bill; not final meal cost."
+        }
+      ],
+      "sourceNotes": [
+        "Other fee categories, including NRI/foreign candidates on the PGP page, are excluded. The final instalment includes an alumni fee of INR 11800, not represented as an admission payment. No whole-programme amount inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "institutionName": "Indian Institute of Management Bodh Gaya",
+      "city": "Gaya",
+      "state": "Bihar",
+      "programmeName": "Master of Business Administration (MBA)",
+      "programmeSourceUrl": "https://iimbg.ac.in/programs/mba/",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://iimbg.ac.in/wp-content/uploads/2026/05/Fee_MBA.pdf#page=1",
+      "sourceSection": "Term-based fee schedule for 2026-28 admission",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 160000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 41000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Academic charges",
+          "amount": 80000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Admission fee",
+          "amount": 15000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Registration fee",
+          "amount": 6000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Career development fee",
+          "amount": 8000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "refundable": true,
+          "note": "Refund payable after programme completion as published."
+        },
+        {
+          "feeType": "Mess and laundry deposit",
+          "amount": 26000,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "note": "Initial term only; subsequent deposits variable. Remaining balance adjusted/refunded at completion."
+        },
+        {
+          "feeType": "Published course total",
+          "amount": 1796000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "includes": "Tuition, hostel rent and academic and other programme charges.",
+          "excludes": "Caution deposit and mess/laundry deposits shown separately.",
+          "note": "Do not add individual components to this total."
+        }
+      ],
+      "sourceNotes": [
+        "Six terms are displayed separately. Partial set of individually published components; not a computed total or complete fee schedule."
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "institutionName": "Indian Institute of Management Bodh Gaya",
+      "city": "Gaya",
+      "state": "Bihar",
+      "programmeName": "MBA – Digital Business and AI",
+      "programmeSourceUrl": "https://iimbg.ac.in/programs/mba-dbai/",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://iimbg.ac.in/wp-content/uploads/2026/05/Fee_MBA-%E2%80%93-Digital-Business-and-AI.pdf#page=1",
+      "sourceSection": "Term-based fee schedule for 2026-28 admission",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 160000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 20000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Academic charges",
+          "amount": 80000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Admission fee",
+          "amount": 15000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Registration fee",
+          "amount": 6000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Career development fee",
+          "amount": 8000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "refundable": true,
+          "note": "Refund payable after programme completion as published."
+        },
+        {
+          "feeType": "Mess and laundry deposit",
+          "amount": 26000,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "note": "Initial term only; subsequent deposits variable. Remaining balance adjusted/refunded at completion."
+        },
+        {
+          "feeType": "Published course total",
+          "amount": 1670000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "includes": "Tuition, hostel rent and academic and other programme charges.",
+          "excludes": "Caution deposit and mess/laundry deposits shown separately.",
+          "note": "Do not add individual components to this total."
+        }
+      ],
+      "sourceNotes": [
+        "Six terms are displayed separately. Partial set of individually published components; not a computed total or complete fee schedule."
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "institutionName": "Indian Institute of Management Bodh Gaya",
+      "city": "Gaya",
+      "state": "Bihar",
+      "programmeName": "MBA – Hospital & Healthcare Management",
+      "programmeSourceUrl": "https://iimbg.ac.in/programs/mba-hhm/",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://iimbg.ac.in/wp-content/uploads/2026/05/Fee_MBA-HHM.pdf#page=1",
+      "sourceSection": "Term-based fee schedule for 2026-28 admission",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 160000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Hostel rent",
+          "amount": 20000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Academic charges",
+          "amount": 80000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Admission fee",
+          "amount": 15000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Registration fee",
+          "amount": 6000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Career development fee",
+          "amount": 8000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Published 2026-28 admitted cohort"
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "refundable": true,
+          "note": "Refund payable after programme completion as published."
+        },
+        {
+          "feeType": "Mess and laundry deposit",
+          "amount": 26000,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "note": "Initial term only; subsequent deposits variable. Remaining balance adjusted/refunded at completion."
+        },
+        {
+          "feeType": "Published course total",
+          "amount": 1670000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Published 2026-28 admitted cohort",
+          "includes": "Tuition, hostel rent and academic and other programme charges.",
+          "excludes": "Caution deposit and mess/laundry deposits shown separately.",
+          "note": "Do not add individual components to this total."
+        }
+      ],
+      "sourceNotes": [
+        "Six terms are displayed separately. Partial set of individually published components; not a computed total or complete fee schedule."
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "sourceId": "IR-M-S-8918",
+      "programmeName": "Five Year Integrated Programme in Management (IPM)",
+      "reason": "Official fee page links the batch-specific 2026-31 schedule; not substituting PGP costs or another cohort.",
+      "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/fee-structure/"
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "programmeName": "Bachelor of Architecture",
+      "reason": "Located supernumerary-round notice only; defer rather than present it as general intake fee."
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "programmeName": "Bachelor of Planning",
+      "reason": "Located supernumerary-round notice only; defer rather than present it as general intake fee."
+    }
+  ]
+}

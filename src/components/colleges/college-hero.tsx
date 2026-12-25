@@ -5,6 +5,8 @@ import { Badge, RatingStars } from '@/components/ui/primitives';
 import { Breadcrumbs } from '@/components/shared/page-header';
 import { SafeLink } from '@/components/shared/safe-link';
 import { safeWebUrl } from '@/lib/url';
+import { collegeProfileImage } from '@/lib/media/college-gallery-source';
+import { gallerySourceLabel, publicImageMode } from '@/lib/media/public-gallery-media';
 import { CollegeCardActions } from './college-card-actions';
 import { CollegeTabs } from './college-tabs';
 import { formatCompactINR } from '@/lib/utils';
@@ -17,11 +19,10 @@ const metric = (value?: number) => typeof value === 'number' && Number.isFinite(
 export function CollegeHero({ college }: { college: CollegeDoc }) {
     const base = `/colleges/${college.slug}`;
     const websiteHref = safeWebUrl(college.contact?.website);
-    const seededStockBanner =
-        college.banner?.url.startsWith('https://images.unsplash.com/photo-') &&
-        !college.banner.mediaId &&
-        college.banner.alt === `${college.name} campus`;
-    const banner = college.banner?.url && !seededStockBanner ? college.banner.url : undefined;
+    const banner = collegeProfileImage(college, 'banner');
+    const logo = collegeProfileImage(college, 'logo');
+    const bannerMode = banner ? publicImageMode(banner) : 'source-only';
+    const logoMode = logo ? publicImageMode(logo) : 'source-only';
     const location = [college.cityName, college.stateName].filter(Boolean).join(', ');
     const ranking = college.ranking;
 
@@ -37,8 +38,17 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                 <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-5">
                     <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-line bg-white p-4 shadow-card sm:p-6">
                         {banner ? (
-                            <div aria-hidden="true" className="relative mb-4 h-28 overflow-hidden rounded-2xl border border-line sm:h-36">
-                                <PageBannerImage src={banner} priority sizes="(max-width: 1024px) 100vw, 850px" className="object-center" />
+                            <div className="mb-4">
+                                {bannerMode !== 'source-only' ? (
+                                    <div aria-hidden="true" className="relative h-28 overflow-hidden rounded-2xl border border-line sm:h-36">
+                                        {bannerMode === 'optimized' ? <PageBannerImage src={banner} priority sizes="(max-width: 1024px) 100vw, 850px" className="object-center" />
+                                            : <Image src={banner} alt="" fill unoptimized className="object-cover" />}
+                                    </div>
+                                ) : null}
+                                <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-ink-soft">
+                                    Profile image supplied for this listing; campus identity not independently verified.
+                                    <SafeLink href={banner} className="font-medium underline">{gallerySourceLabel(banner)}</SafeLink>
+                                </p>
                             </div>
                         ) : null}
                         <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -47,10 +57,11 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                         </div>
                         <div className="flex min-w-0 items-start gap-3 sm:gap-4">
                             <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white sm:h-20 sm:w-20">
-                                <Image src={college.logo?.url ?? '/brand/college-placeholder.svg'} alt="" width={80} height={80} className="h-full w-full object-contain p-1.5" />
+                                <Image src={logo && logoMode !== 'source-only' ? logo : '/brand/college-placeholder.svg'} alt="" width={80} height={80} unoptimized={logoMode === 'direct'} className="h-full w-full object-contain p-1.5" />
                             </span>
                             <div className="min-w-0">
                                 <h1 className="break-words font-display text-xl font-extrabold leading-[1.2] tracking-tight text-navy-900 sm:text-3xl lg:text-[32px]">{college.name}</h1>
+                                {logo && logoMode === 'source-only' ? <SafeLink href={logo} className="mt-1 text-xs text-navy-700 underline">Supplied logo source</SafeLink> : null}
                                 {college.shortName && college.shortName !== college.name ? <p className="mt-1 text-sm font-semibold text-navy-700">{college.shortName}</p> : null}
                             </div>
                         </div>

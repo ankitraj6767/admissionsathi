@@ -57,7 +57,7 @@ beforeEach(() => {
 });
 
 describe('college profile', () => {
-    it('shows identity, comparison and planning controls without inventing figures or presenting a seeded stock campus', () => {
+    it('shows identity, comparison and planning controls without inventing figures and labels non-seed supplied profile media', () => {
         const { container } = render(<CollegeHero college={profile} />);
         expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(profile.name);
         expect(screen.getByRole('button', { name: 'Compare' })).toBeInTheDocument();
@@ -67,7 +67,8 @@ describe('college profile', () => {
         expect(screen.getAllByText('Not recorded')).toHaveLength(2);
         expect(screen.getByText('No published reviews yet')).toBeInTheDocument();
         expect(screen.queryByText(/NIRF Overall/)).not.toBeInTheDocument();
-        expect(container.innerHTML).not.toContain('images.unsplash.com');
+        expect(screen.getByText(/Profile image supplied for this listing; campus identity not independently verified/)).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /images.unsplash.com/ })).toHaveAttribute('href', profile.banner?.url);
         expect(container.innerHTML).not.toContain('javascript:');
     });
 

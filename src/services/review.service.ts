@@ -3,9 +3,8 @@ import {
     aggregateApprovedReviews,
     aggregateCollegeRating,
     createReview,
-    findRecentReviewByEmail,
+    findRecentReviewByIdentity,
     findReviewById,
-    incrementReviewHelpful,
     listApprovedReviews,
     listReviewedColleges,
     updateReviewModeration,
@@ -14,16 +13,19 @@ import {
 import { findCollegeIdentity, setCollegeRating } from '@/db/repositories/college.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
-import { RATING_FIELDS, type ReviewFormInput } from '@/schemas/review.schema';
+import { RATING_FIELDS, reviewFormSchema, type ReviewFormInput } from '@/schemas/review.schema';
 import type { ModerationStatus } from '@/config/constants';
 import type { FilterGroup } from '@/components/shared/filter-panel';
-import type { ReviewDoc } from '@/db/models/content.model';
+import { validPublicReviewRating, type PublicReview } from '@/lib/review-privacy';
+import { acquireReviewGuard, extendReviewGuard, releaseReviewGuard } from '@/db/repositories/review-guard.repository';
+import { reviewIdentityKeys, reviewModerationKey, REVIEW_DUPLICATE_WINDOW_MS } from '@/lib/review-guard-key';
+import { ConflictError } from '@/lib/action-helpers';
+import { logger } from '@/lib/logger';
 import type { Paginated, SortOption } from '@/types/common';
 
 export const REVIEW_SORTS: SortOption[] = [
     { label: 'Most recent', value: 'recent' },
     { label: 'Highest rated', value: 'rating-high' },
-    { label: 'Most helpful', value: 'helpful' },
 ];
 
 /** Sub-ratings shown on a review card (overall is rendered separately). */
@@ -46,10 +48,10 @@ export function resolveReviewFilters(params: ReviewsHubSearchParams): ApprovedRe
     const sort = REVIEW_SORTS.some((option) => option.value === params.sort) ? params.sort : 'recent';
 
     return {
-        collegeSlug: params.college?.trim().slice(0, 160) || undefined,
+        collegeSlug: typeof params.college === 'string' ? params.college.trim().slice(0, 160) || undefined : undefined,
         minRating: Number.isFinite(rating) && rating >= 1 && rating <= 5 ? rating : undefined,
         sort,
-        page: Math.max(1, Number(params.page) || 1),
+        page: Math.min(1000, Math.max(1, Math.floor(Number(params.page) || 1))),
         pageSize: 10,
     };
 }
@@ -57,7 +59,7 @@ export function resolveReviewFilters(params: ReviewsHubSearchParams): ApprovedRe
 /** Paginated approved reviews across all colleges (never cached — page-specific). */
 export async function searchApprovedReviews(
     filters: ApprovedReviewFilters,
-): Promise<Paginated<ReviewDoc>> {
+): Promise<Paginated<PublicReview>> {
     return toPlain(await listApprovedReviews(filters));
 }
 
@@ -84,8 +86,8 @@ export const getApprovedReviewSummary = cached(
             })),
         };
     },
-    ['review-summary-without-demo-v1'],
-    { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.medium },
+    ['review-summary-public-integrity-v2'],
+    { tags: [CACHE_TAGS.reviews, CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium },
 );
 
 /** Filter groups for the reviews hub (college + minimum rating). */
@@ -115,8 +117,8 @@ export const buildReviewFilterGroups = cached(
             },
         ];
     },
-    ['review-filter-groups-without-demo-v1'],
-    { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
+    ['review-filter-groups-public-integrity-v2'],
+    { tags: [CACHE_TAGS.reviews, CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
 );
 
 /** Resolves a college slug to its display name for headings and metadata. */
@@ -125,14 +127,11 @@ export const getReviewedCollegeName = cached(
         const colleges = await listReviewedColleges(100);
         return colleges.find((college) => college.slug === slug)?.name ?? null;
     },
-    ['reviewed-college-name-without-demo-v1'],
-    { tags: [CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
+    ['reviewed-college-name-public-integrity-v2'],
+    { tags: [CACHE_TAGS.reviews, CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
 );
 
 /* ------------------------------- write flows ------------------------------ */
-
-/** A student may only review the same college once inside this window. */
-const DUPLICATE_WINDOW_MS = 30 * 86_400_000;
 
 export type SubmitReviewOutcome =
     | { status: 'created'; id: string; collegeName: string; collegeSlug: string }
@@ -147,36 +146,46 @@ export type SubmitReviewOutcome =
 export async function submitReview(
     input: ReviewFormInput & { userId?: string; ipHash?: string },
 ): Promise<SubmitReviewOutcome> {
+    // Revalidate public data even when called from another server-side entry point.
+    input = { ...reviewFormSchema.parse(input), userId: input.userId, ipHash: input.ipHash };
     const college = await findCollegeIdentity(input.collegeId);
-    if (!college) return { status: 'college_not_found' };
+    if (!college || college.slug !== input.collegeSlug) return { status: 'college_not_found' };
 
-    const duplicate = await findRecentReviewByEmail(
-        String(college._id),
-        input.email,
-        new Date(Date.now() - DUPLICATE_WINDOW_MS),
-    );
-    if (duplicate) return { status: 'duplicate' };
+    const collegeId = String(college._id);
+    const lease = await acquireReviewGuard(reviewIdentityKeys(collegeId, input.email, input.userId));
+    if (!lease) return { status: 'duplicate' };
+    const duplicate = await findRecentReviewByIdentity(collegeId, input.email, new Date(Date.now() - REVIEW_DUPLICATE_WINDOW_MS), input.userId);
+    if (duplicate) {
+        await releaseReviewGuard(lease);
+        return { status: 'duplicate' };
+    }
 
+    // Keep a short lease if the write fails ambiguously. The persisted rolling
+    // duplicate read protects retries after the lease expires.
     const id = await createReview({
         college: college._id,
         collegeName: college.name,
         collegeSlug: college.slug,
         user: input.userId,
-        authorName: input.isAnonymous ? 'Anonymous student' : input.authorName,
+        authorName: input.isAnonymous ? 'Anonymous reviewer' : input.authorName,
         isAnonymous: input.isAnonymous,
         email: input.email,
-        courseName: input.courseName || undefined,
-        passingYear: input.passingYear,
+        courseName: input.isAnonymous ? undefined : input.courseName || undefined,
+        passingYear: input.isAnonymous ? undefined : input.passingYear,
         title: input.title,
         reviewText: input.reviewText,
         pros: input.pros || undefined,
         cons: input.cons || undefined,
         ratings: input.ratings,
-        verificationStatus: input.userId ? 'email_verified' : 'unverified',
+        // Neither a session nor a supplied email establishes enrollment or
+        // independent verification. Current workflow has no verification step.
+        verificationStatus: 'unverified',
         moderationStatus: 'pending',
         ipHash: input.ipHash,
         createdBy: input.userId,
     });
+    try { await extendReviewGuard(lease, new Date(Date.now() + REVIEW_DUPLICATE_WINDOW_MS)); }
+    catch { logger.warn('review.guard_extension_failed'); }
 
     return { status: 'created', id, collegeName: college.name, collegeSlug: college.slug };
 }
@@ -203,25 +212,33 @@ export interface ModeratedReview {
 export async function moderateReview(
     input: ModerateReviewInput,
 ): Promise<ModeratedReview | null> {
-    const review = await findReviewById(input.id);
-    if (!review) return null;
-
-    await updateReviewModeration(input.id, {
-        moderationStatus: input.moderationStatus,
-        moderationNote: input.moderationNote,
-        moderatedBy: input.moderatorId,
-        moderatedAt: new Date(),
-        ...(input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
-    });
-
-    await recomputeCollegeRating(String(review.college));
-
-    return {
-        id: String(review._id),
-        title: review.title,
-        collegeSlug: review.collegeSlug,
-        previousStatus: review.moderationStatus,
-    };
+    const initial = await findReviewById(input.id);
+    if (!initial) return null;
+    // Serialize decisions for the same college across moderators so a stale
+    // aggregate cannot overwrite a newer approved-review breakdown.
+    const lease = await acquireReviewGuard([reviewModerationKey(String(initial.college))]);
+    if (!lease) throw new ConflictError('Another moderation decision is underway for this college. Reload and retry.');
+    try {
+        const review = await findReviewById(input.id);
+        if (!review) return null;
+        if (String(review.college) !== String(initial.college)) throw new ConflictError('Review changed. Reload and retry.');
+        if (input.moderationStatus === 'approved') {
+            if (!await findCollegeIdentity(String(review.college))) throw new ConflictError('A review can only be approved for a published college.');
+            if (!validPublicReviewRating(review.ratings?.overall)) throw new ConflictError('A review needs a valid overall rating before approval.');
+        }
+        const updated = await updateReviewModeration(input.id, {
+            moderationStatus: input.moderationStatus,
+            moderationNote: input.moderationNote,
+            moderatedBy: input.moderatorId,
+            moderatedAt: new Date(),
+            ...(input.moderationStatus !== 'approved' ? { isFeatured: false } : input.isFeatured !== undefined ? { isFeatured: input.isFeatured } : {}),
+        }, { status: review.moderationStatus, updatedAt: review.updatedAt });
+        if (!updated) throw new ConflictError('Review changed during moderation. Reload and retry.');
+        await recomputeCollegeRating(String(review.college));
+        return { id: String(review._id), title: review.title, collegeSlug: review.collegeSlug, previousStatus: review.moderationStatus };
+    } finally {
+        await releaseReviewGuard(lease);
+    }
 }
 
 /**
@@ -241,9 +258,4 @@ export async function recomputeCollegeRating(collegeId: string): Promise<void> {
         valueForMoney: Number((stats?.valueForMoney ?? 0).toFixed(2)),
         count: stats?.count ?? 0,
     });
-}
-
-/** Helpful votes only count on approved reviews. */
-export async function markReviewHelpful(id: string): Promise<void> {
-    await incrementReviewHelpful(id);
 }

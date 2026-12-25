@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation';
 import { KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { getCollegeDetail } from '@/services/college.service';
 import { formatCompactINR } from '@/lib/utils';
+import { safeMapEmbedUrl } from '@/lib/map-embed';
+import { getCampusFacilityFallback, hasAdminFacilities } from '@/lib/campus-facility-evidence';
+import { CampusFacilityEvidenceList } from '@/components/colleges/campus-facility-evidence';
 
 export default async function CollegeFacilitiesPage({
     params,
@@ -12,13 +15,17 @@ export default async function CollegeFacilitiesPage({
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
     const { college } = detail;
+    const mapEmbed = safeMapEmbedUrl(college.mapEmbedUrl);
+    const facilityEvidence = getCampusFacilityFallback(college);
+    const publishedFacilities = hasAdminFacilities(college);
+    const hasResidenceSource = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
     return (
         <div className="space-y-4">
             <SectionCard title="Campus facilities" icon="Building2">
-                {college.facilities?.length ? (
+                {publishedFacilities ? (
                     <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-                        {college.facilities.map((facility) => (
+                        {college.facilities.filter((facility) => facility.trim()).map((facility) => (
                             <li
                                 key={facility}
                                 className="rounded-[10px] border border-line bg-muted/50 px-3 py-2.5 text-[12px] font-semibold text-ink"
@@ -27,8 +34,10 @@ export default async function CollegeFacilitiesPage({
                             </li>
                         ))}
                     </ul>
+                ) : facilityEvidence?.items.length ? (
+                    <CampusFacilityEvidenceList evidence={facilityEvidence} />
                 ) : (
-                    <p className="text-[13px] text-ink-soft">Facility details are being updated.</p>
+                    <p className="text-[13px] text-ink-soft">Verified facility details are not published on this profile. Check the institution’s official website for campus facilities.</p>
                 )}
             </SectionCard>
 
@@ -36,7 +45,7 @@ export default async function CollegeFacilitiesPage({
                 <KeyValueGrid
                     columns={3}
                     items={[
-                        { label: 'Hostel', value: college.hostelAvailable === true ? 'Available' : 'Not verified' },
+                        { label: 'Hostel', value: college.hostelAvailable === true ? 'Listed on profile; confirm allotment' : hasResidenceSource ? 'Institution describes housing; allotment not verified' : 'Not verified' },
                         { label: 'Hostel fee (from)', value: formatCompactINR(college.hostelFeeRange?.min) },
                         { label: 'Hostel fee (up to)', value: formatCompactINR(college.hostelFeeRange?.max) },
                     ]}
@@ -56,13 +65,14 @@ export default async function CollegeFacilitiesPage({
                 <RichText html={college.facultyHtml} />
             </SectionCard>
 
-            {college.mapEmbedUrl ? (
+            {mapEmbed ? (
                 <SectionCard title="Location" icon="MapPin">
                     <div className="aspect-video w-full overflow-hidden rounded-[12px] border border-line">
                         <iframe
-                            src={college.mapEmbedUrl}
+                            src={mapEmbed}
                             title={`${college.name} location map`}
                             loading="lazy"
+                            referrerPolicy="no-referrer"
                             className="h-full w-full"
                         />
                     </div>

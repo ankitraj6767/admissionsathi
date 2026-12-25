@@ -7,6 +7,7 @@ import {
     countColleges,
     getCollegeBySlug,
     getCollegeBySlugHistory,
+    hasStoredCollegeCourseRelations,
     listColleges,
     listCollegeCourses,
     listCollegeRankings,
@@ -259,7 +260,7 @@ const loadCollegeDetail = cached(
         };
         return toPlain({ college: { ...college, rating } });
     },
-    ['college-detail-core'],
+    ['college-detail-core-v2-review-integrity'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 
@@ -272,6 +273,12 @@ export const getCollegeDetailCourses = cached(
     ['college-detail-courses'],
     { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
 );
+
+/** Uncached all-status relation existence, used to prevent reference fallback
+ * from bypassing admin edits or deliberately inactive programme records. */
+export function checkCollegeProgrammeRelations(collegeId: string): Promise<boolean | null> {
+    return hasStoredCollegeCourseRelations(collegeId);
+}
 
 const loadCollegeExamLinks = cached((examIds: string[]) => listExamLinksByIds(examIds), ['college-detail-exam-links'], {
     tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.long,
@@ -291,7 +298,7 @@ export const getCollegeOverviewLists = cached(
         ]);
         return toPlain({ reviews, similar, rankings });
     },
-    ['college-overview-lists'],
+    ['college-overview-lists-v2-review-privacy'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 

@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ArrowRight, CalendarDays, Compass, Search } from 'lucide-react';
 import { SearchBox } from '@/components/search/search-box';
-import { CounsellingForm } from '@/components/forms/counselling-form';
 import { Icon } from '@/components/ui/icon';
 import { HomepageSourceAttribution } from './source-attribution';
 import { hasHomepageSource } from '@/config/homepage-sources';
@@ -12,14 +11,12 @@ import { toneStyles } from '@/components/ui/primitives';
 import { cn } from '@/lib/utils';
 import type { HeroConfig, QuickActionsConfig } from '@/schemas/homepage.schema';
 import type { ResolvedSection } from '@/services/homepage.service';
-import type { SelectOption } from '@/types/common';
+import type { ReactNode } from 'react';
 
 interface HeroSectionProps {
     hero: ResolvedSection<HeroConfig>;
     quickActions: ResolvedSection<QuickActionsConfig>;
-    courses: SelectOption[];
-    states: SelectOption[];
-    consentText: string;
+    formContent?: ReactNode;
     showQuickActions: boolean;
 }
 
@@ -42,9 +39,7 @@ function resolveHeroImage<T extends { url: string } | null | undefined>(image: T
 export function HeroSection({
     hero,
     quickActions,
-    courses,
-    states,
-    consentText,
+    formContent,
     showQuickActions,
 }: HeroSectionProps) {
     const config = hero.config;
@@ -240,21 +235,7 @@ export function HeroSection({
                     ) : null}
                     {form ? (
                         <div className="relative min-w-0 lg:col-start-2 lg:row-start-1">
-                            <CounsellingForm
-                                title={form.title}
-                                subtitle={form.subtitle}
-                                submitLabel={form.submitLabel}
-                                badges={form.badges}
-                                courses={courses}
-                                states={states}
-                                showEmail={form.showEmail}
-                                showState={form.showState}
-                                consentText={consentText}
-                                source="homepage_counselling_form"
-                                sourceDetail="hero"
-                                variant="dark"
-                                className="rounded-[24px] lg:rounded-[28px]"
-                            />
+                            {formContent}
                         </div>
                     ) : null}
                 </div>

@@ -209,5 +209,6 @@ const examDateSchema = new Schema<ExamDateDoc>(
 
 examDateSchema.plugin(auditPlugin);
 examDateSchema.index({ exam: 1, examYear: -1, startDate: 1 });
+examDateSchema.index({ status: 1, startDate: 1 }, { name: 'upcoming_exam_dates_v1' });
 
 export const ExamDate = registerModel<ExamDateDoc, Model<ExamDateDoc>>('ExamDate', examDateSchema);

@@ -1,20 +1,21 @@
 import { z } from 'zod';
+import { safeCmsDestination, safeWebUrl } from '@/lib/url';
 import { HOMEPAGE_SECTION_KEYS, THEME_COLORS } from '@/config/constants';
 
 /** Shared primitives */
 const tone = z.enum(THEME_COLORS);
-const url = z.string().min(1).max(400);
+const url = z.string().min(1).max(400).refine((value) => safeCmsDestination(value) !== null, 'Use a safe internal path or HTTP(S) URL.').transform((value) => safeCmsDestination(value)!);
 const label = z.string().min(1).max(120);
 
 // Legacy rows without evidence remain valid for editors, but are not shown as
 // public statistics until both source fields have been supplied.
 const sourceFields = {
-    sourceUrl: z.string().url().max(500).refine((value) => value.startsWith('https://'), 'Use an HTTPS source URL.').optional(),
+    sourceUrl: z.string().url().max(500).refine((value) => value.startsWith('https://') && safeWebUrl(value) !== null, 'Use an HTTPS source URL.').optional(),
     asOf: z.iso.date().optional(),
 };
 
 const imageRefSchema = z.object({
-    url: z.string().min(1).max(500),
+    url: z.string().min(1).max(500).refine((value) => safeCmsDestination(value) !== null, 'Use a safe image URL.').transform((value) => safeCmsDestination(value)!),
     alt: z.string().max(300).optional(),
     mediaId: z.string().optional(),
 });
@@ -307,7 +308,7 @@ export const updateHomepageSectionSchema = z.object({
     subheading: z.string().max(300).optional(),
     description: z.string().max(1000).optional(),
     ctaLabel: z.string().max(60).optional(),
-    ctaUrl: z.string().max(300).optional(),
+    ctaUrl: z.string().max(300).refine((value) => !value.trim() || safeCmsDestination(value) !== null, 'Use a safe internal path or HTTP(S) URL.').transform((value) => value.trim() ? safeCmsDestination(value)! : '').optional(),
     config: z.record(z.string(), z.unknown()).optional(),
     saveAsDraft: z.boolean().default(false),
 });

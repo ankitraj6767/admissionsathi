@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { sanitizeDisplayHtml } from '@/lib/html/sanitize';
 
 // Reuse the shared view code for navigation instead of serializing every
 // wrapper and icon into the RSC response. Rich text stays on the server.
@@ -6,17 +7,13 @@ export { CtaBanner, KeyValueGrid, LinkTileGrid, SectionCard } from './section-vi
 
 /** Renders CMS rich text safely-scoped inside the `.prose-sathi` stylesheet. */
 export function RichText({ html, className }: { html?: string; className?: string }) {
-    if (!html) return null;
+    const safeHtml = sanitizeDisplayHtml(html);
+    if (!safeHtml) return null;
     return (
         <div
             className={cn('prose-sathi', className)}
-            /**
-             * Safe because every write path runs `sanitizeRichText`
-             * (`src/lib/html/sanitize.ts`) inside the Zod schema, so the stored
-             * value is already reduced to the allow-list this stylesheet covers.
-             * Never pass visitor-submitted HTML here — only CMS fields.
-             */
-            dangerouslySetInnerHTML={{ __html: html }}
+            // Imported and pre-sanitizer CMS rows are untrusted at render time.
+            dangerouslySetInnerHTML={{ __html: safeHtml }}
         />
     );
 }

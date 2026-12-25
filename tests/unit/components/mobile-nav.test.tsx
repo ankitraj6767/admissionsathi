@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('next/navigation', () => ({
-    usePathname: () => '/',
+import userEvent from '@testing-library/user-event';
+import type { NavNode } from '@/types/navigation';
+const location = vi.hoisted(() => ({pathname:'/'}));
+vi.mock('next/navigation', () => ({ usePathname: () => location.pathname }));
+vi.mock('next-auth/react', () => ({ signOut: vi.fn() }));
+vi.mock('@/lib/analytics/client', () => ({ flushFirstParty: vi.fn() }));
+vi.mock('@/components/ui/intent-link', () => ({
+    IntentLink: ({href,children,onClick,...props}: React.AnchorHTMLAttributes<HTMLAnchorElement>) =>
+        <a href={href} {...props} onClick={(event) => { event.preventDefault(); onClick?.(event); }}>{children}</a>,
 }));
+beforeEach(() => { location.pathname = '/'; });
 
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { DEFAULT_BRANDING } from '@/lib/branding';
@@ -43,4 +51,52 @@ describe('MobileNav account destinations', () => {
         expect(await screen.findByRole('link', { name: 'My Dashboard' })).toHaveAttribute('href', '/dashboard');
         expect(screen.queryByRole('link', { name: 'Admin Dashboard' })).not.toBeInTheDocument();
     });
+});
+
+const leaf: NavNode = {id:'match',label:'Find my college match',url:'/college-match',itemType:'link',visibility:'public',children:[],isNew:false,isFeatured:true,openInNewTab:false};
+const branch: NavNode = {...leaf,id:'colleges',label:'Colleges',url:'/colleges',itemType:'mega',children:[leaf]};
+const props = {items:[branch],isAuthenticated:false,isStaff:false,isSessionLoading:false,branding:DEFAULT_BRANDING};
+
+it('focuses close, makes background inert, traps Tab and restores the opener', async () => {
+    const user = userEvent.setup();
+    const {container} = render(<MobileNav {...props} />);
+    const opener = screen.getByRole('button',{name:'Open menu'});
+    await user.click(opener);
+    const dialog = screen.getByRole('dialog',{name:'Site menu'});
+    expect(within(dialog).getByRole('button',{name:'Close menu'})).toHaveFocus();
+    expect(container).toHaveAttribute('inert');
+    const first = within(dialog).getByRole('link',{name:/Admission Sathi home/i});
+    const last = within(dialog).getByRole('link',{name:'Login / Sign up'});
+    first.focus();
+    await user.tab({shift:true});
+    expect(last).toHaveFocus();
+    await user.tab();
+    expect(first).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(opener).toHaveFocus();
+    expect(container).not.toHaveAttribute('inert');
+});
+
+it('opens the active section and never reopens a previous drawer on back navigation', async () => {
+    const user = userEvent.setup();
+    location.pathname = '/college-match';
+    const {rerender} = render(<MobileNav {...props} />);
+    await user.click(screen.getByRole('button',{name:'Open menu'}));
+    expect(screen.getByRole('button',{name:'Colleges'})).toHaveAttribute('aria-expanded','true');
+    expect(screen.getByRole('link',{name:'Find my college match'})).toHaveAttribute('aria-current','page');
+    location.pathname = '/courses'; rerender(<MobileNav {...props} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    location.pathname = '/college-match'; rerender(<MobileNav {...props} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('button',{name:'Open menu'})).toHaveAttribute('aria-expanded','false');
+});
+
+it('closes even when a footer action links to the already open page', async () => {
+    const user = userEvent.setup();
+    location.pathname = '/book-counselling';
+    render(<MobileNav {...props} />);
+    await user.click(screen.getByRole('button',{name:'Open menu'}));
+    await user.click(screen.getByRole('link',{name:'Book Free Counselling'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('button',{name:'Open menu'})).toHaveFocus();
 });
