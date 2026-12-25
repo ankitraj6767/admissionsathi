@@ -4,7 +4,7 @@
  */
 export const PLANNER_STORAGE_KEY = 'admission-sathi.planner.v1';
 export const MAX_PLAN_ITEMS = 60;
-export const MAX_PLAN_TEXT = 160;
+export const MAX_PLAN_TEXT = 240;
 
 export const PLAN_STEPS = [
     { id: 'research', label: 'Research college and programme' },
@@ -27,7 +27,18 @@ export const PLAN_STATUSES = [
 
 export type PlanStep = (typeof PLAN_STEPS)[number]['id'];
 export type PlanStatus = (typeof PLAN_STATUSES)[number]['id'];
-export type PlanInput = { college: string; programme: string; targetDate: string };
+export type PlanInput = {
+    college: string;
+    programme: string;
+    targetDate: string;
+    /** Optional public college identity, never an admission or programme guarantee. */
+    catalogueSlug?: string;
+};
+
+export function isPlannerCatalogueSlug(value: unknown): value is string {
+    return typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,139}$/.test(value);
+}
+
 export type PlanItem = PlanInput & {
     id: string;
     status: PlanStatus;
@@ -64,15 +75,18 @@ export function isPastTarget(item: PlanItem, today: string): boolean {
 export function isDuplicatePlan(items: PlanItem[], input: PlanInput, exceptId?: string): boolean {
     const normalize = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase();
     return items.some((item) => item.id !== exceptId
-        && normalize(item.college) === normalize(input.college)
+        && (item.catalogueSlug && input.catalogueSlug
+            ? item.catalogueSlug === input.catalogueSlug
+            : normalize(item.college) === normalize(input.college))
         && normalize(item.programme) === normalize(input.programme));
 }
 
 export function validatePlanInput(input: PlanInput): string | null {
     if (!input.college.trim()) return 'Enter the name of a college or university.';
     if (input.college.trim().length > MAX_PLAN_TEXT || input.programme.trim().length > MAX_PLAN_TEXT) {
-        return 'College and programme names must be 160 characters or fewer.';
+        return `College and programme names must be ${MAX_PLAN_TEXT} characters or fewer.`;
     }
+    if (input.catalogueSlug !== undefined && !isPlannerCatalogueSlug(input.catalogueSlug)) return 'Choose a valid catalogue college.';
     if (input.targetDate && !isPlanDate(input.targetDate)) return 'Choose a valid personal target date.';
     return null;
 }
@@ -83,6 +97,7 @@ export function createPlan(input: PlanInput, id: string): PlanItem {
         college: input.college.trim(),
         programme: input.programme.trim(),
         targetDate: input.targetDate,
+        ...(input.catalogueSlug ? { catalogueSlug: input.catalogueSlug } : {}),
         status: 'planning',
         completed: [],
     };
@@ -129,14 +144,16 @@ export function decodePlans(raw: string | null): PlanItem[] | null {
         for (const value of payload.items) {
             if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
             const record = value as Record<string, unknown>;
-            const { id, college, programme, targetDate, status, completed } = record;
+            const { id, college, programme, targetDate, status, completed, catalogueSlug } = record;
             if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(id) || ids.has(id)
                 || typeof college !== 'string' || typeof programme !== 'string' || typeof targetDate !== 'string'
+                || (catalogueSlug !== undefined && !isPlannerCatalogueSlug(catalogueSlug))
                 || typeof status !== 'string' || !statuses.has(status)
                 || !Array.isArray(completed) || completed.some((step) => typeof step !== 'string' || !steps.has(step))) {
                 return null;
             }
-            const input = { college: college.trim(), programme: programme.trim(), targetDate };
+            const input: PlanInput = { college: college.trim(), programme: programme.trim(), targetDate,
+                ...(isPlannerCatalogueSlug(catalogueSlug) ? { catalogueSlug } : {}) };
             if (validatePlanInput(input) || isDuplicatePlan(items, input)) return null;
             ids.add(id);
             items.push({

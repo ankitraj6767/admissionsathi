@@ -205,11 +205,13 @@ Read directly by `src/db/seeds/seed-core.ts`; not part of the Zod schema.
 | Variable | Required | Scope | Purpose | Example |
 | --- | --- | --- | --- | --- |
 | `SEED_SUPER_ADMIN_EMAIL` | No (default `admin@admissionsathi.org`) | script | Super-admin login created by `npm run db:seed` | `admin@admissionsathi.org` |
-| `SEED_SUPER_ADMIN_PASSWORD` | No (default `Admin@12345`) | script | Super-admin password | `Admin@12345` |
+| `SEED_SUPER_ADMIN_PASSWORD` | Required for demo seed | script | Explicit strong local super-admin password | (private) |
 | `SEED_STUDENT_EMAIL` | No (default `student@admissionsathi.org`) | script | Demo student login | `student@admissionsathi.org` |
-| `SEED_STUDENT_PASSWORD` | No (default `Student@12345`) | script | Demo student password | `Student@12345` |
+| `SEED_STUDENT_PASSWORD` | Required for demo seed | script | Explicit strong local student password | (private) |
+| `SEED_STAFF_PASSWORD` | Required for demo seed | script | Explicit strong local staff password | (private) |
+| `SEED_CONFIRM_DATABASE` | Required for demo seed | script | Exact dedicated local demo database name | `admissionsathi_dev` |
 
-The eight demo staff accounts (`content@`, `colleges@`, `exams@`, `predictors@`, `leads@`, `finance@`, `support@`, `analyst@admissionsathi.org`) use the hard-coded password `Staff@12345` and cannot be configured through environment variables.
+The eight demo staff accounts (`content@`, `colleges@`, `exams@`, `predictors@`, `leads@`, `finance@`, `support@`, `analyst@admissionsathi.org`) use the explicitly configured local `SEED_STAFF_PASSWORD`. All three passwords must be distinct, at least 16 characters with upper/lowercase and a digit, and no more than 72 UTF-8 bytes. Full demo seeds are blocked against remote MongoDB and deployed environments.
 
 ## `.env.example` differences
 

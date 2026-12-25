@@ -222,4 +222,4 @@ See [docs/testing.md](docs/testing.md) for the full breakdown. The `analyze` scr
 ```
 
 
-The staff password `Staff@12345` is hard-coded in the seed script. These accounts exist for local development only — delete or rotate them before any deployment that is reachable publicly.
+Demo seeding requires a standalone local MongoDB, a dedicated database ending in _dev, _demo or _test, matching SEED_CONFIRM_DATABASE, and explicit distinct strong SEED_SUPER_ADMIN_PASSWORD, SEED_STUDENT_PASSWORD and SEED_STAFF_PASSWORD values. These accounts must never be used on deployed environments. Previously seeded credentials may still exist: remove or rotate those accounts separately.

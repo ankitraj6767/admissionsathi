@@ -9,6 +9,7 @@ import { ComparisonToolbar } from '@/components/colleges/comparison-toolbar';
 import { ComparisonMatrix } from '@/components/colleges/comparison-matrix';
 import { buildComparison, getComparisonByShareId } from '@/services/comparison.service';
 import { normalizeComparisonSlugs } from '@/lib/college-comparison';
+import { plannerCatalogueSelectionHref } from '@/lib/planner-catalogue';
 import { listFeaturedColleges } from '@/db/repositories/college.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -126,7 +127,7 @@ export default async function CompareCollegesPage({
                         <h2 className="text-lg font-extrabold text-navy-800">Next step: build your admission plan</h2>
                         <p className="mt-1 text-sm text-ink-soft">Organise application checklists and personal target dates for your shortlist.</p>
                     </div>
-                    <Button asChild variant="navy" size="md"><Link href="/admission-planner">Open admission planner →</Link></Button>
+                    <Button asChild variant="navy" size="md"><Link href={plannerCatalogueSelectionHref(selected.map((college) => college.slug))}>Open admission planner →</Link></Button>
                 </div>
 
                 <CtaBanner

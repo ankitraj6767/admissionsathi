@@ -3,6 +3,8 @@ import { CtaBanner, DataNotice, KeyValueGrid, RichText, SectionCard } from '@/co
 import { Badge } from '@/components/ui/primitives';
 import { getCollegeDetail } from '@/services/college.service';
 import { formatCompactINR } from '@/lib/utils';
+import { NirfPlacementCohorts } from '@/components/colleges/nirf-placement-cohorts';
+import { getNirfPlacementFallback, hasPublishedPlacementData } from '@/lib/nirf-placement-evidence';
 
 export default async function CollegePlacementsPage({
     params,
@@ -15,10 +17,12 @@ export default async function CollegePlacementsPage({
 
     const { college } = detail;
     const placement = college.placement;
+    const hasPlacement = hasPublishedPlacementData(placement);
+    const historicalEvidence = getNirfPlacementFallback(college);
 
     return (
         <div className="space-y-4">
-            <SectionCard
+            {hasPlacement ? <SectionCard
                 title="Placement highlights"
                 icon="TrendingUp"
                 description={placement?.year ? `Reported for the ${placement.year} cycle` : undefined}
@@ -31,13 +35,25 @@ export default async function CollegePlacementsPage({
                         { label: 'Median package', value: formatCompactINR(placement?.medianPackage) },
                         {
                             label: 'Students placed',
-                            value: placement?.placementPercentage ? `${placement.placementPercentage}%` : '—',
+                            value: placement?.placementPercentage != null ? `${placement.placementPercentage}%` : '—',
                         },
                     ]}
                 />
                 <RichText className="mt-4" html={placement?.summaryHtml} />
                 <DataNotice className="mt-4" note={college.dataSourceNote} />
-            </SectionCard>
+            </SectionCard> : historicalEvidence ? (
+                <>
+                    <NirfPlacementCohorts evidence={historicalEvidence} />
+                    <DataNotice note={college.dataSourceNote} />
+                </>
+            ) : (
+                <SectionCard title="Placement information" icon="TrendingUp">
+                    <p className="rounded-xl border border-line bg-muted/30 p-4 text-sm leading-relaxed text-ink-soft">
+                        Current verified placement metrics are not available on this profile. Consult the institution’s official placement office before making a decision.
+                    </p>
+                    <DataNotice className="mt-4" note={college.dataSourceNote} />
+                </SectionCard>
+            )}
 
             {placement?.topRecruiters?.length ? (
                 <SectionCard title="Recruiters" icon="Briefcase">
@@ -62,7 +78,7 @@ export default async function CollegePlacementsPage({
 
             <CtaBanner
                 title="Want a realistic placement expectation for your branch?"
-                description="Counsellors share branch-level trends and help you build a backup plan."
+                description="Ask about available official branch-level reports and build a backup plan."
                 ctaLabel="Book free counselling"
                 ctaUrl={`/book-counselling?college=${college.slug}`}
                 tone="teal"

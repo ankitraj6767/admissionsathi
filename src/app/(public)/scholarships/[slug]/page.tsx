@@ -88,7 +88,7 @@ export default async function ScholarshipDetailPage({
                             rel="noopener noreferrer nofollow"
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                         >
-                            Apply on official portal
+                            Check official application portal
                         </a>
                     ) : undefined
                 }
@@ -105,16 +105,19 @@ export default async function ScholarshipDetailPage({
                                     { label: 'Benefit type', value: scholarship.benefitType },
                                     {
                                         label: 'Amount',
-                                        value: scholarship.amountMax
-                                            ? `${formatCurrency(scholarship.amountMin ?? 0)} – ${formatCurrency(scholarship.amountMax)}`
-                                            : (scholarship.amountNote ?? '—'),
+                                        value: scholarship.amountNote ?? (scholarship.amountMax != null
+                                            ? scholarship.amountMin != null && scholarship.amountMin !== scholarship.amountMax
+                                                ? `${formatCurrency(scholarship.amountMin)} – ${formatCurrency(scholarship.amountMax)}`
+                                                : scholarship.amountMin == null ? `Up to ${formatCurrency(scholarship.amountMax)}` : formatCurrency(scholarship.amountMax)
+                                            : 'See official guidelines'),
                                     },
-                                    { label: 'Application opens', value: formatDate(scholarship.applicationStart) },
-                                    { label: 'Deadline', value: formatDate(scholarship.applicationDeadline) },
+                                    { label: 'Listed application opens', value: scholarship.applicationStart ? formatDate(scholarship.applicationStart) : 'Check official portal' },
+                                    { label: 'Listed student deadline', value: scholarship.applicationDeadline ? formatDate(scholarship.applicationDeadline) : 'Check official portal' },
                                     {
                                         label: 'Status',
                                         value: (
                                             <ScholarshipStatus
+                                                opening={scholarship.applicationStart ? String(scholarship.applicationStart) : null}
                                                 deadline={
                                                     scholarship.applicationDeadline
                                                         ? String(scholarship.applicationDeadline)
@@ -158,6 +161,7 @@ export default async function ScholarshipDetailPage({
                                     <li key={document}>{document}</li>
                                 ))}
                             </ul>
+                            {!scholarship.documentsRequired.length ? <p className="text-sm text-ink-soft">See the official scheme guidelines for the complete documents required for your application or renewal.</p> : null}
                         </SectionCard>
 
                         {scholarship.faqs?.length ? (
@@ -191,7 +195,7 @@ export default async function ScholarshipDetailPage({
                                                 <span className="mt-0.5 block text-[11px] text-ink-soft">
                                                     {verifiedAicteDemoScholarship(item)
                                                         ? `Student deadline: ${AICTE_2026_NSP.studentDeadline}`
-                                                        : item.amountMax ? `Up to ${formatCompactINR(item.amountMax)}` : item.benefitType}
+                                                        : (item.amountNote ?? (item.amountMax ? `Up to ${formatCompactINR(item.amountMax)}` : item.benefitType))}
                                                 </span>
                                             </Link>
                                         </li>
@@ -256,13 +260,15 @@ function OfficialAicteScholarship({
                         { label: 'Higher-level verification (DNO / SNO / MNO)', value: dates.higherVerificationDeadline },
                     ]} />
                     <p className="mt-3 text-[12.5px] text-ink-soft">
-                        The dates after the student deadline are for verification, not new applications.
+                        NSP calendar checked 26 December 2026. The dates after the student deadline are for verification, not new applications.
                         Check the portal for current application availability.
                     </p>
                     <a href={dates.calendarUrl} className="link-more mt-2 inline-flex">See the official scheme calendar</a>
                 </SectionCard>
                 <SectionCard title="Eligibility, benefit and required documents" icon="ShieldCheck">
-                    <p className="text-[12.5px] text-ink-soft">
+                    <p className="text-sm font-semibold text-ink">{scholarship.benefit}</p>
+                    <p className="mt-2 text-[12.5px] text-ink-soft">{scholarship.eligibility}</p>
+                    <p className="mt-2 text-[12.5px] text-ink-soft">
                         Use the official guidelines for your programme. The degree and diploma schemes are listed separately on the National Scholarship Portal.
                     </p>
                     <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[12.5px]">

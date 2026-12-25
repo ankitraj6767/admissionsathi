@@ -1,6 +1,9 @@
 'use client';
 
-import { useEffect, useId, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useId, useState, type FormEvent } from 'react';
+import { IntentLink as Link } from '@/components/ui/intent-link';
+import { PlannerCatalogueImportFromLocation, type PlannerAddResult } from '@/components/planner/planner-catalogue-import';
+import { calendarEligiblePlans, downloadPlannerCalendar } from '@/lib/planner-calendar';
 import {
     createPlan, decodePlans, encodePlans, isActivePlan, isDuplicatePlan, isPastTarget,
     MAX_PLAN_ITEMS, MAX_PLAN_TEXT, PLAN_STATUSES, PLAN_STEPS, PLANNER_STORAGE_KEY,
@@ -30,8 +33,9 @@ function PlanFields({
             <div>
                 <label htmlFor={name} className="mb-1.5 block text-sm font-bold text-ink">College or university</label>
                 <input id={name} required maxLength={MAX_PLAN_TEXT} value={input.college}
-                    onChange={(event) => onChange({ ...input, college: event.target.value })}
+                    onChange={(event) => onChange({ ...input, college: event.target.value, catalogueSlug: undefined })}
                     className={inputClass} placeholder="Enter college name" />
+                {input.catalogueSlug && <p className="mt-1 text-xs text-ink-soft">Changing the college name removes its catalogue profile link.</p>}
             </div>
             <div>
                 <label htmlFor={programme} className="mb-1.5 block text-sm font-bold text-ink">Programme <span className="font-normal text-ink-soft">(optional)</span></label>
@@ -88,7 +92,7 @@ function PlanCard({
             setError(validation ?? 'This college and programme are already on your plan.');
             return;
         }
-        onUpdate({ ...item, college: draft.college.trim(), programme: draft.programme.trim(), targetDate: draft.targetDate });
+        onUpdate({ ...item, college: draft.college.trim(), programme: draft.programme.trim(), targetDate: draft.targetDate, catalogueSlug: draft.catalogueSlug });
         setEditing(false);
         setError('');
     }
@@ -99,6 +103,7 @@ function PlanCard({
                 <div className="min-w-0 flex-1">
                     <h3 id={heading} className="break-words text-lg font-extrabold text-navy-800">{item.college}</h3>
                     {item.programme && <p className="mt-0.5 break-words text-sm text-ink-soft">{item.programme}</p>}
+                    {item.catalogueSlug && <Link href={`/colleges/${encodeURIComponent(item.catalogueSlug)}`} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 hover:underline">Catalogue profile →</Link>}
                     <p className="mt-2 text-xs font-semibold text-ink-soft">
                         Personal target: {item.targetDate ? displayDate(item.targetDate) : 'Not set'}
                         {late && <span className="ml-2 inline-block rounded-full bg-orange-50 px-2 py-0.5 font-bold text-orange-700">Target passed</span>}
@@ -183,6 +188,7 @@ export function AdmissionPlanner() {
     const [input, setInput] = useState<PlanInput>(emptyInput);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
+    const [calendarNotice, setCalendarNotice] = useState('');
     const [filter, setFilter] = useState<Filter>('all');
     const [query, setQuery] = useState('');
     const today = todayDate();
@@ -207,7 +213,7 @@ export function AdmissionPlanner() {
         }
 
         function sync(event: StorageEvent) {
-            if (event.key === PLANNER_STORAGE_KEY) read(event.newValue);
+            if (event.key === PLANNER_STORAGE_KEY || event.key === null) read(event.key === null ? null : event.newValue);
         }
         window.addEventListener('storage', sync);
         return () => window.removeEventListener('storage', sync);
@@ -224,6 +230,7 @@ export function AdmissionPlanner() {
 
     const all = items ?? [];
     const activeCount = all.filter(isActivePlan).length;
+    const calendarCount = calendarEligiblePlans(all).length;
     const pastTargetCount = all.filter((item) => isPastTarget(item, today)).length;
     const submittedCount = all.filter((item) => item.completed.includes('submit') || ['applied', 'counselling', 'offered', 'enrolled'].includes(item.status)).length;
     const visible = sortPlans(all).filter((item) => {
@@ -233,28 +240,50 @@ export function AdmissionPlanner() {
         return `${item.college} ${item.programme}`.toLowerCase().includes(query.trim().toLowerCase());
     });
 
-    function onAdd(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        if (items === null) return;
-        const validation = validatePlanInput(input);
-        if (validation || isDuplicatePlan(items, input)) {
-            setError(validation ?? 'This college and programme are already on your plan.');
-            return;
+    function addNewPlan(candidate: PlanInput): PlannerAddResult {
+        if (items === null) return { ok: false, error: 'Wait for your planner to finish loading.' };
+        const validation = validatePlanInput(candidate);
+        if (validation || isDuplicatePlan(items, candidate)) {
+            return { ok: false, error: validation ?? 'This college and programme are already on your plan.' };
         }
-        if (all.length >= MAX_PLAN_ITEMS) {
-            setError(`You can keep up to ${MAX_PLAN_ITEMS} colleges. Remove a plan to add another.`);
-            return;
+        if (items.length >= MAX_PLAN_ITEMS) {
+            return { ok: false, error: `You can keep up to ${MAX_PLAN_ITEMS} colleges. Remove a plan to add another.` };
         }
         const id = typeof globalThis.crypto?.randomUUID === 'function'
             ? globalThis.crypto.randomUUID()
             : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-        const item = createPlan(input, id);
-        setItems((previous) => [...(previous ?? []), item]);
-        setInput(emptyInput);
+        const item = createPlan(candidate, id);
+        // Recheck the latest state so a quick or concurrent add cannot
+        // duplicate an imported plan or replace progress in an existing one.
+        setItems((previous) => {
+            if (previous === null || previous.length >= MAX_PLAN_ITEMS || isDuplicatePlan(previous, candidate)) return previous;
+            return [...previous, item];
+        });
         setFilter('all');
         setQuery('');
-        setError('');
         setNotice(`${item.college} added to your planner.`);
+        return { ok: true };
+    }
+
+    function onAdd(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const result = addNewPlan(input);
+        if (!result.ok) {
+            setError(result.error);
+            return;
+        }
+        setInput(emptyInput);
+        setError('');
+    }
+
+    function onExportCalendar() {
+        if (calendarCount === 0) return;
+        try {
+            downloadPlannerCalendar(all);
+            setCalendarNotice('Personal calendar file generated. Import it into your calendar if you choose; no calendar was connected or updated.');
+        } catch {
+            setCalendarNotice('Could not download the calendar file in this browser. Your planner has not changed.');
+        }
     }
 
     return (
@@ -285,11 +314,32 @@ export function AdmissionPlanner() {
             )}
             <p role="status" className="sr-only">{notice}</p>
 
+            <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:gap-4" aria-labelledby="planner-calendar-heading">
+                <div className="min-w-0 flex-1">
+                    <h2 id="planner-calendar-heading" className="text-lg font-extrabold text-navy-800">Personal calendar export</h2>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                        Export {calendarCount} active plan{calendarCount === 1 ? '' : 's'} with your own target dates as an all-day calendar file.
+                        These are personal targets, not official deadlines. The file is created locally and nothing is sent or connected automatically.
+                    </p>
+                </div>
+                <button type="button" className={`${secondaryButton} mt-3 sm:mt-0`} disabled={items === null || calendarCount === 0}
+                    onClick={onExportCalendar}>Download calendar (.ics)</button>
+                <p role="status" className={calendarNotice ? 'mt-3 w-full text-sm font-semibold text-navy-700' : 'sr-only'}>{calendarNotice}</p>
+            </section>
+
+            <div id="catalogue-import" className="scroll-mt-24">
+                <Suspense fallback={<p role="status" className="rounded-xl bg-white p-4 text-sm text-ink-soft">Loading catalogue import options…</p>}>
+                    <PlannerCatalogueImportFromLocation items={all} plannerReady={items !== null} onAdd={addNewPlan} />
+                </Suspense>
+            </div>
+
             <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
                 <section aria-labelledby="add-plan-heading" className="rounded-panel border border-line bg-white p-4 shadow-card lg:sticky lg:top-24">
                     <h2 id="add-plan-heading" className="text-lg font-extrabold text-navy-800">Add a college</h2>
                     <p className="mb-4 mt-1 text-sm text-ink-soft">Start a separate checklist for each college and programme.</p>
                     <form onSubmit={onAdd} className="space-y-3">
+                        <fieldset disabled={items === null} className="space-y-3">
+                        <legend className="sr-only">Add a personal college plan</legend>
                         <PlanFields input={input} onChange={(value) => { setInput(value); setError(''); }} />
                         {error && <p role="alert" className="text-sm font-semibold text-red-alert">{error}</p>}
                         <button type="submit" disabled={items === null || all.length >= MAX_PLAN_ITEMS}
@@ -298,6 +348,7 @@ export function AdmissionPlanner() {
                         </button>
                         <p className="text-right text-xs text-ink-soft">{all.length}/{MAX_PLAN_ITEMS} colleges</p>
                         {all.length >= MAX_PLAN_ITEMS && <p className="text-xs text-ink-soft">Remove a plan to add another college.</p>}
+                        </fieldset>
                     </form>
                 </section>
 

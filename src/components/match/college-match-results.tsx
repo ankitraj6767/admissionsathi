@@ -10,6 +10,7 @@ import {
     type MatchOptions, type MatchPreferences, type MatchResults,
 } from '@/lib/college-match';
 import { formatCompactINR } from '@/lib/utils';
+import { plannerCatalogueHref } from '@/lib/planner-catalogue';
 
 const BUDGET_STYLES = {
     within: 'bg-green-50 text-ink',
@@ -150,6 +151,9 @@ export function CollegeMatchResults({
                                             disabled={!ready || (!selected && slugs.length >= max)}
                                             onClick={() => toggleCollege(college.slug, college.name)}>
                                             {selected ? 'Selected ✓' : '+ Compare'}
+                                        </Button>
+                                        <Button asChild variant="outlineNavy" size="md">
+                                            <Link href={plannerCatalogueHref(college.slug)} aria-label={`Plan an application for ${college.name}`}>Plan application</Link>
                                         </Button>
                                     </div>
                                 </article>

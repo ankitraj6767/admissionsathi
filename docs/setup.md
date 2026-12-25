@@ -105,12 +105,14 @@ Iterates every registered model and calls `createIndexes()`. Safe to re-run; onl
 ## 7. Seed data
 
 ```bash
-npm run db:seed           # upsert for most modules, but see the warning below
+npm run db:seed           # explicit local demo database and seed passwords required
 npm run db:seed:fresh     # clears collections first, then seeds
 npm run db:seed:additive  # upsert-only subset, safe against a live database
 ```
 
 Seeds roles and permissions, users, settings, homepage sections, editor-managed static pages, navigation, communication templates, lead capture forms, geography, course categories, exams, courses, colleges, predictors, finance, counsellors, content and sample leads, then recomputes counters. Each module prints what it inserted, so the counts in the terminal are authoritative.
+
+Before either full seed command, set a standalone loopback MongoDB target, a database name ending in `_dev`, `_demo` or `_test` (hyphens also work), `SEED_CONFIRM_DATABASE` to that exact name and three distinct explicit strong passwords: `SEED_SUPER_ADMIN_PASSWORD`, `SEED_STUDENT_PASSWORD`, and `SEED_STAFF_PASSWORD`. Never copy production secrets into these variables.
 
 > **`db:seed` is not fully non-destructive.** Despite the "upsert" label, `seedSampleLeads()` opens with `Lead.deleteMany({})`, `LeadActivity.deleteMany({})` and `CounsellingBooking.deleteMany({})`. On a database that has taken real enquiries, that deletes them along with the demo rows. Only run it against a database you are willing to lose leads from.
 
@@ -132,7 +134,7 @@ npm run dev
 
 1. Open `http://localhost:3000`.
 2. Go to `/login`.
-3. Sign in as `admin@admissionsathi.org` / `Admin@12345` (or your `SEED_SUPER_ADMIN_*` values).
+3. Sign in with your explicit local `SEED_SUPER_ADMIN_*` values.
 4. The edge proxy (`src/proxy.ts`) redirects staff to `/admin`; students go to `/dashboard`.
 5. Useful starting points: `/admin/homepage` (homepage builder), `/admin/colleges` (generic CRUD), `/admin/roles` (permission matrix), `/admin/settings`.
 

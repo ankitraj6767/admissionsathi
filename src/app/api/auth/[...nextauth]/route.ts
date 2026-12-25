@@ -15,11 +15,15 @@ export async function GET(request: NextRequest) {
         return Response.json(null, { headers: { 'Cache-Control': 'private, no-store' } });
     }
 
+    const { assertRuntimeEnv } = await import('@/lib/env');
+    assertRuntimeEnv();
     const { handlers } = await import('@/lib/auth');
     return handlers.GET(request);
 }
 
 export async function POST(request: NextRequest) {
+    const { assertRuntimeEnv } = await import('@/lib/env');
+    assertRuntimeEnv();
     const { handlers } = await import('@/lib/auth');
     return handlers.POST(request);
 }

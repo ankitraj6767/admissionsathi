@@ -33,9 +33,21 @@ export async function paginateAdminDocs(
 export async function findAdminDocById(
     model: Model<AdminDoc>,
     id: string,
+    includeDeleted = false,
 ): Promise<AdminDoc | null> {
     await connectToDatabase();
-    return model.findById(id).lean<AdminDoc>().exec();
+    return model.findById(id).setOptions({ includeDeleted }).lean<AdminDoc>().exec();
+}
+
+/** Bounded authorization snapshot for bulk mutations; never serialize full records. */
+export async function findAdminMutationDocs(
+    model: Model<AdminDoc>,
+    ids: string[],
+): Promise<AdminDoc[]> {
+    await connectToDatabase();
+    return model.find({ _id: { $in: ids } })
+        .select('_id updatedAt status isVerified roles extraPermissions deniedPermissions email phone isDeleted')
+        .lean<AdminDoc[]>().exec();
 }
 
 /**
@@ -103,7 +115,8 @@ export async function setAdminDocValues(
     model: Model<AdminDoc>,
     id: string,
     values: AdminDoc,
-): Promise<void> {
+    options?: { guard?: FilterQuery<AdminDoc>; push?: AdminDoc },
+): Promise<boolean> {
     await connectToDatabase();
 
     const $set: AdminDoc = {};
@@ -117,9 +130,11 @@ export async function setAdminDocValues(
     const update: Record<string, unknown> = {};
     if (Object.keys($set).length > 0) update.$set = $set;
     if (Object.keys($unset).length > 0) update.$unset = $unset;
-    if (Object.keys(update).length === 0) return;
+    if (options?.push) update.$push = options.push;
+    if (Object.keys(update).length === 0) return true;
 
-    await model.updateOne({ _id: id }, update).exec();
+    const result = await model.updateOne({ ...options?.guard, _id: id }, update).exec();
+    return result.matchedCount === 1;
 }
 
 /** Records the previous slug so already-published URLs keep resolving. */
@@ -143,9 +158,10 @@ export async function bulkSetAdminDocValues(
     model: Model<AdminDoc>,
     ids: string[],
     values: AdminDoc,
+    guard?: FilterQuery<AdminDoc>,
 ): Promise<number> {
     await connectToDatabase();
-    const result = await model.updateMany({ _id: { $in: ids } }, { $set: values }).exec();
+    const result = await model.updateMany({ ...guard, _id: { $in: ids } }, { $set: values }).exec();
     return result.modifiedCount;
 }
 

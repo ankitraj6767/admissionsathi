@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { gotoStable } from './helpers';
 import {
     CONTENT_MANAGER_EMAIL,
+    CONTENT_MANAGER_PASSWORD,
     expectSaveSucceeded,
     fillIfPresent,
     signIn,
@@ -94,7 +95,8 @@ test.describe('admin workflows', () => {
     test('11. a content manager can reach article publishing', async ({ page }, testInfo) => {
         // Signs in with the narrower demo role on purpose: publishing must work for
         // a content manager, not only for the super admin.
-        const result = await signIn(page, CONTENT_MANAGER_EMAIL, 'Admin@12345');
+        testInfo.skip(!CONTENT_MANAGER_PASSWORD, 'Explicit SEED_STAFF_PASSWORD required for local staff E2E.');
+        const result = await signIn(page, CONTENT_MANAGER_EMAIL, CONTENT_MANAGER_PASSWORD);
         testInfo.skip(
             !result.signedIn,
             'Demo content manager unavailable — run `npm run db:seed` to create the staff users.',

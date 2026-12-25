@@ -1,0 +1,1301 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-25",
+  "purpose": "Staged fee evidence only. No fee data is written to production.",
+  "notes": [
+    "Tuition components are kept separate from bundled programme charges, academic-year fee including refundable deposits, one-time admission charges and refundable deposits (where explicitly stated). Do not populate generic annualFee/totalFee unless schema can retain basis, cycle, category and source.",
+    "No multiplication into annual or programme total; no conversions or estimates. Historical entries must never be shown as current; provisional entries must be labelled. A fee waiver is not free education because other charges may apply.",
+    "Institution and programme names match the staged programme cohort. Category and campus applicability are intentionally scoped. All figures taken from official institution sources."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://jeeadv.iitm.ac.in/face/assets/pdf/ProgramOffered.pdf#page=1",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf#page=2",
+      "sourceSection": "Annexure I: undergraduate 2026 admissions",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian nationals, General/OBC-NCL/EWS, family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian SC/ST/PwD; General/OBC-NCL/EWS with family annual income below INR 100,000",
+          "waiver": "Full tuition remission"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 500000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Foreign nationals without qualifying PIO/OCI cards issued before 2021-03-04"
+        },
+        {
+          "feeType": "Combined one-time fees",
+          "amount": 21000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Refundable caution deposit",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Schedule may be revised in subsequent semesters. No hostel or mess cost inferred.",
+        "General/OBC-NCL/EWS candidates with family annual income INR 100,000–500,000 receive two-thirds tuition remission; not converted to a rounded fee amount."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "programmeName": "B.Tech. in Aerospace Engineering",
+      "programmeSourceUrl": "https://ae.iitm.ac.in/aeweb/bot.php",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf#page=2",
+      "sourceSection": "Annexure I: undergraduate 2026 admissions",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian nationals, General/OBC-NCL/EWS, family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian SC/ST/PwD; General/OBC-NCL/EWS with family annual income below INR 100,000",
+          "waiver": "Full tuition remission"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 500000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Foreign nationals without qualifying PIO/OCI cards issued before 2021-03-04"
+        },
+        {
+          "feeType": "Combined one-time fees",
+          "amount": 21000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Refundable caution deposit",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Schedule may be revised in subsequent semesters. No hostel or mess cost inferred.",
+        "General/OBC-NCL/EWS candidates with family annual income INR 100,000–500,000 receive two-thirds tuition remission; not converted to a rounded fee amount."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "programmeName": "B.Tech. in Mechanical Engineering",
+      "programmeSourceUrl": "https://mech.iitm.ac.in/b.tech_curriculum.php",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/fees_structure_2026_admission_ug_pg.pdf#page=2",
+      "sourceSection": "Annexure I: undergraduate 2026 admissions",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian nationals, General/OBC-NCL/EWS, family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian SC/ST/PwD; General/OBC-NCL/EWS with family annual income below INR 100,000",
+          "waiver": "Full tuition remission"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 500000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Foreign nationals without qualifying PIO/OCI cards issued before 2021-03-04"
+        },
+        {
+          "feeType": "Combined one-time fees",
+          "amount": 21000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Refundable caution deposit",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Schedule may be revised in subsequent semesters. No hostel or mess cost inferred.",
+        "General/OBC-NCL/EWS candidates with family annual income INR 100,000–500,000 receive two-thirds tuition remission; not converted to a rounded fee amount."
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "institutionName": "Indian Institute of Technology Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://academics.iitd.ac.in/wp-content/uploads/2026/07/UG-26_compressed.pdf#page=1",
+      "sourceSection": "July 2026 new-entry UG circular, sections A–D; p. 2 international fee",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian nationals, General/OBC/GEN-EWS, family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 33333,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian General/OBC/GEN-EWS, family annual income INR 100,000–500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian SC/ST/PwD or General/OBC/GEN-EWS family annual income below INR 100,000",
+          "waiver": "Full tuition waiver"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 1000,
+          "currency": "USD",
+          "basis": "first_semester",
+          "applicableCategory": "Foreign national, SAARC"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 2000,
+          "currency": "USD",
+          "basis": "first_semester",
+          "applicableCategory": "Foreign national, non-SAARC"
+        },
+        {
+          "feeType": "Combined one-time fees",
+          "amount": 8150,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Combined refundable security deposits",
+          "amount": 8000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Use July 2026 entry circular rather than conflicting older prospectus income threshold. Income proof required for concession. Hosteller and day scholar tuition amounts are identical."
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "institutionName": "Indian Institute of Technology Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "B.Tech. in Electrical Engineering",
+      "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://academics.iitd.ac.in/wp-content/uploads/2026/07/UG-26_compressed.pdf#page=1",
+      "sourceSection": "July 2026 new-entry UG circular, sections A–D; p. 2 international fee",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian nationals, General/OBC/GEN-EWS, family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 33333,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian General/OBC/GEN-EWS, family annual income INR 100,000–500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian SC/ST/PwD or General/OBC/GEN-EWS family annual income below INR 100,000",
+          "waiver": "Full tuition waiver"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 1000,
+          "currency": "USD",
+          "basis": "first_semester",
+          "applicableCategory": "Foreign national, SAARC"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 2000,
+          "currency": "USD",
+          "basis": "first_semester",
+          "applicableCategory": "Foreign national, non-SAARC"
+        },
+        {
+          "feeType": "Combined one-time fees",
+          "amount": 8150,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Combined refundable security deposits",
+          "amount": 8000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Use July 2026 entry circular rather than conflicting older prospectus income threshold. Income proof required for concession. Hosteller and day scholar tuition amounts are identical."
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "institutionName": "Indian Institute of Technology Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "B.Tech. in Mechanical Engineering",
+      "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://academics.iitd.ac.in/wp-content/uploads/2026/07/UG-26_compressed.pdf#page=1",
+      "sourceSection": "July 2026 new-entry UG circular, sections A–D; p. 2 international fee",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian nationals, General/OBC/GEN-EWS, family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 33333,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian General/OBC/GEN-EWS, family annual income INR 100,000–500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "Indian SC/ST/PwD or General/OBC/GEN-EWS family annual income below INR 100,000",
+          "waiver": "Full tuition waiver"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 1000,
+          "currency": "USD",
+          "basis": "first_semester",
+          "applicableCategory": "Foreign national, SAARC"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 2000,
+          "currency": "USD",
+          "basis": "first_semester",
+          "applicableCategory": "Foreign national, non-SAARC"
+        },
+        {
+          "feeType": "Combined one-time fees",
+          "amount": 8150,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Combined refundable security deposits",
+          "amount": 8000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Use July 2026 entry circular rather than conflicting older prospectus income threshold. Income proof required for concession. Hosteller and day scholar tuition amounts are identical."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "institutionName": "Indian Institute of Technology Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "programmeName": "B.Tech. in Computer Science & Engineering",
+      "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://acad.iitb.ac.in/files/Final%20SignedFee%20circular%202026-27.pdf#page=2",
+      "sourceSection": "UG new entrants, section I(A), I(B), I(C)",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian nationals and eligible pre-2021-03-04 PIO/OCI cardholders, non-exempt"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC/ST/PwD",
+          "waiver": "Full tuition exemption"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 300000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Foreign nationals without qualifying PIO/OCI"
+        },
+        {
+          "feeType": "Combined one-time academic fees",
+          "amount": 16000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian and foreign nationals"
+        },
+        {
+          "feeType": "Combined refundable institute/library deposits",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian and foreign nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Other scholarships or income remission may apply; not represented by this circular. Subsequent semester fee may change."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "institutionName": "Indian Institute of Technology Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "programmeName": "B.Tech. in Electrical Engineering",
+      "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://acad.iitb.ac.in/files/Final%20SignedFee%20circular%202026-27.pdf#page=2",
+      "sourceSection": "UG new entrants, section I(A), I(B), I(C)",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian nationals and eligible pre-2021-03-04 PIO/OCI cardholders, non-exempt"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC/ST/PwD",
+          "waiver": "Full tuition exemption"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 300000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Foreign nationals without qualifying PIO/OCI"
+        },
+        {
+          "feeType": "Combined one-time academic fees",
+          "amount": 16000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian and foreign nationals"
+        },
+        {
+          "feeType": "Combined refundable institute/library deposits",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian and foreign nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Other scholarships or income remission may apply; not represented by this circular. Subsequent semester fee may change."
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "institutionName": "Indian Institute of Technology Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "programmeName": "B.Tech. in Mechanical Engineering",
+      "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://acad.iitb.ac.in/files/Final%20SignedFee%20circular%202026-27.pdf#page=2",
+      "sourceSection": "UG new entrants, section I(A), I(B), I(C)",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Indian nationals and eligible pre-2021-03-04 PIO/OCI cardholders, non-exempt"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "SC/ST/PwD",
+          "waiver": "Full tuition exemption"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 300000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Foreign nationals without qualifying PIO/OCI"
+        },
+        {
+          "feeType": "Combined one-time academic fees",
+          "amount": 16000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian and foreign nationals"
+        },
+        {
+          "feeType": "Combined refundable institute/library deposits",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian and foreign nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Other scholarships or income remission may apply; not represented by this circular. Subsequent semester fee may change."
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "institutionName": "Indian Institute of Technology Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://iitk.ac.in/doaa/under-graduate-programme",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.iitk.ac.in/dosa/data/Fee-Structure-for-New-UG-for-2026-2027-1st-07-07-26.pdf#page=1",
+      "sourceSection": "Annexure I, 2026 batch, first semester, hosteller schedule A–F",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "General/OBC family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 33333,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "OEB family annual income INR 100,000–500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "SC/ST/PwD or MEB family annual income below INR 100,000",
+          "waiver": "Full tuition waiver"
+        },
+        {
+          "feeType": "One-time non-refundable admission fees",
+          "amount": 5200,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026 UG hosteller",
+          "refundable": false
+        },
+        {
+          "feeType": "One-time refundable security deposit",
+          "amount": 26000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026 UG hosteller",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Income proof is required for MEB/OEB. SC/ST students with family income below INR 600,000 are exempt from seat rent, which is separate from tuition. The source is specific to first semester hostellers."
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "institutionName": "Indian Institute of Technology Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "programmeName": "B.Tech. in Electrical Engineering",
+      "programmeSourceUrl": "https://iitk.ac.in/doaa/under-graduate-programme",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.iitk.ac.in/dosa/data/Fee-Structure-for-New-UG-for-2026-2027-1st-07-07-26.pdf#page=1",
+      "sourceSection": "Annexure I, 2026 batch, first semester, hosteller schedule A–F",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 100000,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "General/OBC family annual income above INR 500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 33333,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "OEB family annual income INR 100,000–500,000"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 0,
+          "currency": "INR",
+          "basis": "first_semester",
+          "applicableCategory": "SC/ST/PwD or MEB family annual income below INR 100,000",
+          "waiver": "Full tuition waiver"
+        },
+        {
+          "feeType": "One-time non-refundable admission fees",
+          "amount": 5200,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026 UG hosteller",
+          "refundable": false
+        },
+        {
+          "feeType": "One-time refundable security deposit",
+          "amount": 26000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026 UG hosteller",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "Income proof is required for MEB/OEB. SC/ST students with family income below INR 600,000 are exempt from seat rent, which is separate from tuition. The source is specific to first semester hostellers."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8890",
+      "institutionName": "Indian Institute of Management Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "programmeName": "One Year MBA (MBA-PGPX)",
+      "programmeSourceUrl": "https://iima.ac.in/academics/MBA-PGPX/about-program",
+      "academicCycle": "2027-28",
+      "sourceUrl": "https://www.iima.ac.in/academics/MBA-PGPX/admission/fee-structure",
+      "sourceSection": "2027–28 PGPX programme fee",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Bundled programme fee",
+          "amount": 3620000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Single accommodation",
+          "includes": "Tuition, course material, housing and campus service facilities; excludes separately charged international immersion and usage expenses"
+        },
+        {
+          "feeType": "Bundled programme fee",
+          "amount": 3830000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Married student housing",
+          "includes": "Tuition, course material, housing and campus service facilities; excludes separately charged international immersion and usage expenses"
+        }
+      ],
+      "sourceNotes": [
+        "This is a bundled programme fee, not tuition alone. International immersion, travel/stay and usage costs are not included in published amounts."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8903",
+      "institutionName": "Indian Institute of Management Bangalore",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmeName": "Post Graduate Programme in Management (PGP) – MBA",
+      "programmeSourceUrl": "https://www.iimb.ac.in/programmes/pgp",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships",
+      "sourceSection": "Programme Expenses, domestic batch",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Bundled programme fee",
+          "amount": 2600000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Domestic students",
+          "includes": "Tuition, library and course materials, hostel room rent, campus services and insurance",
+          "excludes": "Applicable taxes, mess advance"
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic general category"
+        },
+        {
+          "feeType": "Mess advance",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Domestic students",
+          "note": "Advance, not tuition"
+        }
+      ],
+      "sourceNotes": [
+        "Institution states financial aid and scholarships may apply. Bundled amount is not tuition only."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8903",
+      "institutionName": "Indian Institute of Management Bangalore",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmeName": "Post Graduate Programme in Business Analytics (PGPBA) – MBA (Business Analytics)",
+      "programmeSourceUrl": "https://www.iimb.ac.in/programmes/pgpba",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://www.iimb.ac.in/programmes/pgpba/financial-aid-scholarships",
+      "sourceSection": "Programme Expenses, domestic batch",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Bundled programme fee",
+          "amount": 2600000,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "Domestic students",
+          "includes": "Tuition, library and course materials, hostel room rent, campus services and insurance",
+          "excludes": "Applicable taxes, mess advance"
+        },
+        {
+          "feeType": "Caution deposit",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Domestic general category"
+        },
+        {
+          "feeType": "Mess advance",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Domestic students",
+          "note": "Advance, not tuition"
+        }
+      ],
+      "sourceNotes": [
+        "Institution states financial aid and scholarships may apply. Bundled amount is not tuition only."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "programmeName": "Post Graduate Programme in Management (PGP)",
+      "programmeSourceUrl": "https://www.iimk.ac.in/academic-programmes/pgp",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://www.iimk.ac.in/uploads/programsmenu/PGP%20Fee%20Structure%202026-28_20260507095700.pdf#page=1",
+      "sourceSection": "Signed fee structure, PGP/PGP-Finance/PGP-LSM, first and second year",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 700000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026–28 batch",
+          "appliesToYears": [
+            "2026-27",
+            "2027-28"
+          ]
+        },
+        {
+          "feeType": "Published annual scheduled fee",
+          "amount": 1175000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026–28 batch",
+          "appliesToYears": [
+            "2026-27",
+            "2027-28"
+          ],
+          "note": "Includes tuition and the separately listed admission, library/hostel and other programme fees; not pure tuition"
+        },
+        {
+          "feeType": "Admission fee",
+          "amount": 15000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026–28 batch"
+        },
+        {
+          "feeType": "Refundable caution deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026–28 batch",
+          "refundable": true
+        },
+        {
+          "feeType": "Mess and student activities deposit",
+          "amount": 40000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "2026–28 batch",
+          "refundable": true,
+          "note": "Adjusted to actual consumption at end of term"
+        }
+      ],
+      "sourceNotes": [
+        "PGP-Finance students pay separate international immersion travel, accommodation and food charges; amount not stated. The annual scheduled fee includes admission charges only in first year and different second-year line items."
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "programmeName": "Post Graduate Programme in Finance (PGP-Finance)",
+      "programmeSourceUrl": "https://iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Finance-",
+      "academicCycle": "2026-28",
+      "sourceUrl": "https://www.iimk.ac.in/uploads/programsmenu/PGP%20Fee%20Structure%202026-28_20260507095700.pdf#page=1",
+      "sourceSection": "Signed fee structure, PGP/PGP-Finance/PGP-LSM, first and second year",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 700000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026–28 batch",
+          "appliesToYears": [
+            "2026-27",
+            "2027-28"
+          ]
+        },
+        {
+          "feeType": "Published annual scheduled fee",
+          "amount": 1175000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "2026–28 batch",
+          "appliesToYears": [
+            "2026-27",
+            "2027-28"
+          ],
+          "note": "Includes tuition and the separately listed admission, library/hostel and other programme fees; not pure tuition"
+        },
+        {
+          "feeType": "Admission fee",
+          "amount": 15000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026–28 batch"
+        },
+        {
+          "feeType": "Refundable caution deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "2026–28 batch",
+          "refundable": true
+        },
+        {
+          "feeType": "Mess and student activities deposit",
+          "amount": 40000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "2026–28 batch",
+          "refundable": true,
+          "note": "Adjusted to actual consumption at end of term"
+        }
+      ],
+      "sourceNotes": [
+        "PGP-Finance students pay separate international immersion travel, accommodation and food charges; amount not stated. The annual scheduled fee includes admission charges only in first year and different second-year line items."
+      ]
+    },
+    {
+      "sourceId": "IR-D-N-15",
+      "institutionName": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)",
+      "programmeSourceUrl": "https://docs.aiimsexams.ac.in/sites/Prospectus%20of%20MBBS%202025_0001.pdf#page=3",
+      "academicCycle": "2025",
+      "sourceUrl": "https://docs.aiimsexams.ac.in/sites/Prospectus%20of%20MBBS%202025_0001.pdf#page=9",
+      "sourceSection": "MBBS prospectus, §7.2 A–B",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 1350,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Indian nationals",
+          "note": "Tuition line in dues payable after medical clearance; recurring frequency not specified; not total or annual"
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 75000,
+          "currency": "USD",
+          "basis": "programme_total",
+          "applicableCategory": "Foreign nationals",
+          "installments": 3,
+          "note": "Three equal installments, across pre-clinical, para-clinical and clinical phases"
+        }
+      ],
+      "historical": true,
+      "sourceNotes": [
+        "2025 prospectus only; current 2026–27 amount not verified. Do not present as current."
+      ]
+    },
+    {
+      "sourceId": "IR-D-N-15",
+      "institutionName": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "B.Sc. (Hons.) Nursing",
+      "programmeSourceUrl": "https://aiimsexams.ac.in/advertisement/69c7bcb19edaf0a2bc4ca013",
+      "academicCycle": "2025",
+      "sourceUrl": "https://docs.aiimsexams.ac.in/sites/final%20B.Sc.%202025%20-V2.pdf#page=29",
+      "sourceSection": "B.Sc. prospectus §17, four-year nursing programme",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 600,
+          "currency": "INR",
+          "basis": "programme_total",
+          "applicableCategory": "B.Sc. (Hons.) Nursing admitted candidates",
+          "note": "Fee schedule identifies four-year duration and payment at admission; recurring annual amount not stated"
+        }
+      ],
+      "historical": true,
+      "sourceNotes": [
+        "2025 prospectus; 2026 official admissions announcement does not expose accessible fee table."
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "programmeName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "programmeSourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf#page=23",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf",
+      "sourceSection": "Printed page 177, MBBS fee table",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 3000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "MBBS students"
+        },
+        {
+          "feeType": "One-time college fee",
+          "amount": 12260,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "MBBS students"
+        },
+        {
+          "feeType": "Other annual fees",
+          "amount": 54095,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "MBBS students"
+        }
+      ],
+      "sourceNotes": [
+        "Tuition alone excludes university and other annual fees, admission payment, and accommodation. Source separately lists other college fees."
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "programmeName": "BSc Degree in Nursing",
+      "programmeSourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/06/course-prospectus-final-01-06-26.pdf#page=82",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf",
+      "sourceSection": "Printed page 179, College of Nursing, Vellore town campus, B.Sc. Nursing",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 810,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Town campus B.Sc. Nursing students",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "campus": "Vellore Town campus",
+      "sourceNotes": [
+        "Tuition does not include separately scheduled other annual fees, uniform, university fees or hostel/mess."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmeName": "B.A., LL.B. (Hons.)",
+      "programmeSourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+      "academicCycle": "2027-28",
+      "sourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+      "sourceSection": "Fee Structure | UG Programmes | AY 2027-28",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Academic-year fee including refundable deposits",
+          "amount": 538000,
+          "currency": "INR",
+          "basis": "academic_year_total_as_published",
+          "applicableCategory": "General category",
+          "provisional": true
+        },
+        {
+          "feeType": "Academic-year fee including refundable deposits",
+          "amount": 532000,
+          "currency": "INR",
+          "basis": "academic_year_total_as_published",
+          "applicableCategory": "SC/ST",
+          "provisional": true
+        }
+      ],
+      "sourceNotes": [
+        "2027–28 figures subject to governing body approval and revision. Published academic-year aggregate includes refundable deposits and is not a tuition-only figure or rate guaranteed in future years."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmeName": "B.A., LL.B. (Hons.)",
+      "programmeSourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+      "sourceSection": "Fee Structure | International UG | AY 2026-27",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition and facilities combined",
+          "amount": 397800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "International student category"
+        },
+        {
+          "feeType": "Housing",
+          "amount": 132800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "International student category"
+        },
+        {
+          "feeType": "One-time admission fee",
+          "amount": 17400,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "International student category"
+        },
+        {
+          "feeType": "Refundable security deposit",
+          "amount": 29600,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "International student category",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "2026–27 international fee only; not comparable with domestic provisional 2027–28 aggregate."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://www.nls.ac.in/programme/llm/",
+      "academicCycle": "2027-28",
+      "sourceUrl": "https://www.nls.ac.in/programme/llm/",
+      "sourceSection": "Fee Structure | PG Programmes | AY 2027-28",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Academic-year fee including refundable deposits",
+          "amount": 599000,
+          "currency": "INR",
+          "basis": "academic_year_total_as_published",
+          "applicableCategory": "General category",
+          "provisional": true
+        },
+        {
+          "feeType": "Academic-year fee including refundable deposits",
+          "amount": 593000,
+          "currency": "INR",
+          "basis": "academic_year_total_as_published",
+          "applicableCategory": "SC/ST",
+          "provisional": true
+        }
+      ],
+      "sourceNotes": [
+        "2027–28 figures subject to governing body approval and revision. Published academic-year aggregate includes refundable deposits and is not a tuition-only figure or rate guaranteed in future years."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://www.nls.ac.in/programme/llm/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nls.ac.in/programme/llm/",
+      "sourceSection": "Fee Structure | International PG | AY 2026-27",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition and facilities combined",
+          "amount": 397800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "International student category"
+        },
+        {
+          "feeType": "Housing",
+          "amount": 188200,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "International student category"
+        },
+        {
+          "feeType": "One-time admission fee",
+          "amount": 17400,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "International student category"
+        },
+        {
+          "feeType": "Refundable security deposit",
+          "amount": 29600,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "International student category",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "2026–27 international fee only; not comparable with domestic provisional 2027–28 aggregate."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "B.A.LL.B.(Hons.)",
+      "programmeSourceUrl": "https://nludelhi.ac.in/academics/b-a-ll-b-hons/",
+      "academicCycle": "2027-28",
+      "sourceUrl": "https://nationallawuniversitydelhi.in/ballb/fees.html",
+      "sourceSection": "AILET 2027, fee structure",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 163000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian nationals",
+          "note": "2027 entry; published annual rise of INR 7,000 in B.A.LL.B. tuition"
+        },
+        {
+          "feeType": "One-time admission fee",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Refundable estate deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "AILET entrance fee exemptions are not tuition waivers. Foreign-national figures omitted because international fee table and narrative disagree."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "LL.M. (One Year)",
+      "programmeSourceUrl": "https://nludelhi.ac.in/wp-content/uploads/2024/07/LL.M.-Regulations-revised-2024.pdf#page=1",
+      "academicCycle": "2027-28",
+      "sourceUrl": "https://nationallawuniversitydelhi.in/llm/fees.html",
+      "sourceSection": "AILET 2027, fee structure",
+      "retrievedOn": "2026-12-25",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 163000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian nationals",
+          "note": "One-year LL.M."
+        },
+        {
+          "feeType": "One-time admission fee",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals"
+        },
+        {
+          "feeType": "Refundable estate deposit",
+          "amount": 25000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Indian nationals",
+          "refundable": true
+        }
+      ],
+      "sourceNotes": [
+        "AILET entrance fee exemptions are not tuition waivers. Foreign-national figures omitted because international fee table and narrative disagree."
+      ]
+    }
+  ],
+  "blockers": [
+    {
+      "sourceId": "IR-E-I-1075",
+      "programmeName": "B.S. in Physics",
+      "reason": "Programme was blocked from initial live relation import on unverified category mapping; fee circular covers BS, but no active programme link to match in this cohort."
+    },
+    {
+      "sourceId": "IR-M-S-8890",
+      "programmeName": "Post Graduate Programme in Management (PGP) – MBA",
+      "reason": "No current official cycle fee schedule located; existing IIMA PGPX fee is a different programme and must not be reused.",
+      "sourceUrl": "https://www.iima.ac.in/academics/mba/admissions"
+    },
+    {
+      "sourceId": "IR-M-S-8959",
+      "programmeName": "Master of Business Administration (MBA)",
+      "reason": "Signed PGP-I/II 2026–28 fee table publishes exact fee components but does not print a currency symbol or currency unit. Hold numeric import until institutional currency confirmation.",
+      "sourceUrl": "https://iiml.ac.in/sites/default/files/2026-05/Fee%20Structure_2026-28.pdf#page=1"
+    },
+    {
+      "sourceId": "IR-M-S-8959",
+      "programmeName": "Master of Business Administration - Agribusiness Management (MBA-ABM)",
+      "reason": "ABM programme page links 2026–28 PGP/ABM schedule, but unit omitted in schedule; hold numeric import.",
+      "sourceUrl": "https://www.iiml.ac.in/programme/master-business-administration-mba/mba-abm"
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "programmeName": "Bachelor of Occupational Therapy (BOT)",
+      "reason": "Prospectus fee table follows the Chittoor-campus heading; exact campus link not confirmed for imported Vellore programme. Do not apply Chittoor fee to Vellore relation.",
+      "sourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf"
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "programmeName": "Bachelor of Physiotherapy (BPT)",
+      "reason": "Initial live mapping blocked on duration conflict; no eligible relation. Same campus ambiguity as BOT.",
+      "sourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf"
+    }
+  ]
+}

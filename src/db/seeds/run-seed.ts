@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
 import '@/db/load-script-env';
-import { connectToDatabase, disconnectFromDatabase } from '@/db/connect';
+import { connectToDatabase, disconnectFromDatabase, mongoose } from '@/db/connect';
 import '@/db/models';
-import { env } from '@/lib/env';
+import { requireDemoSeedConfiguration } from './seed-safety';
 import {
     log,
     resetDatabase,
@@ -44,10 +44,8 @@ import { STATE_SEEDS } from './data/geo.data';
  * with verified information before production use.
  */
 async function main() {
-    if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production'
-        || env.MONGODB_DB_NAME.toLowerCase() === 'admissionssathi') {
-        throw new Error('Demonstration seeds are disabled in production. Use a dedicated non-production database.');
-    }
+    const credentials = requireDemoSeedConfiguration(process.env);
+    mongoose.set('debug', false);
     const fresh = process.argv.includes('--fresh');
     const started = Date.now();
 
@@ -62,7 +60,7 @@ async function main() {
 
     console.log('\n▸ Access control');
     await seedRolesAndPermissions();
-    const adminId = await seedUsers();
+    const adminId = await seedUsers(credentials);
 
     console.log('\n▸ Platform configuration');
     await seedSettings(adminId);
@@ -97,8 +95,8 @@ async function main() {
     await recomputeCounters();
 
     console.log(`\n✅  Seed complete in ${((Date.now() - started) / 1000).toFixed(1)}s\n`);
-    console.log('   Admin login:   ', process.env.SEED_SUPER_ADMIN_EMAIL ?? 'admin@admissionsathi.org');
-    console.log('   Student login: ', process.env.SEED_STUDENT_EMAIL ?? 'student@admissionsathi.org');
+    console.log('   Admin login:   ', credentials.adminEmail);
+    console.log('   Student login: ', credentials.studentEmail);
     console.log('   Staff logins:  content@ / colleges@ / exams@ / predictors@ / leads@ / finance@ / support@ / analyst@admissionsathi.org (development accounts only)');
     console.log('\n   ⚠️  All seeded records are demonstration data. Replace before production use.\n');
 
@@ -107,7 +105,8 @@ async function main() {
 }
 
 main().catch(async (error) => {
-    console.error('\n❌  Seed failed\n', error);
+    console.error('\n❌  Demo seed failed. Check the database target, seed configuration and connection.');
+    if (error instanceof Error && /^(Demo |Demonstration |SEED_)/.test(error.message)) console.error(error.message);
     await disconnectFromDatabase().catch(() => undefined);
     process.exit(1);
 });

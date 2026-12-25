@@ -14,6 +14,7 @@ import {
     updateResourceDoc,
 } from '@/services/admin/crud.service';
 import { requirePermission } from '@/lib/auth/session';
+import { ensureAdminStaff, isAllowedReferenceLabel, prepareAdminMutationValues } from '@/lib/auth/admin-mutation';
 import { recordAudit } from '@/services/audit.service';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
@@ -58,13 +59,15 @@ export async function createResourceAction(
     return runAction({ action: `admin.${resourceKey}.create` }, async () => {
         const resource = resourceOrThrow(resourceKey);
         const actor = await requirePermission(resource.permissions.create);
+        ensureAdminStaff(actor);
 
         const parsed = buildResourceSchema(resource).safeParse(values);
         if (!parsed.success) {
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const { id, label } = await createResourceDoc(resource, parsed.data, actor.id);
+        const data = prepareAdminMutationValues(resource, values, parsed.data, 'create');
+        const { id, label } = await createResourceDoc(resource, data, actor);
 
         await recordAudit({
             actor,
@@ -72,7 +75,7 @@ export async function createResourceAction(
             entity: resource.model,
             entityId: id,
             entityLabel: label,
-            newValues: parsed.data as Record<string, unknown>,
+            newValues: data,
         });
 
         revalidateResource(resourceKey, resource.revalidateTags);
@@ -89,16 +92,18 @@ export async function updateResourceAction(
     return runAction({ action: `admin.${resourceKey}.update`, context: { id } }, async () => {
         const resource = resourceOrThrow(resourceKey);
         const actor = await requirePermission(resource.permissions.update);
+        ensureAdminStaff(actor);
 
         const parsed = buildResourceSchema(resource).safeParse(values);
         if (!parsed.success) {
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const { label, previous } = await updateResourceDoc(resource, id, parsed.data, actor.id);
+        const data = prepareAdminMutationValues(resource, values, parsed.data, 'update');
+        const { label, previous } = await updateResourceDoc(resource, id, data, actor);
 
-        const changedKeys = Object.keys(parsed.data).filter(
-            (key) => JSON.stringify(previous[key]) !== JSON.stringify((parsed.data as Record<string, unknown>)[key]),
+        const changedKeys = Object.keys(data).filter(
+            (key) => JSON.stringify(previous[key]) !== JSON.stringify(data[key]),
         );
 
         await recordAudit({
@@ -109,7 +114,7 @@ export async function updateResourceAction(
             entityLabel: label,
             previousValues: Object.fromEntries(changedKeys.map((key) => [key, previous[key]])),
             newValues: Object.fromEntries(
-                changedKeys.map((key) => [key, (parsed.data as Record<string, unknown>)[key]]),
+                changedKeys.map((key) => [key, data[key]]),
             ),
         });
 
@@ -133,7 +138,7 @@ export async function deleteResourceAction(
         const resource = resourceOrThrow(resourceKey);
         const actor = await requirePermission(resource.permissions.delete);
 
-        const result = await deleteResourceDoc(resource, id, actor.id);
+        const result = await deleteResourceDoc(resource, id, actor);
 
         await recordAudit({
             actor,
@@ -161,7 +166,7 @@ export async function restoreResourceAction(
         const resource = resourceOrThrow(resourceKey);
         const actor = await requirePermission(resource.permissions.update);
 
-        await restoreResourceDoc(resource, id);
+        await restoreResourceDoc(resource, id, actor);
         await recordAudit({
             actor,
             action: `${resource.model}.restore`,
@@ -175,7 +180,7 @@ export async function restoreResourceAction(
 }
 
 const bulkSchema = z.object({
-    ids: z.array(z.string().min(1)).min(1).max(200),
+    ids: z.array(z.string().regex(/^[a-f0-9]{24}$/i)).min(1).max(200),
     status: z.string().min(1).max(40),
 });
 
@@ -188,7 +193,7 @@ export async function bulkStatusAction(
         const actor = await requirePermission(resource.permissions.update);
         const data = bulkSchema.parse(input);
 
-        const updated = await bulkUpdateStatus(resource, data.ids, data.status, actor.id);
+        const updated = await bulkUpdateStatus(resource, data.ids, data.status, actor);
 
         await recordAudit({
             actor,
@@ -217,18 +222,24 @@ export async function searchReferenceAction(
     search: string,
 ): Promise<ActionResult<{ options: { label: string; value: string }[] }>> {
     return runAction({ action: 'admin.reference.search', context: { refModel } }, async () => {
+        // A permission to list a model is not permission to probe arbitrary
+        // field names (including hidden credential fields) as search labels.
+        if (!isAllowedReferenceLabel(ADMIN_RESOURCES, refModel, labelField)) {
+            throw new NotFoundError('Unknown reference label.');
+        }
         const owner = Object.values(ADMIN_RESOURCES).find((resource) => resource.model === refModel);
 
         if (owner) {
-            await requirePermission(owner.permissions.read);
+            ensureAdminStaff(await requirePermission(owner.permissions.read));
         } else if (REFERENCE_ONLY_PERMISSIONS[refModel]) {
             // Taxonomy models that have no admin CRUD screen of their own.
-            await requirePermission(REFERENCE_ONLY_PERMISSIONS[refModel]!);
+            ensureAdminStaff(await requirePermission(REFERENCE_ONLY_PERMISSIONS[refModel]!));
         } else {
             throw new NotFoundError(`Unknown reference model: ${refModel}`);
         }
 
-        const options = await getReferenceOptions(refModel, labelField, search);
+        const query = z.string().max(100).parse(search);
+        const options = await getReferenceOptions(refModel, labelField, query);
         return succeed({ options });
     });
 }

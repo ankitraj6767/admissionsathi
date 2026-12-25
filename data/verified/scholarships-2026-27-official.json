@@ -1,0 +1,304 @@
+{
+  "academicYear": "2026-27",
+  "retrievedOn": "2026-12-26",
+  "applicationPortal": "https://scholarships.gov.in/Students",
+  "schemes": [
+    {
+      "slug": "pragati-scholarship-girls",
+      "name": "AICTE Pragati Scholarship for Girl Students",
+      "provider": "AICTE",
+      "benefitType": "Fixed Amount",
+      "amountNote": "INR 50,000 per year of eligible study",
+      "targetLevels": [
+        "Undergraduate",
+        "Diploma"
+      ],
+      "eligibility": [
+        "Girls entering year one of technical degree or diploma study, or year two through lateral entry, at an institution approved by AICTE for the relevant year.",
+        "At most two girls from a family qualify. Annual family income from all sources must be INR 8 lakh or less; a competent state/UT authority must certify income.",
+        "Selection is through the prescribed merit and allocation rules. The guidelines restrict simultaneous financial assistance and qualifying-exam-to-admission gap (see full rules)."
+      ],
+      "benefits": [
+        "Annual lump-sum support of INR 50,000 for education-related expenses. Duration is capped according to degree/diploma length and entry route; separate hostel or medical grants are not included."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "genderRestriction": "Female",
+      "maxFamilyIncome": 800000,
+      "tracks": [
+        "Technical degree",
+        "Technical diploma"
+      ],
+      "legacyName": "Pragati Scholarship for Girl Students in Technical Education"
+    },
+    {
+      "slug": "saksham-scholarship",
+      "name": "AICTE Saksham Scholarship for Specially Abled Students",
+      "provider": "AICTE",
+      "benefitType": "Fixed Amount",
+      "amountNote": "INR 50,000 per year of eligible study",
+      "targetLevels": [
+        "Undergraduate",
+        "Diploma"
+      ],
+      "eligibility": [
+        "Technical degree or diploma first-year admission, or second-year admission through lateral entry, in an AICTE-approved institution.",
+        "Disability of at least 40%; yearly family income from all sources must be INR 8 lakh or less, supported by a state/UT income certificate.",
+        "The official guidelines restrict other financial assistance, admission gap and renewal conditions."
+      ],
+      "benefits": [
+        "Annual grant of INR 50,000 for academic expenses. Maximum duration varies with degree/diploma programme and entry year. No separate hostel or medical grant."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "targetCategories": [
+        "PwD"
+      ],
+      "maxFamilyIncome": 800000,
+      "tracks": [
+        "Technical degree",
+        "Technical diploma"
+      ],
+      "legacyName": "Saksham Scholarship for Differently Abled Students"
+    },
+    {
+      "slug": "aicte-swanath-scholarship",
+      "name": "AICTE Swanath Scholarship",
+      "provider": "AICTE",
+      "benefitType": "Fixed Amount",
+      "amountNote": "INR 50,000 per year of eligible study",
+      "targetLevels": [
+        "Undergraduate",
+        "Diploma"
+      ],
+      "eligibility": [
+        "At least one qualifying situation under the May 2025 rules: orphan; loss of one or both parents to COVID-19; child of armed or central paramilitary personnel who died in action; or parent with critical life-threatening disease, parental death or severe disability above 80% from accident. Follow the official evidence requirements.",
+        "Regular technical degree or diploma study at an AICTE-approved institution and course in an eligible year; annual family income no more than INR 8 lakh.",
+        "Applicants cannot simultaneously receive the central/state/AICTE scholarships excluded by the scheme; selection and renewal follow its rules."
+      ],
+      "benefits": [
+        "INR 50,000 annually for eligible education costs, for up to four years of degree or three years of diploma from first-year entry; fewer years remain when already studying in later years."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3039_G.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "maxFamilyIncome": 800000,
+      "tracks": [
+        "Technical degree",
+        "Technical diploma"
+      ]
+    },
+    {
+      "slug": "ugc-ishan-uday",
+      "name": "UGC Ishan Uday Special Scholarship for North Eastern Region",
+      "provider": "University Grants Commission",
+      "benefitType": "Monthly Stipend",
+      "amountNote": "INR 8,000 monthly, 10 months per year",
+      "targetLevels": [
+        "Undergraduate"
+      ],
+      "eligibility": [
+        "Class XII or equivalent from a recognized board and school in the North Eastern Region, with valid domicile from a North Eastern state.",
+        "First year of a first recognized undergraduate degree in India, regular full-time only; management-quota and distance/open/part-time study excluded. Integrated programmes cover only undergraduate component.",
+        "Parents' annual income must be strictly below INR 4.5 lakh. Eligible institutions include UGC-recognized and NAAC-accredited institutions, specified government-funded degree-awarding institutions and Institutions of National Importance; valid AISHE code required.",
+        "Only one scholarship/financial award can be received at a time under these guidelines; state-wise merit selection."
+      ],
+      "benefits": [
+        "INR 8,000 per month for ten months of each eligible year, for the recognized undergraduate course duration."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_ISHAN%20UDAY_2324.pdf"
+      ],
+      "opening": "2026-09-16",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships"
+    },
+    {
+      "slug": "ugc-national-scholarship-pg",
+      "name": "UGC National Scholarship for Postgraduate Studies",
+      "provider": "University Grants Commission",
+      "benefitType": "Monthly Stipend",
+      "amountNote": "INR 15,000 monthly, 10 months annually; up to 2 years",
+      "targetLevels": [
+        "Postgraduate"
+      ],
+      "eligibility": [
+        "Indian students with a recognized undergraduate degree, admitted to the first year of their first recognized postgraduate degree and younger than 30 at admission.",
+        "Regular full-time PG study only at eligible UGC-recognized/NAAC-accredited institutions, qualifying government-funded degree-awarding institutions or Institutions of National Importance with valid AISHE code. Integrated degrees: PG component only.",
+        "No concurrent scholarship, paid appointment or stipend under the guidelines; merit and reservation provisions apply, with priority for single/twin/fraternal girl children within the women's reserved slots."
+      ],
+      "benefits": [
+        "INR 15,000 each month for ten months per year, for two years."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf"
+      ],
+      "opening": "2026-09-16",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships"
+    },
+    {
+      "slug": "pm-yasasvi-top-class-college",
+      "name": "PM YASASVI Top Class College Education for OBC, EBC and DNT Students",
+      "provider": "Department of Social Justice and Empowerment",
+      "benefitType": "Other",
+      "amountNote": "Eligible tuition, living costs, books and one-time computer assistance; subject to scheme caps",
+      "targetLevels": [
+        "Undergraduate",
+        "Postgraduate"
+      ],
+      "eligibility": [
+        "Students belonging to OBC, EBC or DNT with annual family income up to INR 2.5 lakh.",
+        "Full-time prescribed study beyond Class XII at a ministry-notified institution, with qualifying admission under institution criteria; limited programme/institution slots and inter-se merit selection.",
+        "At most two eligible siblings may receive this scheme within a family. Renewal depends on progression and yearly application."
+      ],
+      "benefits": [
+        "Eligible tuition and non-refundable fees; private-institution annual limit INR 2 lakh, with a separate INR 3.72 lakh ceiling for qualifying private flying-training programmes.",
+        "Living allowance INR 3,000 monthly, books/stationery INR 5,000 annually, and computer aid up to INR 45,000 once during the course, under the NSP-linked guidelines."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-11",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "targetCategories": [
+        "OBC",
+        "EBC",
+        "DNT"
+      ],
+      "maxFamilyIncome": 250000
+    },
+    {
+      "slug": "pm-usp-central-sector-csss",
+      "name": "PM-USP Central Sector Scholarship for College and University Students",
+      "provider": "Department of Higher Education, Ministry of Education",
+      "benefitType": "Fixed Amount",
+      "amountNote": "INR 12,000 or INR 20,000 annually, depending on study year",
+      "targetLevels": [
+        "Undergraduate",
+        "Postgraduate",
+        "Integrated"
+      ],
+      "eligibility": [
+        "Fresh applicants rank above the 80th percentile of successful Class XII candidates for their board and stream. This is a percentile threshold, not a percentage-marks cut-off.",
+        "Regular recognized degree study, not diploma, correspondence or distance mode, with gross parental/family annual income up to INR 4.5 lakh.",
+        "No benefit from the other merit/state scholarships, fee waiver or reimbursement schemes excluded by the guideline. Annual renewal requires at least 50% marks and 75% attendance, among other conditions."
+      ],
+      "benefits": [
+        "INR 12,000 per year for the first three graduation years; INR 20,000 annually at postgraduate level and years four/five of eligible five-year or integrated professional degrees. B.Tech/B.E. gets INR 20,000 in year four under the guideline."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+        "https://scholarships.gov.in/public/schemeGuidelines/FAQ_DOHE_CSSS.pdf?v=1"
+      ],
+      "opening": "2026-06-02",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "maxFamilyIncome": 450000,
+      "deadlineContext": "Current NSP fresh-applicant schedule. Renewal notices are separate; consult the student portal for the applicable renewal deadline."
+    },
+    {
+      "slug": "top-class-education-sc",
+      "name": "Central Sector Scholarship of Top Class Education for SC Students",
+      "provider": "Department of Social Justice and Empowerment",
+      "benefitType": "Other",
+      "amountNote": "Tuition and education allowance subject to current scheme rules",
+      "targetLevels": [
+        "Undergraduate",
+        "Postgraduate"
+      ],
+      "eligibility": [
+        "Scheduled Caste students seeking eligible full-time studies beyond Class XII at ministry-notified institutions; award subject to allocated slots and merit.",
+        "The Ministry lists new AY 2026–27 guidelines. We could not independently read that current full edition; confirm exact income threshold, course and institution eligibility in the 2026–27 guidelines before relying on a match."
+      ],
+      "benefits": [
+        "The scheme covers eligible tuition and non-refundable fees and an academic allowance. Exact AY 2026–27 benefit figures are withheld until the newer official guideline is reviewed."
+      ],
+      "sources": [
+        "https://socialjustice.gov.in/schemes/27",
+        "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018.pdf"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-11",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "targetCategories": [
+        "SC"
+      ]
+    },
+    {
+      "slug": "top-class-education-st",
+      "name": "National Scholarship for Higher Education of ST Students (Top Class)",
+      "provider": "Ministry of Tribal Affairs",
+      "benefitType": "Other",
+      "amountNote": "Tuition support, study costs and stipend; confirm current prescribed rates",
+      "targetLevels": [
+        "Undergraduate",
+        "Postgraduate"
+      ],
+      "eligibility": [
+        "Scheduled Tribe students admitted to ministry-notified institutions and approved undergraduate/postgraduate courses. Confirm the current notified institution/course list, including ministry revisions published in 2026.",
+        "The NSP-linked guideline covers 2021–22 to 2025–26, so verify exact 2026–27 income test, restrictions and award terms before applying; no numeric claim is made for the current year."
+      ],
+      "benefits": [
+        "Tuition and non-refundable education fees, books, stipend and computer support are scheme components. Current-year numeric limits are not represented because the linked older guideline has a defined earlier validity period."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+        "https://tribal.nic.in/uploads/2026/10/057d6df4-dc39-4195-9b3e-532ae85ae13c.pdf#page=1"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "targetCategories": [
+        "ST"
+      ]
+    },
+    {
+      "slug": "top-class-education-disabilities",
+      "name": "Top Class Education Scholarship for Students with Benchmark Disabilities",
+      "provider": "Department of Empowerment of Persons with Disabilities",
+      "benefitType": "Other",
+      "amountNote": "Eligible tuition reimbursement and disability-related allowances under the notified guidelines",
+      "targetLevels": [
+        "Undergraduate",
+        "Postgraduate",
+        "Diploma"
+      ],
+      "eligibility": [
+        "Indian nationals with benchmark disability (40% or greater), valid competent-authority disability certificate, Aadhaar biometric authentication and UDID or UDID enrollment; parental income must not exceed INR 8 lakh per year.",
+        "Eligible regular graduate/postgraduate degree or diploma at a department-notified institute of excellence; not distance, weekend or part-time study. This component is awarded once only.",
+        "Subject to available slots, renewal/progression and prohibition against concurrent scholarship or stipend under the guideline.",
+        "No more than two children with disabilities of the same parents, except the specified twin exception. Repeated study of the same class is not funded again."
+      ],
+      "benefits": [
+        "Admission and tuition fees reimbursed up to INR 1.90 lakh annually based on actual fees, plus qualifying mandatory miscellaneous fees up to INR 10,000 annually.",
+        "Maintenance allowance INR 3,000 monthly for hostellers or INR 1,500 for day scholars; disability-related allowance INR 2,000 monthly and books INR 5,000 annually. Eligible documented computer and assistive-device purchases may receive one-time grants up to INR 45,000 and INR 30,000 respectively; conditions apply."
+      ],
+      "sources": [
+        "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf"
+      ],
+      "opening": "2026-06-01",
+      "deadline": "2026-12-31",
+      "calendarSource": "https://scholarships.gov.in/All-Scholarships",
+      "maxFamilyIncome": 800000,
+      "targetCategories": [
+        "PwD"
+      ]
+    }
+  ]
+}

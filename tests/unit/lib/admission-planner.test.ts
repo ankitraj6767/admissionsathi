@@ -57,4 +57,13 @@ describe('personal admission planner', () => {
         const closed = { ...sample, id: 'closed', status: 'closed' as const, targetDate: '2027-01-01' };
         expect(sortPlans([closed, undated, sample, soon]).map((item) => item.id)).toEqual(['soon', 'plan-1', 'undated', 'closed']);
     });
+
+    it('keeps version-one manual plans compatible and preserves optional public catalogue identity', () => {
+        const linked = createPlan({ ...sample, catalogueSlug: 'example-college' }, 'linked');
+        expect(decodePlans(encodePlans([linked]))).toEqual([linked]);
+        expect(decodePlans(encodePlans([{ ...linked, catalogueSlug: '../private' }]))).toBeNull();
+        expect(isDuplicatePlan([linked], { ...linked, college: 'Updated display name' })).toBe(true);
+        expect(isDuplicatePlan([linked], { ...linked, catalogueSlug: 'other-college' })).toBe(false);
+        expect(isDuplicatePlan([sample], linked)).toBe(true);
+    });
 });

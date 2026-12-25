@@ -30,6 +30,7 @@ describe('CollegeMatchResults', () => {
         expect(screen.getByRole('status')).toHaveTextContent('New College added');
         expect(screen.getByRole('link', { name: /Compare selected/ })).toHaveAttribute('href', '/compare-colleges?colleges=existing-college');
         expect(screen.getByRole('link', { name: 'Open admission planner' })).toHaveAttribute('href', '/admission-planner');
+        expect(within(card).getByRole('link', { name: 'Plan application' })).toHaveAttribute('href', '/admission-planner?college=new-college#catalogue-import');
     });
 
     it('does not present fabricated filler colleges when the selected preferences have no matches', () => {

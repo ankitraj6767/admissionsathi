@@ -8,10 +8,10 @@ import {
     createAdminDoc,
     deleteAdminDoc,
     findAdminDocById,
+    findAdminMutationDocs,
     findAdminFieldValue,
     listAdminReferenceOptions,
     paginateAdminDocs,
-    pushAdminSlugHistory,
     setAdminDocValues,
 } from '@/db/repositories/admin.repository';
 import { toPlain } from '@/db/repositories/base.repository';
@@ -20,7 +20,9 @@ import { sanitizeRichText } from '@/lib/html/sanitize';
 import { isSafeUrl } from '@/lib/html/policy';
 import { parseVideoUrl, toEmbedUrl } from '@/lib/media/video';
 import { safeWebUrl } from '@/lib/url';
-import { ConflictError, NotFoundError } from '@/lib/action-helpers';
+import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
+import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } from '@/lib/auth/admin-mutation';
+import type { SessionActor } from '@/lib/auth/rbac';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import type { Paginated } from '@/types/common';
@@ -241,7 +243,7 @@ export function buildResourceSchema(resource: AdminResource) {
         .forEach((field) => {
             shape[field.name] = fieldSchema(field);
         });
-    return z.object(shape).passthrough();
+    return z.object(shape);
 }
 
 /**
@@ -350,6 +352,26 @@ export async function getReferenceOptions(
 
 /* ------------------------------- mutations ------------------------------- */
 
+/**
+ * Security-sensitive records are updated conditionally against the authorization
+ * snapshot. A simultaneous publisher or role-manager change cannot make an
+ * ordinary editor's previously authorised write affect newly protected content.
+ */
+function needsMutationGuard(resource: AdminResource): boolean {
+    return ['College', 'Article', 'User'].includes(resource.model);
+}
+
+function mutationGuard(resource: AdminResource, existing: Record<string, unknown>): FilterQuery<Record<string, unknown>> | undefined {
+    if (!needsMutationGuard(resource)) return undefined;
+    // Match both the timestamp and authorization-relevant values. Explicit
+    // field guards also cover a concurrent write within the same millisecond.
+    const fields = resource.model === 'User'
+        ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted']
+        : ['updatedAt', 'status', 'isVerified', 'isDeleted'];
+    return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
+}
+
+
 /** Copies denormalised names so listing cards stay populate-free. */
 async function applyDenormalisation(
     resource: AdminResource,
@@ -411,11 +433,12 @@ async function applyDenormalisation(
 export async function createResourceDoc(
     resource: AdminResource,
     values: Record<string, unknown>,
-    actorId: string,
+    actor: SessionActor,
 ): Promise<{ id: string; label: string }> {
     const model = modelFor(resource);
 
     const payload = toUpdatePayload(resource, values);
+    authorizeAdminMutation(actor, resource, null, payload, 'create');
 
     // auto slug when the resource has one and the field is empty
     if (resource.slugField && !payload[resource.slugField]) {
@@ -431,8 +454,8 @@ export async function createResourceDoc(
 
     const doc = await createAdminDoc(model, {
         ...payload,
-        createdBy: actorId,
-        updatedBy: actorId,
+        createdBy: actor.id,
+        updatedBy: actor.id,
     });
 
     return { id: String(doc._id), label: String(doc[resource.titleField] ?? doc._id) };
@@ -442,7 +465,7 @@ export async function updateResourceDoc(
     resource: AdminResource,
     id: string,
     values: Record<string, unknown>,
-    actorId: string,
+    actor: SessionActor,
 ): Promise<{ id: string; label: string; previous: Record<string, unknown> }> {
     const model = modelFor(resource);
 
@@ -450,21 +473,27 @@ export async function updateResourceDoc(
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
     const payload = toUpdatePayload(resource, values);
+    authorizeAdminMutation(actor, resource, existing, payload, 'update');
     await applyDenormalisation(resource, payload);
 
-    // Slug history keeps old public URLs resolvable.
+    // Slug history is included in the same authorised/guarded write.
+    let push: Record<string, unknown> | undefined;
     if (
         resource.slugField &&
         typeof payload[resource.slugField] === 'string' &&
         payload[resource.slugField] !== existing[resource.slugField] &&
         Array.isArray(existing.slugHistory)
     ) {
-        await pushAdminSlugHistory(model, id, existing[resource.slugField]);
+        push = { slugHistory: { slug: existing[resource.slugField], changedAt: new Date() } };
     }
 
     if (payload.status === 'published' && !existing.publishedAt) payload.publishedAt = new Date();
 
-    await setAdminDocValues(model, id, { ...payload, updatedBy: actorId });
+    const matched = await setAdminDocValues(model, id, { ...payload, updatedBy: actor.id }, {
+        guard: mutationGuard(resource, existing),
+        push,
+    });
+    if (!matched) throw new StaleDataError();
 
     const label = String(payload[resource.titleField] ?? existing[resource.titleField] ?? id);
     return { id, label, previous: existing };
@@ -473,22 +502,24 @@ export async function updateResourceDoc(
 export async function deleteResourceDoc(
     resource: AdminResource,
     id: string,
-    actorId: string,
+    actor: SessionActor,
 ): Promise<{ id: string; label: string; softDeleted: boolean }> {
     const model = modelFor(resource);
 
     const existing = await findAdminDocById(model, id);
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
+    authorizeAdminMutation(actor, resource, existing, {}, 'delete');
     const label = String(existing[resource.titleField] ?? id);
 
     if (resource.softDelete) {
-        await setAdminDocValues(model, id, {
+        const matched = await setAdminDocValues(model, id, {
             isDeleted: true,
             deletedAt: new Date(),
-            deletedBy: actorId,
-            status: 'archived',
-        });
+            deletedBy: actor.id,
+            status: resource.model === 'User' ? 'suspended' : 'archived',
+        }, { guard: mutationGuard(resource, existing) });
+        if (!matched) throw new StaleDataError();
         return { id, label, softDeleted: true };
     }
 
@@ -499,9 +530,17 @@ export async function deleteResourceDoc(
 export async function restoreResourceDoc(
     resource: AdminResource,
     id: string,
+    actor: SessionActor,
 ): Promise<{ id: string }> {
+    if (!resource.softDelete) throw new ConflictError('This resource does not support restoration.');
     const model = modelFor(resource);
-    await setAdminDocValues(model, id, { isDeleted: false, deletedAt: null, deletedBy: null });
+    const existing = await findAdminDocById(model, id, true);
+    if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
+    authorizeAdminMutation(actor, resource, existing, {}, 'restore');
+    const matched = await setAdminDocValues(model, id, {
+        isDeleted: false, deletedAt: null, deletedBy: null, updatedBy: actor.id,
+    }, { guard: mutationGuard(resource, existing) });
+    if (!matched) throw new StaleDataError();
     return { id };
 }
 
@@ -509,10 +548,26 @@ export async function bulkUpdateStatus(
     resource: AdminResource,
     ids: string[],
     status: string,
-    actorId: string,
+    actor: SessionActor,
 ): Promise<number> {
+    ensureAdminStaff(actor);
+    validateBulkAdminStatus(resource, status);
     const model = modelFor(resource);
-    return bulkSetAdminDocValues(model, ids, { status, updatedBy: actorId });
+    if (!needsMutationGuard(resource)) {
+        return bulkSetAdminDocValues(model, ids, { status, updatedBy: actor.id });
+    }
+
+    // Preflight the entire batch, then restrict the write to records whose
+    // authorization snapshot has not changed. No protected target is partially
+    // mutated when any selected record fails authorization.
+    const unique = [...new Set(ids)];
+    const existing = await findAdminMutationDocs(model, unique);
+    if (existing.length !== unique.length) throw new NotFoundError('One or more selected records no longer exist.');
+    for (const record of existing) authorizeAdminMutation(actor, resource, record, { status }, 'update');
+    const guard = {
+        $or: existing.map((record) => ({ _id: record._id, ...mutationGuard(resource, record) })),
+    };
+    return bulkSetAdminDocValues(model, unique, { status, updatedBy: actor.id }, guard);
 }
 
 /**

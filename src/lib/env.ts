@@ -1,6 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { resolveMongoDatabaseName } from './mongodb-config';
+import { isUnsafeProductionAuthSecret } from './auth/secret-safety';
 
 /**
  * Server-side environment validation.
@@ -130,6 +131,9 @@ export const env: ServerEnv = loadEnv();
  * auth callbacks). Placeholders survive the build but must never serve traffic.
  */
 export function assertRuntimeEnv(): void {
+    if (env.NODE_ENV === 'production' && isUnsafeProductionAuthSecret(env.AUTH_SECRET)) {
+        throw new Error('Production AUTH_SECRET is missing or is a public placeholder. Generate a private random secret.');
+    }
     if (placeholderIssues.length === 0) return;
     throw new Error(
         `Environment is not configured for runtime use.\n${placeholderIssues.join('\n')}`,

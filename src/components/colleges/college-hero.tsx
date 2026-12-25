@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { Award, Building2, CalendarDays, Download, Globe, MapPin, Users } from 'lucide-react';
+import { ArrowRight, Award, Building2, CalendarDays, CalendarCheck, Download, Globe, Info, MapPin, Users } from 'lucide-react';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { Breadcrumbs } from '@/components/shared/page-header';
 import { SafeLink } from '@/components/shared/safe-link';
@@ -11,169 +11,112 @@ import { formatCompactINR } from '@/lib/utils';
 import { PageBannerImage } from '@/components/shared/page-banner-image';
 import type { CollegeDoc } from '@/db/models/college.model';
 
+const metric = (value?: number) => typeof value === 'number' && Number.isFinite(value) && value >= 0
+    ? formatCompactINR(value) : 'Not recorded';
+
 export function CollegeHero({ college }: { college: CollegeDoc }) {
     const base = `/colleges/${college.slug}`;
-
+    const websiteHref = safeWebUrl(college.contact?.website);
     const seededStockBanner =
         college.banner?.url.startsWith('https://images.unsplash.com/photo-') &&
         !college.banner.mediaId &&
         college.banner.alt === `${college.name} campus`;
-    const banner = college.banner?.url && !seededStockBanner ? college.banner.url : '/brand/page-banners/campus-natural.webp';
-    const websiteHref = safeWebUrl(college.contact?.website);
+    const banner = college.banner?.url && !seededStockBanner ? college.banner.url : undefined;
+    const location = [college.cityName, college.stateName].filter(Boolean).join(', ');
+    const ranking = college.ranking;
 
     return (
-        <section className="relative isolate overflow-hidden border-b border-white/30 text-[#142b3e] lg:flex lg:min-h-[542px] lg:flex-col">
-            <PageBannerImage src={banner} priority sizes="100vw" className="object-[72%_32%] md:object-[center_28%]" />
+        <section className="min-w-0 border-b border-navy-100 bg-linear-to-br from-white via-navy-50/60 to-orange-50/40">
+            <div className="shell pt-4 sm:pt-6">
+                <Breadcrumbs className="mb-4 break-words" items={[
+                    { label: 'Home', href: '/' },
+                    { label: 'Colleges', href: '/colleges' },
+                    { label: college.shortName || college.name },
+                ]} />
 
-            <div className="relative shell py-6 lg:flex lg:flex-1 lg:flex-col lg:justify-end">
-                <Breadcrumbs
-                    tone="light"
-                    className="banner-breadcrumb-panel banner-breadcrumbs-on-photo mb-4"
-                    items={[
-                        { label: 'Home', href: '/' },
-                        { label: 'Colleges', href: '/colleges' },
-                        { label: college.stateName, href: `/colleges/state/${college.stateName.toLowerCase().replace(/\s+/g, '-')}` },
-                        { label: college.shortName ?? college.name },
-                    ]}
-                />
-
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="banner-copy-panel flex min-w-0 gap-4">
-                        <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#e8e0d5] bg-white">
-                            <Image
-                                src={college.logo?.url ?? '/brand/college-placeholder.svg'}
-                                alt=""
-                                width={64}
-                                height={64}
-                                className="h-16 w-16 object-contain p-1.5"
-                            />
-                        </span>
-
-                        <div className="banner-copy-on-photo min-w-0">
-                            <h1 className="font-display text-[22px] font-extrabold leading-tight text-[#142b3e] md:text-[26px]">
-                                {college.name}
-                            </h1>
-
-                            <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] font-medium text-[#334b5f]">
-                                <span className="inline-flex items-center gap-1">
-                                    <MapPin className="h-3.5 w-3.5 text-orange-700" aria-hidden />
-                                    {college.cityName}, {college.stateName}
-                                </span>
-                                <span className="inline-flex items-center gap-1">
-                                    <Building2 className="h-3.5 w-3.5 text-orange-700" aria-hidden />
-                                    {college.ownership}
-                                </span>
-                                {college.establishedYear ? (
-                                    <span className="inline-flex items-center gap-1">
-                                        <CalendarDays className="h-3.5 w-3.5 text-orange-700" aria-hidden />
-                                        Est. {college.establishedYear}
-                                    </span>
-                                ) : null}
-                                {college.totalStudents ? (
-                                    <span className="inline-flex items-center gap-1">
-                                        <Users className="h-3.5 w-3.5 text-orange-700" aria-hidden />
-                                        {college.totalStudents.toLocaleString('en-IN')} students
-                                    </span>
-                                ) : null}
-                            </p>
-
-                            <div className="mt-3 flex flex-wrap items-center gap-2">
-                                {college.rating?.count ? (
-                                    <span className="inline-flex items-center gap-1 rounded-pill border border-[#e8e0d5] bg-[#fffdf7] px-2 py-1">
-                                        <RatingStars value={college.rating.overall ?? 0} count={college.rating.count} />
-                                    </span>
-                                ) : null}
-                                {college.ranking?.nirfOverall ? (
-                                    <Badge tone="orange">NIRF Overall #{college.ranking.nirfOverall}{college.ranking.year ? " | " + college.ranking.year : ""}</Badge>
-                                ) : college.ranking?.nirfCategory && college.ranking.nirfCategoryName ? (
-                                    <Badge tone="orange">NIRF {college.ranking.nirfCategoryName} #{college.ranking.nirfCategory}{college.ranking.year ? " | " + college.ranking.year : ""}</Badge>
-                                ) : null}
-                                {college.accreditation?.slice(0, 2).map((item) => (
-                                    <span
-                                        key={item}
-                                        className="inline-flex items-center gap-1 rounded-pill border border-[#e8e0d5] bg-[#fffdf7] px-2 py-0.5 text-[10.5px] font-bold text-[#142b3e]"
-                                    >
-                                        <Award className="h-3 w-3 text-green" aria-hidden />
-                                        {item}
-                                    </span>
-                                ))}
-                                {college.approvals?.slice(0, 3).map((item) => (
-                                    <span
-                                        key={item}
-                                        className="rounded-pill border border-[#e8e0d5] bg-[#fffdf7] px-2 py-0.5 text-[10.5px] font-bold text-[#142b3e]"
-                                    >
-                                        {item}
-                                    </span>
-                                ))}
+                <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-5">
+                    <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-line bg-white p-4 shadow-card sm:p-6">
+                        {banner ? (
+                            <div aria-hidden="true" className="relative mb-4 h-28 overflow-hidden rounded-2xl border border-line sm:h-36">
+                                <PageBannerImage src={banner} priority sizes="(max-width: 1024px) 100vw, 850px" className="object-center" />
+                            </div>
+                        ) : null}
+                        <div className="mb-4 flex flex-wrap items-center gap-2">
+                            <span className="rounded-pill bg-navy-50 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.09em] text-navy-700">College profile</span>
+                            {college.isSponsored ? <Badge tone="neutral">Sponsored listing</Badge> : null}
+                        </div>
+                        <div className="flex min-w-0 items-start gap-3 sm:gap-4">
+                            <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-white sm:h-20 sm:w-20">
+                                <Image src={college.logo?.url ?? '/brand/college-placeholder.svg'} alt="" width={80} height={80} className="h-full w-full object-contain p-1.5" />
+                            </span>
+                            <div className="min-w-0">
+                                <h1 className="break-words font-display text-xl font-extrabold leading-[1.2] tracking-tight text-navy-900 sm:text-3xl lg:text-[32px]">{college.name}</h1>
+                                {college.shortName && college.shortName !== college.name ? <p className="mt-1 text-sm font-semibold text-navy-700">{college.shortName}</p> : null}
                             </div>
                         </div>
-                    </div>
 
-                    <div className="shrink-0 rounded-panel border border-[#e8e0d5] bg-[#fffdf7] p-3 text-[#142b3e] shadow-card">
-                        <dl className="grid grid-cols-2 gap-x-5 gap-y-2">
-                            <div>
-                                <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#536779]">Fee (from)</dt>
-                                <dd className="text-[14px] font-extrabold">{college.feeRange?.min != null ? formatCompactINR(college.feeRange.min) : "Not verified"}</dd>
-                            </div>
-                            <div>
-                                    <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#536779]">Avg. package</dt>
-                                <dd className="text-[14px] font-extrabold">
-                                    {college.placement?.averagePackage != null ? formatCompactINR(college.placement.averagePackage) : "Not verified"}
-                                </dd>
-                            </div>
-                        </dl>
+                        <ul className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-ink-soft">
+                            {location ? <li className="flex min-w-0 items-center gap-1.5"><MapPin className="h-4 w-4 shrink-0 text-navy-600" aria-hidden />{location}</li> : null}
+                            {college.ownership ? <li className="flex min-w-0 items-center gap-1.5"><Building2 className="h-4 w-4 shrink-0 text-navy-600" aria-hidden />{college.ownership}</li> : null}
+                            {college.establishedYear ? <li className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4 text-navy-600" aria-hidden />Est. {college.establishedYear}</li> : null}
+                            {college.totalStudents ? <li className="flex items-center gap-1.5"><Users className="h-4 w-4 text-navy-600" aria-hidden />{college.totalStudents.toLocaleString('en-IN')} students</li> : null}
+                        </ul>
 
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            <Link
-                                href={`/book-counselling?college=${college.slug}`}
-                                className="inline-flex h-9 items-center rounded-[9px] bg-orange px-3.5 text-[12px] font-bold text-[#142b3e] hover:bg-orange-600"
-                            >
-                                Apply / Get guidance
+                        <div className="mt-4 flex flex-wrap items-center gap-2">
+                            <Link href={`${base}/reviews`} className="inline-flex min-h-9 items-center rounded-xl border border-line px-3 text-xs font-semibold text-navy-700 hover:bg-navy-50">
+                                {college.rating?.count ? <RatingStars value={college.rating.overall ?? 0} count={college.rating.count} /> : 'No published reviews yet'}
                             </Link>
-                            {/*
-                              Through SafeLink so a brochure URL typed into the
-                              admin cannot become a `javascript:` href, and so the
-                              PDF opens in a new tab with `rel="noopener"` instead
-                              of navigating away from the college page.
-                            */}
-                            <SafeLink
-                                href={college.brochureUrl}
-                                showIcon={false}
-                                className="h-9 rounded-[9px] border border-[#d5dce2] px-3 text-[12px] font-bold text-[#142b3e] hover:bg-[#f4f1ea]"
-                                data-analytics="brochure_download"
-                            >
-                                <Download className="h-3.5 w-3.5" aria-hidden />
-                                Brochure
-                                <span className="sr-only">(opens in a new tab)</span>
-                            </SafeLink>
-
-                            {websiteHref ? (
-                                <SafeLink
-                                    href={websiteHref}
-                                    showIcon={false}
-                                    className="h-9 rounded-[9px] border border-[#d5dce2] px-3 text-[12px] font-bold text-[#142b3e] hover:bg-[#f4f1ea]"
-                                >
-                                    <Globe className="h-3.5 w-3.5" aria-hidden />
-                                    Official website
-                                    <span className="sr-only">(opens in a new tab)</span>
-                                </SafeLink>
+                            {ranking?.nirfOverall && ranking.year ? (
+                                <Badge tone="orange">NIRF Overall #{ranking.nirfOverall} · {ranking.year}</Badge>
+                            ) : ranking?.nirfCategory && ranking.nirfCategoryName && ranking.year ? (
+                                <Badge tone="orange">NIRF {ranking.nirfCategoryName} #{ranking.nirfCategory} · {ranking.year}</Badge>
                             ) : null}
+                            {college.accreditation?.slice(0, 2).map((item) => (
+                                <span key={item} className="inline-flex items-center gap-1 rounded-pill border border-line px-2.5 py-1 text-xs font-semibold text-ink"><Award className="h-3.5 w-3.5 text-green" aria-hidden />{item}</span>
+                            ))}
+                            {college.approvals?.slice(0, 3).map((item) => <Badge key={item} tone="neutral">{item}</Badge>)}
                         </div>
 
-                        <div className="mt-2">
-                            <CollegeCardActions
-                                slug={college.slug}
-                                name={college.name}
-                                id={String(college._id)}
-                                className="[&_button]:border-[#d5dce2] [&_button]:bg-white [&_button]:text-[#142b3e]"
-                            />
+                        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:gap-3">
+                            <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
+                                <p className="text-xs font-medium text-ink-soft">Recorded annual fee (from)</p>
+                                <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{metric(college.feeRange?.min)}</p>
+                                <Link href={`${base}/fees`} className="mt-2 inline-flex text-xs font-semibold text-navy-700 hover:underline">See fees <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
+                            </div>
+                            <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
+                                <p className="text-xs font-medium text-ink-soft">Recorded average package{college.placement?.year ? ` · ${college.placement.year}` : ''}</p>
+                                <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{metric(college.placement?.averagePackage)}</p>
+                                <Link href={`${base}/placements`} className="mt-2 inline-flex text-xs font-semibold text-navy-700 hover:underline">See placements <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
+                            </div>
                         </div>
+                        <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-soft"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />Recorded figures may be incomplete or out of date. Confirm programme fees, intake and eligibility with the institution.</p>
                     </div>
+
+                    <aside aria-label="Your admission options" className="flex min-w-0 flex-col justify-between gap-4 rounded-[24px] border border-navy-100 bg-white p-4 shadow-card sm:p-5">
+                        <div>
+                            <div className="inline-flex items-center gap-2 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><CalendarCheck className="h-4 w-4" aria-hidden /> YOUR NEXT STEP</div>
+                            <h2 className="mt-3 font-display text-lg font-extrabold text-navy-900">Make an informed choice</h2>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Review admission requirements, organise deadlines and compare your shortlist.</p>
+                            <div className="mt-4 grid gap-2">
+                                <Link href={`${base}/admissions`} className="flex min-h-11 items-center justify-between gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white hover:bg-navy-800">View admission details <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                                <Link href="/admission-planner" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-navy-700 hover:border-navy-200 hover:bg-navy-50">Open admission planner <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                                <Link href={`/book-counselling?college=${college.slug}`} className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-navy-700 hover:border-navy-200 hover:bg-navy-50">Get free counselling <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                            </div>
+                        </div>
+
+                        <div className="space-y-3 border-t border-line pt-3">
+                            <CollegeCardActions slug={college.slug} name={college.name} id={String(college._id)} className="[&_button]:min-h-11 [&_button]:focus-visible:outline-navy-500" />
+                            <div className="flex flex-wrap gap-x-4 gap-y-2">
+                                <SafeLink href={college.brochureUrl} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline" data-analytics="brochure_download"><Download className="h-4 w-4" aria-hidden />Brochure</SafeLink>
+                                <SafeLink href={websiteHref} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline"><Globe className="h-4 w-4" aria-hidden />Institution website</SafeLink>
+                            </div>
+                            {!websiteHref ? <p className="text-xs text-ink-soft">Institution website not recorded.</p> : null}
+                            <Link href="/college-match" className="inline-flex min-h-9 items-center text-xs font-bold text-navy-700 hover:underline">Explore matching colleges <ArrowRight className="ml-1 h-4 w-4" aria-hidden /></Link>
+                        </div>
+                    </aside>
                 </div>
 
-                <div>
-                    <CollegeTabs base={base} />
-                </div>
+                <CollegeTabs base={base} />
             </div>
         </section>
     );

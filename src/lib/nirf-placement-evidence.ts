@@ -1,0 +1,83 @@
+import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
+
+export type NirfPlacementEvidence = typeof evidence.institutions[number];
+export type NirfPlacementCohort = NirfPlacementEvidence['cohorts'][number];
+
+type PlacementFields = {
+    highestPackage?: number | null;
+    averagePackage?: number | null;
+    medianPackage?: number | null;
+    placementPercentage?: number | null;
+    topRecruiters?: readonly string[] | null;
+    summaryHtml?: string | null;
+    year?: number | null;
+};
+
+type CollegeIdentity = {
+    name: string;
+    cityName?: string | null;
+    stateName?: string | null;
+    status?: string;
+    isDeleted?: boolean;
+    contact?: { website?: string | null } | null;
+    dataSourceNote?: string | null;
+    placement?: PlacementFields | null;
+};
+
+const validMetric = (value?: number | null) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+
+/** Explicit zero is data, not absence. Any populated placement content takes precedence. */
+export function hasPublishedPlacementData(placement?: PlacementFields | null): boolean {
+    if (!placement) return false;
+    return [placement.highestPackage, placement.averagePackage, placement.medianPackage, placement.placementPercentage]
+        .some(validMetric)
+        || Boolean(placement.summaryHtml?.trim())
+        || Boolean(placement.topRecruiters?.some((name) => name.trim()));
+}
+
+function sameWebsite(a?: string | null, b?: string | null): boolean {
+    if (!a || !b) return false;
+    try {
+        const x = new URL(a), y = new URL(b);
+        return [x, y].every((u) => u.protocol === 'https:' && !u.username && !u.password && !u.port && !u.hash)
+            && x.hostname.replace(/^www\./, '') === y.hostname.replace(/^www\./, '')
+            && x.pathname.replace(/\/$/, '') === y.pathname.replace(/\/$/, '')
+            && x.search === y.search;
+    } catch {
+        return false;
+    }
+}
+
+/** Fail closed: don't join by slug, substring, ranking alone or a name alias. */
+export function getNirfPlacementFallback(college: CollegeIdentity): NirfPlacementEvidence | null {
+    if (hasPublishedPlacementData(college.placement) || college.status !== 'published' || college.isDeleted !== false) return null;
+    const candidates = evidence.institutions.filter((institution) => {
+        if (college.name !== institution.institutionName || college.cityName !== institution.city
+            || college.stateName !== institution.state || !sameWebsite(college.contact?.website, institution.officialWebsite)
+            || typeof college.dataSourceNote !== 'string') return false;
+        const profileNote = college.dataSourceNote;
+        return [': ', ', '].some((delimiter) => {
+            const marker = '(' + institution.sourceId + ')' + delimiter + institution.rankingSource;
+            const index = profileNote.indexOf(marker);
+            return index >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(profileNote.slice(index + marker.length));
+        });
+    });
+    return candidates.length === 1 ? candidates[0] : null;
+}
+
+export const placementEvidenceReviewedOn = evidence.retrievedOn;
+const countFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
+const currencyFormat = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+
+export function formatPlacementCount(value: number): string {
+    return countFormat.format(value);
+}
+export function formatNirfMedian(cohort: NirfPlacementCohort): string {
+    if (cohort.medianStatus === 'reported' && cohort.medianAnnualSalaryInr !== null) return currencyFormat.format(cohort.medianAnnualSalaryInr) + ' / year';
+    if (cohort.medianStatus === 'not-applicable-zero-placed') return 'Not applicable (zero placed)';
+    if (cohort.medianStatus === 'withheld-source-discrepancy') return 'Withheld: source discrepancy';
+    return 'Not reported';
+}
+export function formatNirfPlacementShare(cohort: NirfPlacementCohort): string {
+    return cohort.placementSharePercent === null ? 'Not applicable' : countFormat.format(cohort.placementSharePercent) + '%';
+}

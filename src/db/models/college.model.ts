@@ -1,5 +1,6 @@
 import 'server-only';
 import { Schema, type Model, type Types } from 'mongoose';
+import { storedFeeScheduleListSchema, type StoredProgrammeFeeSchedule } from '@/lib/programme-fee-evidence';
 import {
     ACCREDITATIONS,
     APPROVAL_BODIES,
@@ -309,6 +310,8 @@ export interface CollegeCourseDoc {
     annualFee?: number;
     totalFee?: number;
     hostelFee?: number;
+    /** Source-linked fee schedules; never substitute for unconditional scalar tuition/total fees. */
+    feeEvidence?: StoredProgrammeFeeSchedule[];
     eligibility?: string;
     examsAccepted: Types.ObjectId[];
     cutoffSummary?: string;
@@ -346,6 +349,14 @@ const collegeCourseSchema = new Schema<CollegeCourseDoc>(
         annualFee: { type: Number, min: 0 },
         totalFee: { type: Number, min: 0 },
         hostelFee: { type: Number, min: 0 },
+        feeEvidence: {
+            type: [Schema.Types.Mixed],
+            default: undefined,
+            validate: {
+                validator: (value: unknown) => storedFeeScheduleListSchema.safeParse(value).success,
+                message: 'Invalid source-linked programme fee schedule',
+            },
+        },
         eligibility: { type: String, trim: true, maxlength: 2000 },
         examsAccepted: [{ type: Schema.Types.ObjectId, ref: 'Exam' }],
         cutoffSummary: { type: String, trim: true, maxlength: 1000 },

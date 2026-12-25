@@ -5,7 +5,7 @@ import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata = buildMetadata({
     title: 'Free Admission Planner | Track College Applications',
-    description: 'Plan your college applications with a personalised checklist, target dates, application statuses and progress. No sign-in required.',
+    description: 'Plan college applications, import your catalogue shortlist, and export your personal target dates. No account or calendar connection required.',
     path: '/admission-planner',
 });
 
@@ -22,7 +22,7 @@ export default function AdmissionPlannerPage() {
                                 Turn your shortlist into a plan.
                             </h1>
                             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-navy-50 md:text-base">
-                                Keep your college applications, personal target dates and next steps together. Start with one college and take the process at your own pace.
+                                Bring your catalogue shortlist together with personal target dates and application checklists. Export your own dates whenever you want.
                             </p>
                         </div>
                         <Link href="/colleges" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white hover:bg-white/20">

@@ -2,7 +2,7 @@ import { SCHOLARSHIP_SEEDS } from '../db/seeds/data/finance.data';
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from './aicte-scholarships-2026';
 
 type ScholarshipIdentity = { slug: string; name: string; provider: string };
-type HomeScholarship = ScholarshipIdentity & { applicationDeadline?: Date | string | null };
+type HomeScholarship = ScholarshipIdentity & { applicationDeadline?: Date | string | null; applicationUrl?: string; detailsHtml?: string; description?: string };
 
 const DAY_MS = 86_400_000;
 const INDIA_OFFSET_MS = 330 * 60_000;
@@ -10,6 +10,11 @@ const demoIdentities = SCHOLARSHIP_SEEDS.map(({ slug, name, provider }) => ({ sl
 const identityKey = ({ slug, name, provider }: ScholarshipIdentity) => JSON.stringify([slug, name, provider]);
 const demoKeys = new Set(demoIdentities.map(identityKey));
 const verifiedDemoIdentities = demoIdentities.filter(verifiedAicteDemoScholarship);
+const verifiedCleanedIdentities = verifiedDemoIdentities.map(({slug,name})=>({
+    slug,name,provider:'AICTE',applicationUrl:AICTE_2026_NSP.calendarUrl,
+    detailsHtml:'<p>Check the National Scholarship Portal for current academic-year guidelines, eligibility, benefit amount and dates.</p>',
+    description:name+'. Official scheme information is available on the National Scholarship Portal.',
+}));
 
 // Deadline fields are calendar dates in India, not instants at which a scheme closes.
 function indiaDay(value: Date | string): number {
@@ -43,7 +48,7 @@ export function homeScholarshipEligibilityFilter(now: Date) {
     return {
         $or: [
             { applicationDeadline: { $gte: startOfTodayInIndia }, $nor: demoIdentities },
-            ...(verifiedWindow(now) ? verifiedDemoIdentities : []),
+            ...(verifiedWindow(now) ? [...verifiedDemoIdentities,...verifiedCleanedIdentities] : []),
         ],
     };
 }

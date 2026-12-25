@@ -12,17 +12,17 @@ interface FeeRow {
 }
 
 export function CollegeFeeTable({ courses }: { courses: FeeRow[] }) {
-    if (!courses.length) return <p className="text-sm text-ink-soft">Programme tuition is not independently verified yet. Consult the official institution website for current fees.</p>;
+    if (!courses.length) return <p className="text-sm text-ink-soft">No programme fee amounts recorded. Consult the institution’s official fee notice.</p>;
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-left text-[12.5px]">
                 <thead>
                     <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                        <th className="py-2 pr-3">Programme</th>
-                        <th className="py-2 pr-3">Duration</th>
-                        <th className="py-2 pr-3">Annual tuition</th>
-                        <th className="py-2 pr-3">Total tuition</th>
-                        <th className="py-2">Hostel (annual)</th>
+                        <th scope="col" className="py-2 pr-3">Programme</th>
+                        <th scope="col" className="py-2 pr-3">Duration</th>
+                        <th scope="col" className="py-2 pr-3">Recorded annual fee</th>
+                        <th scope="col" className="py-2 pr-3">Recorded total fee</th>
+                        <th scope="col" className="py-2">Recorded hostel fee</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -30,9 +30,9 @@ export function CollegeFeeTable({ courses }: { courses: FeeRow[] }) {
                         <tr key={row.id} className="border-b border-line/70 last:border-0">
                             <td className="py-2.5 pr-3 font-semibold text-ink">{row.courseName}</td>
                             <td className="py-2.5 pr-3 text-ink-soft">{row.durationLabel}</td>
-                            <td className="py-2.5 pr-3 font-bold text-ink">{row.annualFee != null ? formatCurrency(row.annualFee) : 'Not verified'}</td>
-                            <td className="py-2.5 pr-3 text-ink-soft">{row.totalFee != null ? formatCurrency(row.totalFee) : 'Not verified'}</td>
-                            <td className="py-2.5 text-ink-soft">{row.hostelFee ? formatCurrency(row.hostelFee) : '—'}</td>
+                            <td className="py-2.5 pr-3 font-bold text-ink">{row.annualFee != null ? formatCurrency(row.annualFee) : 'Not recorded'}</td>
+                            <td className="py-2.5 pr-3 text-ink-soft">{row.totalFee != null ? formatCurrency(row.totalFee) : 'Not recorded'}</td>
+                            <td className="py-2.5 text-ink-soft">{row.hostelFee != null ? formatCurrency(row.hostelFee) : 'Not recorded'}</td>
                         </tr>
                     ))}
                 </tbody>

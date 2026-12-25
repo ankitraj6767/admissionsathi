@@ -2,6 +2,7 @@
 import { Types } from 'mongoose';
 import { connectToDatabase, mongoose } from '@/db/connect';
 import { hashPassword } from '@/lib/auth/password';
+import { requireDemoSeedConfiguration, type DemoSeedCredentials } from './seed-safety';
 import { slugify } from '@/lib/utils';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
 import {
@@ -50,6 +51,7 @@ export interface SeedContext {
 
 /** Drops the collections we own. Auth data is dropped too so demo logins stay consistent. */
 export async function resetDatabase(): Promise<void> {
+    requireDemoSeedConfiguration(process.env);
     await connectToDatabase();
     const collections = await mongoose.connection.db!.collections();
     for (const collection of collections) {
@@ -97,16 +99,13 @@ export async function seedRolesAndPermissions(): Promise<void> {
     log(`Seeded ${PERMISSIONS.length} permissions and ${ROLES.length} roles`);
 }
 
-export async function seedUsers(): Promise<Types.ObjectId> {
-    const adminEmail = process.env.SEED_SUPER_ADMIN_EMAIL ?? 'admin@admissionsathi.org';
-    const adminPassword = process.env.SEED_SUPER_ADMIN_PASSWORD ?? 'Admin@12345';
-    const studentEmail = process.env.SEED_STUDENT_EMAIL ?? 'student@admissionsathi.org';
-    const studentPassword = process.env.SEED_STUDENT_PASSWORD ?? 'Student@12345';
+export async function seedUsers(credentials: DemoSeedCredentials = requireDemoSeedConfiguration(process.env)): Promise<Types.ObjectId> {
+    const { adminEmail, adminPassword, studentEmail, studentPassword, staffPassword } = credentials;
 
     const [adminHash, studentHash, staffHash] = await Promise.all([
         hashPassword(adminPassword),
         hashPassword(studentPassword),
-        hashPassword('Staff@12345'),
+        hashPassword(staffPassword),
     ]);
 
     const admin = await User.findOneAndUpdate(

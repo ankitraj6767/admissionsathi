@@ -127,7 +127,7 @@ export default async function ScholarshipsByCoursePage({
                                                     <div>
                                                         <dt className="text-ink-soft">Amount</dt>
                                                         <dd className="font-bold text-green">
-                                                            {verified ? 'See NSP guidelines' : scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : '—'}
+                                                            {verified ? 'See NSP guidelines' : (scholarship.amountNote ?? (scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : 'See guidelines'))}
                                                         </dd>
                                                     </div>
                                                     <div>

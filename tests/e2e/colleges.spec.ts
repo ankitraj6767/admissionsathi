@@ -46,6 +46,56 @@ test.describe('college listing', () => {
         await expectNoHorizontalOverflow(page, 'college detail');
     });
 
+
+    test('college profile keeps identity, tool controls and section rail accessible on small screens', async ({ page }) => {
+        await page.setViewportSize({ width: 360, height: 900 });
+        await gotoStable(page, '/colleges');
+        const first = page.locator('main article a[href^="/colleges/"]').filter({ hasText: /.+/ }).first();
+        test.skip((await first.count()) === 0, 'No published college cards found.');
+        const href = (await first.getAttribute('href'))!;
+        test.skip(!/^\/colleges\/[^/?]+$/.test(href), 'Unexpected detail URL.');
+        await gotoStable(page, href);
+        const h1 = page.getByRole('heading', { level: 1 });
+        const options = page.getByRole('complementary', { name: 'Your admission options' });
+        const rail = page.getByRole('navigation', { name: 'College sections' });
+        await expect(h1).toBeVisible();
+        await expect(options.getByRole('link', { name: 'View admission details' })).toBeVisible();
+        await expect(options.getByRole('link', { name: 'Open admission planner' })).toBeVisible();
+        await expect(options.getByRole('button', { name: /compare|comparison/i })).toBeVisible();
+        for (const width of [320, 360, 390, 768, 1280]) {
+            await page.setViewportSize({ width, height: 900 });
+            const geometry = await h1.evaluate((title) => {
+                const titleBox = title.getBoundingClientRect();
+                const hero = title.closest('section')!;
+                const options = hero.querySelector('aside')!;
+                const rail = hero.querySelector('nav[aria-label="College sections"]')!;
+                return {
+                    titleRight: titleBox.right, titleUnclipped: title.scrollWidth <= title.clientWidth + 1,
+                    optionsRight: options.getBoundingClientRect().right, railRight: rail.getBoundingClientRect().right,
+                };
+            });
+            expect(geometry.titleUnclipped).toBe(true);
+            expect(geometry.titleRight).toBeLessThanOrEqual(width + 1);
+            expect(geometry.optionsRight).toBeLessThanOrEqual(width + 1);
+            expect(geometry.railRight).toBeLessThanOrEqual(width + 1);
+        }
+
+        await page.setViewportSize({ width: 360, height: 900 });
+        await gotoStable(page, href + '/scholarships');
+        const active = rail.getByRole('link', { name: 'Scholarships' });
+        await expect(active).toHaveAttribute('aria-current', 'page');
+        await expect.poll(async () => active.evaluate((element) => {
+            const link = element.getBoundingClientRect();
+            const scrollRail = element.closest('nav')!.querySelector('div:last-child')!.getBoundingClientRect();
+            return link.left >= scrollRail.left - 1 && link.right <= scrollRail.right + 1;
+        })).toBe(true);
+
+        await gotoStable(page, href + '/courses');
+        await expect(page.getByRole('heading', { name: /Courses & fees at/ })).toBeVisible();
+        const scrollX = await page.evaluate(() => { window.scrollTo(9000, 0); return window.scrollX; });
+        expect(scrollX).toBe(0);
+    });
+
     test('detail tabs (courses, fees, cutoff, reviews) resolve when a college exists', async ({ page }) => {
         await gotoStable(page, '/colleges');
         const cards = page.locator(CARD_LINK);

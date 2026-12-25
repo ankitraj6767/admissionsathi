@@ -1,0 +1,659 @@
+{
+  "reviewedOn": "2026-12-26",
+  "records": [
+    {
+      "kind": "article",
+      "slug": "jee-main-2027-two-sessions-student-planner",
+      "title": "JEE Main 2027: A planner for both January and April sessions",
+      "excerpt": "Keep the two application windows, city intimation, admit cards and examination dates separate. Based on the NTA 2027 bulletin checked 26 December 2026.",
+      "category": "Exam Preparation",
+      "tags": [
+        "jee-main",
+        "engineering",
+        "2027",
+        "exam calendar"
+      ],
+      "relatedExamSlugs": [
+        "jee-main"
+      ],
+      "sources": [
+        {
+          "label": "NTA JEE Main 2027 information bulletin, important dates",
+          "url": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf#page=6"
+        },
+        {
+          "label": "Official JEE Main notices and candidate portal",
+          "url": "https://jeemain.nta.nic.in/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "January session: put the next milestones on your calendar",
+          "paragraphs": [
+            "The regular Session 1 application window ran from 24 October to 22 November 2026. The late-registration opportunity was 23–26 November and the general correction window was 27–29 November. Those windows are not upcoming application opportunities. The bulletin lists city information on 30 December 2026 and admit-card downloads on 13 January 2027.",
+            "NTA schedules January examinations on the 20th, 21st, 22nd, 23rd, 24th and 28th. Do not assume you can choose any one of those days: wait for your individual allocation. A city slip helps with travel planning, but use the admit card for your actual centre and instructions."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "April session: make a separate application and revision plan",
+          "paragraphs": [
+            "The scheduled regular Session 2 window is 5 January through 3 February 2027, with a 11:50 PM IST regular closing time. The late period is 4–7 February and the correction period is 8–10 February; both end at 11:50 PM IST on their final day. The bulletin lists city information on 12 March, admit cards on 25 March and examinations on 2–7 April.",
+            "Read the instructions for your candidate situation rather than assuming a second application is automatically valid. Keep a single list of NTA notices, application credentials, confirmation pages and changes you have requested."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "A practical weekly checklist",
+          "paragraphs": [
+            "Plan around the session you are actually registered for. Work backward from your allotted test, keeping room for travel, school examinations and a technical upload problem. Revisit the portal when a scheduled milestone arrives, since date changes are possible."
+          ],
+          "refs": [
+            1
+          ],
+          "steps": [
+            "Write down application and payment confirmation numbers separately from passwords.",
+            "Use official question papers and topic guidance from the current portal for practice.",
+            "Save the latest notice and mark its date; avoid treating screenshots circulated by coaching groups as issuer announcements.",
+            "Do not book nonrefundable travel until you know the assigned centre and timing."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "gate-2027-calendar-and-paper-plan",
+      "title": "GATE 2027: How to use IIT Madras’s tentative exam calendar",
+      "excerpt": "The official schedule lists six February exam dates, with city information due in January and admit cards yet to be dated. Plan around your own paper, not the entire exam window.",
+      "category": "Exam Preparation",
+      "tags": [
+        "gate",
+        "engineering",
+        "2027",
+        "postgraduate"
+      ],
+      "relatedExamSlugs": [
+        "gate"
+      ],
+      "sources": [
+        {
+          "label": "IIT Madras GATE 2027 important dates",
+          "url": "https://gate2027.iitm.ac.in/important_dates"
+        },
+        {
+          "label": "GATE 2027 official portal and paper schedule",
+          "url": "https://gate2027.iitm.ac.in/"
+        },
+        {
+          "label": "GATE 2027 paper schedule",
+          "url": "https://gate2027.iitm.ac.in/examination_schedule"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What the issuer calendar says",
+          "paragraphs": [
+            "IIT Madras is the organizing institute for GATE 2027. The ordinary registration and extended application windows have passed, as has the October special window. Its calendar currently lists the city allocation for 4 January 2027; the admit-card date is still to be announced.",
+            "Examinations are scheduled for 6, 7, 13, 14, 20 and 21 February 2027. Results are scheduled for 19 March. The authority explicitly qualifies its dates as changeable; treat future dates as tentative rather than guaranteed travel or reporting deadlines."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "Study to your actual paper sequence",
+          "paragraphs": [
+            "Find your registered paper code in the candidate account, then match the current schedule and official syllabus for that code. A two-paper candidate needs separate preparation and travel assumptions for both papers. Calendar weekends are not a personal timetable.",
+            "A useful practice cycle has three parts: attempt timed questions, record why marks were lost, then retest weak topics. Compare performance within the same paper rather than assuming scores from different papers predict the same outcome."
+          ],
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "After the exam, separate qualification from selection",
+          "paragraphs": [
+            "The GATE authority makes clear that qualifying does not guarantee a seat, scholarship or PSU recruitment. Shortlist institutions by the specific postgraduate programme, qualifying degree, accepted paper and current admission rules. Use each institution’s notice for its own application process."
+          ],
+          "refs": [
+            1
+          ],
+          "steps": [
+            "Keep paper code, scorecard and your registered email accessible.",
+            "Track institution-specific forms separately from the GATE result.",
+            "Save correction and reporting notices if the candidate account changes."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "neet-ug-2027-official-source-and-counselling-map",
+      "title": "NEET UG 2027: Where to check exam and medical counselling information",
+      "excerpt": "Use the NTA examination portal, MCC, AYUSH counselling authority and relevant state admission portals for distinct tasks; avoid guessing the 2027 calendar.",
+      "category": "Counselling",
+      "tags": [
+        "neet-ug",
+        "medical",
+        "official portals",
+        "2027"
+      ],
+      "relatedExamSlugs": [
+        "neet-ug"
+      ],
+      "sources": [
+        {
+          "label": "NTA NEET UG examination website",
+          "url": "https://neet.nta.nic.in/"
+        },
+        {
+          "label": "NTA guidance on exam and admission authority roles",
+          "url": "https://www.nta.gov.in/how-to-use-this-website/"
+        },
+        {
+          "label": "MCC undergraduate medical counselling",
+          "url": "https://mcc.nic.in/ug-medical-counselling/"
+        },
+        {
+          "label": "AYUSH Admissions Central Counseling Committee",
+          "url": "https://aaccc.gov.in/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Which details are known, and which are not?",
+          "paragraphs": [
+            "The NEET UG candidate website currently exposes examination materials and notices for the 2026 cycle. It does not provide a 2027 calendar that we could verify as of this review. Do not borrow dates, fees or exam rules from a prior-year PDF without explicitly checking the new bulletin.",
+            "NTA handles the entrance examination and results. Seat preferences, allotment and reporting are separate steps that belong to the applicable counselling authority."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "Choose the right counselling route",
+          "paragraphs": [
+            "For medical and dental seats covered by MCC, use its undergraduate counselling page. State quota eligibility and routes must be checked with the relevant state counselling authority; domicile and institution rules are not interchangeable. For courses and seats covered by central AYUSH counselling, consult AACCC instead.",
+            "A scorecard is not an admission offer. Make separate entries in your planner for registration, choice entry, seat result, fee payment and reporting under the authority that actually controls the seat."
+          ],
+          "refs": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "How to prepare before 2027 dates are published",
+          "paragraphs": [
+            "Start a list of courses you would actually pursue, where you are eligible to apply and the costs you can bear. Prior-year official documents can help you understand the process; they are not proof of current eligibility or a prediction of closing ranks."
+          ],
+          "refs": [
+            0,
+            2,
+            3
+          ],
+          "steps": [
+            "Bookmark each official portal rather than unofficial registration links.",
+            "Check the cycle year on a notice before saving any date.",
+            "List document questions for the applicable authority, including domicile and category rules where relevant.",
+            "Do not pay anyone claiming they can reserve a government or quota seat outside the documented process."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "nirf-category-rank-versus-overall-2025-guide",
+      "title": "NIRF rankings: Compare the right category, year and institution",
+      "excerpt": "A practical reading guide for NIRF India Rankings, using the published 2025 methodology as a worked reference rather than claiming it is the latest release.",
+      "category": "Admission Guidance",
+      "tags": [
+        "nirf",
+        "rankings",
+        "college comparison",
+        "research"
+      ],
+      "relatedExamSlugs": [],
+      "sources": [
+        {
+          "label": "India Rankings 2025 category tables",
+          "url": "https://www.nirfindia.org/Rankings/2025/Ranking.html"
+        },
+        {
+          "label": "NIRF 2025 discipline methodology index",
+          "url": "https://www.nirfindia.org/Home/Documents"
+        },
+        {
+          "label": "NIRF 2025 overall methodology",
+          "url": "https://www.nirfindia.org/nirfpdfcdn/2025/framework/Overall.pdf#page=3"
+        },
+        {
+          "label": "NIRF 2025 engineering table",
+          "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Start with the exact published ranking table",
+          "paragraphs": [
+            "NIRF publishes separate institutional and discipline-focused lists. A rank from the Overall list does not mean the institution holds the same position in Engineering, Management, Law or another list. The 2025 framework also describes why some specialized institutions receive a discipline-specific rank rather than an overall one.",
+            "Record four facts together when you shortlist an institution: ranking year, category, published rank or band, and institution identity. Do not write simply “Rank 10” with no context. A similarly named campus may have a separate listing."
+          ],
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "What a ranking can and cannot tell you",
+          "paragraphs": [
+            "The methodology evaluates institutional performance through published measures, not whether an applicant can obtain a particular branch or course. A rank is useful as one signal for comparison; it is not a programme approval, a placement guarantee or a fee estimate.",
+            "Use the relevant category to narrow a list, then compare actual curriculum, course-specific facilities, travel or hostel costs, and published outcome data from the institution. Do not turn the institute’s aggregate outcomes into a claim about every programme."
+          ],
+          "refs": [
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "Build a shortlist that remains useful when data are missing",
+          "paragraphs": [
+            "Keep unavailable values visibly unknown rather than substituting zero or an invented estimate. For each candidate institution, save the original ranking link and the academic-year source for programme and fee details; treat older evidence as historical until refreshed."
+          ],
+          "refs": [
+            0,
+            1
+          ],
+          "steps": [
+            "Compare institutions in the same published category and year.",
+            "Check whether the source gathers institution-level or department-level evidence.",
+            "Use an institution’s admissions notice to establish eligibility and fees.",
+            "Choose on the fit of the actual programme, not a ranking number alone."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "josaa-csab-choice-planning-official-route",
+      "title": "JoSAA and CSAB: A choice-filling framework before 2027 rules arrive",
+      "excerpt": "Prepare a reasoned preference list and understand where to check seat allocation, document formats and special rounds. The 2026 rules are a historical reference.",
+      "category": "Counselling",
+      "tags": [
+        "josaa",
+        "csab",
+        "engineering",
+        "choice filling"
+      ],
+      "relatedExamSlugs": [
+        "jee-main",
+        "jee-advanced"
+      ],
+      "sources": [
+        {
+          "label": "JoSAA official portal",
+          "url": "https://josaa.nic.in/"
+        },
+        {
+          "label": "JoSAA business rules and year-specific bulletin",
+          "url": "https://josaa.nic.in/information-bulletin/"
+        },
+        {
+          "label": "JoSAA result and candidate dashboard guidance",
+          "url": "https://josaa.nic.in/how-to-view-seat-allotment-result/"
+        },
+        {
+          "label": "CSAB official portal",
+          "url": "https://csab.nic.in/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Know the process before building a list",
+          "paragraphs": [
+            "JoSAA’s 2026 portal describes allocation across participating IITs and the NIT+ system. CSAB publishes its own routes and notices including special rounds. The exact 2027 business rules and dates must come from the 2027 authorities; this guide uses the official 2026 portals only as an orientation.",
+            "Different institutes and rounds may have distinct eligibility, seat categories, documentation and payment steps. Do not assume a rule from one route applies to another."
+          ],
+          "refs": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "heading": "Order choices by what you would actually accept",
+          "paragraphs": [
+            "Write each acceptable option as a campus-programme pair. Look at the curriculum, city, overall cost and career direction. Sort according to genuine preference, then check which options are available in the official choice form and whether you satisfy the published requirements.",
+            "Avoid ranking a course higher only because a predicted cutoff looks easy. That may result in an offer for a less preferred course when a different ordered preference would better reflect your aims. Include only choices you would be willing to take."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "Once an allotment arrives",
+          "paragraphs": [
+            "JoSAA’s candidate-dashboard guidance explains the post-allotment steps, including documents and willingness preferences such as freeze, float and slide. Their precise effects and available options depend on the relevant business rules. Understand the consequences before submitting anything.",
+            "A provisional allotment is not the end of the process. Record each payment, document verification, issue-resolution and reporting deadline in the authority’s dashboard. Review CSAB special-round rules independently if considering that pathway."
+          ],
+          "refs": [
+            1,
+            2,
+            3
+          ],
+          "steps": [
+            "Save the final locked preference list and official allotment letter.",
+            "Record the exact instruction and deadline for the next required action.",
+            "Keep an alternative plan in case no eligible offer is received."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "admission-document-planner-digital-and-originals",
+      "title": "Admission document planner: Organize papers before a deadline opens",
+      "excerpt": "A practical, privacy-conscious system for applications, official document retrieval and counselling. Always use the current authority’s actual document checklist.",
+      "category": "Admission Guidance",
+      "tags": [
+        "documents",
+        "planner",
+        "digilocker",
+        "applications"
+      ],
+      "relatedExamSlugs": [],
+      "sources": [
+        {
+          "label": "National Academic Depository student guidance",
+          "url": "https://nad.digilocker.gov.in/students"
+        },
+        {
+          "label": "DigiLocker/NAD official information",
+          "url": "https://nad.digilocker.gov.in/about"
+        },
+        {
+          "label": "JoSAA year-specific certificate formats",
+          "url": "https://josaa.nic.in/certificate-format/"
+        },
+        {
+          "label": "NTA guidance on official application bulletins",
+          "url": "https://www.nta.gov.in/how-to-use-this-website/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Make a folder, not a universal checklist",
+          "paragraphs": [
+            "Start with the form you intend to submit. The official notice determines which certificates, images, identity proofs, marksheets and category records apply, along with accepted formats and validity dates. A checklist from another exam or year can be a useful reminder, but cannot replace those terms.",
+            "Create a secure folder for the documents you actually have. Use clear names with the document’s issuer and year so you can distinguish a qualifying marksheet from an earlier certificate. Keep originals where you can retrieve them for verification."
+          ],
+          "refs": [
+            2,
+            3
+          ]
+        },
+        {
+          "heading": "Fetch authentic documents where available",
+          "paragraphs": [
+            "The National Academic Depository and DigiLocker provide access to academic awards uploaded by participating institutions. Use the issued-document section for an official digital record where your board or university has made it available. A privately uploaded scan is not the same as an issuer-provided file.",
+            "Confirm the admission authority’s reporting instructions even if you have a digital record. If an award is unavailable or details are wrong, contact the issuer through its official support route rather than altering a document."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "Create a status table for every application",
+          "paragraphs": [
+            "Set up one row for each exam, institution or counselling process. Track the current cycle, official portal, deadline, documents outstanding, submission confirmation and the next action. A date without an official source stays unverified until you check it.",
+            "Keep document sharing limited to the destination that needs it. Never store OTPs or passwords in the planner; use official candidate portals and avoid public file-sharing links carrying personal records."
+          ],
+          "refs": [
+            0,
+            3
+          ],
+          "steps": [
+            "Collect document requirements from the current bulletin and save the official link.",
+            "Check names, date of birth and category information against the issued records.",
+            "Confirm payment and application status before assuming submission is complete.",
+            "Keep both the official confirmation and a private reminder of the next action."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "cuet-ug-2027-university-subject-shortlist",
+      "title": "CUET UG 2027: Plan a university and subject shortlist before applying",
+      "excerpt": "A structured way to check programme requirements and keep university admission steps separate from the entrance examination. Current 2027 dates have not been verified.",
+      "category": "Exam Preparation",
+      "tags": [
+        "cuet-ug",
+        "universities",
+        "subject selection",
+        "2027"
+      ],
+      "relatedExamSlugs": [
+        "cuet-ug"
+      ],
+      "sources": [
+        {
+          "label": "CUET UG official NTA portal",
+          "url": "https://cuet.nta.nic.in/"
+        },
+        {
+          "label": "CUET participating universities for listed cycles",
+          "url": "https://cuet.nta.nic.in/participating-universities/"
+        },
+        {
+          "label": "NTA guidance on university admission responsibility",
+          "url": "https://www.nta.gov.in/how-to-use-this-website/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Choose programmes before choosing exam subjects",
+          "paragraphs": [
+            "A university may impose programme-specific subject and educational prerequisites. Begin with the degree itself: write the exact programme and institution, then locate the current admission prospectus and the examination-subject combination it accepts. A friend’s subject choices may not work for your target course.",
+            "The 2026 participating universities page is a historical reference. A 2027 schedule was not verified at the time of this review, so no registration date, cutoff or subject rule for 2027 is inferred from older materials."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "Treat the exam and university application as separate jobs",
+          "paragraphs": [
+            "NTA explains that admissions and cutoffs are decided by participating universities, not supplied automatically by the examination score. A valid exam score therefore does not establish that a student has applied to every target university.",
+            "Maintain a separate list of each university’s registration forms, merit criteria and counselling dates. Revisit their official admissions notices when the current examination bulletin is released."
+          ],
+          "refs": [
+            0,
+            2
+          ]
+        },
+        {
+          "heading": "A spreadsheet for your next step",
+          "paragraphs": [
+            "Use one row per institution-programme pair and columns for qualifying subjects, accepted test papers, institution application route, official URL and source review date. Enter “not verified” where current requirements are missing; do not guess by copying another university."
+          ],
+          "refs": [
+            0,
+            1,
+            2
+          ],
+          "steps": [
+            "Prioritize course eligibility before ranking prestige.",
+            "Compare the exam subject requirements with the course prospectus.",
+            "Keep an alternative course list where subjects and eligibility align.",
+            "Check the forms independently after scores are announced."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article",
+      "slug": "xat-2027-mba-programme-application-checklist",
+      "title": "XAT 2027: The entrance test is only one part of an MBA application",
+      "excerpt": "Understand the separation between XAT registration, institute programmes and selection rules, then prepare for the 3 January examination with official candidate instructions.",
+      "category": "Admission Guidance",
+      "tags": [
+        "xat",
+        "mba",
+        "xlri",
+        "applications"
+      ],
+      "relatedExamSlugs": [
+        "xat"
+      ],
+      "sources": [
+        {
+          "label": "Official XAT portal and candidate announcements",
+          "url": "https://xatonline.in/"
+        },
+        {
+          "label": "XLRI XAT 2027 bulletin",
+          "url": "https://xatonline.in/assets/pdf/xat-bulletin-2027.pdf"
+        },
+        {
+          "label": "XAT official application information",
+          "url": "https://applications.xatonline.in/xat-application-form-2027"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Check your exam record and programme list",
+          "paragraphs": [
+            "The XLRI-organized XAT 2027 website shows that registration has closed and admit cards are accessible. The examination is scheduled for 3 January 2027. Use the official candidate portal for individual venue and reporting instructions.",
+            "An XAT registration is not proof that a student has completed an application for every desired MBA or PGDM programme. Institutions may have their own forms, fees and selection procedures. Check the current selection criteria for each programme instead of assuming the entrance score alone is sufficient."
+          ],
+          "refs": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "Make a programme comparison before paying further fees",
+          "paragraphs": [
+            "Write the exact management programme, duration, location, application requirements and official fee schedule. Compare curriculum, likely living costs and the evidence available for programme outcomes. Compare actual programmes rather than treating all management degrees as equivalent.",
+            "Keep the official XAT bulletin and the institution’s own admissions page together. If a programme’s selection or refund terms are unclear, contact its official admissions office rather than relying on a third-party promise."
+          ],
+          "refs": [
+            1,
+            2
+          ]
+        },
+        {
+          "heading": "After the test",
+          "paragraphs": [
+            "Save your official score report and check each institution’s subsequent notification for shortlisting, interviews, and admissions. Do not assume a percentile guarantees a call or an offer. For exam-day requirements and account assistance, rely on the official candidate portal."
+          ],
+          "refs": [
+            0,
+            1
+          ],
+          "steps": [
+            "Separate exam registration from programme applications in your planner.",
+            "Keep acknowledgments and receipts for each application.",
+            "Review the latest issuer notice for patterns and candidate instructions."
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "news",
+      "slug": "nsp-2026-27-december-31-student-deadline-review",
+      "title": "NSP AY 2026–27: Student application deadline listed as 31 December for several schemes",
+      "excerpt": "Portal check on 26 December 2026: selected AICTE and UGC schemes list 31 December as the student deadline. Distinguish applicant and verification dates.",
+      "category": "deadline",
+      "expiryDate": "2026-12-31",
+      "relatedExamSlugs": [],
+      "sources": [
+        {
+          "label": "National Scholarship Portal AY 2026–27 scheme calendar",
+          "url": "https://scholarships.gov.in/All-Scholarships"
+        },
+        {
+          "label": "NSP student portal and notices",
+          "url": "https://scholarships.gov.in/Students"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What the official calendar currently lists",
+          "paragraphs": [
+            "On the 26 December review, the NSP 2026–27 calendar showed student applications through 31 December 2026 for AICTE Pragati, Saksham and Swanath (degree and diploma tracks), and the UGC Ishan Uday and National Postgraduate scholarship schemes. It also showed 31 December for several other schemes, including the PM-USP CSSS fresh window.",
+            "Do not assume the same closing date applies to every scholarship or every renewal. Scheme-specific calendar rows and renewal notices may differ; use the portal for your exact route."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        },
+        {
+          "heading": "Check the deadline that applies to you",
+          "paragraphs": [
+            "The listed January 2027 deadlines for verification in these rows are follow-up steps, not permission to begin a new application in January. The NSP calendar presents dates, so we do not infer an exact closing hour. Submit early, save the acknowledgement and follow any verification requirements."
+          ],
+          "refs": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "news",
+      "slug": "xat-2027-admit-card-issuer-update-dec-26",
+      "title": "XAT 2027: Admit-card downloads available, issuer portal checked 26 December",
+      "excerpt": "The official XLRI-hosted XAT portal is showing admit-card availability for the 3 January 2027 test. Confirm personal reporting and examination venue through the portal.",
+      "category": "admit_card",
+      "expiryDate": "2027-01-03",
+      "relatedExamSlugs": [
+        "xat"
+      ],
+      "sources": [
+        {
+          "label": "Official XAT portal and admit-card notice",
+          "url": "https://xatonline.in/"
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Official portal status",
+          "paragraphs": [
+            "At our 26 December 2026 check, the official XAT homepage showed that the admit-card download was available. The examination is scheduled for 3 January 2027. The portal also says biometric capture will take place on examination day.",
+            "Use the candidate link from the official homepage, sign in privately and download your own card. Avoid third-party download forms and never share login details with agents."
+          ],
+          "refs": [
+            0
+          ]
+        },
+        {
+          "heading": "Before travelling to the examination centre",
+          "paragraphs": [
+            "Check the allotted centre address, exam timing, reporting instructions and identity requirements on your own card. A city-allotment message is not a substitute for the admit card; do not assume a centre or route from someone else’s allocation."
+          ],
+          "refs": [
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ function allLinks(nodes: NavNode[]): string[] {
 }
 
 describe('student-tool navigation bootstrapping', () => {
-    it.each(['header', 'footer'] as const)('adds both tools to old %s navigation without mutating the CMS menu', (area) => {
+    it.each(['header', 'footer'] as const)('adds all student tools to old %s navigation without mutating the CMS menu', (area) => {
         const old = legacy(FALLBACK_MENUS[area]);
         const next = studentToolNavigation(old, area);
         expect(allLinks(next).filter(path => paths.includes(path)).sort()).toEqual([...paths].sort());

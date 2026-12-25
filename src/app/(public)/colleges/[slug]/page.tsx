@@ -1,11 +1,29 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
-import { CtaBanner, DataNotice, FaqAccordion, KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
+import { CtaBanner, DataNotice, FaqAccordion, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
 import { safeWebUrl } from '@/lib/url';
+import { ProgrammeFeeScheduleLink, publicProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
 import { formatCompactINR, formatDate } from '@/lib/utils';
+import { isBlankHtml } from '@/lib/html/policy';
+
+const recorded = (value?: number | null) => typeof value === 'number' && Number.isFinite(value) && value >= 0
+    ? formatCompactINR(value) : 'Not recorded';
+
+function ProfileFacts({ items, className = '' }: { items: { label: string; value: string | number }[]; className?: string }) {
+    return (
+        <dl className={`grid grid-cols-2 gap-2 ${className}`}>
+            {items.map((item) => (
+                <div key={item.label} className="min-w-0 rounded-xl border border-line bg-muted/45 p-3">
+                    <dt className="break-words text-xs font-medium text-ink-soft">{item.label}</dt>
+                    <dd className="mt-1 break-words text-sm font-bold text-ink">{item.value}</dd>
+                </div>
+            ))}
+        </dl>
+    );
+}
 
 export default async function CollegeOverviewPage({
     params,
@@ -26,26 +44,37 @@ export default async function CollegeOverviewPage({
     // Resolved once so the Contact card can decide whether to render the row at
     // all — an unsafe or empty value must not leave an empty bullet behind.
     const websiteHref = safeWebUrl(college.contact?.website);
+    const courseSourceCount = courses.filter((course) => safeWebUrl(course.provenance?.programmeSourceUrl)).length;
+    const hasContact = Boolean(college.contact?.phone || college.contact?.email || websiteHref || college.address);
+    const placement = college.placement;
+    const placementStats = [
+        { label: 'Highest package', value: recorded(placement?.highestPackage) },
+        { label: 'Average package', value: recorded(placement?.averagePackage) },
+        { label: 'Median package', value: recorded(placement?.medianPackage) },
+        { label: 'Placement rate', value: typeof placement?.placementPercentage === 'number' && Number.isFinite(placement.placementPercentage) && placement.placementPercentage >= 0 && placement.placementPercentage <= 100 ? `${placement.placementPercentage}%` : 'Not recorded' },
+    ];
+    const hasPlacementMetrics = placementStats.some((item) => item.value !== 'Not recorded');
 
     return (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-            <div className="space-y-4">
+        <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="min-w-0 space-y-5">
                 <SectionCard id="overview" title={`About ${college.shortName ?? college.name}`} icon="Building2">
-                    <KeyValueGrid
-                        columns={4}
+                    <ProfileFacts
                         className="mb-4"
                         items={[
-                            { label: 'Ownership', value: college.ownership },
-                            { label: 'Established', value: college.establishedYear ?? '—' },
-                            { label: 'Affiliation', value: college.affiliatedTo ?? '—' },
-                            { label: 'Campus size', value: college.campusSizeAcres ? `${college.campusSizeAcres} acres` : '—' },
-                            { label: 'Approvals', value: college.approvals?.join(', ') || '—' },
-                            { label: 'Accreditation', value: college.accreditation?.join(', ') || '—' },
-                            { label: 'Students', value: college.totalStudents?.toLocaleString('en-IN') ?? '—' },
-                            { label: 'Faculty ratio', value: college.facultyStudentRatio ?? '—' },
+                            { label: 'Ownership', value: college.ownership || 'Not recorded' },
+                            { label: 'Established', value: college.establishedYear ?? 'Not recorded' },
+                            { label: 'Affiliation', value: college.affiliatedTo ?? 'Not recorded' },
+                            { label: 'Campus size', value: college.campusSizeAcres ? `${college.campusSizeAcres} acres` : 'Not recorded' },
+                            { label: 'Approvals', value: college.approvals?.join(', ') || 'Not recorded' },
+                            { label: 'Accreditation', value: college.accreditation?.join(', ') || 'Not recorded' },
+                            { label: 'Students', value: college.totalStudents?.toLocaleString('en-IN') ?? 'Not recorded' },
+                            { label: 'Faculty ratio', value: college.facultyStudentRatio ?? 'Not recorded' },
                         ]}
                     />
-                    <RichText html={college.overviewHtml} />
+                    {!isBlankHtml(college.overviewHtml || '') ? <RichText html={college.overviewHtml} className="break-words" /> : (
+                        <p className="text-sm leading-relaxed text-ink-soft">A detailed overview has not been published for this college. {websiteHref ? <SafeLink href={websiteHref} className="font-semibold text-navy-700 underline underline-offset-2">Visit the institution website</SafeLink> : 'Check with the institution for current information.'}</p>
+                    )}
                     {college.dataSourceNote ? <DataNotice className="mt-4" note={college.dataSourceNote} /> : null}
                 </SectionCard>
 
@@ -53,7 +82,7 @@ export default async function CollegeOverviewPage({
                     id="courses"
                     title="Courses offered"
                     icon="GraduationCap"
-                    description={`${courses.length} published programme records. Missing fees and seats are not verified.`}
+                    description={`${courses.length} published programme records · ${courseSourceCount} with a recorded programme source. This may not be the full institutional catalogue.`}
                     actions={
                         <Link href={`/colleges/${college.slug}/courses`} className="link-more">
                             View all →
@@ -61,39 +90,40 @@ export default async function CollegeOverviewPage({
                     }
                 >
                     {courses.length === 0 ? (
-                        <p className="text-[13px] text-ink-soft">Course details are being updated.</p>
+                        <div className="rounded-2xl border border-dashed border-line bg-muted/35 p-4">
+                            <p className="font-semibold text-navy-900">No programme records published yet</p>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">This does not mean the college offers no courses. Confirm its current catalogue with the institution.</p>
+                            {websiteHref ? <SafeLink href={websiteHref} className="mt-2 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
+                        </div>
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-[12.5px]">
-                                <thead>
-                                    <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                        <th className="py-2 pr-3">Course</th>
-                                        <th className="py-2 pr-3">Level</th>
-                                        <th className="py-2 pr-3">Duration</th>
-                                        <th className="py-2 pr-3">Seats</th>
-                                        <th className="py-2 pr-3">Annual fee</th>
-                                        <th className="py-2">Official source</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {courses.slice(0, 8).map((row) => (
-                                        <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
-                                            <td className="py-2.5 pr-3 font-semibold text-ink">{row.courseName}</td>
-                                            <td className="py-2.5 pr-3 text-ink-soft">{row.level}</td>
-                                            <td className="py-2.5 pr-3 text-ink-soft">{row.durationLabel}</td>
-                                            <td className="py-2.5 pr-3 text-ink-soft">{row.totalSeats ?? '—'}</td>
-                                            <td className="py-2.5 pr-3 font-bold text-ink">{row.annualFee != null ? formatCompactINR(row.annualFee) : 'Not verified'}</td>
-                                            <td className="py-2.5 text-ink-soft"><SafeLink href={row.provenance?.programmeSourceUrl} className="font-semibold text-navy-700 underline underline-offset-2" fallback={<span>Not recorded</span>}>Source</SafeLink></td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            {courses.slice(0, 6).map((row) => (
+                                <article key={String(row._id)} className="min-w-0 rounded-2xl border border-line bg-white p-3.5">
+                                    <p className="text-xs font-semibold text-navy-700">{row.level || 'Level not recorded'}</p>
+                                    <h3 className="mt-1 break-words text-sm font-extrabold leading-snug text-navy-900">{row.courseName}</h3>
+                                    <p className="mt-1.5 text-xs text-ink-soft">{row.durationLabel || 'Duration not recorded'}{row.studyMode ? ' · ' + row.studyMode : ''}</p>
+                                    <dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-muted/60 p-3 text-xs">
+                                        <div><dt className="text-ink-soft">Recorded annual fee</dt><dd className="mt-1 font-bold text-ink">{recorded(row.annualFee)}</dd></div>
+                                        <div><dt className="text-ink-soft">Seats</dt><dd className="mt-1 font-bold text-ink">{row.totalSeats ?? 'Not recorded'}</dd></div>
+                                    </dl>
+                                    <div className="mt-2">
+                                        <ProgrammeFeeScheduleLink collegeSlug={college.slug} id={String(row._id)} count={publicProgrammeFeeSchedules(row).length} />
+                                    </div>
+                                    <div className="mt-1">
+                                        <SafeLink href={safeWebUrl(row.provenance?.programmeSourceUrl)} className="min-h-9 text-xs font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="py-2 text-xs text-ink-soft">Programme source not recorded</p>}>Programme source</SafeLink>
+                                        {row.provenance?.retrievedOn ? <p className="text-xs text-ink-soft">Source reviewed {formatDate(row.provenance.retrievedOn)}</p> : null}
+                                    </div>
+                                </article>
+                            ))}
                         </div>
                     )}
                 </SectionCard>
 
                 <SectionCard id="admissions" title="Admission process" icon="Route">
-                    <RichText html={college.admissionsHtml} />
+                    {!isBlankHtml(college.admissionsHtml || '') ? <RichText html={college.admissionsHtml} className="break-words" /> : (
+                        <p className="text-sm leading-relaxed text-ink-soft">Admission steps are not yet recorded. Use the institution’s published rules to confirm eligibility, required exams and deadlines.</p>
+                    )}
+                    <Link href={`/colleges/${college.slug}/admissions`} className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">View admission details →</Link>
                     {exams.length > 0 ? (
                         <div className="mt-3">
                             <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-soft">
@@ -111,21 +141,11 @@ export default async function CollegeOverviewPage({
                 </SectionCard>
 
                 <SectionCard id="placements" title="Placements" icon="TrendingUp">
-                    <KeyValueGrid
-                        columns={4}
-                        className="mb-3"
-                        items={[
-                            { label: 'Highest package', value: formatCompactINR(college.placement?.highestPackage) },
-                            { label: 'Average package', value: formatCompactINR(college.placement?.averagePackage) },
-                            { label: 'Median package', value: formatCompactINR(college.placement?.medianPackage) },
-                            {
-                                label: 'Placement rate',
-                                value: college.placement?.placementPercentage
-                                    ? `${college.placement.placementPercentage}%`
-                                    : '—',
-                            },
-                        ]}
-                    />
+                    {placement?.year ? <p className="mb-3 text-xs font-semibold text-ink-soft">Recorded reporting year: {placement.year}</p> : null}
+                    {hasPlacementMetrics ? <ProfileFacts className="mb-3" items={placementStats} /> : (
+                        <p className="mb-3 text-sm leading-relaxed text-ink-soft">Placement figures are not recorded. Missing figures are not evidence of poor outcomes.</p>
+                    )}
+                    <p className="mb-3 text-xs leading-relaxed text-ink-soft">Recorded outcomes may vary by programme and cohort; confirm with the institution before deciding.</p>
                     <RichText html={college.placement?.summaryHtml} />
                     {college.placement?.topRecruiters?.length ? (
                         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -140,7 +160,7 @@ export default async function CollegeOverviewPage({
 
                 {rankings.length > 0 ? (
                     <SectionCard id="rankings" title="Rankings" icon="Trophy">
-                        <table className="w-full text-left text-[12.5px]">
+                        <div className="overflow-x-auto"><table className="min-w-full text-left text-[12.5px]">
                             <thead>
                                 <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
                                     <th className="py-2 pr-3">Publisher</th>
@@ -159,7 +179,7 @@ export default async function CollegeOverviewPage({
                                     </tr>
                                 ))}
                             </tbody>
-                        </table>
+                        </table></div>
                     </SectionCard>
                 ) : null}
 
@@ -176,7 +196,7 @@ export default async function CollegeOverviewPage({
                             ))}
                         </ul>
                     ) : (
-                        <p className="text-[13px] text-ink-soft">Facility details are being updated.</p>
+                        <p className="text-[13px] text-ink-soft">Facility details are not recorded. Check availability directly with the college.</p>
                     )}
                 </SectionCard>
 
@@ -184,7 +204,7 @@ export default async function CollegeOverviewPage({
                     id="reviews"
                     title="Student reviews"
                     icon="Star"
-                    description={`${college.rating.count} approved reviews`}
+                    description={`${college.rating?.count ?? 0} approved reviews`}
                     actions={
                         <Link href={`/colleges/${college.slug}/reviews`} className="link-more">
                             All reviews →
@@ -203,8 +223,8 @@ export default async function CollegeOverviewPage({
                         <ul className="space-y-3">
                             {reviews.map((review) => (
                                 <li key={String(review._id)} className="rounded-[12px] border border-line p-3">
-                                    <div className="flex items-start justify-between gap-2">
-                                        <p className="text-[13px] font-bold text-ink">{review.title}</p>
+                                    <div className="flex flex-wrap items-start justify-between gap-2">
+                                        <p className="min-w-0 break-words text-[13px] font-bold text-ink">{review.title}</p>
                                         <RatingStars value={review.ratings.overall} showValue />
                                     </div>
                                     <p className="mt-1.5 line-clamp-3 text-[12.5px] text-ink-soft">{review.reviewText}</p>
@@ -234,24 +254,29 @@ export default async function CollegeOverviewPage({
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-4">
+            <aside className="min-w-0 space-y-4">
+                <SectionCard title="Your research checklist" icon="ListChecks">
+                    <ul className="space-y-2 text-sm font-semibold text-navy-700">
+                        {[{ label: 'Check programme fees', href: `/colleges/${college.slug}/fees` }, { label: 'Review admission rules', href: `/colleges/${college.slug}/admissions` }, { label: 'Organise my deadlines', href: '/admission-planner' }, { label: 'Find alternative colleges', href: '/college-match' }].map((item) => <li key={item.href}><Link href={item.href} className="block min-h-10 rounded-xl border border-line p-2.5 hover:bg-navy-50">{item.label} →</Link></li>)}
+                    </ul>
+                </SectionCard>
                 <SectionCard title="Quick facts" icon="Info">
-                    <KeyValueGrid
-                        columns={2}
+                    <ProfileFacts
                         items={[
-                            { label: 'Annual fee (from)', value: formatCompactINR(college.feeRange?.min) },
-                            { label: 'Annual fee (up to)', value: formatCompactINR(college.feeRange?.max) },
-                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available' : 'Not verified' },
+                            { label: 'Annual fee (from)', value: recorded(college.feeRange?.min) },
+                            { label: 'Annual fee (up to)', value: recorded(college.feeRange?.max) },
+                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available (recorded)' : 'Not recorded' },
                             {
                                 label: 'Hostel fee',
-                                value: college.hostelFeeRange?.min ? formatCompactINR(college.hostelFeeRange.min) : '—',
+                                value: recorded(college.hostelFeeRange?.min),
                             },
                         ]}
                     />
-                    <DataNotice className="mt-3" note={college.dataSourceNote} />
+                    <p className="mt-3 text-xs leading-relaxed text-ink-soft">These are catalogue records, not a current fee quote. Confirm inclusions and hostel availability with the institution.</p>
                 </SectionCard>
 
                 <SectionCard title="Contact" icon="Phone">
+                    {!hasContact ? <p className="text-sm text-ink-soft">Contact details are not recorded.</p> : null}
                     <ul className="space-y-2 text-[12.5px]">
                         {college.contact?.phone ? (
                             <li>
@@ -289,9 +314,9 @@ export default async function CollegeOverviewPage({
                                         href={`/colleges/${item.slug}`}
                                         className="block rounded-[10px] border border-line px-3 py-2 transition-colors hover:border-navy-200 hover:bg-muted/60"
                                     >
-                                        <span className="block truncate text-[12.5px] font-bold text-ink">{item.name}</span>
+                                        <span className="block break-words text-[12.5px] font-bold text-ink">{item.name}</span>
                                         <span className="mt-0.5 block text-[11px] text-ink-soft">
-                                            {item.cityName}, {item.stateName} • {formatCompactINR(item.feeRange?.min)}
+                                            {item.cityName}, {item.stateName} • {recorded(item.feeRange?.min)}
                                         </span>
                                     </Link>
                                 </li>

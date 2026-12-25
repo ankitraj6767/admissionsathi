@@ -68,7 +68,7 @@ export function ScholarshipsSection({
                                     <div>
                                         <dt className="text-ink-soft">Benefit</dt>
                                         <dd className="mt-0.5 font-bold text-green">
-                                            {verified ? 'See NSP guidelines' : scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : scholarship.benefitType}
+                                            {verified ? 'See NSP guidelines' : (scholarship.amountNote ?? (scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : scholarship.benefitType))}
                                         </dd>
                                     </div>
                                     <div>

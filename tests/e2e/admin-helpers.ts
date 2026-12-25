@@ -12,10 +12,11 @@ import { gotoStable } from './helpers';
  * dataset.
  */
 export const ADMIN_EMAIL = process.env.SEED_SUPER_ADMIN_EMAIL ?? 'admin@admissionsathi.org';
-export const ADMIN_PASSWORD = process.env.SEED_SUPER_ADMIN_PASSWORD ?? 'Admin@12345';
+export const ADMIN_PASSWORD = process.env.SEED_SUPER_ADMIN_PASSWORD ?? '';
 
 /** A seeded staff account with a narrower role, for permission-boundary checks. */
 export const CONTENT_MANAGER_EMAIL = 'content@admissionsathi.org';
+export const CONTENT_MANAGER_PASSWORD = process.env.SEED_STAFF_PASSWORD ?? '';
 
 export interface SignInResult {
     signedIn: boolean;
@@ -74,7 +75,7 @@ function readCachedCookies(): CachedCookie[] | null {
 function writeCachedCookies(cookies: CachedCookie[]): void {
     try {
         mkdirSync(dirname(SESSION_CACHE), { recursive: true });
-        writeFileSync(SESSION_CACHE, JSON.stringify(cookies), 'utf8');
+        writeFileSync(SESSION_CACHE, JSON.stringify(cookies), { encoding: 'utf8', mode: 0o600 });
     } catch {
         // Caching is an optimisation; a failure here just means another login.
     }
@@ -95,6 +96,7 @@ async function canReachAdmin(page: Page): Promise<boolean> {
  * only fall back to a fresh login if the replayed session no longer works.
  */
 export async function signInAsAdmin(page: Page, testInfo: TestInfo): Promise<void> {
+    testInfo.skip(!ADMIN_PASSWORD, 'Explicit SEED_SUPER_ADMIN_PASSWORD required for local admin E2E.');
     const cached = readCachedCookies();
     if (cached) {
         await page.context().addCookies(cached);

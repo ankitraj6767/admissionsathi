@@ -8,7 +8,6 @@ import { hashPassword } from '@/lib/auth/password';
 import { loginSchema, signUpSchema } from '@/schemas/auth.schema';
 import { RATE_LIMITS, clientFingerprint, rateLimit } from '@/lib/rate-limit';
 import { logger, newRequestId } from '@/lib/logger';
-import { maskEmail } from '@/lib/utils';
 import { runAction, succeed, fail } from '@/lib/action-helpers';
 import { recordAudit } from '@/services/audit.service';
 import { queueNotification } from '@/services/notification.service';
@@ -110,13 +109,7 @@ export async function loginAction(input: unknown): Promise<ActionResult<{ redire
                 const requestId = newRequestId();
                 logger.error('auth.login_failed', {
                     requestId,
-                    email: maskEmail(data.email),
                     authErrorType: error.type,
-                    error: error.message,
-                    cause:
-                        error.cause && typeof error.cause === 'object' && 'err' in error.cause
-                            ? String((error.cause as { err?: unknown }).err)
-                            : undefined,
                 });
 
                 return fail(

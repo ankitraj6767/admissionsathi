@@ -3,6 +3,9 @@ import { CtaBanner, DataNotice, KeyValueGrid, SectionCard } from '@/components/s
 import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
 import { CollegeFeeTable } from '@/components/colleges/college-fee-table';
 import { formatCompactINR } from '@/lib/utils';
+import { ProgrammeFeeSchedules, publicProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
+import { SafeLink } from '@/components/shared/safe-link';
+import { safeWebUrl } from '@/lib/url';
 
 export default async function CollegeFeesPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -13,18 +16,25 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     const courses = await getCollegeDetailCourses(String(college._id));
     const hostelMin = college.hostelFeeRange?.min;
     const hostelMax = college.hostelFeeRange?.max;
+    const programmes = courses.map((course) => ({ id: String(course._id), name: course.courseName, schedules: publicProgrammeFeeSchedules(course) }));
+    const scheduleCount = programmes.reduce((total, programme) => total + programme.schedules.length, 0);
 
     return (
         <div className="space-y-4">
-            <SectionCard title="Fee structure" icon="IndianRupee" description="Published fee records. Unknown costs are never treated as zero.">
+            <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} published fee schedules · amounts retain their exact academic cycle, category, currency and fee basis.`}>
+                <ProgrammeFeeSchedules programmes={programmes} />
+                {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
+            </SectionCard>
+
+            <SectionCard title="Recorded catalogue fee amounts" icon="IndianRupee" description="Separate catalogue fields; not independently source-linked or guaranteed to match a current official fee schedule. Missing costs are not zero.">
                 <KeyValueGrid
                     columns={4}
                     className="mb-4"
                     items={[
-                        { label: 'Annual fee (from)', value: college.feeRange?.min != null ? formatCompactINR(college.feeRange.min) : "Not verified" },
-                        { label: 'Annual fee (up to)', value: college.feeRange?.max != null ? formatCompactINR(college.feeRange.max) : "Not verified" },
-                        { label: 'Hostel fee (from)', value: hostelMin ? formatCompactINR(hostelMin) : '—' },
-                        { label: 'Hostel fee (up to)', value: hostelMax ? formatCompactINR(hostelMax) : '—' },
+                        { label: 'Annual fee (from)', value: college.feeRange?.min != null ? formatCompactINR(college.feeRange.min) : "Not recorded" },
+                        { label: 'Annual fee (up to)', value: college.feeRange?.max != null ? formatCompactINR(college.feeRange.max) : "Not recorded" },
+                        { label: 'Hostel fee (from)', value: hostelMin != null ? formatCompactINR(hostelMin) : 'Not recorded' },
+                        { label: 'Hostel fee (up to)', value: hostelMax != null ? formatCompactINR(hostelMax) : 'Not recorded' },
                     ]}
                 />
 

@@ -107,6 +107,18 @@ export function PredictorRunner({
 
     return (
         <div className="space-y-4">
+            {predictorSlug === 'jee-advanced-college-predictor' &&
+                (options.rounds.length === 0 || serverError?.startsWith('Verified historical cut-offs are not available')) ? (
+                <section className="rounded-panel border border-navy-100 bg-navy-50 p-4" aria-label="Historical JoSAA reference">
+                    <p className="text-sm font-extrabold text-navy-800">Explore official historical JoSAA ranks</p>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                        A focused 2026 Round 5 reference covers 11 B.Tech programmes at four IITs. It is not a probability prediction.
+                    </p>
+                    <Link href="/josaa-cutoffs" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline underline-offset-4">
+                        Open historical cutoff explorer →
+                    </Link>
+                </section>
+            ) : null}
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className="rounded-panel border border-line bg-white p-4 shadow-card md:p-5"

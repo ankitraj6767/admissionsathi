@@ -1,4 +1,6 @@
 import type { NextAuthConfig } from 'next-auth';
+import { safeAuthLogger } from './safe-logging';
+import { isUnsafeProductionAuthSecret } from './secret-safety';
 
 /**
  * Copies any array-like into a plain `string[]`.
@@ -26,6 +28,8 @@ export const authConfig = {
         updateAge: 60 * 60 * 24,
     },
     trustHost: true,
+    debug: false,
+    logger: safeAuthLogger,
     providers: [],
     callbacks: {
         /**
@@ -52,6 +56,9 @@ export const authConfig = {
          * encoder cannot clone.
          */
         jwt({ token, user }) {
+            // The proxy has no DB access; reject sessions even if a public
+            // placeholder was copied into the deployment environment.
+            if (process.env.NODE_ENV === 'production' && isUnsafeProductionAuthSecret(process.env.AUTH_SECRET)) return null;
             if (user) {
                 const u = user as unknown as {
                     id?: string;

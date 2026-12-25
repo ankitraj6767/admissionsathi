@@ -355,6 +355,9 @@ export interface StaticPageDoc {
  */
 export const RESERVED_PAGE_SLUGS = [
     'admin',
+    'admission-planner',
+    'college-match',
+    'josaa-cutoffs',
     'api',
     'articles',
     'book-counselling',

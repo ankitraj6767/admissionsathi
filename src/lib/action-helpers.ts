@@ -121,8 +121,12 @@ export async function runAction<T>(
             action: options.action,
             requestId,
             ...options.context,
-            error: error instanceof Error ? error.message : String(error),
-            stack: error instanceof Error ? error.stack?.split('\n').slice(0, 5).join(' | ') : undefined,
+            ...(options.action.startsWith('auth.')
+                ? { errorType: 'AuthenticationActionFailure' }
+                : {
+                    error: error instanceof Error ? error.message : String(error),
+                    stack: error instanceof Error ? error.stack?.split('\n').slice(0, 5).join(' | ') : undefined,
+                }),
         });
 
         return {

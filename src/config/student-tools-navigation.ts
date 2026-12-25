@@ -3,6 +3,7 @@ import type { NavNode } from '@/types/navigation';
 export const STUDENT_TOOL_LINKS = [
     { url: '/admission-planner', label: 'Admission planner', icon: 'CalendarDays', description: 'Plan applications and deadlines', headerParent: '/counselling', footerParent: '/predictors' },
     { url: '/college-match', label: 'Find my college match', icon: 'Target', description: 'Shortlist by your preferences', headerParent: '/colleges', footerParent: '/predictors' },
+    { url: '/josaa-cutoffs', label: 'JoSAA historical cutoffs', icon: 'BarChart3', description: 'Explore official 2026 opening and closing ranks', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 const normalizedPath = (url: string) => url.split(/[?#]/, 1)[0].replace(/\/$/, '');
