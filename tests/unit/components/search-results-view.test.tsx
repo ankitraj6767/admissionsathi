@@ -23,7 +23,7 @@ describe('search results view', () => {
     });
     it('shows actual recorded metadata, explicit unknowns, safe college compare links and scoped tool paths', () => {
         render(<SearchResultsView term="IIT Delhi" scope="college" result={result} examples={examples} />);
-        expect(screen.getByRole('status')).toHaveTextContent('2 suggested matches');
+        expect(screen.getByRole('status')).toHaveTextContent('2 catalogue matches');
         expect(screen.getByText('New Delhi')).toBeInTheDocument();
         expect(screen.getByText('Government')).toBeInTheDocument();
         expect(screen.getAllByText('Not recorded')).toHaveLength(2);
@@ -38,7 +38,7 @@ describe('search results view', () => {
         expect(screen.getByRole('link',{name:'B.Tech'})).toHaveAttribute('href','/search?q=B.Tech&type=course');
         expect(screen.queryByRole('link',{name:'IIM Bangalore'})).toBeNull();
         rerender(<SearchResultsView term="IIT Delhi" scope="college" result={{...result,unavailable:true}} examples={examples} />);
-        expect(screen.getByRole('status')).toHaveTextContent('2 available matches (partial results)');
+        expect(screen.getByRole('status')).toHaveTextContent('2 catalogue matches (partial results)');
         expect(screen.getByRole('alert')).toHaveTextContent('The catalogue could not be fully searched');
         expect(screen.getByRole('link',{name:'Retry this search'})).toHaveAttribute('href','/search?q=IIT+Delhi&type=college');
         expect(screen.getByText('Example Institute')).toBeInTheDocument();
@@ -47,11 +47,40 @@ describe('search results view', () => {
         expect(screen.queryByText('No matches found')).toBeNull();
         expect(screen.queryByRole('link',{name:'IIM Bangalore'})).toBeNull();
     });
+    it('separates catalogue and editorial counts, jumps to actual groups and keeps scope links canonical', () => {
+        render(<SearchResultsView term="JEE Main" result={{...empty,total:3,groups:[
+            {type:'exam',label:'Suggested',hits:[{type:'exam',id:'promotion',label:'Editorial portal guide',url:'/official-exam-resources',promoted:true}]},
+            {type:'college',label:'Colleges',hits:[college,hit]},
+        ]}} examples={examples} />);
+        expect(screen.getByRole('status')).toHaveTextContent('2 catalogue matches · 1 editorial suggestion');
+        const nav = screen.getByRole('navigation', {name:'Jump to displayed result groups'});
+        expect(within(nav).getByRole('link',{name:'Editorial suggestions 1'})).toHaveAttribute('href','#search-results-group-0');
+        expect(within(nav).getByRole('link',{name:'Colleges 2'})).toHaveAttribute('href','#search-results-group-1');
+        expect(screen.getByRole('link',{name:'Search only colleges'})).toHaveAttribute('href','/search?q=JEE+Main&type=college');
+        expect(screen.getByRole('link',{name:'JoSAA historical ranks'})).toHaveAttribute('href','/josaa-cutoffs');
+    });
+    it.each([['city','Cities','/colleges/city'],['state','States','/colleges/state']] as const)('links empty %s scope to its actual public index', (scope, label, href) => {
+        const {rerender}=render(<SearchResultsView term="" scope={scope} result={null} examples={examples} />);
+        expect(screen.getByRole('link',{name:'Browse '+label})).toHaveAttribute('href',href);
+        rerender(<SearchResultsView term="unknown" scope={scope} result={{...empty,term:'unknown'}} examples={examples} />);
+        expect(screen.getByRole('link',{name:'Browse directory without keyword'})).toHaveAttribute('href',href);
+    });
+    it.each([
+        ['WBJEE','/wbjee-historical-ranks'],
+        ['mht   cet','/maharashtra-cap-cutoffs'],
+        ['Telangana EAPCET','/telangana-eapcet-cutoffs'],
+        ['Gujarat ACPC','/gujarat-acpc-cutoffs'],
+        ['TNEA vocational','/tnea-vocational-cutoffs'],
+    ])('offers exact %s source navigation but does not fabricate a match', (term, href) => {
+        render(<SearchResultsView term={term} scope="exam" result={{...empty,term}} examples={examples} />);
+        expect(screen.getByRole('status')).toHaveTextContent('No matches found');
+        expect(document.querySelector(`a[href="${href}"]`)).toBeInTheDocument();
+    });
     it('distinguishes editorial suggestions and removes unusable external links from the displayed count', () => {
         render(<SearchResultsView term="IIT Delhi" result={{...empty,total:2,groups:[{type:'college',label:'Suggested',hits:[
             {...college,promoted:true}, {...hit,url:'https://outside.example/'}]}]}} examples={examples} />);
         expect(screen.getByRole('heading',{name:'Editorial suggestions'})).toBeInTheDocument();
-        expect(screen.getByRole('status')).toHaveTextContent('1 suggested match');
+        expect(screen.getByRole('status')).toHaveTextContent('1 editorial suggestion');
         expect(screen.getByText('Editorial suggestion')).toBeInTheDocument();
         expect(screen.queryByText('Government')).toBeNull();
         expect(screen.queryByText('Other college')).toBeNull();

@@ -7,6 +7,8 @@ import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { ComparisonToolbar } from '@/components/colleges/comparison-toolbar';
 import { ComparisonMatrix } from '@/components/colleges/comparison-matrix';
+import { ComparisonSpreadsheetDownload } from '@/components/colleges/comparison-spreadsheet-download';
+import { buildPublicComparisonSpreadsheet } from '@/lib/public-comparison-spreadsheet';
 import { buildComparison, getComparisonByShareId } from '@/services/comparison.service';
 import { normalizeComparisonSlugs } from '@/lib/college-comparison';
 import { plannerCatalogueSelectionHref } from '@/lib/planner-catalogue';
@@ -125,6 +127,7 @@ export default async function CompareCollegesPage({
                                 </a>
                             </Button>
                         </div>
+                        <ComparisonSpreadsheetDownload snapshot={buildPublicComparisonSpreadsheet(comparison)} />
                         <ComparisonMatrix comparison={comparison} />
                     </section>
                 )}

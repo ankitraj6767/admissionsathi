@@ -1,3 +1,4 @@
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import type { Metadata } from 'next';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { Pagination } from '@/components/shared/pagination';
@@ -27,6 +28,7 @@ export default async function AdminAuditLogsPage({
                 description="Recorded administrative activity with actor, entity, before/after values, hashed IP and request ID. Known credential fields are redacted on display; legacy entries may predate the current safeguards."
                 icon="Eye"
                 breadcrumbs={[{ label: 'Audit logs' }]}
+                actions={<Link href="/admin/audit-logs/editorial" className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 hover:border-navy-300">Editorial change review</Link>}
             />
 
             <form className="mb-3 flex flex-wrap gap-2 rounded-panel border border-line bg-white p-3 shadow-card">

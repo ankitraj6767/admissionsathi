@@ -55,14 +55,17 @@ export default async function AdminResourceListPage({
                 icon={resource.icon}
                 breadcrumbs={[{ label: resource.label }]}
                 actions={
-                    canCreate ? (
+                    <>
+                    {resource.key === 'counselling' ? <Link href="/admin/follow-ups?family=bookings" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Booking work queue</Link> : null}
+                    {canCreate ? (
                         <Link
                             href={`/admin/${resource.key}/new`}
                             className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                         >
                             New {resource.labelSingular.toLowerCase()}
                         </Link>
-                    ) : undefined
+                    ) : null}
+                    </>
                 }
             />
 

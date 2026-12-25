@@ -1,0 +1,651 @@
+{
+  "year": 2024,
+  "archivePublication": "TAMILNADU ENGINEERING ADMISSIONS 2025",
+  "issuer": "Directorate of Technical Education, Chennai",
+  "phase": "Phase / round not stated in source",
+  "scope": "Vocational cutoff",
+  "reviewedOn": "2026-12-26",
+  "rankSource": "https://static.tneaonline.org/docs/Vocational_2024_Rank_Cutoff.pdf?t=1744747231445",
+  "markSource": "https://static.tneaonline.org/docs/Vocational_2024_Mark_Cutoff.pdf?t=1743148013839",
+  "portal": "https://www.tneaonline.org/",
+  "institutions": [
+    {
+      "code": "1",
+      "sourceName": "University Departments of Anna University Chennai - CEG Campus Sardar Patel Road Guindy Chennai 600 025",
+      "name": "Anna University, CEG Campus",
+      "city": "Chennai",
+      "identitySource": "https://annauniv.edu/",
+      "parentNirfId": "IR-O-U-0439"
+    },
+    {
+      "code": "2",
+      "sourceName": "University Departments of Anna University Chennai - ACT Campus Sardar Patel Road Guindy Chennai 600 025",
+      "name": "Anna University, ACT Campus",
+      "city": "Chennai",
+      "identitySource": "https://annauniv.edu/",
+      "parentNirfId": "IR-O-U-0439"
+    },
+    {
+      "code": "4",
+      "sourceName": "University Departments of Anna University Chennai - MIT Campus Chrompet Tambaram Taluk Chengalpattu District 600 044",
+      "name": "Anna University, MIT Campus",
+      "city": "Chrompet",
+      "identitySource": "https://annauniv.edu/",
+      "parentNirfId": "IR-O-U-0439"
+    },
+    {
+      "code": "5",
+      "sourceName": "Annamalai University Faculty of Engineering and Technology Annamalai nagar Cuddalore",
+      "name": "Annamalai University, Faculty of Engineering and Technology",
+      "city": "Annamalai Nagar",
+      "identitySource": "https://annamalaiuniversity.ac.in/download/Engg/Mandatory_Disclosure_2026-2027.pdf",
+      "parentNirfId": null
+    },
+    {
+      "code": "1013",
+      "sourceName": "University College of Engineering Villupuram Kakuppam Villupuram District 605103",
+      "name": "University College of Engineering, Villupuram",
+      "city": "Villupuram",
+      "identitySource": "https://www.annauniv.edu/constituent_colleges.php",
+      "parentNirfId": "IR-O-U-0439"
+    },
+    {
+      "code": "1014",
+      "sourceName": "University College of Engineering Tindivanam Melpakkam Tindivanam Villupuram District 604001",
+      "name": "University College of Engineering, Tindivanam",
+      "city": "Tindivanam",
+      "identitySource": "https://www.annauniv.edu/constituent_colleges.php",
+      "parentNirfId": "IR-O-U-0439"
+    },
+    {
+      "code": "1026",
+      "sourceName": "University College of Engineering Kancheepuram Ponnerikarai Campus NH4 Chennai-Bangalore Highway Karaipettai Village & Post Kancheepuram District 631552",
+      "name": "University College of Engineering, Kancheepuram",
+      "city": "Kancheepuram",
+      "identitySource": "https://www.annauniv.edu/constituent_colleges.php",
+      "parentNirfId": "IR-O-U-0439"
+    }
+  ],
+  "records": [
+    {
+      "collegeCode": "1",
+      "branchCode": "BY",
+      "branchName": "BIO MEDICAL ENGINEERING (SS)",
+      "category": "SCA",
+      "rankRaw": "921",
+      "markRaw": "139.3333",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "CE",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "MBC",
+      "rankRaw": "77",
+      "markRaw": "184",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "CM",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING (SS)",
+      "category": "BC",
+      "rankRaw": "3",
+      "markRaw": "198",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "CS",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "OC",
+      "rankRaw": "1",
+      "markRaw": "199",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "EC",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGINEERING",
+      "category": "BC",
+      "rankRaw": "4",
+      "markRaw": "198",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "EE",
+      "branchName": "ELECTRICAL AND ELECTRONICS ENGINEERING",
+      "category": "OC",
+      "rankRaw": "32",
+      "markRaw": "189.5",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "EL",
+      "branchName": "Electronics Engineering (VLSI Design and Technology) (SS)",
+      "category": "SC",
+      "rankRaw": "147",
+      "markRaw": "174",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "EM",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGINEERING (SS)",
+      "category": "SC",
+      "rankRaw": "30",
+      "markRaw": "190",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "IE",
+      "branchName": "INDUSTRIAL ENGINEERING",
+      "category": "BCM",
+      "rankRaw": "63",
+      "markRaw": "185",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "IM",
+      "branchName": "INFORMATION TECHNOLOGY (SS)",
+      "category": "OC",
+      "rankRaw": "8",
+      "markRaw": "197",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "IM",
+      "branchName": "INFORMATION TECHNOLOGY (SS)",
+      "category": "BC",
+      "rankRaw": "13",
+      "markRaw": "196.5",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "IM",
+      "branchName": "INFORMATION TECHNOLOGY (SS)",
+      "category": "MBC",
+      "rankRaw": "52",
+      "markRaw": "187",
+      "rankPage": 1,
+      "markPage": 1
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "MA",
+      "branchName": "MATERIAL SCIENCE AND ENGINEERING (SS)",
+      "category": "BC",
+      "rankRaw": "274",
+      "markRaw": "164",
+      "rankPage": 1,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "ME",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "OC",
+      "rankRaw": "39",
+      "markRaw": "188.5",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "ME",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "BC",
+      "rankRaw": "43",
+      "markRaw": "188",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "MI",
+      "branchName": "MINING ENGINEERING",
+      "category": "MBC",
+      "rankRaw": "357",
+      "markRaw": "159",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "MN",
+      "branchName": "MANUFACTURING ENGINEERING",
+      "category": "BC",
+      "rankRaw": "51",
+      "markRaw": "186.5",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "PT",
+      "branchName": "PRINTING & PACKING TECHNOLOGY",
+      "category": "SC",
+      "rankRaw": "581",
+      "markRaw": "150",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "XC",
+      "branchName": "CIVIL ENGINEERING (TAMIL MEDIUM)",
+      "category": "OC",
+      "rankRaw": "847",
+      "markRaw": "141.5",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "1",
+      "branchCode": "XM",
+      "branchName": "MECHANICAL ENGINEERING (TAMIL MEDIUM)",
+      "category": "SC",
+      "rankRaw": "170",
+      "markRaw": "171.5",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "CH",
+      "branchName": "CHEMICAL ENGINEERING",
+      "category": "OC",
+      "rankRaw": "141",
+      "markRaw": "175",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "CL",
+      "branchName": "CHEMICAL ENGINEERING (SS)",
+      "category": "MBC",
+      "rankRaw": "1307",
+      "markRaw": "131",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "CR",
+      "branchName": "CERAMIC TECHNOLOGY (SS)",
+      "category": "SC",
+      "rankRaw": "534",
+      "markRaw": "151.5",
+      "rankPage": 2,
+      "markPage": 2
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "FS",
+      "branchName": "FOOD TECHNOLOGY (SS)",
+      "category": "BC",
+      "rankRaw": "1246",
+      "markRaw": "131.5",
+      "rankPage": 2,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "LE",
+      "branchName": "LEATHER TECHNOLOGY",
+      "category": "BC",
+      "rankRaw": "1070",
+      "markRaw": "135.5",
+      "rankPage": 2,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "PP",
+      "branchName": "PETROLEUM ENGINEERING AND TECHNOLOGY (SS)",
+      "category": "OC",
+      "rankRaw": "164",
+      "markRaw": "172",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "2",
+      "branchCode": "TX",
+      "branchName": "TEXTILE TECHNOLOGY",
+      "category": "OC",
+      "rankRaw": "219",
+      "markRaw": "168",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "AE",
+      "branchName": "AERONAUTICAL ENGINEERING",
+      "category": "SC",
+      "rankRaw": "214",
+      "markRaw": "168.5",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "AT",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE (SS)",
+      "category": "MBC",
+      "rankRaw": "88",
+      "markRaw": "182",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "AU",
+      "branchName": "AUTOMOBILE ENGINEERING",
+      "category": "SC",
+      "rankRaw": "409",
+      "markRaw": "156.5",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "CM",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING (SS)",
+      "category": "OC",
+      "rankRaw": "20",
+      "markRaw": "194.5",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "CM",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING (SS)",
+      "category": "BC",
+      "rankRaw": "21",
+      "markRaw": "193",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "CS",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "BC",
+      "rankRaw": "10",
+      "markRaw": "197",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "EC",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGINEERING",
+      "category": "BCM",
+      "rankRaw": "137",
+      "markRaw": "175",
+      "rankPage": 3,
+      "markPage": 3
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "EI",
+      "branchName": "ELECTRONICS AND INSTRUMENTATION ENGINEERING",
+      "category": "MBC",
+      "rankRaw": "271",
+      "markRaw": "165",
+      "rankPage": 3,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "EM",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGINEERING (SS)",
+      "category": "BC",
+      "rankRaw": "19",
+      "markRaw": "195",
+      "rankPage": 3,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "IM",
+      "branchName": "INFORMATION TECHNOLOGY (SS)",
+      "category": "OC",
+      "rankRaw": "34",
+      "markRaw": "189.5",
+      "rankPage": 3,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "IM",
+      "branchName": "INFORMATION TECHNOLOGY (SS)",
+      "category": "BC",
+      "rankRaw": "36",
+      "markRaw": "189",
+      "rankPage": 3,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "PR",
+      "branchName": "PRODUCTION ENGINEERING",
+      "category": "OC",
+      "rankRaw": "98",
+      "markRaw": "180",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "RA",
+      "branchName": "ROBOTICS AND AUTOMATION (SS)",
+      "category": "MBC",
+      "rankRaw": "2",
+      "markRaw": "199",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "4",
+      "branchCode": "RP",
+      "branchName": "RUBBER AND PLASTIC TECHNOLOGY",
+      "category": "OC",
+      "rankRaw": "304",
+      "markRaw": "162",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "AM",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING (AI AND MACHINE LEARNING)",
+      "category": "SC",
+      "rankRaw": "559",
+      "markRaw": "150.5",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "CE",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "SC",
+      "rankRaw": "813",
+      "markRaw": "142.5",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "CF",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING (DATA SCIENCE)",
+      "category": "MBC",
+      "rankRaw": "627",
+      "markRaw": "149",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "CH",
+      "branchName": "CHEMICAL ENGINEERING",
+      "category": "OC",
+      "rankRaw": "1451",
+      "markRaw": "127.5",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "CH",
+      "branchName": "CHEMICAL ENGINEERING",
+      "category": "MBC",
+      "rankRaw": "1571",
+      "markRaw": "125",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "CS",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "OC",
+      "rankRaw": "635",
+      "markRaw": "148",
+      "rankPage": 4,
+      "markPage": 4
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "EE",
+      "branchName": "ELECTRICAL AND ELECTRONICS ENGINEERING",
+      "category": "OC",
+      "rankRaw": "432",
+      "markRaw": "155.5",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "EE",
+      "branchName": "ELECTRICAL AND ELECTRONICS ENGINEERING",
+      "category": "MBC",
+      "rankRaw": "1330",
+      "markRaw": "130",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "EI",
+      "branchName": "ELECTRONICS AND INSTRUMENTATION ENGINEERING",
+      "category": "OC",
+      "rankRaw": "299",
+      "markRaw": "162",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "IT",
+      "branchName": "INFORMATION TECHNOLOGY",
+      "category": "BC",
+      "rankRaw": "578",
+      "markRaw": "150",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "ME",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "OC",
+      "rankRaw": "672",
+      "markRaw": "147",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "5",
+      "branchCode": "ME",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "MBC",
+      "rankRaw": "1000",
+      "markRaw": "138",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "1013",
+      "branchCode": "CS",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "OC",
+      "rankRaw": "885",
+      "markRaw": "140.5",
+      "rankPage": 4,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "1013",
+      "branchCode": "EC",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGINEERING",
+      "category": "OC",
+      "rankRaw": "1283",
+      "markRaw": "130.5",
+      "rankPage": 5,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "1014",
+      "branchCode": "IT",
+      "branchName": "INFORMATION TECHNOLOGY",
+      "category": "OC",
+      "rankRaw": "145",
+      "markRaw": "174",
+      "rankPage": 5,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "1014",
+      "branchCode": "IT",
+      "branchName": "INFORMATION TECHNOLOGY",
+      "category": "BC",
+      "rankRaw": "1323",
+      "markRaw": "130",
+      "rankPage": 5,
+      "markPage": 5
+    },
+    {
+      "collegeCode": "1026",
+      "branchCode": "EC",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGINEERING",
+      "category": "OC",
+      "rankRaw": "1203",
+      "markRaw": "132.5",
+      "rankPage": 5,
+      "markPage": 5
+    }
+  ]
+}

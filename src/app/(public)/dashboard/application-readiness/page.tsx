@@ -3,6 +3,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Badge } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { DashboardEmpty, DashboardIntro } from '@/components/dashboard/dashboard-ui';
+import { ReadinessNoticeCalendarExport } from '@/components/dashboard/readiness-notice-calendar-export';
 import { ReadinessNoteEditor } from '@/components/dashboard/readiness-note-editor';
 import { requireAuthPage } from '@/lib/auth/session';
 import { getApplicationReadiness, type ReadinessCollegeView } from '@/services/application-readiness.service';
@@ -121,6 +122,7 @@ export default async function ApplicationReadinessPage({ searchParams }: { searc
                     ].map(stat => <div key={stat.label} className="rounded-xl border border-line bg-white p-3.5"><p className="text-2xl font-extrabold text-navy-900">{stat.value}</p><p className="text-xs text-ink-soft">{stat.label}</p></div>)}
                 </section>
                 <p className="rounded-xl border border-line bg-navy-50/35 p-3 text-xs leading-relaxed text-ink-soft">Calendar day for this review: {data.today} (India). These counts describe only listed, previously reviewed issuer milestones, not applications open now, offers, eligibility or seat availability. Dates without stated time zone are not converted to exact deadlines. No reminders or messages are sent.</p>
+                <ReadinessNoticeCalendarExport key={`${data.page}:${data.today}`} choices={data.calendarChoices ?? []} today={data.today}/>
                 {data.items.map(item => <CollegeReadinessCard key={item.id} item={item} reviewedOn={data.reviewedOn}/>)}
                 <nav aria-label="Saved college board pages" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white p-3">
                     {page > 1 ? <Link className={navLinkClass} href={`/dashboard/application-readiness?page=${page - 1}`}>Previous</Link> : <span className="text-xs text-ink-soft">First page</span>}

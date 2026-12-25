@@ -7,6 +7,9 @@ import { useRouter } from 'next/navigation';
 import { Controller, useForm } from 'react-hook-form';
 import { CheckCircle2, ExternalLink, Save, Trash2 } from 'lucide-react';
 import { createResourceAction, deleteResourceAction, updateResourceAction } from '@/actions/admin/crud.actions';
+import { previewPublicationAction } from '@/actions/admin/publication-preflight.actions';
+import { supportsPublicationReview, type PublicationReport } from '@/lib/admin/publication-preflight';
+import { PublicationPreflightPanel } from '@/components/admin/publication-preflight-panel';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/field';
 import { ImageField, type ImageValue } from '@/components/admin/image-field';
@@ -129,6 +132,10 @@ export function ResourceForm({
     const [message, setMessage] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const [preview, setPreview] = useState<PublicationReport | null>(null);
+    const [previewError, setPreviewError] = useState<string | null>(null);
+    const [previewPending, startPreview] = useTransition();
+    const previewEnabled = mode === 'edit' && Boolean(docId) && supportsPublicationReview(resource.key);
 
     const defaults = useMemo(() => {
         const out: Record<string, unknown> = {};
@@ -157,9 +164,25 @@ export function ResourceForm({
         return Array.from(map.entries());
     }, [resource.fields]);
 
+    const runPreview = () => {
+        if (!docId || !previewEnabled) return;
+        setPreview(null);
+        setPreviewError(null);
+        const values = toFlatPayload(resource.fields, getValues());
+        startPreview(async () => {
+            try {
+                const result = await previewPublicationAction(resource.key, docId, values);
+                if (result.ok) setPreview(result.data);
+                else setPreviewError(result.error);
+            } catch { setPreviewError('Preview unavailable. Your unsaved edits have not been submitted.'); }
+        });
+    };
+
     const onSubmit = async (values: Record<string, unknown>) => {
         setError(null);
         setMessage(null);
+        setPreview(null);
+        setPreviewError(null);
 
         const payload = toFlatPayload(resource.fields, values);
 
@@ -441,6 +464,13 @@ export function ResourceForm({
                 </p>
             ) : null}
 
+            {previewEnabled ? <div className="space-y-2">
+                <Button type="button" variant="outline" loading={previewPending} disabled={isSubmitting} onClick={runPreview}>Review unsaved form</Button>
+                <p className="text-xs text-muted-foreground">Checks a snapshot of the current form without saving. Rerun after making any edits.</p>
+                {previewError ? <p role="alert" className="text-sm text-red-alert">{previewError}</p> : null}
+                {preview ? <PublicationPreflightPanel report={preview} editable /> : null}
+            </div> : null}
+
             {groups.map(([group, fields]) => (
                 <section key={group} className="rounded-panel border border-line bg-white p-4 shadow-card">
                     <h2 className="mb-3 text-[13px] font-extrabold uppercase tracking-wide text-navy-700">{group}</h2>
@@ -460,9 +490,9 @@ export function ResourceForm({
 
                 {publicUrl ? (
                     <Button asChild variant="ghost">
-                        <Link href={publicUrl} target="_blank">
+                        <Link href={publicUrl} target="_blank" rel="noopener noreferrer">
                             <ExternalLink className="h-4 w-4" aria-hidden />
-                            View live
+                            {supportsPublicationReview(resource.key) ? 'View public route' : 'View live'}
                         </Link>
                     </Button>
                 ) : null}

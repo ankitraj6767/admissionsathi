@@ -1,4 +1,5 @@
 import { SEARCH_ENTITY_TYPES, type SearchEntityType } from '@/config/constants';
+import { safeInternalPath } from '@/lib/url';
 import type { SearchGroup, SearchHit } from '@/services/search.service';
 
 export const SEARCH_SCOPES = [
@@ -24,7 +25,8 @@ export function searchTerm(value: unknown): string {
 /** Carry only user-visible q and valid type, never arbitrary query parameters. */
 export function searchResultsHref(term: string, scope?: SearchEntityType): string {
     const params = new URLSearchParams();
-    if (term) params.set('q', searchTerm(term));
+    const clean = searchTerm(term);
+    if (clean) params.set('q', clean);
     if (scope && parseSearchScope(scope)) params.set('type', scope);
     return params.size ? '/search?' + params.toString() : '/search';
 }
@@ -36,15 +38,26 @@ export function searchDirectoryHref(type: SearchEntityType, term: string): strin
 
 /** Search results are public internal destinations, not arbitrary external URLs. */
 export function publicSearchResultHref(value: unknown): string | null {
-    if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')
-        || /[\\\u0000-\u001f\u007f]/.test(value) || /%5c|%0[0-9a-f]|%1[0-9a-f]/i.test(value)) return null;
+    const safe = safeInternalPath(value);
+    if (!safe) return null;
     try {
         const origin = 'https://search.invalid';
-        const url = new URL(value, origin);
-        const decoded = decodeURIComponent(url.pathname);
-        return url.origin === origin && !/^\/(?:api|admin)(?:\/|$)/i.test(decoded)
-            && !/[\\\u0000-\u001f\u007f]/.test(decoded)
-            ? url.pathname + url.search + url.hash : null;
+        const url = new URL(safe, origin);
+        if (/%(?:25|3f|23)/i.test(url.pathname)) return null;
+        const privatePath = /^\/(?:api|admin|dashboard|account|newsletter|403|auth|login|signup|logout|forgot-password|reset-password|filtered)(?:\/|$)/i;
+        let decoded = url.pathname;
+        // Check canonical paths after repeated decoding, including encoded
+        // private prefixes, traversal segments and separators.
+        for (let depth = 0; depth < 4; depth++) {
+            const canonical = new URL(decoded, origin);
+            if (canonical.origin !== origin || privatePath.test(canonical.pathname)
+                || decoded.startsWith('//') || /[\\\u0000-\u001f\u007f]/.test(decoded)) return null;
+            const next = decodeURIComponent(decoded);
+            if (next === decoded) break;
+            decoded = next;
+        }
+        if (url.origin !== origin || privatePath.test(new URL(decoded, origin).pathname) || /%(?:25|2f|5c|3f|23)/i.test(decoded)) return null;
+        return (url.pathname.replace(/\/+$/, '') || '/') + url.search + url.hash;
     } catch { return null; }
 }
 export function comparisonResultHref(hit: SearchHit): string | null {
@@ -76,13 +89,36 @@ export function searchResultFields(hit: SearchHit): ResultField[] {
     }
 }
 export function visibleSearchGroups(groups: readonly SearchGroup[], scope?: SearchEntityType): SearchGroup[] {
-    return groups.flatMap((group) => {
-        const hits = group.hits.flatMap((hit) => {
+    const ordinary = new Map<SearchEntityType, SearchHit[]>();
+    const promotions: SearchHit[] = [];
+    const catalogueUrls = new Set<string>();
+    const promotionUrls = new Set<string>();
+    if (!Array.isArray(groups)) return [];
+    for (const group of groups) {
+        if (!group || !Array.isArray(group.hits)) continue;
+        for (const hit of group.hits) {
+            if (!hit || !parseSearchScope(hit.type) || (scope && hit.type !== scope) || !recordedText(hit.label)) continue;
             const href = publicSearchResultHref(hit.url);
-            return href && parseSearchScope(hit.type) && (!scope || hit.type === scope) && recordedText(hit.label) ? [{ ...hit, url: href }] : [];
-        });
-        return hits.length ? [{ ...group, hits }] : [];
-    });
+            if (!href) continue;
+            const safeHit = { ...hit, url: href };
+            if (hit.promoted) {
+                if (!promotionUrls.has(href)) { promotionUrls.add(href); promotions.push(safeHit); }
+                continue;
+            }
+            if (catalogueUrls.has(href)) continue;
+            catalogueUrls.add(href);
+            const hits = ordinary.get(hit.type) ?? [];
+            hits.push(safeHit);
+            ordinary.set(hit.type, hits);
+        }
+    }
+    // A genuine published hit must not lose its recorded metadata just
+    // because an editorial rule suggested the same destination.
+    const distinctSuggestions = promotions.filter((hit) => !catalogueUrls.has(hit.url));
+    return [
+        ...(distinctSuggestions.length ? [{ type: distinctSuggestions[0].type, label: 'Suggested', hits: distinctSuggestions }] : []),
+        ...Array.from(ordinary, ([type, hits]) => ({ type, label: searchScopeInfo(type)!.label, hits })),
+    ];
 }
 export function scopedSearchExamples(examples: readonly string[], scope?: SearchEntityType): string[] {
     if (!scope) return [...examples];

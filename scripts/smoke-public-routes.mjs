@@ -27,8 +27,13 @@ const publicChecks = [
     ['/teacher-pharmacy-admission-routes', 'Teacher education'],
     ['/design-agriculture-admission-routes', 'Design'],
     ['/telangana-eapcet-cutoffs', 'Telangana'],
+    ['/gujarat-acpc-cutoffs', 'Gujarat'],
+    ['/tnea-vocational-cutoffs', 'Vocational'],
+    ['/reset-password', 'password', true],
+    ['/newsletter/confirm', 'subscription', true],
+    ['/newsletter/unsubscribe', 'unsubscribe', true],
 ];
-const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness'];
+const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups'];
 
 export function parsePublicOrigin(value) {
     const u = new URL(value);
@@ -50,7 +55,7 @@ export function isLoginRedirect(origin, location) {
 export async function smokePublicRoutes(originInput, request = fetch) {
     const origin = parsePublicOrigin(originInput);
     const result = [];
-    async function inspect(path, marker, protectedRoute = false) {
+    async function inspect(path, marker, protectedRoute = false, requireNoindex = false) {
         const started = performance.now();
         try {
             const response = await request(new URL(path, origin), {
@@ -72,14 +77,16 @@ export async function smokePublicRoutes(originInput, request = fetch) {
             const contentType = response.headers.get('content-type') ?? '';
             const content = contentType.includes('text/html') ? await response.text() : '';
             if (!content) await response.body?.cancel();
+            const noindex = /<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["'][^"']*\bnoindex\b[^"']*["']/i.test(content);
             const passed = content.toLowerCase().includes(marker.toLowerCase())
-                && !content.includes('Demonstration data — figures shown are illustrative samples for development');
-            return { path, status: response.status, ttfbMs: ttfb, totalMs: Math.round(performance.now()-started), passed, check: 'expected public content; no canonical demo marker' };
+                && !content.includes('Demonstration data — figures shown are illustrative samples for development')
+                && (!requireNoindex || noindex);
+            return { path, status: response.status, ttfbMs: ttfb, totalMs: Math.round(performance.now()-started), passed, check: requireNoindex ? 'expected utility page content and noindex' : 'expected public content; no canonical demo marker' };
         } catch {
             return {path, passed:false, check: 'request failed or timed out'};
         }
     }
-    for(const [path,marker] of publicChecks) result.push(await inspect(path,marker));
+    for(const [path,marker,noindex] of publicChecks) result.push(await inspect(path,marker,false,noindex));
     for(const path of protectedChecks) result.push(await inspect(path,'',true));
     return result;
 }

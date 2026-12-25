@@ -6,9 +6,10 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
-const categories = new Set(['Engineering','Management','Medical','University','Law','Pharmacy','Dental']);
-const groupNames = new Set(['UG 3 years','UG 4 years','UG 5 years','PG 1 year','PG 2 years','PG 3 years']);
-const categoryPrefix={Engineering:'E',Management:'M',Medical:'D',University:'O',Law:'L',Pharmacy:'P',Dental:'N'};
+const categories = new Set(['Engineering','Management','Medical','University','Law','Pharmacy','Dental','College','Architecture and Planning','Agriculture and Allied Sectors']);
+const groupNames = new Set(['UG 3 years','UG 4 years','UG 5 years','PG 1 year','PG 2 years','PG 3 years','PG-Integrated 5 years']);
+const categoryPrefix={Engineering:'E',Management:'M',Medical:'D',University:'O',Law:'L',Pharmacy:'P',Dental:'N',College:'C','Architecture and Planning':'A','Agriculture and Allied Sectors':'G'};
+const categoryPath=category=>({'Architecture and Planning':'Architecture','Agriculture and Allied Sectors':'Agriculture'})[category]??category;
 const fields = [
   'sourceId','institutionName','city','state','sourceCategory','submissionEdition','sourceUrl',
   'cohorts','officialWebsite','rankingSource',
@@ -30,13 +31,13 @@ function validUrl(raw) {
   assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.port,'invalid HTTPS source');
   return u;
 }
-export function validatePlacementEvidence(data, importedCohort) {
+export function validatePlacementEvidence(data, importedCohort, {maxInstitutions=12} = {}) {
   exactKeys(data,['schemaVersion','retrievedOn','publisher','sourceBasis','currency','salaryBasis','placementShareFormula','publicationPolicy','institutions']);
   assert.equal(data.schemaVersion,1);
   assert.equal(data.retrievedOn,'2026-12-26');
   assert.equal(data.currency,'INR');
   assert(data.salaryBasis==='annual median salary of placed graduates only','invalid salary scope');
-  assert(Array.isArray(data.institutions)&&data.institutions.length>=8&&data.institutions.length<=12,'unexpected institution count');
+  assert(Array.isArray(data.institutions)&&data.institutions.length>=8&&data.institutions.length<=maxInstitutions,'unexpected institution count');
   assert(Array.isArray(importedCohort.institutions),'validated imported identity cohort required');
   const ids=new Set(),groups=new Set();
   for(const i of data.institutions) {
@@ -49,8 +50,8 @@ export function validatePlacementEvidence(data, importedCohort) {
     const original=matches[0];
     assert(i.institutionName===original.name&&i.city===original.city&&i.state===original.state&&i.sourceCategory===original.category
       &&i.officialWebsite===original.website&&i.rankingSource===original.rankingSource&&original.rankingYear===2025,'imported identity mismatch');
-    const expectedSource='https://www.nirfindia.org/nirfpdfcdn/2025/pdf/'+i.sourceCategory+'/'+i.sourceId+'.pdf#page=1';
-    const expectedRanking='https://www.nirfindia.org/Rankings/2025/'+i.sourceCategory+'Ranking.html';
+    const expectedSource='https://www.nirfindia.org/nirfpdfcdn/2025/pdf/'+categoryPath(i.sourceCategory)+'/'+i.sourceId+'.pdf#page=1';
+    const expectedRanking='https://www.nirfindia.org/Rankings/2025/'+categoryPath(i.sourceCategory)+'Ranking.html';
     assert(i.sourceUrl===expectedSource&&i.rankingSource===expectedRanking,'source URL mismatch');
     validUrl(i.officialWebsite);validUrl(i.sourceUrl);validUrl(i.rankingSource);
     assert(Array.isArray(i.cohorts)&&i.cohorts.length>0&&i.cohorts.length<=10,'missing or excessive cohort records');
@@ -105,7 +106,7 @@ const formatCount=n=>indian.format(n);
 /** Optional presentation for a new evidence-only section. Never populates flat placement metrics. */
 export function renderPlacementEvidenceHtml(i){
   validUrl(i.sourceUrl);
-  assert(i.sourceUrl==='https://www.nirfindia.org/nirfpdfcdn/2025/pdf/'+i.sourceCategory+'/'+i.sourceId+'.pdf#page=1','unapproved disclosure URL');
+  assert(i.sourceUrl==='https://www.nirfindia.org/nirfpdfcdn/2025/pdf/'+categoryPath(i.sourceCategory)+'/'+i.sourceId+'.pdf#page=1','unapproved disclosure URL');
   const table='<table><thead><tr><th scope="col">Programme group</th><th scope="col">Graduation AY</th><th scope="col">Graduated in minimum time</th><th scope="col">Placed</th><th scope="col">Selected for higher studies</th><th scope="col">Median annual salary of placed graduates</th><th scope="col">Placed / on-time graduates</th></tr></thead><tbody>'
       +i.cohorts.map(r=>{
         let salary=r.medianAnnualSalaryInr===null?(r.medianStatus==='not-applicable-zero-placed'?'Not applicable (zero placed)':'Withheld: source discrepancy'):'INR '+formatCount(r.medianAnnualSalaryInr)+' / year';

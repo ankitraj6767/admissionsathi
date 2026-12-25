@@ -6,6 +6,7 @@ import { indianCalendarDay, readinessCollegeSlug, readinessMilestonePeriod } fro
 import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
 import { matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
 import { formatInstitutionAdmissionTiming, INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
+import { readinessCalendarChoicesForNotice, uniqueReadinessCalendarChoices } from '@/lib/readiness-notice-calendar';
 import { readinessNoteRevision } from '@/lib/readiness-note';
 import { logger } from '@/lib/logger';
 
@@ -19,10 +20,11 @@ export function presentReadinessCollege(saved: ReadinessSavedCollege, college: R
     }
 
     const identity = matchReviewedProgrammeInstitution(college);
-    const notices = identity ? institutionAdmissionNotices.filter(row =>
+    const matchingNotices = identity ? institutionAdmissionNotices.filter(row =>
         row.sourceId === identity.sourceId && row.institutionName === identity.institutionName
         && row.city === identity.city && row.state === identity.state,
-    ).map(row => ({
+    ) : [];
+    const notices = matchingNotices.map(row => ({
         id: row.id, programmes: row.programmes, cycle: row.cycle, kind: row.kind,
         summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl, sourceAccess: row.sourceAccess,
         noticeDate: row.noticeDate,
@@ -33,7 +35,8 @@ export function presentReadinessCollege(saved: ReadinessSavedCollege, college: R
             certaintyLabel: INSTITUTION_NOTICE_CERTAINTY[milestone.certainty],
             period: readinessMilestonePeriod(milestone.timing, today),
         })),
-    })) : [];
+    }));
+    const calendarChoices = matchingNotices.flatMap(row => readinessCalendarChoicesForNotice(row, institutionAdmissionNoticesReviewedOn));
     const programmeRows = Array.isArray(college.currentProgrammes) ? college.currentProgrammes : [];
     return {
         ...shared,
@@ -50,6 +53,7 @@ export function presentReadinessCollege(saved: ReadinessSavedCollege, college: R
         })),
         moreProgrammes: programmeRows.length > 5,
         notices,
+        calendarChoices,
     };
 }
 export type ReadinessCollegeView = ReturnType<typeof presentReadinessCollege>;
@@ -66,6 +70,7 @@ export async function getApplicationReadiness(userId: string, page: number, now:
             futurePublished: milestones.filter(m => m.period === 'future' && m.certainty === 'published').length,
             otherUpcoming: milestones.filter(m => (m.period === 'future' && m.certainty !== 'published') || m.period === 'current-day').length,
             reviewedOn: institutionAdmissionNoticesReviewedOn,
+            calendarChoices: uniqueReadinessCalendarChoices(items.flatMap(item => item.available ? item.calendarChoices : [])),
         };
     } catch {
         logger.warn('student.readiness_read_failed');

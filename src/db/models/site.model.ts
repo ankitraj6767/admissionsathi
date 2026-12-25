@@ -376,6 +376,8 @@ export const RESERVED_PAGE_SLUGS = [
     'teacher-pharmacy-admission-routes',
     'design-agriculture-admission-routes',
     'telangana-eapcet-cutoffs',
+    'gujarat-acpc-cutoffs',
+    'tnea-vocational-cutoffs',
     'newsletter',
     'reset-password',
     'api',

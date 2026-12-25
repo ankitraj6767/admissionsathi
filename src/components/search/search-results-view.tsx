@@ -1,6 +1,7 @@
 import { ArrowRight, CircleAlert, GitCompare, SearchX } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { IconTile } from '@/components/ui/primitives';
+import { publicSearchTopic } from '@/lib/search-privacy';
 import type { SearchEntityType } from '@/config/constants';
 import type { SearchHit, SearchResponse } from '@/services/search.service';
 import {
@@ -109,6 +110,62 @@ function DecisionTools({ scope }: { scope?: SearchEntityType }) {
         </aside>
     );
 }
+const SOURCE_GUIDES = {
+    notices: { label: 'Institution admission notices', href: '/institution-admission-notices' },
+    recognition: { label: 'Institution verification', href: '/institution-verification' },
+    exams: { label: 'Official exam resources', href: '/official-exam-resources' },
+    calendar: { label: 'Source-linked date calendar', href: '/admission-calendar' },
+    counselling: { label: 'Official counselling authorities', href: '/counselling-authorities' },
+    funding: { label: 'Official education funding', href: '/education-funding' },
+    scholarships: { label: 'Source-linked scholarship finder', href: '/scholarship-finder' },
+    josaa: { label: 'JoSAA historical ranks', href: '/josaa-cutoffs' },
+    neet: { label: 'MCC UG historical records', href: '/neet-historical-ranks' },
+    mba: { label: 'Official MBA admission policies', href: '/mba-admission-policies' },
+    wbjee: { label: 'WBJEE historical opening & closing ranks', href: '/wbjee-historical-ranks' },
+    maharashtra: { label: 'Maharashtra CAP historical state merit', href: '/maharashtra-cap-cutoffs' },
+    telangana: { label: 'Telangana EAPCET historical cutoffs', href: '/telangana-eapcet-cutoffs' },
+    gujarat: { label: 'Gujarat ACPC historical cutoffs', href: '/gujarat-acpc-cutoffs' },
+    tnea: { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs' },
+} as const;
+type GuideKey = keyof typeof SOURCE_GUIDES;
+
+function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEntityType }) {
+    // Only exact editorial topics or actual user-selected scope influence
+    // these static navigation links. They aren't fuzzy matches or live results.
+    const topic = publicSearchTopic(term);
+    // Presentation-only exact normalization. Never alters the analytics
+    // allowlist, logs the query, or turns this navigation into a search hit.
+    const exactGuideTopic = term.trim().toLowerCase().replace(/\s+/g, ' ');
+    let keys: GuideKey[] = scope === 'scholarship' ? ['scholarships', 'funding']
+        : scope === 'exam' || scope === 'predictor' ? ['exams', 'calendar', 'counselling']
+        : scope === 'college' || scope === 'city' || scope === 'state' ? ['recognition', 'notices']
+        : scope === 'course' ? ['notices', 'recognition'] : ['notices', 'calendar', 'funding'];
+    if (!scope || ['exam', 'predictor'].includes(scope)) {
+        if (topic === 'JEE Main') keys = ['josaa', 'exams', 'calendar'];
+        if (topic === 'NEET UG') keys = ['neet', 'exams', 'counselling'];
+        if (exactGuideTopic === 'wbjee') keys = ['wbjee', 'exams', 'counselling'];
+        if (exactGuideTopic === 'mht cet') keys = ['maharashtra', 'exams', 'counselling'];
+        if (exactGuideTopic === 'telangana eapcet') keys = ['telangana', 'exams', 'counselling'];
+        if (exactGuideTopic === 'gujarat acpc') keys = ['gujarat', 'exams', 'counselling'];
+        if (exactGuideTopic === 'tnea vocational') keys = ['tnea', 'exams', 'counselling'];
+    }
+    if ((!scope || scope === 'course') && topic === 'MBA') keys = ['mba', 'notices', 'recognition'];
+    return <div className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-left">
+        <h3 className="text-sm font-bold text-navy-900">Explore official source guides</h3>
+        <p className="mt-1 text-xs leading-relaxed text-ink-soft">Independent navigation guides, not matches for your query. Check issuer notices for current rules and dates.</p>
+        <div className="mt-2 flex flex-wrap gap-2">{keys.map((key) => <Link key={key} href={SOURCE_GUIDES[key].href} className={actionClass}>{SOURCE_GUIDES[key].label}</Link>)}</div>
+    </div>;
+}
+function GroupJumpNavigation({ groups }: { groups: ReturnType<typeof visibleSearchGroups> }) {
+    if (groups.length === 0) return null;
+    return <nav aria-label="Jump to displayed result groups" className="mt-3 border-t border-line pt-3">
+        <ul className="flex min-w-0 flex-wrap gap-2">
+            {groups.map((group, index) => <li key={group.label}>
+                <a href={`#search-results-group-${index}`} className={actionClass}>{group.label === 'Suggested' ? 'Editorial suggestions' : group.label} <span className="rounded-full bg-navy-50 px-2 py-0.5 text-xs tabular-nums">{group.hits.length}</span></a>
+            </li>)}
+        </ul>
+    </nav>;
+}
 function SearchExamples({ term, scope, examples }: { term: string; scope?: SearchEntityType; examples: readonly string[] }) {
     const suggestions = scopedSearchExamples(examples, scope).filter((example) => example.toLowerCase() !== term.toLowerCase());
     return suggestions.length > 0 ? (
@@ -127,11 +184,17 @@ export function SearchResultsView({ term, scope, result, examples }: {
     const scopeInfo = searchScopeInfo(scope);
     const groups = visibleSearchGroups(result?.groups ?? [], scope);
     const count = groups.reduce((sum, group) => sum + group.hits.length, 0);
+    const editorialCount = groups.find((group) => group.label === 'Suggested')?.hits.length ?? 0;
+    const catalogueCount = count - editorialCount;
+    const countLabel = [
+        ...(catalogueCount ? [`${catalogueCount} catalogue match${catalogueCount === 1 ? '' : 'es'}`] : []),
+        ...(editorialCount ? [`${editorialCount} editorial suggestion${editorialCount === 1 ? '' : 's'}`] : []),
+    ].join(' · ');
     const unavailable = result?.unavailable === true;
     const withheld = result && result.total > count;
     const validInput = term.length >= 2;
-    const summary = unavailable ? count ? `${count} available match${count === 1 ? '' : 'es'} (partial results)` : 'Search temporarily unavailable'
-        : count ? `${count} suggested match${count === 1 ? '' : 'es'}` : withheld ? 'No usable result links' : 'No matches found';
+    const summary = unavailable ? count ? `${countLabel} (partial results)` : 'Search temporarily unavailable'
+        : count ? countLabel : withheld ? 'No usable result links' : 'No matches found';
     return (
         <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
             <div className="min-w-0 space-y-4">
@@ -139,6 +202,7 @@ export function SearchResultsView({ term, scope, result, examples }: {
                     <section className="rounded-panel border border-line bg-white p-5 shadow-card sm:p-6" aria-labelledby="search-start">
                         <h2 id="search-start" className="text-xl font-extrabold text-navy-900">{term ? 'Enter at least two characters' : 'Start your research'}</h2>
                         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{term ? 'Try a full name, abbreviation or city. Choose a category to narrow the search.' : 'Search by college, course, exam, location or topic. You can narrow the search to any of the categories above.'}</p>
+                        <div className="mt-4"><OfficialSourceGuides term={term} scope={scope} /></div>
                         <div className="mt-4"><SearchExamples term={term} scope={scope} examples={examples} /></div>
                         <div className="mt-4 flex flex-wrap gap-2">
                             {scopeInfo ? <Link href={searchDirectoryHref(scopeInfo.type, '')} className={actionClass}>Browse {scopeInfo.label}</Link>
@@ -152,11 +216,13 @@ export function SearchResultsView({ term, scope, result, examples }: {
                                 <div className="min-w-0">
                                     <p className="text-xs font-bold uppercase tracking-wide text-navy-600">{scopeInfo?.label ?? 'All categories'}</p>
                                     <h2 id="search-result-summary" className="mt-1 text-xl font-extrabold text-navy-900"><span role="status">{summary}</span></h2>
-                                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">These are suggested matches, not the total directory count. Metadata is recorded catalogue information, not independent verification.</p>
+                                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">Counts are the results displayed from this bounded search, not all directory records. Editorial suggestions are separate; catalogue details are recorded information, not independent verification.</p>
+                                    {!unavailable && catalogueCount === 0 && editorialCount > 0 && <p className="mt-2 text-xs font-semibold text-ink-soft">No matching catalogue records are shown; only separate editorial suggestions are available.</p>}
                                     {withheld && count > 0 && <p className="mt-1 text-xs text-ink-soft">Some result destinations are not usable in this view and are not included in the displayed count.</p>}
                                 </div>
                                 {scopeInfo && <Link href={searchDirectoryHref(scopeInfo.type, term)} className={actionClass}>Browse {scopeInfo.label} <ArrowRight className="h-4 w-4" aria-hidden /></Link>}
                             </div>
+                            <GroupJumpNavigation groups={groups} />
                         </section>
                         {unavailable && <div role="alert" className="flex min-w-0 items-start gap-3 rounded-panel border border-amber-200 bg-amber-50 p-4 text-amber-900">
                             <CircleAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
@@ -173,8 +239,9 @@ export function SearchResultsView({ term, scope, result, examples }: {
                                 <p className="mx-auto mt-2 max-w-lg text-sm text-ink-soft">{withheld ? 'Try another search or browse the directory for a published result.' : 'Try a shorter name, abbreviation, or a different category. A record may not be published yet.'}</p>
                                 <div className="mt-4 flex flex-wrap justify-center gap-2">
                                     {scope && <Link href={searchResultsHref(term)} className={actionClass}>Search all categories</Link>}
-                                    <Link href={scope ? searchDirectoryHref(scope, term) : '/colleges'} className={actionClass}>Browse directory</Link>
+                                    <Link href={scope ? searchDirectoryHref(scope, '') : '/colleges'} className={actionClass}>Browse directory without keyword</Link>
                                 </div>
+                                <div className="mt-4"><OfficialSourceGuides term={term} scope={scope} /></div>
                                 <div className="mt-4 text-left"><SearchExamples term={term} scope={scope} examples={examples} /></div>
                             </section>
                         ) : groups.map((group, index) => (
@@ -182,22 +249,32 @@ export function SearchResultsView({ term, scope, result, examples }: {
                                 <div className="flex min-w-0 flex-wrap items-end justify-between gap-2">
                                     <div className="min-w-0">
                                         <h2 id={`search-results-heading-${index}`} className="break-words text-lg font-extrabold text-navy-900">{group.label === 'Suggested' ? 'Editorial suggestions' : searchScopeInfo(group.type)?.label ?? group.label}</h2>
-                                        <p className="mt-0.5 text-xs text-ink-soft">{group.hits.length} match{group.hits.length === 1 ? '' : 'es'}{group.label === 'Suggested' ? ' · editor-selected destinations, not a ranking' : ''}</p>
+                                        <p className="mt-0.5 text-xs text-ink-soft">{group.hits.length} {group.label === 'Suggested' ? 'editorial suggestion' + (group.hits.length === 1 ? '' : 's') + ' · editor-selected destinations, not a ranking' : 'displayed catalogue match' + (group.hits.length === 1 ? '' : 'es')}</p>
                                     </div>
-                                    {group.label !== 'Suggested' && <Link href={searchDirectoryHref(group.type, term)} className={actionClass}>View directory <ArrowRight className="h-4 w-4" aria-hidden /></Link>}
+                                    {group.label !== 'Suggested' && <div className="flex flex-wrap gap-2">
+                                        {!scope && <Link href={searchResultsHref(term, group.type)} className={actionClass}>Search only {group.label.toLowerCase()}</Link>}
+                                        <Link href={searchDirectoryHref(group.type, term)} className={actionClass}>View directory <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                                    </div>}
                                 </div>
                                 <ul className="grid min-w-0 gap-3 sm:grid-cols-2">
                                     {group.hits.map((hit, hitIndex) => <li key={`${hit.type}-${hit.id}-${hitIndex}`} className="min-w-0"><ResultCard hit={hit} /></li>)}
                                 </ul>
                             </section>
                         ))}
-                        {count === 0 && unavailable && <div className="flex flex-wrap gap-2">
-                            {baseDirectories.map((type) => <Link key={type} href={searchDirectoryHref(type, '')} className={actionClass}>Browse {searchScopeInfo(type)?.label}</Link>)}
+                        {count === 0 && unavailable && <div className="space-y-3">
+                            <div className="flex flex-wrap gap-2">
+                                {baseDirectories.map((type) => <Link key={type} href={searchDirectoryHref(type, '')} className={actionClass}>Browse {searchScopeInfo(type)?.label}</Link>)}
+                            </div>
+                            <OfficialSourceGuides term={term} scope={scope} />
                         </div>}
+                        {count > 0 && catalogueCount === 0 && <OfficialSourceGuides term={term} scope={scope} />}
                     </>
                 )}
             </div>
-            <DecisionTools scope={scope} />
+            <div className="min-w-0 space-y-3">
+                <DecisionTools scope={scope} />
+                {validInput && catalogueCount > 0 && <OfficialSourceGuides term={term} scope={scope} />}
+            </div>
         </div>
     );
 }

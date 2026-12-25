@@ -8,6 +8,9 @@ import { getAdminResource } from '@/config/admin-resources';
 import { getResourceDoc } from '@/services/admin/crud.service';
 import { requirePermissionPage } from '@/lib/auth/session';
 import { can } from '@/lib/auth/rbac';
+import { PublicationPreflightPanel } from '@/components/admin/publication-preflight-panel';
+import { supportsPublicationReview } from '@/lib/admin/publication-preflight';
+import { publicationPublicRoute, reviewPublication } from '@/services/admin/publication-preflight.service';
 import { formatDate } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -36,7 +39,8 @@ export default async function AdminResourceEditPage({
     if (!doc) notFound();
 
     const title = String(doc[resource.titleField] ?? id);
-    const publicUrl = resource.publicPath ? resource.publicPath(doc) : undefined;
+    const publicUrl = publicationPublicRoute(resource, doc);
+    const editable = can(actor, resource.permissions.update);
 
     return (
         <>
@@ -59,7 +63,8 @@ export default async function AdminResourceEditPage({
                 }
             />
 
-            {can(actor, resource.permissions.update) ? <ResourceFormLoader
+            {supportsPublicationReview(resource.key) ? <PublicationPreflightPanel report={reviewPublication(resource, actor, doc)} editable={editable} /> : null}
+            {editable ? <ResourceFormLoader
                 resource={resource}
                 mode="edit"
                 docId={id}

@@ -76,3 +76,39 @@ it('keeps only validated site-search scope and query rather than forwarding priv
     const parsed = new URL(href, 'https://site.example');
     expect(Object.fromEntries(parsed.searchParams)).toEqual({ q: 'technology', type: 'course' });
 });
+
+it('withholds unsafe or private suggestions and keeps keyboard selection on native public options', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true, json: async () => ({
+            groups: [{ type: 'college', label: 'Suggested', hits: [
+                { type:'college', id:'bad', label:'Private page', url:'/dashboard/profile', promoted:true },
+                { type:'college', id:'encoded', label:'Encoded page', url:'/%2561dmin/leads', promoted:true },
+                { type:'college', id:'safe', label:'College record', url:'/colleges/record' },
+            ] }], total:3,
+        }),
+    }));
+    render(<SearchBox />);
+    const input = screen.getByRole('combobox');
+    fireEvent.change(input, { target: { value:'college' } });
+    const option = await screen.findByRole('option',{name:'College record'});
+    expect(option).toHaveAttribute('tabindex','-1');
+    expect(screen.queryByRole('option',{name:'Private page'})).toBeNull();
+    expect(screen.queryByRole('option',{name:'Encoded page'})).toBeNull();
+    fireEvent.keyDown(input,{key:'ArrowDown'});
+    expect(input.getAttribute('aria-activedescendant')).toBe(option.id);
+    fireEvent.keyDown(input,{key:'Enter'});
+    expect(router.push).toHaveBeenCalledExactlyOnceWith('/colleges/record');
+});
+
+it('Escape closes suggestions without submitting and bounds query length', async () => {
+    render(<SearchBox searchPath="/search" directoryParams={{type:'exam',private:'ignored'}} />);
+    const input = screen.getByRole('combobox');
+    fireEvent.change(input, {target:{value:'a'.repeat(120)}});
+    expect(input).toHaveValue('a'.repeat(80));
+    expect(input).toHaveAttribute('maxlength','80');
+    fireEvent.keyDown(input,{key:'Escape'});
+    expect(screen.queryByRole('listbox')).toBeNull();
+    expect(router.push).not.toHaveBeenCalled();
+    fireEvent.keyDown(input,{key:'Enter'});
+    expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q='+'a'.repeat(80)+'&type=exam');
+});

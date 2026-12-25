@@ -4,6 +4,8 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation';
 import { Loader2, Search, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { parseSearchScope, publicSearchResultHref, searchResultsHref, searchTerm, visibleSearchGroups } from '@/lib/search-results-presentation';
+import type { SearchGroup, SearchHit } from '@/services/search.service';
 import { directoryHref } from '@/lib/directory-query';
 import { Icon } from '@/components/ui/icon';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
@@ -11,22 +13,6 @@ import { useRecentSearches } from '@/hooks/use-recent-searches';
 import { firstPartyAnalyticsEnabled, track } from '@/lib/analytics/client';
 import { searchAnalyticsTopic } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
-
-interface SearchHit {
-    type: string;
-    id: string;
-    label: string;
-    sublabel?: string;
-    url: string;
-    meta?: string;
-    badge?: string;
-}
-
-interface SearchGroup {
-    type: string;
-    label: string;
-    hits: SearchHit[];
-}
 
 const TYPE_ICONS: Record<string, string> = {
     college: 'Building2',
@@ -89,7 +75,7 @@ export function SearchBox({
     initialQuery = '',
 }: SearchBoxProps) {
     const router = useRouter();
-    const [term, setTerm] = useState(initialQuery);
+    const [term, setTerm] = useState(searchTerm(initialQuery));
     const [suggestions, setSuggestions] = useState<{ term: string; groups: SearchGroup[]; typeFilter?: string; unavailable?: boolean } | null>(null);
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
@@ -97,6 +83,7 @@ export function SearchBox({
     const { recent, push, clear } = useRecentSearches();
     const typeFilter = types?.join(',');
     const containerRef = useRef<HTMLDivElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const listId = 'search-suggestions-' + useId();
     // Static directory rewrites can share a build output for several empty facet
     // combinations. Read the actual public URL at submit time rather than the
@@ -105,7 +92,7 @@ export function SearchBox({
     // static directory rewrites that need to preserve the actual facet URL.
     const directoryQuery = useCallback(() => searchPath && searchPath !== '/search' && typeof window !== 'undefined' && window.location.pathname === searchPath
         ? new URLSearchParams(window.location.search) : directoryParams ?? {}, [searchPath, directoryParams]);
-    const cleanTerm = term.trim();
+    const cleanTerm = searchTerm(term);
     // A previous fetch can resolve while a new keyword is being debounced.
     // Tag every response so stale suggestions can never be selected or announced.
     const groups = useMemo(() => suggestions?.term === cleanTerm && suggestions.typeFilter === typeFilter ? suggestions.groups : [], [suggestions, cleanTerm, typeFilter]);
@@ -113,11 +100,11 @@ export function SearchBox({
     const awaitingResults = open && cleanTerm.length >= 2 && (suggestions?.term !== cleanTerm || suggestions.typeFilter !== typeFilter);
 
     useEffect(() => {
-        if (!open || debounced.trim().length < 2) return;
+        if (!open || searchTerm(debounced).length < 2) return;
 
         const controller = new AbortController();
 
-        const term = debounced.trim();
+        const term = searchTerm(debounced);
         // Share public suggestions across visitors. The existing analytics
         // batch records completed searches, including CDN hits.
         const batchLog = firstPartyAnalyticsEnabled();
@@ -132,12 +119,19 @@ export function SearchBox({
             .then((res) => (res.ok ? res.json() : null))
             .then((data: { groups: SearchGroup[]; total: number; unavailable?: boolean } | null) => {
                 if (controller.signal.aborted) return;
-                setSuggestions({ term, groups: data?.groups ?? [], typeFilter, unavailable: data === null || data.unavailable });
+                const allowed = typeFilter?.split(',');
+                const safeGroups = visibleSearchGroups(data?.groups ?? []).flatMap((group) => {
+                    const hits = allowed ? group.hits.filter((hit) => allowed.includes(hit.type)) : group.hits;
+                    return hits.length ? [{ ...group, hits }] : [];
+                });
+                const visibleCount = safeGroups.reduce((sum, group) => sum + group.hits.length, 0);
+                const unavailable = !data || data.unavailable === true || !Array.isArray(data.groups) || !Number.isInteger(data.total) || data.total < 0 || data.total > visibleCount;
+                setSuggestions({ term, groups: safeGroups, typeFilter, unavailable });
                 setActiveIndex(-1);
-                if (!data || data.unavailable) return;
+                if (!data || unavailable) return;
                 track({
-                    name: data.total === 0 ? ANALYTICS_EVENTS.searchZeroResults : ANALYTICS_EVENTS.search,
-                    properties: { term: searchAnalyticsTopic(term), results: data.total, ...(batchLog ? { scope: 'autocomplete' } : {}) },
+                    name: visibleCount === 0 ? ANALYTICS_EVENTS.searchZeroResults : ANALYTICS_EVENTS.search,
+                    properties: { term: searchAnalyticsTopic(term), results: visibleCount, ...(batchLog ? { scope: 'autocomplete' } : {}) },
                 });
             })
             .catch(() => {
@@ -155,8 +149,14 @@ export function SearchBox({
         return () => document.removeEventListener('mousedown', onClickOutside);
     }, []);
 
+    useEffect(() => {
+        if (open && activeIndex >= 0) document.getElementById(listId + '-option-' + activeIndex)?.scrollIntoView?.({ block: 'nearest' });
+    }, [open, activeIndex, listId]);
+
     const goTo = useCallback(
         (hit: SearchHit) => {
+            const href = publicSearchResultHref(hit.url);
+            if (!href) return;
             push(term);
             track({
                 name: ANALYTICS_EVENTS.searchResultClick,
@@ -164,28 +164,31 @@ export function SearchBox({
             });
             setOpen(false);
             onNavigate?.();
-            router.push(hit.url);
+            router.push(href);
         },
         [onNavigate, push, router, term],
     );
 
     const submitSearch = useCallback(
         (value: string) => {
-            const clean = value.trim();
+            const clean = searchTerm(value);
             if (clean.length < 2) return;
             push(clean);
             setOpen(false);
             onNavigate?.();
-            router.push(searchPath ? directoryHref(searchPath, directoryQuery(), { q: clean }) : `/search?q=${encodeURIComponent(clean)}`);
+            router.push(!searchPath || searchPath === '/search'
+                ? searchResultsHref(clean, parseSearchScope(directoryParams?.type))
+                : directoryHref(searchPath, directoryQuery(), { q: clean }));
         },
-        [onNavigate, push, router, searchPath, directoryQuery],
+        [onNavigate, push, router, searchPath, directoryQuery, directoryParams?.type],
     );
 
     const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.nativeEvent.isComposing) return;
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             setOpen(true);
-            setActiveIndex((i) => Math.min(i + 1, flatHits.length - 1));
+            setActiveIndex((i) => flatHits.length ? Math.min(i + 1, flatHits.length - 1) : -1);
         } else if (e.key === 'ArrowUp') {
             e.preventDefault();
             setActiveIndex((i) => Math.max(i - 1, -1));
@@ -194,7 +197,10 @@ export function SearchBox({
             const hit = open ? flatHits[activeIndex] : undefined;
             if (hit) goTo(hit);
             else submitSearch(term);
-        } else if (e.key === 'Escape') {
+        } else if (e.key === 'Escape' && showPanel) {
+            e.preventDefault();
+            e.stopPropagation();
+            setActiveIndex(-1);
             setOpen(false);
         }
     };
@@ -203,7 +209,9 @@ export function SearchBox({
     const showPanel = open && (term.trim().length >= 2 || (showRecent && recent.length > 0));
 
     return (
-        <div ref={containerRef} className={cn('relative w-full', className)}>
+        <div ref={containerRef} className={cn('relative w-full', className)} onBlur={(event) => {
+            if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) { setOpen(false); setActiveIndex(-1); }
+        }}>
             <div className="flex min-w-0 items-stretch gap-2">
                 <div className="relative min-w-0 flex-1">
                     <Search
@@ -212,6 +220,8 @@ export function SearchBox({
                     />
                     <input
                         type="search"
+                        ref={inputRef}
+                        maxLength={80}
                         role="combobox"
                         aria-expanded={showPanel}
                         aria-controls={showPanel ? listId : undefined}
@@ -222,7 +232,7 @@ export function SearchBox({
                         value={term}
                         placeholder={placeholder}
                         onChange={(e) => {
-                            setTerm(e.target.value);
+                            setTerm(e.target.value.slice(0, 80));
                             setActiveIndex(-1);
                             setOpen(true);
                         }}
@@ -246,7 +256,11 @@ export function SearchBox({
                                     if (searchPath && initialQuery) {
                                         setOpen(false);
                                         onNavigate?.();
-                                        router.push(directoryHref(searchPath, directoryQuery(), { q: undefined }));
+                                        router.push(searchPath === '/search'
+                                            ? searchResultsHref('', parseSearchScope(directoryParams?.type))
+                                            : directoryHref(searchPath, directoryQuery(), { q: undefined }));
+                                    } else {
+                                        inputRef.current?.focus();
                                     }
                                 }}
                                 aria-label="Clear search"
@@ -268,8 +282,6 @@ export function SearchBox({
 
             {showPanel ? (
                 <div
-                    id={listId}
-                    role="listbox"
                     className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[min(70vh,460px)] overflow-y-auto rounded-panel border border-line bg-white p-2 shadow-pop"
                 >
                     {term.trim().length < 2 && recent.length > 0 ? (
@@ -292,7 +304,7 @@ export function SearchBox({
                                         key={r}
                                         type="button"
                                         onClick={() => {
-                                            setTerm(r);
+                                            setTerm(r); setActiveIndex(-1); inputRef.current?.focus();
                                         }}
                                         className="chip"
                                     >
@@ -322,19 +334,23 @@ export function SearchBox({
                         </div>
                     ) : null}
 
+                    {!awaitingResults && groups.length > 0 && suggestions?.unavailable && <p role="status" className="px-3 py-2 text-xs font-semibold text-amber-900">Some suggestions are unavailable. Run a full search to retry.</p>}
+                    <div id={listId} role="listbox" aria-label="Search suggestions" aria-busy={awaitingResults || undefined}>
                     {groups.map((group, groupIndex) => (
-                        <div key={`${group.type}-${group.label}`} className="mb-1 last:mb-0">
-                            <p className="px-2 py-1 text-[10.5px] font-bold uppercase tracking-wider text-ink-soft">
+                        <div key={`${group.type}-${group.label}`} role="group" aria-label={group.label} className="mb-1 last:mb-0">
+                            <p aria-hidden="true" className="px-2 py-1 text-[10.5px] font-bold uppercase tracking-wider text-ink-soft">
                                 {group.label}
                             </p>
-                            <ul>
+                            <ul role="presentation">
                                 {group.hits.map((hit, hitIndex) => {
                                     const index = groups.slice(0, groupIndex).reduce((sum, previousGroup) => sum + previousGroup.hits.length, 0) + hitIndex;
                                     return (
-                                        <li key={`${hit.type}-${hit.id}`}>
+                                        <li key={`${hit.type}-${hit.id}`} role="presentation">
                                             <button
                                                 type="button"
                                                 role="option"
+                                                tabIndex={-1}
+                                                onMouseDown={(event) => event.preventDefault()}
                                                 id={listId + '-option-' + index}
                                                 aria-selected={index === activeIndex}
                                                 onMouseEnter={() => setActiveIndex(index)}
@@ -365,6 +381,7 @@ export function SearchBox({
                             </ul>
                         </div>
                     ))}
+                    </div>
                 </div>
             ) : null}
         </div>

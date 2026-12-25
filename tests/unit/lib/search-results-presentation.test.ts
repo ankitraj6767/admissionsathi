@@ -17,12 +17,15 @@ describe('search results presentation', () => {
         expect(searchResultsHref('IIT Delhi','college')).toBe('/search?q=IIT+Delhi&type=college');
         expect(searchDirectoryHref('college','IIT Delhi')).toBe('/colleges?q=IIT%20Delhi');
         expect(searchDirectoryHref('predictor','private query')).toBe('/predictors');
+        expect(searchDirectoryHref('city','')).toBe('/colleges/city');
+        expect(searchDirectoryHref('state','')).toBe('/colleges/state');
     });
     it('renders only safe public destinations and compares only individual canonical college slugs', () => {
-        for (const href of ['javascript:alert(1)','//evil.example','/\\evil.example','/api/private','/%61dmin/leads','/colleges/../../admin','/colleges/%5cproblem','/colleges/\nunsafe']) {
+        for (const href of ['javascript:alert(1)','//evil.example','/\\evil.example','/api/private','/%61dmin/leads','/colleges/../../admin','/colleges/%5cproblem','/colleges/\nunsafe','/dashboard/profile','/%2561dmin','/colleges/%252e%252e/admin','/forgot-password','/api%2fprivate','/search%3fnext=admin','/account','/newsletter/confirm?token=private','/newsletter/unsubscribe','/403','/%61ccount','/%6eewsletter/unsubscribe','/%34%30%33','/%256eccount','/public/../newsletter/confirm']) {
             expect(publicSearchResultHref(href)).toBeNull();
         }
         expect(publicSearchResultHref('/courses/b-tech')).toBe('/courses/b-tech');
+        expect(publicSearchResultHref('/courses/b-tech/?q=law#source')).toBe('/courses/b-tech?q=law#source');
         expect(comparisonResultHref(college)).toBe('/compare-colleges?colleges=example-college');
         expect(comparisonResultHref({...college,url:'/colleges/city'})).toBeNull();
         expect(comparisonResultHref({...college,url:'/colleges/abc?other=1'})).toBeNull();
@@ -37,5 +40,12 @@ describe('search results presentation', () => {
     it('retains scoped suggested links and filters unusable or out-of-scope results', () => {
         const groups = [{type:'college' as const,label:'Suggested',hits:[{...college,promoted:true},{...college,url:'//evil.example'},{...college,type:'article' as const,url:'/articles/example'}]}];
         expect(visibleSearchGroups(groups,'college')).toEqual([{type:'college',label:'Suggested',hits:[{...college,promoted:true}]}]);
+    });
+    it('retains real catalogue records over duplicate editorial suggestions irrespective of group ordering', () => {
+        const groups = [
+            {type:'college' as const,label:'Suggested',hits:[{...college,promoted:true,url:college.url + '/'}]},
+            {type:'college' as const,label:'Colleges',hits:[college, {...college,id:'duplicate'}]},
+        ];
+        expect(visibleSearchGroups(groups)).toEqual([{type:'college',label:'Colleges',hits:[college]}]);
     });
 });

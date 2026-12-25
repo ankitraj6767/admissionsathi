@@ -1,8 +1,9 @@
 import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
 import supplemental from '../../data/verified/nirf-2025-placement-evidence-cohort2.json';
+import cohort3 from '../../data/verified/nirf-2025-placement-evidence-cohort3.json';
 
-export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number];
-const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions];
+export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number];
+const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions];
 export type NirfPlacementCohort = NirfPlacementEvidence['cohorts'][number];
 
 type PlacementFields = {

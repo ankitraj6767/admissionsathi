@@ -22,6 +22,8 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/teacher-pharmacy-admission-routes', headerGroup: 'Official admission policies', label: 'Teacher education & pharmacy routes', icon: 'BookOpenCheck', description: 'Official ITEP, B.Ed., B.Pharm. and Pharm.D. pathways', headerParent: '/courses', footerParent: '/counselling' },
     { url: '/design-agriculture-admission-routes', headerGroup: 'Official admission policies', label: 'Design, agriculture & architecture routes', icon: 'BookOpenCheck', description: 'Official UCEED, NATA, ICAR and related programmes', headerParent: '/courses', footerParent: '/counselling' },
     { url: '/telangana-eapcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Telangana EAPCET historical ranks', icon: 'BarChart3', description: 'Official 2025 phase and category last ranks', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/gujarat-acpc-cutoffs', headerGroup: 'Historical rank evidence', label: 'Gujarat ACPC historical ranks', icon: 'BarChart3', description: 'Official 2026 GUJCET first-round last-admitted ranks', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/tnea-vocational-cutoffs', headerGroup: 'Historical rank evidence', label: 'Tamil Nadu TNEA vocational cutoffs', icon: 'BarChart3', description: 'Official 2024 vocational rank and mark archive', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 // The database must recognise inactive/archived rows for every bootstrap

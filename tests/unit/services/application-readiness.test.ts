@@ -42,6 +42,12 @@ describe('saved college evidence scope', () => {
         expect(result).not.toHaveProperty('dataSourceNote');
         expect(result).not.toHaveProperty('admissionOpen');
         expect(result.note).toBe('  Previous note  ');
+        expect(result.calendarChoices.length).toBeGreaterThan(0);
+        const exported = JSON.stringify(result.calendarChoices);
+        expect(exported).not.toContain(String(saved._id));
+        expect(exported).not.toContain(String(saved.entityId));
+        expect(exported).not.toContain('Previous note');
+        expect(result.calendarChoices.every(choice => choice.institution === 'National Law University')).toBe(true);
     });
     it('fails closed for missing, archived, deleted, wrong-ID or malformed current slug records', () => {
         for (const candidate of [
@@ -52,6 +58,7 @@ describe('saved college evidence scope', () => {
             expect(result).toMatchObject({ available: false, label: saved.entityName, note: saved.note });
             expect(result).not.toHaveProperty('notices');
             expect(result).not.toHaveProperty('slug');
+            expect(result).not.toHaveProperty('calendarChoices');
         }
     });
     it('does not match a similar name, unreviewed provenance or spoofed website; unsafe live links suppressed', () => {

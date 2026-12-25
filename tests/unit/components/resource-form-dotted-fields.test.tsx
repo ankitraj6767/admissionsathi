@@ -18,6 +18,7 @@ const actions = vi.hoisted(() => ({
     create: vi.fn(),
     update: vi.fn(),
     remove: vi.fn(),
+    preview: vi.fn(),
 }));
 
 vi.mock('@/actions/admin/crud.actions', () => ({
@@ -25,6 +26,8 @@ vi.mock('@/actions/admin/crud.actions', () => ({
     updateResourceAction: actions.update,
     deleteResourceAction: actions.remove,
 }));
+
+vi.mock('@/actions/admin/publication-preflight.actions', () => ({ previewPublicationAction: actions.preview }));
 
 vi.mock('next/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }),
@@ -173,5 +176,20 @@ describe('ResourceForm — server field errors on dotted fields', () => {
         await user.click(screen.getByRole('button', { name: /save changes/i }));
 
         expect(await screen.findByText('Enter a valid URL')).toBeInTheDocument();
+    });
+});
+
+describe('ResourceForm — publication preview', () => {
+    it('checks flattened unsaved values without calling a mutation', async () => {
+        const user = userEvent.setup();
+        actions.preview.mockResolvedValue({ ok: true, data: { mode: 'unsaved', storedStatus: 'draft', candidateStatus: 'draft', deployment: 'immutable', schemaChecked: true, findings: [] } });
+        renderForm(seeded);
+        const website = screen.getByLabelText(/^website/i);
+        await user.clear(website);
+        await user.type(website, 'https://campus.example.org');
+        await user.click(screen.getByRole('button', { name: /review unsaved form/i }));
+        expect(actions.preview).toHaveBeenCalledWith('colleges', 'college-1', expect.objectContaining({ 'contact.website': 'https://campus.example.org' }));
+        expect(actions.update).not.toHaveBeenCalled();
+        expect(await screen.findByText('Unsaved form snapshot')).toBeInTheDocument();
     });
 });

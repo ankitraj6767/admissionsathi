@@ -73,14 +73,17 @@ export default async function AdminLeadsPage({
                 icon="Users"
                 breadcrumbs={[{ label: 'Leads' }]}
                 actions={
-                    canCreate ? (
+                    <>
+                    <Link href="/admin/follow-ups?family=leads" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Follow-up queue</Link>
+                    {canCreate ? (
                         <Link
                             href="/admin/leads/new"
                             className="inline-flex h-10 items-center gap-2 rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                         >
                             New lead
                         </Link>
-                    ) : undefined
+                    ) : null}
+                    </>
                 }
             />
 

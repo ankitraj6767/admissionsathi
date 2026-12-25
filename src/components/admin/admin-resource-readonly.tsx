@@ -1,3 +1,4 @@
+import { supportsPublicationReview } from '@/lib/admin/publication-preflight';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { formatDate, stripHtml } from '@/lib/utils';
@@ -39,7 +40,7 @@ export function AdminResourceReadonly({ resource, doc, publicUrl }: { resource: 
             </dl>
         </section>)}
         <div className="flex flex-wrap gap-2"><Link href={'/admin/' + resource.key} className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Back to list</Link>
-            {publicUrl ? <Link href={publicUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">View live <Icon name="ExternalLink" className="h-4 w-4" /></Link> : null}
+            {publicUrl ? <Link href={publicUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">{supportsPublicationReview(resource.key) ? 'View public route' : 'View live'} <Icon name="ExternalLink" className="h-4 w-4" /></Link> : null}
         </div>
     </div>;
 }

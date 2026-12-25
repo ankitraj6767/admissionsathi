@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility",
+  "notes": [
+    "sourceId is a local catalogue provenance key, not a government registry identifier.",
+    "Location represents the published functioning campus or institution headquarters; not proposed future campus.",
+    "Government listing is used for identity only; historic metrics in source documents are NOT imported."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "name": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://cuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuap.ac.in/contact/",
+      "aliases": [
+        "CUAP"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Official contact describes active Transit Campus II near Ananthapuramu (Anantapur); not proposed permanent campus."
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "name": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.ctuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.ctuap.ac.in/about-us/",
+      "aliases": [
+        "CTUAP"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies active transit campus at Kondakarakam village, Vizianagaram district."
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "name": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://cuo.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=2",
+      "aliases": [
+        "Central University of Orissa"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer prospectus lists the Sunabeda campus in Koraput district."
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "name": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://cuj.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuj.ac.in/contact-us.php",
+      "aliases": [
+        "CUJ"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Permanent campus listed at Cheri-Manatu, Ranchi district; separate Brambe campus is also listed."
+    },
+    {
+      "sourceId": "issuer-central-university-himachal-pradesh",
+      "name": "Central University of Himachal Pradesh",
+      "city": "Dharamshala",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.cuhimachal.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.cuhimachal.ac.in/index.php/Home/contact",
+      "aliases": [
+        "CUHP"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main administrative contact in Dharamshala; university lists other campuses including Shahpur."
+    },
+    {
+      "sourceId": "issuer-hnb-garhwal-university",
+      "name": "Hemvati Nandan Bahuguna Garhwal University",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://hnbgu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://hnbgu.ac.in/sites/default/files/2023-09/RTI%20Manuals%20under%20Section%204%281%29%28b%29_0_0.pdf#page=12",
+      "aliases": [
+        "HNBGU",
+        "Garhwal University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main campus and headquarters in Srinagar, Garhwal, Uttarakhand; not Srinagar, Jammu and Kashmir."
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "name": "National Institute of Technology Andhra Pradesh",
+      "city": "Tadepalligudem",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "Engineering",
+      "categorySlug": "engineering",
+      "website": "https://nitandhra.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24",
+      "locationSource": "https://nitandhra.ac.in/main/contact.php",
+      "aliases": [
+        "NIT Andhra Pradesh"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Kadakatla, Tadepalligudem, West Godavari district."
+    },
+    {
+      "sourceId": "issuer-nit-uttarakhand",
+      "name": "National Institute of Technology Uttarakhand",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "category": "Engineering",
+      "categorySlug": "engineering",
+      "website": "https://www.nituk.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24",
+      "locationSource": "https://nituk.ac.in/uploads/topics/17779540264695.pdf#page=1",
+      "aliases": [
+        "NIT Uttarakhand"
+      ],
+      "legacyDomains": [],
+      "locationNote": "April 2026 issuer disclosure identifies the operating Srinagar, Garhwal campus; permanent campus at Sumari under construction."
+    },
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "name": "Indian Institute of Technology Tirupati",
+      "city": "Yerpedu",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "Engineering",
+      "categorySlug": "engineering",
+      "website": "https://iittp.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2042312.pdf#page=1",
+      "locationSource": "https://www.iittp.ac.in/hostel/contact.php",
+      "aliases": [
+        "IIT Tirupati"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Yerpedu–Venkatagiri road and Yerpedu Post in Tirupati district."
+    },
+    {
+      "sourceId": "issuer-iiitdm-kurnool",
+      "name": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "Engineering",
+      "categorySlug": "engineering",
+      "website": "https://iiitk.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf",
+      "locationSource": "https://iiitk.ac.in/Contact-Us/page",
+      "aliases": [
+        "IIITDM Kurnool",
+        "Indian Institute of Information Technology Design and Manufacturing, Kurnool"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists the functioning hill campus at Dinnedevarapadu village, Kurnool."
+    },
+    {
+      "sourceId": "issuer-aiims-mangalagiri",
+      "name": "All India Institute of Medical Sciences Mangalagiri",
+      "city": "Mangalagiri",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://www.aiimsmangalagiri.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsmangalagiri.edu.in/service-opd/",
+      "aliases": [
+        "AIIMS Mangalagiri"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer publishes campus address at Mangalagiri, Guntur district."
+    },
+    {
+      "sourceId": "issuer-aiims-deoghar",
+      "name": "All India Institute of Medical Sciences Deoghar",
+      "city": "Devipur",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://www.aiimsdeoghar.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsdeoghar.edu.in/home/contact",
+      "aliases": [
+        "AIIMS Deoghar"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer contact lists Devipur campus in Deoghar district."
+    },
+    {
+      "sourceId": "issuer-aiims-bilaspur",
+      "name": "All India Institute of Medical Sciences Bilaspur",
+      "city": "Bilaspur",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://www.aiimsbilaspur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-11/Notice.pdf#page=1",
+      "aliases": [
+        "AIIMS Bilaspur"
+      ],
+      "legacyDomains": [],
+      "locationNote": "November 2026 institute notice identifies Kothipura, Bilaspur, Himachal Pradesh."
+    },
+    {
+      "sourceId": "issuer-aiims-guwahati",
+      "name": "All India Institute of Medical Sciences Guwahati",
+      "city": "Changsari",
+      "state": "Assam",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsguwahati.ac.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://aiimsguwahati.ac.in/page/about",
+      "aliases": [
+        "AIIMS Guwahati"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies main campus at Changsari, Kamrup (Rural), rather than central Guwahati."
+    },
+    {
+      "sourceId": "issuer-cit-kokrajhar",
+      "name": "Central Institute of Technology Kokrajhar",
+      "city": "Kokrajhar",
+      "state": "Assam",
+      "ownership": "Government",
+      "category": "Engineering",
+      "categorySlug": "engineering",
+      "website": "https://www.cit.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cit.ac.in/index.php/institute-contact",
+      "aliases": [
+        "CIT Kokrajhar",
+        "CITK"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer contact locates campus at Rangalikhata/Balagaon in Kokrajhar district."
+    },
+    {
+      "sourceId": "issuer-nerist",
+      "name": "North Eastern Regional Institute of Science and Technology",
+      "city": "Nirjuli",
+      "state": "Arunachal Pradesh",
+      "ownership": "Government",
+      "category": "Engineering",
+      "categorySlug": "engineering",
+      "website": "https://nerist.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://nerist.ac.in/about-us/",
+      "aliases": [
+        "NERIST"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies campus in Nirjuli, Itanagar area."
+    },
+    {
+      "sourceId": "issuer-pandit-ravishankar-shukla-university",
+      "name": "Pandit Ravishankar Shukla University",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.prsu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3",
+      "locationSource": "https://www.prsu.ac.in/frontend/web/theme/files/CGUNGN10085_4.7.2025_SSR_After_DVV.pdf#page=12",
+      "aliases": [
+        "Pt. Ravishankar Shukla University",
+        "PRSU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "State university self-study report identifies Amanaka, G.E. Road, Raipur."
+    },
+    {
+      "sourceId": "issuer-shaheed-mahendra-karma-vishwavidyalaya",
+      "name": "Shaheed Mahendra Karma Vishwavidyalaya, Bastar",
+      "city": "Jagdalpur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.smkvbastar.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3",
+      "locationSource": "https://www.smkvbastar.ac.in/en/page/official-map.aspx",
+      "aliases": [
+        "Bastar Vishwavidyalaya",
+        "Bastar University",
+        "Shaheed Mahendra Karma University"
+      ],
+      "legacyDomains": [
+        "bvvjdp.ac.in"
+      ],
+      "locationNote": "Issuer identifies Dharampura-2, Jagdalpur, Bastar district; district government still lists legacy domain."
+    },
+    {
+      "sourceId": "issuer-rama-devi-womens-university",
+      "name": "Rama Devi Women's University",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://rdwu.ac.in/",
+      "governmentSource": "https://dhe.odisha.gov.in/en/universities/list-of-univerisities-in-odisha",
+      "locationSource": "https://rdwu.ac.in/AboutusLocation.aspx",
+      "aliases": [
+        "Rama Devi Women's University, Bhubaneswar",
+        "RDWU"
+      ],
+      "legacyDomains": [
+        "rdwuniversity.nic.in"
+      ],
+      "locationNote": "Issuer identifies Vidya Vihar, Bhoinagar, Bhubaneswar; state list cites older domain."
+    }
+  ]
+}

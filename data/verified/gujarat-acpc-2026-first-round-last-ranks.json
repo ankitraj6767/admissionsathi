@@ -1,0 +1,711 @@
+{
+  "issuer": "Admission Committee for Professional Courses, Gujarat",
+  "year": "2026–27",
+  "round": "First Round",
+  "reviewedOn": "2026-12-26",
+  "metric": "Last Admitted Rank",
+  "source": "https://cdnbbsr.s3waas.gov.in/s35938b4d054136e5d59ada6ec9c295d7a/uploads/2026/06/20260625116807113.pdf",
+  "index": "https://gujacpc.admissions.nic.in/eservices-be_b-tech/page/2/",
+  "quotaReference": "https://gujacpc.admissions.nic.in/home-8/be-b-tech/",
+  "scope": "GUJCET (Home State) ACPC route",
+  "institutions": [
+    {
+      "key": "DAU",
+      "sourceName": "Dhirubhai Ambani University, Gandhinagar",
+      "name": "Dhirubhai Ambani University",
+      "city": "Gandhinagar",
+      "programSource": "https://admissions.dau.ac.in/",
+      "catalogNirfId": null
+    },
+    {
+      "key": "NIRMA",
+      "sourceName": "INSTITUTE OF TECHNOLOGY, NIRMA UNIVERSITY OF SCIENCE & TECHNOLOGY, AHMEDABAD",
+      "name": "Institute of Technology, Nirma University",
+      "city": "Ahmedabad",
+      "programSource": "https://technology.nirmauni.ac.in/admission-aid/under-graduate/b-tech/",
+      "catalogNirfId": null
+    },
+    {
+      "key": "DDUGIA",
+      "sourceName": "FACULTY OF TECHNOLOGY AND ENGINEERING(GIA), DHARMSINH DESAI UNIVERSITY, (DDU), NADIAD",
+      "name": "Dharmsinh Desai University, Faculty of Technology and Engineering (GIA)",
+      "city": "Nadiad",
+      "programSource": "https://fot.ddu.ac.in/contact",
+      "catalogNirfId": null
+    },
+    {
+      "key": "DDUSFI",
+      "sourceName": "FACULTY OF TECHNOLOGY(SFI), DHARMSINH DESAI UNIVERSITY, NADIAD",
+      "name": "Dharmsinh Desai University, Faculty of Technology (SFI)",
+      "city": "Nadiad",
+      "programSource": "https://fot.ddu.ac.in/contact",
+      "catalogNirfId": null
+    },
+    {
+      "key": "LDCE",
+      "sourceName": "L.D.COLLEGE OF ENGINEERING, AHMEDABAD",
+      "name": "L.D. College of Engineering",
+      "city": "Ahmedabad",
+      "programSource": "https://www.ldce.ac.in/departments",
+      "catalogNirfId": null
+    },
+    {
+      "key": "CEPT",
+      "sourceName": "FACULTY OF TECHNOLOGY, CEPT UNIVERSITY, AHMEDABAD",
+      "name": "CEPT University, Faculty of Technology",
+      "city": "Ahmedabad",
+      "programSource": "https://cept.ac.in/programs/bachelors-in-civil-engineering/admissions",
+      "catalogNirfId": "IR-A-U-0127"
+    }
+  ],
+  "records": [
+    {
+      "instituteKey": "DAU",
+      "courseName": "HONS. IN ICT WITH MINOR IN COMPUTATIONAL SCIENCE (CS) - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "22.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "MATHEMATICS AND COMPUTING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "23.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "INFORMATION & COMMUNICATION TECHNOLOGY - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "26.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "COMPUTER SCIENCE & ARTIFICIAL INTELLIGENCE",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "49.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI DESIGN AND TECHNOLOGY) - TFW",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "56.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "COMPUTER SCIENCE & ARTIFICIAL INTELLIGENCE",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "65.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "COMPUTER SCIENCE & ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "87.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING - TFW",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "91.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "HONS. IN ICT WITH MINOR IN COMPUTATIONAL SCIENCE (CS)",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "99.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "INFORMATION & COMMUNICATION TECHNOLOGY",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "102.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "HONS. IN ICT WITH MINOR IN COMPUTATIONAL SCIENCE (CS)",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "104.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "MATHEMATICS AND COMPUTING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "110.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "COMPUTER SCIENCE & ARTIFICIAL INTELLIGENCE",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "111.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "COMPUTER ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "145.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "MATHEMATICS AND COMPUTING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "152.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "INFORMATION & COMMUNICATION TECHNOLOGY",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "153.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "156.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "HONS. IN ICT WITH MINOR IN COMPUTATIONAL SCIENCE (CS)",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "165.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "189.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS COMMUNICATION ENGINEERING & ARTIFICIAL INTELLIGENCE",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "193.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI DESIGN AND TECHNOLOGY)",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "197.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI DESIGN AND TECHNOLOGY)",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "208.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS COMMUNICATION ENGINEERING & ARTIFICIAL INTELLIGENCE",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "227.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "COMPUTER SCIENCE & ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "230.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "COMPUTER ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "246.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "248.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "COMPUTER SCIENCE & ENGINEERING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "268.00",
+      "page": 1
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "CHEMICAL ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "271.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "274.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DDUSFI",
+      "courseName": "COMPUTER ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "319.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "MATHEMATICS AND COMPUTING",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "327.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "INFORMATION & COMMUNICATION TECHNOLOGY",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "340.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "381.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "390.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING - TFW",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "404.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "433.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "435.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "440.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI Design and Semiconductor Technology)",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "482.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "MECHANICAL ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "483.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS COMMUNICATION ENGINEERING & ARTIFICIAL INTELLIGENCE",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "515.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "557.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "COMPUTER SCIENCE & ENGINEERING",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "562.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI DESIGN AND TECHNOLOGY)",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "576.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI Design and Semiconductor Technology)",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "579.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "COMPUTER SCIENCE & ARTIFICIAL INTELLIGENCE",
+      "category": "SC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "600.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS & INSTRUMENTATION ENGINEERING - TFW",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "614.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRICAL ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "623.00",
+      "page": 2
+    },
+    {
+      "instituteKey": "DDUSFI",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "630.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "INFORMATION & COMMUNICATION TECHNOLOGY",
+      "category": "SC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "642.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "648.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "657.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DDUSFI",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "681.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "739.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "761.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DDUSFI",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "771.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "ARTIFICIAL INTELLIGENCE(AI) AND MACHINE LEARNING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "800.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "INFORMATION TECHNOLOGY - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "843.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "865.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DAU",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI DESIGN AND TECHNOLOGY)",
+      "category": "SC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "870.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "CIVIL ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "876.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DDUGIA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "category": "EWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "931.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "958.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "MECHANICAL ENGINEERING - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "974.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "DDUSFI",
+      "courseName": "INFORMATION TECHNOLOGY - TFWS",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "1019.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "ELECTRONICS & COMMUNICATION ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "1035.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS ENGINEERING (VLSI Design and Semiconductor Technology)",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "1042.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "LDCE",
+      "courseName": "COMPUTER ENGINEERING",
+      "category": "SEBC",
+      "board": "GUJCET",
+      "instituteType": "Govt / GIA",
+      "lastRankRaw": "1086.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "NIRMA",
+      "courseName": "ELECTRONICS & INSTRUMENTATION ENGINEERING",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "1087.00",
+      "page": 3
+    },
+    {
+      "instituteKey": "CEPT",
+      "courseName": "BACHELOR OF TECHNOLOGY (HONS) IN CIVIL ENGINEERING (BCE) - TFW",
+      "category": "TFWS",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "2511.00",
+      "page": 7
+    },
+    {
+      "instituteKey": "CEPT",
+      "courseName": "BACHELOR OF TECHNOLOGY (HONS) IN CIVIL ENGINEERING (BCE)",
+      "category": "GEN",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "5870.00",
+      "page": 14
+    },
+    {
+      "instituteKey": "CEPT",
+      "courseName": "BACHELOR OF TECHNOLOGY (HONS) IN CIVIL ENGINEERING (BCE)",
+      "category": "ST",
+      "board": "GUJCET",
+      "instituteType": "SFI",
+      "lastRankRaw": "41259.00",
+      "page": 76
+    }
+  ]
+}

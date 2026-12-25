@@ -21,6 +21,7 @@ import { formatCompactINR } from '@/lib/utils';
 import { markReadFailure, UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 import { SEARCH_EXAMPLES, searchAnalyticsTopic } from '@/lib/search-privacy';
+import { visibleSearchGroups } from '@/lib/search-results-presentation';
 import { boundedSearchTerms, rankCatalogCandidates } from '@/lib/catalog-search';
 import type { SearchEntityType } from '@/config/constants';
 
@@ -308,16 +309,11 @@ async function loadGlobalSearch(
         });
     }
 
-    const scopedPromotions = promoted.filter((hit) => want(hit.type) && hit.url.startsWith('/') && !hit.url.startsWith('//') && !hit.url.includes('\\') && !/\s/.test(hit.url));
-    const seenPromotions = new Set<string>();
-    const uniquePromotions = scopedPromotions.filter((hit) => {
-        if (seenPromotions.has(hit.url)) return false;
-        seenPromotions.add(hit.url);
-        return true;
-    });
-    for (const group of groups) group.hits = group.hits.filter((hit) => !seenPromotions.has(hit.url));
-    const visible = groups.filter((group) => group.hits.length);
-    if (uniquePromotions.length) visible.unshift({ type: uniquePromotions[0]!.type, label: 'Suggested', hits: uniquePromotions });
+    const scopedPromotions = promoted.filter((hit) => want(hit.type));
+    const visible = visibleSearchGroups([
+        ...(scopedPromotions.length ? [{ type: scopedPromotions[0].type, label: 'Suggested', hits: scopedPromotions }] : []),
+        ...groups,
+    ]);
 
     const total = visible.reduce((sum, g) => sum + g.hits.length, 0);
 

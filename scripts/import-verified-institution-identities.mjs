@@ -8,6 +8,8 @@ import { backupCollegeSnapshot } from './import-verified-colleges.mjs';
 
 const read = file => JSON.parse(readFileSync(new URL('../data/verified/'+file,import.meta.url),'utf8').replace(/^\uFEFF/,''));
 const reviewed = read('official-institution-identities-1.json');
+const reviewed2 = read('official-institution-identities-2.json');
+const reviewedRows = [...reviewed.institutions, ...reviewed2.institutions];
 const ranked = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json','nirf-2025-cohort-5.json'].flatMap(file=>read(file).institutions);
 const txt = max => z.string().trim().min(1).max(max);
 const https = z.string().url().refine(raw=>{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;});
@@ -20,8 +22,15 @@ const stateMeta={
   Mizoram:{code:'MZ',region:'North-East',isUnionTerritory:false},
   Meghalaya:{code:'ML',region:'North-East',isUnionTerritory:false},
   Goa:{code:'GA',region:'West',isUnionTerritory:false},
+  'Andhra Pradesh':{code:'AP',region:'South',isUnionTerritory:false},
+  Odisha:{code:'OD',region:'East',isUnionTerritory:false},
+  Chhattisgarh:{code:'CG',region:'Central',isUnionTerritory:false},
+  Jharkhand:{code:'JH',region:'East',isUnionTerritory:false},
+  Uttarakhand:{code:'UK',region:'North',isUnionTerritory:false},
+  'Himachal Pradesh':{code:'HP',region:'North',isUnionTerritory:false},
+  Assam:{code:'AS',region:'North-East',isUnionTerritory:false},
 };
-const exactGovernmentHosts=new Set(['www.education.gov.in','www.mohfw.gov.in','www.goa.gov.in']);
+const exactGovernmentHosts=new Set(['www.education.gov.in','www.mohfw.gov.in','www.goa.gov.in','pmssy.mohfw.gov.in','www.ugc.gov.in','dhe.odisha.gov.in']);
 const host=raw=>{try {return new URL(raw).hostname.toLowerCase().replace(/^www\./,'');}catch{return '';}};
 const domainMatch=(value,domain)=>Boolean(value&&domain&&(value===domain||value.endsWith('.'+domain)));
 const normal=value=>String(value??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -43,7 +52,7 @@ const rowSchema=z.object({
 const schema=z.object({
   schemaVersion:z.literal(1),retrievedOn:z.literal('2026-12-26'),
   scope:z.literal('Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility'),
-  notes:z.array(txt(400)),institutions:z.array(rowSchema).min(1).max(17),
+  notes:z.array(txt(400)),institutions:z.array(rowSchema).min(1).max(19),
 }).strict();
 
 export function validateInstitutionIdentityCohort(input) {
@@ -52,7 +61,7 @@ export function validateInstitutionIdentityCohort(input) {
     throw new Error('Future evidence date');
   const ids=new Set(),registeredNames=new Set(),registeredDomains=new Set();
   for(const row of data.institutions) {
-    const expected=rowSchema.safeParse(reviewed.institutions.find(r=>r.sourceId===row.sourceId));
+    const expected=rowSchema.safeParse(reviewedRows.find(r=>r.sourceId===row.sourceId));
     if(!expected.success||JSON.stringify(expected.data)!==JSON.stringify(row))throw new Error('Unreviewed exact institution identity: '+row.sourceId);
     if(ids.has(row.sourceId))throw new Error('Duplicate source identity');ids.add(row.sourceId);
     if(!exactGovernmentHosts.has(new URL(row.governmentSource).hostname)||!domainMatch(host(row.locationSource),host(row.website)))throw new Error('Unexpected issuer domain');
@@ -62,6 +71,7 @@ export function validateInstitutionIdentityCohort(input) {
     for(const d of matchDomains){if(!d||[...registeredDomains].some(x=>domainMatch(d,x)||domainMatch(x,d)))throw new Error('Duplicate domain');registeredDomains.add(d);}
     if(ranked.some(r=>matchNames.has(normal(r.name))||matchDomains.some(d=>domainMatch(host(r.website),d)||domainMatch(d,host(r.website)))))
       throw new Error('Ranked catalogue identity conflict: '+row.name);
+    if(reviewedRows.some(r=>r.sourceId!==row.sourceId&&([...names(r)].some(n=>matchNames.has(n))||domains(r).some(x=>matchDomains.some(d=>domainMatch(x,d)||domainMatch(d,x))))))throw new Error('Reviewed cohort conflict: '+row.name);
     const category=row.category==='University'?null:row.category.toLowerCase();
     if(row.categorySlug!==category)throw new Error('Invalid category mapping');
   }

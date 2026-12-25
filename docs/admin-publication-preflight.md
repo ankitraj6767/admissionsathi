@@ -1,0 +1,4 @@
+# Publication preflight
+The exact saved college, course, exam, article, news or static page record now has a read-only quality review. Authorized editors can request a separate form snapshot preview (existing form schema; not saved). Read-only staff see only the stored review. Missing provenance and SEO recommendations are advisory. The report does not validate uniqueness, linked records, evidence accuracy or the deployed snapshot.
+
+Public catalogue and static editorial HTML are immutable until a fresh production build under the existing ISR write-budget policy. Changing live database status, including withdrawing a page, is not instant removal from deployed static HTML. Run the existing authorized release procedure and verify the deployed public URL after a successful build; news can use live/cached functions but static references may still require rebuilding. This feature never triggers releases or edits records.

@@ -117,9 +117,22 @@ describe('fixed-key public search snapshots', () => {
         ]);
         const result = await globalSearch('delhi tech', {types:['college']});
         expect(result.total).toBe(1);
-        expect(result.groups[0]?.label).toBe('Suggested');
+        expect(result.groups[0]?.label).toBe('Colleges');
+        expect(result.groups[0]?.hits[0]?.label).toBe(delhi.name);
+        expect(result.groups[0]?.hits[0]?.promoted).toBeUndefined();
         expect(result.groups[0]?.hits[0]?.url).toBe('/colleges/iit-delhi');
         expect(mocks.nativeSynonyms).not.toHaveBeenCalled();
+    });
+
+    it('withholds unsafe private promotion destinations while retaining distinct public editor suggestions', async () => {
+        mocks.synonymSnapshot.mockResolvedValue([
+            {_id:'r1',term:'iit delhi',synonyms:[],promotedEntityType:'college',promotedLabel:'Hidden route',promotedUrl:'/dashboard/profile'},
+            {_id:'r2',term:'iit delhi',synonyms:[],promotedEntityType:'college',promotedLabel:'Useful guide',promotedUrl:'/institution-verification'},
+        ]);
+        const result = await globalSearch('IIT Delhi',{types:['college']});
+        expect(result.groups[0]?.hits.map(hit=>hit.url)).toEqual(['/institution-verification']);
+        expect(result.groups[1]?.hits.map(hit=>hit.url)).toEqual(['/colleges/iit-delhi']);
+        expect(result.total).toBe(2);
     });
 
     it('reports an outage rather than caching a falsely empty catalogue and retries the next request', async () => {
