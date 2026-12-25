@@ -13,9 +13,9 @@ const schedules = {
         source: null,
         sourceLabel: null,
         title: 'BITSAT 2027 schedule',
-        registration: 'December 2026 (tentative)',
+        registration: 'By 28 December 2026 (tentative)',
         exam: null,
-        notice: 'BITS Pilani tentatively expects applications to open in December 2026. An exact opening date, application deadline, session dates and application fees have not been announced for this cycle. The 2026 timetable is for the previous cycle.',
+        notice: 'BITS Pilani indicates that the application form may be available by 28 December 2026 (tentative). This is not a confirmed application opening or deadline; session dates and fees have not been verified. The 2026 timetable is for the previous cycle.',
     },
 } as const;
 

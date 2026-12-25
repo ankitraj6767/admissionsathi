@@ -41,12 +41,12 @@ export const siteConfig = {
     themeColor: '#073174',
     twitter: '@admissionsathi',
     defaults: {
-        supportPhone: '+91 91555 55555',
+        supportPhone: '',
         supportEmail: 'info@admissionsathi.org',
-        utilityMessage: "India's Most Trusted Admission & Career Guidance Platform",
-        androidUrl: 'https://play.google.com',
-        iosUrl: 'https://www.apple.com/app-store/',
-        whatsappCommunityUrl: 'https://chat.whatsapp.com/',
+        utilityMessage: 'Explore colleges, courses and admission guidance',
+        androidUrl: '',
+        iosUrl: '',
+        whatsappCommunityUrl: '',
     },
     pagination: {
         listing: 12,

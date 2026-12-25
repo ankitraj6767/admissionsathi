@@ -50,7 +50,7 @@ function Ailet2027TestCityNotice({ href }: { href: string }) {
     );
 }
 
-export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
+export function Law2027Schedule({ schedule, showDates = true }: { schedule: Schedule; showDates?: boolean }) {
     const dates = [
         { event: 'Application deadline (extended)', time: schedule.registrationCloses },
         { event: 'Admit-card downloads open', time: schedule.admitCardOpens },
@@ -58,17 +58,17 @@ export function Law2027Schedule({ schedule }: { schedule: Schedule }) {
         { event: 'Exam (standard sitting)', time: schedule.exam },
     ];
     return (
-        <SectionCard title="Official schedule" icon="CalendarDays">
-            <dl className="divide-y divide-line text-sm">
+        <SectionCard title={showDates ? "Official schedule" : "Official law examination notices"} icon="CalendarDays">
+            {showDates ? <dl className="divide-y divide-line text-sm">
                 {dates.map(({ event, time }) => (
                     <div key={event} className="grid gap-1 py-2 sm:grid-cols-2">
                         <dt className="font-semibold text-ink">{event}</dt>
                         <dd className="text-ink-soft"><time dateTime={time.iso}>{time.label}</time></dd>
                     </div>
                 ))}
-            </dl>
+            </dl> : null}
             <p className="mt-2 text-sm text-ink-soft">Registered candidates can download their admit card from their account on the official portal. Check your admit card and the latest official notices for your reporting time.</p>
-            {schedule.testCityNotice ? <Ailet2027TestCityNotice href={schedule.testCityNotice} /> : null}
+            {schedule.testCityNotice ? <Ailet2027TestCityNotice href={schedule.testCityNotice} /> : <p className="mt-2 text-sm text-ink-soft"><strong>CLAT 2027 UG counselling:</strong> The Consortium&apos;s 21 December 2026 notice placed registration on hold. Follow its revised official timetable. <a className="link-more" href="https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_7e6d86f51b3e43038fff19d6207dc46e_53529.pdf#page=1">Official counselling notice (PDF)</a></p>}
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
                 <li><a className="link-more" href={schedule.portal}>Official exam portal</a></li>
                 <li><a className="link-more" href={schedule.registrationNotice}>Application extension notice</a></li>

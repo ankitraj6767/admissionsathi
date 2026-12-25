@@ -181,7 +181,7 @@ export default async function AdminDashboardPage() {
                         title="Catalogue trust"
                         icon="ShieldCheck"
                         description="Indicators from published college records. Flags may overlap."
-                        actions={<Link href="/admin/colleges" className="link-more shrink-0">Review catalogue →</Link>}
+                        actions={<Link href="/admin/catalogue-quality" className="link-more shrink-0">Review quality →</Link>}
                     >
                         {coverage === null ? <ReadUnavailable /> : (
                             <>

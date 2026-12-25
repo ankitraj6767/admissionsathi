@@ -126,12 +126,12 @@ export default async function ExamsByCategoryPage({
 
                                             <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                                                 <div>
-                                                    <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 late registration deadline' : iniSchedule ? 'Official schedule' : engineeringSchedule ? 'Registration opens' : gateSchedule ? 'Registration' : 'Registration ends'}</dt>
-                                                    <dd className="font-semibold text-ink">{jeeSchedule ? <time dateTime={jeeSchedule.lateCloses.iso}>{jeeSchedule.lateCloses.label}</time> : iniSchedule ? <a href={iniSchedule.keyDates} className="underline">See AIIMS Key Dates</a> : (nimcetDemo || pendingSchedule) ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : xatSchedule ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineeringSchedule ? engineeringSchedule.registration : formatDate(exam.registrationEnd)}</dd>
+                                                    <dt className="text-ink-soft">{jeeSchedule ? 'Session 2 regular registration deadline' : iniSchedule ? 'Official schedule' : engineeringSchedule ? 'Registration opens' : gateSchedule ? 'Registration' : 'Registration ends'}</dt>
+                                                    <dd className="font-semibold text-ink">{jeeSchedule ? <time dateTime={jeeSchedule.session2.regularCloses.iso}>{jeeSchedule.session2.regularCloses.label}</time> : iniSchedule ? <a href={iniSchedule.keyDates} className="underline">See AIIMS Key Dates</a> : (nimcetDemo || pendingSchedule) ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? 'Registration closed' : lawSchedule ? <time dateTime={lawSchedule.registrationCloses.iso}>{lawSchedule.registrationCloses.label}</time> : xatSchedule ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineeringSchedule ? engineeringSchedule.registration : formatDate(exam.registrationEnd)}</dd>
                                                 </div>
                                                 <div>
-                                                    <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 exam dates' : iniSchedule ? 'January 2027 session exam' : gateSchedule ? 'Exam dates' : 'Exam date'}</dt>
-                                                    <dd className="font-semibold text-ink">{jeeSchedule ? jeeSchedule.examDates : iniSchedule ? <time dateTime={iniSchedule.exam.iso}>{iniSchedule.exam.label}</time> : (nimcetDemo || pendingSchedule) ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : xatSchedule ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineeringSchedule ? <Engineering2027ExamDate schedule={engineeringSchedule} /> : formatDate(exam.examDateFrom)}</dd>
+                                                    <dt className="text-ink-soft">{jeeSchedule ? 'Session 1 and 2 exam dates' : iniSchedule ? 'January 2027 session exam' : gateSchedule ? 'Exam dates (tentative)' : 'Exam date'}</dt>
+                                                    <dd className="font-semibold text-ink">{jeeSchedule ? <>{jeeSchedule.examDates}; {jeeSchedule.session2.examDates}</> : iniSchedule ? <time dateTime={iniSchedule.exam.iso}>{iniSchedule.exam.label}</time> : (nimcetDemo || pendingSchedule) ? unverifiedDateStatus : catSchedule ? cat2027.status : gateSchedule ? <Gate2027ExamDates /> : lawSchedule ? <time dateTime={lawSchedule.exam.iso}>{lawSchedule.exam.label}</time> : xatSchedule ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineeringSchedule ? <Engineering2027ExamDate schedule={engineeringSchedule} /> : formatDate(exam.examDateFrom)}</dd>
                                                 </div>
                                                 {iniSchedule ? (
                                                     <div>
@@ -141,8 +141,8 @@ export default async function ExamsByCategoryPage({
                                                 ) : null}
                                                 {jeeSchedule ? (
                                                     <div>
-                                                        <dt className="text-ink-soft">Session 1 correction deadline (registered candidates)</dt>
-                                                        <dd className="font-semibold text-ink"><time dateTime={jeeSchedule.correctionCloses.iso}>{jeeSchedule.correctionCloses.label}</time></dd>
+                                                        <dt className="text-ink-soft">Session 2 correction deadline (registered candidates)</dt>
+                                                        <dd className="font-semibold text-ink"><time dateTime={jeeSchedule.session2.correctionCloses.iso}>{jeeSchedule.session2.correctionCloses.label}</time></dd>
                                                     </div>
                                                 ) : null}
                                             </dl>

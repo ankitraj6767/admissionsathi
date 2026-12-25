@@ -254,7 +254,7 @@ export default async function HomePage() {
                                     title={readString(settings, 'whatsapp.title', whatsappSection.heading ?? '')}
                                     description={readString(settings, 'whatsapp.description', whatsappSection.description ?? '')}
                                     ctaLabel={whatsappSection.ctaLabel ?? 'Join Now'}
-                                    groupUrl={readString(settings, 'whatsapp.groupUrl', '#')}
+                                    groupUrl={readString(settings, 'whatsapp.groupUrl', '')}
                                     qrImageUrl={readString(settings, 'whatsapp.qrImageUrl', '')}
                                     campaign={readString(settings, 'whatsapp.campaign', 'homepage_community')}
                                     showQr={whatsappSection.config.showQr}
@@ -409,7 +409,6 @@ export default async function HomePage() {
                         config={appSection.config}
                         androidUrl={readString(settings, 'app.androidUrl', '')}
                         iosUrl={readString(settings, 'app.iosUrl', '')}
-                        qrImageUrl={readString(settings, 'whatsapp.qrImageUrl', '')}
                     />
                 ) : null}
 

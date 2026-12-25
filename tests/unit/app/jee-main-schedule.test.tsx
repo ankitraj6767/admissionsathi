@@ -61,8 +61,26 @@ describe('verified JEE Main 2027 Session 1 schedule', () => {
             const overview = renderToStaticMarkup(await getOverview(slug));
             const schedule = renderToStaticMarkup(await getSchedule(slug));
             expect(overview).toContain('href="https://example.org"');
-            expect(schedule).toContain('Unverified sample correction');
+            expect(schedule).toContain('Schedule not published yet');
             expect(schedule).not.toContain('2026-11-29T23:50:00+05:30');
         },
     );
+});
+
+
+describe('live issuer schedule precedence',()=>{
+    it.each([getOverview,getSchedule])('renders live Session 2 dates and no duplicate static fallback',async(load)=>{
+        const detail=result('jee-main',2027);
+        const sourced={_id:'official',examShortName:'JEE Main',examYear:2027,event:'Session 2 application window',sessionLabel:'Session 2',
+            startDate:new Date('2027-01-04T18:30:00Z'),endDate:new Date('2027-02-03T18:20:00Z'),isKeyDate:true,isTentative:true,
+            description:'Issuer: https://www.nta.gov.in/uploads/official.pdf; reviewed 2026-12-26. Start date only; no time stated. End time in IST.'};
+        vi.mocked(getExamDetail).mockResolvedValue({...detail,dates:[...detail.dates,sourced]} as unknown as Awaited<ReturnType<typeof getExamDetail>>);
+        const html=renderToStaticMarkup(await load('jee-main'));
+        expect(html).toContain('Session 2 application window');
+        expect(html).toMatch(/11:50\s*pm IST/i);
+        expect(html).toContain('Tentative');
+        expect(html).toContain('https://www.nta.gov.in/uploads/official.pdf');
+        expect(html).not.toContain('JEE Main 2027: Session 1 and Session 2');
+        expect(html).not.toContain('Unverified sample correction');
+    });
 });

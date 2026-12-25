@@ -43,12 +43,12 @@ export function HeaderNavigation({
         : null;
 
     return (
-        <div className="header-shell flex h-16 items-center justify-between gap-3">
-            <BrandLogo branding={branding} />
+        <div className="header-shell flex min-h-16 min-w-0 items-center py-2 xl:py-0 justify-between gap-2 sm:gap-3">
+            <BrandLogo branding={branding} compact />
 
             <DesktopNav items={visibleItems} />
 
-            <div className="flex shrink-0 items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <HeaderSearch />
 
                 <UserMenu actor={actor} isLoading={status === 'loading'} />

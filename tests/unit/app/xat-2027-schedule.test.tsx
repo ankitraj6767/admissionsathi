@@ -49,8 +49,8 @@ describe('verified XAT 2027 schedule', () => {
         mockDetail('xat', 2027);
         const html = renderToStaticMarkup(await load('xat'));
         for (const value of [
-            'dateTime="2026-07-15"', 'dateTime="2026-12-06"', 'dateTime="2026-12-20"',
-            '20 Dec 2026 (tentative)', 'dateTime="2027-01-03T14:00:00+05:30"', '2–5 PM IST',
+            'dateTime="2026-07-15"', 'dateTime="2026-12-11"',
+            '11 Dec 2026 (extended)', 'dateTime="2027-01-03T14:00:00+05:30"', '2–5 PM IST',
             'without a cutoff time', 'href="https://xatonline.in/"',
             'href="https://xatonline.in/assets/pdf/xat-bulletin-2027.pdf"',
         ]) expect(html).toContain(value);
@@ -73,7 +73,7 @@ describe('verified XAT 2027 schedule', () => {
     it.each([['xat', 2028], ['other', 2027]] as const)('preserves unrelated dates for %s %s', async (slug, year) => {
         mockDetail(slug, year);
         expect(renderToStaticMarkup(await overview(slug))).toContain('https://example.org');
-        expect(renderToStaticMarkup(await dates(slug))).toContain('Unverified demonstration exam date');
+        expect(renderToStaticMarkup(await dates(slug))).toContain('Schedule not published yet');
     });
 
     it.each([directory, managementCategory])('keeps XAT dates separate from unverified MAT dates and unrelated fallbacks', async (load) => {
@@ -82,7 +82,7 @@ describe('verified XAT 2027 schedule', () => {
         const html = renderToStaticMarkup(await load());
         const cards = [...html.matchAll(/<article[^>]*>(.*?)<\/article>/g)].map((match) => match[1]);
         expect(cards).toHaveLength(4);
-        expect(cards[0]).toContain('dateTime="2026-12-06"');
+        expect(cards[0]).toContain('dateTime="2026-12-11"');
         expect(cards[0]).toContain('dateTime="2027-01-03T14:00:00+05:30"');
         expect(cards[0]).not.toMatch(/25 Apr 2026|13 Jun 2026/);
         // AIMA's published schedule is for December 2026, not the 2027 cycle.

@@ -20,14 +20,15 @@ import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } f
 import { EXAM_SECTION_SEGMENTS } from '@/config/exam-sections';
 import {
     CtaBanner,
-    DataNotice,
     KeyValueGrid,
     RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
-import { Badge, EmptyState } from '@/components/ui/primitives';
+import { EmptyState } from '@/components/ui/primitives';
 import { getExamDetail } from '@/services/exam.service';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
+import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
+import { formatCurrency } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -74,11 +75,14 @@ export default async function ExamSectionPage({
     const { slug, section } = await params;
     if (!VALID.includes(section)) notFound();
 
-    const view = section === 'dates' || section === 'papers' ? section : 'core';
+    const view = section === 'papers' ? 'papers' : ['dates', 'application', 'admit-card', 'result'].includes(section) ? 'dates' : 'core';
     const detail = await getExamDetail(slug, view);
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;
+    const calendar = selectExamCalendar(dates, exam.examYear);
+    const hasSourcedDates = calendar.some(examDateSource);
+    const sectionDates = section === 'dates' ? calendar : section === 'application' ? calendar.filter(d => /registration|application|correction/i.test(d.event)) : section === 'admit-card' ? calendar.filter(d => /admit.card|city/i.test(d.event)) : section === 'result' ? calendar.filter(d => /result/i.test(d.event)) : [];
     const nimcetDemoSection = section !== 'papers' && isNimcet2027Demo(exam);
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const catScheduleSection = catSchedule && ['dates', 'application', 'admit-card', 'result'].includes(section);
@@ -134,11 +138,11 @@ export default async function ExamSectionPage({
 
             <div className="shell space-y-4 py-6">
                 {catScheduleSection ? <Cat2027Schedule /> : null}
-                {iniScheduleSection ? <IniCetJanuary2027Schedule schedule={iniScheduleSection} /> : null}
-                {pendingScheduleSection ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}
+                {iniScheduleSection ? <IniCetJanuary2027Schedule schedule={iniScheduleSection} showExam={section !== 'dates' || !hasSourcedDates} /> : null}
+                {pendingScheduleSection && !hasSourcedDates ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}
                 {pendingScheduleSection?.slug === 'mat' ? <MatDecember2026Schedule /> : null}
                 {nimcetDemoSection ? <Nimcet2027Pending /> : null}
-                {jeeScheduleSection && section !== 'result' ? <JeeMain2027Schedule schedule={jeeScheduleSection} /> : null}
+                {jeeScheduleSection && section !== 'result' && !hasSourcedDates ? <JeeMain2027Schedule schedule={jeeScheduleSection} /> : null}
                 {section === 'application' && verifiedSchedule ? <JeeMain2027Fee schedule={verifiedSchedule} /> : null}
                 {section === 'result' && verifiedSchedule ? (
                     <SectionCard title="JEE Main 2027 results" icon="FileText">
@@ -147,53 +151,19 @@ export default async function ExamSectionPage({
                         </p>
                     </SectionCard>
                 ) : null}
-                {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
+                {section === 'dates' && lawSchedule ? <Law2027Schedule schedule={lawSchedule} showDates={!hasSourcedDates} /> : null}
                 {lawAdmitCard ? <Law2027AdmitCard schedule={lawAdmitCard} isAilet={exam.slug === 'ailet'} /> : null}
-                {section === 'dates' && gateSchedule ? <Gate2027Schedule /> : null}
-                {section === 'dates' && xatSchedule ? <Xat2027Schedule /> : null}
-                {(section === 'dates' || section === 'application') && engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
-                {section === 'dates' && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule ? (
-                    <SectionCard title="Full schedule" icon="CalendarDays">
-                        {dates.length === 0 ? (
-                            <EmptyState icon="CalendarDays" title="Schedule not published yet" />
-                        ) : (
-                            <div className="overflow-x-auto">
-                                <table className="w-full text-left text-[12.5px]">
-                                    <thead>
-                                        <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                            <th className="py-2 pr-3">Event</th>
-                                            <th className="py-2 pr-3">Date</th>
-                                            <th className="py-2">Status</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {dates.map((date) => (
-                                            <tr key={String(date._id)} className="border-b border-line/70 last:border-0">
-                                                <td className="py-2.5 pr-3 font-semibold text-ink">{date.event}</td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{formatDate(date.startDate)}</td>
-                                                <td className="py-2.5">
-                                                    {date.isTentative ? (
-                                                        <Badge tone="amber">Tentative</Badge>
-                                                    ) : (
-                                                        <Badge tone="green">Confirmed</Badge>
-                                                    )}
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        )}
-                        <DataNotice
-                            className="mt-3"
-                            note="Dates are indicative demonstration values. Always confirm on the official exam portal."
-                        />
-                    </SectionCard>
+                {section === 'dates' && gateSchedule ? <Gate2027Schedule showDates={!hasSourcedDates} /> : null}
+                {section === 'dates' && xatSchedule && !hasSourcedDates ? <Xat2027Schedule /> : null}
+                {(section === 'dates' || section === 'application') && engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
+                {(hasSourcedDates && sectionDates.length > 0 && !lawAdmitCard) ? <SourceExamSchedule dates={sectionDates} /> : null}
+                {section === 'dates' && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule && !hasSourcedDates ? (
+                    calendar.length ? <SourceExamSchedule dates={calendar} /> : <SectionCard title="Full schedule" icon="CalendarDays"><EmptyState icon="CalendarDays" title="Schedule not published yet" /></SectionCard>
                 ) : null}
 
                 {section === 'application' && xatSchedule ? (
                     <>
-                        <Xat2027Schedule />
+                        {!hasSourcedDates ? <Xat2027Schedule /> : null}
                         <SectionCard title="Application fee and XLRI programme choices" icon="IndianRupee">
                             <Xat2027ProgrammeSelection />
                         </SectionCard>

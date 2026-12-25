@@ -1,6 +1,7 @@
 import { siteConfig } from '@/config/site';
 import { absoluteUrl, stripHtml, truncate } from '@/lib/utils';
 import { resolveBranding } from '@/lib/branding';
+import { sanitizePublicSettings } from '@/lib/public-settings';
 
 type Json = Record<string, unknown>;
 
@@ -23,10 +24,11 @@ export function JsonLd({ data }: { data: Json | Json[] }) {
   );
 }
 
-export function buildOrganizationJsonLd(settings: Record<string, unknown>): Json {
+export function buildOrganizationJsonLd(rawSettings: Record<string, unknown>): Json {
+    const settings = sanitizePublicSettings(rawSettings);
     const branding = resolveBranding(settings);
-    const phone = typeof settings['contact.phone'] === 'string' ? settings['contact.phone'] : undefined;
-    const email = typeof settings['contact.email'] === 'string' ? settings['contact.email'] : undefined;
+    const phone = typeof settings['contact.phone'] === 'string' && settings['contact.phone'] ? settings['contact.phone'] : undefined;
+    const email = typeof settings['contact.email'] === 'string' && settings['contact.email'] ? settings['contact.email'] : undefined;
     const socials = [
         'social.facebook',
         'social.instagram',
@@ -35,7 +37,8 @@ export function buildOrganizationJsonLd(settings: Record<string, unknown>): Json
         'social.twitter',
     ]
         .map((key) => settings[key])
-        .filter((v): v is string => typeof v === 'string' && v.length > 0);
+        .filter((v): v is string => typeof v === 'string' && v.length > 0)
+        .map((v) => v.startsWith('/') ? absoluteUrl(v) : v);
 
     return {
         '@context': 'https://schema.org',
@@ -52,7 +55,7 @@ export function buildOrganizationJsonLd(settings: Record<string, unknown>): Json
                 ? settings['seo.defaultDescription']
                 : siteConfig.description,
         sameAs: socials,
-        contactPoint: [
+        contactPoint: phone || email ? [
             {
                 '@type': 'ContactPoint',
                 contactType: 'customer support',
@@ -61,7 +64,7 @@ export function buildOrganizationJsonLd(settings: Record<string, unknown>): Json
                 areaServed: 'IN',
                 availableLanguage: ['English', 'Hindi'],
             },
-        ],
+        ] : undefined,
     };
 }
 

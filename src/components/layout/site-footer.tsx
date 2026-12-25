@@ -25,8 +25,8 @@ export async function SiteFooter() {
             copyright={readString(settings, 'site.copyright', '')}
             dataNotice={readString(settings, 'legal.dataNotice', '')}
             newsletterEnabled={readBool(settings, 'features.newsletterEnabled', true)}
-            androidUrl={readString(settings, 'app.androidUrl', '#')}
-            iosUrl={readString(settings, 'app.iosUrl', '#')}
+            androidUrl={readString(settings, 'app.androidUrl', '')}
+            iosUrl={readString(settings, 'app.iosUrl', '')}
             socialUrls={Object.fromEntries(socialKeys.map((key) => [
                 'social.' + key, readString(settings, 'social.' + key, ''),
             ]))}

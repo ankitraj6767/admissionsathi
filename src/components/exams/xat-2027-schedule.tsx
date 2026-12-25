@@ -7,8 +7,7 @@ export const xat2027 = {
     quickOverview: 'https://xatonline.in/assets/pdf/xat-2027-overview.pdf',
     bulletin: 'https://xatonline.in/assets/pdf/xat-bulletin-2027.pdf',
     opens: { iso: '2026-07-15', label: '15 Jul 2026' },
-    closes: { iso: '2026-12-06', label: '6 Dec 2026' },
-    admitCard: { iso: '2026-12-20', label: '20 Dec 2026 (tentative)' },
+    closes: { iso: '2026-12-11', label: '11 Dec 2026 (extended)' },
     exam: { iso: '2027-01-03T14:00:00+05:30', label: '3 Jan 2027, 2–5 PM IST' },
     fee: 2300,
     extraXlriFee: 200,
@@ -22,7 +21,7 @@ export function Xat2027Schedule() {
     const dates = [
         { event: 'Registration opens', date: xat2027.opens },
         { event: 'Registration closes', date: xat2027.closes },
-        { event: 'Admit-card downloads begin', date: xat2027.admitCard },
+
         { event: 'Exam', date: xat2027.exam },
     ];
     return (
@@ -36,7 +35,7 @@ export function Xat2027Schedule() {
                 ))}
             </dl>
             <p className="mt-2 text-sm text-ink-soft">
-                XLRI lists the registration deadline without a cutoff time. Use Register on the official portal and complete your application early.
+                XLRI lists the extended registration deadline without a cutoff time. Check the official candidate portal for admit-card availability.
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
                 <li><a className="link-more" href={xat2027.portal}>Official XAT portal and registration</a></li>

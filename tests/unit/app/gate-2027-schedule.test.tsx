@@ -58,7 +58,7 @@ describe('verified GATE 2027 schedule', () => {
     it.each([['gate', 2028], ['other', 2027]] as const)('preserves unrelated dates for %s %s', async (slug, year) => {
         mockDetail(slug, year);
         expect(renderToStaticMarkup(await overview(slug))).toContain('https://example.org');
-        expect(renderToStaticMarkup(await dates(slug))).toContain('Unverified demonstration exam date');
+        expect(renderToStaticMarkup(await dates(slug))).toContain('Schedule not published yet');
     });
 
     it.each([directory, engineeringCategory])('shows GATE days, independent JEE Main dates and unchanged fallback cards', async (load) => {
@@ -71,10 +71,10 @@ describe('verified GATE 2027 schedule', () => {
         for (const day of examDays) expect(cards[0]).toContain(day);
         expect(cards[0]).not.toMatch(/25 Apr 2026|13 Jun 2026|dateTime="2026-11-30"/);
         // JEE Main has its own sourced 2027 override, not the unsourced fixture dates.
-        expect(cards[2]).toContain('dateTime="2026-11-26T23:50:00+05:30"');
-        expect(cards[2]).toContain('dateTime="2026-11-29T23:50:00+05:30"');
+        expect(cards[2]).toContain('dateTime="2027-02-03T23:50:00+05:30"');
+        expect(cards[2]).toContain('dateTime="2027-02-10T23:50:00+05:30"');
         expect(cards[2]).toContain('January 20–24 and January 28, 2027');
-        expect(cards[2]).not.toMatch(/25 Apr 2026|13 Jun 2026|2027-02-|Registration closed/);
+        expect(cards[2]).not.toMatch(/25 Apr 2026|13 Jun 2026|Registration closed/);
         for (const card of [cards[1], cards[3]]) {
             expect(card).toMatch(/25 Apr 2026|25 April 2026/);
             expect(card).toMatch(/13 Jun 2026|13 June 2026/);

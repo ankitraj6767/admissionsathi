@@ -98,7 +98,7 @@ describe('verified 2027 law exam dates', () => {
     it.each([['clat', 2028], ['ailet', 2026], ['another-exam', 2027]] as const)('preserves fallback for %s %s', async (slug, year) => {
         mockDetail(slug, year);
         expect(renderToStaticMarkup(await overview(slug))).toContain('https://example.org');
-        expect(renderToStaticMarkup(await dates(slug))).toContain('Unverified demonstration exam date');
+        expect(renderToStaticMarkup(await dates(slug))).toContain('Schedule not published yet');
         expect(renderToStaticMarkup(await admitCard(slug))).not.toMatch(/20261112012500|54157\.pdf|Cuttack/);
     });
 
@@ -116,8 +116,8 @@ describe('verified 2027 law exam dates', () => {
         expect(cards[0]).not.toContain('2026-12-13T14:00:00+05:30');
         expect(cards[1]).not.toContain('2026-12-06T14:00:00+05:30');
         // The independent JEE Main override must survive law schedule rendering.
-        expect(cards[3]).toContain('dateTime="2026-11-26T23:50:00+05:30"');
-        expect(cards[3]).toContain('dateTime="2026-11-29T23:50:00+05:30"');
+        expect(cards[3]).toContain('dateTime="2027-02-03T23:50:00+05:30"');
+        expect(cards[3]).toContain('dateTime="2027-02-10T23:50:00+05:30"');
         expect(cards[3]).toContain('January 20–24 and January 28, 2027');
         expect(cards[3]).not.toMatch(/25 Apr 2026|13 Jun 2026|2026-12-0?6T14:00:00|2026-12-13T14:00:00/);
         for (const card of [cards[2], cards[4]]) {

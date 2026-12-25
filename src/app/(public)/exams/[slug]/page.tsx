@@ -28,10 +28,11 @@ import {
     RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
-import { Badge } from '@/components/ui/primitives';
+import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
+import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
 import { getExamDetail } from '@/services/exam.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatCurrency } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
     JsonLd,
@@ -84,9 +85,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const gateSchedule = isGate2027(exam.slug, exam.examYear);
     const xatSchedule = isXat2027(exam.slug, exam.examYear);
     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
-    const conductingBody = verifiedSchedule?.organizer ?? iniSchedule?.organizer ?? (nimcetDemo || pendingSchedule?.slug === 'gpat' ? null : exam.conductingBody);
+    const conductingBody = verifiedSchedule?.organizer ?? iniSchedule?.organizer ?? (nimcetDemo ? null : exam.conductingBody);
     const officialWebsite = nimcetDemo ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
-    const keyDates = (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : dates.filter((d) => d.isKeyDate).slice(0, 6);
+    const calendar = selectExamCalendar(dates, exam.examYear);
+    const hasSourcedDates = calendar.some(examDateSource);
+    const keyDates = hasSourcedDates ? calendar : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : calendar.filter((d) => d.isKeyDate).slice(0, 6);
     // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
     const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : xatSchedule ? xat2027Faqs : (exam.faqs ?? []);
     const faqJson = buildFaqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer })));
@@ -157,48 +160,26 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                                     { label: 'Exam year', value: exam.examYear },
                                 ]}
                             />
-                            {!nimcetDemo && pendingSchedule?.slug !== 'gpat' ? <RichText html={exam.overviewHtml} /> : null}
+                            {!nimcetDemo ? <RichText html={exam.overviewHtml} /> : null}
                         </SectionCard>
 
                         {catSchedule ? <Cat2027Schedule /> : null}
                         {verifiedSchedule ? (
                             <>
-                                <JeeMain2027Schedule schedule={verifiedSchedule} />
+                                {!hasSourcedDates ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
                                 <JeeMain2027Fee schedule={verifiedSchedule} />
                             </>
                         ) : null}
-                        {iniSchedule ? <IniCetJanuary2027Schedule schedule={iniSchedule} /> : null}
-                        {pendingSchedule ? <Unverified2027Schedule cycle={pendingSchedule} /> : null}
+                        {iniSchedule ? <IniCetJanuary2027Schedule schedule={iniSchedule} showExam={!hasSourcedDates} /> : null}
+                        {pendingSchedule && !hasSourcedDates ? <Unverified2027Schedule cycle={pendingSchedule} /> : null}
                         {pendingSchedule?.slug === 'mat' ? <MatDecember2026Schedule /> : null}
                         {nimcetDemo ? <Nimcet2027Pending /> : null}
-                        {lawSchedule ? <Law2027Schedule schedule={lawSchedule} /> : null}
-                        {gateSchedule ? <Gate2027Schedule /> : null}
-                        {xatSchedule ? <Xat2027Schedule /> : null}
-                        {engineeringSchedule ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
+                        {lawSchedule ? <Law2027Schedule schedule={lawSchedule} showDates={!hasSourcedDates} /> : null}
+                        {gateSchedule ? <Gate2027Schedule showDates={!hasSourcedDates} /> : null}
+                        {xatSchedule && !hasSourcedDates ? <Xat2027Schedule /> : null}
+                        {engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
 
-                        {keyDates.length > 0 ? (
-                            <SectionCard
-                                title="Key dates"
-                                icon="CalendarDays"
-                                actions={
-                                    <Link href={`/exams/${exam.slug}/dates`} className="link-more">
-                                        Full schedule →
-                                    </Link>
-                                }
-                            >
-                                <ul className="divide-y divide-line">
-                                    {keyDates.map((date) => (
-                                        <li key={String(date._id)} className="flex items-center justify-between gap-3 py-2.5">
-                                            <span className="text-[12.5px] font-semibold text-ink">{date.event}</span>
-                                            <span className="flex items-center gap-2 text-[12px] text-ink-soft">
-                                                {formatDate(date.startDate)}
-                                                {date.isTentative ? <Badge tone="amber">Tentative</Badge> : null}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </SectionCard>
-                        ) : null}
+                        {keyDates.length > 0 ? <SourceExamSchedule dates={keyDates} title="Exam calendar" /> : null}
 
                         {!nimcetDemo ? <>
                         <SectionCard title="Eligibility" icon="ShieldCheck">

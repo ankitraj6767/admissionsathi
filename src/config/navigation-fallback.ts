@@ -88,6 +88,7 @@ export const HEADER_MENU_DRAFT: Draft[] = [
             { label: 'Colleges in Pune', url: '/colleges/city/pune', columnGroup: 'By City' },
             { label: 'Colleges in Chennai', url: '/colleges/city/chennai', columnGroup: 'By City' },
             { label: 'Compare Colleges', url: '/compare-colleges', columnGroup: 'Tools', isFeatured: true },
+            { label: 'Find my college match', url: '/college-match', icon: 'Target', description: 'Shortlist by your preferences', columnGroup: 'Tools', isFeatured: true },
             { label: 'College Reviews', url: '/college-reviews', columnGroup: 'Tools' },
             { label: 'Scholarships', url: '/scholarships', columnGroup: 'Tools' },
         ],
@@ -133,6 +134,7 @@ export const HEADER_MENU_DRAFT: Draft[] = [
         url: '/counselling',
         itemType: 'dropdown',
         children: [
+            { label: 'Admission planner', url: '/admission-planner', icon: 'CalendarDays', description: 'Plan applications and deadlines', isFeatured: true },
             { label: 'Book Free Counselling', url: '/book-counselling', icon: 'CalendarCheck', isFeatured: true },
             { label: 'Career Counselling', url: '/career-counselling', icon: 'Compass' },
             { label: 'College Counselling', url: '/college-counselling', icon: 'Building2' },
@@ -232,6 +234,8 @@ export const FOOTER_MENU_DRAFT: Draft[] = [
             { label: 'NEET UG Predictor', url: '/predictors/neet-ug-college-predictor' },
             { label: 'CAT Predictor', url: '/predictors/cat-college-predictor' },
             { label: 'Loan EMI Calculator', url: '/education-loans/calculator' },
+            { label: 'Admission planner', url: '/admission-planner' },
+            { label: 'Find my college match', url: '/college-match' },
             { label: 'Compare Colleges', url: '/compare-colleges' },
         ],
     },
@@ -293,11 +297,8 @@ export const LEGAL_MENU_DRAFT: Draft[] = [
     { label: 'Sitemap', url: '/sitemap.xml' },
 ];
 
-export const UTILITY_MENU_DRAFT: Draft[] = [
-    { label: 'Download App', url: '/app', icon: 'Smartphone' },
-    { label: 'Android', url: 'https://play.google.com', icon: 'Play', openInNewTab: true },
-    { label: 'iOS', url: 'https://www.apple.com/app-store/', icon: 'Apple', openInNewTab: true },
-];
+// App links are configured in site settings after actual listings exist.
+export const UTILITY_MENU_DRAFT: Draft[] = [];
 
 export const FALLBACK_MENUS: Record<string, NavNode[]> = {
     header: HEADER_MENU_DRAFT.map((d) => node(d, 'header')),

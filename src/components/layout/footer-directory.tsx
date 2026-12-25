@@ -29,13 +29,12 @@ interface LocationLink {
 
 export function FooterDirectory({ states, cities }: { states: LocationLink[]; cities: LocationLink[] }) {
     const navigate = useDirectoryNavigation();
-    if (!states.length && !cities.length) return null;
 
     return (
-        <div onClick={navigate} className="mt-8 space-y-3 border-t border-white/10 pt-6">
+        <div onClick={navigate} className="mt-8 space-y-5 border-t border-white/15 pt-6">
             {states.length > 0 ? (
                 <div>
-                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
+                    <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/80">
                         Colleges by state
                     </p>
                     <div className="flex flex-wrap gap-x-3 gap-y-1.5">
@@ -43,7 +42,7 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
                             <a
                                 key={state.id}
                                 href={`/colleges/state/${state.slug}`}
-                                className="text-[11.5px] text-white/60 hover:text-orange"
+                                className="inline-flex min-h-8 items-center text-xs text-white/75 hover:text-white hover:underline"
                             >
                                 Colleges in {state.name}
                             </a>
@@ -54,7 +53,7 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
 
             {cities.length > 0 ? (
                 <div>
-                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
+                    <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/80">
                         Colleges by city
                     </p>
                     <div className="flex flex-wrap gap-x-3 gap-y-1.5">
@@ -62,7 +61,7 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
                             <a
                                 key={city.id}
                                 href={`/colleges/city/${city.slug}`}
-                                className="text-[11.5px] text-white/60 hover:text-orange"
+                                className="inline-flex min-h-8 items-center text-xs text-white/75 hover:text-white hover:underline"
                             >
                                 Colleges in {city.name}
                             </a>
@@ -74,7 +73,7 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
             {/* Directory indexes. Kept in the footer so every landing
                 page is reachable by a crawler from any page. */}
             <div>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-white/60">
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wider text-white/80">
                     Browse directories
                 </p>
                 <div className="flex flex-wrap gap-x-3 gap-y-1.5">
@@ -82,7 +81,7 @@ export function FooterDirectory({ states, cities }: { states: LocationLink[]; ci
                         <a
                             key={link.href}
                             href={link.href}
-                            className="text-[11.5px] text-white/60 hover:text-orange"
+                            className="inline-flex min-h-8 items-center text-xs text-white/75 hover:text-white hover:underline"
                         >
                             {link.label}
                         </a>
@@ -102,18 +101,18 @@ interface FooterColumn {
 export function FooterColumns({ columns }: { columns: FooterColumn[] }) {
     const navigate = useDirectoryNavigation();
     return (
-        <div onClick={navigate} className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+        <nav aria-label="Footer navigation" onClick={navigate} className="grid min-w-0 grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
             {columns.map((column) => (
                 <div key={column.id}>
-                    <p className="mb-2.5 text-[12px] font-bold uppercase tracking-wider text-white">
+                    <p className="mb-3 text-sm font-bold text-white">
                         {column.label}
                     </p>
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-1">
                         {column.children.map((link) => (
                             <li key={link.id}>
                                 <a
                                     href={link.url}
-                                    className="text-[12.5px] text-white/70 transition-colors hover:text-orange"
+                                    className="inline-flex min-h-9 items-center text-sm leading-snug text-white/80 transition-colors hover:text-white hover:underline"
                                 >
                                     {link.label}
                                 </a>
@@ -122,6 +121,6 @@ export function FooterColumns({ columns }: { columns: FooterColumn[] }) {
                     </ul>
                 </div>
             ))}
-        </div>
+        </nav>
     );
 }

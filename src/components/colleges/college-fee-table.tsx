@@ -12,6 +12,7 @@ interface FeeRow {
 }
 
 export function CollegeFeeTable({ courses }: { courses: FeeRow[] }) {
+    if (!courses.length) return <p className="text-sm text-ink-soft">Programme tuition is not independently verified yet. Consult the official institution website for current fees.</p>;
     return (
         <div className="overflow-x-auto">
             <table className="w-full text-left text-[12.5px]">
@@ -29,8 +30,8 @@ export function CollegeFeeTable({ courses }: { courses: FeeRow[] }) {
                         <tr key={row.id} className="border-b border-line/70 last:border-0">
                             <td className="py-2.5 pr-3 font-semibold text-ink">{row.courseName}</td>
                             <td className="py-2.5 pr-3 text-ink-soft">{row.durationLabel}</td>
-                            <td className="py-2.5 pr-3 font-bold text-ink">{formatCurrency(row.annualFee)}</td>
-                            <td className="py-2.5 pr-3 text-ink-soft">{formatCurrency(row.totalFee)}</td>
+                            <td className="py-2.5 pr-3 font-bold text-ink">{row.annualFee != null ? formatCurrency(row.annualFee) : 'Not verified'}</td>
+                            <td className="py-2.5 pr-3 text-ink-soft">{row.totalFee != null ? formatCurrency(row.totalFee) : 'Not verified'}</td>
                             <td className="py-2.5 text-ink-soft">{row.hostelFee ? formatCurrency(row.hostelFee) : '—'}</td>
                         </tr>
                     ))}

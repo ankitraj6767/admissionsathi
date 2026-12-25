@@ -3,14 +3,11 @@ import type { iniCetJanuary2027Schedule } from '@/config/exam-calendar-2027';
 
 type Schedule = NonNullable<ReturnType<typeof iniCetJanuary2027Schedule>>;
 
-export function IniCetJanuary2027Schedule({ schedule }: { schedule: Schedule }) {
+export function IniCetJanuary2027Schedule({ schedule, showExam = true }: { schedule: Schedule; showExam?: boolean }) {
     return (
         <SectionCard title={`INI-CET: ${schedule.session}`} icon="CalendarDays">
             <dl className="space-y-3 text-sm">
-                <div>
-                    <dt className="font-semibold text-ink">Exam held</dt>
-                    <dd className="mt-1 text-ink-soft"><time dateTime={schedule.exam.iso}>{schedule.exam.label}</time></dd>
-                </div>
+                {showExam ? <div><dt className="font-semibold text-ink">Exam held</dt><dd className="mt-1 text-ink-soft"><time dateTime={schedule.exam.iso}>{schedule.exam.label}</time></dd></div> : null}
                 <div>
                     <dt className="font-semibold text-ink">Result</dt>
                     <dd className="mt-1 text-ink-soft">

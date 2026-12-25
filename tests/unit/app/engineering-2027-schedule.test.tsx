@@ -77,7 +77,7 @@ describe('sourced engineering 2027 schedules', () => {
     it('leaves other public exam sections and years intact', async () => {
         mockDetail('bitsat', 2028);
         expect(renderToStaticMarkup(await overview('bitsat'))).toContain('https://example.org');
-        expect(renderToStaticMarkup(await dates('bitsat'))).toContain('Unverified demonstration exam date');
+        expect(renderToStaticMarkup(await dates('bitsat'))).toContain('Schedule not published yet');
         expect(renderToStaticMarkup(await application('bitsat'))).toContain('Stale application text');
     });
 

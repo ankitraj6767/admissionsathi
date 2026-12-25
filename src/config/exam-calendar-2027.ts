@@ -14,6 +14,17 @@ export const jeeMain2027 = {
     cityIntimation: { iso: '2026-12-30', label: 'December 30, 2026' },
     admitCard: { iso: '2027-01-13', label: 'January 13, 2027' },
     examDates: 'January 20–24 and January 28, 2027',
+    session2: {
+        registrationOpens: {iso:'2027-01-05',label:'5 January 2027'},
+        regularCloses: {iso:'2027-02-03T23:50:00+05:30',label:'3 February 2027, 11:50 PM IST'},
+        lateCloses: {iso:'2027-02-07T23:50:00+05:30',label:'7 February 2027, 11:50 PM IST'},
+        correctionOpens: {iso:'2027-02-08',label:'8 February 2027'},
+        correctionCloses: {iso:'2027-02-10T23:50:00+05:30',label:'10 February 2027, 11:50 PM IST'},
+        cityIntimation: {iso:'2027-03-12',label:'12 March 2027'},
+        admitCard: {iso:'2027-03-25',label:'25 March 2027'},
+        examDates: 'April 2-7, 2027',
+        source: 'https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6',
+    },
     feePolicy: 'Fees vary by category, candidate type, paper combination and exam centre location.',
 } as const;
 

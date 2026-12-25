@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
+import { SafeLink } from '@/components/shared/safe-link';
 
 export default async function CollegeAdmissionsPage({
     params,
@@ -22,11 +23,12 @@ export default async function CollegeAdmissionsPage({
     return (
         <div className="space-y-4">
             <SectionCard title="Admission process" icon="Route">
-                <RichText html={college.admissionsHtml} />
+                {college.admissionsHtml ? <RichText html={college.admissionsHtml} /> : <p className="text-sm text-ink-soft">The current admission process is not independently verified. Follow the institution’s official admissions information before applying.</p>}
+                <SafeLink href={college.contact?.website} className="mt-3 font-semibold text-navy-700 underline underline-offset-2">Official institution website</SafeLink>
             </SectionCard>
 
             <SectionCard title="Eligibility" icon="ShieldCheck">
-                <RichText html={college.eligibilityHtml} />
+                {college.eligibilityHtml ? <RichText html={college.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Programme-specific eligibility is not yet verified. Confirm requirements with the institution.</p>}
             </SectionCard>
 
             {exams.length > 0 ? (
@@ -51,13 +53,14 @@ export default async function CollegeAdmissionsPage({
             ) : null}
 
             <SectionCard title="Application deadlines" icon="CalendarDays">
-                <div className="overflow-x-auto">
+                {courses.length === 0 ? <p className="text-sm text-ink-soft">No verified programme application dates are available yet.</p> : <div className="overflow-x-auto">
                     <table className="w-full text-left text-[12.5px]">
                         <thead>
                             <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
                                 <th className="py-2 pr-3">Programme</th>
                                 <th className="py-2 pr-3">Admission status</th>
-                                <th className="py-2">Last date</th>
+                                <th className="py-2 pr-3">Last date</th>
+                                <th className="py-2">Official admissions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -66,18 +69,19 @@ export default async function CollegeAdmissionsPage({
                                     <td className="py-2.5 pr-3 font-semibold text-ink">{row.courseName}</td>
                                     <td className="py-2.5 pr-3">
                                         <span
-                                            className={`rounded-pill px-2 py-0.5 text-[10.5px] font-bold ${row.admissionOpen ? 'bg-green-50 text-green' : 'bg-muted text-ink-soft'
+                                            className={`rounded-pill px-2 py-0.5 text-[10.5px] font-bold ${row.admissionOpen === true ? 'bg-green-50 text-green' : 'bg-muted text-ink-soft'
                                                 }`}
                                         >
-                                            {row.admissionOpen ? 'Open' : 'Closed'}
+                                            {row.admissionOpen === true ? 'Open' : row.admissionOpen === false ? 'Closed' : 'Not verified'}
                                         </span>
                                     </td>
-                                    <td className="py-2.5 text-ink-soft">{formatDate(row.applicationDeadline)}</td>
+                                    <td className="py-2.5 pr-3 text-ink-soft">{row.applicationDeadline ? formatDate(row.applicationDeadline) : 'Not verified'}</td>
+                                    <td className="py-2.5 text-ink-soft"><SafeLink href={row.provenance?.admissionsUrl || college.contact?.website} className="font-semibold text-navy-700 underline underline-offset-2" fallback={<span>Not recorded</span>}>Official information</SafeLink></td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </div>}
             </SectionCard>
 
             <CtaBanner

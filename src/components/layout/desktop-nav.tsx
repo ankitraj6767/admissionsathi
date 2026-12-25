@@ -20,30 +20,42 @@ function groupChildren(children: NavNode[]) {
 /** Desktop primary navigation with keyboard-accessible dropdowns and mega menus. */
 export function DesktopNav({ items }: { items: NavNode[] }) {
     const pathname = usePathname();
-    const [openId, setOpenId] = useState<string | null>(null);
+    const [opened, setOpened] = useState<{ id: string; pathname: string } | null>(null);
+    if (opened && opened.pathname !== pathname) setOpened(null);
+    const openId = opened?.pathname === pathname ? opened.id : null;
+    const [panelTop, setPanelTop] = useState(100);
     const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const navRef = useRef<HTMLElement>(null);
 
-    useEffect(() => setOpenId(null), [pathname]);
 
     useEffect(() => {
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setOpenId(null);
+            if (e.key === 'Escape') {
+                const expanded = navRef.current?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]');
+                if (expanded && navRef.current?.contains(document.activeElement)) expanded.focus();
+                setOpened(null);
+            }
         };
         const onClickOutside = (e: MouseEvent) => {
-            if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenId(null);
+            if (navRef.current && !navRef.current.contains(e.target as Node)) setOpened(null);
         };
         document.addEventListener('keydown', onKey);
         document.addEventListener('mousedown', onClickOutside);
         return () => {
             document.removeEventListener('keydown', onKey);
             document.removeEventListener('mousedown', onClickOutside);
+            if (closeTimer.current) clearTimeout(closeTimer.current);
         };
     }, []);
 
     const scheduleClose = () => {
         if (closeTimer.current) clearTimeout(closeTimer.current);
-        closeTimer.current = setTimeout(() => setOpenId(null), 160);
+        closeTimer.current = setTimeout(() => setOpened(null), 160);
+    };
+    const openItem = (id: string | null) => {
+        const rect = navRef.current?.getBoundingClientRect();
+        if (rect) setPanelTop(Math.ceil(rect.bottom));
+        setOpened(id ? { id, pathname } : null);
     };
     const cancelClose = () => {
         if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -56,8 +68,8 @@ export function DesktopNav({ items }: { items: NavNode[] }) {
     };
 
     return (
-        <nav ref={navRef} aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">
-            {items.map((item) => {
+        <nav ref={navRef} aria-label="Primary" onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) setOpened(null); }} className="hidden min-w-0 items-center gap-0.5 xl:flex">
+            {items.map((item, index) => {
                 const hasChildren = item.children.length > 0;
                 const open = openId === item.id;
                 const active = isActive(item) || item.children.some((c) => isActive(c));
@@ -68,7 +80,8 @@ export function DesktopNav({ items }: { items: NavNode[] }) {
                         className="relative"
                         onMouseEnter={() => {
                             cancelClose();
-                            if (hasChildren) setOpenId(item.id);
+                            if (hasChildren) openItem(item.id);
+                            else openItem(null);
                         }}
                         onMouseLeave={scheduleClose}
                     >
@@ -76,10 +89,10 @@ export function DesktopNav({ items }: { items: NavNode[] }) {
                             <button
                                 type="button"
                                 aria-expanded={open}
-                                aria-haspopup="true"
-                                onClick={() => setOpenId(open ? null : item.id)}
+                                aria-controls={open ? 'nav-menu-' + item.id : undefined}
+                                onClick={() => openItem(open ? null : item.id)}
                                 className={cn(
-                                    'flex h-16 items-center gap-1 px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 2xl:text-[13.5px]',
+                                    'flex h-16 items-center gap-1 whitespace-nowrap px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 2xl:text-[13.5px]',
                                     active || open ? 'text-navy-700' : 'text-ink hover:text-navy-700',
                                 )}
                             >
@@ -95,6 +108,9 @@ export function DesktopNav({ items }: { items: NavNode[] }) {
                         ) : (
                             <Link
                                 href={item.url}
+                                aria-current={pathname === item.url ? 'page' : undefined}
+                                target={item.openInNewTab ? '_blank' : undefined}
+                                rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
                                 className={cn(
                                     'relative flex h-16 items-center px-2 text-[13px] font-semibold transition-colors 2xl:px-2.5 2xl:text-[13.5px]',
                                     active ? 'text-navy-700' : 'text-ink hover:text-navy-700',
@@ -109,9 +125,9 @@ export function DesktopNav({ items }: { items: NavNode[] }) {
 
                         {hasChildren && open ? (
                             item.itemType === 'mega' ? (
-                                <MegaPanel item={item} onNavigate={() => setOpenId(null)} />
+                                <MegaPanel item={item} top={panelTop} onNavigate={() => setOpened(null)} />
                             ) : (
-                                <DropdownPanel item={item} onNavigate={() => setOpenId(null)} />
+                                <DropdownPanel item={item} alignRight={index >= items.length - 2} onNavigate={() => setOpened(null)} />
                             )
                         ) : null}
                     </div>
@@ -121,28 +137,29 @@ export function DesktopNav({ items }: { items: NavNode[] }) {
     );
 }
 
-function DropdownPanel({ item, onNavigate }: { item: NavNode; onNavigate: () => void }) {
+function DropdownPanel({ item, alignRight, onNavigate }: { item: NavNode; alignRight: boolean; onNavigate: () => void }) {
     return (
         <div
-            role="menu"
+            role="group"
             aria-label={item.label}
-            className="absolute left-0 top-full z-50 w-[272px] origin-top-left animate-[fadeIn_.16s_ease] rounded-panel border border-line bg-white p-2 shadow-pop"
+            id={'nav-menu-' + item.id}
+            className={cn('absolute top-full z-50 max-h-[calc(100dvh-128px)] w-[288px] overflow-y-auto overscroll-contain rounded-[20px] border border-line bg-white p-2 shadow-pop', alignRight ? 'right-0' : 'left-0')}
         >
             {item.children.map((child) => (
                 <Link
                     key={child.id}
                     href={child.url}
-                    role="menuitem"
+                    data-nav-link
                     onClick={onNavigate}
                     target={child.openInNewTab ? '_blank' : undefined}
                     rel={child.openInNewTab ? 'noopener noreferrer' : undefined}
                     className={cn(
-                        'flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-navy-50/70 hover:text-navy-700',
+                        'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-navy-50/70 hover:text-navy-700',
                         child.isFeatured && 'text-navy-700',
                     )}
                 >
                     {child.icon ? <Icon name={child.icon} className="h-4 w-4 text-navy-600" /> : null}
-                    <span className="flex-1 truncate">{child.label}</span>
+                    <span className="min-w-0 flex-1 break-words">{child.label}</span>
                     {child.isNew ? (
                         <span className="rounded-pill bg-orange-50 px-1.5 py-0.5 text-[9.5px] font-bold uppercase text-orange-700">
                             New
@@ -154,15 +171,16 @@ function DropdownPanel({ item, onNavigate }: { item: NavNode; onNavigate: () => 
     );
 }
 
-function MegaPanel({ item, onNavigate }: { item: NavNode; onNavigate: () => void }) {
+function MegaPanel({ item, top, onNavigate }: { item: NavNode; top: number; onNavigate: () => void }) {
     const groups = groupChildren(item.children);
 
     return (
         <div
-            role="menu"
+            role="group"
             aria-label={item.label}
-            className="fixed left-1/2 top-[var(--mega-top,104px)] z-50 w-[min(1080px,calc(100vw-48px))] -translate-x-1/2 animate-[fadeIn_.18s_ease] rounded-panel border border-line bg-white p-5 shadow-pop"
-            style={{ ['--mega-top' as string]: '104px' }}
+            id={'nav-menu-' + item.id}
+            className="fixed left-1/2 z-50 w-[min(1080px,calc(100vw-48px))] -translate-x-1/2 overflow-y-auto overscroll-contain rounded-[24px] border border-line bg-white p-5 shadow-pop"
+            style={{ top, maxHeight: 'calc(100dvh - ' + (top + 12) + 'px)' }}
         >
             <div
                 className={cn(
@@ -182,9 +200,11 @@ function MegaPanel({ item, onNavigate }: { item: NavNode; onNavigate: () => void
                                 <li key={child.id}>
                                     <Link
                                         href={child.url}
-                                        role="menuitem"
+                                        data-nav-link
                                         onClick={onNavigate}
-                                        className="group flex items-start gap-2.5 rounded-[10px] px-2 py-1.5 transition-colors hover:bg-navy-50/70"
+                                        target={child.openInNewTab ? '_blank' : undefined}
+                                        rel={child.openInNewTab ? 'noopener noreferrer' : undefined}
+                                        className="group flex min-h-11 items-start gap-2.5 rounded-xl px-2.5 py-2.5 transition-colors hover:bg-navy-50/70"
                                     >
                                         {child.icon ? (
                                             <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-navy-50 text-navy-700 group-hover:bg-white">
@@ -193,7 +213,7 @@ function MegaPanel({ item, onNavigate }: { item: NavNode; onNavigate: () => void
                                         ) : null}
                                         <span className="min-w-0">
                                             <span className="flex items-center gap-1.5">
-                                                <span className="truncate text-[13px] font-semibold text-ink group-hover:text-navy-700">
+                                                <span className="break-words text-sm font-semibold leading-snug text-ink group-hover:text-navy-700">
                                                     {child.label}
                                                 </span>
                                                 {child.isNew ? (
@@ -203,7 +223,7 @@ function MegaPanel({ item, onNavigate }: { item: NavNode; onNavigate: () => void
                                                 ) : null}
                                             </span>
                                             {child.description ? (
-                                                <span className="mt-0.5 block truncate text-[11.5px] text-ink-soft">
+                                                <span className="mt-1 block break-words text-xs leading-snug text-ink-soft">
                                                     {child.description}
                                                 </span>
                                             ) : null}

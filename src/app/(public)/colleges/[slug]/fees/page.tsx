@@ -16,13 +16,13 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
 
     return (
         <div className="space-y-4">
-            <SectionCard title="Fee structure" icon="IndianRupee" description="Indicative annual and total fees by programme">
+            <SectionCard title="Fee structure" icon="IndianRupee" description="Published fee records. Unknown costs are never treated as zero.">
                 <KeyValueGrid
                     columns={4}
                     className="mb-4"
                     items={[
-                        { label: 'Annual fee (from)', value: formatCompactINR(college.feeRange?.min) },
-                        { label: 'Annual fee (up to)', value: formatCompactINR(college.feeRange?.max) },
+                        { label: 'Annual fee (from)', value: college.feeRange?.min != null ? formatCompactINR(college.feeRange.min) : "Not verified" },
+                        { label: 'Annual fee (up to)', value: college.feeRange?.max != null ? formatCompactINR(college.feeRange.max) : "Not verified" },
                         { label: 'Hostel fee (from)', value: hostelMin ? formatCompactINR(hostelMin) : '—' },
                         { label: 'Hostel fee (up to)', value: hostelMax ? formatCompactINR(hostelMax) : '—' },
                     ]}

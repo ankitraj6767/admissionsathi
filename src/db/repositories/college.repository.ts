@@ -376,7 +376,7 @@ export async function listCollegeCourses(
             sort: { level: 1, courseName: 1 },
             limit,
             projection: {
-                courseName: 1, level: 1, durationLabel: 1, studyMode: 1, totalSeats: 1,
+                courseName: 1, level: 1, durationLabel: 1, durationMonths: 1, studyMode: 1, totalSeats: 1, provenance: 1,
                 annualFee: 1, totalFee: 1, hostelFee: 1, admissionOpen: 1, applicationDeadline: 1,
             },
         },

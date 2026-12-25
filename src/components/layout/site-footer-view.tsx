@@ -9,12 +9,15 @@ import { faLinkedinIn } from '@fortawesome/free-brands-svg-icons/faLinkedinIn';
 import { faTelegram } from '@fortawesome/free-brands-svg-icons/faTelegram';
 import { faXTwitter } from '@fortawesome/free-brands-svg-icons/faXTwitter';
 import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
+import { faApple } from '@fortawesome/free-brands-svg-icons/faApple';
+import { faGooglePlay } from '@fortawesome/free-brands-svg-icons/faGooglePlay';
 import type { IconDefinition } from '@fortawesome/free-brands-svg-icons';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './brand-logo';
 import { NewsletterForm } from '@/components/forms/newsletter-form';
 import { BrandIcon } from '@/components/ui/brand-icon';
-import { Icon } from '@/components/ui/icon';
+import { LEGACY_ADDRESS, publicDestination, publicPhone } from '@/lib/public-settings';
+import { stripHtml } from '@/lib/utils';
 import type { BrandingConfig } from '@/lib/branding';
 
 const SOCIALS: { key: string; label: string; icon: IconDefinition }[] = [
@@ -41,95 +44,89 @@ interface FooterProps extends ComponentProps<typeof FooterColumns>, ComponentPro
     socialUrls: Record<string, string>;
 }
 
-// Keep the full HTML on first load while sending only values in the RSC payload.
+/** Full first-load HTML, with links and contact details drawn from the public settings. */
 export function SiteFooterView({
     columns, states, cities, legal, branding, about, phone, email, address, copyright,
     dataNotice, newsletterEnabled, androidUrl, iosUrl, socialUrls,
 }: FooterProps) {
+    const contactPhone = publicPhone(phone);
+    const contactAddress = address.trim() === LEGACY_ADDRESS ? '' : address;
+    const android = publicDestination(androidUrl);
+    const ios = publicDestination(iosUrl);
+    const socials = SOCIALS.flatMap((social) => {
+        const url = publicDestination(socialUrls[social.key]);
+        return url ? [{ ...social, url }] : [];
+    });
+
     return (
-        <footer className="mt-10 border-t border-navy-800 bg-navy-800 text-white/85">
-            <div className="shell py-10">
-                <div className="grid gap-8 lg:grid-cols-[minmax(260px,1.15fr)_2.6fr]">
-                    {/* Brand + contact */}
-                    <div>
+        <footer className="mt-10 border-t border-navy-800 bg-navy-900 text-white/85">
+            <div className="shell py-8 sm:py-12">
+                <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2.5fr)]">
+                    <div className="min-w-0">
                         <BrandLogo variant="dark" branding={branding} />
-                        <p className="mt-3 max-w-sm text-[12.5px] leading-relaxed text-white/70">{about}</p>
+                        {about ? <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">{stripHtml(about)}</p> : null}
+                        <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-4 text-sm font-bold text-white transition-colors hover:bg-white/10">
+                            Contact support <ArrowRight className="h-4 w-4" aria-hidden />
+                        </Link>
 
-                        <div className="mt-4 space-y-2 text-[12.5px]">
-                            {phone ? (
-                                <a href={`tel:${phone.replace(/\s/g, '')}`} className="flex items-center gap-2 hover:text-white">
-                                    <Phone className="h-3.5 w-3.5 text-orange" aria-hidden />
-                                    {phone}
-                                </a>
-                            ) : null}
-                            {email ? (
-                                <a href={`mailto:${email}`} className="flex items-center gap-2 hover:text-white">
-                                    <Mail className="h-3.5 w-3.5 text-orange" aria-hidden />
-                                    {email}
-                                </a>
-                            ) : null}
-                            {address ? (
-                                <p className="flex items-start gap-2 text-white/70">
-                                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange" aria-hidden />
-                                    {address}
-                                </p>
-                            ) : null}
-                        </div>
+                        {contactPhone || email || contactAddress ? (
+                            <address className="mt-4 space-y-2 text-sm not-italic">
+                                {contactPhone ? (
+                                    <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`} className="flex min-h-9 items-center gap-2 text-white/80 hover:text-white hover:underline">
+                                        <Phone className="h-4 w-4 shrink-0 text-orange-300" aria-hidden />
+                                        {contactPhone}
+                                    </a>
+                                ) : null}
+                                {email ? (
+                                    <a href={`mailto:${email}`} className="flex min-h-9 items-center gap-2 text-white/80 hover:text-white hover:underline">
+                                        <Mail className="h-4 w-4 shrink-0 text-orange-300" aria-hidden />
+                                        <span className="min-w-0 break-words">{email}</span>
+                                    </a>
+                                ) : null}
+                                {contactAddress ? (
+                                    <p className="flex items-start gap-2 text-white/80">
+                                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-300" aria-hidden />
+                                        <span className="min-w-0 break-words">{contactAddress}</span>
+                                    </p>
+                                ) : null}
+                            </address>
+                        ) : null}
 
-                        <div className="mt-4 flex flex-wrap items-center gap-2">
-                            {SOCIALS.map((social) => {
-                                const url = socialUrls[social.key];
-                                if (!url) return null;
-                                return (
-                                    <a
-                                        key={social.key}
-                                        href={url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={social.label}
-                                        className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/15 bg-white/5 text-white/80 transition-colors hover:border-orange/60 hover:text-white"
-                                    >
+                        {socials.length > 0 ? (
+                            <div className="mt-4 flex flex-wrap items-center gap-2" aria-label="Social profiles">
+                                {socials.map((social) => (
+                                    <a key={social.key} href={social.url} target="_blank" rel="noopener noreferrer" aria-label={social.label} className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-white transition-colors hover:border-orange-300 hover:bg-white/10">
                                         <BrandIcon icon={social.icon} className="h-4 w-4" />
                                     </a>
-                                );
-                            })}
-                        </div>
+                                ))}
+                            </div>
+                        ) : null}
 
-                        <div className="mt-4 flex gap-2">
-                            <a
-                                href={androidUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/5 px-3 py-2 text-[11.5px] font-semibold hover:border-white/30"
-                            >
-                                <Icon name="Play" className="h-3.5 w-3.5 text-green" />
-                                Android App
-                            </a>
-                            <a
-                                href={iosUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-[10px] border border-white/15 bg-white/5 px-3 py-2 text-[11.5px] font-semibold hover:border-white/30"
-                            >
-                                <Icon name="Apple" className="h-3.5 w-3.5" />
-                                iOS App
-                            </a>
-                        </div>
+                        {android || ios ? (
+                            <div className="mt-4 flex flex-wrap gap-2">
+                                {android ? (
+                                    <a href={android} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-3 text-sm font-semibold text-white hover:bg-white/10">
+                                        <BrandIcon icon={faGooglePlay} className="h-4 w-4" /> Android app
+                                    </a>
+                                ) : null}
+                                {ios ? (
+                                    <a href={ios} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-3 text-sm font-semibold text-white hover:bg-white/10">
+                                        <BrandIcon icon={faApple} className="h-4 w-4" /> iOS app
+                                    </a>
+                                ) : null}
+                            </div>
+                        ) : null}
                     </div>
 
                     <FooterColumns columns={columns} />
                 </div>
 
-                {/* Newsletter */}
                 {newsletterEnabled ? (
-                    <div className="mt-8 grid gap-4 rounded-panel border border-white/10 bg-white/5 p-5 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-                        <div>
-                            <p className="text-[15px] font-bold text-white">
-                                Get admission alerts before everyone else
-                            </p>
-                            <p className="mt-1 text-[12.5px] text-white/70">
-                                Exam dates, counselling schedules, scholarship deadlines and cut-off updates — straight
-                                to your inbox. No spam.
+                    <div className="mt-8 grid min-w-0 gap-4 rounded-[20px] border border-white/15 bg-white/5 p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center">
+                        <div className="min-w-0">
+                            <p className="text-lg font-extrabold text-white">Stay on top of admission updates</p>
+                            <p className="mt-1 text-sm leading-relaxed text-white/80">
+                                Get updates on exams, counselling, scholarships and application deadlines in your inbox.
                             </p>
                         </div>
                         <NewsletterForm />
@@ -139,24 +136,26 @@ export function SiteFooterView({
                 <FooterDirectory states={states} cities={cities} />
 
                 {dataNotice ? (
-                    <p className="mt-6 rounded-[12px] border border-white/10 bg-navy-900/60 p-3 text-[11.5px] leading-relaxed text-white/60">
+                    <p className="mt-6 rounded-xl border border-white/15 bg-white/5 p-4 text-xs leading-relaxed text-white/75">
                         {dataNotice}
                     </p>
                 ) : null}
             </div>
 
-            <div className="border-t border-white/10 bg-navy-900">
-                <div className="shell flex flex-col items-center justify-between gap-2 py-4 text-[11.5px] text-white/60 md:flex-row">
-                    <p>{copyright}</p>
-                    <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                        {legal.map((item) => (
-                            <li key={item.id}>
-                                <Link href={item.url} className="hover:text-orange">
-                                    {item.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+            <div className="border-t border-white/15">
+                <div className="shell flex flex-col items-center justify-between gap-3 py-4 text-sm text-white/75 md:flex-row">
+                    {copyright ? <p>{copyright}</p> : null}
+                    <nav aria-label="Legal">
+                        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                            {legal.map((item) => (
+                                <li key={item.id}>
+                                    <Link href={item.url} className="inline-flex min-h-10 items-center hover:text-white hover:underline">
+                                        {item.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </footer>

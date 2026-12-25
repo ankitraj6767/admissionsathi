@@ -1,3 +1,4 @@
+import { examDateSource } from '@/lib/exam-calendar-display';
 import { hasEngineering2027ScheduleRow } from './engineering-2027';
 import { isUnverifiedCat2027HomeDate } from './cat-2027';
 import { isUnverifiedOrReplaced2027HomeDate } from './exam-calendar-2027';
@@ -6,10 +7,14 @@ interface CalendarRow {
     examShortName: string;
     examYear: number;
     isKeyDate?: boolean;
+    event?: string;
+    description?: string;
 }
 
 export function isHomeCalendarRowEligible(row: CalendarRow): boolean {
-    // The raw calendar has no source field. Withhold exact cycles whose dates
+    if (/\b(?:demo(?:nstration)?|illustrative|synthetic)\b/i.test(row.description ?? '')) return false;
+    if (row.event && examDateSource({...row,event:row.event})) return true;
+    // Unsourced calendar rows retain historical safeguards. Withhold exact cycles whose dates
     // are unverified or whose official updates are maintained on the exam pages.
     return !isUnverifiedCat2027HomeDate(row) && !isUnverifiedOrReplaced2027HomeDate(row)
         && !hasEngineering2027ScheduleRow(row)

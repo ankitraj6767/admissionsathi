@@ -5,8 +5,8 @@ import { readBool, readString, type PublicSettings } from '@/services/settings.s
 export function UtilityBar({ settings }: { settings: PublicSettings }) {
     const message = readString(settings, 'utility.message', '');
     const showApp = readBool(settings, 'utility.showDownloadApp', true);
-    const androidUrl = readString(settings, 'app.androidUrl', '#');
-    const iosUrl = readString(settings, 'app.iosUrl', '#');
+    const androidUrl = readString(settings, 'app.androidUrl', '');
+    const iosUrl = readString(settings, 'app.iosUrl', '');
     const email = readString(settings, 'contact.email', '');
     const phone = readString(settings, 'contact.phone', '');
 

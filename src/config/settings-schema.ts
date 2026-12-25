@@ -1,5 +1,6 @@
 import type { SiteSettingDoc } from '@/db/models/site.model';
 import { siteConfig } from './site';
+import { DEFAULT_FOOTER_ABOUT } from '@/lib/public-settings';
 
 export type SettingDefinition = Pick<
     SiteSettingDoc,
@@ -18,7 +19,7 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
     { key: 'site.logoUrl', group: 'general', label: 'Logo URL', valueType: 'image', value: '/brand/logo.svg', isPublic: true, isSecret: false, displayOrder: 3 },
     { key: 'site.logoDarkUrl', group: 'general', label: 'Logo (dark background)', valueType: 'image', value: '/brand/logo-light.svg', isPublic: true, isSecret: false, displayOrder: 4 },
     { key: 'site.faviconUrl', group: 'general', label: 'Favicon URL', valueType: 'image', value: '/icon.svg', isPublic: true, isSecret: false, displayOrder: 5 },
-    { key: 'site.footerAbout', group: 'general', label: 'Footer brand summary', valueType: 'richtext', value: 'Admission Sathi is an independent education discovery and counselling platform. We help students shortlist courses and colleges, understand entrance exams, estimate admission chances and plan education finance — with free expert guidance at every step.', isPublic: true, isSecret: false, displayOrder: 6 },
+    { key: 'site.footerAbout', group: 'general', label: 'Footer brand summary', valueType: 'richtext', value: DEFAULT_FOOTER_ABOUT, isPublic: true, isSecret: false, displayOrder: 6 },
     { key: 'site.copyright', group: 'general', label: 'Copyright line', valueType: 'string', value: `© ${new Date().getFullYear()} Admission Sathi. All rights reserved.`, isPublic: true, isSecret: false, displayOrder: 7 },
 
     // ---------------- utility bar / contact ----------------
@@ -26,8 +27,8 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
     { key: 'utility.showDownloadApp', group: 'contact', label: 'Show "Download App"', valueType: 'boolean', value: true, isPublic: true, isSecret: false, displayOrder: 11 },
     { key: 'contact.phone', group: 'contact', label: 'Support phone', valueType: 'string', value: siteConfig.defaults.supportPhone, isPublic: true, isSecret: false, displayOrder: 12 },
     { key: 'contact.email', group: 'contact', label: 'Support email', valueType: 'string', value: siteConfig.defaults.supportEmail, isPublic: true, isSecret: false, displayOrder: 13 },
-    { key: 'contact.whatsappNumber', group: 'contact', label: 'WhatsApp number', valueType: 'string', value: '+919155555555', isPublic: true, isSecret: false, displayOrder: 14 },
-    { key: 'contact.address', group: 'contact', label: 'Office address', valueType: 'string', value: 'Admission Sathi, 4th Floor, Education Hub, Patna, Bihar 800001', isPublic: true, isSecret: false, displayOrder: 15 },
+    { key: 'contact.whatsappNumber', group: 'contact', label: 'WhatsApp number', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 14 },
+    { key: 'contact.address', group: 'contact', label: 'Office address', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 15 },
     { key: 'contact.workingHours', group: 'contact', label: 'Working hours', valueType: 'string', value: 'Mon – Sat, 9:00 AM to 8:00 PM IST', isPublic: true, isSecret: false, displayOrder: 16 },
 
     // ---------------- app links ----------------
@@ -35,19 +36,19 @@ export const SETTING_DEFINITIONS: SettingDefinition[] = [
     { key: 'app.iosUrl', group: 'app', label: 'iOS app URL', valueType: 'string', value: siteConfig.defaults.iosUrl, isPublic: true, isSecret: false, displayOrder: 21 },
 
     // ---------------- social ----------------
-    { key: 'social.facebook', group: 'social', label: 'Facebook URL', valueType: 'string', value: 'https://facebook.com/', isPublic: true, isSecret: false, displayOrder: 30 },
-    { key: 'social.instagram', group: 'social', label: 'Instagram URL', valueType: 'string', value: 'https://instagram.com/', isPublic: true, isSecret: false, displayOrder: 31 },
-    { key: 'social.youtube', group: 'social', label: 'YouTube URL', valueType: 'string', value: 'https://youtube.com/', isPublic: true, isSecret: false, displayOrder: 32 },
-    { key: 'social.linkedin', group: 'social', label: 'LinkedIn URL', valueType: 'string', value: 'https://linkedin.com/', isPublic: true, isSecret: false, displayOrder: 33 },
-    { key: 'social.twitter', group: 'social', label: 'X / Twitter URL', valueType: 'string', value: 'https://x.com/', isPublic: true, isSecret: false, displayOrder: 34 },
-    { key: 'social.telegram', group: 'social', label: 'Telegram URL', valueType: 'string', value: 'https://t.me/', isPublic: true, isSecret: false, displayOrder: 35 },
+    { key: 'social.facebook', group: 'social', label: 'Facebook URL', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 30 },
+    { key: 'social.instagram', group: 'social', label: 'Instagram URL', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 31 },
+    { key: 'social.youtube', group: 'social', label: 'YouTube URL', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 32 },
+    { key: 'social.linkedin', group: 'social', label: 'LinkedIn URL', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 33 },
+    { key: 'social.twitter', group: 'social', label: 'X / Twitter URL', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 34 },
+    { key: 'social.telegram', group: 'social', label: 'Telegram URL', valueType: 'string', value: '', isPublic: true, isSecret: false, displayOrder: 35 },
 
     // ---------------- whatsapp community ----------------
     { key: 'whatsapp.enabled', group: 'whatsapp', label: 'Enable WhatsApp community panel', valueType: 'boolean', value: true, isPublic: true, isSecret: false, displayOrder: 40 },
     { key: 'whatsapp.title', group: 'whatsapp', label: 'Community panel title', valueType: 'string', value: 'Join Our WhatsApp Community', isPublic: true, isSecret: false, displayOrder: 41 },
     { key: 'whatsapp.description', group: 'whatsapp', label: 'Community panel description', valueType: 'string', value: 'Get updates, alerts, PDFs & counselling tips directly!', isPublic: true, isSecret: false, displayOrder: 42 },
     { key: 'whatsapp.groupUrl', group: 'whatsapp', label: 'Community invite link', valueType: 'string', value: siteConfig.defaults.whatsappCommunityUrl, isPublic: true, isSecret: false, displayOrder: 43 },
-    { key: 'whatsapp.qrImageUrl', group: 'whatsapp', label: 'QR code image', valueType: 'image', value: '/brand/whatsapp-qr.svg', isPublic: true, isSecret: false, displayOrder: 44 },
+    { key: 'whatsapp.qrImageUrl', group: 'whatsapp', label: 'QR code image', valueType: 'image', value: '', isPublic: true, isSecret: false, displayOrder: 44 },
     { key: 'whatsapp.campaign', group: 'whatsapp', label: 'Campaign tag', valueType: 'string', value: 'homepage_community', isPublic: true, isSecret: false, displayOrder: 45 },
 
     // ---------------- AI assistant ----------------

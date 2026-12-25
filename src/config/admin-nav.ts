@@ -28,6 +28,8 @@ export const ADMIN_NAV: AdminNavGroup[] = [
         label: 'Catalogue',
         items: [
             { label: 'Colleges', href: '/admin/colleges', icon: 'Building2', permission: 'college.read' },
+            { label: 'Catalogue quality', href: '/admin/catalogue-quality', icon: 'ShieldCheck', permission: 'college.read' },
+            { label: 'Programme evidence', href: '/admin/programmes', icon: 'GraduationCap', permission: 'college.read' },
             { label: 'Courses', href: '/admin/courses', icon: 'GraduationCap', permission: 'course.read' },
             { label: 'Course categories', href: '/admin/course-categories', icon: 'LayoutGrid', permission: 'course.manage' },
             { label: 'Specializations', href: '/admin/specializations', icon: 'ListChecks', permission: 'specialization.manage' },

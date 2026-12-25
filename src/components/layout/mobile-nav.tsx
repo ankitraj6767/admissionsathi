@@ -11,6 +11,7 @@ import { Portal } from '@/components/ui/portal';
 import { BrandLogo } from './brand-logo';
 import type { NavNode } from '@/types/navigation';
 import type { BrandingConfig } from '@/lib/branding';
+import { publicPhone } from '@/lib/public-settings';
 
 /** Mobile drawer navigation with accordion sub-menus and a locked body scroll. */
 export function MobileNav({
@@ -39,6 +40,7 @@ export function MobileNav({
         if (node) node.querySelector<HTMLElement>('[data-drawer-close]')?.focus();
     }, []);
     const open = openForPath === pathname;
+    const contactPhone = publicPhone(phone);
 
     useEffect(() => {
         if (!open) return;
@@ -67,9 +69,13 @@ export function MobileNav({
             }
         };
         document.addEventListener('keydown', onKey);
+        const media = window.matchMedia?.('(min-width: 1280px)');
+        const closeForDesktop = (event: MediaQueryListEvent) => { if (event.matches) setOpenForPath(null); };
+        media?.addEventListener?.('change', closeForDesktop);
         return () => {
             document.body.style.overflow = previous;
             document.removeEventListener('keydown', onKey);
+            media?.removeEventListener?.('change', closeForDesktop);
             if (trigger?.getClientRects().length) trigger.focus();
         };
     }, [open]);
@@ -111,10 +117,10 @@ export function MobileNav({
                             role="dialog"
                             aria-modal="true"
                             aria-label="Site menu"
-                            className="absolute right-0 top-0 flex h-full w-[86vw] max-w-[380px] animate-[slideInRight_.24s_var(--ease-premium)] flex-col bg-white shadow-pop"
+                            className="absolute right-0 top-0 flex h-full w-[92vw] max-w-[400px] animate-[slideInRight_.24s_var(--ease-premium)] flex-col bg-white shadow-pop"
                         >
-                            <div className="flex shrink-0 items-center justify-between border-b border-line px-4 py-3">
-                                <BrandLogo showTagline={false} branding={branding} />
+                            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 py-3">
+                                <BrandLogo compact showTagline={false} branding={branding} />
                                 <button
                                     type="button"
                                     onClick={() => setOpenForPath(null)}
@@ -156,6 +162,9 @@ export function MobileNav({
                                                                     <li key={child.id}>
                                                                         <Link
                                                                             href={child.url}
+                                                                            onClick={() => setOpenForPath(null)}
+                                                                            target={child.openInNewTab ? '_blank' : undefined}
+                                                                            rel={child.openInNewTab ? 'noopener noreferrer' : undefined}
                                                                             aria-current={pathname === child.url ? "page" : undefined}
                                                                             className="flex min-h-[44px] items-center gap-2 rounded-[10px] px-3 text-[13px] font-medium text-ink-soft hover:bg-muted hover:text-navy-700"
                                                                         >
@@ -165,7 +174,7 @@ export function MobileNav({
                                                                                     className="h-4 w-4 shrink-0"
                                                                                 />
                                                                             ) : null}
-                                                                            <span className="truncate">{child.label}</span>
+                                                                            <span className="min-w-0 break-words">{child.label}</span>
                                                                             {child.isNew ? (
                                                                                 <span className="rounded-pill bg-orange-50 px-1.5 text-[9px] font-bold uppercase text-orange-700">
                                                                                     New
@@ -180,6 +189,9 @@ export function MobileNav({
                                                 ) : (
                                                     <Link
                                                         href={item.url}
+                                                        onClick={() => setOpenForPath(null)}
+                                                        target={item.openInNewTab ? '_blank' : undefined}
+                                                        rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
                                                         aria-current={pathname === item.url ? "page" : undefined}
                                                         className="flex min-h-[46px] items-center rounded-[10px] px-3 text-[14px] font-semibold text-ink hover:bg-muted"
                                                     >
@@ -221,13 +233,13 @@ export function MobileNav({
                                             </Link>
                                         </Button>
                                     )}
-                                    {phone ? (
+                                    {contactPhone ? (
                                         <a
-                                            href={`tel:${phone.replace(/\s/g, '')}`}
+                                            href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}
                                             className="flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] bg-green-50 text-[13px] font-bold text-green"
                                         >
                                             <Phone className="h-4 w-4" aria-hidden />
-                                            {phone}
+                                            {contactPhone}
                                         </a>
                                     ) : null}
                                 </div>

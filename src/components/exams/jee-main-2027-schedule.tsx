@@ -5,7 +5,7 @@ type Schedule = NonNullable<ReturnType<typeof jeeMain2027Schedule>>;
 
 export function JeeMain2027Schedule({ schedule }: { schedule: Schedule }) {
     return (
-        <SectionCard title="Verified JEE Main 2027 Session 1 dates" icon="CalendarDays">
+        <SectionCard title="JEE Main 2027: Session 1 and Session 2" icon="CalendarDays">
             <dl className="space-y-3 text-sm">
                 <div>
                     <dt className="font-semibold text-ink">Regular registration</dt>
@@ -39,9 +39,23 @@ export function JeeMain2027Schedule({ schedule }: { schedule: Schedule }) {
                     <dd className="mt-1 text-ink-soft">{schedule.examDates}.</dd>
                 </div>
             </dl>
+            <h3 className="mt-5 border-t border-line pt-4 text-base font-bold text-ink">Session 2 (April)</h3>
+            <dl className="mt-2 space-y-2 text-sm">
+                {[
+                    ['Registration opens',schedule.session2.registrationOpens],
+                    ['Regular registration closes',schedule.session2.regularCloses],
+                    ['Late registration closes',schedule.session2.lateCloses],
+                    ['Correction opens',schedule.session2.correctionOpens],
+                    ['Correction closes',schedule.session2.correctionCloses],
+                    ['City intimation',schedule.session2.cityIntimation],
+                    ['Admit card',schedule.session2.admitCard],
+                ].map(([event,date])=>typeof date==='object' ? <div key={String(event)}><dt className="font-semibold text-ink">{String(event)}</dt><dd className="text-ink-soft"><time dateTime={date.iso}>{date.label}</time></dd></div>:null)}
+                <div><dt className="font-semibold text-ink">Session 2 exam dates</dt><dd>{schedule.session2.examDates}</dd></div>
+            </dl>
+            <a href={schedule.session2.source} className="mt-2 inline-block text-sm font-semibold text-navy-600 underline">Official NTA 2027 bulletin</a>
             <p className="mt-3 text-sm text-ink-soft">
                 NTA allows one correction submission. Check Annexure I of the correction notice for permitted changes.
-                Check the official portal for Session 2 and later updates.
+                Check the official portal for subsequent updates.
             </p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
                 <a href={schedule.registrationNotice} className="text-navy-600 underline">NTA registration notice (PDF)</a>

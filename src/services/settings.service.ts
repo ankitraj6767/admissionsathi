@@ -6,6 +6,7 @@ import {
     upsertSetting,
 } from '@/db/repositories/settings.repository';
 import { SETTING_DEFAULTS } from '@/config/settings-schema';
+import { sanitizePublicSettings } from '@/lib/public-settings';
 import { readSubmittedSettingValue } from '@/lib/settings-payload';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { markReadFailure } from '@/lib/db-read-context';
@@ -16,20 +17,20 @@ export type PublicSettings = Record<string, unknown>;
 export async function readPublicSettings(): Promise<PublicSettings> {
     try {
         const stored = await getPublicSettings();
-        return { ...SETTING_DEFAULTS, ...stored };
+        return sanitizePublicSettings({ ...SETTING_DEFAULTS, ...stored });
     } catch (error) {
         markReadFailure();
         logger.error('settings.load_failed', {
             error: error instanceof Error ? error.message : String(error),
         });
-        return { ...SETTING_DEFAULTS };
+        return sanitizePublicSettings(SETTING_DEFAULTS);
     }
 }
 
 // Settings-only consumers include the manifest, auth screens and admin area.
 const loadPublicSettings = cached(
     readPublicSettings,
-    ['public-settings'],
+    ['public-settings-v2'],
     { tags: [CACHE_TAGS.settings], revalidate: CACHE_TTL.long },
 );
 

@@ -5,6 +5,7 @@ import { BrandIcon } from '@/components/ui/brand-icon';
 import { faApple } from '@fortawesome/free-brands-svg-icons/faApple';
 import { faGooglePlay } from '@fortawesome/free-brands-svg-icons/faGooglePlay';
 import { cn } from '@/lib/utils';
+import { publicDestination } from '@/lib/public-settings';
 import type { AppDownloadConfig } from '@/schemas/homepage.schema';
 
 const TONE_CLASSES: Record<string, string> = {
@@ -41,7 +42,9 @@ export function AppDownloadSection({
     qrImageUrl?: string;
 }) {
     // Nothing to send anyone to — render nothing rather than a dead band.
-    if (!androidUrl && !iosUrl) return null;
+    const android = publicDestination(androidUrl);
+    const ios = publicDestination(iosUrl);
+    if (!android && !ios) return null;
 
     return (
         <section
@@ -93,9 +96,9 @@ export function AppDownloadSection({
                     ) : null}
 
                     <div className="flex flex-col gap-2">
-                        {androidUrl ? (
+                        {android ? (
                             <SafeLink
-                                href={androidUrl}
+                                href={android}
                                 showIcon={false}
                                 className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800 transition-transform hover:-translate-y-0.5"
                             >
@@ -103,9 +106,9 @@ export function AppDownloadSection({
                                 Google Play
                             </SafeLink>
                         ) : null}
-                        {iosUrl ? (
+                        {ios ? (
                             <SafeLink
-                                href={iosUrl}
+                                href={ios}
                                 showIcon={false}
                                 className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-white/30 bg-white/10 px-4 text-[13px] font-bold text-white transition-colors hover:bg-white/20"
                             >

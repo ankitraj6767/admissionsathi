@@ -8,22 +8,27 @@ import { cn } from '@/lib/utils';
 /**
  * Shared dynamic site wordmark. The configured asset fills the emblem slot,
  * while the site name and tagline remain live text sourced from settings.
- * The inline emblem is a resilient fallback when an asset cannot be loaded.
+ * The inline emblem is used for the bundled wordmark and failed assets.
  */
 export function BrandLogo({
     className,
     variant = 'light',
     showTagline = true,
+    compact = false,
     href = '/',
     branding = DEFAULT_BRANDING,
 }: {
     className?: string;
     variant?: 'light' | 'dark';
     showTagline?: boolean;
+    compact?: boolean;
     href?: string | null;
     branding?: BrandingConfig;
 }) {
     const assetUrl = variant === 'dark' ? branding.logoDarkUrl : branding.logoUrl;
+    // The bundled SVGs are complete wordmarks, not square emblems. Render
+    // the inline mark with live CMS text instead of cropping/duplicating them.
+    const usesBundledWordmark = assetUrl === DEFAULT_BRANDING.logoUrl || assetUrl === DEFAULT_BRANDING.logoDarkUrl;
     const [failedAsset, setFailedAsset] = useState<string | null>(null);
     const navy = variant === 'light' ? '#073174' : '#FFFFFF';
     const soft = variant === 'light' ? '#667085' : 'rgba(255,255,255,0.72)';
@@ -32,8 +37,8 @@ export function BrandLogo({
     const primary = words.join(' ') || branding.name;
 
     const content = (
-        <span className={cn('inline-flex items-center gap-2.5', className)}>
-            {assetUrl && failedAsset !== assetUrl ? (
+        <span className={cn('inline-flex min-w-0 items-center gap-2.5', compact && 'gap-1.5 sm:gap-2.5', className)}>
+            {assetUrl && !usesBundledWordmark && failedAsset !== assetUrl ? (
                 // Branding URLs are administrator-controlled and may point to
                 // any HTTPS media host allowed by the deployment CSP.
                 // eslint-disable-next-line @next/next/no-img-element
@@ -41,13 +46,13 @@ export function BrandLogo({
                     src={assetUrl}
                     alt=""
                     aria-hidden="true"
-                    className="h-12 w-12 shrink-0 rounded-full bg-white object-cover"
+                    className={cn('h-12 w-12 shrink-0 rounded-full bg-white object-contain', compact && 'h-9 w-9 sm:h-11 sm:w-11')}
                     decoding="async"
                     onError={() => setFailedAsset(assetUrl)}
                 />
             ) : (
-                <span className="relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full">
-                    <svg viewBox="0 0 44 44" className="h-12 w-12" aria-hidden="true">
+                <span className={cn('relative inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full', compact && 'h-9 w-9 sm:h-11 sm:w-11')}>
+                    <svg viewBox="0 0 44 44" className='h-full w-full' aria-hidden="true">
                         <circle cx="22" cy="22" r="20.5" fill={variant === 'light' ? '#EEF4FF' : 'rgba(255,255,255,0.12)'} />
                         <path d="M22 9.5 34 15l-12 5.5L10 15l12-5.5Z" fill={variant === 'light' ? '#073174' : '#FFFFFF'} />
                         <path d="M22 22.6 31 18.5v5.4c0 3.6-3.9 6.6-9 6.6s-9-3-9-6.6v-5.4l9 4.1Z" fill="#FF6B17" />
@@ -59,12 +64,12 @@ export function BrandLogo({
             )}
 
             <span className="flex min-w-0 flex-col leading-none">
-                <span className="flex items-baseline gap-1 font-display text-[17px] font-extrabold tracking-tight">
-                    <span className="truncate uppercase" style={{ color: navy }}>{primary}</span>
-                    {accent ? <span className="shrink-0 uppercase text-orange">{accent}</span> : null}
+                <span className={cn('flex min-w-0 flex-wrap items-baseline gap-x-1 gap-y-0.5 font-display text-[17px] font-extrabold tracking-tight', compact && 'text-sm sm:text-[17px]')}>
+                    <span data-brand-name className="min-w-0 break-words uppercase" style={{ color: navy }}>{primary}</span>
+                    {accent ? <span data-brand-name className="min-w-0 break-words uppercase text-orange">{accent}</span> : null}
                 </span>
                 {showTagline ? (
-                    <span className="mt-1 truncate text-[10px] font-medium tracking-wide" style={{ color: soft }}>
+                    <span className={cn('mt-1 truncate text-[10px] font-medium tracking-wide', compact && 'hidden sm:block')} style={{ color: soft }}>
                         {branding.tagline}
                     </span>
                 ) : null}
@@ -75,7 +80,7 @@ export function BrandLogo({
     if (!href) return content;
 
     return (
-        <Link href={href} className="inline-flex shrink-0 items-center" aria-label={`${branding.name} home`}>
+        <Link href={href} className={cn('inline-flex min-w-0 max-w-full items-center')} aria-label={`${branding.name} home`}>
             {content}
         </Link>
     );

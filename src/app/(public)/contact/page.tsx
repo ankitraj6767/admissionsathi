@@ -6,7 +6,6 @@ import { SectionCard } from '@/components/shared/content-blocks';
 import { ContactForm } from '@/components/forms/contact-form';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
-import { siteConfig } from '@/config/site';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildOrganizationJsonLd } from '@/lib/seo/json-ld';
 import type { BreadcrumbItem } from '@/types/common';
@@ -14,7 +13,7 @@ import type { BreadcrumbItem } from '@/types/common';
 export const metadata: Metadata = buildMetadata({
     title: 'Contact Admission Sathi — Support, Counselling & Partnerships',
     description:
-        'Talk to the Admission Sathi team. Call or WhatsApp our counsellors, email support, or send us a message about admissions, exams, education loans and partnerships.',
+        'Send a message to the Admission Sathi team about admissions, exams, education finance or partnerships.',
     path: '/contact',
     keywords: ['contact admission sathi', 'admission helpline', 'counselling support'],
 });
@@ -29,11 +28,11 @@ function dialable(value: string): string {
 export default async function ContactPage() {
     const settings = await getLayoutSettings();
 
-    const phone = readString(settings, 'contact.phone', siteConfig.defaults.supportPhone);
-    const email = readString(settings, 'contact.email', siteConfig.defaults.supportEmail);
-    const whatsapp = readString(settings, 'contact.whatsappNumber', phone);
-    const address = readString(settings, 'contact.address', 'Admission Sathi, Patna, Bihar, India');
-    const hours = readString(settings, 'contact.workingHours', 'Mon – Sat, 9:00 AM to 8:00 PM IST');
+    const phone = readString(settings, 'contact.phone', '');
+    const email = readString(settings, 'contact.email', '');
+    const whatsapp = readString(settings, 'contact.whatsappNumber', '');
+    const address = readString(settings, 'contact.address', '');
+    const hours = readString(settings, 'contact.workingHours', '');
     const consentText = readString(
         settings,
         'legal.consentText',
@@ -53,9 +52,9 @@ export default async function ContactPage() {
             />
 
             <PageHeader
-                eyebrow="We reply within a working day"
+                eyebrow="Help & support"
                 title="Contact Admission Sathi"
-                description="Questions about admissions, entrance exams, education loans or a partnership? Reach the team directly — no bots, no call centres."
+                description="Questions about admissions, entrance exams, education loans or a partnership? Choose a configured contact channel or send us your enquiry."
                 breadcrumbs={BREADCRUMBS}
             />
 
@@ -64,74 +63,85 @@ export default async function ContactPage() {
                     <ContactForm consentText={consentText} />
 
                     <aside className="space-y-4">
-                        <SectionCard title="Talk to us" icon="Headphones" description={hours}>
+                        <SectionCard title="Talk to us" icon="Headphones">
+                            {!phone && !whatsapp && !email && !address ? <p className="mb-3 text-sm text-ink-soft">Send your enquiry using the contact form.</p> : null}
                             <ul className="space-y-2.5">
-                                <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
-                                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
-                                    <span className="min-w-0">
-                                        <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
-                                            Phone
+                                {phone ? (
+                                    <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
+                                        <Phone className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
+                                        <span className="min-w-0">
+                                            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
+                                                Phone
+                                            </span>
+                                            <a
+                                                href={`tel:${dialable(phone)}`}
+                                                className="block break-words text-[14px] font-extrabold text-navy-700 hover:text-orange"
+                                            >
+                                                {phone}
+                                            </a>
                                         </span>
-                                        <a
-                                            href={`tel:${dialable(phone)}`}
-                                            className="block break-words text-[14px] font-extrabold text-navy-700 hover:text-orange"
-                                        >
-                                            {phone}
-                                        </a>
-                                    </span>
                                 </li>
+                                ) : null}
 
-                                <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
-                                    <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden />
-                                    <span className="min-w-0">
-                                        <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
-                                            WhatsApp
+                                {whatsapp ? (
+                                    <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
+                                        <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden />
+                                        <span className="min-w-0">
+                                            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
+                                                WhatsApp
+                                            </span>
+                                            <a
+                                                href={`https://wa.me/${dialable(whatsapp).replace(/^\+/, '')}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="block break-words text-[13.5px] font-bold text-navy-700 hover:text-orange"
+                                            >
+                                                Chat with a counsellor
+                                            </a>
                                         </span>
-                                        <a
-                                            href={`https://wa.me/${dialable(whatsapp).replace(/^\+/, '')}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="block break-words text-[13.5px] font-bold text-navy-700 hover:text-orange"
-                                        >
-                                            Chat with a counsellor
-                                        </a>
-                                    </span>
                                 </li>
+                                ) : null}
 
-                                <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
-                                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
-                                    <span className="min-w-0">
-                                        <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
-                                            Email
+                                {email ? (
+                                    <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
+                                        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
+                                        <span className="min-w-0">
+                                            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
+                                                Email
+                                            </span>
+                                            <a
+                                                href={`mailto:${email}`}
+                                                className="block break-words text-[13.5px] font-bold text-navy-700 hover:text-orange"
+                                            >
+                                                {email}
+                                            </a>
                                         </span>
-                                        <a
-                                            href={`mailto:${email}`}
-                                            className="block break-words text-[13.5px] font-bold text-navy-700 hover:text-orange"
-                                        >
-                                            {email}
-                                        </a>
-                                    </span>
                                 </li>
+                                ) : null}
 
-                                <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
-                                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
-                                    <span className="min-w-0">
-                                        <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
-                                            Office
+                                {address ? (
+                                    <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
+                                        <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
+                                        <span className="min-w-0">
+                                            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
+                                                Office
+                                            </span>
+                                            <span className="block text-[12.5px] leading-relaxed text-ink">{address}</span>
                                         </span>
-                                        <span className="block text-[12.5px] leading-relaxed text-ink">{address}</span>
-                                    </span>
                                 </li>
+                                ) : null}
 
-                                <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
-                                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
-                                    <span className="min-w-0">
-                                        <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
-                                            Support hours
+                                {hours ? (
+                                    <li className="flex items-start gap-2.5 rounded-[10px] border border-line px-3 py-2.5">
+                                        <Clock className="mt-0.5 h-4 w-4 shrink-0 text-navy-600" aria-hidden />
+                                        <span className="min-w-0">
+                                            <span className="block text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
+                                                Support hours
+                                            </span>
+                                            <span className="block text-[12.5px] leading-relaxed text-ink">{hours}</span>
                                         </span>
-                                        <span className="block text-[12.5px] leading-relaxed text-ink">{hours}</span>
-                                    </span>
                                 </li>
+                                ) : null}
                             </ul>
                         </SectionCard>
 
@@ -163,7 +173,7 @@ export default async function ContactPage() {
                                 </li>
                             </ul>
                             <p className="mt-3 text-[11.5px] leading-relaxed text-ink-soft">
-                                We are an independent guidance platform. We never charge students for counselling.
+                                For admission guidance, use the counselling request form.
                             </p>
                         </SectionCard>
                     </aside>

@@ -53,7 +53,7 @@ export default async function CollegeOverviewPage({
                     id="courses"
                     title="Courses offered"
                     icon="GraduationCap"
-                    description={`${courses.length} programmes with indicative fees`}
+                    description={`${courses.length} published programme records. Missing fees and seats are not verified.`}
                     actions={
                         <Link href={`/colleges/${college.slug}/courses`} className="link-more">
                             View all →
@@ -71,7 +71,8 @@ export default async function CollegeOverviewPage({
                                         <th className="py-2 pr-3">Level</th>
                                         <th className="py-2 pr-3">Duration</th>
                                         <th className="py-2 pr-3">Seats</th>
-                                        <th className="py-2">Annual fee</th>
+                                        <th className="py-2 pr-3">Annual fee</th>
+                                        <th className="py-2">Official source</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -81,7 +82,8 @@ export default async function CollegeOverviewPage({
                                             <td className="py-2.5 pr-3 text-ink-soft">{row.level}</td>
                                             <td className="py-2.5 pr-3 text-ink-soft">{row.durationLabel}</td>
                                             <td className="py-2.5 pr-3 text-ink-soft">{row.totalSeats ?? '—'}</td>
-                                            <td className="py-2.5 font-bold text-ink">{formatCompactINR(row.annualFee)}</td>
+                                            <td className="py-2.5 pr-3 font-bold text-ink">{row.annualFee != null ? formatCompactINR(row.annualFee) : 'Not verified'}</td>
+                                            <td className="py-2.5 text-ink-soft"><SafeLink href={row.provenance?.programmeSourceUrl} className="font-semibold text-navy-700 underline underline-offset-2" fallback={<span>Not recorded</span>}>Source</SafeLink></td>
                                         </tr>
                                     ))}
                                 </tbody>

@@ -35,6 +35,7 @@ export default async function BookCounsellingPage({
         query.counsellor ? getCounsellor(query.counsellor) : null,
     ]);
     const slots = counsellor ? await getAvailableSlots(counsellor) : undefined;
+    const supportPhone = readString(settings, 'contact.phone', '');
 
     return (
         <>
@@ -112,16 +113,13 @@ export default async function BookCounsellingPage({
                             </Link>
                         </SectionCard>
 
-                        <SectionCard title="Prefer to talk now?" icon="Phone">
-                            <a
-                                href={`tel:${readString(settings, 'contact.phone', '').replace(/\s/g, '')}`}
-                                className="block text-[15px] font-extrabold text-navy-700"
-                            >
-                                {readString(settings, 'contact.phone', '')}
-                            </a>
-                            <p className="mt-1 text-[11.5px] text-ink-soft">
-                                {readString(settings, 'contact.workingHours', '')}
-                            </p>
+                        <SectionCard title="Need more help?" icon="Phone">
+                            {supportPhone ? (
+                                <a href={`tel:${supportPhone.replace(/[^+\d]/g, '')}`} className="block text-base font-extrabold text-navy-700">{supportPhone}</a>
+                            ) : null}
+                            <Link href="/contact" className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-muted">
+                                Contact the team
+                            </Link>
                         </SectionCard>
                     </aside>
                 </div>

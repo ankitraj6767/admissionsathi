@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { publicDestination } from '@/lib/public-settings';
 
 /** WhatsApp community CTA with campaign tracking and optional QR code. */
 export function WhatsappPanel({
@@ -22,9 +23,8 @@ export function WhatsappPanel({
     campaign?: string;
     showQr: boolean;
 }) {
-    const href = campaign
-        ? `${groupUrl}${groupUrl.includes('?') ? '&' : '?'}utm_source=website&utm_campaign=${encodeURIComponent(campaign)}`
-        : groupUrl;
+    const href = publicDestination(groupUrl);
+    if (!href) return null;
 
     return (
         <section
@@ -52,13 +52,13 @@ export function WhatsappPanel({
                                 properties: { placement: 'homepage_community', campaign: campaign ?? '' },
                             })
                         }
-                        className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-white px-3 text-[11.5px] font-bold text-purple transition-transform hover:-translate-y-0.5"
+                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-purple transition-colors hover:bg-purple-50"
                     >
                         {ctaLabel}
                     </a>
                 </div>
 
-                {showQr && qrImageUrl ? (
+                {showQr && qrImageUrl && qrImageUrl !== '/brand/whatsapp-qr.svg' ? (
                     <span className="hidden shrink-0 rounded-[10px] bg-white p-1.5 sm:inline-flex">
                         <Image
                             src={qrImageUrl}

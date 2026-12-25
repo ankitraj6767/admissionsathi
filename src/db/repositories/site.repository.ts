@@ -35,20 +35,32 @@ const SITEMAP_FILTER = {
 
 /* ------------------------------- navigation ------------------------------- */
 
-type PublicMenuItems = Record<'header' | 'footer' | 'legal', NavigationItemDoc[]>;
+type PublicMenuItems = Record<'header' | 'footer' | 'legal', NavigationItemDoc[]> & {
+    configuredStudentTools: { menuKey: 'header' | 'footer'; url: string }[];
+};
 
 /** A single read on cache refresh, with an independent limit for each menu. */
 export async function listPublicMenuItems(): Promise<PublicMenuItems> {
+    const studentToolUrl = /^\/(?:admission-planner|college-match)(?:[/?#]|$)/;
     const [menus] = await aggregateLean<PublicMenuItems>(NavigationItem, [
-        { $match: { status: 'active', menuKey: { $in: ['header', 'footer', 'legal'] } } },
+        { $match: {
+            menuKey: { $in: ['header', 'footer', 'legal'] },
+            $or: [{ status: 'active' }, { menuKey: { $in: ['header', 'footer'] }, url: studentToolUrl }],
+        } },
         { $sort: { displayOrder: 1, _id: 1 } },
         { $facet: {
-            header: [{ $match: { menuKey: 'header' } }, { $limit: 400 }],
-            footer: [{ $match: { menuKey: 'footer' } }, { $limit: 400 }],
-            legal: [{ $match: { menuKey: 'legal' } }, { $limit: 400 }],
+            header: [{ $match: { menuKey: 'header', status: 'active' } }, { $limit: 400 }],
+            footer: [{ $match: { menuKey: 'footer', status: 'active' } }, { $limit: 400 }],
+            legal: [{ $match: { menuKey: 'legal', status: 'active' } }, { $limit: 400 }],
+            // Hidden entries must also count as an explicit CMS decision. Only
+            // route and menu are returned; no hidden copy or permissions leave the DB.
+            configuredStudentTools: [
+                { $match: { menuKey: { $in: ['header', 'footer'] }, url: studentToolUrl } },
+                { $project: { _id: 0, menuKey: 1, url: 1 } },
+            ],
         } },
     ]);
-    return menus ?? { header: [], footer: [], legal: [] };
+    return menus ?? { header: [], footer: [], legal: [], configuredStudentTools: [] };
 }
 
 export async function listAllNavigationItems(limit = 500): Promise<NavigationItemDoc[]> {

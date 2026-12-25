@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { publicDestination } from '../../src/lib/public-settings';
 import { expectNoHorizontalOverflow, expectSingleH1, gotoStable } from './helpers';
 
 test.describe('homepage', () => {
@@ -86,7 +87,7 @@ test.describe('homepage', () => {
         await expect(page.getByRole('combobox').first()).toBeVisible();
     });
 
-    test('footer social links use their matching brand icons', async ({ page }) => {
+    test('configured footer social links use matching brand icons and real destinations', async ({ page }) => {
         await gotoStable(page, '/');
 
         const footer = page.locator('footer').first();
@@ -101,12 +102,49 @@ test.describe('homepage', () => {
 
         for (const [label, iconName] of socialIcons) {
             const link = footer.getByRole('link', { name: label, exact: true });
-            await expect(link, `${label} footer link`).toHaveCount(1);
+            if ((await link.count()) === 0) continue;
+            await expect(link, label + ' footer link').toHaveCount(1);
+            const href = (await link.getAttribute('href'))!;
+            expect(publicDestination(href)).toBe(href);
             await expect(link.locator(`[data-brand-icon="${iconName}"]`), `${label} brand icon`).toHaveCount(1);
             await expect(link).toHaveAttribute('target', '_blank');
             await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
         }
     });
+
+    for (const width of [320, 360, 390]) {
+        test(`mobile wordmark and controls are fully visible at ${width}px`, async ({ page }) => {
+            await page.setViewportSize({ width, height: 800 });
+            await gotoStable(page, '/');
+            const header = page.locator('header').first();
+            const brand = header.locator('a').filter({ has: page.locator('[data-brand-name]') }).first();
+            const search = header.getByRole('button', { name: 'Search', exact: true });
+            const menu = header.getByRole('button', { name: 'Open menu', exact: true });
+            await expect(brand).toBeVisible();
+            await expect(search).toBeVisible();
+            await expect(menu).toBeVisible();
+            await page.evaluate(async () => { await document.fonts.ready; });
+            const layout = await brand.evaluate((element) => {
+                const bounds = element.getBoundingClientRect();
+                const names = Array.from(element.querySelectorAll<HTMLElement>('[data-brand-name]'));
+                return {
+                    right: bounds.right,
+                    noClippedName: names.length > 0 && names.every((name) =>
+                        name.scrollWidth <= name.clientWidth + 1 &&
+                        name.scrollHeight <= name.clientHeight + 1 &&
+                        name.getBoundingClientRect().right <= bounds.right + 1,
+                    ),
+                };
+            });
+            expect(layout.noClippedName).toBe(true);
+            const searchBox = await search.boundingBox();
+            expect(searchBox).not.toBeNull();
+            expect(layout.right).toBeLessThanOrEqual(searchBox!.x);
+            const headerBounds = await header.boundingBox();
+            expect(headerBounds).not.toBeNull();
+            expect(headerBounds!.x + headerBounds!.width).toBeLessThanOrEqual(width + 1);
+        });
+    }
 
     for (const width of [360, 390, 768, 1280]) {
         test(`no horizontal overflow at ${width}px`, async ({ page }) => {

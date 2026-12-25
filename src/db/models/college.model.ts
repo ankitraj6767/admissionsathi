@@ -303,7 +303,8 @@ export interface CollegeCourseDoc {
     specializationName?: string;
     level: string;
     durationLabel: string;
-    studyMode: string;
+    durationMonths?: number;
+    studyMode?: string;
     totalSeats?: number;
     annualFee?: number;
     totalFee?: number;
@@ -311,7 +312,17 @@ export interface CollegeCourseDoc {
     eligibility?: string;
     examsAccepted: Types.ObjectId[];
     cutoffSummary?: string;
-    admissionOpen: boolean;
+    /** Unspecified is unknown, not closed. */
+    admissionOpen?: boolean;
+    provenance?: {
+        sourceId: string;
+        programmeSourceUrl: string;
+        admissionsUrl: string;
+        retrievedOn: string;
+        additionalEvidenceUrls?: string[];
+        admissionRoute?: string;
+        evidenceNote?: string;
+    };
     applicationDeadline?: Date;
     status: 'active' | 'inactive' | 'archived';
     createdAt: Date;
@@ -329,7 +340,8 @@ const collegeCourseSchema = new Schema<CollegeCourseDoc>(
         specializationName: { type: String, trim: true },
         level: { type: String, required: true, trim: true },
         durationLabel: { type: String, required: true, trim: true },
-        studyMode: { type: String, enum: STUDY_MODES, default: 'Full Time' },
+        durationMonths: { type: Number, min: 1, max: 120 },
+        studyMode: { type: String, enum: STUDY_MODES },
         totalSeats: { type: Number, min: 0 },
         annualFee: { type: Number, min: 0 },
         totalFee: { type: Number, min: 0 },
@@ -337,7 +349,22 @@ const collegeCourseSchema = new Schema<CollegeCourseDoc>(
         eligibility: { type: String, trim: true, maxlength: 2000 },
         examsAccepted: [{ type: Schema.Types.ObjectId, ref: 'Exam' }],
         cutoffSummary: { type: String, trim: true, maxlength: 1000 },
-        admissionOpen: { type: Boolean, default: true },
+        admissionOpen: { type: Boolean },
+        provenance: {
+            type: new Schema(
+                {
+                    sourceId: { type: String, required: true, trim: true },
+                    programmeSourceUrl: { type: String, required: true, trim: true },
+                    admissionsUrl: { type: String, required: true, trim: true },
+                    retrievedOn: { type: String, required: true },
+                    additionalEvidenceUrls: { type: [String], default: undefined },
+                    admissionRoute: { type: String, trim: true },
+                    evidenceNote: { type: String, trim: true },
+                },
+                { _id: false },
+            ),
+            default: undefined,
+        },
         applicationDeadline: Date,
         status: statusField,
     },

@@ -1,0 +1,419 @@
+{
+  "cycle": 2027,
+  "verifiedOn": "2026-12-26",
+  "exams": [
+    {
+      "slug": "jee-main",
+      "officialWebsite": "https://jeemain.nta.nic.in/",
+      "conductingBody": "National Testing Agency",
+      "identitySource": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+      "cycleNote": "The NTA 2027 information bulletin publishes two distinct sessions. Applicants should check subsequent notices and their individual admit card.",
+      "events": [
+        {
+          "key": "s1-registration",
+          "event": "Session 1 application window",
+          "date": "2026-10-24",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2026-11-22T23:50:00+05:30",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s1-late",
+          "event": "Session 1 late application window",
+          "date": "2026-11-23",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2026-11-26T23:50:00+05:30",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s1-correction",
+          "event": "Session 1 correction window",
+          "date": "2026-11-27",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2026-11-29T23:50:00+05:30",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s1-city",
+          "event": "Session 1 exam city announcement",
+          "date": "2026-12-30",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s1-admit",
+          "event": "Session 1 admit card",
+          "date": "2027-01-13",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s2-registration",
+          "event": "Session 2 application window",
+          "date": "2027-01-05",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2027-02-03T23:50:00+05:30",
+          "sessionLabel": "Session 2",
+          "tentative": false
+        },
+        {
+          "key": "s2-late",
+          "event": "Session 2 late application window",
+          "date": "2027-02-04",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2027-02-07T23:50:00+05:30",
+          "sessionLabel": "Session 2",
+          "tentative": false
+        },
+        {
+          "key": "s2-correction",
+          "event": "Session 2 correction window",
+          "date": "2027-02-08",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2027-02-10T23:50:00+05:30",
+          "sessionLabel": "Session 2",
+          "tentative": false
+        },
+        {
+          "key": "s2-city",
+          "event": "Session 2 exam city announcement",
+          "date": "2027-03-12",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "sessionLabel": "Session 2",
+          "tentative": false
+        },
+        {
+          "key": "s2-admit",
+          "event": "Session 2 admit card",
+          "date": "2027-03-25",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "sessionLabel": "Session 2",
+          "tentative": false
+        },
+        {
+          "key": "s1-exam1",
+          "event": "Session 1 exams (20–24 January)",
+          "date": "2027-01-20",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2027-01-24",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s1-exam2",
+          "event": "Session 1 exam (28 January)",
+          "date": "2027-01-28",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "sessionLabel": "Session 1",
+          "tentative": false
+        },
+        {
+          "key": "s2-exam",
+          "event": "Session 2 exams (2–7 April)",
+          "date": "2027-04-02",
+          "sourceUrl": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf#page=6",
+          "endDate": "2027-04-07",
+          "sessionLabel": "Session 2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "jee-advanced",
+      "officialWebsite": "https://jeeadv.ac.in/",
+      "conductingBody": "Indian Institute of Technology Delhi (2027 organizing institute)",
+      "identitySource": "https://jeeadv.ac.in/contact.html",
+      "cycleNote": "The 2027 organizing institute is IIT Delhi. Check the official portal for application and eligibility announcements.",
+      "events": [
+        {
+          "key": "exam",
+          "event": "JEE Advanced examination",
+          "date": "2027-05-23",
+          "sourceUrl": "https://jeeadv.ac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "neet-ug",
+      "officialWebsite": "https://neet.nta.nic.in/",
+      "conductingBody": "National Testing Agency",
+      "identitySource": "https://neet.nta.nic.in/",
+      "cycleNote": "The 2027 examination schedule was not verified from the issuing authority. Follow the official portal for the applicable bulletin.",
+      "events": []
+    },
+    {
+      "slug": "neet-pg",
+      "officialWebsite": "https://www.natboard.edu.in/viewnbeexam?exam=neetpg",
+      "conductingBody": "National Board of Examinations in Medical Sciences",
+      "identitySource": "https://www.natboard.edu.in/viewnbeexam?exam=neetpg",
+      "cycleNote": "The 2027 examination schedule was not verified. Consult NBEMS notices for the applicable cycle.",
+      "events": []
+    },
+    {
+      "slug": "cuet-ug",
+      "officialWebsite": "https://cuet.nta.nic.in/",
+      "conductingBody": "National Testing Agency",
+      "identitySource": "https://cuet.nta.nic.in/",
+      "cycleNote": "The 2027 undergraduate schedule was not verified. The CUET undergraduate and postgraduate examinations are separate.",
+      "events": []
+    },
+    {
+      "slug": "cat",
+      "officialWebsite": "https://iimcat.ac.in/",
+      "conductingBody": "Indian Institutes of Management",
+      "identitySource": "https://iimcat.ac.in/",
+      "cycleNote": "The CAT 2027 date and coordinating IIM were not verified. CAT 2026 dates are not CAT 2027 dates, even when admissions begin in 2027.",
+      "events": []
+    },
+    {
+      "slug": "clat",
+      "officialWebsite": "https://consortiumofnlus.ac.in/clat-2027/index.html",
+      "conductingBody": "Consortium of National Law Universities",
+      "identitySource": "https://consortiumofnlus.ac.in/clat-2027/index.html",
+      "cycleNote": "CLAT 2027 was scheduled in December 2026 for its admission cycle. The Consortium's 21 December notice put undergraduate counselling registration on hold; check the issuer's revised timetable. Source: https://s3.ap-south-1.amazonaws.com/files2027.consortiumofnlus.ac.in/sites/consortiumofnlus.ac.in/entity-uploads/notification/attachment/Attachment_7e6d86f51b3e43038fff19d6207dc46e_53529.pdf#page=1",
+      "events": [
+        {
+          "key": "registration",
+          "event": "Registration window",
+          "date": "2026-08-03",
+          "sourceUrl": "https://consortiumofnlus.ac.in/clat-2027/index.html",
+          "endDate": "2026-11-07",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "CLAT examination",
+          "date": "2026-12-06",
+          "sourceUrl": "https://consortiumofnlus.ac.in/clat-2027/ug-instructions.html",
+          "tentative": false,
+          "note": "Standard examination date; individual accommodations follow issuer instructions."
+        }
+      ]
+    },
+    {
+      "slug": "bitsat",
+      "officialWebsite": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+      "conductingBody": "BITS Pilani",
+      "identitySource": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+      "cycleNote": "The official portal gives 28 December 2026 as a tentative by-date for the application form, not a confirmed opening or deadline.",
+      "events": [
+        {
+          "key": "form",
+          "event": "Tentative application form available by",
+          "date": "2026-12-28",
+          "sourceUrl": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+          "tentative": true,
+          "note": "Target date only; do not assume applications are open."
+        }
+      ]
+    },
+    {
+      "slug": "gate",
+      "officialWebsite": "https://gate2027.iitm.ac.in/",
+      "conductingBody": "IISc and IITs; IIT Madras (2027 organizing institute)",
+      "identitySource": "https://gate2027.iitm.ac.in/",
+      "cycleNote": "The official IIT Madras 2027 calendar is subject to revision. Exam days are tentative and admit-card timing is not yet verified.",
+      "events": [
+        {
+          "key": "normal",
+          "event": "Regular registration window",
+          "date": "2026-09-02",
+          "sourceUrl": "https://gate2027.iitm.ac.in/important_dates",
+          "endDate": "2026-10-05",
+          "tentative": false
+        },
+        {
+          "key": "late",
+          "event": "Extended registration deadline",
+          "date": "2026-10-12",
+          "sourceUrl": "https://gate2027.iitm.ac.in/important_dates",
+          "tentative": false
+        },
+        {
+          "key": "special",
+          "event": "Special registration window",
+          "date": "2026-10-15T10:30:00+05:30",
+          "sourceUrl": "https://gate2027.iitm.ac.in/important_dates",
+          "endDate": "2026-10-16T10:29:00+05:30",
+          "tentative": false
+        },
+        {
+          "key": "correction",
+          "event": "Application correction window",
+          "date": "2026-11-10",
+          "sourceUrl": "https://gate2027.iitm.ac.in/important_dates",
+          "endDate": "2026-11-14",
+          "tentative": false
+        },
+        {
+          "key": "city",
+          "event": "Exam city announcement",
+          "date": "2027-01-04",
+          "sourceUrl": "https://gate2027.iitm.ac.in/important_dates",
+          "tentative": true
+        },
+        {
+          "key": "exam-06",
+          "event": "GATE examination (06 February)",
+          "date": "2027-02-06",
+          "sourceUrl": "https://gate2027.iitm.ac.in/examination_schedule",
+          "tentative": true
+        },
+        {
+          "key": "exam-07",
+          "event": "GATE examination (07 February)",
+          "date": "2027-02-07",
+          "sourceUrl": "https://gate2027.iitm.ac.in/examination_schedule",
+          "tentative": true
+        },
+        {
+          "key": "exam-13",
+          "event": "GATE examination (13 February)",
+          "date": "2027-02-13",
+          "sourceUrl": "https://gate2027.iitm.ac.in/examination_schedule",
+          "tentative": true
+        },
+        {
+          "key": "exam-14",
+          "event": "GATE examination (14 February)",
+          "date": "2027-02-14",
+          "sourceUrl": "https://gate2027.iitm.ac.in/examination_schedule",
+          "tentative": true
+        },
+        {
+          "key": "exam-20",
+          "event": "GATE examination (20 February)",
+          "date": "2027-02-20",
+          "sourceUrl": "https://gate2027.iitm.ac.in/examination_schedule",
+          "tentative": true
+        },
+        {
+          "key": "exam-21",
+          "event": "GATE examination (21 February)",
+          "date": "2027-02-21",
+          "sourceUrl": "https://gate2027.iitm.ac.in/examination_schedule",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Result announcement",
+          "date": "2027-03-19",
+          "sourceUrl": "https://gate2027.iitm.ac.in/important_dates",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "xat",
+      "officialWebsite": "https://xatonline.in/",
+      "conductingBody": "XLRI Jamshedpur on behalf of XAMI",
+      "identitySource": "https://applications.xatonline.in/xat-application-form-2027",
+      "cycleNote": "The 2027 examination is scheduled for 3 January 2027. Check the official admit card for individual instructions.",
+      "events": [
+        {
+          "key": "registration",
+          "event": "Registration window",
+          "date": "2026-07-15",
+          "sourceUrl": "https://xatonline.in/",
+          "endDate": "2026-12-11",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "XAT examination",
+          "date": "2027-01-03T14:00:00+05:30",
+          "sourceUrl": "https://xatonline.in/",
+          "endDate": "2027-01-03T17:00:00+05:30",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mat",
+      "officialWebsite": "https://mat.aima.in/",
+      "conductingBody": "All India Management Association",
+      "identitySource": "https://www.aima.in/content/testing-and-assessment/mat/mat",
+      "cycleNote": "MAT is offered in distinct cycles. The December 2026 cycle is not an established 2027 examination date; check AIMA for the applicable cycle.",
+      "events": []
+    },
+    {
+      "slug": "ailet",
+      "officialWebsite": "https://nationallawuniversitydelhi.in/",
+      "conductingBody": "National Law University Delhi",
+      "identitySource": "https://nationallawuniversitydelhi.in/",
+      "cycleNote": "AILET 2027 was scheduled in December 2026. The issuer published its results on 17 December 2026; subsequent admissions instructions are on the official portal.",
+      "events": [
+        {
+          "key": "registration",
+          "event": "Registration window",
+          "date": "2026-08-07",
+          "sourceUrl": "https://2026.nationallawuniversitydelhi.in/notification/AILET_2027.pdf#page=1",
+          "endDate": "2026-11-13T23:59:00+05:30",
+          "tentative": false,
+          "note": "Extended closing date source: https://nationallawuniversitydelhi.in/notification/AILET_2027_Extension.pdf#page=1"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-11-24T11:00:00+05:30",
+          "sourceUrl": "https://nationallawuniversitydelhi.in/notification/AILET_2027_Admit_Card_Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "AILET examination",
+          "date": "2026-12-13T14:00:00+05:30",
+          "sourceUrl": "https://nationallawuniversitydelhi.in/",
+          "endDate": "2026-12-13T16:00:00+05:30",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result announcement",
+          "date": "2026-12-17",
+          "sourceUrl": "https://nationallawuniversitydelhi.in/notification/Announcement%20of%20AILET%202027%20Result.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nimcet",
+      "officialWebsite": "https://nimcet.admissions.nic.in/",
+      "conductingBody": "National Institutes of Technology",
+      "identitySource": "https://nimcet.admissions.nic.in/",
+      "cycleNote": "The 2026 coordinator was NIT Tiruchirappalli. A 2027 coordinating institute and schedule were not verified; follow official NIMCET announcements.",
+      "events": []
+    },
+    {
+      "slug": "gpat",
+      "officialWebsite": "https://natboard.edu.in/viewnbeexam?exam=gpat",
+      "conductingBody": "National Board of Examinations in Medical Sciences (in collaboration with Pharmacy Council of India)",
+      "identitySource": "https://natboard.edu.in/viewnbeexam?exam=gpat",
+      "cycleNote": "NBEMS conducts GPAT under its arrangement with the Pharmacy Council of India. The 2027 schedule was not verified.",
+      "events": []
+    },
+    {
+      "slug": "ini-cet",
+      "officialWebsite": "https://www.aiimsexams.ac.in/",
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "identitySource": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+      "cycleNote": "The January 2027 admission-session examination took place in November 2026. The July 2027 session schedule was not verified.",
+      "events": [
+        {
+          "key": "jan-exam",
+          "event": "January 2027 admission-session examination",
+          "date": "2026-11-01",
+          "sourceUrl": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+          "sessionLabel": "January 2027 admission",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

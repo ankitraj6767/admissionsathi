@@ -76,8 +76,8 @@ const loadExam = cached(async (slug: string) => toPlain(await getExamBySlug(slug
     ['exam-detail-core'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
 const getExamCore = cache(async (slug: string) => reviveDates(await loadExam(slug)));
 
-const loadDates = cached(async (examId: string) => toPlain(await listExamDates(examId)),
-    ['exam-detail-dates'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
+const loadDates = cached(async (examId: string, examYear: number) => toPlain(await listExamDates(examId, examYear)),
+    ['exam-detail-dates-v2'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
 const loadPapers = cached(async (examId: string) =>
     toPlain(await listResourcesForExam(examId, 'previous_year_paper', 6)),
     ['exam-detail-papers'], { tags: [CACHE_TAGS.exams, CACHE_TAGS.resources], revalidate: CACHE_TTL.examDetail });
@@ -108,7 +108,7 @@ export const getExamDetail = cache(async (slug: string, view: 'overview' | 'date
     if (!exam) return null;
     const id = String(exam._id);
     const [dates, papers, mocks, overview] = await Promise.all([
-        view === 'overview' || view === 'dates' ? loadDates(id) : [],
+        view === 'overview' || view === 'dates' ? loadDates(id, exam.examYear) : [],
         view === 'overview' || view === 'papers' ? loadPapers(id) : [],
         view === 'papers' ? loadMocks(id) : [],
         view === 'overview' ? loadOverviewLists(id, exam.slug, exam.shortName) : null,

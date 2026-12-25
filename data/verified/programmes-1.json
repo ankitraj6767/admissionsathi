@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-25",
+  "purpose": "Staged verified institution programme discovery and official admissions links; not an automatic production import.",
+  "notes": [
+    "Institution identifiers match the existing NIRF 2025 verified cohorts. Programme facts draw exclusively from official institution or official admissions/counselling sources.",
+    "Programme links establish programme facts; admissions links are destinations for up-to-date cycle rules. These are not claims that admission is currently open.",
+    "No fees, seats, cutoffs, placement data, deadlines, eligibility predictions or inferred modes; unspecified fields are intentionally absent."
+  ],
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "name": "Indian Institute of Technology Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.iitm.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://jeeadv.iitm.ac.in/face/assets/pdf/ProgramOffered.pdf#page=1",
+          "admissionsUrl": "https://www.iitm.ac.in/academics/study-at-iitm/undergraduate-programmes",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://www.iitm.ac.in/academics/study-at-iitm/undergraduate-programmes",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ],
+          "evidenceNote": "Programme listing corroborates discipline; general undergraduate page establishes four-year B.Tech. and general admission route."
+        },
+        {
+          "programmeName": "B.Tech. in Aerospace Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ae.iitm.ac.in/aeweb/bot.php",
+          "admissionsUrl": "https://www.iitm.ac.in/academics/study-at-iitm/undergraduate-programmes",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://www.iitm.ac.in/academics/study-at-iitm/undergraduate-programmes",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://mech.iitm.ac.in/b.tech_curriculum.php",
+          "admissionsUrl": "https://www.iitm.ac.in/academics/study-at-iitm/undergraduate-programmes",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://www.iitm.ac.in/academics/study-at-iitm/undergraduate-programmes",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "name": "Indian Institute of Technology Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://home.iitd.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+          "admissionsUrl": "https://academics.iitd.ac.in/admissions/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://home.iitd.ac.in/uploads/UG%20Programme%20Rules/CoS-02025-26__UG-Programme-Rules__03-02-2026.pdf#page=6",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. in Electrical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+          "admissionsUrl": "https://academics.iitd.ac.in/admissions/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://home.iitd.ac.in/uploads/UG%20Programme%20Rules/CoS-02025-26__UG-Programme-Rules__03-02-2026.pdf#page=6",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+          "admissionsUrl": "https://academics.iitd.ac.in/admissions/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://home.iitd.ac.in/uploads/UG%20Programme%20Rules/CoS-02025-26__UG-Programme-Rules__03-02-2026.pdf#page=6",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "name": "Indian Institute of Technology Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.iitb.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science & Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+          "admissionsUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html",
+            "https://acad.iitb.ac.in/sites/default/files/Final%20SignedFee_circular_2026-27.pdf#page=2"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. in Electrical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+          "admissionsUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html",
+            "https://acad.iitb.ac.in/sites/default/files/Final%20SignedFee_circular_2026-27.pdf#page=2"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+          "admissionsUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html",
+            "https://acad.iitb.ac.in/sites/default/files/Final%20SignedFee_circular_2026-27.pdf#page=2"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "name": "Indian Institute of Technology Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://www.iitk.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iitk.ac.in/doaa/under-graduate-programme",
+          "admissionsUrl": "https://www.iitk.ac.in/admissions",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://iitk.ac.in/doaa/data/UG_Manual.pdf#page=7",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. in Electrical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iitk.ac.in/doaa/under-graduate-programme",
+          "admissionsUrl": "https://www.iitk.ac.in/admissions",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://iitk.ac.in/doaa/data/UG_Manual.pdf#page=7",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        },
+        {
+          "programmeName": "B.S. in Physics",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iitk.ac.in/doaa/under-graduate-programme",
+          "admissionsUrl": "https://www.iitk.ac.in/admissions",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA seat allocation",
+          "additionalEvidenceUrls": [
+            "https://iitk.ac.in/doaa/data/UG_Manual.pdf#page=7",
+            "https://josaa.nic.in/josaa/",
+            "https://jeeadv.ac.in/index.html"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-N-15",
+      "name": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.aiims.edu/?lang=en",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)",
+          "level": "Undergraduate",
+          "durationMonths": 66,
+          "durationLabel": "5.5 years including compulsory internship",
+          "programmeSourceUrl": "https://docs.aiimsexams.ac.in/sites/Prospectus%20of%20MBBS%202025_0001.pdf#page=3",
+          "admissionsUrl": "https://mcc.nic.in/ug-medical-counselling/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NEET UG; MCC counselling",
+          "additionalEvidenceUrls": [
+            "https://mcc.nic.in/about-department/",
+            "https://www.aiimsexams.ac.in/"
+          ]
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://aiimsexams.ac.in/advertisement/69c7bcb19edaf0a2bc4ca013",
+          "admissionsUrl": "https://www.aiimsexams.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.aiims.edu/aiims/annual-report/Annual%20Report%202009-2010%20Final.pdf#page=72",
+            "https://www.aiimsexams.ac.in/landingpage/key-dates"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "name": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.cmch-vellore.edu/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "durationMonths": 66,
+          "durationLabel": "5.5 years including compulsory internship",
+          "programmeSourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf#page=23",
+          "admissionsUrl": "https://admissions.cmcvellore.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NEET UG",
+          "additionalEvidenceUrls": [
+            "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf#page=17"
+          ]
+        },
+        {
+          "programmeName": "BSc Degree in Nursing",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4-year course; additional 1-year junior staff nurse training",
+          "programmeSourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/06/course-prospectus-final-01-06-26.pdf#page=82",
+          "admissionsUrl": "https://admissions.cmcvellore.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4"
+          ],
+          "evidenceNote": "Additional training is distinct from the four-year degree."
+        },
+        {
+          "programmeName": "Bachelor of Occupational Therapy (BOT)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years including 1-year internship",
+          "programmeSourceUrl": "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4",
+          "admissionsUrl": "https://admissions.cmcvellore.ac.in/",
+          "retrievedOn": "2026-12-25"
+        },
+        {
+          "programmeName": "Bachelor of Physiotherapy (BPT)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years including 1-year internship",
+          "programmeSourceUrl": "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4",
+          "admissionsUrl": "https://admissions.cmcvellore.ac.in/",
+          "retrievedOn": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8890",
+      "name": "Indian Institute of Management Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://www.iima.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Post Graduate Programme in Management (PGP) – MBA",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iima.ac.in/academics/mba/about-program",
+          "admissionsUrl": "https://iima.ac.in/academics/mba/admissions",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "degree": "Master of Business Administration",
+          "admissionRoute": "CAT (domestic applicants); consult official admissions page for other applicant categories."
+        },
+        {
+          "programmeName": "One Year MBA (MBA-PGPX)",
+          "level": "Postgraduate",
+          "durationMonths": 12,
+          "durationLabel": "1 year",
+          "programmeSourceUrl": "https://iima.ac.in/academics/MBA-PGPX/about-program",
+          "admissionsUrl": "https://www.iima.ac.in/academics/MBA-PGPX/admission",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "degree": "Master of Business Administration",
+          "admissionRoute": "GMAT or GRE"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8903",
+      "name": "Indian Institute of Management Bangalore",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.iimb.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Post Graduate Programme in Management (PGP) – MBA",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iimb.ac.in/programmes/pgp",
+          "admissionsUrl": "https://www.iimb.ac.in/admissions/pgp-admissions",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "degree": "Master of Business Administration"
+        },
+        {
+          "programmeName": "Post Graduate Programme in Business Analytics (PGPBA) – MBA (Business Analytics)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iimb.ac.in/programmes/pgpba",
+          "admissionsUrl": "https://www.iimb.ac.in/admissions/pgpba-admissions",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "degree": "Master of Business Administration (Business Analytics)"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "name": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "officialWebsite": "https://www.iimk.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Post Graduate Programme in Management (PGP)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iimk.ac.in/academic-programmes/pgp",
+          "admissionsUrl": "https://www.iimk.ac.in/admission_announcements",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "CAT",
+          "additionalEvidenceUrls": [
+            "https://iimk.ac.in/academic-programmes/pgp/courses"
+          ]
+        },
+        {
+          "programmeName": "Post Graduate Programme in Finance (PGP-Finance)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Finance-",
+          "admissionsUrl": "https://www.iimk.ac.in/admission_announcements",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time",
+          "additionalEvidenceUrls": [
+            "https://www.iimk.ac.in/about-pgp-mba-finance",
+            "https://www.iimk.ac.in/uploads/programsmenu/PGP-Finance%20Admissions%20Policy_2027-2029%20Batch_20261208041642.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8959",
+      "name": "Indian Institute of Management Lucknow",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://www.iiml.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iiml.ac.in/index.php/master-business-administration",
+          "admissionsUrl": "https://iiml.ac.in/news-and-announcement",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "admissionRoute": "CAT",
+          "additionalEvidenceUrls": [
+            "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf#page=1"
+          ]
+        },
+        {
+          "programmeName": "Master of Business Administration - Agribusiness Management (MBA-ABM)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iiml.ac.in/index.php/programme/master-business-administration-mba/mba-abm",
+          "admissionsUrl": "https://iiml.ac.in/news-and-announcement",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "admissionRoute": "CAT",
+          "additionalEvidenceUrls": [
+            "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "name": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.nls.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A., LL.B. (Hons.)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5-year integrated programme",
+          "programmeSourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+          "admissionsUrl": "https://www.nls.ac.in/admissions/",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time, on campus",
+          "admissionRoute": "CLAT",
+          "additionalEvidenceUrls": [
+            "https://clat2027.consortiumofnlus.ac.in/"
+          ]
+        },
+        {
+          "programmeName": "LL.M. (Master of Laws)",
+          "level": "Postgraduate",
+          "durationMonths": 12,
+          "durationLabel": "1 year",
+          "programmeSourceUrl": "https://www.nls.ac.in/programme/llm/",
+          "admissionsUrl": "https://www.nls.ac.in/admissions/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "CLAT",
+          "additionalEvidenceUrls": [
+            "https://clat2027.consortiumofnlus.ac.in/"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "name": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://nludelhi.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A.LL.B.(Hons.)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5-year integrated programme",
+          "programmeSourceUrl": "https://nludelhi.ac.in/academics/b-a-ll-b-hons/",
+          "admissionsUrl": "https://nludelhi.ac.in/admission/ailet/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "AILET",
+          "additionalEvidenceUrls": [
+            "https://www.nludelhi.ac.in/download/rti/Manual1.pdf#page=1",
+            "https://nationallawuniversitydelhi.in/ballb/eligibility.html"
+          ]
+        },
+        {
+          "programmeName": "LL.M. (One Year)",
+          "level": "Postgraduate",
+          "durationMonths": 12,
+          "durationLabel": "1 year",
+          "programmeSourceUrl": "https://nludelhi.ac.in/wp-content/uploads/2024/07/LL.M.-Regulations-revised-2024.pdf#page=1",
+          "admissionsUrl": "https://nationallawuniversitydelhi.in/llm/guidelines.html",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "AILET",
+          "additionalEvidenceUrls": [
+            "https://nludelhi.ac.in/download/annual-report/Annual%20Report%202020-21.pdf#page=30",
+            "https://nationallawuniversitydelhi.in/llm/exam-details.html"
+          ]
+        }
+      ]
+    }
+  ]
+}

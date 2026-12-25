@@ -26,9 +26,9 @@ export function Gate2027ExamDates() {
     );
 }
 
-export function Gate2027Schedule() {
+export function Gate2027Schedule({ showDates = true }: { showDates?: boolean } = {}) {
     return (
-        <SectionCard title="Official schedule" icon="CalendarDays">
+        <SectionCard title={showDates ? "Official schedule" : "GATE official notices"} icon="CalendarDays">
             <dl className="divide-y divide-line text-sm">
                 <div className="grid gap-1 py-2 sm:grid-cols-2">
                     <dt className="font-semibold text-ink">Free correction of defects flagged during scrutiny</dt>
@@ -41,18 +41,12 @@ export function Gate2027Schedule() {
                     <dt className="font-semibold text-ink">New applications</dt>
                     <dd className="text-ink-soft">Registration closed</dd>
                 </div>
-                <div className="grid gap-1 py-2 sm:grid-cols-2">
-                    <dt className="font-semibold text-ink">Paid corrections requested by applicants</dt>
-                    <dd className="text-ink-soft"><time dateTime="2026-11-10">10 Nov</time> to <time dateTime="2026-11-14">14 Nov 2026</time> (closed)</dd>
-                </div>
+                {showDates ? <div className="grid gap-1 py-2 sm:grid-cols-2"><dt className="font-semibold text-ink">Paid corrections requested by applicants</dt><dd className="text-ink-soft"><time dateTime="2026-11-10">10 Nov</time> to <time dateTime="2026-11-14">14 Nov 2026</time> (closed)</dd></div> : null}
                 <div className="grid gap-1 py-2 sm:grid-cols-2">
                     <dt className="font-semibold text-ink">Admit-card downloads</dt>
                     <dd className="text-ink-soft">Date not yet announced</dd>
                 </div>
-                <div className="grid gap-1 py-2 sm:grid-cols-2">
-                    <dt className="font-semibold text-ink">Examination dates</dt>
-                    <dd className="text-ink-soft"><Gate2027ExamDates /></dd>
-                </div>
+                {showDates ? <div className="grid gap-1 py-2 sm:grid-cols-2"><dt className="font-semibold text-ink">Examination dates (tentative)</dt><dd className="text-ink-soft"><Gate2027ExamDates /></dd></div> : null}
             </dl>
             <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
                 <li><a className="link-more" href={gate2027Portal}>Official GATE portal</a></li>

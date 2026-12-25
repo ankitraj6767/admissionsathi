@@ -4,6 +4,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarCheck, MessageCircle, Phone } from 'lucide-react';
 import { track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { publicDestination, publicPhone } from '@/lib/public-settings';
 
 /**
  * Sticky bottom counselling CTA.
@@ -35,6 +36,8 @@ export function StickyCta({
     whatsappLabel: string;
     whatsappSubLabel: string;
 }) {
+    const contactPhone = publicPhone(phone);
+    const contactWhatsapp = publicDestination(whatsappUrl);
     return (
         <div
             className="fixed inset-x-0 bottom-0 z-40 border-t border-navy-900/40 bg-navy-800/98 pb-[env(safe-area-inset-bottom)] backdrop-blur"
@@ -51,9 +54,10 @@ export function StickyCta({
                 </div>
 
                 <div className="flex w-full items-center justify-between gap-2 md:w-auto md:justify-end">
-                    {showCall && phone ? (
+                    {showCall && contactPhone ? (
                         <a
-                            href={`tel:${phone.replace(/\s/g, '')}`}
+                            href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}
+                            aria-label={callLabel + ': ' + contactPhone}
                             onClick={() => track({ name: ANALYTICS_EVENTS.phoneClick, properties: { placement: 'sticky_cta' } })}
                             className="flex min-h-[44px] items-center gap-2 rounded-[10px] px-2 text-white"
                         >
@@ -62,14 +66,15 @@ export function StickyCta({
                             </span>
                             <span className="hidden leading-tight sm:block">
                                 <span className="block text-[9.5px] text-white/60">{callLabel}</span>
-                                <span className="block text-[11.5px] font-bold">{phone}</span>
+                                <span className="block text-[11.5px] font-bold">{contactPhone}</span>
                             </span>
                         </a>
                     ) : null}
 
-                    {showWhatsapp && whatsappUrl ? (
+                    {showWhatsapp && contactWhatsapp ? (
                         <a
-                            href={whatsappUrl}
+                            href={contactWhatsapp}
+                            aria-label={whatsappLabel + ': ' + whatsappSubLabel}
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() =>
@@ -89,7 +94,7 @@ export function StickyCta({
 
                     <Link
                         href={ctaUrl}
-                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[10px] bg-orange px-4 text-[12.5px] font-bold text-white shadow-[0_8px_20px_-10px_rgba(255,107,23,0.9)] transition-colors hover:bg-orange-600 md:flex-none"
+                        className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-[10px] bg-orange-700 px-4 text-sm font-bold text-white shadow-[0_8px_20px_-10px_rgba(255,107,23,0.9)] transition-colors hover:bg-orange-600 md:flex-none"
                     >
                         {ctaLabel}
                         <CalendarCheck className="h-4 w-4" aria-hidden />

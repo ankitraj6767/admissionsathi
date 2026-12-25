@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { listCities, listStates } from '@/db/repositories/geo.repository';
 import { FALLBACK_MENUS } from '@/config/navigation-fallback';
+import { studentToolNavigation } from '@/config/student-tools-navigation';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { readPublicMenus } from './navigation.service';
 import { readPublicSettings } from './settings.service';
@@ -22,20 +23,21 @@ const loadLayout = cached(
             listStates({ featuredOnly: true, limit: 20 }),
             listCities({ featuredOnly: true, limit: 20 }),
         ]);
-        const menu = (key: keyof typeof menus) => menus[key].length ? menus[key] : FALLBACK_MENUS[key] ?? [];
+        const menu = (key: 'header' | 'footer' | 'legal') => menus[key].length ? menus[key] : FALLBACK_MENUS[key] ?? [];
+        const toolMenu = (key: 'header' | 'footer') => studentToolNavigation(menu(key), key, (menus.configuredStudentTools ?? []).filter((item) => item.menuKey === key).map((item) => item.url), menus[key].length === 0);
         const link = ({ id, label, url }: (typeof menus.legal)[number]) => ({ id, label, url });
         // Serialize the large navigation tree once per tagged refresh. The
         // client still filters it for the current viewer, including after login.
         return {
             settings,
-            header: JSON.stringify(menu('header')),
-            columns: menu('footer').map(({ id, label, children }) => ({ id, label, children: children.map(link) })),
+            header: JSON.stringify(toolMenu('header')),
+            columns: toolMenu('footer').map(({ id, label, children }) => ({ id, label, children: children.map(link) })),
             legal: menu('legal').map(link),
             states: states.map(geoLink),
             cities: cities.map(geoLink),
         };
     },
-    ['public-layout-v2'],
+    ['public-layout-v3'],
     { tags: [CACHE_TAGS.navigation, CACHE_TAGS.settings, CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 );
 

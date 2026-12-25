@@ -59,6 +59,7 @@ export async function readPublicMenus() {
         header: buildTree(items.header),
         footer: buildTree(items.footer),
         legal: buildTree(items.legal),
+        configuredStudentTools: items.configuredStudentTools ?? [],
     };
 }
 

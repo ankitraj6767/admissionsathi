@@ -91,10 +91,10 @@ export async function getExamBySlug(slug: string, { populateRelatedCourses = tru
     );
 }
 
-export async function listExamDates(examId: string): Promise<ExamDateDoc[]> {
+export async function listExamDates(examId: string, examYear?: number): Promise<ExamDateDoc[]> {
     return findLean<ExamDateDoc>(
         ExamDate,
-        { exam: examId, status: 'active' },
+        { exam: examId, status: 'active', isDeleted: { $ne: true }, ...(examYear ? { examYear } : {}) },
         { sort: { startDate: 1, displayOrder: 1 }, limit: 60 },
     );
 }
@@ -102,7 +102,7 @@ export async function listExamDates(examId: string): Promise<ExamDateDoc[]> {
 export async function listUpcomingExamDates(limit = 8): Promise<ExamDateDoc[]> {
     return findLean<ExamDateDoc>(
         ExamDate,
-        { status: 'active', startDate: { $gte: new Date() } },
+        { status: 'active', isDeleted: { $ne: true }, startDate: { $gte: new Date() } },
         { sort: { startDate: 1 }, limit },
     );
 }

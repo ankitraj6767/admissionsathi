@@ -2,7 +2,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { BrandLogo } from '@/components/layout/brand-logo';
-import type { BrandingConfig } from '@/lib/branding';
+import { DEFAULT_BRANDING, type BrandingConfig } from '@/lib/branding';
 
 const branding: BrandingConfig = {
     name: 'Campus Guide',
@@ -13,6 +13,18 @@ const branding: BrandingConfig = {
 };
 
 describe('BrandLogo', () => {
+    it('uses a single live compact wordmark instead of cropping the bundled full logo', () => {
+        const { container, rerender } = render(<BrandLogo compact />);
+        expect(container.querySelector('img')).toBeNull();
+        expect(container.querySelector('svg')).toBeInTheDocument();
+        const words = Array.from(container.querySelectorAll('[data-brand-name]'));
+        expect(words.map((word) => word.textContent).join(' ')).toBe(DEFAULT_BRANDING.name);
+        for (const word of words) expect(word).not.toHaveClass('truncate');
+        rerender(<BrandLogo compact variant="dark" />);
+        expect(container.querySelector('img')).toBeNull();
+        expect(screen.getByRole('link', { name: DEFAULT_BRANDING.name + ' home' })).toBeInTheDocument();
+    });
+
     it('renders the configured emblem with a dynamic light and dark wordmark', () => {
         const { container, rerender } = render(<BrandLogo branding={branding} />);
 
@@ -28,7 +40,7 @@ describe('BrandLogo', () => {
             'h-12',
             'w-12',
             'rounded-full',
-            'object-cover',
+            'object-contain',
         );
         expect(screen.getByText('Campus')).toHaveStyle({ color: '#073174' });
         expect(screen.getByText('Guide')).toHaveClass('text-orange');
