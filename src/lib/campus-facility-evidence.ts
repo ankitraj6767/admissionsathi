@@ -1,7 +1,62 @@
 import evidence from '../../data/verified/campus-facilities-evidence.json';
+import rankNeutral from '../../data/verified/rank-neutral-campus-facilities-1.json';
+import identities1 from '../../data/verified/official-institution-identities-1.json';
+import identities2 from '../../data/verified/official-institution-identities-2.json';
 
 export type CampusFacilityItem = typeof evidence.institutions[number]['items'][number];
-export type CampusFacilityEvidence = typeof evidence.institutions[number];
+type RankedCampusFacilityEvidence = typeof evidence.institutions[number];
+export type RankNeutralCampusFacilityEvidence = typeof rankNeutral.institutions[number];
+export type CampusFacilityEvidence = RankedCampusFacilityEvidence | RankNeutralCampusFacilityEvidence;
+const rankNeutralCatalogue = [...identities1.institutions, ...identities2.institutions];
+const permittedKinds = new Set(['library', 'residence', 'sports', 'health', 'accessibility', 'support', 'learning']);
+
+function institutionSource(raw: string, base: string): boolean {
+    try {
+        const u = new URL(raw), domain = new URL(base).hostname.replace(/^www\./, '');
+        return u.protocol === 'https:' && !u.username && !u.password && !u.port
+            && (u.hostname === domain || u.hostname.endsWith('.' + domain));
+    } catch { return false; }
+}
+
+/** Keep the ranked evidence contract intact; rank-neutral data must have an exact
+ * reviewed government identity and issuer-source descriptions, never a rank. */
+export function validateRankNeutralCampusFacilities(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
+    if (JSON.stringify(input) !== JSON.stringify(rankNeutral)) throw new Error('Unreviewed campus evidence snapshot');
+    const seen = new Set<string>();
+    for (const row of rankNeutral.institutions) {
+        const ids = rankNeutralCatalogue.filter(i => i.sourceId === row.sourceId);
+        if (ids.length !== 1 || seen.has(row.sourceId)) throw new Error('Duplicate or missing identity');
+        const id = ids[0]!;
+        if (row.institutionName !== id.name || row.city !== id.city || row.state !== id.state
+            || row.officialWebsite !== id.website || !row.campusScope.trim()
+            || !row.items.length) throw new Error('Campus identity mismatch');
+        seen.add(row.sourceId);
+        const items = new Set<string>();
+        for (const item of row.items) {
+            const key = item.kind + ':' + item.title;
+            if (!permittedKinds.has(item.kind) || items.has(key) || !item.title.trim() || !item.detail.trim()
+                || item.reviewedOn !== rankNeutral.reviewedOn || !institutionSource(item.sourceUrl, id.website))
+                throw new Error('Unreviewed facility source');
+            items.add(key);
+        }
+    }
+    if (seen.size !== 15 || rankNeutral.institutions.flatMap(i => i.items).length !== 44)
+        throw new Error('Incomplete campus evidence');
+    return rankNeutral.institutions;
+}
+let reviewedRankNeutral: readonly RankNeutralCampusFacilityEvidence[] = [];
+try { reviewedRankNeutral = validateRankNeutralCampusFacilities(rankNeutral); } catch { /* fail closed */ }
+
+function getRankNeutralCampusFacility(college: CollegeIdentity): RankNeutralCampusFacilityEvidence | null {
+    const matches = reviewedRankNeutral.filter(row => {
+        if (college.name !== row.institutionName || college.cityName !== row.city || college.stateName !== row.state
+            || !sameWebsite(college.contact?.website, row.officialWebsite)) return false;
+        const ids = rankNeutralCatalogue.filter(i => i.sourceId === row.sourceId);
+        return ids.length === 1 && college.dataSourceNote === 'Official institution identity (' + row.sourceId + '): '
+            + ids[0]!.governmentSource + '. Campus: ' + ids[0]!.locationSource + '. Rank and other metrics not verified.';
+    });
+    return matches.length === 1 ? matches[0]! : null;
+}
 type CollegeIdentity = {
     name: string;
     cityName?: string | null;
@@ -43,8 +98,9 @@ export function getCampusFacilityFallback(college: CollegeIdentity): CampusFacil
             return index >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(note.slice(index + marker.length));
         });
     });
-    if (candidates.length !== 1) return null;
-    const r = candidates[0];
+    if (candidates.length > 1) return null;
+    const r = candidates[0] ?? getRankNeutralCampusFacility(college);
+    if (!r) return null;
     // Independent residence evidence is descriptive, not availability. Defer when admin supplied positive hostel data
     // or any numeric fee (explicit zero is meaningful). The legacy false default cannot establish absence.
     const hasHostelData = college.hostelAvailable === true || [college.hostelFeeRange?.min, college.hostelFeeRange?.max]

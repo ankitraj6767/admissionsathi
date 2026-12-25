@@ -106,7 +106,9 @@ export function ProfileForms({
                 // Let the browser start reading the file before revoking its URL.
                 window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
             }
-            setDangerMessage({ ok: true, text: 'Your export file is ready. Check your browser downloads and keep the file private.' });
+            setDangerMessage({ ok: true, text: result.data.partial
+                ? 'Your bounded export is ready. Some records or result rows were limited; check the coverage section in your download. Keep the file private.'
+                : 'Your bounded export is ready. Check your browser downloads and keep the file private.' });
         } catch {
             setDangerMessage({ ok: false, text: 'Could not prepare the export. Please try again.' });
         } finally { setPending(null); }
@@ -247,14 +249,19 @@ export function ProfileForms({
                 <div className="space-y-4">
                     <div className="rounded-xl border border-line p-3">
                         <h3 className="text-sm font-bold text-navy-900">Download account data</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Get a JSON file of your account details, saved items (up to 500), linked enquiries and counselling bookings. Guest enquiries are not automatically linked by email. This file can contain personal information; keep it private.</p>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Download a private JSON snapshot of your recorded account and preferences, saved items and notes, linked enquiries, bookings, prediction history, loan scenarios, reviews, saved comparisons and in-app alert metadata. It contains personal information; keep it private. Nothing is sent to another service or deleted.</p>
+                        <details className="mt-2 rounded-lg border border-line p-2.5 text-xs leading-relaxed text-ink-soft">
+                            <summary className="cursor-pointer font-semibold text-navy-800">What the bounded export includes and omits</summary>
+                            <p className="mt-2">Latest records only: up to 500 saved items, 150 each of enquiries, bookings, loan scenarios and inbox metadata, 40 predictor runs (up to 25 stored result rows each), 60 reviews and 100 linked comparisons. File-size limits also apply. The JSON reports limited sections.</p>
+                            <p className="mt-2">Guest and browser-only records, historical assistant transcripts, mailbox-based newsletter records, internal staff notes, private meeting links, message payloads, credentials and operational logs are omitted. Contact support if you need further records reviewed.</p>
+                        </details>
                         <Button variant="outline" type="button" onClick={onExport} loading={pending === 'export'} disabled={Boolean(pending)} className="mt-3 w-full sm:w-auto">
                             <Download className="h-4 w-4" aria-hidden /> Export my data
                         </Button>
                     </div>
                     <div className="rounded-xl border border-red-200 p-3">
                         <h3 className="text-sm font-bold text-navy-900">Close your account</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Closing anonymises your account and removes saved items. Historical enquiries and bookings can remain; this does not itself cancel a booking. Browser-local planner and decision entries are separate from your account and are not removed or exported by these controls.</p>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Closing anonymises your profile, removes saved items and ends access to this account. Linked enquiries, bookings, predictions, reviews, loan scenarios, comparisons, alert history and operational records can remain. This does not itself cancel a booking or unsubscribe a separate newsletter. Browser-local planner and decision entries are separate and are not removed or exported by these controls. Contact support for further data or retention requests.</p>
                         {!canCloseAccount ? <p className="mt-2 text-sm font-semibold text-navy-800">Staff accounts must be closed by another authorised administrator.</p> : confirmClose ? (
                             <div className="mt-3 space-y-2">
                                 <p className="text-sm font-bold text-red-alert">Confirm account closure? You will lose access to this account.</p>

@@ -12,6 +12,7 @@ export function CampusFacilityEvidenceList({ evidence }: { evidence: CampusFacil
         <div className="space-y-3">
             <div className="rounded-xl border border-line bg-muted/30 p-3 text-[13px] leading-relaxed text-ink-soft">
                 <p className="font-semibold text-ink">Information from official institutional pages</p>
+                {'campusScope' in evidence && <p className="mt-1 font-medium">Campus scope: {evidence.campusScope}</p>}
                 <p className="mt-1">Facilities and support are described as published by the institution. Current service access, eligibility, accommodation allotment and charges are not verified. Unlisted facilities remain unknown.</p>
             </div>
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">

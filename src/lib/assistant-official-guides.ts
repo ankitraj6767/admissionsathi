@@ -15,6 +15,9 @@ const HISTORICAL: readonly Guide[] = [
     { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs', scope: 'Official KEA 2025–26 Session 1 Rest of Karnataka seat-type cutoff ranks for selected college–branch and category records.', matches: /\b(?:karnataka\s+kcet|kcet|kea\s+ugcet)\b/ },
     { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs', scope: 'Official CEE 2026 second-phase engineering last-rank records with exact category columns.', matches: /\b(?:kerala\s+keam|keam)\b/ },
     { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs', scope: 'Official 2025 B.Tech opening and closing rank pairs for HS quota; the source does not specify a round or rank-list kind.', matches: /\b(?:odisha\s+ojee|ojee)\b/ },
+    { label: 'Bihar UGEAC historical ranks', href: '/bihar-ugeac-cutoffs', scope: 'Official 2025 combined first and second round opening and closing ranks with separate UR and CAT columns.', matches: /\b(?:bihar\s+ugeac|ugeac)\b/ },
+    { label: 'Madhya Pradesh DTE historical ranks', href: '/mp-dte-cutoffs', scope: 'Official 2025 B.Tech second-round JEE Main common-merit opening and closing rank pairs; exact eligible/allotted category and domicile matter.', matches: /\b(?:mp\s+dte|madhya\s+pradesh\s+dte)\b/ },
+    { label: 'Andhra Pradesh AP EAPCET historical ranks', href: '/ap-eapcet-cutoffs', scope: 'Official 2024 end-of-web-counselling last-rank workbook, selected colleges and programmes; no numbered round stated.', matches: /\b(?:andhra\s+pradesh\s+eapcet|ap\s+eapcet|ap\s+eamcet)\b/ },
     { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs', scope: 'Official 2024 vocational archive with separately reported historical ranks and marks; not the general academic stream.', matches: /\btnea\b.*\bvocational\b|\bvocational\b.*\btnea\b/ },
 ];
 const ROUTES: readonly Guide[] = [

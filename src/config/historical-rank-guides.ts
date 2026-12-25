@@ -1,0 +1,35 @@
+export interface HistoricalRankGuide {
+    id: string;
+    label: string;
+    region: string;
+    authority: string;
+    period: string;
+    metric: string;
+    scope: string;
+    href: string;
+}
+
+/** Catalogue of the site's separate, reviewed source guides. No conversion or
+ * comparison between unlike rank lists, rounds, mark scales or quotas.
+ */
+export const HISTORICAL_RANK_GUIDES: readonly HistoricalRankGuide[] = [
+    { id: 'josaa', label: 'JoSAA', region: 'National', authority: 'Joint Seat Allocation Authority', period: '2026 round records', metric: 'Opening / closing ranks', scope: 'Selected institute and programme rows, exact seat type, category, gender pool and rank-list scope.', href: '/josaa-cutoffs' },
+    { id: 'neet', label: 'NEET UG / MCC', region: 'National', authority: 'Medical Counselling Committee', period: 'Historical counselling records', metric: 'Issuer rank source guide', scope: 'Official historic UG counselling links; central and state quota routes must be kept separate.', href: '/neet-historical-ranks' },
+    { id: 'maha', label: 'Maharashtra CAP', region: 'Maharashtra', authority: 'State CET Cell', period: '2026 Stage I', metric: 'State merit evidence', scope: 'Selected programme/merit rows; not a raw CET rank or guaranteed admission.', href: '/maharashtra-cap-cutoffs' },
+    { id: 'wbjee', label: 'WBJEE', region: 'West Bengal', authority: 'West Bengal Joint Entrance Examinations Board', period: '2026 historical rounds', metric: 'Opening / closing GMR', scope: 'Selected official category and round records; match the applicable seat scope.', href: '/wbjee-historical-ranks' },
+    { id: 'telangana', label: 'TG EAPCET', region: 'Telangana', authority: 'Telangana counselling authority', period: '2025 first and second phase', metric: 'Last ranks', scope: 'Selected Osmania University campus programmes and exact category/BOYS–GIRLS columns.', href: '/telangana-eapcet-cutoffs' },
+    { id: 'gujarat', label: 'Gujarat ACPC / GUJCET', region: 'Gujarat', authority: 'Admission Committee for Professional Courses', period: '2026–27 first round', metric: 'Last-admitted GUJCET ranks', scope: 'GUJCET home-state rows; not JEE Main All India ranks.', href: '/gujarat-acpc-cutoffs' },
+    { id: 'tnea', label: 'TNEA vocational', region: 'Tamil Nadu', authority: 'Tamil Nadu Engineering Admissions', period: '2024 vocational archive', metric: 'Rank and marks, separately sourced', scope: 'Vocational archive only; a published phase is not supplied. Not general academic admissions.', href: '/tnea-vocational-cutoffs' },
+    { id: 'kcet', label: 'Karnataka KCET', region: 'Karnataka', authority: 'Karnataka Examinations Authority', period: '2025–26 Session 1', metric: 'Cutoff ranks', scope: 'Selected Rest of Karnataka seat-type records with exact category and programme.', href: '/karnataka-kcet-cutoffs' },
+    { id: 'keam', label: 'Kerala KEAM', region: 'Kerala', authority: 'Commissioner for Entrance Examinations', period: '2026 second phase', metric: 'Engineering last ranks', scope: 'Selected published college–branch and category columns; missing entries are not zero.', href: '/kerala-keam-cutoffs' },
+    { id: 'ojee', label: 'Odisha OJEE', region: 'Odisha', authority: 'Odisha Joint Entrance Examination', period: '2025 B.Tech report', metric: 'Opening / closing ranks', scope: 'Selected HS quota pairs; round and rank-list type are not supplied by the source.', href: '/odisha-ojee-cutoffs' },
+    { id: 'mp', label: 'Madhya Pradesh DTE', region: 'Madhya Pradesh', authority: 'Directorate of Technical Education', period: '2025 B.Tech second round', metric: 'JEE Main common-merit opening / closing ranks', scope: 'Selected eligible and allotted categories, domicile, FW and exact historical allotment counts.', href: '/mp-dte-cutoffs' },
+    { id: 'ap', label: 'AP EAPCET', region: 'Andhra Pradesh', authority: 'Andhra Pradesh State Council of Higher Education', period: '2024 end of web counselling', metric: 'Last ranks', scope: 'Exact selected workbook cells; excludes spot, dropouts, special reservations and minority colleges. The issuer provides no numbered round.', href: '/ap-eapcet-cutoffs' },
+    { id: 'bihar', label: 'Bihar UGEAC', region: 'Bihar', authority: 'Bihar Combined Entrance Competitive Examination Board', period: '2025 combined first + second round', metric: 'Opening / closing UR or CAT ranks', scope: 'Exact separate UR/CAT columns, source category and General/Female seat type; no separate-round inference.', href: '/bihar-ugeac-cutoffs' },
+] as const;
+
+export function matchingHistoricalGuides(term: string, region: string): readonly HistoricalRankGuide[] {
+    const terms = term.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    return HISTORICAL_RANK_GUIDES.filter(guide => (!region || guide.region === region)
+        && terms.every(value => [guide.label, guide.region, guide.authority, guide.period, guide.metric, guide.scope].join(' ').toLowerCase().includes(value)));
+}

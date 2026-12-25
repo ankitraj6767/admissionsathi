@@ -129,6 +129,10 @@ const SOURCE_GUIDES = {
     karnataka: { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs' },
     kerala: { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs' },
     odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
+    bihar: { label: 'Bihar UGEAC historical ranks', href: '/bihar-ugeac-cutoffs' },
+    mp: { label: 'Madhya Pradesh DTE historical ranks', href: '/mp-dte-cutoffs' },
+    ap: { label: 'Andhra Pradesh EAPCET historical ranks', href: '/ap-eapcet-cutoffs' },
+    historical: { label: 'All historical rank source guides', href: '/historical-admission-ranks' },
 } as const;
 type GuideKey = keyof typeof SOURCE_GUIDES;
 
@@ -140,7 +144,7 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
     // allowlist, logs the query, or turns this navigation into a search hit.
     const exactGuideTopic = term.trim().toLowerCase().replace(/\s+/g, ' ');
     let keys: GuideKey[] = scope === 'scholarship' ? ['scholarships', 'funding']
-        : scope === 'exam' || scope === 'predictor' ? ['exams', 'calendar', 'counselling']
+        : scope === 'exam' || scope === 'predictor' ? ['exams', 'calendar', 'historical']
         : scope === 'college' || scope === 'city' || scope === 'state' ? ['recognition', 'notices']
         : scope === 'course' ? ['notices', 'recognition'] : ['notices', 'calendar', 'funding'];
     if (!scope || ['exam', 'predictor'].includes(scope)) {
@@ -154,6 +158,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'karnataka kcet' || exactGuideTopic === 'kcet') keys = ['karnataka', 'exams', 'counselling'];
         if (exactGuideTopic === 'kerala keam' || exactGuideTopic === 'keam') keys = ['kerala', 'exams', 'counselling'];
         if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];
+        if (exactGuideTopic === 'bihar ugeac' || exactGuideTopic === 'ugeac') keys = ['bihar', 'exams', 'historical'];
+        if (exactGuideTopic === 'mp dte' || exactGuideTopic === 'madhya pradesh dte') keys = ['mp', 'exams', 'historical'];
+        if (exactGuideTopic === 'ap eapcet' || exactGuideTopic === 'andhra pradesh eapcet') keys = ['ap', 'exams', 'historical'];
     }
     if ((!scope || scope === 'course') && topic === 'MBA') keys = ['mba', 'notices', 'recognition'];
     return <div className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-left">

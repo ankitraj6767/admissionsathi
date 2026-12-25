@@ -8,9 +8,9 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'College Predictors — Estimate Your Admission Chances',
+    title: 'College Predictors and Official Historical Rank Guides',
     description:
-        'Rule-based college predictors for JEE Main, JEE Advanced, NEET UG, NEET PG, CUET, CAT, CLAT and more. Enter your rank or percentile to see probability bands built from previous-year closing data.',
+        'Browse published admissions prediction tools where available and separate official historical rank, merit and mark guides. Historical data is not a guarantee of admission.',
     path: '/predictors',
 });
 
@@ -35,17 +35,22 @@ export default async function PredictorsPage() {
             <PageHeader
                 eyebrow="Admission tools"
                 title="College predictors"
-                description="Enter your score, category and quota to see where your chances are estimated as high, moderate or low. Every prediction is built from imported previous-year closing data and configurable rules — not guesswork."
+                description="Explore published rule-based predictors where a matching dataset is available, or review official historical rank and merit records directly. Neither is a guarantee of admission."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Predictors' }]}
             />
 
             <div className="shell space-y-4 py-6">
+                <SectionCard title="Official historical rank and cutoff guides" icon="BookOpenCheck">
+                    <p className="text-sm leading-relaxed text-ink-soft">Browse source-linked national and state counselling records, clearly separated by exam, category, year, round and metric. These are independent evidence guides, not prediction results.</p>
+                    <Link href="/historical-admission-ranks" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Explore historical admission ranks →</Link>
+                </SectionCard>
+
                 <SectionCard title={`${predictors.length} predictors available`} icon="Target">
                     {predictors.length === 0 ? (
                         <EmptyState
                             icon="Target"
                             title="No predictors published yet"
-                            description="Predictors are configured from the admin dashboard with imported cut-off datasets."
+                            description="A prediction dataset is not currently published here. You can still explore the official historical source guides above."
                         />
                     ) : (
                         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Rank-neutral institution-issued academic programme references, not stored catalog records or admissions decisions",
+  "notes": [
+    "Exact campus/source identity and degree/cycle only; no fee, approval, study mode, intake, eligibility or open status claims.",
+    "Fallback only when exact public institution has a verified zero stored programme relation count, including inactive or archived."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "name": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://cuap.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Economics",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters; earlier framework permits multiple entry/exit)",
+          "programmeSourceUrl": "https://cuap.ac.in/wp-content/uploads/2026/01/List-of-UG-Programmes-Offered-in-CUAP-for-the-AY-2026-27-1.pdf#page=1",
+          "admissionsUrl": "https://cuap.ac.in/wp-content/uploads/2026/01/List-of-UG-Programmes-Offered-in-CUAP-for-the-AY-2026-27-1.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 UG list; curriculum effective AY 2024–25",
+          "evidenceNote": "Programme appears in the 2026–27 list. Earlier university degree framework specifies four years; verify current exit rules.",
+          "additionalSourceUrl": "https://cuap.ac.in/assets/docs/syllabus/wef_24_25/updated_7_11_24/UG/B.Sc%20%28Hons%29%20Economics.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "name": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.ctuap.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Botany (Honours/Honours with Research)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/01/Brochure-CTUAP-CUET-2026.pdf#page=1",
+          "admissionsUrl": "https://www.ctuap.ac.in/ug-admissions-counselling-notification-for-the-a-y-2026-27/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional CUET brochure and UG notice",
+          "evidenceNote": "Published honours pathways in the stated brochure; not a claim about a future admission window or available places."
+        },
+        {
+          "programmeName": "BBA Tourism & Travel Management (Honours/Honours with Research)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/01/Brochure-CTUAP-CUET-2026.pdf#page=1",
+          "admissionsUrl": "https://www.ctuap.ac.in/ug-admissions-counselling-notification-for-the-a-y-2026-27/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional CUET brochure and UG notice",
+          "evidenceNote": "Published honours pathways in the stated brochure; not a claim about a future admission window or available places."
+        },
+        {
+          "programmeName": "M.A. Tribal Studies",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters)",
+          "programmeSourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/01/Brochure-CTUAP-CUET-2026.pdf#page=1",
+          "admissionsUrl": "https://www.ctuap.ac.in/pg-admissions-notification-for-the-academic-year-2026-27/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional CUET brochure and PG notice",
+          "evidenceNote": "This postgraduate degree appears in the reviewed academic-year programme list; verify later admission cycles on the issuer."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "name": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "officialWebsite": "https://cuj.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Integrated B.A.–B.Ed. (ITEP)",
+          "level": "Integrated",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.cuj.ac.in/BEd%20NCET%2026.php",
+          "admissionsUrl": "https://www.cuj.ac.in/BEd%20NCET%2026.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university NCET/ITEP admission page",
+          "evidenceNote": "The institution lists this four-year integrated teacher-education pathway; no regulatory recognition, teaching licence or future intake claim.",
+          "additionalSourceUrl": "https://www.cuj.ac.in/DOEdu/academics.php"
+        },
+        {
+          "programmeName": "Integrated B.Sc.–B.Ed. (ITEP)",
+          "level": "Integrated",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.cuj.ac.in/BEd%20NCET%2026.php",
+          "admissionsUrl": "https://www.cuj.ac.in/BEd%20NCET%2026.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university NCET/ITEP admission page",
+          "evidenceNote": "The institution lists this four-year integrated teacher-education pathway; no regulatory recognition, teaching licence or future intake claim.",
+          "additionalSourceUrl": "https://www.cuj.ac.in/DOEdu/academics.php"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "name": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "officialWebsite": "https://cuo.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Forestry",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=62",
+          "admissionsUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2025–26 official prospectus (historical)",
+          "evidenceNote": "The historical prospectus states the named degree and duration; later offering and requirements have not been inferred."
+        },
+        {
+          "programmeName": "B.Tech in Dairy Technology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=62",
+          "admissionsUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2025–26 official prospectus (historical)",
+          "evidenceNote": "The historical prospectus states the named degree and duration; later offering and requirements have not been inferred."
+        },
+        {
+          "programmeName": "Bachelor of Education (B.Ed.)",
+          "level": "Undergraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=62",
+          "admissionsUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2025–26 official prospectus (historical)",
+          "evidenceNote": "The historical prospectus states the named degree and duration; later offering and requirements have not been inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-cit-kokrajhar",
+      "name": "Central Institute of Technology Kokrajhar",
+      "city": "Kokrajhar",
+      "state": "Assam",
+      "officialWebsite": "https://www.cit.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (direct-entry programme)",
+          "programmeSourceUrl": "https://www.admission.cit.ac.in/files/doc/prospectus-2026-27.pdf#page=6",
+          "admissionsUrl": "https://admission.cit.ac.in/index.php/bachelor-of-design",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional prospectus and B.Des. page",
+          "evidenceNote": "Programme is offered by the Multimedia Communication and Design department in the cited prospectus; later-entry route may differ.",
+          "additionalSourceUrl": "https://admission.cit.ac.in/bachelor-of-design"
+        },
+        {
+          "programmeName": "B.Tech. Food Engineering and Technology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (direct-entry programme)",
+          "programmeSourceUrl": "https://www.admission.cit.ac.in/files/doc/prospectus-2026-27.pdf#page=6",
+          "admissionsUrl": "https://www.admission.cit.ac.in/index.php/bachelor-of-technology",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional prospectus and B.Tech. page",
+          "evidenceNote": "The prospectus lists this exact B.Tech. branch; institutional programme page specifies four-year direct-entry degrees, not lateral-entry duration."
+        },
+        {
+          "programmeName": "B.Tech. Instrumentation Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (direct-entry programme)",
+          "programmeSourceUrl": "https://www.admission.cit.ac.in/files/doc/prospectus-2026-27.pdf#page=6",
+          "admissionsUrl": "https://www.admission.cit.ac.in/index.php/bachelor-of-technology",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional prospectus and B.Tech. page",
+          "evidenceNote": "The prospectus lists this exact B.Tech. branch; institutional programme page specifies four-year direct-entry degrees, not lateral-entry duration."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nerist",
+      "name": "North Eastern Regional Institute of Science and Technology",
+      "city": "Nirjuli",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://nerist.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Forestry",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://nerist.ac.in/programs/",
+          "admissionsUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Information-Brochure-NEE-2026-.pdf#page=3",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NEE-2026 institutional brochure and programme list",
+          "evidenceNote": "The institute names the Forestry degree module and the NEE brochure states four academic years."
+        },
+        {
+          "programmeName": "B.Tech. Agricultural Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4-year degree module (direct entry); 3-year lateral route",
+          "programmeSourceUrl": "https://nerist.ac.in/agricultural-engineering-department/",
+          "admissionsUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Information-Brochure-NEE-2026-.pdf#page=3",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NEE-2026 institutional brochure and department programme page",
+          "evidenceNote": "Institution publishes a modular education structure. The stated duration refers to the degree module; the preceding certificate route and lateral route differ. Check current pathway details."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nagaland-university",
+      "name": "Nagaland University",
+      "city": "Lumami",
+      "state": "Nagaland",
+      "officialWebsite": "https://nagalanduniversity.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. Agricultural Engineering & Technology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://nagalanduniversity.ac.in/file/documents/flyer-btech26.pdf#page=1",
+          "admissionsUrl": "https://nagalanduniversity.ac.in/file/documents/flyer-btech26.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 School of Engineering & Technology admissions flyer; 2026 regulations",
+          "evidenceNote": "The issuer identifies the School of Engineering & Technology at Meriema, Kohima; not the Lumami university headquarters. Source is about that school’s programme, not a claim of Lumami campus delivery.",
+          "additionalSourceUrl": "https://nagalanduniversity.ac.in/file/documents/btech-rr-2026.pdf#page=16"
+        },
+        {
+          "programmeName": "B.Tech. Biotechnology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://nagalanduniversity.ac.in/file/documents/flyer-btech26.pdf#page=1",
+          "admissionsUrl": "https://nagalanduniversity.ac.in/file/documents/flyer-btech26.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 School of Engineering & Technology admissions flyer; 2026 regulations",
+          "evidenceNote": "The issuer identifies the School of Engineering & Technology at Meriema, Kohima; not the Lumami university headquarters. Source is about that school’s programme, not a claim of Lumami campus delivery.",
+          "additionalSourceUrl": "https://nagalanduniversity.ac.in/file/documents/btech-rr-2026.pdf#page=16"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "name": "Tripura University",
+      "city": "Suryamaninagar",
+      "state": "Tripura",
+      "officialWebsite": "https://www.tripurauniv.ac.in/site/index.php/en/",
+      "programmes": [
+        {
+          "programmeName": "Integrated Master’s Degree in Rural Studies",
+          "level": "Integrated",
+          "durationLabel": "5 years (earlier prospectus duration)",
+          "programmeSourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=28",
+          "admissionsUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 programme listing; AY 2025–26 duration framework",
+          "evidenceNote": "Current programme list names IMD in Rural Studies; the prior official prospectus states five years. Confirm the current degree pathway and exit rules.",
+          "additionalSourceUrl": "https://tripurauniv.ac.in/site/images/pdf/revised_prospectus_2025_26.pdf#page=11"
+        },
+        {
+          "programmeName": "M.A. Archaeology & Ancient Indian Culture",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=45",
+          "admissionsUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 e-prospectus; AY 2025–26 programme-duration table",
+          "evidenceNote": "Current prospectus lists this postgraduate programme and describes the two-year PG route; prior prospectus provides the specific two-year duration.",
+          "additionalSourceUrl": "https://tripurauniv.ac.in/site/images/pdf/revised_prospectus_2025_26.pdf#page=11"
+        }
+      ]
+    }
+  ]
+}

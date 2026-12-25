@@ -25,6 +25,7 @@ import {
 } from '@/db/models/system.model';
 import { aggregateLean, countDocs, distinctLean, findLean, findOneLean, paginate } from './base.repository';
 import type { Paginated } from '@/types/common';
+import { aiConversationFilter, type AiConversationAccess } from '@/lib/ai-session-access';
 
 /* ------------------------------ saved items ------------------------------ */
 
@@ -439,43 +440,35 @@ export async function listAllSynonyms(limit = 50): Promise<SearchSynonymDoc[]> {
 
 /* ---------------------------- ai conversations ---------------------------- */
 
-export async function findAiConversation(sessionId: string): Promise<AiConversationDoc | null> {
-    return findOneLean<AiConversationDoc>(AiConversation, { sessionId });
-}
-
-/**
- * Appends a turn to a conversation, creating it on first use.
- * `setOnInsert` carries the identity fields (user / anonymous id / consent) that
- * must only be written when the conversation row is created.
- */
+/** Atomically append only to the capability-bound actor's exact conversation.
+ * The unique sessionId index protects concurrent first writes. If a concurrent
+ * insert loses that race, retry once without upsert and with the same scope:
+ * same-owner continuation succeeds; any foreign/legacy row fails closed.
+ * Never accept mutable caller-provided identity or metadata fields. */
 export async function appendAiMessages(
-    sessionId: string,
+    access: AiConversationAccess,
     messages: Record<string, unknown>[],
-    meta: Record<string, unknown> = {},
-    setOnInsert: Record<string, unknown> = {},
-): Promise<void> {
+    meta: { provider: string; model: string },
+): Promise<boolean> {
     await connectToDatabase();
-    await AiConversation.updateOne(
-        { sessionId },
-        {
-            $push: { messages: { $each: messages } },
-            $set: meta,
-            $setOnInsert: { sessionId, ...setOnInsert },
-        },
-        { upsert: true },
-    ).exec();
-}
-
-/** Flags a conversation as escalated to a counsellor, linking the lead it created. */
-export async function markAiConversationHandedOff(
-    sessionId: string,
-    leadId?: string,
-): Promise<void> {
-    await connectToDatabase();
-    await AiConversation.updateOne(
-        { sessionId },
-        { $set: { handedOffToCounsellor: true, ...(leadId ? { lead: leadId } : {}) } },
-    ).exec();
+    const filter = aiConversationFilter(access);
+    const update = {
+        $push: { messages: { $each: messages } },
+        $set: { provider: meta.provider, model: meta.model },
+        $setOnInsert: filter,
+    };
+    try {
+        const result = await AiConversation.updateOne(
+            filter, update, { upsert: true, runValidators: true },
+        ).exec();
+        return result.acknowledged && (result.matchedCount === 1 || result.upsertedCount === 1);
+    } catch (error) {
+        if (!error || typeof error !== 'object' || !('code' in error) || error.code !== 11000) throw error;
+        const result = await AiConversation.updateOne(
+            filter, { $push: update.$push, $set: update.$set }, { runValidators: true },
+        ).exec();
+        return result.acknowledged && result.matchedCount === 1;
+    }
 }
 
 /** Most recently active conversations for the admin transcript list. */

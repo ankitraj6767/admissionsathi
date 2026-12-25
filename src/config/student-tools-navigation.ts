@@ -3,6 +3,7 @@ import type { NavNode } from '@/types/navigation';
 export const STUDENT_TOOL_LINKS = [
     { url: '/admission-planner', headerGroup: 'Planning & career', label: 'Admission planner', icon: 'CalendarDays', description: 'Plan applications and deadlines', headerParent: '/counselling', footerParent: '/predictors' },
     { url: '/college-match', headerGroup: 'Tools', label: 'Find my college match', icon: 'Target', description: 'Shortlist by your preferences', headerParent: '/colleges', footerParent: '/predictors' },
+    { url: '/historical-admission-ranks', headerGroup: 'Historical rank evidence', label: 'All historical rank source guides', icon: 'BookOpenCheck', description: 'Choose the official exam, region, cycle and metric', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/josaa-cutoffs', headerGroup: 'Historical rank evidence', label: 'JoSAA historical cutoffs', icon: 'BarChart3', description: 'Explore official 2026 opening and closing ranks', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/admission-calendar', headerGroup: 'Official dates & notices', label: 'Admission calendar', icon: 'CalendarDays', description: 'Official exam and scholarship dates', headerParent: '/exams', footerParent: '/exams' },
     { url: '/education-funding', headerGroup: 'Funding & scholarships', label: 'Official funding resources', icon: 'Landmark', description: 'Scholarships, education loan portals and financial literacy', headerParent: '/education-loans', footerParent: '/education-loans' },
@@ -27,6 +28,9 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/karnataka-kcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Karnataka KCET historical cutoffs', icon: 'BarChart3', description: 'Official 2025 Session 1 selected cutoff ranks', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/kerala-keam-cutoffs', headerGroup: 'Historical rank evidence', label: 'Kerala KEAM historical ranks', icon: 'BarChart3', description: 'Official 2026 second-phase engineering last ranks', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/odisha-ojee-cutoffs', headerGroup: 'Historical rank evidence', label: 'Odisha OJEE historical ranks', icon: 'BarChart3', description: 'Official 2025 B.Tech opening/closing rank pairs', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/bihar-ugeac-cutoffs', headerGroup: 'Historical rank evidence', label: 'Bihar UGEAC historical ranks', icon: 'BarChart3', description: 'Official 2025 combined first and second round', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/mp-dte-cutoffs', headerGroup: 'Historical rank evidence', label: 'Madhya Pradesh DTE historical ranks', icon: 'BarChart3', description: 'Official 2025 B.Tech second-round common-merit rank pairs', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/ap-eapcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Andhra Pradesh EAPCET historical ranks', icon: 'BarChart3', description: 'Official 2024 end-of-web-counselling records', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 // The database must recognise inactive/archived rows for every bootstrap

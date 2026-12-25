@@ -18,6 +18,8 @@ vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('@/lib/rate-limit', () => ({ rateLimit: mocks.rate }));
 vi.mock('@/lib/auth/session', () => ({ requireActor: vi.fn() }));
 vi.mock('@/services/account.service', () => ({}));
+// Account export is a separate action dependency; keep recovery tests isolated from Mongo.
+vi.mock('@/services/account-export.service', () => ({ buildAccountExport: vi.fn() }));
 vi.mock('@/services/audit.service', () => ({ recordAudit: mocks.audit }));
 vi.mock('@/services/notification.service', () => ({ dispatchPasswordResetDeliveries: mocks.dispatch }));
 

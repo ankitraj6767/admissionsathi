@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { getCurrentActor } from '@/lib/auth/session';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
+import { resolveAiSession } from '@/lib/ai-session-access';
 import { saveConversationTurn, streamAssistant } from '@/services/ai.service';
 import { recordAnalyticsEvent } from '@/services/analytics-collector.service';
 
@@ -12,6 +13,7 @@ export const dynamic = 'force-dynamic';
 const bodySchema = z.object({
     question: z.string().min(1).max(600),
     sessionId: z.string().max(80).optional(),
+    sessionProof: z.string().max(80).optional(),
     anonymousId: z.string().max(80).optional(),
     consent: z.boolean().optional(),
     history: z
@@ -54,20 +56,23 @@ export async function POST(request: NextRequest) {
     }
 
     let result: Awaited<ReturnType<typeof streamAssistant>>;
+    let session: ReturnType<typeof resolveAiSession>;
     try {
+        session = resolveAiSession({ sessionId: payload.sessionId, sessionProof: payload.sessionProof,
+            userId: actor?.id, anonymousId: payload.anonymousId });
         result = await streamAssistant({
             question: payload.question,
-            history: payload.history,
-            sessionId: payload.sessionId,
+            // A rejected or legacy continuation cannot carry old browser
+            // history into a new account/guest thread.
+            history: session.continued ? payload.history : undefined,
+            sessionId: session.access.sessionId,
             userId: actor?.id,
             anonymousId: payload.anonymousId,
             consentGiven: payload.consent ?? false,
             abortSignal: request.signal,
         });
-    } catch (error) {
-        logger.error('ai.chat_failed', {
-            error: error instanceof Error ? error.message : String(error),
-        });
+    } catch {
+        logger.error('ai.chat_failed');
         return NextResponse.json(
             { error: 'The assistant is unavailable right now. Please try again shortly.' },
             { status: 503 },
@@ -83,12 +88,15 @@ export async function POST(request: NextRequest) {
             };
 
             send('meta', {
-                sessionId: result.sessionId,
+                sessionId: session.access.sessionId,
+                sessionProof: session.proof,
+                restarted: session.restarted,
                 provider: result.provider,
                 grounded: result.grounded,
             });
 
             let answer = '';
+            let completed = false;
             try {
                 for await (const text of result.textStream) {
                     answer += text;
@@ -96,19 +104,17 @@ export async function POST(request: NextRequest) {
                 }
 
                 send('sources', { sources: result.sources });
-                send('done', { sessionId: result.sessionId });
-            } catch (error) {
-                logger.error('ai.response_stream_failed', {
-                    provider: result.provider,
-                    error: error instanceof Error ? error.message : String(error),
-                });
+                send('done', { sessionId: session.access.sessionId });
+                completed = true;
+            } catch {
+                logger.error('ai.response_stream_failed');
             } finally {
-                if (answer.trim() && !request.signal.aborted) {
-                    void saveConversationTurn({
-                        sessionId: result.sessionId,
-                        userId: actor?.id,
-                        anonymousId: payload.anonymousId,
-                        consentGiven: payload.consent ?? false,
+                if (completed && answer.trim() && !request.signal.aborted) {
+                    // Finish the best-effort scoped write before closing the
+                    // stream rather than losing it after a serverless return.
+                    if (payload.consent === true) await saveConversationTurn({
+                        access: session.access,
+                        consentGiven: true,
                         question: payload.question,
                         answer,
                         sources: result.sources,
@@ -121,7 +127,7 @@ export async function POST(request: NextRequest) {
                         path: '/ai-assistant',
                         userId: actor?.id,
                         anonymousId: payload.anonymousId,
-                        sessionId: result.sessionId,
+                        sessionId: session.access.sessionId,
                         properties: {
                             provider: result.provider,
                             grounded: result.grounded,

@@ -74,6 +74,9 @@ describe('search results view', () => {
         ['Karnataka KCET','/karnataka-kcet-cutoffs'],
         ['Kerala KEAM','/kerala-keam-cutoffs'],
         ['Odisha OJEE','/odisha-ojee-cutoffs'],
+        ['Bihar UGEAC','/bihar-ugeac-cutoffs'],
+        ['MP DTE','/mp-dte-cutoffs'],
+        ['AP EAPCET','/ap-eapcet-cutoffs'],
     ])('offers exact %s source navigation but does not fabricate a match', (term, href) => {
         render(<SearchResultsView term={term} scope="exam" result={{...empty,term}} examples={examples} />);
         expect(screen.getByRole('status')).toHaveTextContent('No matches found');

@@ -28,6 +28,7 @@ export function ExamResearchLinks({ slug, portal, section }: { slug: string; por
         </div>}
         <div className="mt-3 flex flex-wrap gap-2">
             {policy && <Link href={policy.href} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-xs font-bold text-navy-700">{policy.label} →</Link>}
+            <Link href="/historical-admission-ranks" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-xs font-bold text-navy-700">Historical admission rank guides →</Link>
             <Link href="/counselling-authorities" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-xs font-bold text-navy-700">Official counselling authorities →</Link>
             <Link href="/institution-admission-notices" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-xs font-bold text-navy-700">Institution notices →</Link>
             <Link href="/admission-calendar" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-xs font-bold text-navy-700">Official date calendar →</Link>

@@ -41,6 +41,8 @@ export interface AiChatError {
 
 interface StreamMeta {
     sessionId?: string;
+    sessionProof?: string;
+    restarted?: boolean;
     provider?: string;
     grounded?: boolean;
 }
@@ -68,6 +70,8 @@ export interface UseAiChatResult {
     messages: ChatMessage[];
     status: AiChatStatus;
     error: AiChatError | null;
+    /** Account/guest continuation could not be verified; a fresh thread was started. */
+    restarted: boolean;
     /** True when the last answer could not be grounded in platform content. */
     uncertain: boolean;
     isBusy: boolean;
@@ -88,15 +92,21 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
     const [status, setStatus] = useState<AiChatStatus>('idle');
     const [error, setError] = useState<AiChatError | null>(null);
     const [uncertain, setUncertain] = useState(false);
+    const [restarted, setRestarted] = useState(false);
     const sessionIdRef = useRef<string | undefined>(undefined);
+    // Capability is intentionally in-memory only (no URL, analytics or storage).
+    const sessionProofRef = useRef<string | undefined>(undefined);
     const busyRef = useRef(false);
 
     const reset = useCallback(() => {
+        if (busyRef.current) return;
         setMessages([]);
         setStatus('idle');
         setError(null);
         setUncertain(false);
+        setRestarted(false);
         sessionIdRef.current = undefined;
+        sessionProofRef.current = undefined;
     }, []);
 
     const ask = useCallback(
@@ -109,6 +119,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
             setUncertain(false);
             setStatus('thinking');
 
+            const userMessageId = messageId();
             const assistantId = messageId();
             const history = messages.slice(-6).map((message) => ({
                 role: message.role,
@@ -117,7 +128,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
 
             setMessages((prev) => [
                 ...prev,
-                { id: messageId(), role: 'user', content: clean, sources: [], streaming: false },
+                { id: userMessageId, role: 'user', content: clean, sources: [], streaming: false },
                 { id: assistantId, role: 'assistant', content: '', sources: [], streaming: true },
             ]);
 
@@ -143,6 +154,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
                     body: JSON.stringify({
                         question: clean,
                         sessionId: sessionIdRef.current,
+                        sessionProof: sessionProofRef.current,
                         anonymousId: getAnonymousId(),
                         consent,
                         history,
@@ -183,7 +195,18 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
 
                         if (parsed.event === 'meta') {
                             const meta = parsed.data as StreamMeta;
-                            if (meta.sessionId) sessionIdRef.current = meta.sessionId;
+                            if (meta.sessionId && meta.sessionProof) {
+                                sessionIdRef.current = meta.sessionId;
+                                sessionProofRef.current = meta.sessionProof;
+                            } else {
+                                // An older server response cannot authorize a continuation.
+                                sessionIdRef.current = undefined;
+                                sessionProofRef.current = undefined;
+                            }
+                            if (meta.restarted) {
+                                setRestarted(true);
+                                setMessages((prev) => prev.filter((message) => message.id === userMessageId || message.id === assistantId));
+                            }
                             grounded = meta.grounded !== false;
                             setStatus('streaming');
                         } else if (parsed.event === 'delta') {
@@ -222,5 +245,5 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
         [consent, messages],
     );
 
-    return { messages, status, error, uncertain, isBusy: status === 'thinking' || status === 'streaming', ask, reset };
+    return { messages, status, error, restarted, uncertain, isBusy: status === 'thinking' || status === 'streaming', ask, reset };
 }

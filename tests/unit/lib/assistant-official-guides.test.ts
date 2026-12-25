@@ -13,18 +13,21 @@ describe('explicit source-guide navigation', () => {
         ['Karnataka KCET historical cutoffs', '/karnataka-kcet-cutoffs'],
         ['KEAM last rank', '/kerala-keam-cutoffs'],
         ['Odisha OJEE opening rank', '/odisha-ojee-cutoffs'],
+        ['Bihar UGEAC historical cutoffs', '/bihar-ugeac-cutoffs'],
+        ['MP DTE closing rank', '/mp-dte-cutoffs'],
+        ['AP EAPCET historical ranks', '/ap-eapcet-cutoffs'],
         ['MBA official admission policies', '/mba-admission-policies'],
         ['What are the official law admission routes?', '/law-admission-policies'],
         ['NEET PG official admission routes', '/medical-admission-routes'],
         ['ITEP official admission route', '/teacher-pharmacy-admission-routes'],
         ['UCEED official admission policy', '/design-agriculture-admission-routes'],
     ])('uses an actual reviewed guide for %s', (question, href) => {
-        const answer = officialAssistantGuide(question)!;
+        const answer = officialAssistantGuide(question + ' PRIVATE_SENTINEL_123')!;
         expect(answer.sources).toHaveLength(1);
         expect(answer.sources[0].url).toBe(href);
         expect(answer.answer).toContain(href);
         expect(answer.answer).toContain('not current availability');
-        expect(answer.answer).not.toContain(question);
+        expect(answer.answer).not.toContain('PRIVATE_SENTINEL_123');
     });
     it.each(['TNEA general academic cutoff', 'My rank in WBJEE is 5000', 'Which college can I get with this WBJEE cutoff?', 'JEE Main date', 'Admission fees for MBA', 'What is eligibility for CLAT admission policy?', 'unknown exam cutoff'] )('leaves %s to the grounded retrieval workflow', question => {
         expect(officialAssistantGuide(question)).toBeNull();

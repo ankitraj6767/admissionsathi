@@ -27,13 +27,13 @@ import {
     appendAiMessages,
     countAiConversations,
     listRecentAiConversations,
-    markAiConversationHandedOff,
 } from '@/db/repositories/system.repository';
 import { listUserNamesByIds } from '@/db/repositories/user.repository';
 import { findSettingValue } from '@/db/repositories/settings.repository';
 import { env } from '@/lib/env';
 import { officialAssistantGuide } from '@/lib/assistant-official-guides';
 import { logger } from '@/lib/logger';
+import type { AiConversationAccess } from '@/lib/ai-session-access';
 import { formatCompactINR, stripHtml, truncate } from '@/lib/utils';
 import { globalSearch, type SearchHit } from '@/services/search.service';
 import { getSettings, readBool, readString } from '@/services/settings.service';
@@ -682,12 +682,8 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                 ]),
             };
         }
-    } catch (error) {
-        logger.warn('ai.entity_enrichment_failed', {
-            type: hit.type,
-            url: hit.url,
-            error: error instanceof Error ? error.message : String(error),
-        });
+    } catch {
+        logger.warn('ai.entity_enrichment_failed', { type: hit.type });
     }
 
     return hitToPassage(hit);
@@ -1490,15 +1486,12 @@ const nvidiaAdapter: ProviderAdapter = {
 };
 
 function providerErrorDetails(error: unknown): Record<string, unknown> {
-    if (!error || typeof error !== 'object') return { error: String(error) };
-    const value = error as { message?: unknown; statusCode?: unknown; responseBody?: unknown };
-    return {
-        error: typeof value.message === 'string' ? value.message : String(error),
-        ...(typeof value.statusCode === 'number' ? { statusCode: value.statusCode } : {}),
-        ...(typeof value.responseBody === 'string'
-            ? { responseBody: truncate(value.responseBody, 600) }
-            : {}),
-    };
+    // Provider response bodies and free-form error text can echo private prompts,
+    // transcripts, authorization material, or user-supplied values.
+    const value = error && typeof error === 'object' ? error as { statusCode?: unknown } : {};
+    const status = value.statusCode;
+    return typeof status === 'number' && Number.isInteger(status) && status >= 100 && status <= 599
+        ? { statusCode: status } : {};
 }
 
 function providerFailureNotice(error: unknown): string {
@@ -1848,9 +1841,7 @@ export async function streamAssistant(input: AskInput): Promise<AiAnswerStream> 
  * ------------------------------------------------------------------ */
 
 export async function saveConversationTurn(input: {
-    sessionId: string;
-    userId?: string;
-    anonymousId?: string;
+    access: AiConversationAccess;
     consentGiven: boolean;
     question: string;
     answer: string;
@@ -1863,8 +1854,8 @@ export async function saveConversationTurn(input: {
 
     try {
         const now = new Date();
-        await appendAiMessages(
-            input.sessionId,
+        const persisted = await appendAiMessages(
+            input.access,
             [
                 {
                     role: 'user',
@@ -1880,24 +1871,10 @@ export async function saveConversationTurn(input: {
                 },
             ],
             { provider: input.provider, model: input.model },
-            {
-                user: input.userId,
-                anonymousId: input.userId ? undefined : input.anonymousId,
-                consentGiven: true,
-            },
         );
-    } catch (error) {
-        logger.warn('ai.persist_failed', {
-            error: error instanceof Error ? error.message : String(error),
-        });
-    }
-}
-
-export async function markHandedOff(sessionId: string, leadId?: string): Promise<void> {
-    try {
-        await markAiConversationHandedOff(sessionId, leadId);
+        if (!persisted) logger.warn('ai.persist_scope_rejected');
     } catch {
-        /* non-critical */
+        logger.warn('ai.persist_failed');
     }
 }
 

@@ -1,0 +1,5992 @@
+{
+  "year": 2024,
+  "stream": "M P C STREAM",
+  "phase": "End of web counselling; specific round not stated",
+  "rankKind": "Last rank details",
+  "issuer": "Andhra Pradesh State Council of Higher Education",
+  "reviewedOn": "2026-12-26",
+  "source": "https://apsche.ap.gov.in/Pdf/APEAMCET2024LASTRANKDETAILSNONSW.XLS",
+  "portal": "https://cets.apsche.ap.gov.in/EAPCET25/Eapcet/EAPCET_HomePage.aspx",
+  "sourceSha256": "4b216e35375320f0c97a640e67ec6e568e149420e5adb8bf4729e4b07cd363a8",
+  "sheetName": "APEAMCET2024LASTRANKDETAILSNONS",
+  "institutions": [
+    {
+      "code": "JNTK",
+      "name": "JNTUK COLLEGE OF ENGG. KAKINADA",
+      "type": "UNIV",
+      "institutionRegion": "AU",
+      "districtCode": "EG",
+      "place": "KAKINADA",
+      "coedCode": "COED"
+    },
+    {
+      "code": "RVJC",
+      "name": "R V R AND J C COLLEGE OF ENGINEERING",
+      "type": "PVT",
+      "institutionRegion": "AU",
+      "districtCode": "GTR",
+      "place": "GUNTUR",
+      "coedCode": "COED"
+    },
+    {
+      "code": "GMRI",
+      "name": "G M R INSTITUTE OF TECHNOLOGY",
+      "type": "PVT",
+      "institutionRegion": "AU",
+      "districtCode": "SKL",
+      "place": "RAJAM",
+      "coedCode": "COED"
+    },
+    {
+      "code": "AUCE",
+      "name": "A U COLLEGE OF ENGG. VISAKHAPATNAM",
+      "type": "UNIV",
+      "institutionRegion": "AU",
+      "districtCode": "VSP",
+      "place": "VISAKHAPATNAM",
+      "coedCode": "COED"
+    },
+    {
+      "code": "GVPE",
+      "name": "GAYATHRI VIDYA PARISHAD COLL. OF ENGINEERING",
+      "type": "PVT",
+      "institutionRegion": "AU",
+      "districtCode": "VSP",
+      "place": "VISAKHAPATNAM",
+      "coedCode": "COED"
+    },
+    {
+      "code": "GVPW",
+      "name": "GAYATHRI VIDYA PARISHAD COLL OF ENGG FOR WOMEN",
+      "type": "PVT",
+      "institutionRegion": "AU",
+      "districtCode": "VSP",
+      "place": "VISAKHAPATNAM",
+      "coedCode": "GIRLS"
+    },
+    {
+      "code": "JNTA",
+      "name": "JNTUA COLLEGE OF ENGG. ANANTAPURAMU",
+      "type": "UNIV",
+      "institutionRegion": "SVU",
+      "districtCode": "ATP",
+      "place": "ANANTAPURAMU",
+      "coedCode": "COED"
+    },
+    {
+      "code": "SVUC",
+      "name": "S V U COLLEGE OF ENGG. TIRUPATHI",
+      "type": "UNIV",
+      "institutionRegion": "SVU",
+      "districtCode": "CTR",
+      "place": "TIRUPATHI",
+      "coedCode": "COED"
+    }
+  ],
+  "records": [
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "13331",
+      "sheetRow": 68,
+      "cell": "M68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "13331",
+      "sheetRow": 68,
+      "cell": "N68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "36359",
+      "sheetRow": 68,
+      "cell": "O68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "36359",
+      "sheetRow": 68,
+      "cell": "P68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "33306",
+      "sheetRow": 68,
+      "cell": "Q68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "45711",
+      "sheetRow": 68,
+      "cell": "R68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "27393",
+      "sheetRow": 68,
+      "cell": "S68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "27393",
+      "sheetRow": 68,
+      "cell": "T68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "17509",
+      "sheetRow": 68,
+      "cell": "U68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "27165",
+      "sheetRow": 68,
+      "cell": "V68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "19669",
+      "sheetRow": 68,
+      "cell": "W68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "19669",
+      "sheetRow": 68,
+      "cell": "X68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "21200",
+      "sheetRow": 68,
+      "cell": "Y68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "22468",
+      "sheetRow": 68,
+      "cell": "Z68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "36127",
+      "sheetRow": 68,
+      "cell": "AA68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "36127",
+      "sheetRow": 68,
+      "cell": "AB68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "20441",
+      "sheetRow": 68,
+      "cell": "AC68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "21084",
+      "sheetRow": 68,
+      "cell": "AD68"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "2039",
+      "sheetRow": 69,
+      "cell": "M69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "2074",
+      "sheetRow": 69,
+      "cell": "N69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "4169",
+      "sheetRow": 69,
+      "cell": "O69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "4169",
+      "sheetRow": 69,
+      "cell": "P69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "14985",
+      "sheetRow": 69,
+      "cell": "Q69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "14985",
+      "sheetRow": 69,
+      "cell": "R69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "2039",
+      "sheetRow": 69,
+      "cell": "S69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "2074",
+      "sheetRow": 69,
+      "cell": "T69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "2039",
+      "sheetRow": 69,
+      "cell": "U69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "2074",
+      "sheetRow": 69,
+      "cell": "V69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "2039",
+      "sheetRow": 69,
+      "cell": "W69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "2074",
+      "sheetRow": 69,
+      "cell": "X69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "2039",
+      "sheetRow": 69,
+      "cell": "Y69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "2074",
+      "sheetRow": 69,
+      "cell": "Z69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "2039",
+      "sheetRow": 69,
+      "cell": "AA69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "2967",
+      "sheetRow": 69,
+      "cell": "AB69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "2593",
+      "sheetRow": 69,
+      "cell": "AC69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "1572",
+      "sheetRow": 69,
+      "cell": "AD69"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "3414",
+      "sheetRow": 70,
+      "cell": "M70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "3565",
+      "sheetRow": 70,
+      "cell": "N70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "9204",
+      "sheetRow": 70,
+      "cell": "O70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "9204",
+      "sheetRow": 70,
+      "cell": "P70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "3414",
+      "sheetRow": 70,
+      "cell": "Q70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "17735",
+      "sheetRow": 70,
+      "cell": "R70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "3414",
+      "sheetRow": 70,
+      "cell": "S70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "3645",
+      "sheetRow": 70,
+      "cell": "T70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "3414",
+      "sheetRow": 70,
+      "cell": "U70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "3565",
+      "sheetRow": 70,
+      "cell": "V70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "3704",
+      "sheetRow": 70,
+      "cell": "W70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "3704",
+      "sheetRow": 70,
+      "cell": "X70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "4111",
+      "sheetRow": 70,
+      "cell": "Y70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "4111",
+      "sheetRow": 70,
+      "cell": "Z70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "7462",
+      "sheetRow": 70,
+      "cell": "AA70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "7462",
+      "sheetRow": 70,
+      "cell": "AB70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "2458",
+      "sheetRow": 70,
+      "cell": "AC70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "2260",
+      "sheetRow": 70,
+      "cell": "AD70"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "5330",
+      "sheetRow": 71,
+      "cell": "M71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "5330",
+      "sheetRow": 71,
+      "cell": "N71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "21342",
+      "sheetRow": 71,
+      "cell": "O71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "23452",
+      "sheetRow": 71,
+      "cell": "P71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "22741",
+      "sheetRow": 71,
+      "cell": "Q71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "22741",
+      "sheetRow": 71,
+      "cell": "R71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "8940",
+      "sheetRow": 71,
+      "cell": "S71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "11483",
+      "sheetRow": 71,
+      "cell": "T71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "9031",
+      "sheetRow": 71,
+      "cell": "U71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "9031",
+      "sheetRow": 71,
+      "cell": "V71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "10648",
+      "sheetRow": 71,
+      "cell": "W71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "10648",
+      "sheetRow": 71,
+      "cell": "X71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "7009",
+      "sheetRow": 71,
+      "cell": "Y71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "8194",
+      "sheetRow": 71,
+      "cell": "Z71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "10969",
+      "sheetRow": 71,
+      "cell": "AA71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "13758",
+      "sheetRow": 71,
+      "cell": "AB71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "5955",
+      "sheetRow": 71,
+      "cell": "AC71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "5725",
+      "sheetRow": 71,
+      "cell": "AD71"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "13200",
+      "sheetRow": 72,
+      "cell": "M72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "13200",
+      "sheetRow": 72,
+      "cell": "N72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "27641",
+      "sheetRow": 72,
+      "cell": "O72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "37184",
+      "sheetRow": 72,
+      "cell": "P72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "33216",
+      "sheetRow": 72,
+      "cell": "Q72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "56329",
+      "sheetRow": 72,
+      "cell": "R72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "17472",
+      "sheetRow": 72,
+      "cell": "S72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "26491",
+      "sheetRow": 72,
+      "cell": "T72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "16237",
+      "sheetRow": 72,
+      "cell": "U72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "40823",
+      "sheetRow": 72,
+      "cell": "V72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "13200",
+      "sheetRow": 72,
+      "cell": "W72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "13200",
+      "sheetRow": 72,
+      "cell": "X72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "17877",
+      "sheetRow": 72,
+      "cell": "Y72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "27828",
+      "sheetRow": 72,
+      "cell": "Z72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "15402",
+      "sheetRow": 72,
+      "cell": "AA72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "15402",
+      "sheetRow": 72,
+      "cell": "AB72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "9091",
+      "sheetRow": 72,
+      "cell": "AC72"
+    },
+    {
+      "collegeCode": "JNTK",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "28858",
+      "sheetRow": 72,
+      "cell": "AD72"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "107432",
+      "sheetRow": 288,
+      "cell": "M288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "107432",
+      "sheetRow": 288,
+      "cell": "N288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "159353",
+      "sheetRow": 288,
+      "cell": "O288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "162616",
+      "sheetRow": 288,
+      "cell": "P288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "164013",
+      "sheetRow": 288,
+      "cell": "Q288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "164013",
+      "sheetRow": 288,
+      "cell": "R288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "146013",
+      "sheetRow": 288,
+      "cell": "S288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "164320",
+      "sheetRow": 288,
+      "cell": "T288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "107432",
+      "sheetRow": 288,
+      "cell": "U288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "136302",
+      "sheetRow": 288,
+      "cell": "V288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "129708",
+      "sheetRow": 288,
+      "cell": "W288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "129708",
+      "sheetRow": 288,
+      "cell": "X288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "158318",
+      "sheetRow": 288,
+      "cell": "Y288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "164897",
+      "sheetRow": 288,
+      "cell": "Z288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "150990",
+      "sheetRow": 288,
+      "cell": "AA288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "150990",
+      "sheetRow": 288,
+      "cell": "AB288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "166067",
+      "sheetRow": 288,
+      "cell": "AC288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "158700",
+      "sheetRow": 288,
+      "cell": "AD288"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "9847",
+      "sheetRow": 291,
+      "cell": "M291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "10143",
+      "sheetRow": 291,
+      "cell": "N291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "27137",
+      "sheetRow": 291,
+      "cell": "O291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "82017",
+      "sheetRow": 291,
+      "cell": "P291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "61472",
+      "sheetRow": 291,
+      "cell": "Q291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "68093",
+      "sheetRow": 291,
+      "cell": "R291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "12796",
+      "sheetRow": 291,
+      "cell": "S291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "12796",
+      "sheetRow": 291,
+      "cell": "T291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "20754",
+      "sheetRow": 291,
+      "cell": "U291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "20754",
+      "sheetRow": 291,
+      "cell": "V291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "19630",
+      "sheetRow": 291,
+      "cell": "W291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "19630",
+      "sheetRow": 291,
+      "cell": "X291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "10938",
+      "sheetRow": 291,
+      "cell": "Y291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "19609",
+      "sheetRow": 291,
+      "cell": "Z291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "10793",
+      "sheetRow": 291,
+      "cell": "AA291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "13588",
+      "sheetRow": 291,
+      "cell": "AB291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "10628",
+      "sheetRow": 291,
+      "cell": "AC291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "12834",
+      "sheetRow": 291,
+      "cell": "AD291"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "18260",
+      "sheetRow": 294,
+      "cell": "M294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "28280",
+      "sheetRow": 294,
+      "cell": "N294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "59510",
+      "sheetRow": 294,
+      "cell": "O294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "59510",
+      "sheetRow": 294,
+      "cell": "P294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "82386",
+      "sheetRow": 294,
+      "cell": "Q294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "94543",
+      "sheetRow": 294,
+      "cell": "R294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "22525",
+      "sheetRow": 294,
+      "cell": "S294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "28280",
+      "sheetRow": 294,
+      "cell": "T294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "39686",
+      "sheetRow": 294,
+      "cell": "U294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "39686",
+      "sheetRow": 294,
+      "cell": "V294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "18260",
+      "sheetRow": 294,
+      "cell": "W294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "92444",
+      "sheetRow": 294,
+      "cell": "X294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "31284",
+      "sheetRow": 294,
+      "cell": "Y294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "31673",
+      "sheetRow": 294,
+      "cell": "Z294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "31372",
+      "sheetRow": 294,
+      "cell": "AA294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "31372",
+      "sheetRow": 294,
+      "cell": "AB294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "19685",
+      "sheetRow": 294,
+      "cell": "AC294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "29613",
+      "sheetRow": 294,
+      "cell": "AD294"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "53215",
+      "sheetRow": 295,
+      "cell": "M295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "53215",
+      "sheetRow": 295,
+      "cell": "N295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "111109",
+      "sheetRow": 295,
+      "cell": "O295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "124159",
+      "sheetRow": 295,
+      "cell": "P295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "163703",
+      "sheetRow": 295,
+      "cell": "Q295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "163883",
+      "sheetRow": 295,
+      "cell": "R295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "80670",
+      "sheetRow": 295,
+      "cell": "S295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "110316",
+      "sheetRow": 295,
+      "cell": "T295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "88906",
+      "sheetRow": 295,
+      "cell": "U295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "170190",
+      "sheetRow": 295,
+      "cell": "V295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "81137",
+      "sheetRow": 295,
+      "cell": "W295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "81137",
+      "sheetRow": 295,
+      "cell": "X295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "78107",
+      "sheetRow": 295,
+      "cell": "Y295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "78107",
+      "sheetRow": 295,
+      "cell": "Z295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "53215",
+      "sheetRow": 295,
+      "cell": "AA295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "99128",
+      "sheetRow": 295,
+      "cell": "AB295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "58147",
+      "sheetRow": 295,
+      "cell": "AC295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "71510",
+      "sheetRow": 295,
+      "cell": "AD295"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "60982",
+      "sheetRow": 297,
+      "cell": "M297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "144807",
+      "sheetRow": 297,
+      "cell": "N297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "138939",
+      "sheetRow": 297,
+      "cell": "O297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "156767",
+      "sheetRow": 297,
+      "cell": "P297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "154892",
+      "sheetRow": 297,
+      "cell": "Q297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "154892",
+      "sheetRow": 297,
+      "cell": "R297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "131426",
+      "sheetRow": 297,
+      "cell": "S297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "144807",
+      "sheetRow": 297,
+      "cell": "T297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "114277",
+      "sheetRow": 297,
+      "cell": "U297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "144807",
+      "sheetRow": 297,
+      "cell": "V297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "71300",
+      "sheetRow": 297,
+      "cell": "W297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "144807",
+      "sheetRow": 297,
+      "cell": "X297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "130166",
+      "sheetRow": 297,
+      "cell": "Y297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "160244",
+      "sheetRow": 297,
+      "cell": "Z297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "126061",
+      "sheetRow": 297,
+      "cell": "AA297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "144807",
+      "sheetRow": 297,
+      "cell": "AB297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "91409",
+      "sheetRow": 297,
+      "cell": "AC297"
+    },
+    {
+      "collegeCode": "RVJC",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "99034",
+      "sheetRow": 297,
+      "cell": "AD297"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "49728",
+      "sheetRow": 615,
+      "cell": "M615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "49728",
+      "sheetRow": 615,
+      "cell": "N615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "143512",
+      "sheetRow": 615,
+      "cell": "O615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "143512",
+      "sheetRow": 615,
+      "cell": "P615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "161950",
+      "sheetRow": 615,
+      "cell": "Q615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "161950",
+      "sheetRow": 615,
+      "cell": "R615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "78346",
+      "sheetRow": 615,
+      "cell": "S615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "102781",
+      "sheetRow": 615,
+      "cell": "T615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "87333",
+      "sheetRow": 615,
+      "cell": "U615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "87614",
+      "sheetRow": 615,
+      "cell": "V615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "49728",
+      "sheetRow": 615,
+      "cell": "W615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "49728",
+      "sheetRow": 615,
+      "cell": "X615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "53532",
+      "sheetRow": 615,
+      "cell": "Y615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "57168",
+      "sheetRow": 615,
+      "cell": "Z615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "85411",
+      "sheetRow": 615,
+      "cell": "AA615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "105692",
+      "sheetRow": 615,
+      "cell": "AB615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "101948",
+      "sheetRow": 615,
+      "cell": "AC615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "142319",
+      "sheetRow": 615,
+      "cell": "AD615"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "11908",
+      "sheetRow": 616,
+      "cell": "M616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "13977",
+      "sheetRow": 616,
+      "cell": "N616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "80256",
+      "sheetRow": 616,
+      "cell": "O616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "88944",
+      "sheetRow": 616,
+      "cell": "P616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "113454",
+      "sheetRow": 616,
+      "cell": "Q616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "113454",
+      "sheetRow": 616,
+      "cell": "R616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "18282",
+      "sheetRow": 616,
+      "cell": "S616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "18282",
+      "sheetRow": 616,
+      "cell": "T616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "17894",
+      "sheetRow": 616,
+      "cell": "U616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "25803",
+      "sheetRow": 616,
+      "cell": "V616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "24432",
+      "sheetRow": 616,
+      "cell": "W616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "100876",
+      "sheetRow": 616,
+      "cell": "X616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "14155",
+      "sheetRow": 616,
+      "cell": "Y616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "15018",
+      "sheetRow": 616,
+      "cell": "Z616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "104180",
+      "sheetRow": 616,
+      "cell": "AA616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "104180",
+      "sheetRow": 616,
+      "cell": "AB616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "17684",
+      "sheetRow": 616,
+      "cell": "AC616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "16366",
+      "sheetRow": 616,
+      "cell": "AD616"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "11515",
+      "sheetRow": 618,
+      "cell": "M618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "13328",
+      "sheetRow": 618,
+      "cell": "N618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "126292",
+      "sheetRow": 618,
+      "cell": "O618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "126292",
+      "sheetRow": 618,
+      "cell": "P618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "115714",
+      "sheetRow": 618,
+      "cell": "Q618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "172925",
+      "sheetRow": 618,
+      "cell": "R618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "24252",
+      "sheetRow": 618,
+      "cell": "S618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "29491",
+      "sheetRow": 618,
+      "cell": "T618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "29853",
+      "sheetRow": 618,
+      "cell": "U618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "30567",
+      "sheetRow": 618,
+      "cell": "V618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "11515",
+      "sheetRow": 618,
+      "cell": "W618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "15775",
+      "sheetRow": 618,
+      "cell": "X618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "21861",
+      "sheetRow": 618,
+      "cell": "Y618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "21861",
+      "sheetRow": 618,
+      "cell": "Z618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "118095",
+      "sheetRow": 618,
+      "cell": "AA618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "118095",
+      "sheetRow": 618,
+      "cell": "AB618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "40613",
+      "sheetRow": 618,
+      "cell": "AC618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "32880",
+      "sheetRow": 618,
+      "cell": "AD618"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "30467",
+      "sheetRow": 619,
+      "cell": "M619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "38611",
+      "sheetRow": 619,
+      "cell": "N619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "154330",
+      "sheetRow": 619,
+      "cell": "O619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "154330",
+      "sheetRow": 619,
+      "cell": "P619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "163025",
+      "sheetRow": 619,
+      "cell": "Q619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "163025",
+      "sheetRow": 619,
+      "cell": "R619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "57250",
+      "sheetRow": 619,
+      "cell": "S619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "78343",
+      "sheetRow": 619,
+      "cell": "T619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "58677",
+      "sheetRow": 619,
+      "cell": "U619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "80977",
+      "sheetRow": 619,
+      "cell": "V619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "35995",
+      "sheetRow": 619,
+      "cell": "W619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "38611",
+      "sheetRow": 619,
+      "cell": "X619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "37178",
+      "sheetRow": 619,
+      "cell": "Y619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "38611",
+      "sheetRow": 619,
+      "cell": "Z619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "58910",
+      "sheetRow": 619,
+      "cell": "AA619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "58910",
+      "sheetRow": 619,
+      "cell": "AB619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "70627",
+      "sheetRow": 619,
+      "cell": "AC619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "75319",
+      "sheetRow": 619,
+      "cell": "AD619"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "40986",
+      "sheetRow": 621,
+      "cell": "M621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "52088",
+      "sheetRow": 621,
+      "cell": "N621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "148558",
+      "sheetRow": 621,
+      "cell": "O621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "148558",
+      "sheetRow": 621,
+      "cell": "P621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "134167",
+      "sheetRow": 621,
+      "cell": "Q621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "134378",
+      "sheetRow": 621,
+      "cell": "R621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "75794",
+      "sheetRow": 621,
+      "cell": "S621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "115709",
+      "sheetRow": 621,
+      "cell": "T621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "86430",
+      "sheetRow": 621,
+      "cell": "U621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "123240",
+      "sheetRow": 621,
+      "cell": "V621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "40986",
+      "sheetRow": 621,
+      "cell": "W621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "56537",
+      "sheetRow": 621,
+      "cell": "X621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "48524",
+      "sheetRow": 621,
+      "cell": "Y621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "57973",
+      "sheetRow": 621,
+      "cell": "Z621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "137602",
+      "sheetRow": 621,
+      "cell": "AA621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "137602",
+      "sheetRow": 621,
+      "cell": "AB621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "70180",
+      "sheetRow": 621,
+      "cell": "AC621"
+    },
+    {
+      "collegeCode": "GMRI",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "90298",
+      "sheetRow": 621,
+      "cell": "AD621"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "18485",
+      "sheetRow": 646,
+      "cell": "M646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "18485",
+      "sheetRow": 646,
+      "cell": "N646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "37560",
+      "sheetRow": 646,
+      "cell": "O646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "37560",
+      "sheetRow": 646,
+      "cell": "P646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "33996",
+      "sheetRow": 646,
+      "cell": "Q646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "36815",
+      "sheetRow": 646,
+      "cell": "R646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "24784",
+      "sheetRow": 646,
+      "cell": "S646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "27647",
+      "sheetRow": 646,
+      "cell": "T646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "31112",
+      "sheetRow": 646,
+      "cell": "U646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "31112",
+      "sheetRow": 646,
+      "cell": "V646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "88094",
+      "sheetRow": 646,
+      "cell": "W646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "88094",
+      "sheetRow": 646,
+      "cell": "X646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "18489",
+      "sheetRow": 646,
+      "cell": "Y646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "18489",
+      "sheetRow": 646,
+      "cell": "Z646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "23612",
+      "sheetRow": 646,
+      "cell": "AA646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "36892",
+      "sheetRow": 646,
+      "cell": "AB646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "22595",
+      "sheetRow": 646,
+      "cell": "AC646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "81891",
+      "sheetRow": 646,
+      "cell": "AD646"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "2524",
+      "sheetRow": 647,
+      "cell": "M647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "2544",
+      "sheetRow": 647,
+      "cell": "N647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "4194",
+      "sheetRow": 647,
+      "cell": "O647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "4194",
+      "sheetRow": 647,
+      "cell": "P647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "4523",
+      "sheetRow": 647,
+      "cell": "Q647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "8075",
+      "sheetRow": 647,
+      "cell": "R647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "2619",
+      "sheetRow": 647,
+      "cell": "S647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "2619",
+      "sheetRow": 647,
+      "cell": "T647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "2524",
+      "sheetRow": 647,
+      "cell": "U647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "2544",
+      "sheetRow": 647,
+      "cell": "V647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "2524",
+      "sheetRow": 647,
+      "cell": "W647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "2544",
+      "sheetRow": 647,
+      "cell": "X647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "2524",
+      "sheetRow": 647,
+      "cell": "Y647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "2544",
+      "sheetRow": 647,
+      "cell": "Z647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "2524",
+      "sheetRow": 647,
+      "cell": "AA647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "2544",
+      "sheetRow": 647,
+      "cell": "AB647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "1682",
+      "sheetRow": 647,
+      "cell": "AC647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "1920",
+      "sheetRow": 647,
+      "cell": "AD647"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "3842",
+      "sheetRow": 648,
+      "cell": "M648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "4760",
+      "sheetRow": 648,
+      "cell": "N648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "12957",
+      "sheetRow": 648,
+      "cell": "O648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "12957",
+      "sheetRow": 648,
+      "cell": "P648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "13720",
+      "sheetRow": 648,
+      "cell": "Q648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "13720",
+      "sheetRow": 648,
+      "cell": "R648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "3842",
+      "sheetRow": 648,
+      "cell": "S648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "4760",
+      "sheetRow": 648,
+      "cell": "T648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "3842",
+      "sheetRow": 648,
+      "cell": "U648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "4760",
+      "sheetRow": 648,
+      "cell": "V648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "4463",
+      "sheetRow": 648,
+      "cell": "W648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "4760",
+      "sheetRow": 648,
+      "cell": "X648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "3848",
+      "sheetRow": 648,
+      "cell": "Y648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "5833",
+      "sheetRow": 648,
+      "cell": "Z648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "4391",
+      "sheetRow": 648,
+      "cell": "AA648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "22276",
+      "sheetRow": 648,
+      "cell": "AB648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "4331",
+      "sheetRow": 648,
+      "cell": "AC648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "6352",
+      "sheetRow": 648,
+      "cell": "AD648"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "7499",
+      "sheetRow": 649,
+      "cell": "M649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "11204",
+      "sheetRow": 649,
+      "cell": "N649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "25750",
+      "sheetRow": 649,
+      "cell": "O649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "25750",
+      "sheetRow": 649,
+      "cell": "P649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "25389",
+      "sheetRow": 649,
+      "cell": "Q649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "25389",
+      "sheetRow": 649,
+      "cell": "R649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "11658",
+      "sheetRow": 649,
+      "cell": "S649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "11658",
+      "sheetRow": 649,
+      "cell": "T649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "11603",
+      "sheetRow": 649,
+      "cell": "U649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "20787",
+      "sheetRow": 649,
+      "cell": "V649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "7499",
+      "sheetRow": 649,
+      "cell": "W649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "11204",
+      "sheetRow": 649,
+      "cell": "X649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "9674",
+      "sheetRow": 649,
+      "cell": "Y649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "11451",
+      "sheetRow": 649,
+      "cell": "Z649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "17613",
+      "sheetRow": 649,
+      "cell": "AA649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "17613",
+      "sheetRow": 649,
+      "cell": "AB649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "9038",
+      "sheetRow": 649,
+      "cell": "AC649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "47663",
+      "sheetRow": 649,
+      "cell": "AD649"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "12665",
+      "sheetRow": 652,
+      "cell": "M652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "30943",
+      "sheetRow": 652,
+      "cell": "N652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "25376",
+      "sheetRow": 652,
+      "cell": "O652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "38608",
+      "sheetRow": 652,
+      "cell": "P652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "61645",
+      "sheetRow": 652,
+      "cell": "Q652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "61645",
+      "sheetRow": 652,
+      "cell": "R652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "17166",
+      "sheetRow": 652,
+      "cell": "S652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "30943",
+      "sheetRow": 652,
+      "cell": "T652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "16341",
+      "sheetRow": 652,
+      "cell": "U652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "30943",
+      "sheetRow": 652,
+      "cell": "V652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "12665",
+      "sheetRow": 652,
+      "cell": "W652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "30943",
+      "sheetRow": 652,
+      "cell": "X652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "12665",
+      "sheetRow": 652,
+      "cell": "Y652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "41706",
+      "sheetRow": 652,
+      "cell": "Z652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "12665",
+      "sheetRow": 652,
+      "cell": "AA652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "30943",
+      "sheetRow": 652,
+      "cell": "AB652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "12043",
+      "sheetRow": 652,
+      "cell": "AC652"
+    },
+    {
+      "collegeCode": "AUCE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "21746",
+      "sheetRow": 652,
+      "cell": "AD652"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "44897",
+      "sheetRow": 704,
+      "cell": "M704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "46545",
+      "sheetRow": 704,
+      "cell": "N704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "158803",
+      "sheetRow": 704,
+      "cell": "O704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "158803",
+      "sheetRow": 704,
+      "cell": "P704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "176123",
+      "sheetRow": 704,
+      "cell": "Q704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "176123",
+      "sheetRow": 704,
+      "cell": "R704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "74356",
+      "sheetRow": 704,
+      "cell": "S704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "125077",
+      "sheetRow": 704,
+      "cell": "T704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "159760",
+      "sheetRow": 704,
+      "cell": "U704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "159760",
+      "sheetRow": 704,
+      "cell": "V704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "126739",
+      "sheetRow": 704,
+      "cell": "W704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "126739",
+      "sheetRow": 704,
+      "cell": "X704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "69789",
+      "sheetRow": 704,
+      "cell": "Y704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "69789",
+      "sheetRow": 704,
+      "cell": "Z704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "171915",
+      "sheetRow": 704,
+      "cell": "AA704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "171915",
+      "sheetRow": 704,
+      "cell": "AB704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "82228",
+      "sheetRow": 704,
+      "cell": "AC704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CIV",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "80631",
+      "sheetRow": 704,
+      "cell": "AD704"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "3838",
+      "sheetRow": 706,
+      "cell": "M706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "4582",
+      "sheetRow": 706,
+      "cell": "N706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "23703",
+      "sheetRow": 706,
+      "cell": "O706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "24512",
+      "sheetRow": 706,
+      "cell": "P706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "40092",
+      "sheetRow": 706,
+      "cell": "Q706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "40092",
+      "sheetRow": 706,
+      "cell": "R706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "4601",
+      "sheetRow": 706,
+      "cell": "S706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "4907",
+      "sheetRow": 706,
+      "cell": "T706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "4143",
+      "sheetRow": 706,
+      "cell": "U706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "4582",
+      "sheetRow": 706,
+      "cell": "V706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "14935",
+      "sheetRow": 706,
+      "cell": "W706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "14935",
+      "sheetRow": 706,
+      "cell": "X706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "3838",
+      "sheetRow": 706,
+      "cell": "Y706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "4582",
+      "sheetRow": 706,
+      "cell": "Z706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "7580",
+      "sheetRow": 706,
+      "cell": "AA706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "7869",
+      "sheetRow": 706,
+      "cell": "AB706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "4693",
+      "sheetRow": 706,
+      "cell": "AC706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "3388",
+      "sheetRow": 706,
+      "cell": "AD706"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "6787",
+      "sheetRow": 708,
+      "cell": "M708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "7185",
+      "sheetRow": 708,
+      "cell": "N708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "38015",
+      "sheetRow": 708,
+      "cell": "O708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "63357",
+      "sheetRow": 708,
+      "cell": "P708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "66815",
+      "sheetRow": 708,
+      "cell": "Q708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "66815",
+      "sheetRow": 708,
+      "cell": "R708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "10076",
+      "sheetRow": 708,
+      "cell": "S708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "10076",
+      "sheetRow": 708,
+      "cell": "T708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "8712",
+      "sheetRow": 708,
+      "cell": "U708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "13417",
+      "sheetRow": 708,
+      "cell": "V708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "17284",
+      "sheetRow": 708,
+      "cell": "W708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "17284",
+      "sheetRow": 708,
+      "cell": "X708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "8398",
+      "sheetRow": 708,
+      "cell": "Y708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "8924",
+      "sheetRow": 708,
+      "cell": "Z708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "25539",
+      "sheetRow": 708,
+      "cell": "AA708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "42746",
+      "sheetRow": 708,
+      "cell": "AB708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "11835",
+      "sheetRow": 708,
+      "cell": "AC708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "20871",
+      "sheetRow": 708,
+      "cell": "AD708"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "23074",
+      "sheetRow": 709,
+      "cell": "M709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "23074",
+      "sheetRow": 709,
+      "cell": "N709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "120142",
+      "sheetRow": 709,
+      "cell": "O709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "141064",
+      "sheetRow": 709,
+      "cell": "P709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "53522",
+      "sheetRow": 709,
+      "cell": "Q709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "150617",
+      "sheetRow": 709,
+      "cell": "R709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "33320",
+      "sheetRow": 709,
+      "cell": "S709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "71424",
+      "sheetRow": 709,
+      "cell": "T709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "38320",
+      "sheetRow": 709,
+      "cell": "U709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "56046",
+      "sheetRow": 709,
+      "cell": "V709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "23074",
+      "sheetRow": 709,
+      "cell": "W709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "31613",
+      "sheetRow": 709,
+      "cell": "X709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "24089",
+      "sheetRow": 709,
+      "cell": "Y709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "26169",
+      "sheetRow": 709,
+      "cell": "Z709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "94134",
+      "sheetRow": 709,
+      "cell": "AA709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "94134",
+      "sheetRow": 709,
+      "cell": "AB709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "52891",
+      "sheetRow": 709,
+      "cell": "AC709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "26179",
+      "sheetRow": 709,
+      "cell": "AD709"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "27664",
+      "sheetRow": 711,
+      "cell": "M711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "40326",
+      "sheetRow": 711,
+      "cell": "N711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "171510",
+      "sheetRow": 711,
+      "cell": "O711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "171510",
+      "sheetRow": 711,
+      "cell": "P711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "117563",
+      "sheetRow": 711,
+      "cell": "Q711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "177661",
+      "sheetRow": 711,
+      "cell": "R711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "40032",
+      "sheetRow": 711,
+      "cell": "S711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "74314",
+      "sheetRow": 711,
+      "cell": "T711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "91053",
+      "sheetRow": 711,
+      "cell": "U711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "133090",
+      "sheetRow": 711,
+      "cell": "V711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "27664",
+      "sheetRow": 711,
+      "cell": "W711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "40326",
+      "sheetRow": 711,
+      "cell": "X711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "38560",
+      "sheetRow": 711,
+      "cell": "Y711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "83151",
+      "sheetRow": 711,
+      "cell": "Z711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "87358",
+      "sheetRow": 711,
+      "cell": "AA711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "87358",
+      "sheetRow": 711,
+      "cell": "AB711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "56759",
+      "sheetRow": 711,
+      "cell": "AC711"
+    },
+    {
+      "collegeCode": "GVPE",
+      "branchCode": "MEC",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "78796",
+      "sheetRow": 711,
+      "cell": "AD711"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "25199",
+      "sheetRow": 718,
+      "cell": "N718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "94558",
+      "sheetRow": 718,
+      "cell": "P718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "119749",
+      "sheetRow": 718,
+      "cell": "R718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "40469",
+      "sheetRow": 718,
+      "cell": "T718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "39921",
+      "sheetRow": 718,
+      "cell": "V718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "67319",
+      "sheetRow": 718,
+      "cell": "X718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "26506",
+      "sheetRow": 718,
+      "cell": "Z718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "58215",
+      "sheetRow": 718,
+      "cell": "AB718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "CSE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "34954",
+      "sheetRow": 718,
+      "cell": "AD718"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "35367",
+      "sheetRow": 720,
+      "cell": "N720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "137513",
+      "sheetRow": 720,
+      "cell": "P720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "144035",
+      "sheetRow": 720,
+      "cell": "R720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "65511",
+      "sheetRow": 720,
+      "cell": "T720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "60239",
+      "sheetRow": 720,
+      "cell": "V720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "35367",
+      "sheetRow": 720,
+      "cell": "X720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "44319",
+      "sheetRow": 720,
+      "cell": "Z720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "145579",
+      "sheetRow": 720,
+      "cell": "AB720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "ECE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "53032",
+      "sheetRow": 720,
+      "cell": "AD720"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "59894",
+      "sheetRow": 721,
+      "cell": "N721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "163321",
+      "sheetRow": 721,
+      "cell": "P721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "88615",
+      "sheetRow": 721,
+      "cell": "R721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "126692",
+      "sheetRow": 721,
+      "cell": "T721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "91296",
+      "sheetRow": 721,
+      "cell": "V721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "76729",
+      "sheetRow": 721,
+      "cell": "Z721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "83720",
+      "sheetRow": 721,
+      "cell": "AB721"
+    },
+    {
+      "collegeCode": "GVPW",
+      "branchCode": "EEE",
+      "admissionRegion": "AU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "86494",
+      "sheetRow": 721,
+      "cell": "AD721"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "43852",
+      "sheetRow": 980,
+      "cell": "M980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "48162",
+      "sheetRow": 980,
+      "cell": "N980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "75172",
+      "sheetRow": 980,
+      "cell": "O980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "75172",
+      "sheetRow": 980,
+      "cell": "P980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "139791",
+      "sheetRow": 980,
+      "cell": "Q980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "139791",
+      "sheetRow": 980,
+      "cell": "R980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "49465",
+      "sheetRow": 980,
+      "cell": "S980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "53647",
+      "sheetRow": 980,
+      "cell": "T980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "59494",
+      "sheetRow": 980,
+      "cell": "U980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "59494",
+      "sheetRow": 980,
+      "cell": "V980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "43852",
+      "sheetRow": 980,
+      "cell": "W980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "48162",
+      "sheetRow": 980,
+      "cell": "X980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "124178",
+      "sheetRow": 980,
+      "cell": "Y980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "124178",
+      "sheetRow": 980,
+      "cell": "Z980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "79922",
+      "sheetRow": 980,
+      "cell": "AA980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "79922",
+      "sheetRow": 980,
+      "cell": "AB980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "64874",
+      "sheetRow": 980,
+      "cell": "AC980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "103418",
+      "sheetRow": 980,
+      "cell": "AD980"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "M981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "N981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "14665",
+      "sheetRow": 981,
+      "cell": "O981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "14665",
+      "sheetRow": 981,
+      "cell": "P981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "31609",
+      "sheetRow": 981,
+      "cell": "Q981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "31609",
+      "sheetRow": 981,
+      "cell": "R981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "S981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "T981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "U981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "V981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "27575",
+      "sheetRow": 981,
+      "cell": "W981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "27575",
+      "sheetRow": 981,
+      "cell": "X981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "Y981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "8223",
+      "sheetRow": 981,
+      "cell": "Z981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "9113",
+      "sheetRow": 981,
+      "cell": "AA981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "9113",
+      "sheetRow": 981,
+      "cell": "AB981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "6586",
+      "sheetRow": 981,
+      "cell": "AC981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "6646",
+      "sheetRow": 981,
+      "cell": "AD981"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "M982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "N982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "32291",
+      "sheetRow": 982,
+      "cell": "O982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "32291",
+      "sheetRow": 982,
+      "cell": "P982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "15413",
+      "sheetRow": 982,
+      "cell": "Q982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "27606",
+      "sheetRow": 982,
+      "cell": "R982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "S982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "T982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "12008",
+      "sheetRow": 982,
+      "cell": "U982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "13153",
+      "sheetRow": 982,
+      "cell": "V982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "W982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "23559",
+      "sheetRow": 982,
+      "cell": "X982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "Y982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "11081",
+      "sheetRow": 982,
+      "cell": "Z982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "25891",
+      "sheetRow": 982,
+      "cell": "AA982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "25891",
+      "sheetRow": 982,
+      "cell": "AB982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "11809",
+      "sheetRow": 982,
+      "cell": "AC982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "11878",
+      "sheetRow": 982,
+      "cell": "AD982"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "M983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "N983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "37408",
+      "sheetRow": 983,
+      "cell": "O983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "58905",
+      "sheetRow": 983,
+      "cell": "P983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "38090",
+      "sheetRow": 983,
+      "cell": "Q983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "38090",
+      "sheetRow": 983,
+      "cell": "R983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "S983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "T983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "31211",
+      "sheetRow": 983,
+      "cell": "U983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "31211",
+      "sheetRow": 983,
+      "cell": "V983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "W983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "X983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "28203",
+      "sheetRow": 983,
+      "cell": "Y983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "30725",
+      "sheetRow": 983,
+      "cell": "Z983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "60418",
+      "sheetRow": 983,
+      "cell": "AA983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "60418",
+      "sheetRow": 983,
+      "cell": "AB983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "30877",
+      "sheetRow": 983,
+      "cell": "AC983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "24419",
+      "sheetRow": 983,
+      "cell": "AD983"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "46387",
+      "sheetRow": 984,
+      "cell": "M984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "46387",
+      "sheetRow": 984,
+      "cell": "N984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "90917",
+      "sheetRow": 984,
+      "cell": "O984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "107386",
+      "sheetRow": 984,
+      "cell": "P984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "111800",
+      "sheetRow": 984,
+      "cell": "Q984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "111800",
+      "sheetRow": 984,
+      "cell": "R984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "52157",
+      "sheetRow": 984,
+      "cell": "S984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "83160",
+      "sheetRow": 984,
+      "cell": "T984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "95376",
+      "sheetRow": 984,
+      "cell": "U984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "95376",
+      "sheetRow": 984,
+      "cell": "V984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "109217",
+      "sheetRow": 984,
+      "cell": "W984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "109217",
+      "sheetRow": 984,
+      "cell": "X984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "72281",
+      "sheetRow": 984,
+      "cell": "Y984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "150618",
+      "sheetRow": 984,
+      "cell": "Z984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "64546",
+      "sheetRow": 984,
+      "cell": "AA984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "131210",
+      "sheetRow": 984,
+      "cell": "AB984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "63029",
+      "sheetRow": 984,
+      "cell": "AC984"
+    },
+    {
+      "collegeCode": "JNTA",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "125143",
+      "sheetRow": 984,
+      "cell": "AD984"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "48291",
+      "sheetRow": 1148,
+      "cell": "M1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "69786",
+      "sheetRow": 1148,
+      "cell": "N1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "94165",
+      "sheetRow": 1148,
+      "cell": "O1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "94165",
+      "sheetRow": 1148,
+      "cell": "P1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "86815",
+      "sheetRow": 1148,
+      "cell": "Q1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "86815",
+      "sheetRow": 1148,
+      "cell": "R1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "65491",
+      "sheetRow": 1148,
+      "cell": "S1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "86509",
+      "sheetRow": 1148,
+      "cell": "T1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "126417",
+      "sheetRow": 1148,
+      "cell": "U1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "146340",
+      "sheetRow": 1148,
+      "cell": "V1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "48291",
+      "sheetRow": 1148,
+      "cell": "W1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "69786",
+      "sheetRow": 1148,
+      "cell": "X1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "90021",
+      "sheetRow": 1148,
+      "cell": "Y1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "90021",
+      "sheetRow": 1148,
+      "cell": "Z1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "105713",
+      "sheetRow": 1148,
+      "cell": "AA1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "116056",
+      "sheetRow": 1148,
+      "cell": "AB1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "105159",
+      "sheetRow": 1148,
+      "cell": "AC1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CIV",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "59200",
+      "sheetRow": 1148,
+      "cell": "AD1148"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "6300",
+      "sheetRow": 1149,
+      "cell": "M1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "7810",
+      "sheetRow": 1149,
+      "cell": "N1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "12983",
+      "sheetRow": 1149,
+      "cell": "O1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "12983",
+      "sheetRow": 1149,
+      "cell": "P1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "6300",
+      "sheetRow": 1149,
+      "cell": "Q1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "7810",
+      "sheetRow": 1149,
+      "cell": "R1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "6300",
+      "sheetRow": 1149,
+      "cell": "S1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "7810",
+      "sheetRow": 1149,
+      "cell": "T1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "6300",
+      "sheetRow": 1149,
+      "cell": "U1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "7810",
+      "sheetRow": 1149,
+      "cell": "V1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "6300",
+      "sheetRow": 1149,
+      "cell": "W1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "7810",
+      "sheetRow": 1149,
+      "cell": "X1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "6710",
+      "sheetRow": 1149,
+      "cell": "Y1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "7810",
+      "sheetRow": 1149,
+      "cell": "Z1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "9696",
+      "sheetRow": 1149,
+      "cell": "AA1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "32750",
+      "sheetRow": 1149,
+      "cell": "AB1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "7342",
+      "sheetRow": 1149,
+      "cell": "AC1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "CSE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "8296",
+      "sheetRow": 1149,
+      "cell": "AD1149"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "9367",
+      "sheetRow": 1150,
+      "cell": "M1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "9447",
+      "sheetRow": 1150,
+      "cell": "N1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "19025",
+      "sheetRow": 1150,
+      "cell": "O1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "19025",
+      "sheetRow": 1150,
+      "cell": "P1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "38869",
+      "sheetRow": 1150,
+      "cell": "Q1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "38869",
+      "sheetRow": 1150,
+      "cell": "R1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "9745",
+      "sheetRow": 1150,
+      "cell": "S1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "12261",
+      "sheetRow": 1150,
+      "cell": "T1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "11820",
+      "sheetRow": 1150,
+      "cell": "U1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "11820",
+      "sheetRow": 1150,
+      "cell": "V1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "36293",
+      "sheetRow": 1150,
+      "cell": "W1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "36293",
+      "sheetRow": 1150,
+      "cell": "X1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "11672",
+      "sheetRow": 1150,
+      "cell": "Y1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "11672",
+      "sheetRow": 1150,
+      "cell": "Z1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "16634",
+      "sheetRow": 1150,
+      "cell": "AA1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "16634",
+      "sheetRow": 1150,
+      "cell": "AB1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "7212",
+      "sheetRow": 1150,
+      "cell": "AC1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "ECE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "7172",
+      "sheetRow": 1150,
+      "cell": "AD1150"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "17743",
+      "sheetRow": 1151,
+      "cell": "M1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "20391",
+      "sheetRow": 1151,
+      "cell": "N1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "39600",
+      "sheetRow": 1151,
+      "cell": "O1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "41260",
+      "sheetRow": 1151,
+      "cell": "P1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "72165",
+      "sheetRow": 1151,
+      "cell": "Q1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "72165",
+      "sheetRow": 1151,
+      "cell": "R1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "23294",
+      "sheetRow": 1151,
+      "cell": "S1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "32667",
+      "sheetRow": 1151,
+      "cell": "T1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "21126",
+      "sheetRow": 1151,
+      "cell": "U1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "26759",
+      "sheetRow": 1151,
+      "cell": "V1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "17743",
+      "sheetRow": 1151,
+      "cell": "W1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "20391",
+      "sheetRow": 1151,
+      "cell": "X1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "34166",
+      "sheetRow": 1151,
+      "cell": "Y1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "34166",
+      "sheetRow": 1151,
+      "cell": "Z1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "55981",
+      "sheetRow": 1151,
+      "cell": "AA1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "55981",
+      "sheetRow": 1151,
+      "cell": "AB1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "19808",
+      "sheetRow": 1151,
+      "cell": "AC1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "EEE",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "31445",
+      "sheetRow": 1151,
+      "cell": "AD1151"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_BOYS",
+      "rankRaw": "48137",
+      "sheetRow": 1152,
+      "cell": "M1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_GIRLS",
+      "rankRaw": "48137",
+      "sheetRow": 1152,
+      "cell": "N1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_BOYS",
+      "rankRaw": "111849",
+      "sheetRow": 1152,
+      "cell": "O1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "SC_GIRLS",
+      "rankRaw": "111849",
+      "sheetRow": 1152,
+      "cell": "P1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_BOYS",
+      "rankRaw": "108110",
+      "sheetRow": 1152,
+      "cell": "Q1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "ST_GIRLS",
+      "rankRaw": "119498",
+      "sheetRow": 1152,
+      "cell": "R1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_BOYS",
+      "rankRaw": "113357",
+      "sheetRow": 1152,
+      "cell": "S1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCA_GIRLS",
+      "rankRaw": "113357",
+      "sheetRow": 1152,
+      "cell": "T1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_BOYS",
+      "rankRaw": "112954",
+      "sheetRow": 1152,
+      "cell": "U1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCB_GIRLS",
+      "rankRaw": "112954",
+      "sheetRow": 1152,
+      "cell": "V1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_BOYS",
+      "rankRaw": "48137",
+      "sheetRow": 1152,
+      "cell": "W1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCC_GIRLS",
+      "rankRaw": "101490",
+      "sheetRow": 1152,
+      "cell": "X1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_BOYS",
+      "rankRaw": "89362",
+      "sheetRow": 1152,
+      "cell": "Y1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCD_GIRLS",
+      "rankRaw": "137429",
+      "sheetRow": 1152,
+      "cell": "Z1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_BOYS",
+      "rankRaw": "142314",
+      "sheetRow": 1152,
+      "cell": "AA1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "BCE_GIRLS",
+      "rankRaw": "142314",
+      "sheetRow": 1152,
+      "cell": "AB1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_BOYS",
+      "rankRaw": "76809",
+      "sheetRow": 1152,
+      "cell": "AC1152"
+    },
+    {
+      "collegeCode": "SVUC",
+      "branchCode": "MEC",
+      "admissionRegion": "SVU",
+      "categoryColumn": "OC_EWS_GIRLS",
+      "rankRaw": "116914",
+      "sheetRow": 1152,
+      "cell": "AD1152"
+    }
+  ]
+}

@@ -149,7 +149,7 @@ export function AssistantChat({
 }: AssistantChatProps) {
     const [value, setValue] = React.useState('');
     const [consent, setConsent] = React.useState(false);
-    const { messages, status, error, uncertain, isBusy, ask, reset } = useAiChat({ consent });
+    const { messages, status, error, restarted, uncertain, isBusy, ask, reset } = useAiChat({ consent });
     const threadRef = React.useRef<HTMLDivElement | null>(null);
     const autoAsked = React.useRef(false);
 
@@ -206,6 +206,12 @@ export function AssistantChat({
                                 : 'The assistant is switched off right now. Our counsellors can still answer your questions.'}
                         </p>
                     </div>
+                ) : null}
+
+                {restarted ? (
+                    <p role="status" className="rounded-[12px] border border-line bg-muted/60 px-3 py-2.5 text-[12.5px] leading-relaxed text-ink-soft">
+                        Started a new conversation because the previous session could not be continued. Earlier messages are not included in this thread.
+                    </p>
                 ) : null}
 
                 {messages.map((message) =>
@@ -363,6 +369,7 @@ export function AssistantChat({
                             <button
                                 type="button"
                                 onClick={reset}
+                                disabled={isBusy}
                                 className="inline-flex min-h-[32px] items-center gap-1 text-[11.5px] font-semibold text-navy-600 hover:text-orange"
                             >
                                 <RotateCcw className="h-3.5 w-3.5" aria-hidden />

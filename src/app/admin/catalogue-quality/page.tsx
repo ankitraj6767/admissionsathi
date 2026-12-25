@@ -9,7 +9,7 @@ import {
     catalogueQualityHref, parseCatalogueQualityQuery,
     type CatalogueQualityQuery,
 } from '@/lib/catalogue-quality';
-import { can } from '@/lib/auth/rbac';
+import { can, canAll } from '@/lib/auth/rbac';
 import { requirePermissionPage } from '@/lib/auth/session';
 import { getCatalogueQuality, type CatalogueQualityReport, type CatalogueQualityRow } from '@/services/admin/catalogue-quality.service';
 import { formatDate } from '@/lib/utils';
@@ -178,6 +178,9 @@ export default async function CatalogueQualityPage({ searchParams }: { searchPar
             <Link href="/admin/catalogue-quality/imports" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="BookOpenCheck" /> Verified-source import review <Icon name="ChevronRight" />
             </Link>
+            {canAll(actor, ['college.update', 'ranking.manage']) ? <Link href="/admin/catalogue-quality/coverage" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
+                <Icon name="ShieldCheck" /> Seven-cohort manifest coverage <Icon name="ChevronRight" />
+            </Link> : null}
             <Link href="/admin/catalogue-quality/freshness" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="CalendarDays" /> Source freshness review <Icon name="ChevronRight" />
             </Link>

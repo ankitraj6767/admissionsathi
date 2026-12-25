@@ -15,6 +15,7 @@ import { cancelBookingAction, rescheduleBookingAction, submitBookingFeedbackActi
 import { submitLeadAction } from '@/actions/lead.actions';
 import { Counsellor, CounsellingBooking } from '@/db/models/counselling.model';
 import { Lead } from '@/db/models/lead.model';
+import { User } from '@/db/models/user.model';
 import { buildDataExport } from '@/services/account.service';
 
 function actor(id = new Types.ObjectId(), roles = ['student'], permissions: string[] = []): SessionActor {
@@ -84,6 +85,7 @@ describe('account export ownership', () => {
     it('exports only user-linked records, not arbitrary matching contact emails or CRM notes', async () => {
         const owner = actor();
         const other = actor();
+        await User.create({ _id: owner.id, name: owner.name, email: owner.email, roles: ['student'], status: 'active' });
         const base = { name: 'Student', phone: '9876543231', phoneNormalized: '9876543231', email: owner.email, source: 'counselling_page' };
         await Lead.create([{ ...base, reference: 'OWNED', user: owner.id }, { ...base, reference: 'FOREIGN', user: other.id }, { ...base, reference: 'GUEST' }]);
         const owned = await booking(owner);

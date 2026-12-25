@@ -6,10 +6,7 @@ import {
     updateUser,
     updateUserPhone,
 } from '@/db/repositories/user.repository';
-import { listSavedItemsForUser } from '@/db/repositories/system.repository';
-import { listBookingsForUserExport } from '@/db/repositories/counsellor.repository';
-import { listLeadsForUser } from '@/db/repositories/lead.repository';
-import { toPlain } from '@/db/repositories/base.repository';
+import { buildAccountExport } from '@/services/account-export.service';
 import { purgeSavedItems } from '@/services/saved.service';
 import type { UpdateProfileInput, NotificationPreferencesInput } from '@/schemas/auth.schema';
 
@@ -90,27 +87,9 @@ export async function saveNotificationPreferences(
 
 /* --------------------------- export and deletion -------------------------- */
 
-/** Everything the platform holds for one account, as portable JSON. */
+/** Backward-compatible internal entry point for the bounded owner snapshot. */
 export async function buildDataExport(userId: string): Promise<string> {
-    const [user, saved, leads, bookings] = await Promise.all([
-        findUserById(userId),
-        listSavedItemsForUser(userId, { limit: 500 }),
-        listLeadsForUser(userId),
-        listBookingsForUserExport(userId),
-    ]);
-
-    return JSON.stringify(
-        {
-            exportedAt: new Date().toISOString(),
-            account: user ? toPlain({ ...user, passwordHash: undefined }) : null,
-            savedItems: toPlain(saved),
-            enquiries: toPlain(leads),
-            counsellingBookings: toPlain(bookings),
-            note: 'Enquiries made as a guest or before account ownership was recorded are not automatically linked by email.',
-        },
-        null,
-        2,
-    );
+    return (await buildAccountExport(userId)).json;
 }
 
 /**

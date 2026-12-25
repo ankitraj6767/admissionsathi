@@ -1,0 +1,1493 @@
+{
+  "year": 2025,
+  "round": "Combined first and second round",
+  "issuer": "Bihar Combined Entrance Competitive Examination Board",
+  "reviewedOn": "2026-12-26",
+  "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGEAC2025_SCOFF.pdf",
+  "institutions": [
+    {
+      "key": "BAK",
+      "name": "B.C.E. BAKHTIYARPUR"
+    },
+    {
+      "key": "BHA",
+      "name": "B.C.E. BHAGALPUR"
+    },
+    {
+      "key": "MAD",
+      "name": "B.P.M.C.E. MADHEPURA"
+    }
+  ],
+  "records": [
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "206",
+      "closingRankRaw": "6816",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "111",
+      "closingRankRaw": "1208",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "685",
+      "closingRankRaw": "2308",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1476",
+      "closingRankRaw": "3883",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "10566",
+      "closingRankRaw": "10566",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "4296",
+      "closingRankRaw": "10536",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "582",
+      "closingRankRaw": "2303",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "7",
+      "closingRankRaw": "434",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "88",
+      "closingRankRaw": "893",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "18",
+      "closingRankRaw": "1574",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "3002",
+      "closingRankRaw": "5197",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1209",
+      "closingRankRaw": "3738",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "21",
+      "closingRankRaw": "21",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "11",
+      "closingRankRaw": "11",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "252",
+      "closingRankRaw": "928",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "89",
+      "closingRankRaw": "385",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "261",
+      "closingRankRaw": "531",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "388",
+      "closingRankRaw": "881",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "31",
+      "closingRankRaw": "249",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "9",
+      "closingRankRaw": "80",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "88",
+      "closingRankRaw": "140",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "107",
+      "closingRankRaw": "418",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "468",
+      "closingRankRaw": "468",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "303",
+      "closingRankRaw": "706",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "786",
+      "closingRankRaw": "928",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "195",
+      "closingRankRaw": "343",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "373",
+      "closingRankRaw": "394",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "729",
+      "closingRankRaw": "1128",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1980",
+      "closingRankRaw": "2087",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "405",
+      "closingRankRaw": "687",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "47",
+      "closingRankRaw": "106",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "120",
+      "closingRankRaw": "228",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "316",
+      "closingRankRaw": "557",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1431",
+      "closingRankRaw": "2056",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "628",
+      "closingRankRaw": "914",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "Female",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1457",
+      "closingRankRaw": "1457",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "2972",
+      "closingRankRaw": "2972",
+      "page": 1
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "9661",
+      "closingRankRaw": "9661",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1584",
+      "closingRankRaw": "1584",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "207",
+      "closingRankRaw": "436",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "507",
+      "closingRankRaw": "507",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1033",
+      "closingRankRaw": "1580",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "5449",
+      "closingRankRaw": "5449",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "2431",
+      "closingRankRaw": "2431",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1273",
+      "closingRankRaw": "1911",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "199",
+      "closingRankRaw": "324",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "345",
+      "closingRankRaw": "574",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "694",
+      "closingRankRaw": "1799",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "412",
+      "closingRankRaw": "616",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "64",
+      "closingRankRaw": "115",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "129",
+      "closingRankRaw": "209",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "245",
+      "closingRankRaw": "412",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1719",
+      "closingRankRaw": "2212",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "551",
+      "closingRankRaw": "983",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1382",
+      "closingRankRaw": "3043",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "258",
+      "closingRankRaw": "504",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "603",
+      "closingRankRaw": "939",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1253",
+      "closingRankRaw": "2877",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "3760",
+      "closingRankRaw": "3760",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "664",
+      "closingRankRaw": "1024",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "87",
+      "closingRankRaw": "177",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "COMPUTER SCIENCE & ENGG (INTERNET OF THINGS)",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "205",
+      "closingRankRaw": "241",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "425",
+      "closingRankRaw": "731",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "FIRE TECHNOLOGY & SAFETY",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "2723",
+      "closingRankRaw": "3912",
+      "page": 2
+    },
+    {
+      "institutionKey": "BAK",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1009",
+      "closingRankRaw": "1493",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "280",
+      "closingRankRaw": "4194",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "51",
+      "closingRankRaw": "415",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "228",
+      "closingRankRaw": "3388",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "354",
+      "closingRankRaw": "2020",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "3269",
+      "closingRankRaw": "9039",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "76",
+      "closingRankRaw": "1723",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "12",
+      "closingRankRaw": "159",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "299",
+      "closingRankRaw": "1085",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "79",
+      "closingRankRaw": "658",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "572",
+      "closingRankRaw": "1960",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "28",
+      "closingRankRaw": "28",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "15",
+      "closingRankRaw": "15",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "2",
+      "closingRankRaw": "10",
+      "page": 2
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "19",
+      "closingRankRaw": "24",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "218",
+      "closingRankRaw": "717",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "40",
+      "closingRankRaw": "100",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "130",
+      "closingRankRaw": "612",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "163",
+      "closingRankRaw": "395",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "18",
+      "closingRankRaw": "172",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "5",
+      "closingRankRaw": "42",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "132",
+      "closingRankRaw": "206",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "36",
+      "closingRankRaw": "291",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "209",
+      "closingRankRaw": "554",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "637",
+      "closingRankRaw": "1013",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "63",
+      "closingRankRaw": "132",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "487",
+      "closingRankRaw": "1002",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "304",
+      "closingRankRaw": "796",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1409",
+      "closingRankRaw": "1821",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "319",
+      "closingRankRaw": "438",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "19",
+      "closingRankRaw": "49",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "191",
+      "closingRankRaw": "341",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "90",
+      "closingRankRaw": "180",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "EWS",
+      "rankColumn": "CAT",
+      "openingRankRaw": "386",
+      "closingRankRaw": "534",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "2395",
+      "closingRankRaw": "4357",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "Female",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "940",
+      "closingRankRaw": "2111",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "6118",
+      "closingRankRaw": "9602",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1221",
+      "closingRankRaw": "1233",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "71",
+      "closingRankRaw": "192",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "743",
+      "closingRankRaw": "1088",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "396",
+      "closingRankRaw": "396",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "E-UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1530",
+      "closingRankRaw": "2024",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "764",
+      "closingRankRaw": "1720",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "52",
+      "closingRankRaw": "221",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "703",
+      "closingRankRaw": "936",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "336",
+      "closingRankRaw": "694",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "1685",
+      "closingRankRaw": "2254",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "313",
+      "closingRankRaw": "488",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "26",
+      "closingRankRaw": "60",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "230",
+      "closingRankRaw": "463",
+      "page": 3
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "115",
+      "closingRankRaw": "230",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "EBC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "409",
+      "closingRankRaw": "551",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "969",
+      "closingRankRaw": "1759",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "106",
+      "closingRankRaw": "107",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "938",
+      "closingRankRaw": "1458",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "485",
+      "closingRankRaw": "911",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "Female",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "2615",
+      "closingRankRaw": "3692",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "499",
+      "closingRankRaw": "737",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "25",
+      "closingRankRaw": "28",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRICAL ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "319",
+      "closingRankRaw": "483",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "ELECTRO & COMMUNICATION ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "166",
+      "closingRankRaw": "338",
+      "page": 4
+    },
+    {
+      "institutionKey": "BHA",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "BC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "629",
+      "closingRankRaw": "884",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "7184",
+      "closingRankRaw": "9583",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1891",
+      "closingRankRaw": "4527",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE & MACHINE LEARNING)",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "2288",
+      "closingRankRaw": "8607",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "Female",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "5037",
+      "closingRankRaw": "9647",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "3-D ANIMATION & GRAPHICS",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1612",
+      "closingRankRaw": "7064",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "CIVIL ENGG WITH COMPUTER APPLICATION",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "3587",
+      "closingRankRaw": "3587",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "2621",
+      "closingRankRaw": "6878",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "704",
+      "closingRankRaw": "2049",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE & MACHINE LEARNING)",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1091",
+      "closingRankRaw": "3336",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "1193",
+      "closingRankRaw": "7266",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "UR",
+      "rankColumn": "UR",
+      "openingRankRaw": "4489",
+      "closingRankRaw": "5195",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "49",
+      "closingRankRaw": "49",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE & MACHINE LEARNING)",
+      "seatType": "General",
+      "category": "ST",
+      "rankColumn": "CAT",
+      "openingRankRaw": "52",
+      "closingRankRaw": "52",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "Female",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "500",
+      "closingRankRaw": "598",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "3-D ANIMATION & GRAPHICS",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "711",
+      "closingRankRaw": "711",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "CIVIL ENGG WITH COMPUTER APPLICATION",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "937",
+      "closingRankRaw": "937",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "CIVIL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "614",
+      "closingRankRaw": "823",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SC. & ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "142",
+      "closingRankRaw": "549",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "COMPUTER SCIENCE & ENGG (ARTIFICAL INTELLIGENCE & MACHINE LEARNING)",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "204",
+      "closingRankRaw": "889",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "745",
+      "closingRankRaw": "874",
+      "page": 4
+    },
+    {
+      "institutionKey": "MAD",
+      "course": "MECHANICAL ENGINEERING",
+      "seatType": "General",
+      "category": "SC",
+      "rankColumn": "CAT",
+      "openingRankRaw": "586",
+      "closingRankRaw": "586",
+      "page": 4
+    }
+  ]
+}

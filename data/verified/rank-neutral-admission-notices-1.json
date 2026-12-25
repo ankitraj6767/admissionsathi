@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Official institution admission notices; original or corrected source schedule only, not live status",
+  "rows": [
+    {
+      "id": "nitap-phd-jan-2027",
+      "sourceId": "issuer-nit-arunachal-pradesh",
+      "institutionName": "National Institute of Technology Arunachal Pradesh",
+      "city": "Jote",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://www.nitap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "campusScope": "Jote campus",
+      "programme": "Ph.D.",
+      "cycle": "January–June 2027",
+      "sourceUrl": "https://api.nitap.ac.in/nitap/documents/cmmopvzkf000007ohp63p4zvb/1793784262040-Advertisement_Jan-June_2027.pdf#page=3",
+      "summary": "The institute published dates for applications, selection stages, notification of results and enrolment for this doctoral intake.",
+      "limitation": "The original deadline also states 5 PM without specifying a time zone; date-only here. Scheduled milestones do not establish completion or personal selection.",
+      "milestones": [
+        {
+          "label": "Application submission deadline stated in advertisement",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "label": "Result notification",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-08"
+          }
+        },
+        {
+          "label": "Admission schedule",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-14",
+            "endDate": "2027-01-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nitnagaland-visvesvaraya-phd",
+      "sourceId": "issuer-nit-nagaland",
+      "institutionName": "National Institute of Technology Nagaland",
+      "city": "Chumukedima",
+      "state": "Nagaland",
+      "officialWebsite": "https://www.nitnagaland.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "campusScope": "Chumukedima campus",
+      "programme": "Ph.D. — Visvesvaraya Electronics & IT scheme, Phase II",
+      "cycle": "AY 2026–27",
+      "sourceUrl": "https://www.nitnagaland.ac.in/templates/g5_helium/PDF/PHD/Visvesvaraya_Detail%20Notification%20%26%20Guidelines_Phase2_2026_2.pdf#page=1",
+      "summary": "The December 4 advertisement specifies a submission deadline for research in electronics and IT under the named scheme.",
+      "limitation": "This is the scheme-specific full-time/part-time doctoral notice, not the general January 2027 Ph.D. intake; no funding or admission guarantee.",
+      "milestones": [
+        {
+          "label": "Scheme-specific application submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-04"
+          }
+        }
+      ],
+      "noticeDate": "2026-12-04"
+    },
+    {
+      "id": "nitsikkim-phd-even-2026",
+      "sourceId": "issuer-nit-sikkim",
+      "institutionName": "National Institute of Technology Sikkim",
+      "city": "Ravangla",
+      "state": "Sikkim",
+      "officialWebsite": "https://nitsikkim.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "campusScope": "Ravangla institutional campus",
+      "programme": "Ph.D.",
+      "cycle": "AY 2026–27 even semester",
+      "sourceUrl": "https://nitsikkim.ac.in/documents/admission/PhD/2026_Even_sem/Advt_PhD%20Admission_NIT%20Sikkim_2026-27%20Even%20Semester.pdf#page=1",
+      "summary": "The December 10 doctoral advertisement specifies an online application deadline and gives only a tentative month for admission.",
+      "limitation": "The application date is the published date for this intake, not evidence of any extension. The February timing has no exact day.",
+      "milestones": [
+        {
+          "label": "Online application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-25"
+          }
+        },
+        {
+          "label": "Tentative admission month",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "month",
+            "month": "2027-02"
+          }
+        }
+      ],
+      "noticeDate": "2026-12-10"
+    },
+    {
+      "id": "nitmanipur-phd-jan-2027",
+      "sourceId": "issuer-nit-manipur",
+      "institutionName": "National Institute of Technology Manipur",
+      "city": "Imphal",
+      "state": "Manipur",
+      "officialWebsite": "https://nitmanipur.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "campusScope": "NIT Manipur institution portal; site of individual research activities not established",
+      "programme": "Ph.D.",
+      "cycle": "January 2027 session",
+      "sourceUrl": "https://erp.nitmanipur.ac.in/PHDADMISSIONAPPLY/",
+      "summary": "The admission index lists the January 2027 doctoral intake, and the institutional doctoral application portal publishes an online form submission window.",
+      "limitation": "This is a published past portal window; not a claim about selection, reopening or an individual candidate status.",
+      "milestones": [
+        {
+          "label": "Online form submission window",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-11-09",
+            "endDate": "2026-12-07"
+          }
+        }
+      ],
+      "relatedUrl": "https://nitmanipur.ac.in/ViewAll.aspx?view=Admission_News"
+    },
+    {
+      "id": "manipur-university-bed-2026",
+      "sourceId": "issuer-manipur-university",
+      "institutionName": "Manipur University",
+      "city": "Imphal",
+      "state": "Manipur",
+      "officialWebsite": "https://www.manipuruniv.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "campusScope": "Canchipur, Imphal university admission index",
+      "programme": "B.Ed. (two-year)",
+      "cycle": "AY 2026–27",
+      "sourceUrl": "https://www.manipuruniv.ac.in/p/admission-2026-27",
+      "summary": "The university admission index posted an application deadline for its two-year Bachelor of Education notice.",
+      "limitation": "Historical intake; dates of unrelated UG/PG notices in the index have not been combined.",
+      "milestones": [
+        {
+          "label": "Application deadline listed for B.Ed.",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rgu-phd-jan-2027",
+      "sourceId": "issuer-rajiv-gandhi-university-arunachal",
+      "institutionName": "Rajiv Gandhi University",
+      "city": "Doimukh",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://rgu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "campusScope": "Rono Hills, Doimukh",
+      "programme": "Ph.D. programmes",
+      "cycle": "January 2027 biannual intake",
+      "sourceUrl": "https://www.rgu.ac.in/uploads/notices/DocScanner%2024%20Dec%202026%204-22%E2%80%AFpm.pdf",
+      "summary": "The university posted a circular on 24 December announcing that an admission notification was expected and requesting vacancy information from its departments.",
+      "limitation": "The 29 December internal departmental deadline is NOT a deadline for applicants. The source did not announce an applicant application date.",
+      "milestones": []
+    },
+    {
+      "id": "nehu-ballb-2026",
+      "sourceId": "issuer-north-eastern-hill-university",
+      "institutionName": "North-Eastern Hill University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "officialWebsite": "https://nehu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "campusScope": "Shillong university department, not Tura or affiliated colleges",
+      "programme": "B.A. LL.B. (Hons.)",
+      "cycle": "AY 2026–27",
+      "sourceUrl": "https://nehu.ac.in/public/assets/files/announcements/20260722045904_BA-LLB-Hons-Admission-Notice.pdf",
+      "summary": "The July 22 notice describes admission to the Shillong university department’s integrated law programme and states a submission deadline.",
+      "limitation": "This is the historical CUET UG-based intake notice only; no inference of future dates or admission criteria.",
+      "milestones": [
+        {
+          "label": "Application submission deadline stated in July notice",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-08-24"
+          }
+        }
+      ],
+      "noticeDate": "2026-07-22"
+    },
+    {
+      "id": "tripura-revised-pg-counselling-2026",
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "city": "Suryamaninagar",
+      "state": "Tripura",
+      "officialWebsite": "https://www.tripurauniv.ac.in/site/index.php/en/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "campusScope": "Suryamaninagar, West Tripura",
+      "programme": "MCA; M.Pharm. (Pharmaceutical Chemistry); LL.M.",
+      "cycle": "AY 2026–27",
+      "sourceUrl": "https://www.tripurauniv.ac.in/site/images/contentpdf/1781697926_revised_notification_for_26th_june_1st_cuet_pg_counselling_schedule.pdf",
+      "summary": "The university reassigned the counselling session for these three programmes to 27 June instead of 26 June because of a national holiday.",
+      "limitation": "Historical corrected session for specified programmes only. The source gives a morning slot; no time conversion or implication of later availability.",
+      "milestones": [
+        {
+          "label": "Revised counselling date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-06-27"
+          }
+        }
+      ],
+      "noticeDate": "2026-06-17"
+    },
+    {
+      "id": "ctuap-pg-admissions-2026",
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "institutionName": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.ctuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "University intake at institution in Vizianagaram district; campus assignment not specified in notice",
+      "programme": "M.A. Tribal Studies; other listed PG programmes",
+      "cycle": "AY 2026–27",
+      "sourceUrl": "https://www.ctuap.ac.in/pg-admissions-notification-for-the-academic-year-2026-27/",
+      "summary": "The updated official PG admissions notice extends the registration window and records rescheduled PG counselling across 13, 14 and 15 July.",
+      "limitation": "Historical extended schedule, replacing the earlier June deadline. The notice does not assign one of the three dates to each programme.",
+      "milestones": [
+        {
+          "label": "Extended PG online registration window",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-05-28",
+            "endDate": "2026-06-30"
+          }
+        },
+        {
+          "label": "Rescheduled overall PG counselling dates",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-07-13",
+            "endDate": "2026-07-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuj-itep-2027",
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "officialWebsite": "https://cuj.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "University admission index, Ranchi district; teaching campus not specified",
+      "programme": "ITEP (B.Sc.–B.Ed. and B.A.–B.Ed.)",
+      "cycle": "2027 intake",
+      "sourceUrl": "https://www.cuj.ac.in/admission%202027.php",
+      "summary": "The 2027 admissions page lists the integrated teacher education programme among its admission links and shows that notices are forthcoming.",
+      "limitation": "No applicant deadline, intake eligibility or seat allotment is stated. Follow the issuer for the new schedule.",
+      "milestones": []
+    },
+    {
+      "id": "citk-degree-2026",
+      "sourceId": "issuer-cit-kokrajhar",
+      "institutionName": "Central Institute of Technology Kokrajhar",
+      "city": "Kokrajhar",
+      "state": "Assam",
+      "officialWebsite": "https://www.cit.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Kokrajhar institution; admission and test venue separately specified by issuer",
+      "programme": "B.Tech.; B.Des.",
+      "cycle": "AY 2026–27",
+      "sourceUrl": "https://admission.cit.ac.in/files/doc/prospectus-2026-27.pdf#page=3",
+      "summary": "The published 2026–27 prospectus includes an application window and combined diploma/UG/PG entrance-test date.",
+      "limitation": "Historical institute-level schedule; programme and entry-route counselling may differ and later notices may supersede it.",
+      "milestones": [
+        {
+          "label": "Published application window",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-03-09",
+            "endDate": "2026-05-25"
+          }
+        },
+        {
+          "label": "Combined diploma/UG/PG entrance examination date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-06-07"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nerist-nee-2026",
+      "sourceId": "issuer-nerist",
+      "institutionName": "North Eastern Regional Institute of Science and Technology",
+      "city": "Nirjuli",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://nerist.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Nirjuli institution; exam centre details separate",
+      "programme": "NEE-2026 — certificate/diploma and degree entry routes",
+      "cycle": "2026 entrance cycle",
+      "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Information-Brochure-NEE-2026-.pdf#page=11",
+      "summary": "The information brochure sets out its original online application window for NERIST Entrance Examination 2026.",
+      "limitation": "Historical brochure dates, not a statement of the last amended schedule or future admissions; individual route requirements are separate.",
+      "milestones": [
+        {
+          "label": "Original NEE application period in brochure",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-01-09",
+            "endDate": "2026-03-31"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "notes": [
+    "Institution descriptions only. No verified current access, availability, allotment, capacity, charges or service hours.",
+    "Campus and dated source scope matter; historical descriptions are not current operational commitments."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-nit-arunachal-pradesh",
+      "institutionName": "National Institute of Technology Arunachal Pradesh",
+      "city": "Jote",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://www.nitap.ac.in/",
+      "campusScope": "Jote permanent campus",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library",
+          "detail": "The Jote campus description lists a central library and digital information resources.",
+          "sourceUrl": "https://www.nitap.ac.in/institute/establishment/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Teaching and research facilities",
+          "detail": "The infrastructure overview describes laboratories, electronic teaching spaces and a computer centre.",
+          "sourceUrl": "https://www.nitap.ac.in/institute/establishment/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student housing",
+          "detail": "The campus description identifies separate residences for male and female students.",
+          "sourceUrl": "https://www.nitap.ac.in/institute/establishment/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health centre",
+          "detail": "The establishment page identifies a health centre among the campus facilities.",
+          "sourceUrl": "https://www.nitap.ac.in/institute/establishment/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-nagaland",
+      "institutionName": "National Institute of Technology Nagaland",
+      "city": "Chumukedima",
+      "state": "Nagaland",
+      "officialWebsite": "https://www.nitnagaland.ac.in/",
+      "campusScope": "Chumukedima permanent campus; institutional history only",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Laboratory infrastructure",
+          "detail": "The institutional history records laboratory construction at Chumukedima for physics, chemistry and electrical engineering activities.",
+          "sourceUrl": "https://www.nitnagaland.ac.in/index.php/eee-labs",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student residential buildings",
+          "detail": "The institutional history records residential buildings and associated dining infrastructure constructed at the permanent campus.",
+          "sourceUrl": "https://www.nitnagaland.ac.in/index.php/eee-labs",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-sikkim",
+      "institutionName": "National Institute of Technology Sikkim",
+      "city": "Ravangla",
+      "state": "Sikkim",
+      "officialWebsite": "https://nitsikkim.ac.in/",
+      "campusScope": "Ravangla temporary campus, not the proposed Khamdong campus",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Ravangla student residences",
+          "detail": "The Ravangla campus description reports residential blocks used for student accommodation.",
+          "sourceUrl": "https://nitsikkim.ac.in/institute/about/campus.php",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Academic building",
+          "detail": "The temporary-campus description lists teaching rooms and computer rooms.",
+          "sourceUrl": "https://nitsikkim.ac.in/institute/about/campus.php",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Shared playing field",
+          "detail": "The campus page describes a common outdoor area used for student games.",
+          "sourceUrl": "https://nitsikkim.ac.in/institute/about/campus.php",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-agartala",
+      "institutionName": "National Institute of Technology Agartala",
+      "city": "Jirania",
+      "state": "Tripura",
+      "officialWebsite": "https://nita.ac.in/",
+      "campusScope": "Jirania campus, West Tripura",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Knowledge Centre",
+          "detail": "The institute identifies its centralized library as the Knowledge Centre.",
+          "sourceUrl": "https://nita.ac.in/UserPanel/DisplayPage.aspx?ItemID=a&page=e",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Academic infrastructure",
+          "detail": "The campus overview lists departmental computing spaces and workshops.",
+          "sourceUrl": "https://nita.ac.in/UserPanel/DisplayPage.aspx?ItemID=a&page=e",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student hostels",
+          "detail": "The institute identifies male and female student residences in its overview.",
+          "sourceUrl": "https://nita.ac.in/UserPanel/DisplayPage.aspx?ItemID=a&page=e",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Medical unit",
+          "detail": "The overview describes an on-campus medical unit supporting the campus community.",
+          "sourceUrl": "https://nita.ac.in/UserPanel/DisplayPage.aspx?ItemID=a&page=e",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-manipur",
+      "institutionName": "National Institute of Technology Manipur",
+      "city": "Imphal",
+      "state": "Manipur",
+      "officialWebsite": "https://nitmanipur.ac.in/",
+      "campusScope": "Langol permanent campus, Imphal; not Takyel",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Langol library section",
+          "detail": "The library page distinguishes the Langol permanent-campus section from the Takyel section.",
+          "sourceUrl": "https://nitmanipur.ac.in/DisplayPage.aspx?page=gs",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Langol residential facilities",
+          "detail": "The 2023–24 annual report identifies a female student residence at Langol; it separately records the Takyel residence.",
+          "sourceUrl": "https://new.nitmanipur.ac.in/sites/default/files/2026-05/Annual%20Report%20%26%20Audited%20Accounts%202023-24%20English%20_0.pdf#page=134",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rajiv-gandhi-university-arunachal",
+      "institutionName": "Rajiv Gandhi University",
+      "city": "Doimukh",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://rgu.ac.in/",
+      "campusScope": "Rono Hills, Doimukh; Institute of Undergraduate Studies page",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Undergraduate Studies facilities",
+          "detail": "The undergraduate institute identifies a library among its listed facilities.",
+          "sourceUrl": "https://www.rgu.ac.in/institute-center/institute-of-undergraduate-studies",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Undergraduate institute housing reference",
+          "detail": "The institute lists merit-based hostel arrangements; consult its current policy for actual allocations.",
+          "sourceUrl": "https://www.rgu.ac.in/institute-center/institute-of-undergraduate-studies",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Health centre reference",
+          "detail": "The undergraduate institute includes a health centre in its facility list.",
+          "sourceUrl": "https://www.rgu.ac.in/institute-center/institute-of-undergraduate-studies",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-north-eastern-hill-university",
+      "institutionName": "North-Eastern Hill University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "officialWebsite": "https://nehu.ac.in/",
+      "campusScope": "Shillong campus only; not Tura",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Shillong Central Library",
+          "detail": "NEHU describes its Shillong central library and online catalogue separately from the Tura campus library.",
+          "sourceUrl": "https://nehu.ac.in/library/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Shillong student residence policy",
+          "detail": "The 2026–27 prospectus provides a Shillong hostel application route and notes limitations on accommodation.",
+          "sourceUrl": "https://nehu.ac.in/public/uploads/Prospectus_2026-27.pdf#page=38",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "city": "Suryamaninagar",
+      "state": "Tripura",
+      "officialWebsite": "https://www.tripurauniv.ac.in/site/index.php/en/",
+      "campusScope": "Suryamaninagar campus, West Tripura",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library",
+          "detail": "The official library contact page places the library at Suryamaninagar.",
+          "sourceUrl": "https://tripurauniv.ac.in/site/index.php/en/central-library-contact-en",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student residential offices",
+          "detail": "The university directory identifies postgraduate and research-scholar hostel offices.",
+          "sourceUrl": "https://tripurauniv.ac.in/site/index.php/en/tu-contact-us-en/tu-contact-information-en",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Health centre office",
+          "detail": "The university directory lists a health-centre contact section.",
+          "sourceUrl": "https://tripurauniv.ac.in/site/index.php/en/tu-contact-us-en/tu-contact-information-en",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-cit-kokrajhar",
+      "institutionName": "Central Institute of Technology Kokrajhar",
+      "city": "Kokrajhar",
+      "state": "Assam",
+      "officialWebsite": "https://www.cit.ac.in/",
+      "campusScope": "Kokrajhar campus and institution-managed town residences, not guaranteed on-campus housing",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library services",
+          "detail": "The infrastructure page describes an electronic catalogue and digital library workstations.",
+          "sourceUrl": "https://cit.ac.in/index.php/institute-infrastructure",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Campus and town accommodation",
+          "detail": "The infrastructure description records on-campus hostels as well as rented student residences in Kokrajhar town; exact allotment is not established.",
+          "sourceUrl": "https://cit.ac.in/index.php/institute-infrastructure",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nerist",
+      "institutionName": "North Eastern Regional Institute of Science and Technology",
+      "city": "Nirjuli",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://nerist.ac.in/",
+      "campusScope": "Nirjuli campus, Arunachal Pradesh",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library services",
+          "detail": "The library describes an automated catalogue and information services for academic work.",
+          "sourceUrl": "https://nerist.ac.in/facilities/library/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Halls of residence",
+          "detail": "The hostel page describes institute-managed student residences under its hostel-management arrangements.",
+          "sourceUrl": "https://nerist.ac.in/facilities/hostel/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health unit",
+          "detail": "The residence page identifies an on-campus health unit in its description of student support.",
+          "sourceUrl": "https://nerist.ac.in/facilities/hostel/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "officialWebsite": "https://cuj.ac.in/",
+      "campusScope": "Cheri-Manatu permanent campus, not Brambe",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Vivekanand Central Library",
+          "detail": "The official library contact page locates the central library at Cheri-Manatu.",
+          "sourceUrl": "https://library.cuj.ac.in/contact-2/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Campus network infrastructure",
+          "detail": "The ICT facility page reports installation of wireless network equipment in Cheri-Manatu academic and library buildings.",
+          "sourceUrl": "https://cuj.ac.in/Technical_cell.php",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Student welfare office",
+          "detail": "The hostel page describes the student welfare office remit and includes Cheri-Manatu-specific information.",
+          "sourceUrl": "https://www.cuj.ac.in/hostels.php",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "officialWebsite": "https://cuo.ac.in/",
+      "campusScope": "Sunabeda main campus, historical sources",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Main-campus housing policy",
+          "detail": "The AY 2025–26 prospectus describes main-campus housing and warns that not every applicant can be allocated a room.",
+          "sourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=69",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Campus network reference",
+          "detail": "The AY 2025–26 prospectus identifies Sunabeda in the university campus wireless network project.",
+          "sourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=69",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "library",
+          "title": "Sunabeda library location",
+          "detail": "The 2022–23 annual report describes a library operating from Sunabeda alongside another campus.",
+          "sourceUrl": "https://cuo.ac.in/Downloads/CUO-Annual-Report-2022-23-English.pdf#page=86",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "institutionName": "Indian Institute of Technology Tirupati",
+      "city": "Yerpedu",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://iittp.ac.in/",
+      "campusScope": "Yerpedu permanent campus, Tirupati district",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Student residences and dining",
+          "detail": "The Student Affairs admissions page describes permanent-campus residences and dining infrastructure.",
+          "sourceUrl": "https://sa.iittp.ac.in/admissions",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Teaching rooms and labs",
+          "detail": "The Student Affairs admissions page lists classrooms and laboratories on the permanent campus.",
+          "sourceUrl": "https://sa.iittp.ac.in/admissions",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Indoor recreation complex",
+          "detail": "The Student Affairs page identifies an indoor multisport complex.",
+          "sourceUrl": "https://sa.iittp.ac.in/admissions",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health centre",
+          "detail": "The Student Affairs page names a health centre among permanent-campus amenities.",
+          "sourceUrl": "https://sa.iittp.ac.in/admissions",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiitdm-kurnool",
+      "institutionName": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://iiitk.ac.in/",
+      "campusScope": "Kurnool institutional campus; undergraduate page scope",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Undergraduate learning facilities",
+          "detail": "The undergraduate page lists dedicated laboratories and classroom facilities.",
+          "sourceUrl": "https://iiitk.ac.in/Undergraduate/page",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "library",
+          "title": "Central library",
+          "detail": "The institutional library describes academic collections and research support in engineering and related disciplines.",
+          "sourceUrl": "https://library.iiitk.ac.in/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health centre",
+          "detail": "The undergraduate page identifies a health centre in its campus facility descriptions.",
+          "sourceUrl": "https://iiitk.ac.in/Undergraduate/page",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rama-devi-womens-university",
+      "institutionName": "Rama Devi Women's University",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "officialWebsite": "https://rdwu.ac.in/",
+      "campusScope": "Vidya Vihar, Bhubaneswar campus",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Kuntala Kumari Central Library",
+          "detail": "The university overview identifies its named central library on campus.",
+          "sourceUrl": "https://rdwu.ac.in/index.aspx",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student residences",
+          "detail": "The university overview lists hostel infrastructure without establishing room allotment.",
+          "sourceUrl": "https://rdwu.ac.in/index.aspx",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Health centre",
+          "detail": "The university overview includes a health centre in its reported facilities.",
+          "sourceUrl": "https://rdwu.ac.in/index.aspx",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

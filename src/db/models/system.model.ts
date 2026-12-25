@@ -396,6 +396,8 @@ export interface AiConversationDoc {
     sessionId: string;
     user?: Types.ObjectId;
     anonymousId?: string;
+    /** Present only for newly capability-bound conversations; no legacy migration. */
+    ownershipVersion?: number;
     messages: {
         role: 'user' | 'assistant' | 'system';
         content: string;
@@ -418,6 +420,7 @@ const aiConversationSchema = new Schema<AiConversationDoc>(
         sessionId: { type: String, required: true, unique: true, trim: true },
         user: { type: Schema.Types.ObjectId, ref: 'User', index: true },
         anonymousId: { type: String, trim: true, index: true },
+        ownershipVersion: { type: Number, enum: [1] },
         messages: {
             type: [
                 new Schema(

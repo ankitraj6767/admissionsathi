@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import InstitutionAdmissionNoticesPage from '@/app/(public)/institution-admission-notices/page';
 import { InstitutionAdmissionNoticeDirectory } from '@/components/admissions/institution-admission-notice-directory';
@@ -9,7 +9,11 @@ describe('source-reviewed admission notices directory',()=>{
     it('shows official source links, conditional timing labels and no claim of live application status',()=>{
         render(<InstitutionAdmissionNoticesPage/>);
         expect(screen.getByRole('heading',{name:'Notice review, not a live status feed'})).toBeTruthy();
-        expect(screen.getByRole('status').textContent).toContain('Showing 12 of 12 reviewed notices');
+        const primary=within(screen.getByRole('region',{name:'Find a programme notice'}));
+        expect(primary.getByRole('status').textContent).toContain('Showing 12 of 12 reviewed notices');
+        const regional=within(screen.getByRole('region',{name:'Regional institution notices: 2026–27 and 2027'}));
+        expect(regional.getByRole('status').textContent).toContain('Showing 12 of 12 regional notices');
+        expect(regional.getAllByRole('link',{name:/Open official source/})).toHaveLength(12);
         expect(screen.getByText('Issuer-indexed; direct reopening unavailable.',{exact:false})).toBeTruthy();
         expect(screen.getAllByText(/28 Dec 2026 at 11:00/)).toHaveLength(2);
         expect(screen.getByText(/By the second week of January 2027/)).toBeTruthy();

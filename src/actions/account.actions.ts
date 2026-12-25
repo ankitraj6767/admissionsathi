@@ -10,9 +10,8 @@ import {
     updateProfileSchema,
 } from '@/schemas/auth.schema';
 import { requireActor } from '@/lib/auth/session';
-import { isStaff } from '@/lib/auth/rbac';
+import { AuthenticationError, isStaff } from '@/lib/auth/rbac';
 import {
-    buildDataExport,
     closeAccount,
     saveNotificationPreferences,
     saveProfile,
@@ -20,7 +19,8 @@ import {
 import { completePasswordReset, passwordRecoveryProviderReady, requestPasswordReset } from '@/services/password-recovery.service';
 import { env } from '@/lib/env';
 import { logger } from '@/lib/logger';
-import { recordAudit } from '@/services/audit.service';
+import { buildAccountExport } from '@/services/account-export.service';
+import { recordAudit, recordRequiredAudit } from '@/services/audit.service';
 import { rateLimit } from '@/lib/rate-limit';
 import { fail, runAction, succeed } from '@/lib/action-helpers';
 import type { ActionResult } from '@/types/common';
@@ -98,22 +98,27 @@ export async function updateNotificationPreferencesAction(
     });
 }
 
-/** GDPR-style export of everything we hold for the signed-in user. */
-export async function exportMyDataAction(): Promise<ActionResult<{ json: string }>> {
-    return runAction({ action: 'account.export' }, async () => {
+/** Explicit private, bounded account snapshot. Never return the file if
+ * ownership/read or the required release audit cannot be established. */
+export async function exportMyDataAction(): Promise<ActionResult<{ json: string; partial: boolean }>> {
+    try {
         const actor = await requireActor();
-        const json = await buildDataExport(actor.id);
-
-        await recordAudit({
-            actor,
-            action: 'account.export',
-            entity: 'User',
-            entityId: actor.id,
-            entityLabel: actor.email,
+        const limited = await rateLimit({ key: 'account:export', identifier: actor.id, limit: 5, windowSeconds: 900 });
+        if (!limited.success) return fail('Too many export requests. Please wait before trying again.', 'RATE_LIMITED');
+        const data = await buildAccountExport(actor.id);
+        await recordRequiredAudit({
+            actor, action: 'account.export', entity: 'User', entityId: actor.id,
+            // Counts/coverage only; never log exported personal content or links.
+            newValues: { partial: data.partial, sections: data.sections },
         });
-
-        return succeed({ json }, 'Your data export is ready.');
-    });
+        return succeed({ json: data.json, partial: data.partial }, data.partial
+            ? 'A bounded export is ready; see its coverage metadata for limits.'
+            : 'Your bounded account export is ready.');
+    } catch (error) {
+        if (error instanceof AuthenticationError) return fail('Sign in to download your account data.', 'UNAUTHENTICATED');
+        logger.warn('account.export_failed');
+        return fail('Could not prepare your private export. Please try again or contact support.', 'INTERNAL');
+    }
 }
 
 /** Soft-deletes the account and anonymises the profile. */
