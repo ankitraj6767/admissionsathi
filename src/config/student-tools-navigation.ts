@@ -1,26 +1,36 @@
 import type { NavNode } from '@/types/navigation';
 
 export const STUDENT_TOOL_LINKS = [
-    { url: '/admission-planner', label: 'Admission planner', icon: 'CalendarDays', description: 'Plan applications and deadlines', headerParent: '/counselling', footerParent: '/predictors' },
-    { url: '/college-match', label: 'Find my college match', icon: 'Target', description: 'Shortlist by your preferences', headerParent: '/colleges', footerParent: '/predictors' },
-    { url: '/josaa-cutoffs', label: 'JoSAA historical cutoffs', icon: 'BarChart3', description: 'Explore official 2026 opening and closing ranks', headerParent: '/predictors', footerParent: '/predictors' },
-    { url: '/admission-calendar', label: 'Admission calendar', icon: 'CalendarDays', description: 'Official exam and scholarship dates', headerParent: '/exams', footerParent: '/exams' },
-    { url: '/education-funding', label: 'Official funding resources', icon: 'Landmark', description: 'Scholarships, education loan portals and financial literacy', headerParent: '/education-loans', footerParent: '/education-loans' },
-    { url: '/college-decision', label: 'College choice worksheet', icon: 'ClipboardList', description: 'Compare colleges using your own criteria', headerParent: '/colleges', footerParent: '/predictors' },
-    { url: '/official-exam-resources', label: 'Official exam resources', icon: 'BookOpenCheck', description: 'Issuer-provided preparation links', headerParent: '/exams', footerParent: '/resources' },
-    { url: '/career-explorer', label: 'Career explorer', icon: 'Compass', description: 'Explore study routes and career pathways', headerParent: '/counselling', footerParent: '/counselling' },
-    { url: '/scholarship-finder', label: 'Scholarship finder', icon: 'Award', description: 'Explore reviewed government scholarship schemes', headerParent: '/education-loans', footerParent: '/education-loans' },
-    { url: '/counselling-authorities', label: 'Official counselling authorities', icon: 'Landmark', description: 'Find the official national and state seat-allocation portals', headerParent: '/counselling', footerParent: '/counselling' },
-    { url: '/institution-verification', label: 'Institution verification', icon: 'ShieldCheck', description: 'Check official recognition and accreditation authorities', headerParent: '/colleges', footerParent: '/colleges' },
-    { url: '/neet-historical-ranks', label: 'NEET counselling source guide', icon: 'BookOpenCheck', description: 'Official MCC historical counselling records', headerParent: '/predictors', footerParent: '/predictors' },
-    { url: '/maharashtra-cap-cutoffs', label: 'Maharashtra CAP historical cutoffs', icon: 'BarChart3', description: 'Official 2026 Stage I state merit evidence', headerParent: '/predictors', footerParent: '/predictors' },
-    { url: '/wbjee-historical-ranks', label: 'WBJEE historical ranks', icon: 'BarChart3', description: 'Official 2026 opening and closing GMR evidence', headerParent: '/predictors', footerParent: '/predictors' },
-    { url: '/institution-admission-notices', label: 'Official institution notices', icon: 'BookOpenCheck', description: 'Review dated announcements from institutions', headerParent: '/exams', footerParent: '/exams' },
-    { url: '/mba-admission-policies', label: 'MBA admission policies', icon: 'BookOpenCheck', description: 'Official IIM and management admission routes', headerParent: '/courses', footerParent: '/counselling' },
-    { url: '/law-admission-policies', label: 'Law admission policies', icon: 'BookOpenCheck', description: 'Official CLAT and AILET institution routes', headerParent: '/courses', footerParent: '/counselling' },
+    { url: '/admission-planner', headerGroup: 'Planning & career', label: 'Admission planner', icon: 'CalendarDays', description: 'Plan applications and deadlines', headerParent: '/counselling', footerParent: '/predictors' },
+    { url: '/college-match', headerGroup: 'Tools', label: 'Find my college match', icon: 'Target', description: 'Shortlist by your preferences', headerParent: '/colleges', footerParent: '/predictors' },
+    { url: '/josaa-cutoffs', headerGroup: 'Historical rank evidence', label: 'JoSAA historical cutoffs', icon: 'BarChart3', description: 'Explore official 2026 opening and closing ranks', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/admission-calendar', headerGroup: 'Official dates & notices', label: 'Admission calendar', icon: 'CalendarDays', description: 'Official exam and scholarship dates', headerParent: '/exams', footerParent: '/exams' },
+    { url: '/education-funding', headerGroup: 'Funding & scholarships', label: 'Official funding resources', icon: 'Landmark', description: 'Scholarships, education loan portals and financial literacy', headerParent: '/education-loans', footerParent: '/education-loans' },
+    { url: '/college-decision', headerGroup: 'Tools', label: 'College choice worksheet', icon: 'ClipboardList', description: 'Compare colleges using your own criteria', headerParent: '/colleges', footerParent: '/predictors' },
+    { url: '/official-exam-resources', headerGroup: 'Official preparation resources', label: 'Official exam resources', icon: 'BookOpenCheck', description: 'Issuer-provided preparation links', headerParent: '/exams', footerParent: '/resources' },
+    { url: '/career-explorer', headerGroup: 'Planning & career', label: 'Career explorer', icon: 'Compass', description: 'Explore study routes and career pathways', headerParent: '/counselling', footerParent: '/counselling' },
+    { url: '/scholarship-finder', headerGroup: 'Funding & scholarships', label: 'Scholarship finder', icon: 'Award', description: 'Explore reviewed government scholarship schemes', headerParent: '/education-loans', footerParent: '/education-loans' },
+    { url: '/counselling-authorities', headerGroup: 'Official counselling portals', label: 'Official counselling authorities', icon: 'Landmark', description: 'Find the official national and state seat-allocation portals', headerParent: '/counselling', footerParent: '/counselling' },
+    { url: '/institution-verification', headerGroup: 'Recognition & accreditation', label: 'Institution verification', icon: 'ShieldCheck', description: 'Check official recognition and accreditation authorities', headerParent: '/colleges', footerParent: '/colleges' },
+    { url: '/neet-historical-ranks', headerGroup: 'Historical rank evidence', label: 'NEET counselling source guide', icon: 'BookOpenCheck', description: 'Official MCC historical counselling records', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/maharashtra-cap-cutoffs', headerGroup: 'Historical rank evidence', label: 'Maharashtra CAP historical cutoffs', icon: 'BarChart3', description: 'Official 2026 Stage I state merit evidence', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/wbjee-historical-ranks', headerGroup: 'Historical rank evidence', label: 'WBJEE historical ranks', icon: 'BarChart3', description: 'Official 2026 opening and closing GMR evidence', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/institution-admission-notices', headerGroup: 'Official dates & notices', label: 'Official institution notices', icon: 'BookOpenCheck', description: 'Review dated announcements from institutions', headerParent: '/exams', footerParent: '/exams' },
+    { url: '/mba-admission-policies', headerGroup: 'Official admission policies', label: 'MBA admission policies', icon: 'BookOpenCheck', description: 'Official IIM and management admission routes', headerParent: '/courses', footerParent: '/counselling' },
+    { url: '/law-admission-policies', headerGroup: 'Official admission policies', label: 'Law admission policies', icon: 'BookOpenCheck', description: 'Official CLAT and AILET institution routes', headerParent: '/courses', footerParent: '/counselling' },
+    { url: '/medical-admission-routes', headerGroup: 'Official admission policies', label: 'Medical & dental admission routes', icon: 'BookOpenCheck', description: 'Official NEET, INI-CET and state counselling routes', headerParent: '/courses', footerParent: '/counselling' },
+    { url: '/teacher-pharmacy-admission-routes', headerGroup: 'Official admission policies', label: 'Teacher education & pharmacy routes', icon: 'BookOpenCheck', description: 'Official ITEP, B.Ed., B.Pharm. and Pharm.D. pathways', headerParent: '/courses', footerParent: '/counselling' },
 ] as const;
 
-const normalizedPath = (url: string) => url.split(/[?#]/, 1)[0].replace(/\/$/, '');
+// The database must recognise inactive/archived rows for every bootstrap
+// route, including future additions. Match only the exact path (optionally
+// trailing slash/query/fragment), never an unrelated descendant or prefix.
+export function studentToolUrlPattern(): RegExp {
+    const paths = STUDENT_TOOL_LINKS.map(({ url }) => url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    return new RegExp('^(?:' + paths.join('|') + ')/*(?:[?#]|$)');
+}
+
+const normalizedPath = (url: string) => url.split(/[?#]/, 1)[0].replace(/\/+$/, '');
 
 function containsRoute(nodes: NavNode[], route: string): boolean {
     return nodes.some((node) => normalizedPath(node.url) === route || containsRoute(node.children, route));
@@ -42,7 +52,10 @@ export function studentToolNavigation(
     const tools = new Set(STUDENT_TOOL_LINKS.map((link) => link.url as string));
     const pruneFallback = (items: NavNode[]): NavNode[] => items
         .filter((node) => !(usingFallback && tools.has(normalizedPath(node.url)) && configured.has(normalizedPath(node.url))))
-        .map((node) => ({ ...node, children: pruneFallback(node.children) }));
+        .map((node) => {
+            const tool = usingFallback && menu === 'header' ? STUDENT_TOOL_LINKS.find((entry) => entry.url === normalizedPath(node.url)) : undefined;
+            return { ...node, ...(tool && !node.columnGroup ? { columnGroup: tool.headerGroup } : {}), children: pruneFallback(node.children) };
+        });
 
     let result = pruneFallback(nodes);
     for (const tool of STUDENT_TOOL_LINKS) {
@@ -57,7 +70,7 @@ export function studentToolNavigation(
                 icon: tool.icon,
                 description: tool.description,
                 itemType: 'link',
-                columnGroup: menu === 'header' && node.itemType === 'mega' ? 'Tools' : undefined,
+                columnGroup: menu === 'header' ? tool.headerGroup : undefined,
                 isNew: false,
                 isFeatured: true,
                 openInNewTab: false,

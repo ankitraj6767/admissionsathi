@@ -16,7 +16,8 @@ export const signUpSchema = z
             .max(72, 'Password is too long')
             .regex(/[A-Z]/, 'Add one uppercase letter')
             .regex(/[a-z]/, 'Add one lowercase letter')
-            .regex(/[0-9]/, 'Add one number'),
+            .regex(/[0-9]/, 'Add one number')
+            .refine(value => new TextEncoder().encode(value).length <= 72, 'Password exceeds the 72-byte limit'),
         confirmPassword: z.string(),
         acceptTerms: z.boolean().refine((v) => v, 'You must accept the terms to continue'),
         marketingOptIn: z.boolean().default(false),
@@ -42,12 +43,14 @@ export const forgotPasswordSchema = z.object({
 
 export const resetPasswordSchema = z
     .object({
-        token: z.string().min(10),
+        token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'Use the complete reset link'),
         password: z
             .string()
             .min(8, 'Use at least 8 characters')
+            .max(72, 'Password is too long')
             .regex(/[A-Z]/, 'Add one uppercase letter')
-            .regex(/[0-9]/, 'Add one number'),
+            .regex(/[0-9]/, 'Add one number')
+            .refine(value => new TextEncoder().encode(value).length <= 72, 'Password exceeds the 72-byte limit'),
         confirmPassword: z.string(),
     })
     .refine((d) => d.password === d.confirmPassword, {

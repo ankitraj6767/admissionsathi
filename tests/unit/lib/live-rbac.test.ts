@@ -59,6 +59,14 @@ describe('live server authorization', () => {
         expect(await getCurrentActor()).toMatchObject({ id, roles: ['student'], permissions: [] });
         await expect(requirePermission('article.read')).rejects.toMatchObject({ code: 'FORBIDDEN' });
     });
+    it('denies stale and legacy JWTs after password recovery even when role grants remain valid', async () => {
+        mocks.user.mockResolvedValue({ ...active, credentialVersion: 1 });
+        expect(await getCurrentActor()).toBeNull();
+        mocks.auth.mockResolvedValue({ user: { id, credentialVersion: 0 } });
+        expect(await getCurrentActor()).toBeNull();
+        mocks.auth.mockResolvedValue({ user: { id, credentialVersion: 1 } });
+        expect(await getCurrentActor()).toMatchObject({ id, permissions: ['article.read'] });
+    });
     it('does not share identity or permission results across calls', async () => {
         expect(await getCurrentActor()).toMatchObject({ id });
         mocks.auth.mockResolvedValue({ user: { id: otherId } });

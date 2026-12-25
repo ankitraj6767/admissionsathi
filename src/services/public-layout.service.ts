@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { listCities, listStates } from '@/db/repositories/geo.repository';
 import { FALLBACK_MENUS } from '@/config/navigation-fallback';
+import { publicFooterColumns, publicFooterLinks } from '@/components/layout/navigation-presentation';
 import { studentToolNavigation } from '@/config/student-tools-navigation';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { readPublicMenus } from './navigation.service';
@@ -25,19 +26,18 @@ const loadLayout = cached(
         ]);
         const menu = (key: 'header' | 'footer' | 'legal') => menus[key].length ? menus[key] : FALLBACK_MENUS[key] ?? [];
         const toolMenu = (key: 'header' | 'footer') => studentToolNavigation(menu(key), key, (menus.configuredStudentTools ?? []).filter((item) => item.menuKey === key).map((item) => item.url), menus[key].length === 0);
-        const link = ({ id, label, url }: (typeof menus.legal)[number]) => ({ id, label, url });
         // Serialize the large navigation tree once per tagged refresh. The
         // client still filters it for the current viewer, including after login.
         return {
             settings,
             header: JSON.stringify(toolMenu('header')),
-            columns: toolMenu('footer').map(({ id, label, children }) => ({ id, label, children: children.map(link) })),
-            legal: menu('legal').map(link),
+            columns: publicFooterColumns(toolMenu('footer')),
+            legal: publicFooterLinks(menu('legal')),
             states: states.map(geoLink),
             cities: cities.map(geoLink),
         };
     },
-    ['public-layout-v4-safe-links'],
+    ['public-layout-v5-tool-groups'],
     { tags: [CACHE_TAGS.navigation, CACHE_TAGS.settings, CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 );
 

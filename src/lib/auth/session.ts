@@ -22,7 +22,7 @@ export const getCurrentActor = cache(async (): Promise<SessionActor | null> => {
     if (!session?.user?.id) return null;
 
     // The JWT establishes identity only. All operational access is checked live.
-    return loadLiveActor(session.user.id);
+    return loadLiveActor(session.user.id, session.user.credentialVersion);
 });
 
 /** Throws when unauthenticated. Use inside Server Actions. */

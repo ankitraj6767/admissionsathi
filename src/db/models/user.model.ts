@@ -4,6 +4,16 @@ import { ROLES } from '@/config/permissions';
 import { NOTIFICATION_CHANNELS } from '@/config/constants';
 import { auditPlugin, baseSchemaOptions, registerModel, softDeletePlugin } from './shared/base';
 
+export interface PasswordRecoveryDoc {
+    generation: string;
+    emailAtRequest: string;
+    credentialVersion: number;
+    tokenHash: string;
+    requestedAt: Date;
+    expiresAt: Date;
+    delivery: 'queued' | 'processing' | 'accepted' | 'failed' | 'cancelled';
+}
+
 export interface UserDoc {
     _id: Types.ObjectId;
     name: string;
@@ -13,6 +23,8 @@ export interface UserDoc {
     phoneVerified?: Date | null;
     image?: string;
     passwordHash?: string;
+    credentialVersion?: number;
+    passwordReset?: PasswordRecoveryDoc;
     roles: string[];
     extraPermissions: string[];
     deniedPermissions: string[];
@@ -52,6 +64,16 @@ export interface UserDoc {
     updatedAt: Date;
 }
 
+const passwordRecoverySchema = new Schema<PasswordRecoveryDoc>({
+    generation: { type: String, required: true },
+    emailAtRequest: { type: String, required: true },
+    credentialVersion: { type: Number, required: true, min: 0 },
+    tokenHash: { type: String, required: true },
+    requestedAt: { type: Date, required: true },
+    expiresAt: { type: Date, required: true },
+    delivery: { type: String, enum: ['queued', 'processing', 'accepted', 'failed', 'cancelled'], required: true },
+}, { _id: false });
+
 const userSchema = new Schema<UserDoc>(
     {
         name: { type: String, required: true, trim: true, maxlength: 120 },
@@ -68,6 +90,8 @@ const userSchema = new Schema<UserDoc>(
         phoneVerified: { type: Date, default: null },
         image: { type: String, trim: true },
         passwordHash: { type: String, select: false },
+        credentialVersion: { type: Number, default: 0, min: 0 },
+        passwordReset: { type: passwordRecoverySchema, select: false },
         roles: {
             type: [String],
             enum: ROLES,
@@ -123,6 +147,8 @@ userSchema.plugin(softDeletePlugin);
 
 userSchema.index({ name: 'text', email: 'text' }, { name: 'user_search' });
 userSchema.index({ createdAt: -1 });
+userSchema.index({ 'passwordReset.tokenHash': 1 }, { unique: true, sparse: true });
+userSchema.index({ 'passwordReset.delivery': 1, 'passwordReset.expiresAt': 1 }, { sparse: true });
 userSchema.index({ phone: 1 }, { sparse: true });
 
 export const User = registerModel<UserDoc, Model<UserDoc>>('User', userSchema);

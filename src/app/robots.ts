@@ -44,6 +44,8 @@ export default function robots(): MetadataRoute.Robots {
                     '/login',
                     '/signup',
                     '/forgot-password',
+                    '/reset-password',
+                    '/newsletter/',
                     '/403',
                     '/search',
                     '/uploads/',

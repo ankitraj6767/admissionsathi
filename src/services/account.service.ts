@@ -1,11 +1,7 @@
 import 'server-only';
-import { createHash, randomBytes } from 'node:crypto';
 import { Types } from 'mongoose';
 import {
     anonymiseUser,
-    consumeVerificationToken,
-    createVerificationToken,
-    findUserByEmail,
     findUserById,
     updateUser,
     updateUserPhone,
@@ -14,14 +10,8 @@ import { listSavedItemsForUser } from '@/db/repositories/system.repository';
 import { listBookingsForUserExport } from '@/db/repositories/counsellor.repository';
 import { listLeadsForUser } from '@/db/repositories/lead.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { hashPassword } from '@/lib/auth/password';
 import { purgeSavedItems } from '@/services/saved.service';
 import type { UpdateProfileInput, NotificationPreferencesInput } from '@/schemas/auth.schema';
-
-/** Reset tokens are stored hashed so a database leak cannot be replayed. */
-const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
-
-const RESET_TOKEN_TTL_MS = 60 * 60 * 1000;
 
 export interface ProfileScreenData {
     name: string;
@@ -96,59 +86,6 @@ export async function saveNotificationPreferences(
     data: NotificationPreferencesInput,
 ): Promise<void> {
     await updateUser(userId, { notificationPreferences: data, 'consent.marketingOptIn': data.marketing });
-}
-
-/* ---------------------------- password recovery --------------------------- */
-
-export interface ResetRequestOutcome {
-    /** Absent when the email is not registered — callers must still answer identically. */
-    token?: string;
-    userName?: string;
-}
-
-/**
- * Issues a reset token when the email exists.
- *
- * The caller always returns the same message regardless of the outcome, so this
- * endpoint cannot be used to enumerate registered accounts.
- */
-export async function requestPasswordReset(email: string): Promise<ResetRequestOutcome> {
-    const user = await findUserByEmail(email);
-    if (!user) return {};
-
-    const token = randomBytes(32).toString('hex');
-    await createVerificationToken({
-        identifier: email,
-        token: hashToken(token),
-        purpose: 'password_reset',
-        expires: new Date(Date.now() + RESET_TOKEN_TTL_MS),
-    });
-
-    return { token, userName: user.name };
-}
-
-export type ResetResult =
-    | { ok: true; email: string; userId: string }
-    | { ok: false; reason: 'invalid_token' | 'account_missing' };
-
-/** Consumes a reset token (single use) and sets the new password. */
-export async function completePasswordReset(
-    token: string,
-    password: string,
-): Promise<ResetResult> {
-    const record = await consumeVerificationToken(hashToken(token));
-    if (!record || record.purpose !== 'password_reset') return { ok: false, reason: 'invalid_token' };
-
-    const user = await findUserByEmail(record.identifier);
-    if (!user) return { ok: false, reason: 'account_missing' };
-
-    await updateUser(String(user._id), {
-        passwordHash: await hashPassword(password),
-        failedLoginAttempts: 0,
-        lockedUntil: null,
-    });
-
-    return { ok: true, email: user.email, userId: String(user._id) };
 }
 
 /* --------------------------- export and deletion -------------------------- */

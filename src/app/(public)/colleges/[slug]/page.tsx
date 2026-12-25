@@ -10,6 +10,8 @@ import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-sc
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import { JsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 import { comparisonSourceStatus } from '@/lib/college-comparison';
+import { getNirfPlacementFallback, hasPublishedPlacementData } from '@/lib/nirf-placement-evidence';
+import { getCampusFacilityFallback, hasAdminFacilities } from '@/lib/campus-facility-evidence';
 import { isBlankHtml } from '@/lib/html/policy';
 
 const recorded = (value?: number | null) => typeof value === 'number' && Number.isFinite(value) && value >= 0
@@ -60,6 +62,12 @@ export default async function CollegeOverviewPage({
         { label: 'Placement rate', value: typeof placement?.placementPercentage === 'number' && Number.isFinite(placement.placementPercentage) && placement.placementPercentage >= 0 && placement.placementPercentage <= 100 ? `${placement.placementPercentage}%` : 'Not recorded' },
     ];
     const hasPlacementMetrics = placementStats.some((item) => item.value !== 'Not recorded');
+    const hasPlacementContent = hasPublishedPlacementData(placement);
+    const historicalPlacement = hasPlacementContent ? null : getNirfPlacementFallback(college);
+    const publishedFacilities = hasAdminFacilities(college);
+    const facilityEvidence = publishedFacilities ? null : getCampusFacilityFallback(college);
+    const hasFacilityEvidence = Boolean(facilityEvidence?.items.length);
+    const hasResidenceEvidence = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
     return (
         <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -147,12 +155,23 @@ export default async function CollegeOverviewPage({
                     ) : null}
                 </SectionCard>
 
-                <SectionCard id="placements" title="Placements" icon="TrendingUp">
-                    {placement?.year ? <p className="mb-3 text-xs font-semibold text-ink-soft">Recorded reporting year: {placement.year}</p> : null}
-                    {hasPlacementMetrics ? <ProfileFacts className="mb-3" items={placementStats} /> : (
-                        <p className="mb-3 text-sm leading-relaxed text-ink-soft">Placement figures are not recorded. Missing figures are not evidence of poor outcomes.</p>
+                <SectionCard id="placements" title="Placements" icon="TrendingUp"
+                    actions={<Link href={`/colleges/${college.slug}/placements`} className="link-more">Placement details →</Link>}>
+                    {hasPlacementContent && placement?.year ? <p className="mb-3 text-xs font-semibold text-ink-soft">Recorded reporting year: {placement.year}</p> : null}
+                    {historicalPlacement ? (
+                        <div className="rounded-xl border border-navy-100 bg-navy-50 p-3">
+                            <p className="text-sm font-bold text-navy-900">Historical NIRF placement evidence available</p>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Review source-linked cohort reports for graduates, placements, higher studies and reported median salaries. These historical groups are not a current college-wide placement or salary estimate.</p>
+                            <Link href={`/colleges/${college.slug}/placements`} className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700 hover:bg-navy-100">Explore historical placement evidence →</Link>
+                        </div>
+                    ) : (
+                        <>
+                            {hasPlacementMetrics ? <ProfileFacts className="mb-3" items={placementStats} /> : (
+                                <p className="mb-3 text-sm leading-relaxed text-ink-soft">{hasPlacementContent ? 'A placement entry is recorded but individual overview figures are not available. See placement details for the published information.' : 'Placement figures are not recorded. Missing figures are not evidence of poor outcomes.'}</p>
+                            )}
+                            <p className="mb-3 text-xs leading-relaxed text-ink-soft">Recorded outcomes may vary by programme and cohort; confirm with the institution before deciding.</p>
+                        </>
                     )}
-                    <p className="mb-3 text-xs leading-relaxed text-ink-soft">Recorded outcomes may vary by programme and cohort; confirm with the institution before deciding.</p>
                     <RichText html={college.placement?.summaryHtml} />
                     {college.placement?.topRecruiters?.length ? (
                         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -190,10 +209,11 @@ export default async function CollegeOverviewPage({
                     </SectionCard>
                 ) : null}
 
-                <SectionCard id="facilities" title="Campus facilities" icon="Building2">
-                    {college.facilities?.length ? (
+                <SectionCard id="facilities" title="Campus facilities" icon="Building2"
+                    actions={<Link href={`/colleges/${college.slug}/facilities`} className="link-more">Facility details →</Link>}>
+                    {publishedFacilities ? (
                         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                            {college.facilities.map((facility) => (
+                            {college.facilities.filter((facility) => facility.trim()).map((facility) => (
                                 <li
                                     key={facility}
                                     className="rounded-[9px] border border-line bg-muted/50 px-2.5 py-2 text-[12px] font-semibold text-ink"
@@ -202,6 +222,12 @@ export default async function CollegeOverviewPage({
                                 </li>
                             ))}
                         </ul>
+                    ) : hasFacilityEvidence ? (
+                        <div className="rounded-xl border border-navy-100 bg-navy-50 p-3">
+                            <p className="text-sm font-bold text-navy-900">Institution-published campus descriptions available</p>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Explore the source-linked facility descriptions. They do not confirm current access, accommodation allotments or charges.</p>
+                            <Link href={`/colleges/${college.slug}/facilities`} className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700 hover:bg-navy-100">Explore campus facility evidence →</Link>
+                        </div>
                     ) : (
                         <p className="text-[13px] text-ink-soft">Facility details are not recorded. Check availability directly with the college.</p>
                     )}
@@ -264,7 +290,7 @@ export default async function CollegeOverviewPage({
             <aside className="min-w-0 space-y-4">
                 <SectionCard title="Your research checklist" icon="ListChecks">
                     <ul className="space-y-2 text-sm font-semibold text-navy-700">
-                        {[{ label: 'Check programme fees', href: `/colleges/${college.slug}/fees` }, { label: 'Review admission rules', href: `/colleges/${college.slug}/admissions` }, { label: 'Organise my deadlines', href: '/admission-planner' }, { label: 'Find alternative colleges', href: '/college-match' }].map((item) => <li key={item.href}><Link href={item.href} className="block min-h-10 rounded-xl border border-line p-2.5 hover:bg-navy-50">{item.label} →</Link></li>)}
+                        {[{ label: 'Check programme fees', href: `/colleges/${college.slug}/fees` }, { label: 'Review admission rules', href: `/colleges/${college.slug}/admissions` }, { label: 'Explore placement reports', href: `/colleges/${college.slug}/placements` }, { label: 'Research campus amenities', href: `/colleges/${college.slug}/facilities` }, { label: 'Organise my deadlines', href: '/admission-planner' }, { label: 'Find alternative colleges', href: '/college-match' }].map((item) => <li key={item.href}><Link href={item.href} className="block min-h-10 rounded-xl border border-line p-2.5 hover:bg-navy-50">{item.label} →</Link></li>)}
                     </ul>
                 </SectionCard>
                 <SectionCard title="Quick facts" icon="Info">
@@ -272,7 +298,7 @@ export default async function CollegeOverviewPage({
                         items={[
                             { label: 'Annual fee (from)', value: recorded(college.feeRange?.min) },
                             { label: 'Annual fee (up to)', value: recorded(college.feeRange?.max) },
-                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available (recorded)' : 'Not recorded' },
+                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available (recorded)' : hasResidenceEvidence ? 'Housing described; check allotment' : 'Not recorded' },
                             {
                                 label: 'Hostel fee',
                                 value: recorded(college.hostelFeeRange?.min),

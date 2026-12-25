@@ -32,6 +32,8 @@ const serverSchema = z.object({
     EMAIL_PROVIDER: z.enum(['console', 'resend', 'smtp']).default('console'),
     EMAIL_FROM: z.string().default('Admission Sathi <no-reply@admissionsathi.org>'),
     RESEND_API_KEY: z.string().optional(),
+    // Explicit operator-verified HTTPS host for capability-bearing email links.
+    CAPABILITY_EMAIL_ORIGIN: z.string().optional(),
     SMTP_HOST: z.string().optional(),
     SMTP_PORT: z.coerce.number().optional(),
     SMTP_USER: z.string().optional(),

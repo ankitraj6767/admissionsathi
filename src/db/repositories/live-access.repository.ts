@@ -14,6 +14,7 @@ export interface LiveAccessUser {
     deniedPermissions?: unknown;
     status: string;
     isDeleted?: boolean;
+    credentialVersion?: number;
 }
 
 /** Indexed lookup; never use a forgiving public-data fallback for authorization. */
@@ -21,7 +22,7 @@ export async function readLiveAccessUser(id: string): Promise<LiveAccessUser | n
     if (!/^[0-9a-f]{24}$/i.test(id)) return null;
     await connectToDatabase();
     return User.findOne({ _id: id, status: 'active', isDeleted: { $ne: true } })
-        .select({ _id: 1, name: 1, email: 1, image: 1, roles: 1, extraPermissions: 1, deniedPermissions: 1, status: 1, isDeleted: 1 })
+        .select({ _id: 1, name: 1, email: 1, image: 1, roles: 1, extraPermissions: 1, deniedPermissions: 1, status: 1, isDeleted: 1, credentialVersion: 1 })
         .maxTimeMS(4000)
         .lean<LiveAccessUser>()
         .exec();

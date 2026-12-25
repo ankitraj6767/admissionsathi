@@ -100,3 +100,28 @@ it('closes even when a footer action links to the already open page', async () =
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.getByRole('button',{name:'Open menu'})).toHaveFocus();
 });
+
+it('groups long menus by CMS purpose and native keyboard activation exposes only one group', async () => {
+    location.pathname = '/wbjee-historical-ranks';
+    const user = userEvent.setup();
+    const rank = { ...leaf, id: 'wbjee', label: 'WBJEE historical ranks', url: '/wbjee-historical-ranks', columnGroup: 'Historical rank evidence' };
+    const planning = { ...leaf, id: 'planner', label: 'Planner', url: '/admission-planner', columnGroup: 'My editor planning group' };
+    const nested = { ...leaf, id: 'parent', label: 'Source guide', url: '#', children: [rank], columnGroup: 'Historical rank evidence' };
+    const grouped = { ...branch, id: 'predictors', label: 'Predictors', url: '/predictors', children: [nested, planning] };
+    render(<MobileNav {...props} items={[grouped]} />);
+    const opener = screen.getByRole('button', { name: 'Open menu' });
+    await user.click(opener);
+    const historical = screen.getByRole('button', { name: /Historical rank evidence/ });
+    const planner = screen.getByRole('button', { name: /My editor planning group/ });
+    expect(historical).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: 'WBJEE historical ranks' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByRole('link', { name: 'Planner' })).toBeNull();
+    planner.focus();
+    await user.keyboard('{Enter}');
+    expect(planner).toHaveAttribute('aria-expanded', 'true');
+    expect(historical).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('link', { name: 'Planner' })).toHaveAttribute('href', '/admission-planner');
+    await user.click(screen.getByRole('link', { name: 'Planner' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(opener).toHaveFocus();
+});

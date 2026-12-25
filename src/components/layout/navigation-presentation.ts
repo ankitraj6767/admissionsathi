@@ -50,3 +50,34 @@ export function navBranchItems(node: NavNode): NavNode[] {
     }] : [];
     return [...overview, ...node.children];
 }
+
+/** Respect CMS column groups; ungrouped legacy links remain a single group.
+ * Keep item order within each group and order groups by first appearance. */
+export function groupNavChildren(children: NavNode[]): { label: string; items: NavNode[] }[] {
+    const groups = new Map<string, NavNode[]>();
+    for (const child of children) {
+        const label = child.columnGroup?.trim() || '';
+        const items = groups.get(label) ?? [];
+        items.push(child);
+        groups.set(label, items);
+    }
+    return [...groups].map(([label, items]) => ({ label, items }));
+}
+
+/** The cached footer is public rather than session-dependent. Keep nested
+ * public destinations in CMS order while omitting restricted branches and
+ * non-destination headings; don't expose restricted descendants via flattening. */
+const isPublic = (node: NavNode) => node.visibility === 'public' && !node.requiredPermission;
+export function publicFooterLinks(items: NavNode[]): { id: string; label: string; url: string }[] {
+    return items.filter(isPublic).flatMap((node) => {
+        const url = navigationHref(node);
+        return [...(url ? [{ id: node.id, label: node.label, url }] : []), ...publicFooterLinks(node.children)];
+    });
+}
+export function publicFooterColumns(nodes: NavNode[]) {
+    return nodes.filter(isPublic).map((node) => ({
+        id: node.id,
+        label: node.label,
+        children: publicFooterLinks(node.children.length ? node.children : [node]),
+    })).filter((column) => column.children.length > 0);
+}

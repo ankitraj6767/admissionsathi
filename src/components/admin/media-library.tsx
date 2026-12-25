@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Copy, Loader2, Trash2 } from 'lucide-react';
 import { Field, Input } from '@/components/ui/field';
@@ -162,6 +163,9 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
                                         </Badge>
                                     ) : null}
 
+                                    <Link href={'/admin/media/references?id=' + encodeURIComponent(asset.id)} prefetch={false} aria-label={`Review references for ${asset.originalName}`} className="mt-1.5 inline-flex min-h-8 items-center text-[11px] font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-navy-600">
+                                        Review references
+                                    </Link>
                                     <div className="mt-1.5 flex items-center gap-1">
                                         <button
                                             type="button"

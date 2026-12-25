@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
     enabled: vi.fn(), claim: vi.fn(), current: vi.fn(), finish: vi.fn(),
     reserve: vi.fn(), confirm: vi.fn(), unsubscribe: vi.fn(), rate: vi.fn(), after: vi.fn(),
-    config: { EMAIL_PROVIDER: 'resend', RESEND_API_KEY: 'synthetic-test-provider-key', EMAIL_FROM: 'Test <sender@example.invalid>', AUTH_SECRET: 'newsletter-fixture-secret-7kG9cR3fH2Q8mZ1s' },
+    config: { CAPABILITY_EMAIL_ORIGIN: 'https://mail-actions.example' as string | undefined, EMAIL_PROVIDER: 'resend', RESEND_API_KEY: 'synthetic-test-provider-key', EMAIL_FROM: 'Test <sender@example.invalid>', AUTH_SECRET: 'newsletter-fixture-secret-7kG9cR3fH2Q8mZ1s' },
 }));
 vi.mock('@/db/repositories/newsletter.repository', () => ({
     newsletterEnabledForCollection: mocks.enabled, claimNewsletterConfirmation: mocks.claim,
@@ -11,13 +11,13 @@ vi.mock('@/db/repositories/newsletter.repository', () => ({
     reserveNewsletterOptIn: mocks.reserve, confirmNewsletterHash: mocks.confirm, unsubscribeNewsletterHash: mocks.unsubscribe,
 }));
 vi.mock('@/lib/env', () => ({ env: mocks.config }));
-vi.mock('@/config/site', () => ({ siteConfig: { url: 'https://admissionsathi.example', name: 'Admission Sathi', tagline: 'Admissions' } }));
+vi.mock('@/config/site', () => ({ siteConfig: { url: 'https://unverified-canonical.example', name: 'Admission Sathi', tagline: 'Admissions' } }));
 vi.mock('@/lib/rate-limit', () => ({ rateLimit: mocks.rate }));
 vi.mock('next/server', () => ({ after: mocks.after }));
 
 import {
     CONFIRMATION_VALID_MS, deriveNewsletterCapability, matchesNewsletterHash, newsletterCapabilityUrl,
-    newsletterProviderAvailable, prepareNewsletterPending, hashNewsletterCapability,
+    configuredCapabilityOrigin, newsletterProviderAvailable, prepareNewsletterPending, hashNewsletterCapability,
 } from '@/lib/newsletter-capabilities';
 import { notificationDeliveryDecision } from '@/lib/notification-preference-policy';
 import { buildNewsletterConfirmation, processNewsletterConfirmations } from '@/services/newsletter.service';
@@ -36,6 +36,7 @@ const claim = { _id: row._id, generation: row.generation };
 
 beforeEach(() => {
     vi.resetAllMocks();
+    mocks.config.CAPABILITY_EMAIL_ORIGIN = 'https://mail-actions.example';
     mocks.config.EMAIL_PROVIDER = 'resend';
     mocks.enabled.mockResolvedValue(true);
     mocks.rate.mockResolvedValue({ success: true });
@@ -146,6 +147,8 @@ describe('confirmation outbox', () => {
         expect(await processNewsletterConfirmations(send, { id: row._id })).toEqual({ processed: 1, sent: 1, failed: 0, cancelled: 0 });
         expect(mocks.claim).toHaveBeenCalledWith(expect.any(Date), row._id);
         expect(send).toHaveBeenCalledTimes(1);
+        expect(send.mock.calls[0][0].body).toContain('https://mail-actions.example/newsletter/confirm#token=');
+        expect(send.mock.calls[0][0].body).not.toContain('unverified-canonical.example');
         expect(mocks.finish).toHaveBeenCalledWith(claim, 'accepted', 'provider-receipt');
     });
     it('does not send when pending generation is revoked, expired or absent', async () => {
@@ -170,5 +173,21 @@ describe('confirmation outbox', () => {
             expect(await processNewsletterConfirmations(vi.fn().mockResolvedValue(response))).toMatchObject({ sent: 0, failed: 1 });
             expect(mocks.finish).toHaveBeenCalledWith(claim, 'failed');
         }
+    });
+});
+
+describe('explicit capability origin', () => {
+    it('validates a separately configured HTTPS origin and rejects unsafe or absent configuration', () => {
+        expect(configuredCapabilityOrigin('https://mail-actions.example/')).toBe('https://mail-actions.example');
+        for (const val of [undefined, '', 'https://mail-actions.example:8443', 'https://mail-actions.example/path', 'https://mail-actions.example.', 'https://127.0.0.1', 'http://mail-actions.example']) {
+            expect(configuredCapabilityOrigin(val)).toBeNull();
+        }
+    });
+    it('fails closed before claiming a newsletter message without a verified configured origin', async () => {
+        mocks.config.CAPABILITY_EMAIL_ORIGIN = undefined;
+        const send = vi.fn();
+        expect(await processNewsletterConfirmations(send)).toMatchObject({ processed: 0 });
+        expect(mocks.claim).not.toHaveBeenCalled();
+        expect(send).not.toHaveBeenCalled();
     });
 });

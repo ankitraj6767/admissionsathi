@@ -6,7 +6,8 @@ export type DeliveryAccount = Pick<UserDoc, 'email' | 'emailVerified' | 'phone' 
 
 const staffEvents = new Set(['lead.new_internal', 'lead.assigned', 'lead.follow_up_reminder', 'contact.new_internal']);
 const serviceEvents = new Map<string, readonly string[]>([
-    ['account.password_reset', ['email']],
+    // Legacy generic reset rows contained old raw links. New recovery has a
+    // private, account-bound outbox and never uses this generic event.
     ['account.welcome', ['email']],
     ['contact.acknowledgement', ['email']],
     ['lead.acknowledgement', ['email', 'whatsapp']],

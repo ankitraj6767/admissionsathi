@@ -1,18 +1,27 @@
 import { ProfileForms } from '@/components/dashboard/profile-forms';
 import { requireAuthPage } from '@/lib/auth/session';
 import { getProfileScreenData } from '@/services/account.service';
+import { isStaff } from '@/lib/auth/rbac';
+import { findUserContact } from '@/db/repositories/user.repository';
 import { listStates } from '@/db/repositories/geo.repository';
 
 export default async function ProfilePage() {
     const actor = await requireAuthPage();
 
-    const [profile, states] = await Promise.all([
+    const [profile, states, contact] = await Promise.all([
         getProfileScreenData(actor.id, actor.name),
         listStates({ limit: 40 }),
+        findUserContact(actor.id),
     ]);
 
     return (
         <ProfileForms
+            contact={{
+                email: actor.email,
+                emailVerified: contact?.email === actor.email && contact.emailVerified instanceof Date && Number.isFinite(contact.emailVerified.getTime()),
+                phoneVerified: Boolean(profile.phone && contact?.phone === profile.phone && contact.phoneVerified instanceof Date && Number.isFinite(contact.phoneVerified.getTime())),
+            }}
+            canCloseAccount={!isStaff(actor)}
             states={states.map((state) => ({ label: state.name, value: String(state._id) }))}
             defaults={{
                 name: profile.name,

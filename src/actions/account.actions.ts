@@ -1,5 +1,7 @@
 'use server';
 
+import { after } from 'next/server';
+import { createHmac } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import {
     forgotPasswordSchema,
@@ -12,72 +14,62 @@ import { isStaff } from '@/lib/auth/rbac';
 import {
     buildDataExport,
     closeAccount,
-    completePasswordReset,
-    requestPasswordReset,
     saveNotificationPreferences,
     saveProfile,
 } from '@/services/account.service';
-import { queueNotification } from '@/services/notification.service';
+import { completePasswordReset, passwordRecoveryProviderReady, requestPasswordReset } from '@/services/password-recovery.service';
+import { env } from '@/lib/env';
+import { logger } from '@/lib/logger';
 import { recordAudit } from '@/services/audit.service';
 import { rateLimit } from '@/lib/rate-limit';
 import { fail, runAction, succeed } from '@/lib/action-helpers';
-import { absoluteUrl } from '@/lib/utils';
 import type { ActionResult } from '@/types/common';
 
-/** Identical response whether or not the email is registered (no account enumeration). */
-const RESET_REQUESTED_MESSAGE = 'If that email is registered, a reset link is on its way.';
+/** Identical response, including missing/inactive/SSO-only accounts, provider-off
+ * mode and limited requests. Account-specific reads occur after the response. */
+const RESET_REQUESTED_MESSAGE = 'If this address is eligible and email delivery is available, check your inbox for a reset link. It may take time. If you use Google sign-in, continue with Google.';
 
 export async function requestPasswordResetAction(input: unknown): Promise<ActionResult<null>> {
-    return runAction({ action: 'account.reset_request' }, async () => {
-        const data = forgotPasswordSchema.parse(input);
-
-        const limited = await rateLimit({
-            key: 'auth:reset',
-            limit: 3,
-            windowSeconds: 900,
-            identifier: data.email,
-        });
-        if (!limited.success) {
-            return fail('Too many reset requests. Please try again later.', 'RATE_LIMITED');
-        }
-
-        const outcome = await requestPasswordReset(data.email);
-
-        if (outcome.token) {
-            const link = absoluteUrl(
-                `/reset-password?token=${outcome.token}&email=${encodeURIComponent(data.email)}`,
-            );
-            await queueNotification({
-                event: 'account.password_reset',
-                channel: 'email',
-                to: data.email,
-                title: 'Reset your Admission Sathi password',
-                body: `Hi ${outcome.userName}, use this link within the next hour to reset your password: ${link}`,
+    const parsed = forgotPasswordSchema.safeParse(input);
+    if (!parsed.success) return fail('Enter a valid email address.', 'VALIDATION');
+    try {
+        const identifier = createHmac('sha256', env.AUTH_SECRET).update('reset-request:' + parsed.data.email).digest('hex');
+        const [address, client] = await Promise.all([
+            rateLimit({ key: 'auth:reset:address', limit: 3, windowSeconds: 900, identifier }),
+            rateLimit({ key: 'auth:reset:client', limit: 10, windowSeconds: 900 }),
+        ]);
+        if (address.success && client.success && passwordRecoveryProviderReady()) {
+            after(async () => {
+                try {
+                    const id = await requestPasswordReset(parsed.data.email);
+                    if (id) {
+                        const { dispatchPasswordResetDeliveries } = await import('@/services/notification.service');
+                        await dispatchPasswordResetDeliveries({ id });
+                    }
+                } catch { logger.warn('account.recovery_request_failed'); }
             });
         }
-
-        return succeed(null, RESET_REQUESTED_MESSAGE);
-    });
+    } catch { logger.warn('account.recovery_request_unavailable'); }
+    return succeed(null, RESET_REQUESTED_MESSAGE);
 }
 
 export async function resetPasswordAction(input: unknown): Promise<ActionResult<null>> {
-    return runAction({ action: 'account.reset' }, async () => {
-        const data = resetPasswordSchema.parse(input);
-        const result = await completePasswordReset(data.token, data.password);
-
-        if (!result.ok) {
-            return fail('This reset link is invalid or has expired.', 'VALIDATION');
-        }
-
-        await recordAudit({
-            action: 'account.password_reset',
-            entity: 'User',
-            entityId: result.userId,
-            entityLabel: result.email,
-        });
-
-        return succeed(null, 'Password updated. You can now sign in.');
-    });
+    const parsed = resetPasswordSchema.safeParse(input);
+    if (!parsed.success) return fail('The link or new password is invalid. Check the password requirements or request a fresh link.', 'VALIDATION');
+    try {
+        const limited = await rateLimit({ key: 'auth:reset:redeem', limit: 10, windowSeconds: 900 });
+        if (!limited.success) return fail('Too many attempts. Please wait before trying again.', 'RATE_LIMITED');
+        const result = await completePasswordReset(parsed.data.token, parsed.data.password);
+        if (!result.ok) return fail('This reset link is invalid or has expired. Request a fresh link.', 'VALIDATION');
+        try {
+            await recordAudit({ action: 'account.password_reset', entity: 'User', entityId: result.userId });
+        } catch { logger.warn('account.recovery_audit_failed'); }
+        return succeed(null, 'Password updated. Sign in again with your new password.');
+    } catch {
+        // Do not serialize exception contents from credential operations.
+        logger.warn('account.recovery_redeem_failed');
+        return fail('The password could not be reset. Please retry or request a fresh link.', 'INTERNAL');
+    }
 }
 
 export async function updateProfileAction(input: unknown): Promise<ActionResult<{ id: string }>> {

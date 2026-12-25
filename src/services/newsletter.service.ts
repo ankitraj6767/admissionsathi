@@ -1,9 +1,8 @@
 import 'server-only';
-import { siteConfig } from '@/config/site';
 import { env } from '@/lib/env';
 import { logger } from '@/lib/logger';
 import {
-    deriveNewsletterCapability, matchesNewsletterHash, newsletterCapabilityUrl, newsletterEmailId,
+    configuredCapabilityOrigin, deriveNewsletterCapability, matchesNewsletterHash, newsletterCapabilityUrl, newsletterEmailId,
     newsletterProviderAvailable,
 } from '@/lib/newsletter-capabilities';
 import {
@@ -14,7 +13,7 @@ import type { NewsletterSubscriptionDoc } from '@/db/models/newsletter.model';
 import { renderEmailHtml } from '@/emails/layout';
 
 export function newsletterProviderReady(): boolean {
-    return newsletterProviderAvailable(env, siteConfig.url);
+    return newsletterProviderAvailable(env, env.CAPABILITY_EMAIL_ORIGIN);
 }
 
 export async function newsletterCollectionAvailable(): Promise<boolean> {
@@ -68,7 +67,8 @@ export async function processNewsletterConfirmations(send: Sender, opts: { limit
             // before dispatch; unsubscribe/rotation/expiry suppresses stale work.
             const enabled = await newsletterCollectionAvailable();
             const current = enabled ? await findClaimedNewsletterConfirmation(claim) : null;
-            const message = current ? buildNewsletterConfirmation(current, env.AUTH_SECRET, siteConfig.url) : null;
+            const origin = configuredCapabilityOrigin(env.CAPABILITY_EMAIL_ORIGIN);
+            const message = current && origin ? buildNewsletterConfirmation(current, env.AUTH_SECRET, origin) : null;
             if (!message) {
                 await finishNewsletterConfirmation(claim, 'cancelled');
                 counts.cancelled++;

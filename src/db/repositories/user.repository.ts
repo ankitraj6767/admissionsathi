@@ -178,7 +178,7 @@ export async function anonymiseUser(id: string): Promise<void> {
                 isDeleted: true,
                 deletedAt: new Date(),
             },
-            $unset: { phone: '', image: '', passwordHash: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
+            $unset: { phone: '', image: '', passwordHash: '', passwordReset: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
         },
     ).exec();
     if (result.matchedCount !== 1) {
@@ -200,15 +200,16 @@ export async function createVerificationToken(values: {
 
 export async function consumeVerificationToken(
     token: string,
+    purpose: NonNullable<VerificationTokenDoc['purpose']>,
 ): Promise<VerificationTokenDoc | null> {
     await connectToDatabase();
     // findOneAndDelete makes the token single-use even under concurrent requests.
-    return VerificationToken.findOneAndDelete({ token, expires: { $gt: new Date() } })
+    return VerificationToken.findOneAndDelete({ token, purpose, expires: { $gt: new Date() } })
         .lean<VerificationTokenDoc>()
         .exec();
 }
 
-export async function deleteVerificationTokensFor(identifier: string): Promise<void> {
+export async function deleteVerificationTokensFor(identifier: string, purpose: NonNullable<VerificationTokenDoc['purpose']>): Promise<void> {
     await connectToDatabase();
-    await VerificationToken.deleteMany({ identifier }).exec();
+    await VerificationToken.deleteMany({ identifier, purpose }).exec();
 }

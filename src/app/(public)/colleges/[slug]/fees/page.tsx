@@ -5,6 +5,8 @@ import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.se
 import { CollegeFeeTable } from '@/components/colleges/college-fee-table';
 import { formatCompactINR } from '@/lib/utils';
 import { ProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
+import { HostelCostEvidence } from '@/components/colleges/hostel-cost-evidence';
+import { getHostelCostEvidence } from '@/lib/hostel-cost-evidence';
 import { SafeLink } from '@/components/shared/safe-link';
 import { safeWebUrl } from '@/lib/url';
 
@@ -14,6 +16,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     if (!detail || 'redirectTo' in detail) notFound();
 
     const { college } = detail;
+    const hostelReferences = getHostelCostEvidence(college);
     const courses = await getCollegeDetailCourses(String(college._id));
     const hostelMin = college.hostelFeeRange?.min;
     const hostelMax = college.hostelFeeRange?.max;
@@ -26,6 +29,8 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
                 <ProgrammeFeeSchedules programmes={programmes} />
                 {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
             </SectionCard>
+
+            <HostelCostEvidence rows={hostelReferences} />
 
             <SectionCard title="Recorded catalogue fee amounts" icon="IndianRupee" description="Separate catalogue fields; not independently source-linked or guaranteed to match a current official fee schedule. Missing costs are not zero.">
                 <KeyValueGrid

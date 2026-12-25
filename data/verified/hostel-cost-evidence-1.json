@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "institution-issued hostel and mess fee components only; no inference of current room availability or total cost",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/Hostel_fee_circular_jan_may_2027.pdf#page=1",
+      "sourceSection": "Hostel management circular, vacation category",
+      "academicYear": "2026-27",
+      "period": "January–May 2027 semester",
+      "category": "Vacation-category hostellers in batches up to 2023 (B.Tech, BS, B-Cyber, dual degree, MA, MSc, MBA)",
+      "status": "published",
+      "notes": "Vacation stay may have extra establishment charges. Dining and optional fees are separate.",
+      "facts": [
+        {
+          "label": "Published mandatory hostel fees",
+          "amount": 14850,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Includes establishment, hostel admission, water, waste disposal and utility charges; not dining or optional fees."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/Hostel_fee_circular_jan_may_2027.pdf#page=1",
+      "sourceSection": "Hostel management circular, vacation category",
+      "academicYear": "2026-27",
+      "period": "January–May 2027 semester",
+      "category": "Vacation-category hostellers in 2024–2026 batches (B.Tech, BS, B-Cyber, dual degree, MA, MSc, MBA)",
+      "status": "published",
+      "notes": "Vacation stay may have extra establishment charges. Dining and optional fees are separate.",
+      "facts": [
+        {
+          "label": "Published mandatory hostel fees",
+          "amount": 15750,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Includes establishment, hostel admission, water, waste disposal and utility charges; not dining or optional fees."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/Hostel_fee_circular_jan_may_2027.pdf#page=1",
+      "sourceSection": "Hostel management circular, non-vacation category",
+      "academicYear": "2026-27",
+      "period": "January–May 2027 semester",
+      "category": "New January–June 2027 admission: M.Tech, MS and PhD hostellers",
+      "status": "published",
+      "notes": "Published mandatory hostel components exclude dining and optional fees. New-admission deposit is separate in the table and included in its mandatory fee total; do not add it twice.",
+      "facts": [
+        {
+          "label": "Refundable hostel deposit",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "note": "New admissions only.",
+          "refundable": true
+        },
+        {
+          "label": "Establishment A charge",
+          "amount": 12000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Academic and vacation periods."
+        },
+        {
+          "label": "Utility charges",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Published 2024–2026 and new admission column."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "sourceUrl": "https://fees.iitm.ac.in/assets/circular/Hostel_fee_circular_jan_may_2027.pdf#page=1",
+      "sourceSection": "Dining charges section",
+      "academicYear": "2026-27",
+      "period": "18 January–19 May 2027",
+      "category": "Dining advance: choose the applicable vegetarian or non-vegetarian option",
+      "status": "published",
+      "notes": "Alternative dining options; do not add them together. Source describes ledger credit for vegetarian meal choice.",
+      "facts": [
+        {
+          "label": "Non-vegetarian mess advance",
+          "amount": 19855,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "122-day period, GST included."
+        },
+        {
+          "label": "Vegetarian mess advance",
+          "amount": 18959,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "122-day period, GST included."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "institutionName": "Indian Institute of Technology Bombay",
+      "sourceUrl": "https://acad.iitb.ac.in/details-fees-payable",
+      "sourceSection": "Fee details, JEE (Advanced) 2026 entrant table",
+      "academicYear": "2026-27",
+      "period": "Autumn 2026 semester",
+      "category": "JEE Advanced 2026 new UG entrants, all listed nationality/category columns",
+      "status": "historical",
+      "notes": "Historic semester reference, subject to revision. Mess advance is charged separately; later semester or current entrant charges may differ.",
+      "facts": [
+        {
+          "label": "Hostel fees",
+          "amount": 19950,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Autumn semester amounts, excludes separately charged mess advance."
+        },
+        {
+          "label": "Semester mess advance",
+          "amount": 22500,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Separately payable in the published semester."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "sourceUrl": "https://nitt.edu/home/students/facilitiesnservices/hostelsnmess/Hostel_Fees_For_Evensem_2026-27.pdf#page=1",
+      "sourceSection": "Hostel administration circular, 25 November 2026",
+      "academicYear": "2026-27",
+      "period": "January 2027 even semester",
+      "category": "UG hostellers: admitted in 2023–24, 2024–25, 2025–26 or 2026–27",
+      "status": "published",
+      "notes": "Use the matching admission batch only. No guarantee of a room or future fees.",
+      "facts": [
+        {
+          "label": "Hostel establishment fee",
+          "amount": 10650,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "For the January even semester."
+        },
+        {
+          "label": "Hostel rent and services",
+          "amount": 17700,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Includes electricity, water and services."
+        },
+        {
+          "label": "Mess advance",
+          "amount": 24750,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Advance for 5 months, not a guarantee of final food cost."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "sourceUrl": "https://nitt.edu/home/students/facilitiesnservices/hostelsnmess/Hostel_Fees_For_Evensem_2026-27.pdf#page=1",
+      "sourceSection": "Hostel administration circular, 25 November 2026",
+      "academicYear": "2026-27",
+      "period": "January 2027 even semester",
+      "category": "UG hostellers: 2022–23 admission batch",
+      "status": "published",
+      "notes": "Use the matching admission batch only. No guarantee of a room or future fees.",
+      "facts": [
+        {
+          "label": "Hostel establishment fee",
+          "amount": 7300,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "For the January even semester."
+        },
+        {
+          "label": "Hostel rent and services",
+          "amount": 12100,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Includes electricity, water and services."
+        },
+        {
+          "label": "Mess advance",
+          "amount": 24750,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Advance for 5 months, not a guarantee of final food cost."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "sourceUrl": "https://nitt.edu/home/students/facilitiesnservices/hostelsnmess/Hostel_Fees_For_Evensem_2026-27.pdf#page=1",
+      "sourceSection": "Hostel administration circular, 25 November 2026",
+      "academicYear": "2026-27",
+      "period": "January 2027 even semester",
+      "category": "PG hostellers (M.Tech, MCA, MSc, MBA, M.Arch, MA): 2024–25 through 2026–27 admission batches",
+      "status": "published",
+      "notes": "Use the matching admission batch only. No guarantee of a room or future fees.",
+      "facts": [
+        {
+          "label": "Hostel establishment fee",
+          "amount": 10650,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "For the January even semester."
+        },
+        {
+          "label": "Hostel rent and services",
+          "amount": 17700,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Includes electricity, water and services."
+        },
+        {
+          "label": "Mess advance",
+          "amount": 29700,
+          "currency": "INR",
+          "basis": "specified_period",
+          "note": "Advance for 6 months, not a guarantee of final food cost."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "institutionName": "Indian Institute of Technology Hyderabad",
+      "sourceUrl": "https://iith.ac.in/academics/assets/files/fee/2027/Fee_Structure_Jan-Jun_2027_Semester_v2.pdf#page=2",
+      "sourceSection": "January 2027, newly enrolled PG students",
+      "academicYear": "2026-27",
+      "period": "January–June 2027",
+      "category": "New regular PG (M.Tech, MSc, M.Des and MA; GEN/OBC or SC/ST/PH) hostellers",
+      "status": "published",
+      "notes": "Dining cost subject to change; mid-semester break is excluded and charged separately if used. Sponsored/project student categories are not covered by this row.",
+      "facts": [
+        {
+          "label": "Hostel expenses",
+          "amount": 18000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Accommodation, electricity, water and maintenance."
+        },
+        {
+          "label": "Mess expenses",
+          "amount": 15600,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "120 dining days as published; can change."
+        },
+        {
+          "label": "Combined security deposit",
+          "amount": 6000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "note": "Hostel, mess, library and laboratory combined; not solely a hostel deposit.",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "institutionName": "Indian Institute of Technology Hyderabad",
+      "sourceUrl": "https://iith.ac.in/academics/assets/files/fee/2027/Fee_Structure_Jan-Jun_2027_Semester_v2.pdf#page=7",
+      "sourceSection": "January 2027, previously enrolled UG July 2026 batch",
+      "academicYear": "2026-27",
+      "period": "January–June 2027",
+      "category": "UG hostellers admitted July 2026; all listed fee categories",
+      "status": "published",
+      "notes": "Dining cost subject to change; mid-semester break is excluded.",
+      "facts": [
+        {
+          "label": "Hostel expenses",
+          "amount": 18000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Accommodation, electricity, water and maintenance."
+        },
+        {
+          "label": "Mess expenses",
+          "amount": 14430,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "111 dining days as published."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "sourceUrl": "https://www.spav.ac.in/2026/fees/Hostel%20Fee%20Structure%20for%20the%20A.Y.2026-27.pdf#page=1",
+      "sourceSection": "Official annual hostel fee schedule",
+      "academicYear": "2026-27",
+      "period": "Academic year 2026–27",
+      "category": "New 2026–27 B.Arch, B.Plan, M.Arch, MUD, MBEM, MDes, M.Plan and PhD hostellers",
+      "status": "published",
+      "notes": "Security deposit breakdown and refund conditions not stated. Do not interpret this as inclusive of meals.",
+      "facts": [
+        {
+          "label": "Annual hostel fee",
+          "amount": 40000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "note": "Includes annual seat rent and hostel/mess security deposits; actual meal costs not specified."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "sourceUrl": "https://www.spav.ac.in/2026/fees/Hostel%20Fee%20Structure%20for%20the%20A.Y.2026-27.pdf#page=1",
+      "sourceSection": "Official annual hostel fee schedule",
+      "academicYear": "2026-27",
+      "period": "Academic year 2026–27",
+      "category": "2024–25 and 2025–26 admission batches, listed B.Arch/B.Plan/PG/PhD hostellers",
+      "status": "published",
+      "notes": "Meal charges and refund terms not specified.",
+      "facts": [
+        {
+          "label": "Annual hostel fee",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "note": "Annual hostel seat rent included."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "institutionName": "Lady Shri Ram College For Women",
+      "sourceUrl": "https://lsr.edu.in/wp-content/uploads/2026/12/Hostel-Notice-for-Vacant-Seats.pdf#page=3",
+      "sourceSection": "8 December 2026 residence hall notice, fee section",
+      "academicYear": "2026-27",
+      "period": "Second semester (six months)",
+      "category": "Shared rooms: students selected under the December second-semester notice",
+      "status": "published",
+      "notes": "The referenced application deadline has passed; this is strictly a fee reference. Mess and establishment charges may be revised.",
+      "facts": [
+        {
+          "label": "Shared-room monthly expenses",
+          "amount": 11000,
+          "currency": "INR",
+          "basis": "per_month",
+          "note": "Includes mess, establishment charges, electricity, water and room rent.",
+          "refundable": false
+        },
+        {
+          "label": "Mess component of monthly expenses",
+          "amount": 4200,
+          "currency": "INR",
+          "basis": "per_month",
+          "note": "Already included in the ₹11,000 monthly amount; do not add twice.",
+          "refundable": false
+        },
+        {
+          "label": "Annual charges due at admission",
+          "amount": 5200,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "note": "Separate from caution money.",
+          "refundable": false
+        },
+        {
+          "label": "Caution money",
+          "amount": 5000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "note": "Refunded when leaving residence hall under issuer terms.",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "institutionName": "Hindu College",
+      "sourceUrl": "https://hinducollege.ac.in/download/2025/Admission/Girls_Hostel/Fee%20Structure%20%20for%20First%20year%202025-26.pdf#page=1",
+      "sourceSection": "First-year fee structure, Smt. Indu Punj Girls’ Hostel",
+      "academicYear": "2025-26",
+      "period": "Semester I and II, 2025–26",
+      "category": "First-year residents of named girls’ hostel",
+      "status": "historical",
+      "notes": "Previous academic year only; not current prices. Electricity advance is adjusted against actual charges.",
+      "facts": [
+        {
+          "label": "Hostel charge",
+          "amount": 47300,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Mess excluded."
+        },
+        {
+          "label": "Mess charges",
+          "amount": 22500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "For each semester listed separately."
+        },
+        {
+          "label": "Electricity advance",
+          "amount": 2000,
+          "currency": "INR",
+          "basis": "per_semester",
+          "note": "Adjusted against actual expense."
+        },
+        {
+          "label": "Security fee",
+          "amount": 4000,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "note": "Listed in Semester I only.",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "sourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+      "sourceSection": "International UG fee structure AY 2026–27",
+      "academicYear": "2026-27",
+      "period": "Academic year 2026–27",
+      "category": "International 5-year BA LL.B (Hons) entrants only",
+      "status": "published",
+      "notes": "Separate domestic 2027–28 fee information is not a housing breakdown; do not apply international charges to domestic students or infer housing availability.",
+      "facts": [
+        {
+          "label": "Housing fee",
+          "amount": 132800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "note": "Includes breakfast, lunch, dinner and evening snack."
+        }
+      ]
+    }
+  ]
+}

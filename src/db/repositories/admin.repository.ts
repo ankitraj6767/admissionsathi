@@ -58,7 +58,7 @@ export async function findAdminMutationDocs(
 ): Promise<AdminDoc[]> {
     await connectToDatabase();
     return model.find({ _id: { $in: ids } })
-        .select(['_id', 'updatedAt', 'status', 'isVerified', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', ...additionalFields].join(' '))
+        .select(['_id', 'updatedAt', 'status', 'isVerified', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', 'credentialVersion', ...additionalFields].join(' '))
         .lean<AdminDoc[]>().exec();
 }
 

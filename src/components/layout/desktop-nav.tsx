@@ -6,19 +6,8 @@ import { usePathname } from 'next/navigation';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { NavNode } from '@/types/navigation';
-import { isActiveNavSection, isCurrentNavPage, navBranchItems, navigationHref } from './navigation-presentation';
+import { groupNavChildren, isActiveNavSection, isCurrentNavPage, navBranchItems, navigationHref } from './navigation-presentation';
 import { NavBranch } from './nav-branch';
-
-function groupChildren(children: NavNode[]) {
-    const groups = new Map<string, NavNode[]>();
-    for (const child of children) {
-        const key = child.columnGroup ?? '';
-        const group = groups.get(key) ?? [];
-        group.push(child);
-        groups.set(key, group);
-    }
-    return Array.from(groups.entries());
-}
 
 export function DesktopNav({ items }: { items: NavNode[] }) {
     const pathname = usePathname();
@@ -178,13 +167,18 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
                                     item.itemType === 'mega' ? 'left-1/2 w-[min(1080px,calc(100vw-24px))] -translate-x-1/2 p-5' : 'p-2')}
                                 style={{ top: position.top, maxHeight: position.maxHeight, ...(item.itemType === 'mega' ? {} : { left: position.left, width: position.width }) }}>
                                 {item.itemType === 'mega' ? <div className="grid grid-cols-2 gap-x-4 gap-y-4 lg:grid-cols-3 2xl:grid-cols-4">
-                                    {groupChildren(navBranchItems(item)).map(([group, children]) => (
+                                    {groupNavChildren(navBranchItems(item)).map(({ label: group, items: children }) => (
                                         <div key={group || 'default'} className="min-w-0">
                                             {group && <p className="mb-2 break-words text-xs font-bold uppercase tracking-wider text-ink-soft">{group}</p>}
                                             <NavBranch items={children} pathname={pathname} onNavigate={navigate} />
                                         </div>
                                     ))}
-                                </div> : <NavBranch items={navBranchItems(item)} pathname={pathname} onNavigate={navigate} />}
+                                </div> : groupNavChildren(navBranchItems(item)).map(({ label, items: children }) => (
+                                    <div key={label || 'default'} className="min-w-0">
+                                        {label && <p className="border-t border-line px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-ink-soft">{label}</p>}
+                                        <NavBranch items={children} pathname={pathname} onNavigate={navigate} />
+                                    </div>
+                                ))}
                                 {item.itemType === 'mega' && <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
                                     <p className="text-xs text-ink-soft">Need help comparing your options?</p>
                                     <Link href="/book-counselling" data-nav-link onClick={navigate}

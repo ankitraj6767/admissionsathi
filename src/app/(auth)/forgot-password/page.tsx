@@ -15,7 +15,7 @@ export default function ForgotPasswordPage() {
         <div>
             <h1 className="font-display text-[24px] font-extrabold text-navy-800">Reset your password</h1>
             <p className="mt-1 text-[13px] text-ink-soft">
-                Enter the email address on your account and we will send a reset link.
+                Enter your account email. If your account supports password recovery and email delivery is available, you can receive a one-hour link.
             </p>
 
             <ForgotPasswordForm />

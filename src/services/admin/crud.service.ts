@@ -1,5 +1,6 @@
 import 'server-only';
 import mongoose, { Types, type ClientSession, type FilterQuery, type Model } from 'mongoose';
+import { credentialVersion } from '@/lib/auth/credential-version';
 import { z } from 'zod';
 import '@/db/models';
 import {
@@ -402,7 +403,7 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
     // Match both the timestamp and authorization-relevant values. Explicit
     // field guards also cover a concurrent write within the same millisecond.
     const fields = resource.model === 'User'
-        ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision']
+        ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', 'credentialVersion']
         : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', 'reservationRevision', 'user', 'lead', 'source', 'idempotencyKey', 'studentName', 'email', 'phone', ...BOOKING_SLOT_FIELDS]
         : resource.model === 'Redirect' ? ['updatedAt', 'status', 'source', 'destination', 'isRegex']
         : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model)];
@@ -543,6 +544,19 @@ export async function updateResourceDoc(
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
     validateSourceClaimMutation(resource.model, existing, payload);
     validateActiveRedirect(resource, existing, payload);
+    if (resource.model === 'User') {
+        const emailChanged = Object.hasOwn(payload, 'email') && String(payload.email ?? '').trim().toLowerCase() !== String(existing.email ?? '').trim().toLowerCase();
+        const phoneChanged = Object.hasOwn(payload, 'phone') && String(payload.phone ?? '').trim() !== String(existing.phone ?? '').trim();
+        if (emailChanged) {
+            const version = credentialVersion(existing.credentialVersion);
+            if (version === null || version >= Number.MAX_SAFE_INTEGER) throw new ConflictError('The account credential version is invalid.');
+            payload.emailVerified = null;
+            payload.passwordReset = undefined;
+            payload.credentialVersion = version + 1;
+        }
+        if (phoneChanged) payload.phoneVerified = null;
+    }
+
     const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(existing, payload) : null;
     const previousRevision = typeof existing.reservationRevision === 'string' ? existing.reservationRevision : undefined;
     let invalidateNotices = false;

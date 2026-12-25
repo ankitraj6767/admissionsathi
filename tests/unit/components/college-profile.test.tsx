@@ -5,9 +5,11 @@ import { CollegeHero } from '@/components/colleges/college-hero';
 import { CollegeTabs } from '@/components/colleges/college-tabs';
 import CollegeOverviewPage from '@/app/(public)/colleges/[slug]/page';
 import CollegeCoursesPage from '@/app/(public)/colleges/[slug]/courses/page';
+import facilitiesEvidence from '../../../data/verified/campus-facilities-evidence.json';
+import placementEvidence from '../../../data/verified/nirf-2025-placement-evidence.json';
 import type { CollegeDoc } from '@/db/models/college.model';
 
-const selections = vi.hoisted(() => ({ pathname: '/colleges/example', courses: [] as unknown[] }));
+const selections = vi.hoisted(() => ({ pathname: '/colleges/example', courses: [] as unknown[], profileOverride: {} as Partial<CollegeDoc> }));
 vi.mock('next/navigation', () => ({
     usePathname: () => selections.pathname,
     useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
@@ -17,7 +19,7 @@ vi.mock('@/components/colleges/college-card-actions', () => ({
     CollegeCardActions: () => <button type="button">Compare</button>,
 }));
 vi.mock('@/services/college.service', () => ({
-    getCollegeDetail: async () => ({ college: profile }),
+    getCollegeDetail: async () => ({ college: { ...profile, ...selections.profileOverride } }),
     getCollegeDetailCourses: async () => selections.courses,
     getCollegeExamLinks: async () => [],
     getCollegeOverviewLists: async () => ({ reviews: [], similar: [], rankings: [] }),
@@ -54,6 +56,7 @@ const rows = [
 beforeEach(() => {
     selections.pathname = '/colleges/example';
     selections.courses = [];
+    selections.profileOverride = {};
 });
 
 describe('college profile', () => {
@@ -95,6 +98,51 @@ describe('college profile', () => {
         expect(screen.getByText(/Placement figures are not recorded/)).toBeInTheDocument();
         expect(screen.getByText('Contact details are not recorded.')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Organise my deadlines →' })).toHaveAttribute('href', '/admission-planner');
+    });
+
+    function exactEvidenceIdentity(): Partial<CollegeDoc> {
+        const fixture = facilitiesEvidence.institutions.find((institution) =>
+            placementEvidence.institutions.some((row) => row.sourceId === institution.sourceId && row.rankingSource === institution.rankingSource)
+            && institution.items.some((item) => item.kind === 'residence'))!;
+        return {
+            name: fixture.institutionName,
+            cityName: fixture.city,
+            stateName: fixture.state,
+            status: 'published',
+            isDeleted: false,
+            contact: { website: fixture.officialWebsite },
+            dataSourceNote: `Source (${fixture.sourceId}): ${fixture.rankingSource}. Identity reviewed.`,
+        };
+    }
+
+    it('links exact source-backed historical placement and campus evidence without inferring current figures', async () => {
+        selections.profileOverride = exactEvidenceIdentity();
+        render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        expect(screen.getByRole('link', { name: 'Explore historical placement evidence →' })).toHaveAttribute('href', '/colleges/example/placements');
+        expect(screen.getByRole('link', { name: 'Explore campus facility evidence →' })).toHaveAttribute('href', '/colleges/example/facilities');
+        expect(screen.getByText('Housing described; check allotment')).toBeInTheDocument();
+        expect(screen.queryByText(/Placement figures are not recorded/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/Facility details are not recorded/)).not.toBeInTheDocument();
+        expect(screen.queryByText('Median package')).not.toBeInTheDocument();
+        expect(screen.queryByText('Available (recorded)')).not.toBeInTheDocument();
+    });
+
+    it('gives administrator-entered content precedence and preserves recorded zero', async () => {
+        selections.profileOverride = { ...exactEvidenceIdentity(), placement: { averagePackage: 0 } as CollegeDoc['placement'], facilities: ['Library'] };
+        render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        expect(screen.getByText('₹ 0')).toBeInTheDocument();
+        expect(screen.getByText('Library')).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Explore historical placement evidence →' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Explore campus facility evidence →' })).not.toBeInTheDocument();
+    });
+
+    it('does not show fallback links for a mismatched institution identity', async () => {
+        selections.profileOverride = { ...exactEvidenceIdentity(), cityName: 'Different city' };
+        render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        expect(screen.getByText(/Placement figures are not recorded/)).toBeInTheDocument();
+        expect(screen.getByText(/Facility details are not recorded/)).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Explore historical placement evidence →' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Explore campus facility evidence →' })).not.toBeInTheDocument();
     });
 
     it('shows source coverage and preserves zero seats and fees in the responsive overview cards', async () => {

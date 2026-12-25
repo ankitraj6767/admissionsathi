@@ -20,6 +20,7 @@ import { findUserContact } from '@/db/repositories/user.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { absoluteEmailUrl, renderEmailHtml } from '@/emails/layout';
 import { env } from '@/lib/env';
+import { processPasswordResetDeliveries } from '@/services/password-recovery.service';
 import { processNewsletterConfirmations } from '@/services/newsletter.service';
 import { logger } from '@/lib/logger';
 import type { NotificationChannel } from '@/config/constants';
@@ -402,6 +403,11 @@ export async function dispatchNewsletterConfirmations(opts: { limit?: number; id
     return processNewsletterConfirmations((message) => resendAdapter.send(message), opts);
 }
 
+/** Private account-bound recovery uses the real email adapter only. */
+export async function dispatchPasswordResetDeliveries(opts: { id?: string; limit?: number } = {}) {
+    return processPasswordResetDeliveries((message) => resendAdapter.send(message), opts);
+}
+
 type QueueCounts = { processed: number; sent: number; failed: number; cancelled: number };
 
 /** Only already-claimed rows enter this shared delivery path. */
@@ -544,8 +550,13 @@ export async function processNotificationQueue(limit = 25): Promise<QueueCounts>
     let newsletter = { processed: 0, sent: 0, failed: 0, cancelled: 0 };
     try { newsletter = await dispatchNewsletterConfirmations({ limit: 25 }); }
     catch { logger.warn('newsletter.worker_failed'); }
-    return { processed: counts.processed + newsletter.processed, sent: counts.sent + newsletter.sent,
-        failed: counts.failed + newsletter.failed, cancelled: counts.cancelled + newsletter.cancelled };
+    let recovery = { processed: 0, sent: 0, failed: 0, cancelled: 0 };
+    try { recovery = await dispatchPasswordResetDeliveries({ limit: 10 }); }
+    catch { logger.warn('account.recovery_worker_failed'); }
+    return { processed: counts.processed + newsletter.processed + recovery.processed,
+        sent: counts.sent + newsletter.sent + recovery.sent,
+        failed: counts.failed + newsletter.failed + recovery.failed,
+        cancelled: counts.cancelled + newsletter.cancelled + recovery.cancelled };
 }
 
 /* ------------------------------------------------------------------ *

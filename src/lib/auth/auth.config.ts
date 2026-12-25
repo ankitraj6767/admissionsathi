@@ -1,4 +1,5 @@
 import type { NextAuthConfig } from 'next-auth';
+import { credentialVersion } from './credential-version';
 import { safeAuthLogger } from './safe-logging';
 import { isUnsafeProductionAuthSecret } from './secret-safety';
 
@@ -63,7 +64,11 @@ export const authConfig = {
                     roles?: string[];
                     permissions?: string[];
                     image?: string | null;
+                    credentialVersion?: number;
                 };
+                const version = credentialVersion(u.credentialVersion);
+                if (version === null) return null;
+                token.credentialVersion = version;
                 token.uid = u.id ? String(u.id) : token.uid;
                 token.roles = toStringArray(u.roles, ['student']);
                 token.permissions = toStringArray(u.permissions, []);
@@ -74,6 +79,7 @@ export const authConfig = {
         session({ session, token }) {
             if (session.user) {
                 session.user.id = (token.uid as string) ?? token.sub ?? '';
+                session.user.credentialVersion = credentialVersion(token.credentialVersion) ?? -1;
                 session.user.roles = toStringArray(token.roles, ['student']);
                 session.user.permissions = toStringArray(token.permissions, []);
             }

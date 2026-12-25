@@ -14,10 +14,38 @@ import type { NavNode } from '@/types/navigation';
 import type { BrandingConfig } from '@/lib/branding';
 import { publicPhone } from '@/lib/public-settings';
 import { flushFirstParty } from '@/lib/analytics/client';
-import { isActiveNavSection, isCurrentNavPage, navBranchItems, navigationHref } from './navigation-presentation';
+import { groupNavChildren, isActiveNavSection, isCurrentNavPage, navBranchItems, navigationHref } from './navigation-presentation';
 import { NavBranch } from './nav-branch';
 import { headerOverlayAlreadyOpen, useHeaderOverlayFocus } from './header-overlay-focus';
 import { HEADER_ACCOUNT_LINKS } from './header-account-links';
+
+/** Purpose-based disclosures keep the expanded drawer compact and preserve
+ * the CMS's exact link URLs and labels; active groups reopen automatically. */
+function MobileNavGroups({ item, pathname, onNavigate }: {
+    item: NavNode; pathname: string; onNavigate: (event: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+    const groups = groupNavChildren(navBranchItems(item));
+    const groupId = useId();
+    const [expanded, setExpanded] = useState<string | null>(() => groups.find((group) => group.items.some((child) => isActiveNavSection(child, pathname)))?.label ?? groups[0]?.label ?? null);
+    if (groups.length <= 1) return <NavBranch items={navBranchItems(item)} pathname={pathname} onNavigate={onNavigate} mode="mobile" />;
+    return <div className="space-y-1">
+        {groups.map(({ label, items }, index) => {
+            const open = expanded === label;
+            const id = groupId + '-' + index;
+            const active = items.some((child) => isActiveNavSection(child, pathname));
+            return <div key={label} className="min-w-0">
+                <button type="button" aria-expanded={open} aria-controls={open ? id : undefined}
+                    className={cn('flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-xs font-bold focus-visible:outline-2 focus-visible:outline-navy-600',
+                        active ? 'bg-navy-50 text-navy-800' : 'bg-muted/40 text-ink-soft hover:bg-navy-50')}
+                    onClick={() => setExpanded(open ? null : label)}>
+                    <span className="min-w-0 break-words">{label || 'Explore'} <span className="font-normal">({items.length})</span></span>
+                    <ChevronDown className={cn('h-4 w-4 shrink-0', open && 'rotate-180')} aria-hidden />
+                </button>
+                {open && <div id={id} className="mt-1"><NavBranch items={items} pathname={pathname} onNavigate={onNavigate} mode="mobile" /></div>}
+            </div>;
+        })}
+    </div>;
+}
 
 interface MobileNavProps {
     items: NavNode[];
@@ -102,7 +130,7 @@ function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessio
                                                 <ChevronDown className={cn('h-4 w-4 shrink-0 text-ink-soft transition-transform', isOpen && 'rotate-180')} aria-hidden />
                                             </button>
                                             {isOpen && <div id={panelId} className="mb-1 ml-2 min-w-0 border-l border-line pl-2">
-                                                <NavBranch items={navBranchItems(item)} pathname={pathname} onNavigate={navigate} mode="mobile" />
+                                                <MobileNavGroups item={item} pathname={pathname} onNavigate={navigate} />
                                             </div>}
                                         </> : href ? <Link href={href} onClick={navigate} target={item.openInNewTab ? '_blank' : undefined}
                                             rel={item.openInNewTab ? 'noopener noreferrer' : undefined}

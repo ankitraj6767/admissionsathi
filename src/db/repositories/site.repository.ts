@@ -25,6 +25,7 @@ import {
     type SlugRow,
 } from './base.repository';
 import type { Paginated } from '@/types/common';
+import { studentToolUrlPattern } from '@/config/student-tools-navigation';
 
 /** Published, indexable and not soft-deleted — what the sitemap may advertise. */
 const SITEMAP_FILTER = {
@@ -41,7 +42,7 @@ type PublicMenuItems = Record<'header' | 'footer' | 'legal', NavigationItemDoc[]
 
 /** A single read on cache refresh, with an independent limit for each menu. */
 export async function listPublicMenuItems(): Promise<PublicMenuItems> {
-    const studentToolUrl = /^\/(?:admission-planner|college-match)(?:[/?#]|$)/;
+    const studentToolUrl = studentToolUrlPattern();
     const [menus] = await aggregateLean<PublicMenuItems>(NavigationItem, [
         { $match: {
             menuKey: { $in: ['header', 'footer', 'legal'] },

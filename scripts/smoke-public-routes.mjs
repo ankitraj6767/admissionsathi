@@ -23,6 +23,8 @@ const publicChecks = [
     ['/institution-admission-notices', 'Institution'],
     ['/mba-admission-policies', 'MBA'],
     ['/law-admission-policies', 'Law'],
+    ['/medical-admission-routes', 'Medical and dental'],
+    ['/teacher-pharmacy-admission-routes', 'Teacher education'],
 ];
 const protectedChecks = ['/dashboard', '/admin'];
 

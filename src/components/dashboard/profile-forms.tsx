@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
+import { useRef, useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Download, Save, ShieldAlert } from 'lucide-react';
 import { notificationPreferencesSchema, updateProfileSchema } from '@/schemas/auth.schema';
@@ -14,199 +14,267 @@ import {
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Select } from '@/components/ui/field';
 import { SectionCard } from '@/components/shared/section-views';
+import { DashboardIntro } from '@/components/dashboard/dashboard-ui';
 import { GENDERS, RESERVATION_CATEGORIES } from '@/config/constants';
 import type { SelectOption } from '@/types/common';
 import type { z } from 'zod';
 
 type ProfileValues = z.input<typeof updateProfileSchema>;
 type PrefValues = z.input<typeof notificationPreferencesSchema>;
+type Message = { ok: boolean; text: string };
+type Contact = { email: string; emailVerified: boolean; phoneVerified: boolean };
+
+function Feedback({ message }: { message: Message | null }) {
+    if (!message) return null;
+    return <p role={message.ok ? 'status' : 'alert'} className={`break-words rounded-xl border px-3 py-2 text-sm font-semibold ${message.ok ? 'border-navy-100 bg-navy-50 text-navy-900' : 'border-red-200 bg-red-50 text-red-alert'}`}>{message.text}</p>;
+}
+
+const channelOptions = [
+    { value: 'email', label: 'Email' },
+    { value: 'whatsapp', label: 'WhatsApp' },
+    { value: 'sms', label: 'SMS' },
+    { value: 'in_app', label: 'In-app notifications' },
+] as const;
+const topicOptions = [
+    { name: 'examAlerts', label: 'Exam dates and registration' },
+    { name: 'admissionAlerts', label: 'Admission deadlines' },
+    { name: 'savedCollegeUpdates', label: 'Updates on saved colleges' },
+    { name: 'marketing', label: 'Offers and product updates (marketing)' },
+] as const;
+
+function includeCurrent(options: SelectOption[], value: unknown) {
+    if (typeof value !== 'string' || !value || options.some((option) => option.value === value)) return options;
+    return [...options, { value, label: 'Previously saved value (not in current options)' }];
+}
 
 export function ProfileForms({
     states,
     defaults,
     preferences,
+    contact,
+    canCloseAccount,
 }: {
     states: SelectOption[];
     defaults: ProfileValues;
     preferences: PrefValues;
+    contact: Contact;
+    canCloseAccount: boolean;
 }) {
-    const [profileMessage, setProfileMessage] = useState<string | null>(null);
-    const [prefMessage, setPrefMessage] = useState<string | null>(null);
-    const [dangerMessage, setDangerMessage] = useState<string | null>(null);
-    const [pending, startTransition] = useTransition();
+    const [profileMessage, setProfileMessage] = useState<Message | null>(null);
+    const [prefMessage, setPrefMessage] = useState<Message | null>(null);
+    const [dangerMessage, setDangerMessage] = useState<Message | null>(null);
+    const [pending, setPending] = useState<'export' | 'close' | null>(null);
+    const [confirmClose, setConfirmClose] = useState(false);
+    const closeButton = useRef<HTMLButtonElement>(null);
+    const cancelButton = useRef<HTMLButtonElement>(null);
+    const [saved, setSaved] = useState(defaults);
+    const [savedPhoneVerified, setSavedPhoneVerified] = useState(contact.phoneVerified);
 
     const profileForm = useForm<ProfileValues>({
         resolver: zodResolver(updateProfileSchema),
         defaultValues: defaults,
     });
-
     const prefForm = useForm<PrefValues>({
         resolver: zodResolver(notificationPreferencesSchema),
         defaultValues: preferences,
     });
+    const phone = useWatch({ control: profileForm.control, name: 'phone' }) ?? '';
+    const channels = useWatch({ control: prefForm.control, name: 'channels' }) ?? [];
+    const phoneChanged = phone.trim() !== (saved.phone ?? '');
+    const phoneLabel = phoneChanged ? 'Unsaved change — contact is not verified by saving.' : !saved.phone ? 'No mobile number saved.' : savedPhoneVerified ? 'Verified saved mobile number.' : 'Saved mobile number is not verified.';
+    const fieldError = (name: keyof ProfileValues) => profileForm.formState.errors[name]?.message;
+    const fieldAttrs = (name: keyof ProfileValues, id: string, hint = false) => ({
+        invalid: Boolean(fieldError(name)),
+        'aria-describedby': fieldError(name) ? `${id}-error` : hint ? `${id}-hint` : undefined,
+    });
 
-    const onExport = () =>
-        startTransition(async () => {
+    async function onExport() {
+        if (pending) return;
+        setPending('export');
+        setDangerMessage(null);
+        try {
             const result = await exportMyDataAction();
-            if (!result.ok) {
-                setDangerMessage(result.error);
-                return;
-            }
+            if (!result.ok) { setDangerMessage({ ok: false, text: result.error }); return; }
             const blob = new Blob([result.data.json], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
             link.download = 'admission-sathi-my-data.json';
-            link.click();
-            URL.revokeObjectURL(url);
-            setDangerMessage('Data export downloaded.');
-        });
+            document.body.append(link);
+            try { link.click(); } finally {
+                link.remove();
+                // Let the browser start reading the file before revoking its URL.
+                window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+            }
+            setDangerMessage({ ok: true, text: 'Your export file is ready. Check your browser downloads and keep the file private.' });
+        } catch {
+            setDangerMessage({ ok: false, text: 'Could not prepare the export. Please try again.' });
+        } finally { setPending(null); }
+    }
 
-    const onDelete = () => {
-        if (!window.confirm('This closes your account and removes your saved items. Continue?')) return;
-        startTransition(async () => {
+    async function onDelete() {
+        if (!canCloseAccount || !confirmClose || pending) return;
+        setPending('close');
+        setDangerMessage(null);
+        try {
             const result = await deleteMyAccountAction();
-            setDangerMessage(result.ok ? 'Account closed. Signing you out…' : result.error);
-            if (result.ok) window.location.href = '/';
-        });
-    };
+            if (!result.ok) { setDangerMessage({ ok: false, text: result.error }); return; }
+            setDangerMessage({ ok: true, text: 'Account closed. Returning to the home page…' });
+            window.location.assign('/');
+        } catch {
+            setDangerMessage({ ok: false, text: 'The closure request could not be completed. Check your account before retrying.' });
+        } finally { setPending(null); }
+    }
 
     return (
-        <div className="space-y-4">
-            <SectionCard title="Profile" icon="UserCheck">
+        <div className="min-w-0 space-y-4">
+            <DashboardIntro title="Your account settings" description="Manage your contact details, optional updates and account data." actions={[
+                { label: 'Notification preferences', href: '#notification-preferences' },
+                { label: 'Privacy & data', href: '#privacy-data' },
+                { label: 'Notification inbox', href: '/dashboard/notifications' },
+            ]} />
+            <SectionCard title="Personal details" icon="UserCheck">
+                <div className="mb-4 rounded-xl border border-line bg-muted/40 p-3">
+                    <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">Sign-in email</p>
+                    <p className="mt-1 break-all text-sm font-bold text-navy-900">{contact.email}</p>
+                    <p className="mt-1 text-xs text-ink-soft">{contact.emailVerified ? 'Email verified.' : 'Email verification is not recorded.'} Email cannot be changed on this form.</p>
+                </div>
                 <form
+                    onChange={() => setProfileMessage(null)}
                     onSubmit={profileForm.handleSubmit(async (values) => {
-                        const result = await updateProfileAction(values);
-                        setProfileMessage(result.ok ? (result.message ?? 'Saved.') : result.error);
+                        setProfileMessage(null);
+                        // An omitted optional year is not an instruction to remove an existing
+                        // stored year. Avoid promising a clear that the API does not support.
+                        if (saved.passingYear !== undefined && values.passingYear === undefined) {
+                            profileForm.setError('passingYear', { type: 'manual', message: 'Enter a new year. Clearing a previously saved year is not supported here.' }, { shouldFocus: true });
+                            return;
+                        }
+                        try {
+                            const result = await updateProfileAction(values);
+                            if (!result.ok) {
+                                const fields = ['name', 'phone', 'stateId', 'currentQualification', 'passingYear', 'category', 'gender'] as const;
+                                for (const field of fields) {
+                                    const message = result.fieldErrors?.[field]?.[0];
+                                    if (message) profileForm.setError(field, { type: 'server', message });
+                                }
+                                setProfileMessage({ ok: false, text: result.error });
+                                return;
+                            }
+                            if ((values.phone ?? '') !== (saved.phone ?? '')) setSavedPhoneVerified(false);
+                            setSaved(values);
+                            profileForm.reset(values);
+                            setProfileMessage({ ok: true, text: result.message ?? 'Profile updated.' });
+                        } catch { setProfileMessage({ ok: false, text: 'Could not save your profile. Your edits are still here.' }); }
                     })}
-                    className="space-y-3"
-                    noValidate
+                    className="space-y-4" noValidate
                 >
-                    <div className="grid gap-3 sm:grid-cols-2">
-                        <Field label="Full name" htmlFor="pf-name" required error={profileForm.formState.errors.name?.message}>
-                            <Input id="pf-name" {...profileForm.register('name')} />
-                        </Field>
-                        <Field label="Mobile number" htmlFor="pf-phone" error={profileForm.formState.errors.phone?.message}>
-                            <Input id="pf-phone" type="tel" inputMode="numeric" {...profileForm.register('phone')} />
-                        </Field>
-                        <Field label="State" htmlFor="pf-state">
-                            <Select
-                                id="pf-state"
-                                placeholder="Select your state"
-                                options={states.map((s) => ({ label: s.label, value: s.value }))}
-                                {...profileForm.register('stateId')}
-                            />
-                        </Field>
-                        <Field label="Current qualification" htmlFor="pf-qual">
-                            <Input id="pf-qual" placeholder="e.g. Class 12 (PCM)" {...profileForm.register('currentQualification')} />
-                        </Field>
-                        <Field label="Passing year" htmlFor="pf-year">
-                            <Input id="pf-year" type="number" inputMode="numeric" {...profileForm.register('passingYear')} />
-                        </Field>
-                        <Field label="Category" htmlFor="pf-category">
-                            <Select
-                                id="pf-category"
-                                placeholder="Select category"
-                                options={RESERVATION_CATEGORIES.map((c) => ({ label: c, value: c }))}
-                                {...profileForm.register('category')}
-                            />
-                        </Field>
-                        <Field label="Gender" htmlFor="pf-gender">
-                            <Select
-                                id="pf-gender"
-                                placeholder="Prefer not to say"
-                                options={GENDERS.map((g) => ({ label: g, value: g }))}
-                                {...profileForm.register('gender')}
-                            />
-                        </Field>
-                    </div>
-
-                    {profileMessage ? (
-                        <p role="status" className="text-[12px] font-semibold text-green">
-                            {profileMessage}
-                        </p>
-                    ) : null}
-
-                    <Button type="submit" variant="navy" loading={profileForm.formState.isSubmitting}>
-                        <Save className="h-4 w-4" aria-hidden />
-                        Save profile
-                    </Button>
-                </form>
-            </SectionCard>
-
-            <SectionCard title="Notification preferences" icon="BellRing">
-                <form
-                    onSubmit={prefForm.handleSubmit(async (values) => {
-                        const result = await updateNotificationPreferencesAction(values);
-                        setPrefMessage(result.ok ? (result.message ?? 'Saved.') : result.error);
-                    })}
-                    className="space-y-3"
-                >
-                    <p className="text-sm text-ink-soft">
-                        Choose optional alerts and offers. External updates need a verified contact and an available delivery provider. Essential account security and replies to services you request are separate; these preferences do not cancel a counselling booking or enquiry.
-                    </p>
-                    <fieldset>
-                        <legend className="mb-1.5 text-[12px] font-bold uppercase tracking-wide text-ink-soft">
-                            Optional alert channels
-                        </legend>
-                        <div className="flex flex-wrap gap-3">
-                            {(['email', 'whatsapp', 'sms', 'in_app'] as const).map((channel) => (
-                                <label key={channel} className="flex items-center gap-2 text-[12.5px] text-ink">
-                                    <Checkbox value={channel} {...prefForm.register('channels')} />
-                                    {channel.replace('_', '-')}
-                                </label>
-                            ))}
+                    <fieldset disabled={profileForm.formState.isSubmitting} className="min-w-0 space-y-4">
+                        <legend className="sr-only">Personal details</legend>
+                        <div className="grid min-w-0 gap-3 sm:grid-cols-2">
+                            <Field label="Full name" htmlFor="pf-name" required error={fieldError('name')}>
+                                <Input id="pf-name" required autoComplete="name" maxLength={120} {...fieldAttrs('name', 'pf-name')} {...profileForm.register('name')} />
+                            </Field>
+                            <Field label="Mobile number (optional)" htmlFor="pf-phone" error={fieldError('phone')} hint="Enter an Indian mobile number, or leave blank to remove it.">
+                                <Input id="pf-phone" type="tel" autoComplete="tel" inputMode="tel" {...fieldAttrs('phone', 'pf-phone', true)} {...profileForm.register('phone')} />
+                                <p className="text-xs font-semibold text-navy-700" role="status">{phoneLabel}</p>
+                            </Field>
+                            <Field label="State (optional)" htmlFor="pf-state" error={fieldError('stateId')} hint={saved.cityId ? 'A city is already saved; contact support to change both city and state together.' : saved.stateId ? 'Choose a new state to change the saved state.' : undefined}>
+                                <Select id="pf-state" placeholder={saved.stateId ? undefined : saved.cityId ? 'State not recorded' : 'Select your state'} options={includeCurrent(saved.cityId ? states.filter((state) => state.value === saved.stateId) : states, saved.stateId)} {...fieldAttrs('stateId', 'pf-state', Boolean(saved.stateId))} {...profileForm.register('stateId')} />
+                            </Field>
+                            <Field label="Current qualification (optional)" htmlFor="pf-qual" error={fieldError('currentQualification')}>
+                                <Input id="pf-qual" maxLength={120} placeholder="e.g. Class 12 (PCM)" {...fieldAttrs('currentQualification', 'pf-qual')} {...profileForm.register('currentQualification')} />
+                            </Field>
+                            <Field label="Passing year (optional)" htmlFor="pf-year" error={fieldError('passingYear')} hint={saved.passingYear !== undefined ? "Replace with a year between 1980 and 2100. Clearing a saved year is not supported here." : "Year between 1980 and 2100."}>
+                                <Input id="pf-year" type="number" inputMode="numeric" min={1980} max={2100} step={1} {...fieldAttrs('passingYear', 'pf-year', true)}
+                                    {...profileForm.register('passingYear', { setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value) })} />
+                            </Field>
+                            <Field label="Category (optional)" htmlFor="pf-category" error={fieldError('category')}>
+                                <Select id="pf-category" placeholder="Prefer not to say" options={includeCurrent(RESERVATION_CATEGORIES.map((value) => ({ label: value, value })), saved.category)} {...fieldAttrs('category', 'pf-category')} {...profileForm.register('category')} />
+                            </Field>
+                            <Field label="Gender (optional)" htmlFor="pf-gender" error={fieldError('gender')}>
+                                <Select id="pf-gender" placeholder="Prefer not to say" options={includeCurrent(GENDERS.map((value) => ({ label: value, value })), saved.gender)} {...fieldAttrs('gender', 'pf-gender')} {...profileForm.register('gender')} />
+                            </Field>
                         </div>
+                        <Feedback message={profileMessage} />
+                        <Button type="submit" variant="navy" loading={profileForm.formState.isSubmitting} className="w-full sm:w-auto">
+                            <Save className="h-4 w-4" aria-hidden /> Save profile
+                        </Button>
                     </fieldset>
-
-                    <div className="grid gap-2 sm:grid-cols-2">
-                        <label className="flex items-center gap-2 text-[12.5px] text-ink">
-                            <Checkbox {...prefForm.register('examAlerts')} /> Exam date and registration alerts
-                        </label>
-                        <label className="flex items-center gap-2 text-[12.5px] text-ink">
-                            <Checkbox {...prefForm.register('admissionAlerts')} /> Admission deadline alerts
-                        </label>
-                        <label className="flex items-center gap-2 text-[12.5px] text-ink">
-                            <Checkbox {...prefForm.register('savedCollegeUpdates')} /> Updates on saved colleges
-                        </label>
-                        <label className="flex items-center gap-2 text-[12.5px] text-ink">
-                            <Checkbox {...prefForm.register('marketing')} /> Offers and product updates
-                        </label>
-                    </div>
-
-                    {prefMessage ? (
-                        <p role="status" className="text-[12px] font-semibold text-green">
-                            {prefMessage}
-                        </p>
-                    ) : null}
-
-                    <Button type="submit" variant="outline" loading={prefForm.formState.isSubmitting}>
-                        Save preferences
-                    </Button>
                 </form>
             </SectionCard>
 
-            <SectionCard title="Privacy & data" icon="Shield">
-                <p className="text-[12.5px] text-ink-soft">
-                    You can export everything we hold about you, or close your account. Closing the account
-                    anonymises your profile and deletes your saved items.
-                </p>
+            <SectionCard id="notification-preferences" title="Notification preferences" icon="BellRing">
+                <p className="mb-3 text-sm leading-relaxed text-ink-soft">Optional updates use your selected topics and channels. Email, SMS and WhatsApp also require a verified contact and an available delivery provider. Account security and replies to services you request are separate; changing these preferences does not cancel a booking or enquiry.</p>
+                <form onChange={() => setPrefMessage(null)} noValidate
+                    onSubmit={prefForm.handleSubmit(async (values) => {
+                        setPrefMessage(null);
+                        try {
+                            const result = await updateNotificationPreferencesAction(values);
+                            if (result.ok) prefForm.reset(values);
+                            setPrefMessage({ ok: result.ok, text: result.ok ? (result.message ?? 'Preferences saved.') : result.error });
+                        } catch { setPrefMessage({ ok: false, text: 'Could not save preferences. Your selections are still here.' }); }
+                    })}
+                    className="space-y-4">
+                    <fieldset disabled={prefForm.formState.isSubmitting} className="min-w-0 space-y-4">
+                        <legend className="sr-only">Optional updates</legend>
+                        <fieldset className="min-w-0">
+                            <legend className="mb-2 text-sm font-bold text-ink">Delivery channels</legend>
+                            <div className="grid gap-2 sm:grid-cols-2">
+                                {channelOptions.map(({ value, label }) => (
+                                    <label key={value} className="flex min-h-12 cursor-pointer items-start gap-3 rounded-xl border border-line bg-white p-3 text-sm font-semibold text-ink">
+                                        <Checkbox value={value} {...prefForm.register('channels')} />
+                                        <span className="min-w-0">{label}<span className="mt-0.5 block text-xs font-normal text-ink-soft">{value === 'in_app' ? 'Account inbox' : value === 'email' ? (contact.emailVerified ? 'Verified email on file' : 'Email verification required') : (savedPhoneVerified ? 'Verified mobile on file' : 'Verified mobile required')}</span></span>
+                                    </label>
+                                ))}
+                            </div>
+                            {!channels.length && <p className="mt-2 text-xs text-ink-soft">No optional channels selected. Requested-service and security notices are separate.</p>}
+                        </fieldset>
+                        <fieldset className="min-w-0">
+                            <legend className="mb-2 text-sm font-bold text-ink">Topics</legend>
+                            <div className="grid gap-2 sm:grid-cols-2">
+                                {topicOptions.map(({ name, label }) => <label key={name} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line bg-white p-3 text-sm text-ink">
+                                    <Checkbox {...prefForm.register(name)} /> {label}
+                                </label>)}
+                            </div>
+                        </fieldset>
+                        <Feedback message={prefMessage} />
+                        <Button type="submit" variant="navy" loading={prefForm.formState.isSubmitting} className="w-full sm:w-auto">Save preferences</Button>
+                    </fieldset>
+                </form>
+            </SectionCard>
 
-                {dangerMessage ? (
-                    <p role="status" className="mt-2 text-[12px] font-semibold text-ink">
-                        {dangerMessage}
-                    </p>
-                ) : null}
-
-                <div className="mt-3 flex flex-wrap gap-2">
-                    <Button variant="outline" onClick={onExport} loading={pending}>
-                        <Download className="h-4 w-4" aria-hidden />
-                        Export my data
-                    </Button>
-                    <Button variant="danger" onClick={onDelete} disabled={pending}>
-                        <ShieldAlert className="h-4 w-4" aria-hidden />
-                        Close my account
-                    </Button>
+            <SectionCard id="privacy-data" title="Privacy & data" icon="Shield">
+                <div className="space-y-4">
+                    <div className="rounded-xl border border-line p-3">
+                        <h3 className="text-sm font-bold text-navy-900">Download account data</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Get a JSON file of your account details, saved items (up to 500), linked enquiries and counselling bookings. Guest enquiries are not automatically linked by email. This file can contain personal information; keep it private.</p>
+                        <Button variant="outline" type="button" onClick={onExport} loading={pending === 'export'} disabled={Boolean(pending)} className="mt-3 w-full sm:w-auto">
+                            <Download className="h-4 w-4" aria-hidden /> Export my data
+                        </Button>
+                    </div>
+                    <div className="rounded-xl border border-red-200 p-3">
+                        <h3 className="text-sm font-bold text-navy-900">Close your account</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Closing anonymises your account and removes saved items. Historical enquiries and bookings can remain; this does not itself cancel a booking. Browser-local planner and decision entries are separate from your account and are not removed or exported by these controls.</p>
+                        {!canCloseAccount ? <p className="mt-2 text-sm font-semibold text-navy-800">Staff accounts must be closed by another authorised administrator.</p> : confirmClose ? (
+                            <div className="mt-3 space-y-2">
+                                <p className="text-sm font-bold text-red-alert">Confirm account closure? You will lose access to this account.</p>
+                                <div className="flex flex-wrap gap-2">
+                                    <Button ref={cancelButton} type="button" variant="outline" disabled={Boolean(pending)} onClick={() => {
+                                        setConfirmClose(false);
+                                        requestAnimationFrame(() => closeButton.current?.focus());
+                                    }}>Keep account</Button>
+                                    <Button type="button" variant="danger" disabled={Boolean(pending)} loading={pending === 'close'} onClick={onDelete}>Confirm closure</Button>
+                                </div>
+                            </div>
+                        ) : <Button ref={closeButton} type="button" variant="danger" disabled={Boolean(pending)} className="mt-3 w-full sm:w-auto" onClick={() => {
+                            setConfirmClose(true);
+                            setDangerMessage(null);
+                            requestAnimationFrame(() => cancelButton.current?.focus());
+                        }}>
+                            <ShieldAlert className="h-4 w-4" aria-hidden /> Close my account
+                        </Button>}
+                    </div>
+                    <Feedback message={dangerMessage} />
                 </div>
             </SectionCard>
         </div>

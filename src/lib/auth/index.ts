@@ -3,9 +3,11 @@ import Credentials from 'next-auth/providers/credentials';
 import Google from 'next-auth/providers/google';
 import { z } from 'zod';
 import { authConfig } from './auth.config';
+import { credentialVersion, matchesCredentialVersion } from './credential-version';
+import { verifiedGoogleMailbox, canLinkVerifiedGoogleMailbox } from './provider-identity';
 import { verifyPassword } from './password';
 import { resolveLiveAccess } from './live-permissions';
-import { readLiveRolePermissions } from '@/db/repositories/live-access.repository';
+import { readLiveAccessUser, readLiveRolePermissions } from '@/db/repositories/live-access.repository';
 import { connectToDatabase } from '@/db/connect';
 import { User } from '@/db/models/user.model';
 import { env } from '@/lib/env';
@@ -42,10 +44,14 @@ async function toSessionUser(user: {
     roles: string[];
     extraPermissions?: string[];
     deniedPermissions?: string[];
+    credentialVersion?: number;
 }) {
     const roles = Array.from(user.roles ?? [], (role) => String(role));
 
+    const version = credentialVersion(user.credentialVersion);
+    if (version === null) throw new Error('Invalid credential version');
     return {
+        credentialVersion: version,
         id: String(user._id),
         name: String(user.name),
         email: String(user.email),
@@ -65,7 +71,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 Google({
                     clientId: env.AUTH_GOOGLE_ID!,
                     clientSecret: env.AUTH_GOOGLE_SECRET!,
-                    allowDangerousEmailAccountLinking: true,
                 }),
             ]
             : []),
@@ -82,12 +87,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 const { email, password } = parsed.data;
                 await connectToDatabase();
 
-                const user = await User.findOne({ email: email.toLowerCase() })
+                const user = await User.findOne({ email: email.toLowerCase(), status: 'active', isDeleted: { $ne: true } })
                     .select('+passwordHash')
                     .exec();
 
                 if (!user || !user.passwordHash) return null;
-                if (user.status !== 'active') return null;
+                if (user.status !== 'active' || user.isDeleted === true) return null;
+                const version = credentialVersion(user.credentialVersion);
+                if (version === null) return null;
 
                 if (user.lockedUntil && user.lockedUntil.getTime() > Date.now()) {
                     logger.warn('auth.locked_account_attempt', { userId: String(user._id) });
@@ -96,21 +103,30 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
                 const ok = await verifyPassword(password, user.passwordHash);
 
+                // Compare against the exact verified credential snapshot. A
+                // concurrent reset, contact change or lock must not mint a fresh JWT.
+                const guard = {
+                    _id: user._id, email: user.email, passwordHash: user.passwordHash,
+                    status: 'active', isDeleted: { $ne: true },
+                    $and: [
+                        version === 0 ? { $or: [{ credentialVersion: 0 }, { credentialVersion: { $exists: false } }] } : { credentialVersion: version },
+                        { $or: [{ lockedUntil: null }, { lockedUntil: { $lte: new Date() } }] },
+                    ],
+                };
                 if (!ok) {
-                    const attempts = (user.failedLoginAttempts ?? 0) + 1;
-                    const update: Record<string, unknown> = { failedLoginAttempts: attempts };
-                    if (attempts >= MAX_FAILED_ATTEMPTS) {
-                        update.lockedUntil = new Date(Date.now() + LOCK_MINUTES * 60_000);
-                        update.failedLoginAttempts = 0;
-                    }
-                    await User.updateOne({ _id: user._id }, { $set: update });
+                    const reached = { $gte: [{ $add: [{ $ifNull: ['$failedLoginAttempts', 0] }, 1] }, MAX_FAILED_ATTEMPTS] };
+                    await User.updateOne(guard, [{
+                        $set: {
+                            failedLoginAttempts: { $cond: [reached, 0, { $add: [{ $ifNull: ['$failedLoginAttempts', 0] }, 1] }] },
+                            lockedUntil: { $cond: [reached, new Date(Date.now() + LOCK_MINUTES * 60_000), '$lockedUntil'] },
+                        },
+                    }]);
                     return null;
                 }
-
-                await User.updateOne(
-                    { _id: user._id },
+                const login = await User.updateOne(guard,
                     { $set: { failedLoginAttempts: 0, lockedUntil: null, lastLoginAt: new Date() } },
                 );
+                if (login.matchedCount !== 1) return null;
 
                 return toSessionUser(user);
             },
@@ -123,13 +139,36 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     callbacks: {
         ...authConfig.callbacks,
-        /** Creates/links the Mongoose user document for OAuth sign-ins. */
-        async signIn({ user, account }) {
+        /** Database-backed revocation for the full server Auth.js session.
+         * The edge proxy remains a coarse guard; live actor checks repeat the
+         * version comparison before every privileged operation. */
+        async jwt(args) {
+            const token = authConfig.callbacks.jwt(args);
+            if (!token) return null;
+            const id = token.uid ?? token.sub;
+            if (typeof id !== 'string') return null;
+            try {
+                const current = await readLiveAccessUser(id);
+                const valid = current && String(current._id) === id && current.status === 'active'
+                    && current.isDeleted !== true && matchesCredentialVersion(current.credentialVersion, token.credentialVersion);
+                if (valid) return token;
+                // A newly attempted sign-in should fail explicitly instead of
+                // reporting success after Auth.js silently cleans its cookie.
+                if (args.user) throw new Error('Account changed during sign-in');
+                return null;
+            } catch {
+                logger.warn('auth.credential_version_unavailable');
+                if (args.user) throw new Error('Unable to establish an authenticated session');
+                return null;
+            }
+        },
+        /** Creates/links the Mongoose user document for verified Google sign-ins. */
+        async signIn({ user, account, profile }) {
             if (!account || account.provider === 'credentials') return true;
-            if (!user.email) return false;
+            if (!verifiedGoogleMailbox(account.provider, profile, user.email)) return false;
 
             await connectToDatabase();
-            const existing = await User.findOne({ email: user.email.toLowerCase() }).exec();
+            const existing = await User.findOne({ email: user.email.toLowerCase(), isDeleted: { $ne: true } }).select('+passwordHash').exec();
 
             if (!existing) {
                 const created = await User.create({
@@ -145,17 +184,24 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 // Mongoose array onto the object that becomes the JWT payload.
                 const session = await toSessionUser(created);
                 user.id = session.id;
+                user.credentialVersion = session.credentialVersion;
                 user.roles = session.roles;
                 user.permissions = session.permissions;
                 return true;
             }
 
-            if (existing.status !== 'active') return false;
-
-            await User.updateOne({ _id: existing._id }, { $set: { lastLoginAt: new Date() } });
+            if (existing.status !== 'active' || existing.isDeleted === true || !canLinkVerifiedGoogleMailbox(existing)) return false;
+            const existingVersion = credentialVersion(existing.credentialVersion);
+            if (existingVersion === null) return false;
+            const login = await User.updateOne({
+                _id: existing._id, email: existing.email, status: 'active', isDeleted: { $ne: true },
+                ...(existingVersion === 0 ? { $or: [{ credentialVersion: 0 }, { credentialVersion: { $exists: false } }] } : { credentialVersion: existingVersion }),
+            }, { $set: { lastLoginAt: new Date(), ...(existing.emailVerified ? {} : { emailVerified: new Date() }) } });
+            if (login.matchedCount !== 1) return false;
 
             const session = await toSessionUser(existing);
             user.id = session.id;
+            user.credentialVersion = session.credentialVersion;
             user.roles = session.roles;
             user.permissions = session.permissions;
             return true;

@@ -55,9 +55,9 @@ export function ForgotPasswordForm() {
                 </p>
             ) : null}
 
-            <Button type="submit" variant="primary" size="lg" full loading={isSubmitting} loadingText="Sending…">
+            <Button type="submit" variant="primary" size="lg" full loading={isSubmitting} loadingText="Requesting…">
                 <Mail className="h-4 w-4" aria-hidden />
-                Send reset link
+                Request reset link
             </Button>
         </form>
     );

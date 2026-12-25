@@ -2,14 +2,15 @@ import 'server-only';
 import { readLiveAccessUser, readLiveRolePermissions } from '@/db/repositories/live-access.repository';
 import { resolveLiveAccess } from './live-permissions';
 import type { SessionActor } from './rbac';
+import { matchesCredentialVersion } from './credential-version';
 import { logger } from '@/lib/logger';
 
 /** No cross-request role/user cache. Caller may memoise within a render pass only. */
-export async function loadLiveActor(id: string): Promise<SessionActor | null> {
+export async function loadLiveActor(id: string, claimedCredentialVersion?: unknown): Promise<SessionActor | null> {
     if (!/^[0-9a-f]{24}$/i.test(id)) return null;
     try {
         const user = await readLiveAccessUser(id);
-        if (!user || user.status !== 'active' || user.isDeleted === true || String(user._id) !== id) return null;
+        if (!user || user.status !== 'active' || user.isDeleted === true || String(user._id) !== id || !matchesCredentialVersion(user.credentialVersion, claimedCredentialVersion)) return null;
         const roleRows = await readLiveRolePermissions(user.roles);
         return {
             id: String(user._id),
