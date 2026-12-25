@@ -1,6 +1,6 @@
 'use server';
 
-import { leadFormSchema, newsletterSchema } from '@/schemas/lead.schema';
+import { leadFormSchema } from '@/schemas/lead.schema';
 import { createLeadFromForm } from '@/services/lead.service';
 import { getCurrentActor } from '@/lib/auth/session';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
@@ -62,35 +62,9 @@ export async function submitLeadAction(input: unknown): Promise<ActionResult<Lea
 export async function subscribeNewsletterAction(
     input: unknown,
 ): Promise<ActionResult<{ email: string }>> {
-    return runAction({ action: 'newsletter.subscribe' }, async () => {
-        const data = newsletterSchema.parse(input);
-
-        const limited = await rateLimit({ ...RATE_LIMITS.newsletter, identifier: data.email });
-        if (!limited.success) {
-            return fail('Too many attempts. Please try again later.', 'RATE_LIMITED');
-        }
-
-        const { createLead, findNewsletterSubscription, generateLeadReference, normalizePhone } =
-            await import('@/db/repositories/lead.repository');
-
-        // Subscribing twice is not an error — report success without a second row.
-        const existing = await findNewsletterSubscription(data.email);
-        if (existing) {
-            return succeed({ email: data.email }, 'You are already subscribed.');
-        }
-
-        await createLead({
-            reference: await generateLeadReference(),
-            name: data.name || data.email.split('@')[0],
-            phone: '0000000000',
-            phoneNormalized: normalizePhone('0000000000'),
-            email: data.email,
-            source: 'newsletter',
-            status: 'new',
-            priority: 'low',
-            consent: { given: true, givenAt: new Date() },
-        });
-
-        return succeed({ email: data.email }, 'Subscribed. Watch your inbox for admission alerts.');
-    });
+    // Legacy guest signups were only CRM records. Pause collection until a
+    // verified subscription, delivery and unsubscribe workflow is implemented.
+    // Old cached forms or direct calls cannot bypass the pause.
+    void input;
+    return fail('Guest email subscriptions are paused. Manage account alerts in your profile, or contact support about previous email signups.', 'VALIDATION');
 }

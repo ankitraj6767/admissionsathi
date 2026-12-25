@@ -5,6 +5,7 @@ import { connectToDatabase, mongoose } from '@/db/connect';
 import '@/db/models/counselling.model';
 import type { CounsellingBookingDoc, CounsellorDoc } from '@/db/models/counselling.model';
 import { Notification } from '@/db/models/system.model';
+import { appointmentQueuedNoticeFilter } from '@/lib/counselling/appointment-notice';
 import { ConflictError, StaleDataError } from '@/lib/action-helpers';
 import { MAX_BOOKING_DURATION, RESERVING_BOOKING_STATUSES, validateCounsellorWindow, type BookingReservation } from '@/lib/admin/booking-confirmation';
 import { istDayWindow } from '@/lib/admin/booking-time';
@@ -105,14 +106,9 @@ export async function reserveConfirmedBookingOnConnection<T>(
     }
 }
 
-/** Exact legacy queued notices only; processing/sent notices cannot be recalled. */
-export async function cancelLegacyAdminBookingNotices(bookingId: string, session?: ClientSession): Promise<void> {
+/** Cancel precisely the old reservation's queued notices; sent/processing are historical. */
+export async function cancelLegacyAdminBookingNotices(bookingId: string, session?: ClientSession, revision?: string): Promise<void> {
     await connectToDatabase();
-    await Notification.updateMany({
-        state: 'queued',
-        $or: [
-            { event: 'booking.confirmed', dedupeKey: { $in: [`booking-email-${bookingId}`, `booking-wa-${bookingId}`] } },
-            { event: 'booking.reminder', dedupeKey: `booking-reminder-${bookingId}` },
-        ],
-    }, { $set: { state: 'cancelled', lastError: 'Previous appointment changed or cancelled' } }, { session }).exec();
+    await Notification.updateMany(appointmentQueuedNoticeFilter(bookingId, revision),
+        { $set: { state: 'cancelled', lastError: 'Previous appointment changed or cancelled' } }, { session }).exec();
 }

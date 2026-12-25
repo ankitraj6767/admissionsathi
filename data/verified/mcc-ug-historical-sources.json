@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "issuer": "Medical Counselling Committee (MCC), Government of India",
+  "reviewedOn": "2026-12-26",
+  "scope": "Historical official source directory. No candidate-level rows or derived rank values.",
+  "closingRankTableStatus": "not-verified",
+  "notes": [
+    "Observed MCC public current events pages and UG archive. Official allotment documents are not verified issuer-published opening/closing rank tables. Some underlying large PDFs were not accessible in review; index links and titles were still verified.",
+    "Candidate result PDFs may include identifiers; neither those records nor any numerical rank values are copied here. No minimum, maximum or last rank is calculated. The issuer Rank column in sample PDFs did not explicitly label an AIR/category list type. Never assume category-rank semantics from JoSAA.",
+    "MCC covers specified central/All India and other institutional quotas. A state counselling authority can publish separate state-quota results. No missing row implies ineligibility or seat unavailability."
+  ],
+  "portalLinks": [
+    {
+      "label": "MCC UG Medical Counselling",
+      "url": "https://mcc.nic.in/ug-medical-counselling/",
+      "description": "Official UG notices and counselling entry point."
+    },
+    {
+      "label": "Current Events — UG",
+      "url": "https://mcc.nic.in/current-events-ug/",
+      "description": "Current issuer-listed result and vacancy notices."
+    },
+    {
+      "label": "Archive UG",
+      "url": "https://mcc.nic.in/archive-ug/",
+      "description": "Historical counselling cycles, notices, final results and revisions."
+    },
+    {
+      "label": "MCC jurisdiction and quota scope",
+      "url": "https://mcc.nic.in/about-department/",
+      "description": "Official scope of MCC counselling; separately verify state authority."
+    }
+  ],
+  "records": [
+    {
+      "id": "2026-r1-result",
+      "counsellingYear": 2026,
+      "round": "Round 1",
+      "kind": "final-allotment",
+      "title": "Final Allotment Result for Round 1 of UG Counselling 2026",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260824606525705.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/page/2/",
+      "scope": "MCC UG counselling — verify course and allotted quota in the document.",
+      "reviewStatus": "index",
+      "reviewedOn": "2026-12-26",
+      "note": "Official index link verified; underlying PDF table was not accessible for structured extraction."
+    },
+    {
+      "id": "2026-r2-result",
+      "counsellingYear": 2026,
+      "round": "Round 2",
+      "kind": "final-allotment",
+      "title": "Final Result UG Round 2 Counselling 2026 dated 12.09.2026",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/20260912351980769.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/page/2/",
+      "scope": "MCC UG counselling — verify course and allotted quota in the document.",
+      "reviewStatus": "index",
+      "reviewedOn": "2026-12-26",
+      "note": "Official index link verified; underlying PDF table was not accessible for structured extraction."
+    },
+    {
+      "id": "2026-r3-result",
+      "counsellingYear": 2026,
+      "round": "Round 3",
+      "kind": "final-allotment",
+      "title": "Final Allotment result for UG Round 3 Counselling.",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610011801857474.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/",
+      "scope": "MCC UG counselling — verify course and allotted quota in the document.",
+      "reviewStatus": "index",
+      "reviewedOn": "2026-12-26",
+      "note": "Official index link verified; underlying PDF table was not accessible for structured extraction."
+    },
+    {
+      "id": "2026-stray-result",
+      "counsellingYear": 2026,
+      "round": "Stray vacancy round",
+      "kind": "final-allotment",
+      "title": "Final Allotment Result for the UG Counselling Stray Vacancy Round",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610201457709919.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/",
+      "scope": "UG stray vacancy round — verify exact course and quota in source.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "Official PDF title identifies 2026 stray-round seat allotment, not an opening/closing rank table."
+    },
+    {
+      "id": "2026-special-result",
+      "counsellingYear": 2026,
+      "round": "Special stray / BDS Round 5",
+      "kind": "final-allotment",
+      "title": "Final Result for UG Counselling Special stray vacancy Round for MBBS and 5th round of BDS/B.Sc nursing 2026",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/20261106180438958.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/",
+      "scope": "MBBS special stray vacancy round; BDS and B.Sc Nursing Round 5, separately identified by issuer.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "Mixed programme document; do not combine its MBBS special round with BDS Round 5."
+    },
+    {
+      "id": "2026-r6-result",
+      "counsellingYear": 2026,
+      "round": "Round 6",
+      "kind": "final-allotment",
+      "title": "Final Allotment Result for UG Round 6",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/202611201307325403.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/",
+      "scope": "Round 6 UG allotment. The associated vacancy notice specifically names BDS and B.Sc Nursing.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "Observed header contains an individual Rank field and allotment categories, not explicit opening/closing ranks."
+    },
+    {
+      "id": "2026-second-stray-result",
+      "counsellingYear": 2026,
+      "round": "Second MBBS stray round",
+      "kind": "final-allotment",
+      "title": "Final allotment Result for Second Stray Vacancy Round of ug counselling 2026 for MBBS",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/12/20261215976763153.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/",
+      "scope": "MBBS second special stray vacancy round only.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "Issuer result header lists candidate-specific rank and identifier plus allotted institute, quota, course, category and remarks. It does not explicitly publish cohort opening/closing rank or a rank-list kind, and no gender field is present. No candidate rows or identifiers retained."
+    },
+    {
+      "id": "2026-r1-matrix",
+      "counsellingYear": 2026,
+      "round": "Round 1",
+      "kind": "seat-matrix",
+      "title": "Seat Matrix NEET UG MBBS BDS & BSc Nursing Round 1",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/202608071226580477.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/page/2/",
+      "scope": "MBBS, BDS and B.Sc Nursing seat matrix.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "Observed columns include institute, quota, branch, category, total seats and seat gender. This is seat inventory, not a list of allotted ranks."
+    },
+    {
+      "id": "2026-r3-clear",
+      "counsellingYear": 2026,
+      "round": "Round 3",
+      "kind": "vacancy-matrix",
+      "title": "CLEAR VACANCY ROUND 3 (MBBS BDS B.SC NURSING) – UG COUNSELLING 2026",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/202609251768661500.pdf",
+      "indexUrl": "https://mcc.nic.in/current-events-ug/page/2/",
+      "scope": "Round 3 clear-vacancy inventory for MBBS, BDS and B.Sc Nursing.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "A vacancy matrix is different from a final allotment result; no rank data derived."
+    },
+    {
+      "id": "2026-bulletin",
+      "counsellingYear": 2026,
+      "round": "General",
+      "kind": "information-bulletin",
+      "title": "UG Information Bulletin 2026 dated 01.08.2026",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260801170630.pdf",
+      "indexUrl": "https://mcc.nic.in/archive-ug/",
+      "scope": "Historical 2026 counselling bulletin; check current issuers for applicable rules.",
+      "reviewStatus": "pdf-header",
+      "reviewedOn": "2026-12-26",
+      "note": "Official historical rules and procedures; not an institute cutoff table."
+    },
+    {
+      "id": "2025-r1-result",
+      "counsellingYear": 2025,
+      "round": "Round 1",
+      "kind": "final-allotment",
+      "title": "Final Result for Round-I of NEET UG Counselling 2025",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/08/20250813289226788.pdf",
+      "indexUrl": "https://mcc.nic.in/archive-ug/",
+      "scope": "MCC UG counselling — verify course and allotted quota in the document.",
+      "reviewStatus": "index",
+      "reviewedOn": "2026-12-26"
+    },
+    {
+      "id": "2025-r2-result",
+      "counsellingYear": 2025,
+      "round": "Round 2",
+      "kind": "final-allotment",
+      "title": "Final Result for Round 2 of UG Counselling 2025",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/09/202509182057444522.pdf",
+      "indexUrl": "https://mcc.nic.in/archive-ug/",
+      "scope": "MCC UG counselling — verify course and allotted quota in the document.",
+      "reviewStatus": "index",
+      "reviewedOn": "2026-12-26",
+      "note": "The archive also contains a result revision notice; consult subsequent official updates before interpreting."
+    },
+    {
+      "id": "2025-r3-result",
+      "counsellingYear": 2025,
+      "round": "Round 3",
+      "kind": "final-allotment",
+      "title": "Final Allotment Result for Round 3 of UG Counselling 2025",
+      "documentUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2025/10/202510231856675154.pdf",
+      "indexUrl": "https://mcc.nic.in/archive-ug/",
+      "scope": "MCC UG counselling — verify course and allotted quota in the document.",
+      "reviewStatus": "index",
+      "reviewedOn": "2026-12-26"
+    }
+  ]
+}

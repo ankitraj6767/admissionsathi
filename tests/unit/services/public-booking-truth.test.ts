@@ -38,6 +38,7 @@ beforeEach(() => {
     mocks.lead.mockResolvedValue({ lead: { _id: 'lead-1' } });
     mocks.create.mockImplementation(async data => ({ _id: 'booking-1', ...data }));
     mocks.update.mockResolvedValue(stored());
+    mocks.cancelNotices.mockResolvedValue(undefined);
 });
 
 describe('counselling request truth', () => {
@@ -108,16 +109,16 @@ describe('counselling request truth', () => {
         mocks.getById.mockResolvedValue(existing);
         const next = new Date(Date.now() + 5 * 86400000);
         expect(await rescheduleBooking('booking-1', next, 'Change preferred time')).toBe('requested');
-        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, undefined, expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'requested');
+        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, undefined, expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'requested', undefined);
         expect(mocks.notify).toHaveBeenCalledWith(expect.objectContaining({ event: 'booking.requested', body: expect.stringContaining('awaits confirmation') }));
     });
     it('student changes to an existing confirmed session return to requested, clear old links and queued notices', async () => {
-        const existing = stored({ status: 'confirmed', user: 'owner', meetingLink: 'https://meet.google.com/old' });
+        const existing = stored({ status: 'confirmed', user: 'owner', reservationRevision: 'a'.repeat(32), meetingLink: 'https://meet.google.com/old' });
         mocks.getById.mockResolvedValue(existing);
         const next = new Date(Date.now() + 5 * 86400000);
         expect(await rescheduleBooking('booking-1', next, undefined, 'owner')).toBe('requested');
-        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, 'owner', expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'confirmed');
-        expect(mocks.cancelNotices).toHaveBeenCalledWith('booking-1');
+        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, 'owner', expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'confirmed', 'a'.repeat(32));
+        expect(mocks.cancelNotices).toHaveBeenCalledWith('booking-1', 'a'.repeat(32));
         expect(mocks.notify.mock.calls.map(([v]) => v.event)).toEqual(['booking.requested', 'booking.requested']);
     });
 });

@@ -7,14 +7,18 @@ import {
     findWhatsAppTemplate,
     listNotificationsForUser,
     markNotificationFailed,
+    markNotificationCancelled,
     markNotificationReadForUser,
     markNotificationSent,
     notificationStateCounts,
     paginateNotifications,
 } from '@/db/repositories/system.repository';
+import { notificationDeliveryDecision } from '@/lib/notification-preference-policy';
+import { isAppointmentNoticeEvent } from '@/lib/counselling/appointment-notice';
+import { resolveCurrentAppointmentNotice } from '@/db/repositories/appointment-notice.repository';
 import { findUserContact } from '@/db/repositories/user.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { renderEmailHtml } from '@/emails/layout';
+import { absoluteEmailUrl, renderEmailHtml } from '@/emails/layout';
 import { env } from '@/lib/env';
 import { logger } from '@/lib/logger';
 import type { NotificationChannel } from '@/config/constants';
@@ -53,12 +57,10 @@ const consoleAdapter = (channel: string): ChannelAdapter => ({
     async send(message) {
         logger.info('notification.console_send', {
             channel,
-            to: message.to,
-            subject: message.subject,
+            // Never log raw recipient addresses or password-reset links.
             // Shows whether an admin template supplied the copy or the inline fallback
             // did — the quickest way to confirm a template edit took effect.
             templateKey: message.templateKey ?? '(inline fallback)',
-            preview: message.body.slice(0, 160),
         });
         return { ok: true, providerId: 'console' };
     },
@@ -171,6 +173,7 @@ const metaWhatsappAdapter: ChannelAdapter = {
  * worst kind of production failure, because the queue reports every message as
  * sent. Warn loudly instead of failing closed: an operator who has not finished
  * wiring a provider still wants the rest of the platform working.
+ * Console simulation is recorded as cancelled, never as sent.
  */
 const UNIMPLEMENTED_PROVIDERS: Record<string, string[]> = {
     email: ['smtp'],
@@ -398,6 +401,7 @@ export async function processNotificationQueue(limit = 25): Promise<{
     processed: number;
     sent: number;
     failed: number;
+    cancelled: number;
 }> {
     // Claiming marks the batch as processing and increments its attempt counter,
     // so a second worker run cannot pick the same rows up again.
@@ -405,45 +409,69 @@ export async function processNotificationQueue(limit = 25): Promise<{
 
     let sent = 0;
     let failed = 0;
+    let cancelled = 0;
 
     for (const notification of due) {
+        const appointmentEvent = isAppointmentNoticeEvent(notification.event);
+        let appointmentDispatchStarted = false;
         const retry = notification.attempts < MAX_ATTEMPTS;
         // exponential backoff
         const retryAt = new Date(Date.now() + 2 ** notification.attempts * 60_000);
 
         try {
+            // Resolve templates first, then read current preferences immediately before
+            // dispatch. Never re-use the settings observed when a message was queued.
+            const ordinaryCopy = appointmentEvent || notification.channel === 'in_app' ? undefined : await resolveCopy(notification);
+            const account = notification.user ? await findUserContact(notification.user) : null;
+            const decision = notificationDeliveryDecision(notification, account);
+            if (!decision.allowed) {
+                await markNotificationCancelled(notification._id, decision.reason);
+                cancelled += 1;
+                continue;
+            }
+            // Never trust old booking copy/templates. Current consent and exact
+            // revision/slot binding are checked after account contact and just
+            // before making an account alert visible or contacting the provider.
+            const appointment = appointmentEvent ? await resolveCurrentAppointmentNotice(notification) : undefined;
+            if (appointment && !appointment.allowed) {
+                await markNotificationCancelled(notification._id, appointment.reason);
+                cancelled += 1;
+                continue;
+            }
             if (notification.channel === 'in_app') {
-                await markNotificationSent(notification._id);
+                if (appointment?.allowed) await markNotificationSent(notification._id, undefined, {
+                    title: appointment.title, body: appointment.body, actionUrl: appointment.actionUrl,
+                });
+                else await markNotificationSent(notification._id);
                 sent += 1;
                 continue;
             }
-
-            let to = (notification.payload as { to?: string } | undefined)?.to;
-            if (!to && notification.user) {
-                const user = await findUserContact(notification.user);
-                to = notification.channel === 'email' ? user?.email : user?.phone;
-            }
-
-            if (!to) throw new Error('No destination address for notification');
-
-            const copy = await resolveCopy(notification);
+            const copy: ResolvedCopy | undefined = appointment?.allowed
+                ? { subject: appointment.title, body: appointment.body, source: 'inline' }
+                : ordinaryCopy;
+            const actionUrl = appointment?.allowed ? appointment.actionUrl : notification.actionUrl;
+            const to = decision.to;
+            if (!to || !copy) throw new Error('No destination or copy for notification');
 
             const adapter = adapterFor(notification.channel as NotificationChannel);
+            appointmentDispatchStarted = appointmentEvent;
             const result = await adapter.send({
                 to,
                 subject: copy.subject,
-                body: copy.body,
+                body: notification.channel === 'email' && notification.user
+                    ? `${copy.body}\n\nOptional alert and offer preferences: ${absoluteEmailUrl('/dashboard/profile')}`
+                    : copy.body,
                 // Email gets the branded shell; SMS and WhatsApp stay plain text. A
                 // template's HTML is placed inside the shell rather than replacing it,
-                // so editors cannot accidentally ship an email without the footer and
-                // unsubscribe link.
+                // so account messages carry the preference link. This is not a guest
+                // newsletter unsubscribe or proof of delivery.
                 html:
                     notification.channel === 'email'
                         ? renderEmailHtml({
                             title: copy.subject,
                             body: copy.html ?? copy.body,
-                            action: notification.actionUrl
-                                ? { label: 'Open Admission Sathi', url: notification.actionUrl }
+                            action: actionUrl
+                                ? { label: appointment?.allowed ? appointment.actionLabel ?? 'Open Admission Sathi' : 'Open Admission Sathi', url: actionUrl }
                                 : undefined,
                             showPreferencesLink: Boolean(notification.user),
                         })
@@ -457,25 +485,32 @@ export async function processNotificationQueue(limit = 25): Promise<{
                         ?.variables) ?? undefined,
             });
 
-            if (result.ok) {
-                await markNotificationSent(notification._id);
+            if (result.providerId === 'console') {
+                await markNotificationCancelled(notification._id, 'Console simulation only; no external delivery');
+                cancelled += 1;
+            } else if (result.ok && (!appointmentEvent || (typeof result.providerId === 'string' && result.providerId.trim() !== ''))) {
+                if (appointmentEvent) await markNotificationSent(notification._id, result.providerId);
+                else await markNotificationSent(notification._id);
                 sent += 1;
             } else {
-                await markNotificationFailed(notification._id, result.error, retry, retryAt);
+                // Provider acceptance after an ambiguous transport failure may
+                // have occurred. Do not automatically repeat appointment emails.
+                await markNotificationFailed(notification._id, appointmentEvent ? 'Appointment provider acceptance not recorded; manual review required' : result.error,
+                    appointmentEvent ? false : retry, appointmentEvent ? undefined : retryAt);
                 failed += 1;
             }
         } catch (error) {
             await markNotificationFailed(
                 notification._id,
-                error instanceof Error ? error.message : String(error),
-                retry,
-                retryAt,
+                appointmentEvent ? 'Appointment notification failed; review queue and booking state' : error instanceof Error ? error.message : String(error),
+                appointmentDispatchStarted ? false : retry,
+                appointmentDispatchStarted ? undefined : retryAt,
             );
             failed += 1;
         }
     }
 
-    return { processed: due.length, sent, failed };
+    return { processed: due.length, sent, failed, cancelled };
 }
 
 /* ------------------------------------------------------------------ *

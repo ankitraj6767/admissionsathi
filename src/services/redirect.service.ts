@@ -6,8 +6,8 @@ import {
     listRegexRedirects,
 } from '@/db/repositories/site.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
-import { logger } from '@/lib/logger';
 import { safeInternalPath } from '@/lib/url';
+import { boundedRedirectPath, resolveRedirectPattern } from '@/lib/redirect-pattern';
 
 export interface ResolvedRedirect {
     destination: string;
@@ -18,8 +18,9 @@ export interface ResolvedRedirect {
 /** Normalises to a lowercase, leading-slash, no-trailing-slash path. */
 export function normalisePath(pathname: string): string {
     const withSlash = pathname.startsWith('/') ? pathname : `/${pathname}`;
-    const trimmed = withSlash.length > 1 ? withSlash.replace(/\/+$/, '') : withSlash;
-    return trimmed.toLowerCase();
+    let end = withSlash.length;
+    while (end > 1 && withSlash[end - 1] === '/') end--;
+    return withSlash.slice(0, end).toLowerCase();
 }
 
 // A single key for every miss, including arbitrary unknown URLs. Never cache
@@ -42,8 +43,9 @@ const loadRules = cached(
  * so a bad pattern cannot turn this into an unbounded scan.
  */
 export async function resolveRedirect(pathname: string): Promise<ResolvedRedirect | null> {
+    if (!boundedRedirectPath(pathname)) return null;
     const source = normalisePath(pathname);
-    if (!source || source === '/') return null;
+    if (!boundedRedirectPath(source) || !source || source === '/') return null;
 
     const rules = await loadRules();
     const exact = rules
@@ -51,7 +53,7 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
         : await findExactRedirect(source);
 
     if (exact) {
-        const destination = safeInternalPath(exact.destination);
+        const destination = boundedRedirectPath(exact.destination) ? safeInternalPath(exact.destination) : null;
         if (!destination) return null;
         return {
             destination,
@@ -64,20 +66,13 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
 
     for (const rule of regexRules) {
         if (rules && !rule.isRegex) continue;
-        try {
-            const pattern = new RegExp(rule.source, 'i');
-            if (!pattern.test(source)) continue;
-
-            const destination = safeInternalPath(source.replace(pattern, rule.destination));
-            if (!destination) continue;
-            return {
-                destination,
-                statusCode: rule.statusCode,
-                permanent: rule.statusCode === 301 || rule.statusCode === 308,
-            };
-        } catch {
-            logger.warn('redirect.invalid_regex', { source: rule.source });
-        }
+        const destination = resolveRedirectPattern(rule.source, source, rule.destination);
+        if (!destination) continue;
+        return {
+            destination,
+            statusCode: rule.statusCode,
+            permanent: rule.statusCode === 301 || rule.statusCode === 308,
+        };
     }
 
     return null;
@@ -88,7 +83,10 @@ export async function resolveRedirect(pathname: string): Promise<ResolvedRedirec
  * write cannot delay the redirect response.
  */
 export function recordRedirectHit(pathname: string): void {
-    void incrementRedirectHitBySource(normalisePath(pathname)).catch(() => {
+    if (!boundedRedirectPath(pathname)) return;
+    const source = normalisePath(pathname);
+    if (!boundedRedirectPath(source)) return;
+    void incrementRedirectHitBySource(source).catch(() => {
         /* metrics only */
     });
 }

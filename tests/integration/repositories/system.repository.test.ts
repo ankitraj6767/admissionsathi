@@ -12,6 +12,9 @@ import {
     findSavedItem,
     listSavedItemsForUser,
     markNotificationFailed,
+    markNotificationCancelled,
+    listNotificationsForUser,
+    countUnreadNotifications,
     markNotificationSent,
     markNotificationsRead,
 } from '@/db/repositories/system.repository';
@@ -255,14 +258,23 @@ describe('notification queue — claiming', () => {
         expect(await claimDueNotifications(10)).toEqual([]);
     });
 
+    it('atomically claims rows only once across concurrent workers', async () => {
+        for (let index = 0; index < 5; index++) await seedNotification();
+        const groups = await Promise.all([claimDueNotifications(5), claimDueNotifications(5)]);
+        const ids = groups.flat().map(row => String(row._id));
+        expect(ids).toHaveLength(5);
+        expect(new Set(ids).size).toBe(5);
+        expect(await Notification.countDocuments({ state: 'processing', attempts: 1 })).toBe(5);
+    });
+
     it('returns an empty list when nothing is due', async () => {
         expect(await claimDueNotifications(10)).toEqual([]);
     });
 });
 
 describe('notification queue — outcomes', () => {
-    it('marks a row sent with a timestamp', async () => {
-        const row = await seedNotification();
+    it('marks a claimed row sent with a timestamp', async () => {
+        const row = await seedNotification({ state: 'processing' });
 
         await markNotificationSent(row._id);
 
@@ -312,18 +324,42 @@ describe('notification queue — outcomes', () => {
     });
 });
 
+describe('public notification visibility', () => {
+    it('only exposes and counts sent, owner-scoped in-app notifications', async () => {
+        const sent = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent', audience: 'user' });
+        await seedNotification({ user: OWNER, channel: 'in_app', state: 'queued' });
+        await seedNotification({ user: OWNER, channel: 'in_app', state: 'cancelled' });
+        await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent', audience: 'staff' });
+        await seedNotification({ user: ATTACKER, channel: 'in_app', state: 'sent' });
+        expect((await listNotificationsForUser(OWNER)).map(row => String(row._id))).toEqual([String(sent._id)]);
+        expect(await countUnreadNotifications(OWNER)).toBe(1);
+        expect(await markNotificationsRead(OWNER)).toBe(1);
+    });
+
+    it('does not retry or mark sent a cancelled processing row', async () => {
+        const row = await seedNotification({ state: 'processing' });
+        await markNotificationCancelled(row._id, 'Optional preference disabled');
+        await markNotificationSent(row._id);
+        await markNotificationFailed(row._id, 'Transient', true);
+        const stored = await Notification.findById(row._id).lean();
+        expect(stored?.state).toBe('cancelled');
+        expect(stored?.lastError).toBe('Optional preference disabled');
+        expect(stored?.sentAt).toBeUndefined();
+    });
+});
+
 describe('markNotificationsRead', () => {
     it('marks every unread in-app row for the user and reports the count', async () => {
-        await seedNotification({ user: OWNER, channel: 'in_app' });
-        await seedNotification({ user: OWNER, channel: 'in_app' });
+        await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent' });
+        await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent' });
 
         expect(await markNotificationsRead(OWNER)).toBe(2);
         expect(await Notification.countDocuments({ readAt: { $exists: true } })).toBe(2);
     });
 
     it('never touches another user’s notifications', async () => {
-        const other = await seedNotification({ user: ATTACKER, channel: 'in_app' });
-        await seedNotification({ user: OWNER, channel: 'in_app' });
+        const other = await seedNotification({ user: ATTACKER, channel: 'in_app', state: 'sent' });
+        await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent' });
 
         await markNotificationsRead(OWNER);
 
@@ -331,8 +367,8 @@ describe('markNotificationsRead', () => {
     });
 
     it('restricts the update to the given ids', async () => {
-        const first = await seedNotification({ user: OWNER, channel: 'in_app' });
-        const second = await seedNotification({ user: OWNER, channel: 'in_app' });
+        const first = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent' });
+        const second = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent' });
 
         expect(await markNotificationsRead(OWNER, [String(first._id)])).toBe(1);
         expect((await Notification.findById(second._id).lean())?.readAt).toBeUndefined();

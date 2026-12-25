@@ -168,7 +168,7 @@ export async function listNotificationsForUser(
 ): Promise<NotificationDoc[]> {
     return findLean<NotificationDoc>(
         Notification,
-        { user: userId, channel: 'in_app' } as FilterQuery<NotificationDoc>,
+        { user: userId, audience: 'user', channel: 'in_app', state: 'sent' } as FilterQuery<NotificationDoc>,
         { sort: { createdAt: -1 }, limit },
     );
 }
@@ -176,7 +176,9 @@ export async function listNotificationsForUser(
 export async function countUnreadNotifications(userId: string): Promise<number> {
     return countDocs<NotificationDoc>(Notification, {
         user: userId,
+        audience: 'user',
         channel: 'in_app',
+        state: 'sent',
         readAt: { $exists: false },
     } as FilterQuery<NotificationDoc>);
 }
@@ -186,6 +188,9 @@ export async function markNotificationsRead(userId: string, ids?: string[]): Pro
     const result = await Notification.updateMany(
         {
             user: userId,
+            audience: 'user',
+            channel: 'in_app',
+            state: 'sent',
             readAt: { $exists: false },
             ...(ids && ids.length > 0 ? { _id: { $in: ids } } : {}),
         },
@@ -219,32 +224,26 @@ export async function claimDueNotifications(
     maxAttempts = 4,
 ): Promise<NotificationDoc[]> {
     await connectToDatabase();
-    const due = await Notification.find({
-        state: 'queued',
-        scheduledFor: { $lte: new Date() },
-        attempts: { $lt: maxAttempts },
-    })
-        .sort({ scheduledFor: 1 })
-        .limit(limit)
-        .lean<NotificationDoc[]>()
-        .exec();
-
-    if (due.length === 0) return [];
-
-    await Notification.updateMany(
-        { _id: { $in: due.map((d) => d._id) } },
-        { $set: { state: 'processing' }, $inc: { attempts: 1 } },
-    ).exec();
-
-    return due.map((row) => ({ ...row, attempts: (row.attempts ?? 0) + 1 }));
+    const due: NotificationDoc[] = [];
+    for (let index = 0; index < Math.max(0, Math.min(limit, 100)); index += 1) {
+        const row = await Notification.findOneAndUpdate(
+            { state: 'queued', scheduledFor: { $lte: new Date() }, attempts: { $lt: maxAttempts } },
+            { $set: { state: 'processing' }, $inc: { attempts: 1 } },
+            { sort: { scheduledFor: 1, _id: 1 }, new: true },
+        ).lean<NotificationDoc>().exec();
+        if (!row) break;
+        due.push(row);
+    }
+    return due;
 }
 
-export async function markNotificationSent(id: unknown): Promise<void> {
+export async function markNotificationSent(id: unknown, providerReceiptId?: string, displayCopy?: { title: string; body: string; actionUrl?: string }): Promise<void> {
     await connectToDatabase();
-    await Notification.updateOne(
-        { _id: id },
-        { $set: { state: 'sent', sentAt: new Date(), lastError: undefined } },
+    const result = await Notification.updateOne(
+        { _id: id, state: 'processing' },
+        { $set: { state: 'sent', sentAt: new Date(), ...(providerReceiptId ? { providerReceiptId: providerReceiptId.slice(0, 200) } : {}), ...(displayCopy ?? {}) }, $unset: { lastError: 1 } },
     ).exec();
+    if ((providerReceiptId || displayCopy) && result.matchedCount !== 1) throw new Error('Appointment delivery state was not recorded');
 }
 
 /**
@@ -259,7 +258,7 @@ export async function markNotificationFailed(
 ): Promise<void> {
     await connectToDatabase();
     await Notification.updateOne(
-        { _id: id },
+        { _id: id, state: 'processing' },
         {
             $set: {
                 state: retry ? 'queued' : 'failed',
@@ -267,6 +266,15 @@ export async function markNotificationFailed(
                 ...(retryAt ? { scheduledFor: retryAt } : {}),
             },
         },
+    ).exec();
+}
+
+/** Keep the suppressed row for operator history; it must not be retried. */
+export async function markNotificationCancelled(id: unknown, reason: string): Promise<void> {
+    await connectToDatabase();
+    await Notification.updateOne(
+        { _id: id, state: 'processing' },
+        { $set: { state: 'cancelled', lastError: reason.slice(0, 1000) } },
     ).exec();
 }
 
@@ -280,7 +288,7 @@ export async function markNotificationReadForUser(
 ): Promise<void> {
     await connectToDatabase();
     await Notification.updateOne(
-        { _id: notificationId, user: userId },
+        { _id: notificationId, user: userId, audience: 'user', channel: 'in_app', state: 'sent' },
         { $set: { readAt: new Date() } },
     ).exec();
 }

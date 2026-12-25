@@ -67,17 +67,26 @@ export async function updateUser(id: string, values: Record<string, unknown>): P
     await User.updateOne({ _id: id, isDeleted: { $ne: true } }, { $set: values }).exec();
 }
 
-/**
- * Just the delivery addresses for an account.
- * The notification worker needs somewhere to send a queued message and nothing
- * else about the user.
- */
+/** A changed contact value cannot inherit the old phone verification marker. */
+export async function updateUserPhone(id: string, phone: string): Promise<void> {
+    await connectToDatabase();
+    await User.updateOne(
+        { _id: id, isDeleted: { $ne: true }, phone: { $ne: phone } },
+        phone
+            ? { $set: { phone, phoneVerified: null } }
+            : { $unset: { phone: 1 }, $set: { phoneVerified: null } },
+    ).exec();
+}
+
+/** Only fields needed by the delivery policy; deleted/disabled accounts are unavailable. */
 export async function findUserContact(
     id: unknown,
-): Promise<Pick<UserDoc, 'email' | 'phone'> | null> {
-    return findOneLean<UserDoc>(User, { _id: id } as FilterQuery<UserDoc>, {
-        projection: { email: 1, phone: 1 },
-    });
+): Promise<Pick<UserDoc, 'email' | 'emailVerified' | 'phone' | 'phoneVerified' | 'notificationPreferences' | 'consent'> | null> {
+    return findOneLean<UserDoc>(
+        User,
+        { _id: id, isDeleted: { $ne: true }, status: 'active' } as FilterQuery<UserDoc>,
+        { projection: { email: 1, emailVerified: 1, phone: 1, phoneVerified: 1, notificationPreferences: 1, 'consent.marketingOptIn': 1 } },
+    );
 }
 
 /** Display names for a known set of ids, so admin lists avoid per-row populates. */

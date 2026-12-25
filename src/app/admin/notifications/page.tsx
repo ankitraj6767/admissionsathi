@@ -26,7 +26,7 @@ export default async function AdminNotificationsPage({
         <>
             <AdminPageHeader
                 title="Notification queue"
-                description="Every queued, sent and failed message. Delivery is processed by the cron worker with exponential backoff — nothing blocks a user request."
+                description="Queued, accepted, cancelled and failed notices. A queued reservation is not an email delivery confirmation."
                 icon="BellRing"
                 breadcrumbs={[{ label: 'Notifications' }]}
                 actions={
@@ -96,6 +96,12 @@ export default async function AdminNotificationsPage({
                                 </div>
                                 <p className="mt-1 text-[12.5px] font-bold text-ink">{notification.title}</p>
                                 <p className="text-[12px] text-ink-soft">{notification.body}</p>
+                                {notification.state === 'sent' ? (
+                                    <p className="mt-1 text-[11px] text-ink-soft">
+                                        {notification.channel === 'in_app' ? 'Published to account inbox' : notification.providerReceiptId ? 'Provider acceptance recorded (not recipient receipt)' : 'Sent state recorded; no provider acceptance reference on this record'}
+                                        {notification.sentAt ? ' · ' + formatRelativeTime(notification.sentAt) : ''}
+                                    </p>
+                                ) : null}
                                 {notification.lastError ? (
                                     <p className="mt-1 text-[11px] font-semibold text-red-alert">{notification.lastError}</p>
                                 ) : null}
@@ -118,9 +124,7 @@ export default async function AdminNotificationsPage({
             <SectionCard className="mt-4" title="Background worker" icon="Cog">
                 <p className="text-[12.5px] text-ink-soft">
                     The worker endpoint is <code className="font-mono text-[11.5px]">POST /api/cron/notifications</code>{' '}
-                    protected by the <code className="font-mono text-[11.5px]">CRON_SECRET</code> bearer token. On Vercel it
-                    is scheduled by <code className="font-mono text-[11.5px]">vercel.json</code>; locally you can trigger it
-                    manually with curl.
+                    protected by the <code className="font-mono text-[11.5px]">CRON_SECRET</code> bearer token. The configured Vercel cron is once daily (02:00 UTC / 07:30 IST). Confirmation and reminder processing may be delayed; a past or revised appointment notice is not sent. Eligible reminders become due 24 hours before the session. Ambiguous appointment provider attempts require manual review rather than automatic repeated email.
                 </p>
             </SectionCard>
         </>

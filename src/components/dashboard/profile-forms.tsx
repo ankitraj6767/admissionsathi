@@ -142,9 +142,12 @@ export function ProfileForms({
                     })}
                     className="space-y-3"
                 >
+                    <p className="text-sm text-ink-soft">
+                        Choose optional alerts and offers. External updates need a verified contact and an available delivery provider. Essential account security and replies to services you request are separate; these preferences do not cancel a counselling booking or enquiry.
+                    </p>
                     <fieldset>
                         <legend className="mb-1.5 text-[12px] font-bold uppercase tracking-wide text-ink-soft">
-                            Channels
+                            Optional alert channels
                         </legend>
                         <div className="flex flex-wrap gap-3">
                             {(['email', 'whatsapp', 'sms', 'in_app'] as const).map((channel) => (

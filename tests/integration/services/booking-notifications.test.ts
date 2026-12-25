@@ -80,7 +80,7 @@ describe('rescheduleBooking', () => {
 
         const updated = await CounsellingBooking.findById(booking._id).lean();
         expect(updated?.status).toBe('requested');
-        expect(updated?.meetingLink).toBe('');
+        expect(updated?.meetingLink).toBeUndefined();
         expect(updated?.rescheduledFrom).toBeInstanceOf(Date);
         expect(updated?.rescheduleCount).toBe(1);
 

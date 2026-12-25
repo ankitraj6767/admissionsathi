@@ -101,7 +101,9 @@ export function SearchBox({
     // Static directory rewrites can share a build output for several empty facet
     // combinations. Read the actual public URL at submit time rather than the
     // representative build-time query embedded in the page.
-    const directoryQuery = useCallback(() => searchPath && typeof window !== 'undefined' && window.location.pathname === searchPath
+    // Full-site search accepts only its sanitized q/type from the page, unlike
+    // static directory rewrites that need to preserve the actual facet URL.
+    const directoryQuery = useCallback(() => searchPath && searchPath !== '/search' && typeof window !== 'undefined' && window.location.pathname === searchPath
         ? new URLSearchParams(window.location.search) : directoryParams ?? {}, [searchPath, directoryParams]);
     const cleanTerm = term.trim();
     // A previous fetch can resolve while a new keyword is being debounced.

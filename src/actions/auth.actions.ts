@@ -42,6 +42,7 @@ export async function signUpAction(input: unknown): Promise<ActionResult<{ email
             passwordHash,
             roles: ['student'],
             status: 'active',
+            notificationPreferences: { marketing: data.marketingOptIn },
             consent: {
                 termsAcceptedAt: new Date(),
                 marketingOptIn: data.marketingOptIn,

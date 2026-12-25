@@ -27,16 +27,20 @@ describe('source-only college courses page integration', () => {
         expect(screen.getByRole('heading', { name: 'Official programme references' })).toBeTruthy();
         expect(screen.getByText('No published programmes yet')).toBeTruthy();
         expect(screen.getByRole('heading', { name: source.programmes[0]!.programmeName })).toBeTruthy();
+        expect(screen.getByRole('heading', { name: 'Official curriculum & syllabus references' })).toBeTruthy();
+        expect(screen.getByRole('link', { name: /Open official curriculum table for B.Tech. in Computer Science and Engineering/ }).getAttribute('href')).toBe('https://www.cse.iitm.ac.in/btech.php');
     });
     it('hides an otherwise legitimate fallback when stored inactive/archived relation is present', async () => {
         mocks.exists.mockResolvedValue(true);
         render(await CollegeCoursesPage({ params: Promise.resolve({ slug: 'exact-college' }) }));
         expect(mocks.exists).toHaveBeenCalled();
         expect(screen.queryByRole('heading', { name: 'Official programme references' })).toBeNull();
+        expect(screen.queryByRole('heading', { name: 'Official curriculum & syllabus references' })).toBeNull();
     });
     it('does not equate read uncertainty with confirmed absence', async () => {
         mocks.exists.mockResolvedValue(null);
         render(await CollegeCoursesPage({ params: Promise.resolve({ slug: 'exact-college' }) }));
         expect(screen.queryByRole('heading', { name: 'Official programme references' })).toBeNull();
+        expect(screen.queryByRole('heading', { name: 'Official curriculum & syllabus references' })).toBeNull();
     });
 });

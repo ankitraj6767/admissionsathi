@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "reviewed institution notices for 2027-cycle programmes; not live admissions status or personal eligibility",
+  "rows": [
+    {
+      "id": "nlud-ba-llb-counselling",
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmes": [
+        "B.A.LL.B.(Hons.)"
+      ],
+      "field": "Law",
+      "cycle": "2027–28",
+      "kind": "Counselling schedule",
+      "sourceUrl": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.%28Hons_2027%29.pdf#page=2",
+      "sourceAccess": "issuer-source",
+      "summary": "NLU Delhi issued the B.A.LL.B. AILET 2027 counselling schedule. Invited candidates must register and complete the required payment by the notified deadline. Check the personal AILET login for the invite and the notice for documents.",
+      "limitation": "This is counselling for invited candidates, not fresh exam registration or a guaranteed seat. A later round table has a conflicting date; only the unambiguous first-round information is listed here.",
+      "milestones": [
+        {
+          "label": "Invited candidate counselling registration and payment deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2026-12-28",
+            "time": "11:00",
+            "timeZone": "not-stated"
+          }
+        },
+        {
+          "label": "First provisional selection list scheduled",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2027-01-08",
+            "time": "18:00",
+            "timeZone": "not-stated"
+          }
+        },
+        {
+          "label": "First-list provisional confirmation payment deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2027-01-15",
+            "time": "11:00",
+            "timeZone": "not-stated"
+          }
+        }
+      ],
+      "relatedUrls": [
+        "https://nationallawuniversitydelhi.in/notification/Counselling_Invitees_AILET_2027.pdf#page=1"
+      ]
+    },
+    {
+      "id": "nlud-llm-counselling",
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmes": [
+        "LL.M. (One Year)"
+      ],
+      "field": "Law",
+      "cycle": "2027–28",
+      "kind": "Counselling schedule",
+      "sourceUrl": "https://nationallawuniversitydelhi.in/notification/Counelling_Notification_LL.M._Programme_2027.pdf#page=2",
+      "sourceAccess": "issuer-source",
+      "summary": "NLU Delhi published an LL.M. (non-residential) AILET 2027 counselling schedule for invited candidates, with separate online registration and first provisional selection steps.",
+      "limitation": "The first-list confirmation fee row contains inconsistent dates, so the payment deadline after allotment is omitted. Check the university’s updated notice or personal login. Registration does not guarantee admission.",
+      "milestones": [
+        {
+          "label": "Invited candidate counselling registration and payment deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2026-12-28",
+            "time": "11:00",
+            "timeZone": "not-stated"
+          }
+        },
+        {
+          "label": "First provisional selection list scheduled",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2027-01-08",
+            "time": "18:00",
+            "timeZone": "not-stated"
+          }
+        }
+      ],
+      "relatedUrls": [
+        "https://nationallawuniversitydelhi.in/notification/Counselling_Invitees_AILET_2027.pdf#page=1"
+      ]
+    },
+    {
+      "id": "nlsiu-llm-first-allotment",
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmes": [
+        "LL.M. (Master of Laws)"
+      ],
+      "field": "Law",
+      "cycle": "2027–28",
+      "kind": "Counselling schedule",
+      "sourceUrl": "https://www.nls.ac.in/wp-content/uploads/2020/09/CLAT-2027-Admission-Notification-LLM-First-Round-1.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "The first-allotment LL.M. notice sets out NLSIU admission form, document upload and verification for candidates selected through CLAT 2027. The admission link is to be emailed after first allotment.",
+      "limitation": "Applicable only after selection for NLSIU LL.M. in the first allotment. Do not transfer these dates to UG CLAT or later allotments. Admission remains provisional and any revised issuer notice takes precedence.",
+      "milestones": [
+        {
+          "label": "First-allotment document verification process",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-07",
+            "endDate": "2027-01-15"
+          }
+        },
+        {
+          "label": "Selected candidate document upload deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2027-01-08",
+            "time": "14:00",
+            "timeZone": "not-stated"
+          }
+        },
+        {
+          "label": "Consortium confirmation payment deadline per notice",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-time",
+            "date": "2027-01-15",
+            "time": "13:00",
+            "timeZone": "not-stated"
+          }
+        }
+      ],
+      "relatedUrls": [],
+      "noticeDate": "2026-12-23"
+    },
+    {
+      "id": "nlsiu-ba-llb-documents",
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "programmes": [
+        "B.A., LL.B. (Hons.)"
+      ],
+      "field": "Law",
+      "cycle": "2027–28",
+      "kind": "Document preparation",
+      "sourceUrl": "https://www.nls.ac.in/wp-content/uploads/2020/09/NLSIU-BA-LLB-Hons-Admission-Document-FAQs-2027-28.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "NLSIU issued a document FAQ for its first-round B.A., LL.B. (Hons.) CLAT 2027 applicants. It covers school marksheets, exam admit card, photo identity and applicable category evidence.",
+      "limitation": "The FAQ refers counselling timing to the CLAT Consortium. The university programme page says the UG admission notification will follow. No counselling date or open status is established by this FAQ; prepare documents only.",
+      "milestones": [],
+      "relatedUrls": [
+        "https://www.nls.ac.in/programme/ba-llb-hons/"
+      ]
+    },
+    {
+      "id": "iima-pgpx-round-2",
+      "sourceId": "IR-M-S-8890",
+      "institutionName": "Indian Institute of Management Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "programmes": [
+        "One Year MBA (MBA-PGPX)"
+      ],
+      "field": "Management",
+      "cycle": "2027–28",
+      "kind": "Published selection timetable",
+      "sourceUrl": "https://www.iima.ac.in/academics/MBA-PGPX/about-program",
+      "sourceAccess": "issuer-source",
+      "summary": "The MBA-PGPX admissions FAQ lists two application rounds for the 2027–28 batch. Round 2 interviews in Mumbai and Bengaluru are scheduled in January, with the offer/waitlist date later that month.",
+      "limitation": "These are PGPX-specific dates, not the two-year PGP or a new application window. Interview invitations are sent individually to shortlisted candidates; the source permits date changes.",
+      "milestones": [
+        {
+          "label": "Published Round 2 application close date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-23"
+          }
+        },
+        {
+          "label": "Round 2 Mumbai/Bengaluru interview schedule",
+          "certainty": "subject-to-change",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-08",
+            "endDate": "2027-01-10"
+          }
+        },
+        {
+          "label": "Round 2 offer and waitlist schedule",
+          "certainty": "subject-to-change",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-22"
+          }
+        }
+      ],
+      "relatedUrls": [
+        "https://www.iima.ac.in/academics/MBA-PGPX/admission"
+      ]
+    },
+    {
+      "id": "iimk-pgp-finance",
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "programmes": [
+        "Post Graduate Programme in Finance (PGP-Finance)"
+      ],
+      "field": "Management",
+      "cycle": "2027–29",
+      "kind": "Selection policy",
+      "sourceUrl": "https://www.iimk.ac.in/uploads/programsmenu/PGP-Finance%20Admissions%20Policy_2027-2029%20Batch_20261208041642.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "The 2027–29 PGP-Finance policy identifies CAT 2026, GRE and GMAT routes; it specifies qualifying score dates and separate Stage 1 registration. The GRE/GMAT registration link is expected by the second week of January.",
+      "limitation": "The policy does not confirm the link is live or that any candidate will be interviewed. GRE/GMAT home tests are not accepted under this policy; consult complete route-specific requirements.",
+      "milestones": [
+        {
+          "label": "Policy’s qualifying test-score date range",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-01-01",
+            "endDate": "2026-12-31"
+          }
+        },
+        {
+          "label": "GRE/GMAT registration link expected",
+          "certainty": "approximate",
+          "timing": {
+            "precision": "approximate",
+            "label": "By the second week of January 2027"
+          }
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
+      "id": "iimk-pgp",
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "programmes": [
+        "Post Graduate Programme in Management (PGP)"
+      ],
+      "field": "Management",
+      "cycle": "2027–29",
+      "kind": "Selection policy",
+      "sourceUrl": "https://iimk.ac.in/uploads/programsmenu/PGP%20Admissions%20Policy%2027-29%20%281%29_20261208042925.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "IIM Kozhikode issued its PGP 2027–29 CAT 2026 policy. Candidates who satisfy the notified conditions and complete Stage 1 are considered for shortlisting; registration itself is not an interview invitation.",
+      "limitation": "The interview shortlist and offers have approximate week-level timings only. This notice does not establish that online registration is currently available.",
+      "milestones": [
+        {
+          "label": "Stage 2 interview shortlist expected",
+          "certainty": "approximate",
+          "timing": {
+            "precision": "approximate",
+            "label": "Around the second week of January 2027"
+          }
+        },
+        {
+          "label": "Admissions offers expected after interviews",
+          "certainty": "approximate",
+          "timing": {
+            "precision": "approximate",
+            "label": "Around the first week of May 2027"
+          }
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
+      "id": "iiml-mba-policy",
+      "sourceId": "IR-M-S-8959",
+      "institutionName": "Indian Institute of Management Lucknow",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "programmes": [
+        "Master of Business Administration (MBA)",
+        "Master of Business Administration - Agribusiness Management (MBA-ABM)"
+      ],
+      "field": "Management",
+      "cycle": "2027–29",
+      "kind": "Selection policy",
+      "sourceUrl": "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "The IIM Lucknow MBA and MBA-ABM CAT 2026 admission policy describes the selection and shortlisting process. Shortlisted candidates must submit the online written-test/interview form within the separately stipulated time.",
+      "limitation": "The policy includes an MBA-SM route too, but this listing only covers the reviewed MBA/MBA-ABM programmes. No exact form deadline is given in the reviewed policy; check separate university notifications.",
+      "milestones": [],
+      "relatedUrls": []
+    },
+    {
+      "id": "iimi-pgp-policy",
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "programmes": [
+        "Post Graduate Programme in Management (PGP)"
+      ],
+      "field": "Management",
+      "cycle": "2027–29",
+      "kind": "Selection policy",
+      "sourceUrl": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "IIM Indore published its separate PGP procedure for CAT 2026 applicants. Selected degree-result-awaiting candidates may join provisionally subject to specified certification.",
+      "limitation": "The dates concern provisional degree documentation for selected candidates, not entrance application deadlines. Minimum criteria do not guarantee interview shortlisting.",
+      "milestones": [
+        {
+          "label": "Latest issue date of required provisional completion certificate",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "label": "Final qualifying marksheet/certificate submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-12-31"
+          }
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
+      "id": "iimi-hrm-policy",
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "programmes": [
+        "Post Graduate Programme in Human Resource Management (PGP-HRM)"
+      ],
+      "field": "Management",
+      "cycle": "2027–29",
+      "kind": "Selection policy",
+      "sourceUrl": "https://iimidr.ac.in/wp-content/uploads/2026/12/Admissions-Procedure-PGP-HRM-2027-29-Batch.pdf#page=1",
+      "sourceAccess": "issuer-source",
+      "summary": "IIM Indore published its separate PGP-HRM procedure for CAT 2026 applicants. Selected degree-result-awaiting candidates may join provisionally subject to specified certification.",
+      "limitation": "The dates concern provisional degree documentation for selected candidates, not entrance application deadlines. Minimum criteria do not guarantee interview shortlisting.",
+      "milestones": [
+        {
+          "label": "Latest issue date of required provisional completion certificate",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-30"
+          }
+        },
+        {
+          "label": "Final qualifying marksheet/certificate submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-12-31"
+          }
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
+      "id": "bits-bpharm-first-degree",
+      "sourceId": "IR-P-U-0391",
+      "institutionName": "Birla Institute of Technology  & Science -Pilani",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "programmes": [
+        "B.Pharm. (Pharmacy)"
+      ],
+      "field": "Pharmacy",
+      "cycle": "2027",
+      "kind": "Tentative timing notice",
+      "sourceUrl": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+      "sourceAccess": "issuer-indexed",
+      "summary": "The official first-degree portal indicates that BITSAT 2027 application availability is tentatively expected by 28 December 2026. The notice covers first degrees including B.Pharm.",
+      "limitation": "The date is only tentative; it is not a confirmed opening, last date or campus-specific seat offer. The issuer-indexed page was reviewed but direct automated reopening was unavailable. Do not use 2026 timetable or eligibility text as 2027 information.",
+      "milestones": [
+        {
+          "label": "Tentative application form availability by",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-28"
+          }
+        }
+      ],
+      "relatedUrls": []
+    },
+    {
+      "id": "iith-bdes-calendar",
+      "sourceId": "IR-E-U-0013",
+      "institutionName": "Indian Institute of Technology Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmes": [
+        "Bachelor of Design (B Des)"
+      ],
+      "field": "Design",
+      "cycle": "2027",
+      "kind": "Calendar pending",
+      "sourceUrl": "https://design.iith.ac.in/admissions/admission-calendar/",
+      "sourceAccess": "issuer-source",
+      "summary": "The Department of Design’s 2027 calendar, modified on 18 December 2026, says the schedule is to be announced. Its BDes admissions page directs applicants to UCEED.",
+      "limitation": "No date for institute application or seat allocation is published in the reviewed calendar. The BDes admission route is separate from the other design degrees and from exam registration.",
+      "milestones": [],
+      "relatedUrls": [
+        "https://design.iith.ac.in/admissions/bdes/"
+      ]
+    }
+  ]
+}

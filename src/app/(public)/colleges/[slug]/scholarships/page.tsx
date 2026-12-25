@@ -1,3 +1,5 @@
+import { InstitutionScholarshipSources } from '@/components/colleges/institution-scholarship-sources';
+import { getInstitutionScholarshipSources } from '@/lib/institution-scholarship-sources';
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
@@ -16,6 +18,7 @@ export default async function CollegeScholarshipsPage({
     const detail = await getCollegeDetail(slug);
     if (!detail || 'redirectTo' in detail) notFound();
     const { college } = detail;
+    const institutionSources = getInstitutionScholarshipSources(college);
 
     const scholarships = await listScholarshipsForCollege(
         college.state ? String(college.state) : undefined,
@@ -27,10 +30,12 @@ export default async function CollegeScholarshipsPage({
                 <RichText html={college.scholarshipsHtml} />
             </SectionCard>
 
+            <InstitutionScholarshipSources rows={institutionSources} />
+
             <SectionCard
-                title="Scholarships you can apply for"
+                title="Scholarships to explore"
                 icon="Wallet"
-                description="Government, private and institute schemes tracked on Admission Sathi"
+                description="Regional and national catalogue listings are starting points only, not institution-specific matches or confirmed eligibility. Verify the scheme’s current issuer requirements."
                 actions={
                     <Link href="/scholarships" className="link-more">
                         All scholarships →
@@ -38,7 +43,7 @@ export default async function CollegeScholarshipsPage({
                 }
             >
                 {scholarships.length === 0 ? (
-                    <EmptyState icon="Award" title="No scholarships listed yet" />
+                    <EmptyState icon="Award" title="No catalogue scholarship listings available" />
                 ) : (
                     <ul className="grid gap-2 sm:grid-cols-2">
                         {scholarships.map((item) => {

@@ -1,6 +1,7 @@
 import { Types } from 'mongoose';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
+import { College } from '@/db/models/college.model';
 import { Article, Resource, Review } from '@/db/models/content.model';
 import {
     aggregateApprovedReviews,
@@ -20,6 +21,21 @@ import {
 } from '@/db/repositories/content.repository';
 
 const COLLEGE_ID = new Types.ObjectId();
+
+async function seedCollege(name: string, slug: string, id = new Types.ObjectId()) {
+    return College.create({
+        _id: id, name, slug,
+        state: new Types.ObjectId(), stateName: 'Maharashtra',
+        city: new Types.ObjectId(), cityName: 'Mumbai',
+        ownership: 'Government', status: 'published',
+    });
+}
+
+// Public reviews resolve their current published college identity. Seed it
+// before each test (including concurrent review creation in the paging test).
+beforeEach(async () => {
+    await seedCollege('IIT Bombay', 'iit-bombay', COLLEGE_ID);
+});
 
 const RATINGS = {
     overall: 4,
@@ -91,13 +107,16 @@ describe('listApprovedReviews', () => {
         expect((await listApprovedReviews()).total).toBe(1);
     });
 
-    it('filters by college slug', async () => {
-        await seedReview();
-        await seedReview({ collegeSlug: 'nit-trichy', collegeName: 'NIT Trichy' });
+    it('filters by the canonical college slug rather than stale review labels', async () => {
+        const trichy = await seedCollege('NIT Trichy', 'nit-trichy');
+        await seedReview({ collegeSlug: 'nit-trichy' }); // Wrong denormalised slug on a different college.
+        await seedReview({ college: trichy._id, collegeSlug: 'legacy-trichy', collegeName: 'Legacy name' });
 
         const result = await listApprovedReviews({ collegeSlug: 'nit-trichy' });
 
-        expect(result.items.map((review) => review.collegeSlug)).toEqual(['nit-trichy']);
+        expect(result.total).toBe(1);
+        expect(result.items.map((review) => [review.collegeSlug, review.collegeName])).toEqual([['nit-trichy', 'NIT Trichy']]);
+        expect((await listApprovedReviews({ collegeSlug: 'legacy-trichy' })).total).toBe(0);
     });
 
     it('filters by minimum overall rating', async () => {
@@ -121,16 +140,17 @@ describe('listApprovedReviews', () => {
         ]);
     });
 
-    it('sorts by helpful votes when asked', async () => {
-        await seedReview({ title: 'Barely helpful review', helpfulCount: 1 });
-        await seedReview({ title: 'Very helpful review', helpfulCount: 42 });
+    it('legacy helpful sorting falls back to recent reviews without exposing unverifiable votes', async () => {
+        const newer = await seedReview({ title: 'Newer review', helpfulCount: 1 });
+        const older = await seedReview({ title: 'Older review', helpfulCount: 42 });
+        await Review.collection.updateOne({ _id: newer._id }, { $set: { createdAt: new Date('2026-02-01T00:00:00Z') } });
+        await Review.collection.updateOne({ _id: older._id }, { $set: { createdAt: new Date('2026-01-01T00:00:00Z') } });
 
         const result = await listApprovedReviews({ sort: 'helpful' });
 
-        expect(result.items.map((review) => review.title)).toEqual([
-            'Very helpful review',
-            'Barely helpful review',
-        ]);
+        expect(result.items.map((review) => review.title)).toEqual(['Newer review', 'Older review']);
+        expect(result.items.every(review => !('helpfulCount' in review))).toBe(true);
+        expect((await Review.findById(older._id).lean())?.helpfulCount).toBe(42);
     });
 
     it('pages ten reviews at a time by default', async () => {
@@ -200,8 +220,11 @@ describe('listReviewedColleges', () => {
     it('lists only colleges that have approved reviews, most reviewed first', async () => {
         await seedReview();
         await seedReview();
-        await seedReview({ collegeSlug: 'nit-trichy', collegeName: 'NIT Trichy' });
+        const trichy = await seedCollege('NIT Trichy', 'nit-trichy');
+        const vellore = await seedCollege('VIT Vellore', 'vit-vellore');
+        await seedReview({ college: trichy._id, collegeSlug: 'legacy-trichy', collegeName: 'Legacy name' });
         await seedReview({
+            college: vellore._id,
             collegeSlug: 'vit-vellore',
             collegeName: 'VIT Vellore',
             moderationStatus: 'pending',
@@ -216,8 +239,10 @@ describe('listReviewedColleges', () => {
     });
 
     it('breaks a count tie alphabetically by name', async () => {
-        await seedReview({ collegeSlug: 'zeta-college', collegeName: 'Zeta College' });
-        await seedReview({ collegeSlug: 'alpha-college', collegeName: 'Alpha College' });
+        const zeta = await seedCollege('Zeta College', 'zeta-college');
+        const alpha = await seedCollege('Alpha College', 'alpha-college');
+        await seedReview({ college: zeta._id });
+        await seedReview({ college: alpha._id });
 
         const rows = await listReviewedColleges();
 
@@ -226,9 +251,10 @@ describe('listReviewedColleges', () => {
 
     it('respects the requested limit', async () => {
         await Promise.all(
-            Array.from({ length: 4 }, (_, index) =>
-                seedReview({ collegeSlug: `college-${index}`, collegeName: `College ${index}` }),
-            ),
+            Array.from({ length: 4 }, async (_, index) => {
+                const college = await seedCollege(`College ${index}`, `college-${index}`);
+                return seedReview({ college: college._id });
+            }),
         );
 
         expect(await listReviewedColleges(2)).toHaveLength(2);
@@ -334,7 +360,7 @@ it('limits the college preview to three approved reviews while the rating counts
     expect(previews).toHaveLength(3);
     for (const preview of previews) {
         expect(preview.title).toMatch(/^Published/);
-        expect(preview.ratings).toEqual({ overall: 4 });
+        expect(preview.ratings).toEqual(RATINGS);
         expect(preview).not.toHaveProperty('email');
         expect(preview).not.toHaveProperty('ipHash');
     }

@@ -126,7 +126,7 @@ export function SiteFooterView({
                         <div className="min-w-0">
                             <p className="text-lg font-extrabold text-white">Stay on top of admission updates</p>
                             <p className="mt-1 text-sm leading-relaxed text-white/80">
-                                Get updates on exams, counselling, scholarships and application deadlines in your inbox.
+                                Browse current source-linked dates and choose whether to receive optional account alerts.
                             </p>
                         </div>
                         <NewsletterForm />

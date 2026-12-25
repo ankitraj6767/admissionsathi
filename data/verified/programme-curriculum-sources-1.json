@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "issuer curriculum references only; no syllabus reproduction or validity claim",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://jeeadv.iitm.ac.in/face/assets/pdf/ProgramOffered.pdf#page=1",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.cse.iitm.ac.in/btech.php",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Departmental semester-by-semester curriculum; the page does not specify an applicable batch."
+    },
+    {
+      "sourceId": "IR-E-U-0456",
+      "programmeName": "B.Tech. in Mechanical Engineering",
+      "programmeSourceUrl": "https://mech.iitm.ac.in/b.tech_curriculum.php",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://mech.iitm.ac.in/b.tech_curriculum.php",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Department publishes its 2026 batch curriculum, including semester tables.",
+      "cycleLabel": "2026 entering batch"
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "programmeName": "B.Tech. in Computer Science and Engineering",
+      "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://curriculum.iitd.ac.in/view_program.php?program_code=CS1",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Institute curriculum portal for programme code CS1; the individual page does not label an academic year."
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "programmeName": "B.Tech. in Electrical Engineering",
+      "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://curriculum.iitd.ac.in/view_program.php?program_code=EE1",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Institute curriculum portal for programme code EE1; the individual page does not label an academic year."
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "programmeName": "B.Tech. in Mechanical Engineering",
+      "programmeSourceUrl": "https://academics.iitd.ac.in/b-tech/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://curriculum.iitd.ac.in/view_program.php?program_code=ME1",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Institute curriculum portal for programme code ME1; the individual page does not label an academic year."
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "programmeName": "B.Tech. in Electrical Engineering",
+      "programmeSourceUrl": "https://acad.iitb.ac.in/admissions/bachelors",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.ee.iitb.ac.in/programs/btech/curriculum/2023/",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Historical departmental curriculum for the 2023 batch, not a claim for 2027 applicants.",
+      "cycleLabel": "2023 entering batch"
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "programmeName": "Post Graduate Programme in Management (PGP)",
+      "programmeSourceUrl": "https://www.iimk.ac.in/academic-programmes/pgp",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://iimk.ac.in/academic-programmes/pgp/courses",
+      "sourceKind": "Course listing",
+      "reviewNote": "Institute PGP course listing; the institute cautions that course content may change."
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "programmeName": "Post Graduate Programme in Finance (PGP-Finance)",
+      "programmeSourceUrl": "https://iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Finance-",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Finance-/course-structure-pgpf",
+      "sourceKind": "Course listing",
+      "reviewNote": "Historical course listing explicitly scoped to 2023 admissions; verify the applicable new batch.",
+      "cycleLabel": "2023 admissions"
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "programmeName": "B.A., LL.B. (Hons.)",
+      "programmeSourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.nls.ac.in/wp-content/uploads/2020/09/BA-LLB-Hons-Proposed-Course-Curriculum_Batch-of-2025-2030.pdf#page=1",
+      "sourceKind": "Proposed curriculum (PDF)",
+      "reviewNote": "Official PDF labels this a proposed curriculum, not a final schedule.",
+      "cycleLabel": "2025–2030 batch"
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "programmeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://www.nls.ac.in/programme/llm/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.nls.ac.in/programme/llm/",
+      "sourceKind": "Programme structure",
+      "reviewNote": "Programme page describes curriculum concentrations; elective offerings vary by term."
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "programmeName": "B.A.LL.B.(Hons.)",
+      "programmeSourceUrl": "https://nludelhi.ac.in/academics/b-a-ll-b-hons/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://nludelhi.ac.in/wp-content/uploads/2026/10/Notification-reg-Grade-Point-09092024.pdf#page=3",
+      "sourceKind": "Curriculum notification (PDF)",
+      "reviewNote": "Annexure B of the notification sets out the revised curriculum. The earlier programme page references the 2023 batch, so use the later dated notification.",
+      "cycleLabel": "2024–25 entering batch onwards"
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "programmeName": "B. Tech in Artificial Intelligence",
+      "programmeSourceUrl": "https://ai.iith.ac.in/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://ai.iith.ac.in/btech-curriculum/",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Department page includes a 2025-onward version and separate older-batch tables; select your applicable version.",
+      "cycleLabel": "2025 onwards (also older batches)"
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "programmeName": "B.Tech in Chemical Engineering",
+      "programmeSourceUrl": "https://che.iith.ac.in/academics/curriculum",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://che.iith.ac.in/academics/curriculum",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "Department provides a 2025-onwards chemical engineering curriculum and a revision selector.",
+      "cycleLabel": "2025 entering batch onwards"
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "programmeName": "Bachelor of Design (B Des)",
+      "programmeSourceUrl": "https://design.iith.ac.in/academics/bdes/",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://design.iith.ac.in/academics/bdes/curriculum-23/",
+      "sourceKind": "Curriculum overview",
+      "reviewNote": "Department describes the curriculum as an overview; individual semester offerings can vary.",
+      "cycleLabel": "2023–24 entering batch onwards"
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "programmeName": "Bachelor of Dental Surgery (BDS)",
+      "programmeSourceUrl": "https://maids.delhi.gov.in/maids/bds-course",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://maids.delhi.gov.in/maids/bds-course",
+      "sourceKind": "Programme examination outline",
+      "reviewNote": "Official institute page outlines examinations and internship. It does not specify an applicable academic year or include full syllabi."
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "programmeName": "Bachelors in Pharmacy",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.uips.puchd.ac.in/show-noticeboard.php?nbid=13",
+      "sourceKind": "Syllabus index",
+      "reviewNote": "Institute index lists separate semester 1–2 NEP and semester 3–8 syllabus documents for 2026–27; select the correct curriculum and regulations.",
+      "cycleLabel": "2026–27 academic session"
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "programmeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://spav.ac.in/courseoffered.php",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://spav.ac.in/arch-syllabus.php",
+      "sourceKind": "Syllabus index",
+      "reviewNote": "Department index lists amended B.Arch curriculum from 2024–25 and prior-curriculum documents separately.",
+      "cycleLabel": "2024–25 academic year onwards"
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "programmeName": "Bachelor of Planning",
+      "programmeSourceUrl": "https://spav.ac.in/bplanning.php",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://spav.ac.in/Course_Structure.php",
+      "sourceKind": "Syllabus index",
+      "reviewNote": "The B.Plan listing is under 2019–20 onwards, while the 2024–25 listings on the same page concern other degrees.",
+      "cycleLabel": "2019–20 academic year onwards"
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "programmeName": "B.Sc. (Hons.) Forestry",
+      "programmeSourceUrl": "https://cohvka.kau.in/academic-programme/86",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.kau.in/sites/default/files/documents/3_bsc_hons_forestry_syllabus_2024.pdf#page=6",
+      "sourceKind": "Syllabus (PDF)",
+      "reviewNote": "College of Forestry PDF cover names the 2024 edition; the edition alone does not establish admission-cohort applicability.",
+      "cycleLabel": "2024 syllabus edition"
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "programmeName": "B.Tech. (Food Technology and Management)",
+      "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+      "programmeRetrievedOn": "2026-12-25",
+      "sourceUrl": "https://www.niftem.ac.in/academics/programmes/btech",
+      "sourceKind": "Curriculum table",
+      "reviewNote": "NIFTEM Kundli B.Tech Food Technology and Management curriculum tab; no specific curriculum year stated. The separate fee-year caption is not a syllabus date."
+    }
+  ]
+}

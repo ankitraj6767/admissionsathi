@@ -17,6 +17,10 @@ const publicChecks = [
     ['/scholarship-finder', 'Scholarship'],
     ['/counselling-authorities', 'Counselling'],
     ['/institution-verification', 'Verification'],
+    ['/neet-historical-ranks', 'MCC'],
+    ['/maharashtra-cap-cutoffs', 'Maharashtra'],
+    ['/wbjee-historical-ranks', 'WBJEE'],
+    ['/institution-admission-notices', 'Institution'],
 ];
 const protectedChecks = ['/dashboard', '/admin'];
 

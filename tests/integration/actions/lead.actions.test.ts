@@ -153,36 +153,9 @@ describe('submitLeadAction', () => {
 });
 
 describe('subscribeNewsletterAction', () => {
-    it('creates a newsletter lead for a new email', async () => {
+    it('rejects legacy guest signup calls without creating newsletter CRM records', async () => {
         const result = await subscribeNewsletterAction({ email: 'reader1@example.com' });
-
-        expect(result.ok).toBe(true);
-        const lead = await Lead.findOne({}).lean();
-        expect(lead?.source).toBe('newsletter');
-        expect(lead?.email).toBe('reader1@example.com');
-        expect(lead?.priority).toBe('low');
-    });
-
-    it('is idempotent per email', async () => {
-        await subscribeNewsletterAction({ email: 'reader2@example.com' });
-        const second = await subscribeNewsletterAction({ email: 'reader2@example.com' });
-
-        expect(second.ok).toBe(true);
-        expect(second.ok && second.message).toBe('You are already subscribed.');
-        expect(await Lead.countDocuments({})).toBe(1);
-    });
-
-    it('treats a differently cased email as the same subscriber', async () => {
-        await subscribeNewsletterAction({ email: 'reader3@example.com' });
-        await subscribeNewsletterAction({ email: 'Reader3@Example.com' });
-
-        expect(await Lead.countDocuments({})).toBe(1);
-    });
-
-    it('rejects an invalid email and writes nothing', async () => {
-        const result = await subscribeNewsletterAction({ email: 'not-an-email' });
-
-        expect(result.ok === false && result.code).toBe('VALIDATION');
-        expect(await Lead.countDocuments({})).toBe(0);
+        expect(result.ok).toBe(false);
+        expect(await Lead.countDocuments({ source: 'newsletter' })).toBe(0);
     });
 });

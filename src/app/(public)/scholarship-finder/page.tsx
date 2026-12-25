@@ -4,6 +4,7 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import { loadScholarshipFinderData } from '@/lib/scholarship-finder-data';
 import { ScholarshipFinderBoard } from '@/components/scholarship-finder/scholarship-finder-board';
+import { RegionalScholarshipReferences } from '@/components/scholarship-finder/regional-scholarship-references';
 import { formatAdmissionDate } from '@/lib/admission-calendar';
 
 export const dynamic = 'force-dynamic';
@@ -37,6 +38,7 @@ export default function ScholarshipFinderPage() {
                 <p className="mt-1 text-sm leading-relaxed text-ink-soft">Source manifest reviewed {data.reviewedOn ? <time dateTime={data.reviewedOn}>{formatAdmissionDate(data.reviewedOn)}</time> : 'date unavailable'}. These are selected AY 2026–27 schemes, not every scholarship in India. Published dates may change; read the latest official notices and confirm fresh versus renewal windows. A date-status badge does not confirm portal availability or personal eligibility.</p>
             </aside>
             <ScholarshipFinderBoard data={data} initialNow={initialNow} />
+            <RegionalScholarshipReferences />
             <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
                 <h2 className="text-lg font-extrabold text-navy-900">Before you apply</h2>
                 <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">

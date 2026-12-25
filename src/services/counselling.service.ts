@@ -212,10 +212,10 @@ export async function rescheduleBooking(
         ...(reason
             ? { internalNotes: `${booking.internalNotes ?? ''}\nReschedule requested: ${reason}`.trim() }
             : {}),
-    }, booking.status);
+    }, booking.status, booking.reservationRevision);
     if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
 
-    await cancelQueuedBookingAppointmentNotices(String(booking._id));
+    await cancelQueuedBookingAppointmentNotices(String(booking._id), booking.reservationRevision).catch(() => undefined);
 
     const whenLabel = scheduledAt.toLocaleString('en-IN', {
         dateStyle: 'medium',
@@ -254,10 +254,10 @@ export async function cancelBooking(bookingId: string, reason: string, ownerId?:
     const booking = await getBookingById(bookingId);
     if (!booking || (ownerId && String(booking.user) !== ownerId)) throw new NotFoundError('Booking not found.');
 
-    const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, { status: 'cancelled', cancellationReason: reason });
+    const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, { status: 'cancelled', cancellationReason: reason }, booking.status, booking.reservationRevision);
     if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
 
-    await cancelQueuedBookingAppointmentNotices(String(booking._id));
+    await cancelQueuedBookingAppointmentNotices(String(booking._id), booking.reservationRevision).catch(() => undefined);
 
     // The student must be told, whoever cancelled. A silently cancelled session is
     // someone turning up to an empty meeting link.

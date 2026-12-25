@@ -156,10 +156,22 @@ export function PredictorRunner({
                 <section className="rounded-panel border border-navy-100 bg-navy-50 p-4" aria-label="Historical JoSAA reference">
                     <p className="text-sm font-extrabold text-navy-800">Explore official historical JoSAA ranks</p>
                     <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                        A focused 2026 Round 5 reference covers 11 B.Tech programmes at four IITs. It is not a probability prediction.
+                        A focused 2026 Round 5 reference covers selected IITs and programmes. It is not a probability prediction.
                     </p>
                     <Link href="/josaa-cutoffs" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline underline-offset-4">
                         Open historical cutoff explorer →
+                    </Link>
+                </section>
+            ) : null}
+            {predictorSlug === 'neet-ug-college-predictor' &&
+                (options.rounds.length === 0 || serverError?.startsWith('Verified historical cut-offs are not available')) ? (
+                <section className="rounded-panel border border-navy-100 bg-navy-50 p-4" aria-label="Historical MCC source guide">
+                    <p className="text-sm font-extrabold text-navy-800">Find official historical MCC counselling documents</p>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                        The guide links to historical allotment results and seat or vacancy matrices. It does not calculate a cutoff or estimate admission probability.
+                    </p>
+                    <Link href="/neet-historical-ranks" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline underline-offset-4">
+                        Open MCC historical source guide →
                     </Link>
                 </section>
             ) : null}

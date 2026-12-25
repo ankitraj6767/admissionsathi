@@ -20,6 +20,8 @@ export interface NotificationDoc {
     lastError?: string;
     scheduledFor?: Date;
     sentAt?: Date;
+    /** Provider acceptance reference, not proof of recipient receipt. */
+    providerReceiptId?: string;
     readAt?: Date;
     dedupeKey?: string;
     createdAt: Date;
@@ -46,6 +48,7 @@ const notificationSchema = new Schema<NotificationDoc>(
         lastError: { type: String, trim: true, maxlength: 1000 },
         scheduledFor: { type: Date, index: true },
         sentAt: Date,
+        providerReceiptId: { type: String, trim: true, maxlength: 200 },
         readAt: Date,
         dedupeKey: { type: String, trim: true },
     },

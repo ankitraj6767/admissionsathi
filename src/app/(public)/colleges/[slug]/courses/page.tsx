@@ -12,6 +12,8 @@ import { ProgrammeRecognitionEvidence } from '@/components/colleges/programme-re
 import { getProgrammeRecognitionEvidence } from '@/lib/programme-recognition-evidence';
 import { OfficialProgrammeReferences } from '@/components/colleges/official-programme-references';
 import { resolveProgrammeReferences } from '@/lib/programme-reference-fallback';
+import { ProgrammeCurriculumSources } from '@/components/colleges/programme-curriculum-sources';
+import { getProgrammeCurriculumSources } from '@/lib/programme-curriculum-sources';
 
 export default async function CollegeCoursesPage({
     params,
@@ -37,6 +39,7 @@ export default async function CollegeCoursesPage({
     const scheduleCounts = new Map(courses.map((course) => [String(course._id), resolveProgrammeFeeSchedules(college, course).schedules.length]));
     const recognition = getProgrammeRecognitionEvidence(college, courses);
     const programmeReferences = await resolveProgrammeReferences(college, courses, (id) => checkCollegeProgrammeRelations(id));
+    const curriculumSources = getProgrammeCurriculumSources(college, courses, programmeReferences);
 
     return (
         <div className="space-y-4">
@@ -137,6 +140,7 @@ export default async function CollegeCoursesPage({
             </SectionCard>
 
             <OfficialProgrammeReferences programmes={programmeReferences} />
+            <ProgrammeCurriculumSources rows={curriculumSources} sourceOnly={courses.length === 0} />
             <ProgrammeRecognitionEvidence rows={recognition} />
 
             {courses.length > 0 ? <SectionCard title="Explore related courses" icon="BookOpen" description="Search the wider course directory for comparable programmes. These searches are not institution-specific admissions pages.">

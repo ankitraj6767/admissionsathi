@@ -8,6 +8,7 @@ import {
     findUserByEmail,
     findUserById,
     updateUser,
+    updateUserPhone,
 } from '@/db/repositories/user.repository';
 import { listSavedItemsForUser } from '@/db/repositories/system.repository';
 import { listBookingsForUserExport } from '@/db/repositories/counsellor.repository';
@@ -65,7 +66,7 @@ export async function getProfileScreenData(
             examAlerts: user?.notificationPreferences?.examAlerts ?? true,
             admissionAlerts: user?.notificationPreferences?.admissionAlerts ?? true,
             savedCollegeUpdates: user?.notificationPreferences?.savedCollegeUpdates ?? true,
-            marketing: user?.notificationPreferences?.marketing ?? false,
+            marketing: user?.notificationPreferences?.marketing === true && user?.consent?.marketingOptIn === true,
         },
     };
 }
@@ -79,7 +80,6 @@ export async function saveProfile(
 ): Promise<void> {
     await updateUser(userId, {
         name: data.name,
-        phone: data.phone || undefined,
         'profile.state': asObjectId(data.stateId),
         'profile.city': asObjectId(data.cityId),
         'profile.currentQualification': data.currentQualification,
@@ -88,13 +88,14 @@ export async function saveProfile(
         'profile.category': data.category,
         updatedBy: userId,
     });
+    if (data.phone !== undefined) await updateUserPhone(userId, data.phone);
 }
 
 export async function saveNotificationPreferences(
     userId: string,
     data: NotificationPreferencesInput,
 ): Promise<void> {
-    await updateUser(userId, { notificationPreferences: data });
+    await updateUser(userId, { notificationPreferences: data, 'consent.marketingOptIn': data.marketing });
 }
 
 /* ---------------------------- password recovery --------------------------- */

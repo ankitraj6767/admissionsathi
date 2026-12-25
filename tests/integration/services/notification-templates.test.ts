@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { EmailTemplate, Notification, WhatsAppTemplate } from '@/db/models/system.model';
 import {
     processNotificationQueue,
@@ -6,20 +6,23 @@ import {
     renderTemplate,
     unresolvedPlaceholders,
 } from '@/services/notification.service';
-import { logger } from '@/lib/logger';
+import { env } from '@/lib/env';
 
-/**
- * Admin-managed templates must actually reach the outbound message.
- *
- * The default adapters are the console stubs, so delivery is observed through the
- * `notification.console_send` log line — which carries the resolved subject, body
- * and the template key that produced them.
- */
+// Capture provider request payloads locally; never use the network or log
+// private email/WhatsApp content. Adapter choices are restored after each test.
+const initial = { EMAIL_PROVIDER: env.EMAIL_PROVIDER, WHATSAPP_PROVIDER: env.WHATSAPP_PROVIDER, RESEND_API_KEY: env.RESEND_API_KEY, WHATSAPP_API_TOKEN: env.WHATSAPP_API_TOKEN, WHATSAPP_PHONE_NUMBER_ID: env.WHATSAPP_PHONE_NUMBER_ID };
+afterEach(() => {
+    Object.assign(env, initial);
+    vi.unstubAllGlobals();
+});
 function captureSend() {
     const sends: Record<string, unknown>[] = [];
-    vi.spyOn(logger, 'info').mockImplementation((event: string, meta?: Record<string, unknown>) => {
-        if (event === 'notification.console_send' && meta) sends.push(meta);
-    });
+    Object.assign(env, { EMAIL_PROVIDER: 'resend', WHATSAPP_PROVIDER: 'meta', RESEND_API_KEY: 'test', WHATSAPP_API_TOKEN: 'test', WHATSAPP_PHONE_NUMBER_ID: 'test' });
+    vi.stubGlobal('fetch', vi.fn(async (_url: string, request?: RequestInit) => {
+        const payload = JSON.parse(String(request?.body)) as Record<string, unknown>;
+        sends.push(payload);
+        return new Response(JSON.stringify({ id: 'test-message' }), { status: 200 });
+    }));
     return sends;
 }
 
@@ -38,9 +41,9 @@ async function seedEmailTemplate(overrides: Record<string, unknown> = {}) {
 
 async function seedWhatsappTemplate(overrides: Record<string, unknown> = {}) {
     return WhatsAppTemplate.create({
-        key: 'booking.confirmed',
-        name: 'Booking confirmation',
-        bodyText: 'Hi {{name}}, your session is on {{scheduledAt}}.',
+        key: 'booking.requested',
+        name: 'Booking request acknowledgement',
+        bodyText: 'Hi {{name}}, your preferred time is {{scheduledAt}}.',
         availableVariables: ['name', 'scheduledAt'],
         approvalStatus: 'approved',
         status: 'active',
@@ -75,7 +78,6 @@ describe('email templates applied by the worker', () => {
 
         expect(sends).toHaveLength(1);
         expect(sends[0]?.subject).toBe('Hello Aarav, ref AS2607001');
-        expect(sends[0]?.templateKey).toBe('lead.acknowledgement');
     });
 
     it('falls back to the queued copy when no template exists for the event', async () => {
@@ -92,7 +94,6 @@ describe('email templates applied by the worker', () => {
         await processNotificationQueue(10);
 
         expect(sends[0]?.subject).toBe('Inline fallback subject');
-        expect(sends[0]?.templateKey).toBe('(inline fallback)');
     });
 
     it('ignores an inactive template, so unpublishing one restores the fallback', async () => {
@@ -134,17 +135,16 @@ describe('WhatsApp templates applied by the worker', () => {
         const sends = captureSend();
 
         await queueNotification({
-            event: 'booking.confirmed',
+            event: 'booking.requested',
             channel: 'whatsapp',
             to: '9876500001',
-            title: 'Session confirmed',
+            title: 'Counselling request received',
             body: 'Inline fallback body',
             variables: { name: 'Aarav', scheduledAt: '12 Aug, 4:00 pm' },
         });
         await processNotificationQueue(10);
 
-        expect(sends[0]?.preview).toBe('Hi Aarav, your session is on 12 Aug, 4:00 pm.');
-        expect(sends[0]?.templateKey).toBe('booking.confirmed');
+        expect(sends[0]?.text).toEqual({ body: 'Hi Aarav, your preferred time is 12 Aug, 4:00 pm.' });
     });
 
     it('refuses an unapproved template — the provider would reject it anyway', async () => {
@@ -152,17 +152,27 @@ describe('WhatsApp templates applied by the worker', () => {
         const sends = captureSend();
 
         await queueNotification({
-            event: 'booking.confirmed',
+            event: 'booking.requested',
             channel: 'whatsapp',
             to: '9876500001',
-            title: 'Session confirmed',
+            title: 'Counselling request received',
             body: 'Inline fallback body',
             variables: { name: 'Aarav', scheduledAt: '12 Aug, 4:00 pm' },
         });
         await processNotificationQueue(10);
 
-        expect(sends[0]?.preview).toBe('Inline fallback body');
-        expect(sends[0]?.templateKey).toBe('(inline fallback)');
+        expect(sends[0]?.text).toEqual({ body: 'Inline fallback body' });
+    });
+});
+
+describe('legacy appointment delivery', () => {
+    it('cancels unbound confirmation rows rather than sending a previously preferred slot', async () => {
+        const sends = captureSend();
+        await queueNotification({ event: 'booking.confirmed', channel: 'whatsapp', to: '9876500001', title: 'Legacy', body: 'Legacy' });
+        await queueNotification({ event: 'booking.reminder', channel: 'email', to: 'aarav@example.com', title: 'Legacy', body: 'Legacy' });
+        const result = await processNotificationQueue(10);
+        expect(result.cancelled).toBe(2);
+        expect(sends).toHaveLength(0);
     });
 });
 
@@ -199,7 +209,6 @@ describe('templates whose placeholders cannot be filled', () => {
         });
         await processNotificationQueue(10);
 
-        expect(sends[0]?.templateKey).toBe('(inline fallback)');
         expect(sends[0]?.subject).toBe('Inline fallback subject');
     });
 
@@ -217,7 +226,8 @@ describe('templates whose placeholders cannot be filled', () => {
         });
         await processNotificationQueue(10);
 
-        expect(sends[0]?.templateKey).toBe('(inline fallback)');
+        expect(sends[0]?.subject).toBe('Inline fallback subject');
+        expect(sends[0]?.text).toBe('Inline fallback body');
     });
 
     it('uses a placeholder-free template even with no variables', async () => {
@@ -234,7 +244,6 @@ describe('templates whose placeholders cannot be filled', () => {
         await processNotificationQueue(10);
 
         expect(sends[0]?.subject).toBe('Welcome to Admission Sathi');
-        expect(sends[0]?.templateKey).toBe('lead.acknowledgement');
     });
 
     it('applies the same rule to WhatsApp', async () => {
@@ -242,16 +251,16 @@ describe('templates whose placeholders cannot be filled', () => {
         const sends = captureSend();
 
         await queueNotification({
-            event: 'booking.confirmed',
+            event: 'booking.requested',
             channel: 'whatsapp',
             to: '9876500001',
-            title: 'Session confirmed',
+            title: 'Counselling request received',
             body: 'Inline fallback body',
             variables: { name: 'Aarav' },
         });
         await processNotificationQueue(10);
 
-        expect(sends[0]?.preview).toBe('Inline fallback body');
+        expect(sends[0]?.text).toEqual({ body: 'Inline fallback body' });
     });
 });
 

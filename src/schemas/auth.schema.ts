@@ -18,8 +18,8 @@ export const signUpSchema = z
             .regex(/[a-z]/, 'Add one lowercase letter')
             .regex(/[0-9]/, 'Add one number'),
         confirmPassword: z.string(),
-        acceptTerms: z.coerce.boolean().refine((v) => v, 'You must accept the terms to continue'),
-        marketingOptIn: z.coerce.boolean().default(false),
+        acceptTerms: z.boolean().refine((v) => v, 'You must accept the terms to continue'),
+        marketingOptIn: z.boolean().default(false),
     })
     .refine((data) => data.password === data.confirmPassword, {
         message: 'Passwords do not match',
@@ -67,11 +67,11 @@ export const updateProfileSchema = z.object({
 });
 
 export const notificationPreferencesSchema = z.object({
-    channels: z.array(z.enum(['email', 'whatsapp', 'sms', 'in_app'])).default(['email', 'in_app']),
-    examAlerts: z.coerce.boolean().default(true),
-    admissionAlerts: z.coerce.boolean().default(true),
-    savedCollegeUpdates: z.coerce.boolean().default(true),
-    marketing: z.coerce.boolean().default(false),
+    channels: z.array(z.enum(['email', 'whatsapp', 'sms', 'in_app'])).max(4).transform((channels) => [...new Set(channels)]),
+    examAlerts: z.boolean(),
+    admissionAlerts: z.boolean(),
+    savedCollegeUpdates: z.boolean(),
+    marketing: z.boolean(),
 });
 
 /** Architecture placeholder for the OTP login flow (provider added later). */

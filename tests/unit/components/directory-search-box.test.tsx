@@ -65,3 +65,14 @@ it('does not select stale suggestions after a new query is typed', async () => {
     fireEvent.keyDown(input, { key: 'Enter' });
     expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q=medicine');
 });
+
+it('keeps only validated site-search scope and query rather than forwarding private URL baggage', () => {
+    window.history.replaceState({}, '', '/search?q=previous&type=course&aid=private-id&email=student%40example.com');
+    render(<SearchBox searchPath="/search" initialQuery="previous" directoryParams={{ q: 'previous', type: 'course' }} types={['course']} />);
+    const input = screen.getByRole('combobox');
+    fireEvent.change(input, { target: { value: 'technology' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    const href = router.push.mock.calls[0][0];
+    const parsed = new URL(href, 'https://site.example');
+    expect(Object.fromEntries(parsed.searchParams)).toEqual({ q: 'technology', type: 'course' });
+});

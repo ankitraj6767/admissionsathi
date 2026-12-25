@@ -20,6 +20,7 @@ import { sanitizeRichText } from '@/lib/html/sanitize';
 import { isSafeUrl } from '@/lib/html/policy';
 import { parseVideoUrl, toEmbedUrl } from '@/lib/media/video';
 import { safeInternalPath, safeWebUrl } from '@/lib/url';
+import { activeRedirectRuleError } from '@/lib/redirect-pattern';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } from '@/lib/auth/admin-mutation';
 import { resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
@@ -32,6 +33,8 @@ import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/li
 import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
 import { BOOKING_SLOT_FIELDS, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
 import { cancelLegacyAdminBookingNotices, newAdminBookingReference, withConfirmedBookingReservation } from '@/db/repositories/booking-reservation.repository';
+import { enqueueReservedAppointmentNotices } from '@/db/repositories/appointment-notice.repository';
+import { newReservationRevision } from '@/lib/counselling/appointment-notice';
 import { logger } from '@/lib/logger';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
@@ -266,7 +269,12 @@ export function buildResourceSchema(resource: AdminResource) {
                 ? z.string().trim().min(1).max(2000).refine((value) => safeInternalPath(value) !== null, 'Use a same-site destination path beginning with one slash.')
                 : fieldSchema(field);
         });
-    return z.object(shape);
+    const schema = z.object(shape);
+    if (resource.model !== 'Redirect') return schema;
+    return schema.superRefine((values, ctx) => {
+        const error = activeRedirectRuleError(values);
+        if (error) ctx.addIssue({ code: 'custom', path: [error.field], message: error.message });
+    });
 }
 
 /**
@@ -386,7 +394,7 @@ export async function getReferenceOptions(
  * ordinary editor's previously authorised write affect newly protected content.
  */
 function needsMutationGuard(resource: AdminResource): boolean {
-    return ['College', 'Article', 'User', 'CounsellingBooking'].includes(resource.model) || hasSourceClaimPolicy(resource.model);
+    return ['College', 'Article', 'User', 'CounsellingBooking', 'Redirect'].includes(resource.model) || hasSourceClaimPolicy(resource.model);
 }
 
 function mutationGuard(resource: AdminResource, existing: Record<string, unknown>): FilterQuery<Record<string, unknown>> | undefined {
@@ -395,7 +403,8 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
     // field guards also cover a concurrent write within the same millisecond.
     const fields = resource.model === 'User'
         ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision']
-        : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', ...BOOKING_SLOT_FIELDS]
+        : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', 'reservationRevision', 'user', 'lead', 'source', 'idempotencyKey', 'studentName', 'email', 'phone', ...BOOKING_SLOT_FIELDS]
+        : resource.model === 'Redirect' ? ['updatedAt', 'status', 'source', 'destination', 'isRegex']
         : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model)];
     return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
 }
@@ -468,6 +477,12 @@ async function mutationPermissionResolver(resource: AdminResource, records: Reco
         resolveLiveAccess(roles, extras, denied, roleRows).permissions;
 }
 
+function validateActiveRedirect(resource: AdminResource, existing: Record<string, unknown> | null, patch: Record<string, unknown>) {
+    if (resource.model !== 'Redirect') return;
+    const error = activeRedirectRuleError({ ...existing, ...patch });
+    if (error) throw new ConflictError(error.message);
+}
+
 export async function createResourceDoc(
     resource: AdminResource,
     values: Record<string, unknown>,
@@ -478,11 +493,13 @@ export async function createResourceDoc(
     const payload = toUpdatePayload(resource, values);
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
     validateSourceClaimMutation(resource.model, null, payload);
+    validateActiveRedirect(resource, null, payload);
     const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(null, payload) : null;
     if (resource.model === 'CounsellingBooking') {
         prepareBookingPatch(null, payload, reservation);
         payload.reference = newAdminBookingReference();
         payload.source = 'admin_manual';
+        if (reservation) payload.reservationRevision = newReservationRevision();
     }
 
     // auto slug when the resource has one and the field is empty
@@ -501,7 +518,11 @@ export async function createResourceDoc(
         const fields = { ...payload, createdBy: actor.id, updatedBy: actor.id, ...(counsellorName ? { counsellorName } : {}) };
         return session ? createAdminDoc(model, fields, { session }) : createAdminDoc(model, fields);
     };
-    const doc = reservation ? await withConfirmedBookingReservation(reservation, undefined, write) : await write();
+    const doc = reservation ? await withConfirmedBookingReservation(reservation, undefined, async (session, counsellorName) => {
+        const saved = await write(session, counsellorName);
+        await enqueueReservedAppointmentNotices(String(saved._id), session);
+        return saved;
+    }) : await write();
 
     return { id: String(doc._id), label: String(doc[resource.titleField] ?? doc._id) };
 }
@@ -520,8 +541,19 @@ export async function updateResourceDoc(
     const payload = toUpdatePayload(resource, values);
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
     validateSourceClaimMutation(resource.model, existing, payload);
+    validateActiveRedirect(resource, existing, payload);
     const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(existing, payload) : null;
-    if (resource.model === 'CounsellingBooking') prepareBookingPatch(existing, payload, reservation);
+    const previousRevision = typeof existing.reservationRevision === 'string' ? existing.reservationRevision : undefined;
+    let invalidateNotices = false;
+    if (resource.model === 'CounsellingBooking') {
+        prepareBookingPatch(existing, payload, reservation);
+        const contactChanged = ['studentName', 'email', 'phone'].some(field => Object.hasOwn(payload, field)
+            && String(payload[field] ?? '').trim() !== String(existing[field] ?? '').trim());
+        invalidateNotices = isReservingBookingStatus(existing.status) && (contactChanged
+            || (Object.hasOwn(payload, 'status') && !isReservingBookingStatus(payload.status)));
+        if (reservation) payload.reservationRevision = newReservationRevision();
+        else if (invalidateNotices) payload.reservationRevision = undefined;
+    }
     await applyDenormalisation(resource, payload);
 
     // Slug history is included in the same authorised/guarded write.
@@ -549,15 +581,16 @@ export async function updateResourceDoc(
     if (reservation) {
         await withConfirmedBookingReservation(reservation, id, async (session, counsellorName) => {
             const saved = await write(session, counsellorName);
-            await cancelLegacyAdminBookingNotices(id, session);
+            await cancelLegacyAdminBookingNotices(id, session, previousRevision);
+            await enqueueReservedAppointmentNotices(id, session);
             return saved;
         });
     } else if (resource.model === 'User' && requiresRetainedOwner(existing, payload, 'update')) {
         await withRetainedRecoveryOwner(actor.id, [id], write);
     } else {
         await write();
-        if (resource.model === 'CounsellingBooking' && isReservingBookingStatus(existing.status) && Object.hasOwn(payload, 'status') && !isReservingBookingStatus(payload.status)) {
-            await cancelLegacyAdminBookingNotices(id).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
+        if (resource.model === 'CounsellingBooking' && invalidateNotices) {
+            await cancelLegacyAdminBookingNotices(id, undefined, previousRevision).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
         }
     }
 
@@ -599,7 +632,7 @@ export async function deleteResourceDoc(
 
     if (resource.model === 'CounsellingBooking') {
         if (!(await deleteAdminDoc(model, id, mutationGuard(resource, existing)))) throw new StaleDataError();
-        await cancelLegacyAdminBookingNotices(id).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
+        await cancelLegacyAdminBookingNotices(id, undefined, typeof existing.reservationRevision === 'string' ? existing.reservationRevision : undefined).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
     } else {
         await deleteAdminDoc(model, id);
     }
@@ -644,12 +677,13 @@ export async function bulkUpdateStatus(
     // authorization snapshot has not changed. No protected target is partially
     // mutated when any selected record fails authorization.
     const unique = [...new Set(ids)];
-    const existing = await findAdminMutationDocs(model, unique, sourceClaimGuardFields(resource.model));
+    const existing = await findAdminMutationDocs(model, unique, resource.model === 'Redirect' ? ['source', 'destination', 'isRegex'] : sourceClaimGuardFields(resource.model));
     if (existing.length !== unique.length) throw new NotFoundError('One or more selected records no longer exist.');
     const resolveEffective = await mutationPermissionResolver(resource, existing);
     for (const record of existing) {
         authorizeAdminMutation(actor, resource, record, { status }, 'update', resolveEffective);
         validateSourceClaimMutation(resource.model, record, { status });
+        validateActiveRedirect(resource, record, { status });
     }
     const guard = {
         $or: existing.map((record) => ({ _id: record._id, ...mutationGuard(resource, record) })),

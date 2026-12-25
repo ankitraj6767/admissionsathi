@@ -63,7 +63,7 @@ export interface EmailLayoutInput {
     /** Small print under the divider, e.g. a booking reference. */
     footnote?: string;
     brandName?: string;
-    /** Set for marketing-style mail so the unsubscribe line is shown. */
+    /** Shows the signed-in account preference route, not a one-click unsubscribe. */
     showPreferencesLink?: boolean;
 }
 
@@ -91,8 +91,8 @@ export function renderEmailHtml(input: EmailLayoutInput): string {
 
     const preferences = input.showPreferencesLink
         ? `<p style="margin:6px 0 0;font-size:11px;color:${COLORS.inkSoft};">
-        Manage which emails you receive in your
-        <a href="${escapeHtml(absoluteEmailUrl('/dashboard/notifications'))}" style="color:${COLORS.navy};">notification preferences</a>.
+        Manage optional alerts and offers in your
+        <a href="${escapeHtml(absoluteEmailUrl('/dashboard/profile'))}" style="color:${COLORS.navy};">notification preferences</a>.
       </p>`
         : '';
 
@@ -120,7 +120,7 @@ export function renderEmailHtml(input: EmailLayoutInput): string {
       </td></tr>
       <tr><td style="padding:16px 24px 22px;background:${COLORS.page};border-top:1px solid ${COLORS.border};">
         <p style="margin:0;font-size:11px;line-height:17px;color:${COLORS.inkSoft};">
-          You are receiving this because you contacted ${brand}.
+          This message is from ${brand}.
           Figures such as fees, cut-offs and deadlines change — always confirm them with the official source.
         </p>
         ${preferences}
@@ -136,6 +136,7 @@ export function renderEmailText(input: EmailLayoutInput): string {
     const lines = [input.title, '', input.body];
     if (input.action) lines.push('', `${input.action.label}: ${absoluteEmailUrl(input.action.url)}`);
     if (input.footnote) lines.push('', input.footnote);
+    if (input.showPreferencesLink) lines.push('', `Optional alert and offer preferences: ${absoluteEmailUrl('/dashboard/profile')}`);
     lines.push('', `— ${input.brandName ?? siteConfig.name}`);
     return lines.join('\n');
 }

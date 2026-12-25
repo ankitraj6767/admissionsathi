@@ -1,0 +1,32 @@
+'use client';
+import {useState} from 'react';
+import {DEFAULT_WBJEE_FILTERS,WBJEE_CATEGORIES,WBJEE_QUOTAS,WBJEE_ORCR,filterWbjeeRows,wbjeeFilterOptions,wbjeeProgrammeSource,type WbjeeFilters,type WbjeeRow} from '@/lib/wbjee-historical-ranks';
+const selectStyle='mt-1.5 min-h-11 w-full rounded-xl border border-line bg-card px-3 py-2 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600';
+const linkStyle='inline-flex min-h-10 items-center text-xs font-bold text-navy-700 underline underline-offset-4';
+function RowSources({item}:{item:WbjeeRow}){
+    return <div className="flex flex-wrap gap-x-4"><a className={linkStyle} href={WBJEE_ORCR} target="_blank" rel="noopener noreferrer">Official row #{item.serial}<span className="sr-only"> — {item.institute}, {item.program}</span></a><a className={linkStyle} href={wbjeeProgrammeSource(item)} target="_blank" rel="noopener noreferrer">Institute programme<span className="sr-only"> — {item.institute}, {item.program}</span></a></div>;
+}
+export function WbjeeHistoricalRankExplorer({rows}:{rows:WbjeeRow[]}){
+    const [filters,setFilters]=useState<WbjeeFilters>({...DEFAULT_WBJEE_FILTERS});
+    const options=wbjeeFilterOptions(rows,filters.institute), results=filterWbjeeRows(rows,filters);
+    function update<K extends keyof WbjeeFilters>(key:K,value:WbjeeFilters[K]){setFilters(prev=>({...prev,[key]:value,...(key==='institute'?{programme:'all'}:{})}));}
+    return <section aria-labelledby="wbjee-filter-title" className="space-y-4">
+        <div className="rounded-panel border border-line bg-card p-4 shadow-card sm:p-5">
+            <div className="flex flex-wrap justify-between gap-3"><div><h2 id="wbjee-filter-title" className="text-base font-extrabold text-ink">Find the exact historical rank pair</h2><p className="mt-1 text-sm text-ink-soft">Choose one round, one quota and one published category. WBJEE engineering seats only.</p></div><button type="button" className="min-h-11 rounded-xl border border-line px-3 text-sm font-bold text-navy-700" onClick={()=>setFilters({...DEFAULT_WBJEE_FILTERS})}>Reset filters</button></div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                <label className="text-xs font-bold">Round<select className={selectStyle} value={filters.round} onChange={e=>update('round',Number(e.target.value) as 1|2)}><option value={1}>Round 1</option><option value={2}>Round 2</option></select></label>
+                <label className="text-xs font-bold">Quota<select className={selectStyle} value={filters.quota} onChange={e=>update('quota',e.target.value as WbjeeFilters['quota'])}>{WBJEE_QUOTAS.map(q=><option key={q}>{q}</option>)}</select></label>
+                <label className="text-xs font-bold">Published category<select className={selectStyle} value={filters.category} onChange={e=>update('category',e.target.value as WbjeeFilters['category'])}>{WBJEE_CATEGORIES.map(c=><option key={c}>{c}</option>)}</select></label>
+                <label className="text-xs font-bold">Institute<select className={selectStyle} value={filters.institute} onChange={e=>update('institute',e.target.value as WbjeeFilters['institute'])}><option value="all">All selected institutes</option>{options.institutes.map(i=><option key={i}>{i}</option>)}</select></label>
+                <label className="text-xs font-bold">Programme<select className={selectStyle} value={filters.programme} onChange={e=>update('programme',e.target.value)}><option value="all">All selected programmes</option>{options.programmes.map(p=><option key={p}>{p}</option>)}</select></label>
+            </div>
+            <p className="mt-3 rounded-xl bg-navy-50 p-3 text-xs leading-relaxed text-navy-800">GMR is the WBJEE General Merit Rank, not the category rank or JEE Main CRL. All India and Home State describe the quota; OBC is reproduced exactly as published, not subdivided. TFW programme variants retain their source label.</p>
+        </div>
+        <p role="status" className="text-sm font-bold text-ink">{results.length} matching published {results.length===1?'row':'rows'}</p>
+        {results.length===0?<p className="rounded-panel border border-line bg-card p-5 text-sm text-ink-soft">No row in this selected extract matches. Missing rows do not establish eligibility, seat availability or a cutoff; check the full WBJEEB report.</p>:<>
+            <div className="hidden overflow-x-auto rounded-panel border border-line bg-card shadow-card md:block"><table className="w-full min-w-[680px] text-left text-sm"><caption className="sr-only">Selected WBJEE 2026 historical opening and closing GMR rows</caption><thead className="bg-muted"><tr><th scope="col" className="p-3">Institute and programme</th><th scope="col" className="p-3">Round, quota, category</th><th scope="col" className="p-3">Opening GMR</th><th scope="col" className="p-3">Closing GMR</th><th scope="col" className="p-3">Evidence</th></tr></thead><tbody className="divide-y divide-line">{results.map(r=><tr key={r.serial}><th scope="row" className="p-3">{r.institute}<span className="block text-xs text-ink-soft">{r.program}</span></th><td className="p-3">{r.round} · {r.quota} · {r.category}</td><td className="p-3 font-extrabold tabular-nums">{r.openingRankRaw}</td><td className="p-3 font-extrabold tabular-nums">{r.closingRankRaw}</td><td className="p-3"><RowSources item={r}/></td></tr>)}</tbody></table></div>
+            <ul aria-label="Matching historical rank rows" className="grid gap-3 md:hidden">{results.map(r=><li key={r.serial} className="rounded-panel border border-line bg-card p-4 shadow-card"><p className="text-xs font-bold text-navy-700">{r.institute}</p><h3 className="mt-1 font-extrabold">{r.program}</h3><p className="mt-1 text-xs text-ink-soft">Round {r.round} · {r.quota} · {r.category}</p><dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-muted/50 p-3"><div><dt className="text-xs font-bold text-ink-soft">Opening GMR</dt><dd className="text-lg font-extrabold tabular-nums">{r.openingRankRaw}</dd></div><div><dt className="text-xs font-bold text-ink-soft">Closing GMR</dt><dd className="text-lg font-extrabold tabular-nums">{r.closingRankRaw}</dd></div></dl><RowSources item={r}/></li>)}</ul>
+        </>}
+        <p className="text-xs leading-relaxed text-ink-soft">Historical source values, including the issuer’s .0 notation in Round 2, are preserved. This is not an admission forecast.</p>
+    </section>;
+}

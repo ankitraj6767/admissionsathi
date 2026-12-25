@@ -149,6 +149,8 @@ export interface CounsellingBookingDoc {
     status: string;
     rescheduledFrom?: Date;
     rescheduleCount: number;
+    /** Internal immutable revision of the currently confirmed reservation. */
+    reservationRevision?: string;
     cancellationReason?: string;
     internalNotes?: string;
     studentSummary?: string;
@@ -196,6 +198,7 @@ const counsellingBookingSchema = new Schema<CounsellingBookingDoc>(
         status: { type: String, enum: BOOKING_STATUSES, default: 'requested', index: true },
         rescheduledFrom: Date,
         rescheduleCount: { type: Number, default: 0, min: 0 },
+        reservationRevision: { type: String, match: /^[a-f0-9]{32}$/ },
         cancellationReason: { type: String, trim: true, maxlength: 600 },
         internalNotes: { type: String, trim: true, maxlength: 8000 },
         studentSummary: { type: String, trim: true, maxlength: 4000 },

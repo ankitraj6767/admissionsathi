@@ -12,6 +12,10 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/scholarship-finder', label: 'Scholarship finder', icon: 'Award', description: 'Explore reviewed government scholarship schemes', headerParent: '/education-loans', footerParent: '/education-loans' },
     { url: '/counselling-authorities', label: 'Official counselling authorities', icon: 'Landmark', description: 'Find the official national and state seat-allocation portals', headerParent: '/counselling', footerParent: '/counselling' },
     { url: '/institution-verification', label: 'Institution verification', icon: 'ShieldCheck', description: 'Check official recognition and accreditation authorities', headerParent: '/colleges', footerParent: '/colleges' },
+    { url: '/neet-historical-ranks', label: 'NEET counselling source guide', icon: 'BookOpenCheck', description: 'Official MCC historical counselling records', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/maharashtra-cap-cutoffs', label: 'Maharashtra CAP historical cutoffs', icon: 'BarChart3', description: 'Official 2026 Stage I state merit evidence', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/wbjee-historical-ranks', label: 'WBJEE historical ranks', icon: 'BarChart3', description: 'Official 2026 opening and closing GMR evidence', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/institution-admission-notices', label: 'Official institution notices', icon: 'BookOpenCheck', description: 'Review dated announcements from institutions', headerParent: '/exams', footerParent: '/exams' },
 ] as const;
 
 const normalizedPath = (url: string) => url.split(/[?#]/, 1)[0].replace(/\/$/, '');

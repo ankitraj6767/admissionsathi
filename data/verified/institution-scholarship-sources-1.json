@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "institution-issued reference routes only; not scholarship catalogue records, award claims or eligibility determinations",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "sourceUrl": "https://www.iitm.ac.in/academics/academic-services/scholarships-and-financial-assistance",
+      "sourceKind": "Scholarship information directory",
+      "reviewNote": "Institute academic services page describes internal, donor and external support. The source is not cycle-labelled and some external listings may be historical."
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "institutionName": "Indian Institute of Technology Delhi",
+      "sourceUrl": "https://academics.iitd.ac.in/financial-assistance/",
+      "sourceKind": "Financial assistance information",
+      "reviewNote": "Academic office page updated 7 January 2026 describes scholarships, fee waivers and fellowships. This update date is not an application window."
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "institutionName": "Indian Institute of Technology Bombay",
+      "sourceUrl": "https://acad.iitb.ac.in/ug-scholarships",
+      "sourceKind": "Undergraduate scholarship index",
+      "reviewNote": "Academic office index links undergraduate scholarships, fee remission and other support categories. Verify the latest scheme instructions and application period."
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "institutionName": "Indian Institute of Technology Kanpur",
+      "sourceUrl": "https://iitk.ac.in/sspc/sspc-mcm-scholarship",
+      "sourceKind": "Merit-cum-means policy",
+      "reviewNote": "Scholarship committee page records Senate-approved conditions and a revised income rule from 2026–27. It does not establish a live application window.",
+      "cycleLabel": "2026–27 onwards (revised income rule only)"
+    },
+    {
+      "sourceId": "IR-M-S-8890",
+      "institutionName": "Indian Institute of Management Ahmedabad",
+      "sourceUrl": "https://www.iima.ac.in/academics/mba/admissions/admission-office",
+      "sourceKind": "Admission office assistance route",
+      "reviewNote": "Institute admission office identifies PGP and PGP-FABM financial aid and scholarship administration. This is a support and policy navigation reference, not an application or award notice."
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "sourceUrl": "https://www.iimk.ac.in/iimk-scholarships",
+      "sourceKind": "Scholarship information directory",
+      "reviewNote": "Student affairs lists PGP, PGP Finance and PGP Liberal Studies and Management assistance routes, including institute and external schemes. Check programme-specific rules and latest notices."
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "institutionName": "Indian Institute of Technology Hyderabad",
+      "sourceUrl": "https://iith.ac.in/academics/scholarshipFAQ/",
+      "sourceKind": "Scholarship FAQ",
+      "reviewNote": "Academic office FAQ contains a specific 2026–27 income-document note and an older 2023–24 example. Verify the applicable current instructions; neither note establishes open applications.",
+      "cycleLabel": "2026–27 (document note only)"
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "sourceUrl": "https://www.nls.ac.in/information/students/financial-aid-for-students/financial-aid-policy/",
+      "sourceKind": "Financial aid policy",
+      "reviewNote": "University financial aid policy explains application and evaluation, with deadlines to be notified separately. Policy revision date does not establish a 2026–27 or 2027–28 opening.",
+      "cycleLabel": "Policy revision: 22 May 2025"
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "sourceUrl": "https://nludelhi.ac.in/wp-content/uploads/2025/11/Financial-Assistance-Policy-2022.pdf",
+      "sourceKind": "Financial assistance policy (PDF)",
+      "reviewNote": "University student-information menu links the 2022 financial assistance policy. Confirm whether a later policy or application notice supersedes it.",
+      "cycleLabel": "Policy edition: May 2022"
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "sourceUrl": "https://cept.ac.in/scholarships",
+      "sourceKind": "Pre- and post-admission scholarship information",
+      "reviewNote": "University distinguishes assistance applied for before and after admission. Check the programme’s current process; no general award is assumed."
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "sourceUrl": "https://www.cmch-vellore.edu/wp-content/uploads/sites/14/2026/12/college-prospectus-2026-2027-Dec-2026.pdf#page=20",
+      "sourceKind": "College prospectus financial support section (PDF)",
+      "reviewNote": "Section 1.16 of the December 2026 prospectus describes scholarships for undergraduate medicine, nursing and allied health sciences. Confirm the individual award process and terms directly.",
+      "cycleLabel": "2026–27 prospectus"
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "institutionName": "Jamia Hamdard",
+      "sourceUrl": "https://www.jamiahamdard.ac.in/scholarship775",
+      "sourceKind": "School-specific scholarship directory",
+      "reviewNote": "Official university page lists scholarship references by academic school, including pharmacy. Some external schemes may be outdated; verify with issuing office and current notice."
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "institutionName": "Hindu College",
+      "sourceUrl": "https://www.hinducollege.ac.in/download/scholarship%20policy%20document.pdf#page=2",
+      "sourceKind": "College scholarship policy (PDF)",
+      "reviewNote": "College policy identifies its institutional scholarship and fee-concession committee and scheme descriptions. The document does not state a common current-year application window."
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "institutionName": "Lady Shri Ram College For Women",
+      "sourceUrl": "https://lsr.edu.in/students/scholarships-and-free-ships/",
+      "sourceKind": "Scholarship and freeship directory",
+      "reviewNote": "College student information describes scholarships and freeship support; historical 2018–19 recipient figures are not current availability. Confirm with the student welfare office."
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "institutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "sourceUrl": "https://www.niftem.ac.in/students-welfare",
+      "sourceKind": "Student welfare scholarship directory",
+      "reviewNote": "NIFTEM Kundli student welfare page includes programme-specific scholarships and notices. Published handbook and web descriptions may differ, so obtain the applicable current rules from the institution."
+    }
+  ]
+}

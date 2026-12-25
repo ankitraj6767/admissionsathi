@@ -138,12 +138,16 @@ function matchesCollege(c: CollegeIdentity, i: ProgrammeReferenceInstitution): b
         return start >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(note.slice(start + marker.length));
     });
 }
+export function matchReviewedProgrammeInstitution(college: CollegeIdentity): ProgrammeReferenceInstitution | null {
+    const candidates = reviewed.filter(row => matchesCollege(college, row));
+    return candidates.length === 1 ? candidates[0]! : null;
+}
+
 export function programmeReferenceCandidate(college: CollegeIdentity, activeProgrammes: readonly unknown[]): ProgrammeReferenceInstitution | null {
     // Denormalised college.courses may hold editor-defined links even if joining
     // records have not been loaded; never pretend those records don't exist.
     if (activeProgrammes.length || college.courses?.length) return null;
-    const candidates = reviewed.filter(row => matchesCollege(college, row));
-    return candidates.length === 1 ? candidates[0]! : null;
+    return matchReviewedProgrammeInstitution(college);
 }
 
 /** No stored relation of ANY status may exist. Read uncertainty is not absence.
