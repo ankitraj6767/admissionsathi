@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility",
+  "notes": [
+    "sourceId is a local catalogue provenance key, not a government registry identifier.",
+    "Locations represent the functioning institution campus or official headquarters; no proposed future campus assumed.",
+    "Government listings are used for identity and ownership only; no ranking, fee, course, recognition or current admission claim is derived."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "name": "Central University of Jammu",
+      "city": "Bagla",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.cujammu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.cujammu.ac.in/en/contactus/",
+      "aliases": [
+        "CU Jammu"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists its campus at Bagla (Rahya Suchani), Samba district."
+    },
+    {
+      "sourceId": "issuer-central-university-kashmir",
+      "name": "Central University of Kashmir",
+      "city": "Ganderbal",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://cukashmir.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cukashmir.ac.in/",
+      "aliases": [
+        "Central University of Jammu and Kashmir"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists its Green Campus in Ganderbal; government charter retains older Srinagar locality."
+    },
+    {
+      "sourceId": "issuer-aiims-jammu",
+      "name": "All India Institute of Medical Sciences Jammu",
+      "city": "Vijaypur",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://www.aiimsjammu.edu.in/",
+      "governmentSource": "https://www.pmssy.mohfw.gov.in/index.php?slide=146",
+      "locationSource": "https://www.aiimsjammu.edu.in/wp-content/uploads/2024/08/Order-No-145-CME-on-Haemovigilance-Programme-of-India.pdf#page=2",
+      "aliases": [
+        "AIIMS Jammu",
+        "AIIMS Vijaypur"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Government PMSSY links the institution website; the issuer notice identifies its Vijaypur campus."
+    },
+    {
+      "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+      "name": "Baba Ghulam Shah Badshah University",
+      "city": "Rajouri",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.bgsbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=15",
+      "locationSource": "https://www.bgsbu.ac.in/contact",
+      "aliases": [
+        "BGSBU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Dhanore Jarallan, Rajouri."
+    },
+    {
+      "sourceId": "issuer-islamic-university-science-technology",
+      "name": "Islamic University of Science and Technology",
+      "city": "Awantipora",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://iust.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=15",
+      "locationSource": "https://iust.ac.in/about-us.aspx",
+      "aliases": [
+        "IUST",
+        "Islamic University of Science & Technology"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies the institution in Awantipora, Pulwama district."
+    },
+    {
+      "sourceId": "issuer-sindhu-central-university",
+      "name": "Sindhu Central University",
+      "city": "Khaltsi",
+      "state": "Ladakh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.sindhucu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.sindhucu.ac.in/Announcement/23",
+      "aliases": [
+        "SCU Ladakh"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer confirms the September 2026 orientation held at the functioning Khaltsi transit campus; permanent campus development remains separate."
+    },
+    {
+      "sourceId": "issuer-university-ladakh",
+      "name": "University of Ladakh",
+      "city": "Leh",
+      "state": "Ladakh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://uol.ac.in/",
+      "governmentSource": "https://highereducation.ladakh.gov.in/list-of-institutes",
+      "locationSource": "https://uol.ac.in/",
+      "aliases": [
+        "Ladakh University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Leh headquarters and a separate Kargil campus. This record refers to the Leh institutional headquarters, not a separate Kargil profile."
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "name": "Mahatma Gandhi Central University",
+      "city": "Motihari",
+      "state": "Bihar",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://mgcub.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://mgcub.ac.in/index.php/contact-us/address",
+      "aliases": [
+        "Mahatma Gandhi Central University Motihari",
+        "MGCU Bihar"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists multiple academic sites in Motihari, East Champaran district."
+    },
+    {
+      "sourceId": "issuer-patna-university",
+      "name": "Patna University",
+      "city": "Patna",
+      "state": "Bihar",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://pup.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated%20State%20%20University%20List.pdf#page=3",
+      "locationSource": "https://pup.ac.in/ContactUs.aspx",
+      "aliases": [
+        "Patna University Bihar"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists the Patna University campus on Ashok Rajpath."
+    },
+    {
+      "sourceId": "issuer-lalit-narayan-mithila-university",
+      "name": "Lalit Narayan Mithila University",
+      "city": "Darbhanga",
+      "state": "Bihar",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://lnmu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated%20State%20%20University%20List.pdf#page=3",
+      "locationSource": "https://mail.lnmu.ac.in/contact-us",
+      "aliases": [
+        "LNMU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Kameshwaranagar, Darbhanga."
+    },
+    {
+      "sourceId": "issuer-ranchi-university",
+      "name": "Ranchi University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.ranchiuniversity.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=7",
+      "locationSource": "https://www.ranchiuniversity.ac.in/contact",
+      "aliases": [
+        "Ranchi University Jharkhand"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists its administrative address at Shahid Chowk, Ranchi."
+    },
+    {
+      "sourceId": "issuer-vinoba-bhave-university",
+      "name": "Vinoba Bhave University",
+      "city": "Hazaribag",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.vbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=7",
+      "locationSource": "https://www.vbu.ac.in/about_us",
+      "aliases": [
+        "VBU",
+        "Vinoba Bhave University Hazaribagh"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer describes its Hazaribag institution and state funding."
+    },
+    {
+      "sourceId": "issuer-himachal-pradesh-university",
+      "name": "Himachal Pradesh University",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.hpuniv.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=6",
+      "locationSource": "https://www.hpuniv.ac.in/innerpage/contact-us.php",
+      "aliases": [
+        "HP University",
+        "HPU Shimla"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Summer Hill, Shimla."
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "name": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.igntu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.igntu.ac.in/contact",
+      "aliases": [
+        "IGNTU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Amarkantak as the main campus; the regional campus at Imphal is separate."
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "name": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.dhsgsu.edu.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.dhsgsu.edu.in/index.php/en/contact-us-main",
+      "aliases": [
+        "Dr Harisingh Gour University",
+        "Dr Harisingh Gour Vishwavidyalaya Sagar",
+        "Sagar University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Sagar, Madhya Pradesh."
+    },
+    {
+      "sourceId": "issuer-central-university-haryana",
+      "name": "Central University of Haryana",
+      "city": "Mahendragarh",
+      "state": "Haryana",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.cuh.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.cuh.ac.in/contact.aspx",
+      "aliases": [
+        "CU Haryana"
+      ],
+      "legacyDomains": [
+        "cuh.org"
+      ],
+      "locationNote": "Issuer lists its permanent Jant-Pali campus in Mahendergarh; city recorded using the established Mahendragarh spelling."
+    }
+  ]
+}

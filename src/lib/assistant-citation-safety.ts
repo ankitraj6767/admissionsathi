@@ -10,6 +10,7 @@ const PUBLIC_ROUTES = new Set([
     '/karnataka-kcet-cutoffs', '/kerala-keam-cutoffs', '/odisha-ojee-cutoffs',
     '/bihar-ugeac-cutoffs', '/mp-dte-cutoffs', '/ap-eapcet-cutoffs', '/tnea-vocational-cutoffs',
     '/chhattisgarh-dte-cutoffs', '/punjab-ptu-cutoffs', '/haryana-hstes-cutoffs',
+    '/himachal-hpcet-cutoffs', '/jac-delhi-cutoffs', '/nift-ug-historical-ranks',
     '/mba-admission-policies', '/law-admission-policies', '/medical-admission-routes',
     '/teacher-pharmacy-admission-routes', '/design-agriculture-admission-routes',
 ]);

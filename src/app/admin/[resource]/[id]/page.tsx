@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/primitives';
 import { getAdminResource } from '@/config/admin-resources';
 import { getResourceDoc } from '@/services/admin/crud.service';
 import { requirePermissionPage } from '@/lib/auth/session';
+import { lockedReferenceFields } from '@/lib/admin/reference-access';
 import { can } from '@/lib/auth/rbac';
 import { PublicationPreflightPanel } from '@/components/admin/publication-preflight-panel';
 import { supportsPublicationReview } from '@/lib/admin/publication-preflight';
@@ -65,13 +66,14 @@ export default async function AdminResourceEditPage({
 
             {supportsPublicationReview(resource.key) ? <PublicationPreflightPanel report={reviewPublication(resource, actor, doc)} editable={editable} /> : null}
             {editable ? <ResourceFormLoader
+                actor={actor}
                 resource={resource}
                 mode="edit"
                 docId={id}
                 initialValues={doc}
                 publicUrl={publicUrl}
                 canDelete={can(actor, resource.permissions.delete)}
-            /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} />}
+            /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} />}
         </>
     );
 }

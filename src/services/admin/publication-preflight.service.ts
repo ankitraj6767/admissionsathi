@@ -39,7 +39,10 @@ export function publicationPublicRoute(resource: AdminResource, stored: Values):
 /** No writes, external requests, model saves or duplicate-slug lookups. */
 export function reviewPublication(resource: AdminResource, actor: SessionActor, stored: Values, preview?: Values): PublicationReport {
     const fields = resource.fields.filter(f => !f.readOnly);
-    const flat = preview ?? Object.fromEntries(fields.map(f => [f.name, read(stored, f.name)]));
+    const flat = preview ? {
+        ...Object.fromEntries(fields.filter(f => f.type === 'reference' && !Object.hasOwn(preview, f.name)).map(f => [f.name, read(stored, f.name)])),
+        ...preview,
+    } : Object.fromEntries(fields.map(f => [f.name, read(stored, f.name)]));
     const findings: PublicationFinding[] = [];
     const add = (category: PublicationFinding['category'], message: string, field?: string, label?: string) => {
         if (findings.some(f => f.category === category && f.field === field && f.message === message)) return;

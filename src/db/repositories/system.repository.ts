@@ -26,6 +26,7 @@ import {
 import { aggregateLean, countDocs, distinctLean, findLean, findOneLean, paginate } from './base.repository';
 import type { Paginated } from '@/types/common';
 import { aiConversationFilter, type AiConversationAccess } from '@/lib/ai-session-access';
+import { activeComparisonShareFilter, comparisonShareRevocationFilter, type ComparisonShareLookup } from '@/lib/comparison-share-access';
 
 /* ------------------------------ saved items ------------------------------ */
 
@@ -101,38 +102,38 @@ export async function deleteAllSavedItemsForUser(userId: string): Promise<number
 
 /* ------------------------------ comparisons ------------------------------ */
 
-export async function findComparisonByShareId(shareId: string): Promise<ComparisonDoc | null> {
-    return findOneLean<ComparisonDoc>(Comparison, { shareId });
+/** Public read and optional analytics count in one exact active token query.
+ * The positive projection cannot return owner, title, stored token, ObjectIds,
+ * revocation proof or anonymous telemetry identifiers. */
+export async function readPublicComparisonShare(lookup: ComparisonShareLookup): Promise<{ collegeSlugs: string[] } | null> {
+    await connectToDatabase();
+    return Comparison.findOneAndUpdate(
+        activeComparisonShareFilter(lookup), { $inc: { viewCount: 1 } },
+        { new: true, projection: { _id: 0, collegeSlugs: 1 }, timestamps: false },
+    ).lean<{ collegeSlugs: string[] }>().exec();
 }
 
-export async function upsertComparison(input: {
+/** Insert only. A duplicate share ID is retried by the caller with fresh
+ * entropy, never used to replace any existing record or ownership. */
+export async function createComparisonShare(input: {
     shareId: string;
     user?: string;
-    anonymousId?: string;
     colleges: unknown[];
     collegeSlugs: string[];
     title?: string;
+    shareExpiresAt: Date;
+    guestRevocationHash?: string;
 }): Promise<void> {
     await connectToDatabase();
-    await Comparison.updateOne(
-        { shareId: input.shareId },
-        {
-            $set: {
-                user: input.user,
-                anonymousId: input.anonymousId,
-                colleges: input.colleges,
-                collegeSlugs: input.collegeSlugs,
-                title: input.title,
-            },
-            $setOnInsert: { shareId: input.shareId },
-        },
-        { upsert: true },
-    ).exec();
+    await Comparison.create(input);
 }
 
-export async function incrementComparisonViews(shareId: string): Promise<void> {
+export async function revokePublicComparisonShare(input: { token: string; userId?: string; guestProof?: string }): Promise<boolean> {
+    const filter = comparisonShareRevocationFilter(input);
+    if (!filter) return false;
     await connectToDatabase();
-    await Comparison.updateOne({ shareId }, { $inc: { viewCount: 1 } }).exec();
+    const result = await Comparison.updateOne(filter, { $set: { shareRevokedAt: new Date() } }).exec();
+    return result.acknowledged && result.modifiedCount === 1;
 }
 
 export async function listComparisonsForUser(

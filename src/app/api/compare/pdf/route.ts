@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { siteConfig } from '@/config/site';
 import { normalizeComparisonSlugs } from '@/lib/college-comparison';
 import { renderTablePdf, type PdfTableSection } from '@/lib/pdf/table-pdf';
-import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
+import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
 import { formatDate } from '@/lib/utils';
 import {
@@ -39,13 +39,14 @@ function toSections(rows: Awaited<ReturnType<typeof buildComparison>>['rows']): 
 
 export async function GET(request: NextRequest) {
     const url = new URL(request.url);
+    const responseHeaders = { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' };
 
     // Rendering is cheap but not free, and the endpoint is public.
     const limited = await rateLimit({ key: 'compare:pdf', limit: 10, windowSeconds: 300 });
     if (!limited.success) {
         return NextResponse.json(
             { error: 'Too many exports. Please try again in a few minutes.' },
-            { status: 429, headers: { 'Retry-After': String(limited.retryAfterSeconds) } },
+            { status: 429, headers: { ...responseHeaders, 'Retry-After': String(limited.retryAfterSeconds) } },
         );
     }
 
@@ -56,18 +57,19 @@ export async function GET(request: NextRequest) {
         if (slugs.length === 0 && shareId) {
             const saved = await getComparisonByShareId(shareId);
             slugs = normalizeComparisonSlugs(saved?.collegeSlugs, siteConfig.compare.maxColleges);
+            if (!slugs.length) return NextResponse.json({ error: 'This comparison share is unavailable.' }, { status: 404, headers: responseHeaders });
         }
 
         if (slugs.length === 0) {
             return NextResponse.json(
                 { error: 'Add at least one college to export a comparison.' },
-                { status: 400 },
+                { status: 400, headers: responseHeaders },
             );
         }
 
         const comparison = await buildComparison(slugs);
         if (comparison.colleges.length === 0) {
-            return NextResponse.json({ error: 'No published colleges matched.' }, { status: 404 });
+            return NextResponse.json({ error: 'No published colleges matched.' }, { status: 404, headers: responseHeaders });
         }
 
         const pdf = renderTablePdf({
@@ -91,14 +93,12 @@ export async function GET(request: NextRequest) {
                 'Content-Type': 'application/pdf',
                 'Content-Disposition': `attachment; filename="${fileName}"`,
                 'Content-Length': String(pdf.byteLength),
-                'Cache-Control': 'private, max-age=0, must-revalidate',
+                ...responseHeaders,
                 'X-Content-Type-Options': 'nosniff',
             },
         });
-    } catch (error) {
-        logger.error('compare.pdf_failed', {
-            error: error instanceof Error ? error.message : String(error),
-        });
-        return NextResponse.json({ error: 'Could not generate the PDF.' }, { status: 500 });
+    } catch {
+        logger.error('compare.pdf_failed');
+        return NextResponse.json({ error: 'Could not generate the PDF.' }, { status: 500, headers: responseHeaders });
     }
 }

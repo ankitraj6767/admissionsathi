@@ -2,8 +2,7 @@
 
 import { revalidatePath, updateTag } from 'next/cache';
 import { z } from 'zod';
-import { ADMIN_RESOURCES, getAdminResource } from '@/config/admin-resources';
-import type { Permission } from '@/config/permissions';
+import { getAdminResource } from '@/config/admin-resources';
 import {
     bulkUpdateStatus,
     buildResourceSchema,
@@ -14,28 +13,15 @@ import {
     updateResourceDoc,
 } from '@/services/admin/crud.service';
 import { requirePermission } from '@/lib/auth/session';
-import { ensureAdminStaff, isAllowedReferenceLabel, prepareAdminMutationValues } from '@/lib/auth/admin-mutation';
+import { ensureAdminStaff, prepareAdminMutationValues } from '@/lib/auth/admin-mutation';
 import { recordAudit } from '@/services/audit.service';
+import { referenceReadPermission, preserveOmittedReferenceFields } from '@/lib/admin/reference-access';
 import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
 import { scheduleAppointmentConfirmationDispatch } from '@/lib/counselling/appointment-dispatch-after';
 import type { ActionResult } from '@/types/common';
-
-/**
- * Models reachable only through a reference picker (no `/admin/[resource]` screen).
- * Anything not listed here and not in ADMIN_RESOURCES cannot be enumerated.
- */
-const REFERENCE_ONLY_PERMISSIONS: Record<string, Permission | undefined> = {
-    State: 'college.read',
-    City: 'college.read',
-    CourseCategory: 'course.read',
-    Specialization: 'course.read',
-    CollegeCourse: 'college.read',
-    Role: 'users.read',
-    MediaAsset: 'media.read',
-};
 
 function resourceOrThrow(key: string) {
     const resource = getAdminResource(key);
@@ -75,7 +61,7 @@ export async function createResourceAction(
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = prepareAdminMutationValues(resource, values, parsed.data, 'create');
+        const data = preserveOmittedReferenceFields(resource, values, prepareAdminMutationValues(resource, values, parsed.data, 'create'));
         const { id, label, appointmentDispatch } = await createResourceDoc(resource, data, actor);
         scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 
@@ -109,7 +95,7 @@ export async function updateResourceAction(
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'));
+        const data = preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update')));
         const { label, previous, appointmentDispatch } = await updateResourceDoc(resource, id, data, actor);
         scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 
@@ -233,22 +219,12 @@ export async function searchReferenceAction(
     return runAction({ action: 'admin.reference.search', context: { refModel } }, async () => {
         // A permission to list a model is not permission to probe arbitrary
         // field names (including hidden credential fields) as search labels.
-        if (!isAllowedReferenceLabel(ADMIN_RESOURCES, refModel, labelField)) {
-            throw new NotFoundError('Unknown reference label.');
-        }
-        const owner = Object.values(ADMIN_RESOURCES).find((resource) => resource.model === refModel);
-
-        if (owner) {
-            ensureAdminStaff(await requirePermission(owner.permissions.read));
-        } else if (REFERENCE_ONLY_PERMISSIONS[refModel]) {
-            // Taxonomy models that have no admin CRUD screen of their own.
-            ensureAdminStaff(await requirePermission(REFERENCE_ONLY_PERMISSIONS[refModel]!));
-        } else {
-            throw new NotFoundError(`Unknown reference model: ${refModel}`);
-        }
-
+        const permission = referenceReadPermission(refModel, labelField);
+        if (!permission) throw new NotFoundError('Unknown reference label.');
+        const actor = await requirePermission(permission);
+        ensureAdminStaff(actor);
         const query = z.string().max(100).parse(search);
-        const options = await getReferenceOptions(refModel, labelField, query);
+        const options = await getReferenceOptions(actor, refModel, labelField, query);
         return succeed({ options });
     });
 }

@@ -42,6 +42,7 @@ export interface ResourceFormProps {
     docId?: string;
     initialValues: Record<string, unknown>;
     referenceOptions: Record<string, { label: string; value: string }[]>;
+    lockedReferenceFields?: string[];
     publicUrl?: string;
     canDelete: boolean;
 }
@@ -77,12 +78,16 @@ function readFormValue(values: Record<string, unknown>, path: string): unknown {
 function toFlatPayload(
     fields: AdminField[],
     values: Record<string, unknown>,
+    locked: readonly string[] = [],
+    originalReferences?: Record<string, unknown>,
 ): Record<string, unknown> {
     const payload: Record<string, unknown> = {};
     fields
-        .filter((field) => !field.readOnly)
+        .filter((field) => !field.readOnly && !locked.includes(field.name))
         .forEach((field) => {
-            payload[field.name] = readFormValue(values, field.name);
+            const value = readFormValue(values, field.name);
+            if (field.type === 'reference' && originalReferences && String(value ?? '') === String(originalReferences[field.name] ?? '')) return;
+            payload[field.name] = value;
         });
     return payload;
 }
@@ -125,6 +130,7 @@ export function ResourceForm({
     docId,
     initialValues,
     referenceOptions,
+    lockedReferenceFields = [],
     publicUrl,
     canDelete,
 }: ResourceFormProps) {
@@ -137,6 +143,7 @@ export function ResourceForm({
     const [previewPending, startPreview] = useTransition();
     const previewEnabled = mode === 'edit' && Boolean(docId) && supportsPublicationReview(resource.key);
 
+    const requiredRestricted = mode === 'create' && resource.fields.some(field => field.required && lockedReferenceFields.includes(field.name));
     const defaults = useMemo(() => {
         const out: Record<string, unknown> = {};
         resource.fields.forEach((field) => {
@@ -168,7 +175,7 @@ export function ResourceForm({
         if (!docId || !previewEnabled) return;
         setPreview(null);
         setPreviewError(null);
-        const values = toFlatPayload(resource.fields, getValues());
+        const values = toFlatPayload(resource.fields, getValues(), lockedReferenceFields);
         startPreview(async () => {
             try {
                 const result = await previewPublicationAction(resource.key, docId, values);
@@ -184,7 +191,8 @@ export function ResourceForm({
         setPreview(null);
         setPreviewError(null);
 
-        const payload = toFlatPayload(resource.fields, values);
+        if (requiredRestricted) { setError('A required relationship is restricted. Ask an appropriately authorized administrator to create this record.'); return; }
+        const payload = toFlatPayload(resource.fields, values, lockedReferenceFields, mode === 'edit' ? defaults : undefined);
 
         const result =
             mode === 'create'
@@ -377,7 +385,14 @@ export function ResourceForm({
                         </select>
                     );
                 case 'reference': {
-                    const options = referenceOptions[field.name] ?? [];
+                    if (lockedReferenceFields.includes(field.name)) return <p id={id} className="rounded-lg border border-line bg-page px-3 py-2 text-xs font-semibold text-ink-soft">Restricted relationship. {mode === 'edit' ? 'Existing value will be preserved.' : 'Target read permission is not available.'}</p>;
+                    const listed = referenceOptions[field.name] ?? [];
+                    const saved = defaults[field.name];
+                    // The original relation might be archived or outside the
+                    // bounded list. Preserve its value without querying a
+                    // potentially hidden label or auto-selecting the blank option.
+                    const options = typeof saved === 'string' && saved && !listed.some(option => option.value === saved)
+                        ? [{ value: saved, label: 'Current linked record (not listed)' }, ...listed] : listed;
                     return (
                         <Select
                             id={id}
@@ -464,6 +479,8 @@ export function ResourceForm({
                 </p>
             ) : null}
 
+            {requiredRestricted ? <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-ink">Creation requires access to the restricted required relationship. Ask an appropriately authorized administrator.</p> : null}
+
             {previewEnabled ? <div className="space-y-2">
                 <Button type="button" variant="outline" loading={previewPending} disabled={isSubmitting} onClick={runPreview}>Review unsaved form</Button>
                 <p className="text-xs text-muted-foreground">Checks a snapshot of the current form without saving. Rerun after making any edits.</p>
@@ -479,7 +496,7 @@ export function ResourceForm({
             ))}
 
             <div className="sticky bottom-0 flex flex-wrap items-center gap-2 rounded-panel border border-line bg-white/95 p-3 shadow-raised backdrop-blur">
-                <Button type="submit" variant="primary" loading={isSubmitting} loadingText="Saving…">
+                <Button type="submit" variant="primary" disabled={requiredRestricted} loading={isSubmitting} loadingText="Saving…">
                     <Save className="h-4 w-4" aria-hidden />
                     {mode === 'create' ? `Create ${resource.labelSingular.toLowerCase()}` : 'Save changes'}
                 </Button>

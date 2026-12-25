@@ -21,6 +21,9 @@ const HISTORICAL: readonly Guide[] = [
     { label: 'Chhattisgarh DTE historical ranks', href: '/chhattisgarh-dte-cutoffs', scope: 'Official 2026–27 B.Tech Round 2 State Quota opening and closing rank pairs; specific entrance rank list is not stated.', matches: /\b(?:chhattisgarh\s+dte|cg\s+dte)\b/ },
     { label: 'Punjab PTU historical ranks', href: '/punjab-ptu-cutoffs', scope: 'Official 2025–26 first-round B.Tech Max Rank cells; rank-list type is unspecified.', matches: /\b(?:punjab\s+ptu|ikgptu)\b/ },
     { label: 'Haryana HSTES historical ranks', href: '/haryana-hstes-cutoffs', scope: 'Official 2025–26 previous-session selected institution–branch Min/Max rank tables, retaining Co No and category scope.', matches: /\b(?:haryana\s+hstes|hstes)\b/ },
+    { label: 'Himachal HPCET historical cutoff values', href: '/himachal-hpcet-cutoffs', scope: 'Official 2026–27 Round 2 cutoff values; the report does not identify units, so they are not interpreted as ranks, marks or percentiles.', matches: /\b(?:himachal\s+hpcet|hpcet)\b/ },
+    { label: 'JAC Delhi historical ranks', href: '/jac-delhi-cutoffs', scope: 'Official 2026–27 Round 4 institution-specific JEE Main CRL/overall rank records, exact region/category/campus scope.', matches: /\bjac\s+delhi\b/ },
+    { label: 'NIFT UG historical ranks', href: '/nift-ug-historical-ranks', scope: 'Official 2026 UG Round 3 Common Merit Rank opening/closing pairs, exact campus, programme and quota labels.', matches: /\bnift\s+ug\b/ },
     { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs', scope: 'Official 2024 vocational archive with separately reported historical ranks and marks; not the general academic stream.', matches: /\btnea\b.*\bvocational\b|\bvocational\b.*\btnea\b/ },
 ];
 const ROUTES: readonly Guide[] = [

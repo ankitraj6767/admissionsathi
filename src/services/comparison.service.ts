@@ -6,11 +6,14 @@ import {
     incrementCollegeCompareCounts,
 } from '@/db/repositories/college.repository';
 import {
-    findComparisonByShareId,
-    incrementComparisonViews,
-    upsertComparison,
+    createComparisonShare,
+    readPublicComparisonShare,
+    revokePublicComparisonShare,
 } from '@/db/repositories/system.repository';
 import { toPlain } from '@/db/repositories/base.repository';
+import { lookupComparisonShare, mintComparisonShare, publicComparisonShareSlugs, validComparisonShareSelection } from '@/lib/comparison-share-access';
+import { rateLimit } from '@/lib/rate-limit';
+import { logger } from '@/lib/logger';
 import {
     comparisonSourceStatus,
     normalizeComparisonSlugs,
@@ -167,38 +170,78 @@ export async function buildComparison(slugs: string[]): Promise<ComparisonPayloa
     };
 }
 
-/** Persists a comparison so it can be shared with a short URL. */
+export interface CreatedComparisonShare {
+    shareId: string;
+    expiresAt: string;
+    /** Guest-only revocation capability. Never include in a public share URL. */
+    revocationProof?: string;
+}
+
+/** Creates an expiring public comparison capability for selected published
+ * catalogue slugs. The visible comparison toolbar continues to support direct
+ * public slug URLs without storing personal information. */
 export async function saveComparison(input: {
     slugs: string[];
     userId?: string;
-    anonymousId?: string;
     title?: string;
-}): Promise<string> {
-    const slugs = normalizeComparisonSlugs(input.slugs);
-    const colleges = await getCollegesBySlugs(slugs);
-    const ordered = slugs.map((slug) => colleges.find((c) => c.slug === slug)).filter((c): c is CollegeDoc => Boolean(c));
-    // Validate the actual public entities server-side rather than accepting arbitrary slugs.
-    if (ordered.length !== slugs.length || ordered.length < 2) throw new Error('Select at least two published colleges to share a comparison.');
-    const shareId = Math.random().toString(36).slice(2, 10);
+}): Promise<CreatedComparisonShare> {
+    const slugs = validComparisonShareSelection(input.slugs);
+    if (!slugs) throw new Error('Select at least two published colleges to share a comparison.');
+    const colleges = await getCollegesBySlugs(slugs).catch(() => { throw new Error('Comparison share could not be created.'); });
+    const ordered = slugs.map(slug => colleges.find(college => college.slug === slug)).filter((college): college is CollegeDoc => Boolean(college));
+    if (ordered.length !== slugs.length) throw new Error('Select at least two published colleges to share a comparison.');
 
-    await upsertComparison({
-        shareId,
-        user: input.userId,
-        anonymousId: input.anonymousId,
-        colleges: ordered.map((college) => college._id),
-        collegeSlugs: slugs,
-        title: input.title,
-    });
-
-    await incrementCollegeCompareCounts(slugs);
-
-    return shareId;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        const share = mintComparisonShare(input.userId);
+        try {
+            await createComparisonShare({
+                shareId: share.storedId,
+                user: input.userId,
+                colleges: ordered.map(college => college._id),
+                collegeSlugs: slugs,
+                // The optional account-owned title stays private; guest
+                // tracking and free text are unnecessary for a public share.
+                title: input.userId ? input.title : undefined,
+                shareExpiresAt: share.expiresAt,
+                guestRevocationHash: share.guestRevocationHash,
+            });
+        } catch (error) {
+            if (error && typeof error === 'object' && 'code' in error && error.code === 11000) continue;
+            throw new Error('Comparison share could not be created.');
+        }
+        try { await incrementCollegeCompareCounts(slugs); }
+        catch { logger.warn('comparison.share_counter_failed'); }
+        return { shareId: share.shareId, expiresAt: share.expiresAt.toISOString(), revocationProof: share.revocationProof };
+    }
+    throw new Error('Comparison share could not be created.');
 }
 
-/** Reads a shared comparison and counts the view (the returned count includes it). */
-export async function getComparisonByShareId(shareId: string) {
-    if (!/^[a-zA-Z0-9_-]{1,32}$/.test(shareId)) return null;
-    await incrementComparisonViews(shareId);
-    const comparison = await findComparisonByShareId(shareId);
-    return comparison ? toPlain(comparison) : null;
+/** Public bearer read: deliberately returns only a small exact slug
+ * selection. Invalid/revoked/expired/rate-limited shares are unavailable. */
+export async function getComparisonByShareId(shareId: string): Promise<{ collegeSlugs: string[]; unavailableCount?: number } | null> {
+    const lookup = lookupComparisonShare(shareId);
+    if (!lookup) return null;
+    if (!(await rateLimit({ key: 'compare:share-read', limit: 45, windowSeconds: 60 })).success) return null;
+    try {
+        const row = await readPublicComparisonShare(lookup);
+        const candidates = publicComparisonShareSlugs(row?.collegeSlugs);
+        if (!candidates.length) return null;
+        const published = await getCollegesBySlugs(candidates, { _id: 0, slug: 1 });
+        const collegeSlugs = candidates.filter(slug => published.some(college => college.slug === slug));
+        if (collegeSlugs.length === 0) return null;
+        const unavailableCount = candidates.length - collegeSlugs.length;
+        return { collegeSlugs, ...(unavailableCount ? { unavailableCount } : {}) };
+    } catch {
+        logger.warn('comparison.share_read_failed');
+        return null;
+    }
+}
+
+export async function revokeComparisonShare(input: { token: string; userId?: string; guestProof?: string }): Promise<boolean> {
+    try {
+        return await revokePublicComparisonShare(input);
+    } catch {
+        logger.warn('comparison.share_revoke_failed');
+        return false;
+    }
 }

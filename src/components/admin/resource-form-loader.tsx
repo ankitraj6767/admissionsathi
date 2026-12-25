@@ -1,4 +1,6 @@
 import { ResourceForm } from './resource-form';
+import { lockedReferenceFields } from '@/lib/admin/reference-access';
+import type { SessionActor } from '@/lib/auth/rbac';
 import { adminFormViewSnapshot } from '@/lib/admin/view-data';
 import { getReferenceOptions } from '@/services/admin/crud.service';
 import type { AdminResource } from '@/config/admin-resources';
@@ -9,6 +11,7 @@ import type { AdminResource } from '@/config/admin-resources';
  */
 export async function ResourceFormLoader({
   resource,
+  actor,
   mode,
   docId,
   initialValues,
@@ -16,17 +19,22 @@ export async function ResourceFormLoader({
   canDelete,
 }: {
   resource: AdminResource;
+  actor: SessionActor;
   mode: 'create' | 'edit';
   docId?: string;
   initialValues: Record<string, unknown>;
   publicUrl?: string;
   canDelete: boolean;
 }) {
-  const referenceFields = resource.fields.filter((field) => field.type === 'reference' && field.refModel);
+  const locked = lockedReferenceFields(actor, resource);
+  const referenceFields = resource.fields.filter((field) => field.type === 'reference' && field.refModel && !locked.includes(field.name));
+  // Restrict the snapshot before crossing the client boundary; not simply
+  // hiding a control whose ID is still in the React Server Component payload.
+  const initial = adminFormViewSnapshot({ ...resource, fields: resource.fields.filter(field => !locked.includes(field.name)) }, initialValues);
 
   const entries = await Promise.all(
     referenceFields.map(async (field) => {
-      const options = await getReferenceOptions(field.refModel!, field.refLabelField ?? 'name');
+      const options = await getReferenceOptions(actor, field.refModel!, field.refLabelField ?? 'name');
       return [field.name, options] as const;
     }),
   );
@@ -43,7 +51,8 @@ export async function ResourceFormLoader({
       }}
       mode={mode}
       docId={docId}
-      initialValues={adminFormViewSnapshot(resource, initialValues)}
+      initialValues={initial}
+      lockedReferenceFields={locked}
       referenceOptions={Object.fromEntries(entries)}
       publicUrl={publicUrl}
       canDelete={canDelete}

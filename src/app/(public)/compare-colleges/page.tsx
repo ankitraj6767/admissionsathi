@@ -32,7 +32,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const params = await searchParams;
     const slugs = normalizeComparisonSlugs(params.colleges ?? params.slugs);
-    return buildMetadata({
+    return { ...buildMetadata({
         title: slugs.length
             ? `Compare ${slugs.length} colleges — Fees, Ranking & Placements`
             : 'Compare Colleges — Fees, Ranking, Placements & Facilities',
@@ -40,7 +40,8 @@ export async function generateMetadata({
             'Compare up to four colleges side by side on reported fees, ranking, ratings, placements, facilities and academics, with source and year context.',
         path: '/compare-colleges',
         noIndex: params.colleges !== undefined || params.slugs !== undefined || params.share !== undefined,
-    });
+        noFollow: params.share !== undefined,
+    }), ...(params.share !== undefined ? { referrer: 'no-referrer' as const } : {}) };
 }
 
 export default async function CompareCollegesPage({
@@ -51,16 +52,20 @@ export default async function CompareCollegesPage({
     const params = await searchParams;
     const explicit = params.colleges !== undefined || params.slugs !== undefined || params.share !== undefined;
     let slugs = normalizeComparisonSlugs(params.colleges ?? params.slugs);
+    let sharedUnavailable = 0;
 
     if (slugs.length === 0 && typeof params.share === 'string') {
         const shared = await getComparisonByShareId(params.share);
-        if (shared) slugs = normalizeComparisonSlugs(shared.collegeSlugs);
+        if (shared) {
+            slugs = normalizeComparisonSlugs(shared.collegeSlugs);
+            sharedUnavailable = shared.unavailableCount ?? 0;
+        }
     }
 
     const comparison = slugs.length > 0 ? await buildComparison(slugs) : null;
     const selected = comparison?.colleges ?? [];
     const suggestions = selected.length === 0 ? toPlain(await listFeaturedColleges(6)) : [];
-    const missing = slugs.length - selected.length;
+    const missing = sharedUnavailable + slugs.length - selected.length;
 
     return (
         <>

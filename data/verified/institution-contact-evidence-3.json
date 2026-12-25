@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "public institution-issued admissions office channels and exact admissions source references only; not admissions status or personalised advice",
+  "rows": [
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "institutionName": "Central University of Jammu",
+      "offices": [
+        {
+          "label": "Admissions enquiries",
+          "sourceUrl": "https://www.cujammu.ac.in/static/homepage/admissions/2026_27/ncet/5th_cutoff.pdf#page=1",
+          "sourceNote": "University notice for B.Sc.-B.Ed (Secondary) lists a cycle-specific admissions mailbox. Check the next cycle separately.",
+          "cycleLabel": "AY 2026–27 ITEP admission notice",
+          "email": "admissions2026@cujammu.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-jammu",
+      "institutionName": "All India Institute of Medical Sciences Jammu",
+      "offices": [
+        {
+          "label": "Undergraduate academic section",
+          "sourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/08/UG-Prospectus.pdf#page=26",
+          "sourceNote": "Issuer undergraduate prospectus directs communications to this shared Academic Section mailbox at Vijaypur; reconfirm for the current intake.",
+          "cycleLabel": "2025 UG prospectus (historical)",
+          "email": "academicssection@aiimsjammu.edu.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+      "institutionName": "Baba Ghulam Shah Badshah University",
+      "offices": [
+        {
+          "label": "General university enquiries",
+          "sourceUrl": "https://bgsbu.ac.in/contact",
+          "sourceNote": "The university contact page expressly includes admissions and academic enquiries among its purposes. This is the general university mailbox and helpline, not a dedicated admissions office.",
+          "email": "info@bgsbu.ac.in",
+          "phone": "01962241002"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-islamic-university-science-technology",
+      "institutionName": "Islamic University of Science and Technology",
+      "offices": [
+        {
+          "label": "Admission officials",
+          "sourceUrl": "https://iust.ac.in/Notifications/Admissions/260615211338.pdf#page=1",
+          "sourceNote": "Issuer academic-affairs notice lists the shared admissions role mailbox; the notice concerns specified programmes in 2026, not future intake.",
+          "cycleLabel": "2026 admission notification",
+          "email": "admissions@iust.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-sindhu-central-university",
+      "institutionName": "Sindhu Central University",
+      "offices": [
+        {
+          "label": "Admissions enquiries",
+          "sourceUrl": "https://sindhucu.ac.in/pdffiles/AdmissionNotice_2025-26.pdf#page=3",
+          "sourceNote": "University admission notice lists the shared admissions mailbox. This historical contact is not confirmation of its current operation.",
+          "cycleLabel": "AY 2025–26 admission notice (historical)",
+          "email": "admissions@sindhucu.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-university-ladakh",
+      "institutionName": "University of Ladakh",
+      "offices": [
+        {
+          "label": "Undergraduate admission route (source only)",
+          "sourceUrl": "https://dcs.uol.ac.in/Uploads/news/UG%20Admission%20Notification%202025-26.pdf#page=1",
+          "sourceNote": "Issuer notice for constituent colleges directs applicants to contact their respective colleges for counselling. No reviewed direct admissions role mailbox or telephone included here.",
+          "cycleLabel": "AY 2025–26 constituent college UG notice (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "institutionName": "Mahatma Gandhi Central University",
+      "offices": [
+        {
+          "label": "Ph.D. admission help desk",
+          "sourceUrl": "https://mgcub.ac.in/storage/content_files/1796480185_%5BMGCU%20e-Prospectus%20for%20Academic%20Year%202026-27%5D%20%5BAdmission%20in%20various%20Ph.D.%20Programmes%20of%20Study%5D%20%5BUpdated%20as%20on%2004.12.2026%5D.pdf#page=41",
+          "sourceNote": "Shared help desk inbox in the updated 4 December 2026 Ph.D. prospectus. Personal staff contacts omitted.",
+          "cycleLabel": "AY 2026–27 Ph.D. prospectus",
+          "email": "admissions@mgcub.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-patna-university",
+      "institutionName": "Patna University",
+      "offices": [
+        {
+          "label": "University enquiry counter",
+          "sourceUrl": "https://pup.ac.in/ContactUs.aspx",
+          "sourceNote": "Official contact page identifies this enquiry counter telephone. It is a general office route, not a dedicated admissions decision line.",
+          "phone": "06122678008"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-lalit-narayan-mithila-university",
+      "institutionName": "Lalit Narayan Mithila University",
+      "offices": [
+        {
+          "label": "Enrollment portal instructions (source only)",
+          "sourceUrl": "https://lnmu.ac.in/upload/Notice/30-Oct-20260605.pdf#page=2",
+          "sourceNote": "Issuer October 2026 instructions identify the academic institution portal for enrollment. This is a historical enrollment guide, not a new application or admission support line.",
+          "cycleLabel": "AY 2026–27 enrollment instructions"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-ranchi-university",
+      "institutionName": "Ranchi University",
+      "offices": [
+        {
+          "label": "University admissions route (source only)",
+          "sourceUrl": "https://www.ranchiuniversity.ac.in/contact",
+          "sourceNote": "The official institutional contact page links to Admission via Chancellor Portal. Check that linked route and programme information; direct applicant helpdesk details are not asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vinoba-bhave-university",
+      "institutionName": "Vinoba Bhave University",
+      "offices": [
+        {
+          "label": "Postgraduate diploma application route (source only)",
+          "sourceUrl": "https://www.vbu.ac.in/ftpwebapps/vbu/resources/vbu_web/notice/notice35.pdf#page=1",
+          "sourceNote": "Issuer notice identifies the Chancellor Portal application route for PG Diploma in Guidance and Counselling. Personal mobile numbers and historic application deadlines are not reproduced here.",
+          "cycleLabel": "AY 2026–27 PG diploma notice"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-himachal-pradesh-university",
+      "institutionName": "Himachal Pradesh University",
+      "offices": [
+        {
+          "label": "Online admission telephone",
+          "sourceUrl": "https://www.hpuniv.ac.in/innerpage/contact-us.php",
+          "sourceNote": "University contact directory identifies a distinct Online Admission line. Confirm the relevant programme and cycle before calling.",
+          "phone": "01772833648"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "offices": [
+        {
+          "label": "Admission help line",
+          "sourceUrl": "https://www.igntu.ac.in/admission",
+          "sourceNote": "University admission page lists a shared admission helpline mailbox; the page separately identifies closed 2026–27 intakes, so this contact is not evidence of availability.",
+          "email": "igntuhelpdesk@igntu.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "offices": [
+        {
+          "label": "Undergraduate admissions enquiry",
+          "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Notice-Regarding-Portal-Opening-for-New-Registration-CUET-UG-NCET-ITEP--Non-CUET-Mode-in-UG-Programmes-2026-27.pdf#page=1",
+          "sourceNote": "University third-counselling notice published a role mailbox and office telephone; the notice is not confirmation of a current open intake.",
+          "cycleLabel": "AY 2026–27 UG counselling notice",
+          "email": "admission@dhsgsu.edu.in",
+          "phone": "07582297123"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-haryana",
+      "institutionName": "Central University of Haryana",
+      "offices": [
+        {
+          "label": "General admission help line",
+          "sourceUrl": "https://cucc.cuh.ac.in/admission.aspx",
+          "sourceNote": "Official university admissions page lists a shared general admission mailbox. Mobile helpline omitted; confirm the relevant programme notice separately.",
+          "cycleLabel": "AY 2026–27 admission page",
+          "email": "admissions@cuh.ac.in"
+        }
+      ]
+    }
+  ]
+}

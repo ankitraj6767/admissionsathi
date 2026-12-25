@@ -1,0 +1,2773 @@
+{
+  "year": 2026,
+  "session": "2026-27",
+  "round": "Round 2",
+  "examBasis": "B.Tech ( HPCET )",
+  "metric": "Published cutoff value (unit not stated)",
+  "issuer": "Himachal Pradesh Technical University",
+  "noticeDate": "2026-07-20",
+  "reviewedOn": "2026-12-26",
+  "source": "https://himtu.ac.in/sites/default/files/2026-07/20072026_Cut-off%20B.Tech%20HPCET-2026%20Round%202.pdf",
+  "portal": "https://himtu.ac.in/notice-board?page=28",
+  "sourceSha256": "59471664a22c9753647c024add408fb3269385d3d24bca8f45c8252374411d4f",
+  "institutions": [
+    {
+      "key": "institution-1",
+      "name": "Atal Bihari Vajpayee Government Institute of Engineering & Technology, Pragti Nagar, Distt. Shimla (HP)"
+    },
+    {
+      "key": "institution-2",
+      "name": "Government Hydro Engineering College, Bandla, Distt. Bilaspur (HP)"
+    },
+    {
+      "key": "institution-3",
+      "name": "Jawaharlal Nehru Government Engineering College, Sundernagar, (NBA Accredited) Distt. Mandi (HP)"
+    },
+    {
+      "key": "institution-4",
+      "name": "Mahatma Gandhi Government Engineering College Kotla (Jeori), Tehsil Rampur, Distt. Shimla (HP)"
+    },
+    {
+      "key": "institution-5",
+      "name": "Rajiv Gandhi Government Engineering College, Nagrota Bagwan, Distt. Kangra (HP)"
+    },
+    {
+      "key": "institution-6",
+      "name": "School of Computer Science Engg. & Technology, Govt. College Dharmashala, Distt. Kangra (HP)"
+    },
+    {
+      "key": "institution-7",
+      "name": "School of Engineering & Technology, Himachal Pradesh Technical University, Hamirpur (HP)"
+    },
+    {
+      "key": "institution-8",
+      "name": "Green Hills Engineering College, Distt. Solan (HP)"
+    },
+    {
+      "key": "institution-9",
+      "name": "Himachal Institute of Engineering & Technology, Shahpur, Distt. Kangra (HP)"
+    }
+  ],
+  "records": [
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "234",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "165",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "SPT",
+      "valueRaw": "222",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 7
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "186",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "86",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "198",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "226",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "85",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "110",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "182",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "269",
+      "page": 1,
+      "tableRow": 1,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "357",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "288",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "187",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "PH",
+      "valueRaw": "131",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 6
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "292",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "185",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "330",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "172",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "280",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "350",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "CSE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "385",
+      "page": 1,
+      "tableRow": 2,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "256",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "200",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "221",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "49",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "104",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "ST",
+      "subcategory": "DEF",
+      "valueRaw": "134",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 14
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "223",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "113",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "224",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "234",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "EE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "286",
+      "page": 1,
+      "tableRow": 3,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "293",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "185",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "235",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "259",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "113",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "275",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "234",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "255",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "279",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-1",
+      "branch": "ECE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "318",
+      "page": 1,
+      "tableRow": 4,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "242",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "181",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "199",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "190",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "87",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "210",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "201",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "91",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "168",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "201",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "265",
+      "page": 1,
+      "tableRow": 5,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "350",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "302",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "305",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "220",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "272",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "325",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "299",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "203",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "OBC",
+      "subcategory": "SPT",
+      "valueRaw": "123",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 20
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "280",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "370",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "KM",
+      "subcategory": null,
+      "valueRaw": "139",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 24
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "CSE-AIDS",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "374",
+      "page": 1,
+      "tableRow": 6,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "278",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "220",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "132",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "241",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "93",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "111",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "BA",
+      "valueRaw": "136",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 11
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "SPT",
+      "valueRaw": "206",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 12
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "ST",
+      "subcategory": "IRDP",
+      "valueRaw": "147",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 15
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "236",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "130",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "256",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "272",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-2",
+      "branch": "EE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "294",
+      "page": 1,
+      "tableRow": 7,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "286",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "227",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "231",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "231",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "220",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "134",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "151",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "220",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "422",
+      "page": 1,
+      "tableRow": 8,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "395",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "361",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "389",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "233",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "241",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "370",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "CSE-AIML",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "441",
+      "page": 1,
+      "tableRow": 9,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "336",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "84",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "283",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "122",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "152",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "318",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "ST",
+      "subcategory": "DEF",
+      "valueRaw": "102",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 14
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "304",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "167",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "118",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "321",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ECE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "376",
+      "page": 1,
+      "tableRow": 10,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "264",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "174",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "180",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "217",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "213",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "233",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "126",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "206",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "ME",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "283",
+      "page": 1,
+      "tableRow": 11,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "235",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "135",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "173",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "193",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "59",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "210",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "166",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-3",
+      "branch": "TE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "277",
+      "page": 1,
+      "tableRow": 12,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "222",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "143",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "179",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "63",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "185",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "111",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "176",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "228",
+      "page": 1,
+      "tableRow": 13,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "231",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "155",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "SPT",
+      "valueRaw": "150",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 7
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "201",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "184",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "209",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "153",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "93",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "186",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "BHA",
+      "subcategory": null,
+      "valueRaw": "230",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 22
+    },
+    {
+      "institutionKey": "institution-4",
+      "branch": "ME",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "260",
+      "page": 1,
+      "tableRow": 14,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "230",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "164",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "218",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "207",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "115",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "217",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "186",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "183",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "265",
+      "page": 1,
+      "tableRow": 15,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "344",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "284",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "194",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "302",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "210",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "ST",
+      "subcategory": "DEF",
+      "valueRaw": "229",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 14
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "ST",
+      "subcategory": "IRDP",
+      "valueRaw": "208",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 15
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "306",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "325",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "377",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "CSE-AIDS",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "375",
+      "page": 1,
+      "tableRow": 16,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "274",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "189",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "200",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "SPT",
+      "valueRaw": "197",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 7
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "251",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "140",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "273",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "233",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "170",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "187",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "256",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "EE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "296",
+      "page": 1,
+      "tableRow": 17,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "289",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "245",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "GENERAL",
+      "subcategory": "BA",
+      "valueRaw": "263",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 5
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "260",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "ST",
+      "subcategory": "DEF",
+      "valueRaw": "135",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 14
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "ST",
+      "subcategory": "BA",
+      "valueRaw": "50",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 16
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "266",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "110",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "161",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "277",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "314",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ECE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "321",
+      "page": 1,
+      "tableRow": 18,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "235",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "231",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "208",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "ST",
+      "subcategory": "IRDP",
+      "valueRaw": "186",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 15
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "230",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "193",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "245",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-5",
+      "branch": "ME",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "262",
+      "page": 1,
+      "tableRow": 19,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "318",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "251",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "261",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "DEF",
+      "valueRaw": "87",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 9
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "277",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "289",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "180",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "276",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-6",
+      "branch": "CSE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "332",
+      "page": 1,
+      "tableRow": 20,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "337",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "310",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "SPT",
+      "valueRaw": "220",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 7
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "310",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "330",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "305",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "DEF",
+      "valueRaw": "204",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 18
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "180",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "312",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "KM",
+      "subcategory": null,
+      "valueRaw": "343",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 24
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "364",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-7",
+      "branch": "CSE",
+      "category": "NRI",
+      "subcategory": null,
+      "valueRaw": "168",
+      "page": 1,
+      "tableRow": 21,
+      "tableColumn": 26
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "119",
+      "page": 1,
+      "tableRow": 22,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "83",
+      "page": 1,
+      "tableRow": 22,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "92",
+      "page": 1,
+      "tableRow": 22,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "97",
+      "page": 1,
+      "tableRow": 22,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "171",
+      "page": 1,
+      "tableRow": 22,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "241",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "174",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "211",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "190",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "196",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "BHA",
+      "subcategory": null,
+      "valueRaw": "135",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 22
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "230",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "CSE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "276",
+      "page": 1,
+      "tableRow": 23,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "142",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "137",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "119",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "105",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "118",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "59",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "EE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "174",
+      "page": 1,
+      "tableRow": 24,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "106",
+      "page": 1,
+      "tableRow": 25,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "ME",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "104",
+      "page": 1,
+      "tableRow": 25,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "102",
+      "page": 1,
+      "tableRow": 25,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-8",
+      "branch": "ME",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "148",
+      "page": 1,
+      "tableRow": 25,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "125",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "79",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "91",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "105",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "30",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "86",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "157",
+      "page": 1,
+      "tableRow": 26,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "287",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "GENERAL",
+      "subcategory": "DEF",
+      "valueRaw": "204",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 4
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "173",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "SC",
+      "subcategory": "IRDP",
+      "valueRaw": "131",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 10
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "230",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "238",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "BHA",
+      "subcategory": null,
+      "valueRaw": "265",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 22
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "283",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "CSE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "303",
+      "page": 1,
+      "tableRow": 27,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "164",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "129",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "96",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "143",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "60",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "TFW",
+      "subcategory": null,
+      "valueRaw": "163",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 23
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "EEE",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "196",
+      "page": 1,
+      "tableRow": 28,
+      "tableColumn": 25
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "GENERAL",
+      "subcategory": "Main",
+      "valueRaw": "119",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 3
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "SC",
+      "subcategory": "Main",
+      "valueRaw": "109",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 8
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "ST",
+      "subcategory": "Main",
+      "valueRaw": "48",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 13
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "Main",
+      "valueRaw": "110",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 17
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "OBC",
+      "subcategory": "IRDP",
+      "valueRaw": "65",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 19
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "EWS",
+      "subcategory": null,
+      "valueRaw": "60",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 21
+    },
+    {
+      "institutionKey": "institution-9",
+      "branch": "ME",
+      "category": "AIQ",
+      "subcategory": null,
+      "valueRaw": "212",
+      "page": 1,
+      "tableRow": 29,
+      "tableColumn": 25
+    }
+  ]
+}

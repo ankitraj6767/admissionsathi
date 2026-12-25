@@ -7,14 +7,14 @@ vi.mock('@/db/repositories/college.repository', () => ({
     incrementCollegeCompareCounts: vi.fn(),
 }));
 vi.mock('@/db/repositories/system.repository', () => ({
-    findComparisonByShareId: vi.fn(),
-    incrementComparisonViews: vi.fn(),
-    upsertComparison: vi.fn(),
+    readPublicComparisonShare: vi.fn(),
+    revokePublicComparisonShare: vi.fn(),
+    createComparisonShare: vi.fn(),
 }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (value: unknown) => value }));
 
 import { getCollegesBySlugs, countActiveCollegeCourses } from '@/db/repositories/college.repository';
-import { upsertComparison } from '@/db/repositories/system.repository';
+import { createComparisonShare } from '@/db/repositories/system.repository';
 import { buildComparison, saveComparison } from '@/services/comparison.service';
 
 const real = {
@@ -60,6 +60,6 @@ describe('comparison service', () => {
         vi.mocked(getCollegesBySlugs).mockResolvedValue([real]);
         await expect(saveComparison({ slugs: ['real-college', 'unavailable'] })).rejects.toThrow('published colleges');
         await expect(saveComparison({ slugs: ['real-college', 'real-college'] })).rejects.toThrow('published colleges');
-        expect(upsertComparison).not.toHaveBeenCalled();
+        expect(createComparisonShare).not.toHaveBeenCalled();
     });
 });

@@ -24,12 +24,13 @@ import { safeInternalPath, safeWebUrl } from '@/lib/url';
 import { activeRedirectRuleError } from '@/lib/redirect-pattern';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } from '@/lib/auth/admin-mutation';
-import { resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
+import { AuthorizationError, can, isStaff, resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
 import { readLiveRolePermissions } from '@/db/repositories/live-access.repository';
 import { knownRoleKeys, resolveLiveAccess } from '@/lib/auth/live-permissions';
 import { hasSourceClaimPolicy, isSourceClaimField, sourceClaimGuardFields, validateSourceClaimMutation } from '@/lib/admin/source-claims';
 import { requiresRetainedOwner } from '@/lib/auth/owner-safety';
 import { withRetainedRecoveryOwner } from '@/db/repositories/owner-safety.repository';
+import { authorizeReferenceChanges, referenceReadPermission } from '@/lib/admin/reference-access';
 import { adminDetailProjection, adminDetailViewSnapshot, adminListProjection, adminListViewRow } from '@/lib/admin/view-data';
 import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/lib/admin/list-controls';
 import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
@@ -147,8 +148,8 @@ function fieldSchema(field: AdminField): z.ZodTypeAny {
                 .string()
                 .max(40)
                 .optional()
-                .refine((v) => field.name !== 'counsellor' || !v || /^[0-9a-f]{24}$/i.test(v), 'Choose a valid counsellor')
-                .transform((v) => (v && Types.ObjectId.isValid(v) ? v : undefined));
+                .refine((v) => v === undefined || v === '' || /^[0-9a-f]{24}$/i.test(v), 'Choose a valid reference')
+                .transform((v) => (v && Types.ObjectId.isValid(v) ? v.toLowerCase() : undefined));
         case 'url':
             /**
              * Normalised as well as validated: an editor typing `example.org`
@@ -302,6 +303,11 @@ function toUpdatePayload(
         .forEach((field) => {
             const raw = values[field.name];
 
+            if (field.type === 'reference') {
+                if (Object.hasOwn(values, field.name)) payload[field.name] = raw === '' ? undefined : raw;
+                return;
+            }
+
             if (isSourceClaimField(resource.model, field.name) || (resource.model === 'CounsellingBooking' && ([...BOOKING_SLOT_FIELDS, 'followUpAt'] as readonly string[]).includes(field.name))) {
                 if (!Object.hasOwn(values, field.name)) return;
                 if (raw === undefined || raw === '') {
@@ -378,10 +384,14 @@ export async function getResourceDoc(
 
 /** Reference options for the form pickers (bounded). */
 export async function getReferenceOptions(
+    actor: SessionActor,
     refModel: string,
     labelField: string,
     search?: string,
 ): Promise<{ label: string; value: string }[]> {
+    const permission = referenceReadPermission(refModel, labelField);
+    if (!permission) throw new NotFoundError('Unknown reference label.');
+    if (!isStaff(actor) || !can(actor, permission)) throw new AuthorizationError();
     const rows = await listAdminReferenceOptions(refModel, labelField, search);
 
     return rows.map((row) => ({
@@ -425,8 +435,10 @@ async function applyDenormalisation(
         labelField: string,
         targetField: string,
     ) => {
+        if (!Object.hasOwn(payload, refField)) return;
         const id = payload[refField];
-        if (!id || typeof id !== 'string') return;
+        if (id === undefined || id === null || id === '') { payload[targetField] = undefined; return; }
+        if (typeof id !== 'string') return;
         const value = await findAdminFieldValue(refModel, id, labelField);
         if (value) payload[targetField] = value;
     };
@@ -495,6 +507,7 @@ export async function createResourceDoc(
     const model = modelFor(resource);
 
     const payload = toUpdatePayload(resource, values);
+    authorizeReferenceChanges(actor, resource, null, payload);
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
     validateSourceClaimMutation(resource.model, null, payload);
     validateActiveRedirect(resource, null, payload);
@@ -544,6 +557,7 @@ export async function updateResourceDoc(
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
     const payload = toUpdatePayload(resource, values);
+    authorizeReferenceChanges(actor, resource, existing, payload);
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
     validateSourceClaimMutation(resource.model, existing, payload);
     validateActiveRedirect(resource, existing, payload);

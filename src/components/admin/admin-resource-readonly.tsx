@@ -22,7 +22,7 @@ function describeValue(field: AdminField, value: unknown, doc: Record<string, un
 }
 
 /** Read access does not load editable reference-pickers or expose save controls. */
-export function AdminResourceReadonly({ resource, doc, publicUrl }: { resource: AdminResource; doc: Record<string, unknown>; publicUrl?: string }) {
+export function AdminResourceReadonly({ resource, doc, publicUrl, lockedReferenceFields = [] }: { resource: AdminResource; doc: Record<string, unknown>; publicUrl?: string; lockedReferenceFields?: string[] }) {
     const groups = new Map<string, AdminField[]>();
     for (const field of resource.fields) {
         const group = field.group ?? 'Details';
@@ -35,7 +35,7 @@ export function AdminResourceReadonly({ resource, doc, publicUrl }: { resource: 
             <dl className="grid gap-3 sm:grid-cols-2">
                 {fields.map((field) => <div key={field.name} className={'min-w-0 rounded-xl bg-page p-3 ' + (field.colSpan === 2 ? 'sm:col-span-2' : '')}>
                     <dt className="text-xs font-bold text-ink-soft">{field.label}</dt>
-                    <dd className="mt-1 whitespace-pre-wrap break-all text-sm text-ink">{describeValue(field, readPath(doc, field.name), doc)}</dd>
+                    <dd className="mt-1 whitespace-pre-wrap break-all text-sm text-ink">{field.type === 'reference' && lockedReferenceFields.includes(field.name) ? 'Restricted relationship' : describeValue(field, readPath(doc, field.name), doc)}</dd>
                 </div>)}
             </dl>
         </section>)}

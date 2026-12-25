@@ -265,7 +265,11 @@ export const SavedItem = registerModel<SavedItemDoc, Model<SavedItemDoc>>(
 
 export interface ComparisonDoc {
     _id: Types.ObjectId;
+    /** Legacy raw ID or a hash of a newly minted public read capability. */
     shareId: string;
+    shareExpiresAt?: Date;
+    shareRevokedAt?: Date;
+    guestRevocationHash?: string;
     user?: Types.ObjectId;
     anonymousId?: string;
     colleges: Types.ObjectId[];
@@ -279,6 +283,9 @@ export interface ComparisonDoc {
 const comparisonSchema = new Schema<ComparisonDoc>(
     {
         shareId: { type: String, required: true, unique: true, trim: true },
+        shareExpiresAt: Date,
+        shareRevokedAt: Date,
+        guestRevocationHash: { type: String, select: false },
         user: { type: Schema.Types.ObjectId, ref: 'User', index: true },
         anonymousId: { type: String, trim: true },
         colleges: [{ type: Schema.Types.ObjectId, ref: 'College' }],

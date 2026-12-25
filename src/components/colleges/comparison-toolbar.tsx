@@ -220,7 +220,8 @@ export function ComparisonToolbar({
             {shareUrl && (
                 <div className="mt-2 min-w-0">
                     <label htmlFor={shareInputId} className="mb-1 block text-xs font-semibold text-ink-soft">Comparison share URL</label>
-                    <input id={shareInputId} readOnly value={shareUrl} onFocus={(event) => event.target.select()}
+                    <p id={`${shareInputId}-help`} className="mb-1 text-xs text-ink-soft">Anyone with this direct public link can view the selected college pages. It does not include personal notes or account details, and is not an expiring saved link.</p>
+                    <input id={shareInputId} aria-describedby={`${shareInputId}-help`} readOnly value={shareUrl} onFocus={(event) => event.target.select()}
                         className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 text-sm text-navy-700" />
                 </div>
             )}

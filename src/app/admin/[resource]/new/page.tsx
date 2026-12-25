@@ -26,7 +26,7 @@ export default async function AdminResourceCreatePage({
     const resource = getAdminResource(resourceKey);
     if (!resource) notFound();
 
-    await requirePermissionPage(resource.permissions.create);
+    const actor = await requirePermissionPage(resource.permissions.create);
 
     return (
         <>
@@ -40,7 +40,7 @@ export default async function AdminResourceCreatePage({
                 ]}
             />
 
-            <ResourceFormLoader resource={resource} mode="create" initialValues={{}} canDelete={false} />
+            <ResourceFormLoader actor={actor} resource={resource} mode="create" initialValues={{}} canDelete={false} />
         </>
     );
 }

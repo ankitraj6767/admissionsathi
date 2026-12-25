@@ -1,0 +1,5 @@
+# Generic lead assignment permission
+
+The dedicated lead workflow already requires `lead.assign`, but the generic registered Lead CRUD action was another path to the same assignment field. Its server-side reference guard now enforces existing staff `lead.create` or `lead.update` permission as applicable and the existing stronger `lead.assign` permission for actual new assignment, reassignment or clearing. Target counsellor read permission remains independently required. Omitted and exact unchanged IDs (including already-unassigned blank values) do not change the assignment or refresh its denormalized label. Generic editor locks the assignment field without the stronger permission.
+
+No roles are granted/modified, and no production record or notifications are modified. This is an authorization parity fix, not a replacement for the dedicated lead workflow's existing assignment timeline and counsellor-load accounting. Normal staff should continue using the dedicated lead detail/create flow.

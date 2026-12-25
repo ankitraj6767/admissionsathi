@@ -34,6 +34,9 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/chhattisgarh-dte-cutoffs', headerGroup: 'Historical rank evidence', label: 'Chhattisgarh DTE historical ranks', icon: 'BarChart3', description: 'Official 2026 round-two State Quota rank pairs', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/punjab-ptu-cutoffs', headerGroup: 'Historical rank evidence', label: 'Punjab PTU historical ranks', icon: 'BarChart3', description: 'Official 2025–26 first-round Max Rank records', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/haryana-hstes-cutoffs', headerGroup: 'Historical rank evidence', label: 'Haryana HSTES historical ranks', icon: 'BarChart3', description: 'Official 2025–26 published Min/Max rank tables', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/himachal-hpcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Himachal HPCET historical cutoffs', icon: 'BarChart3', description: 'Official 2026 Round 2 values; units not stated', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/jac-delhi-cutoffs', headerGroup: 'Historical rank evidence', label: 'JAC Delhi historical ranks', icon: 'BarChart3', description: 'Official 2026–27 Round 4 institution/category ranks', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/nift-ug-historical-ranks', headerGroup: 'Historical rank evidence', label: 'NIFT UG historical ranks', icon: 'BarChart3', description: 'Official 2026 Round 3 CMR opening/closing pairs', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 // The database must recognise inactive/archived rows for every bootstrap

@@ -5,6 +5,7 @@ import { REVIEWED_COHORTS, classifyImportIdentity, expectedImportId, type Review
 import { AuthorizationError, canAll, isStaff, type SessionActor } from '@/lib/auth/rbac';
 import neutralFirst from '../../../data/verified/official-institution-identities-1.json';
 import neutralSecond from '../../../data/verified/official-institution-identities-2.json';
+import neutralThird from '../../../data/verified/official-institution-identities-3.json';
 
 type NeutralInstitution = {
     sourceId: string; name: string; city: string; state: string; ownership: string; category: string; website: string;
@@ -17,7 +18,7 @@ export const MANIFEST_COHORTS: ManifestCohort[] = [
         key: 'nirf-' + cohort.key, label: 'NIRF 2025 · cohort ' + cohort.key, file: cohort.file, retrievedOn: cohort.retrievedOn,
         sources: cohort.institutions.map(institution => ({ kind: 'ranked' as const, institution })),
     })),
-    ...[neutralFirst, neutralSecond].map((cohort, index) => ({
+    ...[neutralFirst, neutralSecond, neutralThird].map((cohort, index) => ({
         key: 'identity-' + (index + 1), label: 'Official rank-neutral identity · cohort ' + (index + 1), file: 'data/verified/official-institution-identities-' + (index + 1) + '.json',
         retrievedOn: cohort.retrievedOn, sources: cohort.institutions.map(institution => ({ kind: 'neutral' as const, institution })),
     })),

@@ -9,7 +9,8 @@ import { backupCollegeSnapshot } from './import-verified-colleges.mjs';
 const read = file => JSON.parse(readFileSync(new URL('../data/verified/'+file,import.meta.url),'utf8').replace(/^\uFEFF/,''));
 const reviewed = read('official-institution-identities-1.json');
 const reviewed2 = read('official-institution-identities-2.json');
-const reviewedRows = [...reviewed.institutions, ...reviewed2.institutions];
+const reviewed3 = read('official-institution-identities-3.json');
+const reviewedRows = [...reviewed.institutions, ...reviewed2.institutions, ...reviewed3.institutions];
 const ranked = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json','nirf-2025-cohort-5.json'].flatMap(file=>read(file).institutions);
 const txt = max => z.string().trim().min(1).max(max);
 const https = z.string().url().refine(raw=>{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;});
@@ -28,9 +29,14 @@ const stateMeta={
   Jharkhand:{code:'JH',region:'East',isUnionTerritory:false},
   Uttarakhand:{code:'UK',region:'North',isUnionTerritory:false},
   'Himachal Pradesh':{code:'HP',region:'North',isUnionTerritory:false},
+  'Jammu and Kashmir':{code:'JK',region:'North',isUnionTerritory:true},
+  Ladakh:{code:'LA',region:'North',isUnionTerritory:true},
+  Bihar:{code:'BR',region:'East',isUnionTerritory:false},
+  'Madhya Pradesh':{code:'MP',region:'Central',isUnionTerritory:false},
+  Haryana:{code:'HR',region:'North',isUnionTerritory:false},
   Assam:{code:'AS',region:'North-East',isUnionTerritory:false},
 };
-const exactGovernmentHosts=new Set(['www.education.gov.in','www.mohfw.gov.in','www.goa.gov.in','pmssy.mohfw.gov.in','www.ugc.gov.in','dhe.odisha.gov.in']);
+const exactGovernmentHosts=new Set(['www.education.gov.in','www.mohfw.gov.in','www.goa.gov.in','pmssy.mohfw.gov.in','www.ugc.gov.in','dhe.odisha.gov.in','www.pmssy.mohfw.gov.in','highereducation.ladakh.gov.in']);
 const host=raw=>{try {return new URL(raw).hostname.toLowerCase().replace(/^www\./,'');}catch{return '';}};
 const domainMatch=(value,domain)=>Boolean(value&&domain&&(value===domain||value.endsWith('.'+domain)));
 const normal=value=>String(value??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -69,7 +75,7 @@ export function validateInstitutionIdentityCohort(input) {
     const matchNames=names(row),matchDomains=domains(row);
     for(const n of matchNames) {if(!n||registeredNames.has(n))throw new Error('Duplicate exact name');registeredNames.add(n);}
     for(const d of matchDomains){if(!d||[...registeredDomains].some(x=>domainMatch(d,x)||domainMatch(x,d)))throw new Error('Duplicate domain');registeredDomains.add(d);}
-    if(ranked.some(r=>matchNames.has(normal(r.name))||matchDomains.some(d=>domainMatch(host(r.website),d)||domainMatch(d,host(r.website)))))
+    if(ranked.some(r=>[r.name,...(Array.isArray(r.aliases)?r.aliases:[])].some(n=>matchNames.has(normal(n)))||[host(r.website),...(Array.isArray(r.legacyDomains)?r.legacyDomains:[])].some(x=>matchDomains.some(d=>domainMatch(x,d)||domainMatch(d,x)))))
       throw new Error('Ranked catalogue identity conflict: '+row.name);
     if(reviewedRows.some(r=>r.sourceId!==row.sourceId&&([...names(r)].some(n=>matchNames.has(n))||domains(r).some(x=>matchDomains.some(d=>domainMatch(x,d)||domainMatch(d,x))))))throw new Error('Reviewed cohort conflict: '+row.name);
     const category=row.category==='University'?null:row.category.toLowerCase();
@@ -90,7 +96,7 @@ export function planInstitutionIdentities(input,docs) {
     const n=names(row),ds=domains(row),slug=slugify(row.name+' '+row.city);
     const collides=c=>c.slug===slug ||
       [c.name,c.shortName,...(Array.isArray(c.aliases)?c.aliases:[])].some(x=>n.has(normal(x)))||
-      ds.some(d=>domainMatch(host(c.contact?.website),d))||
+      ds.some(d=>domainMatch(host(c.contact?.website),d)||domainMatch(d,host(c.contact?.website)))||
       (typeof c.dataSourceNote==='string'&&c.dataSourceNote.includes(marker(row)));
     const existing=docs.colleges.filter(collides);
     if(existing.length||docs.rankings.some(r=>n.has(normal(r.collegeName)))) {

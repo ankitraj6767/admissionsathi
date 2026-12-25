@@ -1,0 +1,2483 @@
+{
+  "year": 2026,
+  "round": "Round 3",
+  "scope": "NIFT UG Counselling",
+  "rankKind": "Common Merit Rank",
+  "issuer": "National Institute of Fashion Technology",
+  "reviewedOn": "2026-12-26",
+  "source": "https://admissions.nic.in/NIFT/applicant/report/orcrreport.aspx?enc=yVQCIiq12npg+pcvNJRdcz9ilgefwIQSQ1SdToHtc94zdbjP9DOMpW41HcAxyDnd",
+  "portal": "https://nift.admissions.nic.in/or-cr/",
+  "tableSha256": "a51d679b69595e0106a58ad7f8daad26f046ace17b3f0c29584f695deed988e0",
+  "records": [
+    {
+      "sourceSerial": 1164,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "5118.0",
+      "closingRankRaw": "5118.0"
+    },
+    {
+      "sourceSerial": 1165,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2985.0",
+      "closingRankRaw": "2985.0"
+    },
+    {
+      "sourceSerial": 1166,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7698.0",
+      "closingRankRaw": "7698.0"
+    },
+    {
+      "sourceSerial": 1167,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Haryana Quota",
+      "category": "SC",
+      "openingRankRaw": "8398.0",
+      "closingRankRaw": "8398.0"
+    },
+    {
+      "sourceSerial": 1168,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2197.0",
+      "closingRankRaw": "2890.0"
+    },
+    {
+      "sourceSerial": 1169,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7416.0",
+      "closingRankRaw": "7416.0"
+    },
+    {
+      "sourceSerial": 1170,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1833.0",
+      "closingRankRaw": "2472.0"
+    },
+    {
+      "sourceSerial": 1171,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "2229.0",
+      "closingRankRaw": "3066.0"
+    },
+    {
+      "sourceSerial": 1172,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1229.0",
+      "closingRankRaw": "1474.0"
+    },
+    {
+      "sourceSerial": 1173,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "5178.0",
+      "closingRankRaw": "5870.0"
+    },
+    {
+      "sourceSerial": 1174,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "6194.0",
+      "closingRankRaw": "6194.0"
+    },
+    {
+      "sourceSerial": 1175,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3113.0",
+      "closingRankRaw": "3662.0"
+    },
+    {
+      "sourceSerial": 1176,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7590.0",
+      "closingRankRaw": "9086.0"
+    },
+    {
+      "sourceSerial": 1177,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3220.0",
+      "closingRankRaw": "3220.0"
+    },
+    {
+      "sourceSerial": 1178,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "3628.0",
+      "closingRankRaw": "3628.0"
+    },
+    {
+      "sourceSerial": 1179,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1683.0",
+      "closingRankRaw": "2369.0"
+    },
+    {
+      "sourceSerial": 1180,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8951.0",
+      "closingRankRaw": "8951.0"
+    },
+    {
+      "sourceSerial": 1181,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1460.0",
+      "closingRankRaw": "1460.0"
+    },
+    {
+      "sourceSerial": 1182,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "5888.0",
+      "closingRankRaw": "5888.0"
+    },
+    {
+      "sourceSerial": 1183,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4312.0",
+      "closingRankRaw": "4766.0"
+    },
+    {
+      "sourceSerial": 1184,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "4798.0",
+      "closingRankRaw": "4798.0"
+    },
+    {
+      "sourceSerial": 1185,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2366.0",
+      "closingRankRaw": "2527.0"
+    },
+    {
+      "sourceSerial": 1186,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7042.0",
+      "closingRankRaw": "7042.0"
+    },
+    {
+      "sourceSerial": 1187,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "5446.0",
+      "closingRankRaw": "5446.0"
+    },
+    {
+      "sourceSerial": 1188,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "Meghalaya/Assam/Arunachal Pradesh/Manipur/Mizoram/Sikkim/Nagaland/Tripura Quota",
+      "category": "Open",
+      "openingRankRaw": "4399.0",
+      "closingRankRaw": "4399.0"
+    },
+    {
+      "sourceSerial": 1189,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3517.0",
+      "closingRankRaw": "3630.0"
+    },
+    {
+      "sourceSerial": 1190,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "Meghalaya/Assam/Arunachal Pradesh/Manipur/Mizoram/Sikkim/Nagaland/Tripura Quota",
+      "category": "OBC",
+      "openingRankRaw": "8236.0",
+      "closingRankRaw": "8236.0"
+    },
+    {
+      "sourceSerial": 1191,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "Meghalaya/Assam/Arunachal Pradesh/Manipur/Mizoram/Sikkim/Nagaland/Tripura Quota",
+      "category": "Open",
+      "openingRankRaw": "5312.0",
+      "closingRankRaw": "5312.0"
+    },
+    {
+      "sourceSerial": 1192,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3889.0",
+      "closingRankRaw": "3889.0"
+    },
+    {
+      "sourceSerial": 1193,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2400.0",
+      "closingRankRaw": "2439.0"
+    },
+    {
+      "sourceSerial": 1194,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "Meghalaya/Assam/Arunachal Pradesh/Manipur/Mizoram/Sikkim/Nagaland/Tripura Quota",
+      "category": "OBC",
+      "openingRankRaw": "8918.0",
+      "closingRankRaw": "8918.0"
+    },
+    {
+      "sourceSerial": 1195,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3291.0",
+      "closingRankRaw": "3854.0"
+    },
+    {
+      "sourceSerial": 1196,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "2849.0",
+      "closingRankRaw": "2849.0"
+    },
+    {
+      "sourceSerial": 1197,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1554.0",
+      "closingRankRaw": "1608.0"
+    },
+    {
+      "sourceSerial": 1198,
+      "round": "Round 3",
+      "campus": "NIFT Shillong",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "4258.0",
+      "closingRankRaw": "6212.0"
+    },
+    {
+      "sourceSerial": 1199,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4374.0",
+      "closingRankRaw": "4374.0"
+    },
+    {
+      "sourceSerial": 1200,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "532.0",
+      "closingRankRaw": "532.0"
+    },
+    {
+      "sourceSerial": 1201,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "6350.0",
+      "closingRankRaw": "6350.0"
+    },
+    {
+      "sourceSerial": 1202,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2515.0",
+      "closingRankRaw": "2891.0"
+    },
+    {
+      "sourceSerial": 1203,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8762.0",
+      "closingRankRaw": "8762.0"
+    },
+    {
+      "sourceSerial": 1204,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "2153.0",
+      "closingRankRaw": "2153.0"
+    },
+    {
+      "sourceSerial": 1205,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "952.0",
+      "closingRankRaw": "1214.0"
+    },
+    {
+      "sourceSerial": 1206,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "3069.0",
+      "closingRankRaw": "3069.0"
+    },
+    {
+      "sourceSerial": 1207,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2707.0",
+      "closingRankRaw": "2707.0"
+    },
+    {
+      "sourceSerial": 1208,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1734.0",
+      "closingRankRaw": "1896.0"
+    },
+    {
+      "sourceSerial": 1209,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1174.0",
+      "closingRankRaw": "1174.0"
+    },
+    {
+      "sourceSerial": 1210,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1428.0",
+      "closingRankRaw": "1428.0"
+    },
+    {
+      "sourceSerial": 1211,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Design (Textile Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "4363.0",
+      "closingRankRaw": "4363.0"
+    },
+    {
+      "sourceSerial": 1212,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "717.0",
+      "closingRankRaw": "717.0"
+    },
+    {
+      "sourceSerial": 1213,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "154.0",
+      "closingRankRaw": "154.0"
+    },
+    {
+      "sourceSerial": 1214,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1106.0",
+      "closingRankRaw": "1106.0"
+    },
+    {
+      "sourceSerial": 1215,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2623.0",
+      "closingRankRaw": "2931.0"
+    },
+    {
+      "sourceSerial": 1216,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "984.0",
+      "closingRankRaw": "984.0"
+    },
+    {
+      "sourceSerial": 1217,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3101.0",
+      "closingRankRaw": "3677.0"
+    },
+    {
+      "sourceSerial": 1218,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1298.0",
+      "closingRankRaw": "1798.0"
+    },
+    {
+      "sourceSerial": 1219,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "9859.0",
+      "closingRankRaw": "9859.0"
+    },
+    {
+      "sourceSerial": 1220,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "5064.0",
+      "closingRankRaw": "5064.0"
+    },
+    {
+      "sourceSerial": 1221,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3707.0",
+      "closingRankRaw": "3707.0"
+    },
+    {
+      "sourceSerial": 1222,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2358.0",
+      "closingRankRaw": "2358.0"
+    },
+    {
+      "sourceSerial": 1223,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "Madhya Pradesh Quota",
+      "category": "OBC",
+      "openingRankRaw": "5784.0",
+      "closingRankRaw": "5784.0"
+    },
+    {
+      "sourceSerial": 1224,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "Madhya Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "3463.0",
+      "closingRankRaw": "3463.0"
+    },
+    {
+      "sourceSerial": 1225,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "Madhya Pradesh Quota",
+      "category": "SC",
+      "openingRankRaw": "8605.0",
+      "closingRankRaw": "8605.0"
+    },
+    {
+      "sourceSerial": 1226,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1373.0",
+      "closingRankRaw": "2062.0"
+    },
+    {
+      "sourceSerial": 1227,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "283.0",
+      "closingRankRaw": "1140.0"
+    },
+    {
+      "sourceSerial": 1228,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "Himachal Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "7303.0",
+      "closingRankRaw": "7303.0"
+    },
+    {
+      "sourceSerial": 1229,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2783.0",
+      "closingRankRaw": "2783.0"
+    },
+    {
+      "sourceSerial": 1230,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1084.0",
+      "closingRankRaw": "1135.0"
+    },
+    {
+      "sourceSerial": 1231,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1963.0",
+      "closingRankRaw": "1963.0"
+    },
+    {
+      "sourceSerial": 1232,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1239.0",
+      "closingRankRaw": "1239.0"
+    },
+    {
+      "sourceSerial": 1233,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "4759.0",
+      "closingRankRaw": "4759.0"
+    },
+    {
+      "sourceSerial": 1234,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "8533.0",
+      "closingRankRaw": "8533.0"
+    },
+    {
+      "sourceSerial": 1235,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1448.0",
+      "closingRankRaw": "1942.0"
+    },
+    {
+      "sourceSerial": 1236,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7208.0",
+      "closingRankRaw": "7208.0"
+    },
+    {
+      "sourceSerial": 1237,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "Rajasthan Quota",
+      "category": "Open",
+      "openingRankRaw": "2158.0",
+      "closingRankRaw": "2158.0"
+    },
+    {
+      "sourceSerial": 1238,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1472.0",
+      "closingRankRaw": "1636.0"
+    },
+    {
+      "sourceSerial": 1239,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "683.0",
+      "closingRankRaw": "856.0"
+    },
+    {
+      "sourceSerial": 1240,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "4559.0",
+      "closingRankRaw": "4559.0"
+    },
+    {
+      "sourceSerial": 1241,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "911.0",
+      "closingRankRaw": "911.0"
+    },
+    {
+      "sourceSerial": 1242,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "605.0",
+      "closingRankRaw": "605.0"
+    },
+    {
+      "sourceSerial": 1243,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Bachelor of Design (Fashion Communication)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "5677.0",
+      "closingRankRaw": "5677.0"
+    },
+    {
+      "sourceSerial": 1244,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1824.0",
+      "closingRankRaw": "2727.0"
+    },
+    {
+      "sourceSerial": 1245,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1406.5",
+      "closingRankRaw": "1406.5"
+    },
+    {
+      "sourceSerial": 1246,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "5325.0",
+      "closingRankRaw": "5325.0"
+    },
+    {
+      "sourceSerial": 1247,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "5155.0",
+      "closingRankRaw": "5155.0"
+    },
+    {
+      "sourceSerial": 1248,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1521.0",
+      "closingRankRaw": "1536.0"
+    },
+    {
+      "sourceSerial": 1249,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1378.0",
+      "closingRankRaw": "1378.0"
+    },
+    {
+      "sourceSerial": 1250,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "896.0",
+      "closingRankRaw": "907.0"
+    },
+    {
+      "sourceSerial": 1251,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "3454.0",
+      "closingRankRaw": "3454.0"
+    },
+    {
+      "sourceSerial": 1252,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "3861.0",
+      "closingRankRaw": "3861.0"
+    },
+    {
+      "sourceSerial": 1253,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "5718.0",
+      "closingRankRaw": "5718.0"
+    },
+    {
+      "sourceSerial": 1254,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3161.0",
+      "closingRankRaw": "3161.0"
+    },
+    {
+      "sourceSerial": 1255,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "Madhya Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "3745.0",
+      "closingRankRaw": "3745.0"
+    },
+    {
+      "sourceSerial": 1256,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "Madhya Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "1348.0",
+      "closingRankRaw": "1348.0"
+    },
+    {
+      "sourceSerial": 1257,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2269.0",
+      "closingRankRaw": "2269.0"
+    },
+    {
+      "sourceSerial": 1258,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "662.0",
+      "closingRankRaw": "662.0"
+    },
+    {
+      "sourceSerial": 1259,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Bachelor of Design (Fashion Communication)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "6012.0",
+      "closingRankRaw": "7440.0"
+    },
+    {
+      "sourceSerial": 1260,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2840.0",
+      "closingRankRaw": "2840.0"
+    },
+    {
+      "sourceSerial": 1261,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1244.0",
+      "closingRankRaw": "1259.0"
+    },
+    {
+      "sourceSerial": 1262,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Textile Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2976.0",
+      "closingRankRaw": "2976.0"
+    },
+    {
+      "sourceSerial": 1263,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "917.0",
+      "closingRankRaw": "943.0"
+    },
+    {
+      "sourceSerial": 1264,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "378.0",
+      "closingRankRaw": "419.0"
+    },
+    {
+      "sourceSerial": 1265,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1837.0",
+      "closingRankRaw": "1885.0"
+    },
+    {
+      "sourceSerial": 1266,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2108.0",
+      "closingRankRaw": "2108.0"
+    },
+    {
+      "sourceSerial": 1267,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1170.0",
+      "closingRankRaw": "1610.0"
+    },
+    {
+      "sourceSerial": 1268,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2052.0",
+      "closingRankRaw": "2052.0"
+    },
+    {
+      "sourceSerial": 1269,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1576.0",
+      "closingRankRaw": "1576.0"
+    },
+    {
+      "sourceSerial": 1270,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "3562.0",
+      "closingRankRaw": "3562.0"
+    },
+    {
+      "sourceSerial": 1271,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1119.0",
+      "closingRankRaw": "1119.0"
+    },
+    {
+      "sourceSerial": 1272,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1327.0",
+      "closingRankRaw": "2364.0"
+    },
+    {
+      "sourceSerial": 1273,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8012.0",
+      "closingRankRaw": "8012.0"
+    },
+    {
+      "sourceSerial": 1274,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "Odisha Quota",
+      "category": "Open",
+      "openingRankRaw": "2050.0",
+      "closingRankRaw": "2050.0"
+    },
+    {
+      "sourceSerial": 1275,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "3967.0",
+      "closingRankRaw": "3967.0"
+    },
+    {
+      "sourceSerial": 1276,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1431.0",
+      "closingRankRaw": "1835.0"
+    },
+    {
+      "sourceSerial": 1277,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "Odisha Quota",
+      "category": "Open",
+      "openingRankRaw": "2307.0",
+      "closingRankRaw": "2307.0"
+    },
+    {
+      "sourceSerial": 1278,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1061.0",
+      "closingRankRaw": "1061.0"
+    },
+    {
+      "sourceSerial": 1279,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Odisha Quota",
+      "category": "Open",
+      "openingRankRaw": "2284.0",
+      "closingRankRaw": "2284.0"
+    },
+    {
+      "sourceSerial": 1280,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4910.0",
+      "closingRankRaw": "4910.0"
+    },
+    {
+      "sourceSerial": 1281,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2922.0",
+      "closingRankRaw": "2922.0"
+    },
+    {
+      "sourceSerial": 1282,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7368.0",
+      "closingRankRaw": "8474.0"
+    },
+    {
+      "sourceSerial": 1283,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4280.0",
+      "closingRankRaw": "4280.0"
+    },
+    {
+      "sourceSerial": 1284,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "6152.0",
+      "closingRankRaw": "6152.0"
+    },
+    {
+      "sourceSerial": 1285,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2170.0",
+      "closingRankRaw": "3676.0"
+    },
+    {
+      "sourceSerial": 1286,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "9526.0",
+      "closingRankRaw": "9526.0"
+    },
+    {
+      "sourceSerial": 1287,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "4606.0",
+      "closingRankRaw": "5466.0"
+    },
+    {
+      "sourceSerial": 1288,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2384.0",
+      "closingRankRaw": "2384.0"
+    },
+    {
+      "sourceSerial": 1289,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8475.0",
+      "closingRankRaw": "8475.0"
+    },
+    {
+      "sourceSerial": 1290,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "3255.0",
+      "closingRankRaw": "4273.0"
+    },
+    {
+      "sourceSerial": 1291,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1710.0",
+      "closingRankRaw": "1832.0"
+    },
+    {
+      "sourceSerial": 1292,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "4908.0",
+      "closingRankRaw": "4908.0"
+    },
+    {
+      "sourceSerial": 1293,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Jammu/Kashmir/Ladakh Quota",
+      "category": "Open",
+      "openingRankRaw": "6450.0",
+      "closingRankRaw": "6450.0"
+    },
+    {
+      "sourceSerial": 1294,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2013.0",
+      "closingRankRaw": "2526.0"
+    },
+    {
+      "sourceSerial": 1295,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7900.0",
+      "closingRankRaw": "8472.0"
+    },
+    {
+      "sourceSerial": 1296,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "6016.0",
+      "closingRankRaw": "6016.0"
+    },
+    {
+      "sourceSerial": 1297,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4974.0",
+      "closingRankRaw": "5873.0"
+    },
+    {
+      "sourceSerial": 1298,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "5694.0",
+      "closingRankRaw": "5694.0"
+    },
+    {
+      "sourceSerial": 1299,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3424.0",
+      "closingRankRaw": "3424.0"
+    },
+    {
+      "sourceSerial": 1300,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "6891.0",
+      "closingRankRaw": "10045.0"
+    },
+    {
+      "sourceSerial": 1301,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1450.0",
+      "closingRankRaw": "1484.0"
+    },
+    {
+      "sourceSerial": 1302,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1957.0",
+      "closingRankRaw": "1957.0"
+    },
+    {
+      "sourceSerial": 1303,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "3430.0",
+      "closingRankRaw": "3430.0"
+    },
+    {
+      "sourceSerial": 1304,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "6792.0",
+      "closingRankRaw": "6792.0"
+    },
+    {
+      "sourceSerial": 1305,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "756.0",
+      "closingRankRaw": "1244.0"
+    },
+    {
+      "sourceSerial": 1306,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "195.0",
+      "closingRankRaw": "195.0"
+    },
+    {
+      "sourceSerial": 1307,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "481.0",
+      "closingRankRaw": "481.0"
+    },
+    {
+      "sourceSerial": 1308,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "429.0",
+      "closingRankRaw": "429.0"
+    },
+    {
+      "sourceSerial": 1309,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1404.0",
+      "closingRankRaw": "1404.0"
+    },
+    {
+      "sourceSerial": 1310,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "616.0",
+      "closingRankRaw": "653.0"
+    },
+    {
+      "sourceSerial": 1311,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Design (Textile Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "5274.0",
+      "closingRankRaw": "8362.0"
+    },
+    {
+      "sourceSerial": 1312,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "976.0",
+      "closingRankRaw": "1062.0"
+    },
+    {
+      "sourceSerial": 1313,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1051.0",
+      "closingRankRaw": "1051.0"
+    },
+    {
+      "sourceSerial": 1314,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "240.0",
+      "closingRankRaw": "240.0"
+    },
+    {
+      "sourceSerial": 1315,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1043.0",
+      "closingRankRaw": "1043.0"
+    },
+    {
+      "sourceSerial": 1316,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7538.0",
+      "closingRankRaw": "7538.0"
+    },
+    {
+      "sourceSerial": 1317,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "452.0",
+      "closingRankRaw": "452.0"
+    },
+    {
+      "sourceSerial": 1318,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2867.0",
+      "closingRankRaw": "3261.0"
+    },
+    {
+      "sourceSerial": 1319,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "5401.0",
+      "closingRankRaw": "5401.0"
+    },
+    {
+      "sourceSerial": 1320,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3397.0",
+      "closingRankRaw": "3397.0"
+    },
+    {
+      "sourceSerial": 1321,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1502.0",
+      "closingRankRaw": "1789.0"
+    },
+    {
+      "sourceSerial": 1322,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7420.0",
+      "closingRankRaw": "7420.0"
+    },
+    {
+      "sourceSerial": 1323,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Uttar Pradesh Quota",
+      "category": "OBC",
+      "openingRankRaw": "4218.0",
+      "closingRankRaw": "4218.0"
+    },
+    {
+      "sourceSerial": 1324,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Uttar Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "1914.0",
+      "closingRankRaw": "1914.0"
+    },
+    {
+      "sourceSerial": 1325,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Uttar Pradesh Quota",
+      "category": "SC",
+      "openingRankRaw": "8674.0",
+      "closingRankRaw": "8674.0"
+    },
+    {
+      "sourceSerial": 1326,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Communication)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "5447.0",
+      "closingRankRaw": "5447.0"
+    },
+    {
+      "sourceSerial": 1327,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "5794.0",
+      "closingRankRaw": "5827.0"
+    },
+    {
+      "sourceSerial": 1328,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2097.0",
+      "closingRankRaw": "2717.0"
+    },
+    {
+      "sourceSerial": 1329,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8659.0",
+      "closingRankRaw": "8659.0"
+    },
+    {
+      "sourceSerial": 1330,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "Uttar Pradesh Quota",
+      "category": "OBC",
+      "openingRankRaw": "6094.0",
+      "closingRankRaw": "6094.0"
+    },
+    {
+      "sourceSerial": 1331,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "Uttar Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "3283.0",
+      "closingRankRaw": "3356.0"
+    },
+    {
+      "sourceSerial": 1332,
+      "round": "Round 3",
+      "campus": "NIFT Varanasi",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "Uttar Pradesh Quota",
+      "category": "SC",
+      "openingRankRaw": "9276.0",
+      "closingRankRaw": "9276.0"
+    },
+    {
+      "sourceSerial": 1333,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4782.0",
+      "closingRankRaw": "5634.0"
+    },
+    {
+      "sourceSerial": 1334,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3137.0",
+      "closingRankRaw": "3438.0"
+    },
+    {
+      "sourceSerial": 1335,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8610.0",
+      "closingRankRaw": "8799.0"
+    },
+    {
+      "sourceSerial": 1336,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3524.0",
+      "closingRankRaw": "3524.0"
+    },
+    {
+      "sourceSerial": 1337,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3266.0",
+      "closingRankRaw": "3377.0"
+    },
+    {
+      "sourceSerial": 1338,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8976.0",
+      "closingRankRaw": "8976.0"
+    },
+    {
+      "sourceSerial": 1339,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "Chhattisgarh Quota",
+      "category": "Open",
+      "openingRankRaw": "4681.0",
+      "closingRankRaw": "5189.0"
+    },
+    {
+      "sourceSerial": 1340,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "5958.0",
+      "closingRankRaw": "6057.0"
+    },
+    {
+      "sourceSerial": 1341,
+      "round": "Round 3",
+      "campus": "NIFT Raipur",
+      "programme": "Bachelor of Design (Fashion Interiors)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3170.0",
+      "closingRankRaw": "3663.0"
+    },
+    {
+      "sourceSerial": 1342,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1808.0",
+      "closingRankRaw": "2411.0"
+    },
+    {
+      "sourceSerial": 1343,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "7810.0",
+      "closingRankRaw": "7975.0"
+    },
+    {
+      "sourceSerial": 1344,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1092.0",
+      "closingRankRaw": "1220.0"
+    },
+    {
+      "sourceSerial": 1345,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "707.0",
+      "closingRankRaw": "707.0"
+    },
+    {
+      "sourceSerial": 1346,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "2514.0",
+      "closingRankRaw": "2514.0"
+    },
+    {
+      "sourceSerial": 1347,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "Kerala Quota",
+      "category": "SC",
+      "openingRankRaw": "2524.0",
+      "closingRankRaw": "2524.0"
+    },
+    {
+      "sourceSerial": 1348,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4180.0",
+      "closingRankRaw": "4180.0"
+    },
+    {
+      "sourceSerial": 1349,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2941.0",
+      "closingRankRaw": "3042.0"
+    },
+    {
+      "sourceSerial": 1350,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "Kerala Quota",
+      "category": "Open",
+      "openingRankRaw": "3344.0",
+      "closingRankRaw": "3344.0"
+    },
+    {
+      "sourceSerial": 1351,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1523.0",
+      "closingRankRaw": "1523.0"
+    },
+    {
+      "sourceSerial": 1352,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "2949.0",
+      "closingRankRaw": "2949.0"
+    },
+    {
+      "sourceSerial": 1353,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "Kerala Quota",
+      "category": "OBC",
+      "openingRankRaw": "1753.0",
+      "closingRankRaw": "1753.0"
+    },
+    {
+      "sourceSerial": 1354,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "4566.0",
+      "closingRankRaw": "4566.0"
+    },
+    {
+      "sourceSerial": 1355,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3033.0",
+      "closingRankRaw": "3033.0"
+    },
+    {
+      "sourceSerial": 1356,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1451.0",
+      "closingRankRaw": "1451.0"
+    },
+    {
+      "sourceSerial": 1357,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1195.0",
+      "closingRankRaw": "1404.0"
+    },
+    {
+      "sourceSerial": 1358,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "422.0",
+      "closingRankRaw": "560.0"
+    },
+    {
+      "sourceSerial": 1359,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "6287.0",
+      "closingRankRaw": "6287.0"
+    },
+    {
+      "sourceSerial": 1360,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2604.0",
+      "closingRankRaw": "2604.0"
+    },
+    {
+      "sourceSerial": 1361,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3081.0",
+      "closingRankRaw": "4195.0"
+    },
+    {
+      "sourceSerial": 1362,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1671.0",
+      "closingRankRaw": "1838.0"
+    },
+    {
+      "sourceSerial": 1363,
+      "round": "Round 3",
+      "campus": "NIFT Kolkata",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1767.0",
+      "closingRankRaw": "1767.0"
+    },
+    {
+      "sourceSerial": 1364,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2103.0",
+      "closingRankRaw": "2103.0"
+    },
+    {
+      "sourceSerial": 1365,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "599.0",
+      "closingRankRaw": "599.0"
+    },
+    {
+      "sourceSerial": 1366,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "643.0",
+      "closingRankRaw": "643.0"
+    },
+    {
+      "sourceSerial": 1367,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1007.0",
+      "closingRankRaw": "1007.0"
+    },
+    {
+      "sourceSerial": 1368,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2610.0",
+      "closingRankRaw": "2610.0"
+    },
+    {
+      "sourceSerial": 1369,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1779.0",
+      "closingRankRaw": "1779.0"
+    },
+    {
+      "sourceSerial": 1370,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "189.0",
+      "closingRankRaw": "624.0"
+    },
+    {
+      "sourceSerial": 1371,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Bachelor of Design (Fashion Communication)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "885.0",
+      "closingRankRaw": "885.0"
+    },
+    {
+      "sourceSerial": 1372,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "979.0",
+      "closingRankRaw": "979.0"
+    },
+    {
+      "sourceSerial": 1373,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "9645.0",
+      "closingRankRaw": "9645.0"
+    },
+    {
+      "sourceSerial": 1374,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Textile Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2270.0",
+      "closingRankRaw": "2270.0"
+    },
+    {
+      "sourceSerial": 1375,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "769.0",
+      "closingRankRaw": "769.0"
+    },
+    {
+      "sourceSerial": 1376,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1988.0",
+      "closingRankRaw": "1988.0"
+    },
+    {
+      "sourceSerial": 1377,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Leather Design)",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "10302.0",
+      "closingRankRaw": "10302.0"
+    },
+    {
+      "sourceSerial": 1378,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Leather Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2823.0",
+      "closingRankRaw": "2823.0"
+    },
+    {
+      "sourceSerial": 1379,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Knitwear Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "313.0",
+      "closingRankRaw": "313.0"
+    },
+    {
+      "sourceSerial": 1380,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Knitwear Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1806.0",
+      "closingRankRaw": "1806.0"
+    },
+    {
+      "sourceSerial": 1381,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Accessory Design)-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1692.0",
+      "closingRankRaw": "1692.0"
+    },
+    {
+      "sourceSerial": 1382,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "426.0",
+      "closingRankRaw": "426.0"
+    },
+    {
+      "sourceSerial": 1383,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3589.0",
+      "closingRankRaw": "3806.0"
+    },
+    {
+      "sourceSerial": 1384,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "3801.0",
+      "closingRankRaw": "3801.0"
+    },
+    {
+      "sourceSerial": 1385,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2032.0",
+      "closingRankRaw": "2123.0"
+    },
+    {
+      "sourceSerial": 1386,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "9514.0",
+      "closingRankRaw": "9514.0"
+    },
+    {
+      "sourceSerial": 1387,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "Bihar Quota",
+      "category": "Open",
+      "openingRankRaw": "2217.0",
+      "closingRankRaw": "3411.0"
+    },
+    {
+      "sourceSerial": 1388,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3840.0",
+      "closingRankRaw": "3840.0"
+    },
+    {
+      "sourceSerial": 1389,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2873.0",
+      "closingRankRaw": "2987.0"
+    },
+    {
+      "sourceSerial": 1390,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "9067.0",
+      "closingRankRaw": "9778.0"
+    },
+    {
+      "sourceSerial": 1391,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1915.0",
+      "closingRankRaw": "2323.0"
+    },
+    {
+      "sourceSerial": 1392,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1924.0",
+      "closingRankRaw": "1924.0"
+    },
+    {
+      "sourceSerial": 1393,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1137.0",
+      "closingRankRaw": "1189.0"
+    },
+    {
+      "sourceSerial": 1394,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "2040.0",
+      "closingRankRaw": "2040.0"
+    },
+    {
+      "sourceSerial": 1395,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "Bihar Quota",
+      "category": "OBC",
+      "openingRankRaw": "2442.0",
+      "closingRankRaw": "2548.0"
+    },
+    {
+      "sourceSerial": 1396,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "Bihar Quota",
+      "category": "Open",
+      "openingRankRaw": "1669.0",
+      "closingRankRaw": "1680.0"
+    },
+    {
+      "sourceSerial": 1397,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "3764.0",
+      "closingRankRaw": "3764.0"
+    },
+    {
+      "sourceSerial": 1398,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "4027.0",
+      "closingRankRaw": "4027.0"
+    },
+    {
+      "sourceSerial": 1399,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1516.0",
+      "closingRankRaw": "1979.0"
+    },
+    {
+      "sourceSerial": 1400,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "8810.0",
+      "closingRankRaw": "8810.0"
+    },
+    {
+      "sourceSerial": 1401,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Accessory Design)",
+      "quota": "Bihar Quota",
+      "category": "Open",
+      "openingRankRaw": "2221.0",
+      "closingRankRaw": "2221.0"
+    },
+    {
+      "sourceSerial": 1402,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1195.0",
+      "closingRankRaw": "1195.0"
+    },
+    {
+      "sourceSerial": 1403,
+      "round": "Round 3",
+      "campus": "NIFT Patna",
+      "programme": "Bachelor of Design (Fashion Communication)",
+      "quota": "All India Quota",
+      "category": "Open (PwD)",
+      "openingRankRaw": "5602.0",
+      "closingRankRaw": "5602.0"
+    },
+    {
+      "sourceSerial": 1404,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Fashion Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "5673.0",
+      "closingRankRaw": "5673.0"
+    },
+    {
+      "sourceSerial": 1405,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "4058.0",
+      "closingRankRaw": "5130.0"
+    },
+    {
+      "sourceSerial": 1406,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2402.0",
+      "closingRankRaw": "2402.0"
+    },
+    {
+      "sourceSerial": 1407,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Design (Textile Design)",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "9242.0",
+      "closingRankRaw": "10213.0"
+    },
+    {
+      "sourceSerial": 1408,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "2328.0",
+      "closingRankRaw": "2328.0"
+    },
+    {
+      "sourceSerial": 1409,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "874.0",
+      "closingRankRaw": "941.0"
+    },
+    {
+      "sourceSerial": 1410,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Bachelor of Fashion Technology (Apparel Production)",
+      "quota": "Haryana Quota",
+      "category": "Open",
+      "openingRankRaw": "1089.0",
+      "closingRankRaw": "1391.0"
+    }
+  ]
+}

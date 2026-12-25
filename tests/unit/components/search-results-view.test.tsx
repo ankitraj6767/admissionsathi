@@ -80,6 +80,9 @@ describe('search results view', () => {
         ['Chhattisgarh DTE','/chhattisgarh-dte-cutoffs'],
         ['Punjab PTU','/punjab-ptu-cutoffs'],
         ['Haryana HSTES','/haryana-hstes-cutoffs'],
+        ['Himachal HPCET','/himachal-hpcet-cutoffs'],
+        ['JAC Delhi','/jac-delhi-cutoffs'],
+        ['NIFT UG','/nift-ug-historical-ranks'],
     ])('offers exact %s source navigation but does not fabricate a match', (term, href) => {
         render(<SearchResultsView term={term} scope="exam" result={{...empty,term}} examples={examples} />);
         expect(screen.getByRole('status')).toHaveTextContent('No matches found');
