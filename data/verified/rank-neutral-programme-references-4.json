@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Selected exact issuer undergraduate engineering references for all additional rank-neutral NIT, IIT and IIIT campus identities",
+  "notes": [
+    "Academic programme structure only; historical admissions notices and undated listings do not establish current application status, eligibility, available seats or fees.",
+    "Do not infer campus shifts, study mode, rank or approval. No DB programme relations created."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-nit-arunachal-pradesh",
+      "name": "National Institute of Technology Arunachal Pradesh",
+      "city": "Jote",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://www.nitap.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nitap.ac.in/departments/CSE/",
+          "admissionsUrl": "https://www.nitap.ac.in/notices/?type=NOTIFICATION",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Jote permanent campus; issuer department information and historical 2026 admission notifications",
+          "evidenceNote": "Programme department identifies four-year undergraduate study. Notice index separately lists 20 July 2026 historical CSAB/DASA admissions reference; no current 2027 intake inferred."
+        },
+        {
+          "programmeName": "B.Tech. in Chemical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nitap.ac.in/departments/CHE/",
+          "admissionsUrl": "https://www.nitap.ac.in/notices/?type=NOTIFICATION",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Jote permanent campus; issuer department information and historical 2026 admission notifications",
+          "evidenceNote": "Programme department identifies four-year undergraduate study. Notice index separately lists 20 July 2026 historical CSAB/DASA admissions reference; no current 2027 intake inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-nagaland",
+      "name": "National Institute of Technology Nagaland",
+      "city": "Chumukedima",
+      "state": "Nagaland",
+      "officialWebsite": "https://www.nitnagaland.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "Normally 4 academic years (8 semesters; 2016 framework)",
+          "programmeSourceUrl": "https://www.nitnagaland.ac.in/index.php/academics/courses",
+          "admissionsUrl": "https://nitnagaland.ac.in/index.php/academics/admission/btech/btech-csab26",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Chumukedima; issuer programme list; historical 2016–17 regulations and 2026 admissions",
+          "evidenceNote": "The course listing names the branch and 2016–17 regulation gives normal eight-semester duration. Verify the programme framework and admission procedure for the new intake.",
+          "additionalSourceUrl": "https://www.nitnagaland.ac.in/templates/g5_helium/PDF/OTHERS/B.Tech%20Regulations%202016.pdf#page=1"
+        },
+        {
+          "programmeName": "B.Tech. in Electronics and Instrumentation Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "Normally 4 academic years (8 semesters; 2016 framework)",
+          "programmeSourceUrl": "https://www.nitnagaland.ac.in/index.php/academics/courses",
+          "admissionsUrl": "https://nitnagaland.ac.in/index.php/academics/admission/btech/btech-csab26",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Chumukedima; issuer programme list; historical 2016–17 regulations and 2026 admissions",
+          "evidenceNote": "The course listing names the branch and 2016–17 regulation gives normal eight-semester duration. Verify the programme framework and admission procedure for the new intake.",
+          "additionalSourceUrl": "https://www.nitnagaland.ac.in/templates/g5_helium/PDF/OTHERS/B.Tech%20Regulations%202016.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-sikkim",
+      "name": "National Institute of Technology Sikkim",
+      "city": "Ravangla",
+      "state": "Sikkim",
+      "officialWebsite": "https://nitsikkim.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://cse.nitsikkim.ac.in/academics.php",
+          "admissionsUrl": "https://nitsikkim.ac.in/admissions/btechAdmissions.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Ravangla operating campus; department curriculum and historical 2026 reporting page",
+          "evidenceNote": "The exact department page identifies four-year programme. 2026 reporting references are not evidence of a 2027 deadline or seat; do not infer future campus movement."
+        },
+        {
+          "programmeName": "B.Tech. in Civil Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ce.nitsikkim.ac.in/academics.php",
+          "admissionsUrl": "https://nitsikkim.ac.in/admissions/btechAdmissions.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Ravangla operating campus; department curriculum and historical 2026 reporting page",
+          "evidenceNote": "The exact department page identifies four-year programme. 2026 reporting references are not evidence of a 2027 deadline or seat; do not infer future campus movement."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-agartala",
+      "name": "National Institute of Technology Agartala",
+      "city": "Jirania",
+      "state": "Tripura",
+      "officialWebsite": "https://nita.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Electronics and Instrumentation Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nita.ac.in/Department/DisplayDeptPage.aspx?ItemID=gem&nDeptID=caasg&page=cm",
+          "admissionsUrl": "https://nita.ac.in/userpanel/DisplayPage.aspx?ItemID=135&page=sc",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Jirania campus; issuer department pages and historical 2026–27 admission notice archive",
+          "evidenceNote": "The exact department route names degree and four-year curriculum. Historic 2026 notices are separate from any 2027 admission process."
+        },
+        {
+          "programmeName": "B.Tech. in Chemical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nita.ac.in/Department/DisplayDeptPage.aspx?ItemID=gce&nDeptID=caaqs&page=ec",
+          "admissionsUrl": "https://nita.ac.in/userpanel/DisplayPage.aspx?ItemID=135&page=sc",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Jirania campus; issuer department pages and historical 2026–27 admission notice archive",
+          "evidenceNote": "The exact department route names degree and four-year curriculum. Historic 2026 notices are separate from any 2027 admission process."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-mizoram",
+      "name": "National Institute of Technology Mizoram",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "officialWebsite": "https://nitmz.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Mathematics & Computing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nitmz.ac.in/academics/programmes/",
+          "admissionsUrl": "https://nitmz.ac.in/admissions/b-tech-admissions/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Aizawl operating campus; course table updated 24 April 2026 and historical 2026 admission page",
+          "evidenceNote": "The institute table states this exact branch and four-year duration; the historical 2026 admissions page also lists the branch. No future seats, permanent campus use or admission availability inferred."
+        },
+        {
+          "programmeName": "B.Tech. in Chemical Science & Technology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nitmz.ac.in/academics/programmes/",
+          "admissionsUrl": "https://nitmz.ac.in/admissions/b-tech-admissions/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Aizawl operating campus; course table updated 24 April 2026 and historical 2026 admission page",
+          "evidenceNote": "The institute table states this exact branch and four-year duration; the historical 2026 admissions page also lists the branch. No future seats, permanent campus use or admission availability inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-manipur",
+      "name": "National Institute of Technology Manipur",
+      "city": "Imphal",
+      "state": "Manipur",
+      "officialWebsite": "https://nitmanipur.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://new.nitmanipur.ac.in/sites/default/files/2026-05/Annual%20Report%20%26%20Audited%20Accounts%202023-24%20English%20_0.pdf#page=11",
+          "admissionsUrl": "https://nitmanipur.ac.in/DisplayPage.aspx?page=iaasc",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Langol, Imphal West campus; historical annual report 2023–24 academic programmes",
+          "evidenceNote": "The institutional annual report explicitly lists the four-year degree branch. General institute academic page describes admissions routes, not a current 2027 timetable."
+        },
+        {
+          "programmeName": "B.Tech. in Electrical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://new.nitmanipur.ac.in/sites/default/files/2026-05/Annual%20Report%20%26%20Audited%20Accounts%202023-24%20English%20_0.pdf#page=11",
+          "admissionsUrl": "https://nitmanipur.ac.in/DisplayPage.aspx?page=iaasc",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Langol, Imphal West campus; historical annual report 2023–24 academic programmes",
+          "evidenceNote": "The institutional annual report explicitly lists the four-year degree branch. General institute academic page describes admissions routes, not a current 2027 timetable."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-goa",
+      "name": "National Institute of Technology Goa",
+      "city": "Cuncolim",
+      "state": "Goa",
+      "officialWebsite": "https://nitgoa.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "Normally 8 semesters (2023–24 rules)",
+          "programmeSourceUrl": "https://www.nitgoa.ac.in/about.html",
+          "admissionsUrl": "https://www.nitgoa.ac.in/admissions/josaa.html",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Cuncolim campus; institutional department overview, 2023–24 rules and historical 2026 reporting",
+          "evidenceNote": "Official overview identifies the branch; institutional ordinance gives normal eight-semester programme duration. Historical admissions page not a 2027 calendar.",
+          "additionalSourceUrl": "https://www.nitgoa.ac.in/uploads/BTech%20%28Rules%20%26%20Regulations%29_2023-24_Jan%202025_Merge.pdf#page=2"
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "Normally 8 semesters (2023–24 rules)",
+          "programmeSourceUrl": "https://www.nitgoa.ac.in/about.html",
+          "admissionsUrl": "https://www.nitgoa.ac.in/admissions/josaa.html",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Cuncolim campus; institutional department overview, 2023–24 rules and historical 2026 reporting",
+          "evidenceNote": "Official overview identifies the branch; institutional ordinance gives normal eight-semester programme duration. Historical admissions page not a 2027 calendar.",
+          "additionalSourceUrl": "https://www.nitgoa.ac.in/uploads/BTech%20%28Rules%20%26%20Regulations%29_2023-24_Jan%202025_Merge.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-goa",
+      "name": "Indian Institute of Technology Goa",
+      "city": "Ponda",
+      "state": "Goa",
+      "officialWebsite": "https://iitgoa.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Mathematics and Computing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iitgoa.ac.in/mathematics-b-tech/",
+          "admissionsUrl": "https://iitgoa.ac.in/undergraduate-programmes/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Operating Farmagudi, Ponda campus; issuer undergraduate course listing, undated cycle",
+          "evidenceNote": "Official undergraduate programme table names the branch and gives four-year duration. Current 2027 admission and campus-specific availability must be confirmed from latest issuer notice."
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iitgoa.ac.in/mechanical-b-tech/",
+          "admissionsUrl": "https://iitgoa.ac.in/undergraduate-programmes/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Operating Farmagudi, Ponda campus; issuer undergraduate course listing, undated cycle",
+          "evidenceNote": "Official undergraduate programme table names the branch and gives four-year duration. Current 2027 admission and campus-specific availability must be confirmed from latest issuer notice."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "name": "National Institute of Technology Andhra Pradesh",
+      "city": "Tadepalligudem",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://nitandhra.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Biotechnology",
+          "level": "Undergraduate",
+          "durationLabel": "Minimum 4 academic years (R24 regulations, clause 4.1.2)",
+          "programmeSourceUrl": "https://nitandhra.ac.in/main/Rules/BT%20R24%20Regulations%20NIT%20ANP%20along%20with%20Annexure.pdf#page=3",
+          "admissionsUrl": "https://nitandhra.ac.in/main/btech.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Kadakatla, Tadepalligudem campus; R24 academic regulations effective 2024–25 and historical 2026 intake page",
+          "evidenceNote": "The R24 branch table lists the exact programme and clause 4.1.2 identifies minimum duration. Verify the latest applicable academic rules and admissions notice.",
+          "additionalSourceUrl": "https://nitandhra.ac.in/main/Rules/BT%20R24%20Regulations%20NIT%20ANP%20along%20with%20Annexure.pdf#page=5"
+        },
+        {
+          "programmeName": "B.Tech. in Chemical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "Minimum 4 academic years (R24 regulations, clause 4.1.2)",
+          "programmeSourceUrl": "https://nitandhra.ac.in/main/Rules/BT%20R24%20Regulations%20NIT%20ANP%20along%20with%20Annexure.pdf#page=3",
+          "admissionsUrl": "https://nitandhra.ac.in/main/btech.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Kadakatla, Tadepalligudem campus; R24 academic regulations effective 2024–25 and historical 2026 intake page",
+          "evidenceNote": "The R24 branch table lists the exact programme and clause 4.1.2 identifies minimum duration. Verify the latest applicable academic rules and admissions notice.",
+          "additionalSourceUrl": "https://nitandhra.ac.in/main/Rules/BT%20R24%20Regulations%20NIT%20ANP%20along%20with%20Annexure.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-uttarakhand",
+      "name": "National Institute of Technology Uttarakhand",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "officialWebsite": "https://www.nituk.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Electronics and Communication Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nituk.ac.in/electronics-engineering",
+          "admissionsUrl": "https://www.nituk.ac.in/admissions",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Operating Srinagar Garhwal campus; department pages and historical AY 2026–27 reporting references",
+          "evidenceNote": "Department page identifies four-year B.Tech programme. Historical admissions page is not evidence of new-cycle intake or move to the Sumari campus."
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nituk.ac.in/en/mechanical-engineering",
+          "admissionsUrl": "https://www.nituk.ac.in/admissions",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Operating Srinagar Garhwal campus; department pages and historical AY 2026–27 reporting references",
+          "evidenceNote": "Department page identifies four-year B.Tech programme. Historical admissions page is not evidence of new-cycle intake or move to the Sumari campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "name": "Indian Institute of Technology Tirupati",
+      "city": "Yerpedu",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://iittp.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Chemical Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://iittp.ac.in/btech",
+          "admissionsUrl": "https://sa.iittp.ac.in/b-tech-admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Yerpedu campus, Tirupati district; institutional degree table and historical 2026 reporting page",
+          "evidenceNote": "Issuer programme list specifies these branches and 8-semester credit curriculum. Historical 2026 admission/orientation information not a 2027 schedule."
+        },
+        {
+          "programmeName": "B.Tech. in Computer Science and Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://iittp.ac.in/btech",
+          "admissionsUrl": "https://sa.iittp.ac.in/b-tech-admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Yerpedu campus, Tirupati district; institutional degree table and historical 2026 reporting page",
+          "evidenceNote": "Issuer programme list specifies these branches and 8-semester credit curriculum. Historical 2026 admission/orientation information not a 2027 schedule."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiitdm-kurnool",
+      "name": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://iiitk.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. in Artificial Intelligence and Data Science",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iiitk.ac.in/Undergraduate/page",
+          "admissionsUrl": "https://admissions.iiitk.ac.in/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Hill campus, Kurnool; programme table and historical 2025 admission page",
+          "evidenceNote": "Issuer undergraduate table names these exact four-year degrees. The same source includes distinct five-year dual degrees and earlier reporting notices; no conflation with these four-year paths or current 2027 opening."
+        },
+        {
+          "programmeName": "B.Tech. in Mechanical Engineering with specialization in Design and Manufacturing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://iiitk.ac.in/Undergraduate/page",
+          "admissionsUrl": "https://admissions.iiitk.ac.in/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Hill campus, Kurnool; programme table and historical 2025 admission page",
+          "evidenceNote": "Issuer undergraduate table names these exact four-year degrees. The same source includes distinct five-year dual degrees and earlier reporting notices; no conflation with these four-year paths or current 2027 opening."
+        }
+      ]
+    }
+  ]
+}

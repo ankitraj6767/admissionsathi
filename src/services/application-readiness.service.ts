@@ -3,10 +3,13 @@ import { readSavedReadinessPage } from '@/db/repositories/application-readiness.
 import type { ReadinessSavedCollege, ReadinessLiveCollege } from '@/db/repositories/application-readiness.repository';
 import { dashboardWebLink } from '@/lib/dashboard-presentation';
 import { indianCalendarDay, readinessCollegeSlug, readinessMilestonePeriod } from '@/lib/application-readiness';
-import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
-import { matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
-import { formatInstitutionAdmissionTiming, INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
-import { readinessCalendarChoicesForNotice, uniqueReadinessCalendarChoices } from '@/lib/readiness-notice-calendar';
+import { institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
+import { matchedCollegeAdmissionNoticeSources } from '@/lib/college-admission-notices';
+import { rankNeutralTimingLabel } from '@/lib/rank-neutral-admission-notices';
+import { DEMO_COLLEGE_SLUGS } from '@/config/demo-catalog';
+import { DEMO_DATA_NOTICE } from '@/config/constants';
+import { INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
+import { formatReadinessNoticeTiming, readinessCalendarChoicesForNotice, uniqueReadinessCalendarChoices } from '@/lib/readiness-notice-calendar';
 import { readinessNoteRevision } from '@/lib/readiness-note';
 import { logger } from '@/lib/logger';
 
@@ -14,29 +17,33 @@ export function presentReadinessCollege(saved: ReadinessSavedCollege, college: R
     const note = typeof saved.note === 'string' ? saved.note : '';
     const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note) };
     const slug = readinessCollegeSlug(college?.slug);
-    if (!college || !slug || String(college._id) !== String(saved.entityId) || college.status !== 'published' || college.isDeleted === true) {
+    if (!college || !slug || String(college._id) !== String(saved.entityId) || college.status !== 'published' || college.isDeleted === true
+        || (DEMO_COLLEGE_SLUGS.includes(slug) && college.dataSourceNote === DEMO_DATA_NOTICE)) {
         // Denormalized display name belongs to the user's old saved record only.
         return { ...shared, available: false as const, label: saved.entityName };
     }
 
-    const identity = matchReviewedProgrammeInstitution(college);
-    const matchingNotices = identity ? institutionAdmissionNotices.filter(row =>
-        row.sourceId === identity.sourceId && row.institutionName === identity.institutionName
-        && row.city === identity.city && row.state === identity.state,
-    ) : [];
-    const notices = matchingNotices.map(row => ({
-        id: row.id, programmes: row.programmes, cycle: row.cycle, kind: row.kind,
-        summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl, sourceAccess: row.sourceAccess,
-        noticeDate: row.noticeDate,
-        milestones: row.milestones.map(milestone => ({
-            label: milestone.label,
-            timingLabel: formatInstitutionAdmissionTiming(milestone.timing),
-            certainty: milestone.certainty,
-            certaintyLabel: INSTITUTION_NOTICE_CERTAINTY[milestone.certainty],
-            period: readinessMilestonePeriod(milestone.timing, today),
-        })),
-    }));
-    const calendarChoices = matchingNotices.flatMap(row => readinessCalendarChoicesForNotice(row, institutionAdmissionNoticesReviewedOn));
+    const matching = matchedCollegeAdmissionNoticeSources(college);
+    const notices = matching.map(source => {
+        const row = source.notice;
+        return {
+            id: row.id, programmes: 'programmes' in row ? row.programmes : [row.programme], cycle: row.cycle,
+            kind: 'kind' in row ? row.kind : row.campusScope,
+            summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl,
+            sourceAccess: 'sourceAccess' in row ? row.sourceAccess : 'issuer-source' as const,
+            noticeDate: row.noticeDate, reviewedOn: source.reviewedOn,
+            milestones: row.milestones.map(milestone => ({
+                label: milestone.label,
+                timingLabel: formatReadinessNoticeTiming(milestone.timing),
+                certainty: milestone.certainty,
+                certaintyLabel: source.family === 'institution'
+                    ? INSTITUTION_NOTICE_CERTAINTY[milestone.certainty]
+                    : rankNeutralTimingLabel(milestone as Parameters<typeof rankNeutralTimingLabel>[0], source.reviewedOn),
+                period: readinessMilestonePeriod(milestone.timing, today),
+            })),
+        };
+    });
+    const calendarChoices = matching.flatMap(source => readinessCalendarChoicesForNotice(source.notice, source.reviewedOn));
     const programmeRows = Array.isArray(college.currentProgrammes) ? college.currentProgrammes : [];
     return {
         ...shared,

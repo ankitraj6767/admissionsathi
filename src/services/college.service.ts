@@ -212,7 +212,7 @@ export function checkCollegeProgrammeRelations(collegeId: string): Promise<boole
     return hasStoredCollegeCourseRelations(collegeId);
 }
 
-const loadCollegeExamLinks = cached((examIds: string[]) => listExamLinksByIds(examIds), ['college-detail-exam-links'], {
+const loadCollegeExamLinks = cached((examIds: string[]) => listExamLinksByIds(examIds), ['college-detail-exam-links-v2-published-targets'], {
     tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.long,
 });
 

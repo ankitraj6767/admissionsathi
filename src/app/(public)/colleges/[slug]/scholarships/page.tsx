@@ -1,13 +1,14 @@
 import { InstitutionScholarshipSources } from '@/components/colleges/institution-scholarship-sources';
 import { getInstitutionScholarshipSources } from '@/lib/institution-scholarship-sources';
-import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
-import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-blocks';
+import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { getCollegeDetail } from '@/services/college.service';
 import { listScholarshipsForCollege } from '@/services/finance.service';
-import { formatCompactINR, formatDate } from '@/lib/utils';
+import { CollegeFundingJourney } from '@/components/colleges/college-funding-journey';
+import { ScholarshipCard } from '@/components/scholarships/scholarship-card';
+import { GuideContent } from '@/components/shared/guide-content';
 
 export default async function CollegeScholarshipsPage({
     params,
@@ -25,9 +26,10 @@ export default async function CollegeScholarshipsPage({
     );
 
     return (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
+            <CollegeFundingJourney collegeSlug={college.slug} section="scholarships" />
             <SectionCard title="Scholarships & fee waivers" icon="Award">
-                <RichText html={college.scholarshipsHtml} />
+                <GuideContent html={college.scholarshipsHtml} missing="Institution-specific scholarship terms are not recorded in this catalogue entry. Confirm programme, cycle and award requirements with the institution." />
             </SectionCard>
 
             <InstitutionScholarshipSources rows={institutionSources} />
@@ -35,49 +37,32 @@ export default async function CollegeScholarshipsPage({
             <SectionCard
                 title="Scholarships to explore"
                 icon="Wallet"
-                description="Regional and national catalogue listings are starting points only, not institution-specific matches or confirmed eligibility. Verify the scheme’s current issuer requirements."
+                description={scholarships.scope === 'state'
+                    ? `Selected public listings with the college's state in their recorded targeting, or no state restriction listed. This does not establish residence, programme or personal eligibility.`
+                    : 'General public catalogue examples; state targeting has not been matched to this college. Confirm the scheme’s exact rules.'}
                 actions={
                     <Link href="/scholarships" className="link-more">
                         All scholarships →
                     </Link>
                 }
             >
-                {scholarships.length === 0 ? (
-                    <EmptyState icon="Award" title="No catalogue scholarship listings available" />
+                {scholarships.status === 'unavailable' ? (
+                    <div role="status" className="rounded-xl border border-orange-200 bg-orange-50 p-4 text-sm leading-relaxed text-ink">
+                        Scholarship catalogue records could not be loaded. Use any reviewed institutional references on this page and the official funding resources; this is not evidence that no scholarships exist.
+                    </div>
+                ) : scholarships.items.length === 0 ? (
+                    <EmptyState icon="Award" title="No catalogue scholarship listings available" description="No examples in the selected catalogue scope. Other scholarships may exist; check the institution and source-linked finder." />
                 ) : (
-                    <ul className="grid gap-2 sm:grid-cols-2">
-                        {scholarships.map((item) => {
-                            const verified = verifiedAicteDemoScholarship(item);
-                            return (
-                                <li key={String(item._id)}>
-                                    <Link
-                                        href={`/scholarships/${item.slug}`}
-                                        className="block h-full rounded-[12px] border border-line p-3 transition-colors hover:border-navy-200 hover:bg-muted/50"
-                                    >
-                                        <p className="text-[12.5px] font-bold text-ink">{verified?.title ?? item.name}</p>
-                                        <p className="mt-0.5 text-[11px] text-ink-soft">{verified ? 'AICTE' : item.provider}</p>
-                                        <p className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[11px] text-ink-soft">
-                                            <span className="font-semibold text-green">
-                                                {verified ? 'See NSP guidelines' : item.amountMax ? `Up to ${formatCompactINR(item.amountMax)}` : item.benefitType}
-                                            </span>
-                                            {verified ? (
-                                                <span>• Student deadline: {AICTE_2026_NSP.studentDeadline}</span>
-                                            ) : item.applicationDeadline ? (
-                                                <span>• Apply by {formatDate(item.applicationDeadline)}</span>
-                                            ) : null}
-                                        </p>
-                                    </Link>
-                                </li>
-                            );
-                        })}
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                        {scholarships.items.map(item => <li key={String(item._id)} className="min-w-0"><ScholarshipCard scholarship={item} headingLevel={3} /></li>)}
                     </ul>
                 )}
             </SectionCard>
 
             <CtaBanner
                 title="Need help with scholarship applications?"
-                description="Counsellors review your eligibility and document checklist at no cost."
-                ctaLabel="Get scholarship help"
+                description="Request guidance on official scholarship rules and documents. The scheme issuer determines eligibility and awards."
+                ctaLabel="Request scholarship guidance"
                 ctaUrl={`/book-counselling?college=${college.slug}`}
                 tone="teal"
             />

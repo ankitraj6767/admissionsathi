@@ -102,6 +102,14 @@ describe('worker checks current preferences at delivery', () => {
         expect(mocks.sent).toHaveBeenCalledTimes(1);
         expect(mocks.cancelled).toHaveBeenCalledWith(id, expect.stringContaining('Console simulation'));
     });
+    it('retries a failed current contact read before dispatch instead of cancelling it as inactive', async () => {
+        mocks.due.mockResolvedValue([{ ...base, channel: 'in_app' }]);
+        mocks.contact.mockRejectedValueOnce(new Error('Current account contact could not be read.'));
+        expect(await processNotificationQueue()).toEqual({ processed: 1, sent: 0, failed: 1, cancelled: 0 });
+        expect(mocks.failed).toHaveBeenCalledExactlyOnceWith(id, expect.stringContaining('Current account contact'), true, expect.any(Date));
+        expect(mocks.cancelled).not.toHaveBeenCalled();
+        expect(mocks.sent).not.toHaveBeenCalled();
+    });
     it('fails closed for malformed legacy events or deleted accounts', async () => {
         mocks.due.mockResolvedValue([base, { ...base, user: undefined, event: 'unknown', audience: 'broadcast', payload: { to: account.email } }]);
         mocks.contact.mockResolvedValue(null);

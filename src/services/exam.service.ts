@@ -77,7 +77,7 @@ const loadExam = cached(async (slug: string) => toPlain(await getExamBySlug(slug
 const getExamCore = cache(async (slug: string) => reviveDates(await loadExam(slug)));
 
 const loadDates = cached(async (examId: string, examYear: number) => toPlain(await listExamDates(examId, examYear)),
-    ['exam-detail-dates-v2'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
+    ['exam-detail-dates-v3-structured-evidence'], { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.examDetail });
 const loadPapers = cached(async (examId: string) =>
     toPlain(await listResourcesForExam(examId, 'previous_year_paper', 6)),
     ['exam-detail-papers'], { tags: [CACHE_TAGS.exams, CACHE_TAGS.resources], revalidate: CACHE_TTL.examDetail });

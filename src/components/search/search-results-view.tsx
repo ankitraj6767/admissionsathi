@@ -1,11 +1,12 @@
 import { ArrowRight, CircleAlert, GitCompare, SearchX } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { SearchComparisonCandidate, SearchComparisonProvider, SearchComparisonSummary } from '@/components/search/search-comparison-tray';
 import { IconTile } from '@/components/ui/primitives';
 import { publicSearchTopic } from '@/lib/search-privacy';
 import type { SearchEntityType } from '@/config/constants';
 import type { SearchHit, SearchResponse } from '@/services/search.service';
 import {
-    comparisonResultHref, SEARCH_SCOPES, scopedSearchExamples, searchDirectoryHref,
+    comparisonResultHref, comparisonResultSlug, SEARCH_SCOPES, scopedSearchExamples, searchDirectoryHref,
     searchResultFields, searchResultsHref, searchScopeInfo, visibleSearchGroups,
 } from '@/lib/search-results-presentation';
 
@@ -57,6 +58,7 @@ function ResultCard({ hit }: { hit: SearchHit }) {
     const info = searchScopeInfo(hit.type);
     const fields = searchResultFields(hit);
     const compareHref = comparisonResultHref(hit);
+    const compareSlug = comparisonResultSlug(hit);
     return (
         <article className="flex h-full min-w-0 flex-col rounded-2xl border border-line bg-white transition hover:border-navy-200 hover:shadow-sm">
             <Link href={hit.url} className={`group flex min-h-24 min-w-0 flex-1 items-start gap-3 rounded-2xl p-3 sm:p-4 ${focus}`}>
@@ -76,9 +78,10 @@ function ResultCard({ hit }: { hit: SearchHit }) {
                 </div>
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-navy-500" aria-hidden />
             </Link>
-            {compareHref && !hit.promoted && <div className="border-t border-line px-3 sm:px-4">
+            {compareHref && compareSlug && <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-line p-3 sm:px-4">
+                <SearchComparisonCandidate slug={compareSlug} name={hit.label} />
                 <Link href={compareHref} aria-label={`Compare ${hit.label}`}
-                    className={`inline-flex min-h-11 items-center gap-2 rounded-lg text-xs font-bold text-navy-700 hover:underline ${focus}`}>
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg text-xs font-bold text-navy-700 hover:underline ${focus}`}>
                     <GitCompare className="h-4 w-4 shrink-0" aria-hidden /> Compare this college
                 </Link>
             </div>}
@@ -119,6 +122,8 @@ const SOURCE_GUIDES = {
     funding: { label: 'Official education funding', href: '/education-funding' },
     scholarships: { label: 'Source-linked scholarship finder', href: '/scholarship-finder' },
     josaa: { label: 'JoSAA historical ranks', href: '/josaa-cutoffs' },
+    josaaIiitGfti: { label: 'JoSAA IIIT/GFTI historical ranks', href: '/josaa-iiit-gfti-historical-ranks' },
+    josaaNit: { label: 'JoSAA NIT historical ranks', href: '/josaa-nit-historical-ranks' },
     neet: { label: 'MCC UG historical records', href: '/neet-historical-ranks' },
     mba: { label: 'Official MBA admission policies', href: '/mba-admission-policies' },
     wbjee: { label: 'WBJEE historical opening & closing ranks', href: '/wbjee-historical-ranks' },
@@ -138,6 +143,7 @@ const SOURCE_GUIDES = {
     himachal: { label: 'Himachal HPCET historical cutoff values', href: '/himachal-hpcet-cutoffs' },
     delhi: { label: 'JAC Delhi historical ranks', href: '/jac-delhi-cutoffs' },
     nift: { label: 'NIFT UG historical ranks', href: '/nift-ug-historical-ranks' },
+    niftPg: { label: 'NIFT PG historical ranks', href: '/nift-pg-historical-ranks' },
     uceed: { label: 'UCEED B.Des historical ranks', href: '/uceed-bdes-historical-ranks' },
     ccmt: { label: 'CCMT GATE historical scores', href: '/ccmt-gate-historical-scores' },
     ccmn: { label: 'CCMN JAM historical results', href: '/ccmn-jam-historical-results' },
@@ -157,7 +163,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         : scope === 'college' || scope === 'city' || scope === 'state' ? ['recognition', 'notices']
         : scope === 'course' ? ['notices', 'recognition'] : ['notices', 'calendar', 'funding'];
     if (!scope || ['exam', 'predictor'].includes(scope)) {
-        if (topic === 'JEE Main') keys = ['josaa', 'exams', 'calendar'];
+        if (topic === 'JEE Main') keys = ['josaaNit', 'josaaIiitGfti', 'josaa', 'exams', 'calendar'];
+        if (['josaa iiit','josaa gfti','iiit cse','gfti cse'].includes(exactGuideTopic)) keys = ['josaaIiitGfti','josaaNit','historical'];
+        if (['josaa nit','nit cse','nit ece','nit historical ranks'].includes(exactGuideTopic)) keys = ['josaaNit','josaaIiitGfti','historical'];
         if (topic === 'NEET UG') keys = ['neet', 'exams', 'counselling'];
         if (exactGuideTopic === 'wbjee') keys = ['wbjee', 'exams', 'counselling'];
         if (exactGuideTopic === 'mht cet') keys = ['maharashtra', 'exams', 'counselling'];
@@ -176,6 +184,7 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'himachal hpcet' || exactGuideTopic === 'hpcet') keys = ['himachal', 'exams', 'historical'];
         if (exactGuideTopic === 'jac delhi') keys = ['delhi', 'exams', 'historical'];
         if (exactGuideTopic === 'nift ug') keys = ['nift', 'exams', 'historical'];
+        if (['nift pg','nift postgraduate'].includes(exactGuideTopic)) keys = ['niftPg','nift','historical'];
         if (exactGuideTopic === 'uceed' || exactGuideTopic === 'uceed b.des') keys = ['uceed', 'exams', 'historical'];
         if (exactGuideTopic === 'ccmt' || exactGuideTopic === 'ccmt gate') keys = ['ccmt', 'exams', 'historical'];
         if (exactGuideTopic === 'ccmn' || exactGuideTopic === 'ccmn jam') keys = ['ccmn', 'exams', 'historical'];
@@ -224,9 +233,14 @@ export function SearchResultsView({ term, scope, result, examples }: {
     const unavailable = result?.unavailable === true;
     const withheld = result && result.total > count;
     const validInput = term.length >= 2;
+    const comparisonNames = Object.fromEntries(groups.flatMap(group => group.hits.flatMap(hit => {
+        const slug = comparisonResultSlug(hit);
+        return slug ? [[slug, hit.label] as const] : [];
+    })));
+    const hasComparisonCandidates = validInput && Object.keys(comparisonNames).length > 0;
     const summary = unavailable ? count ? `${countLabel} (partial results)` : 'Search temporarily unavailable'
         : count ? countLabel : withheld ? 'No usable result links' : 'No matches found';
-    return (
+    const content = (
         <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
             <div className="min-w-0 space-y-4">
                 {!validInput ? (
@@ -263,6 +277,7 @@ export function SearchResultsView({ term, scope, result, examples }: {
                                 <a href={searchResultsHref(term, scope)} className="mt-2 inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-bold underline">Retry this search</a>
                             </div>
                         </div>}
+                        {hasComparisonCandidates && <SearchComparisonSummary />}
                         {count === 0 && !unavailable ? (
                             <section className="min-w-0 rounded-panel border border-line bg-white p-5 text-center shadow-card sm:p-7">
                                 <SearchX className="mx-auto h-9 w-9 text-navy-500" aria-hidden />
@@ -308,4 +323,5 @@ export function SearchResultsView({ term, scope, result, examples }: {
             </div>
         </div>
     );
+    return hasComparisonCandidates ? <SearchComparisonProvider names={comparisonNames}>{content}</SearchComparisonProvider> : content;
 }

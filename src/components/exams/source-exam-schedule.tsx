@@ -24,13 +24,13 @@ export function SourceExamSchedule({ dates, title = 'Examination schedule', asOf
                         <div className="min-w-0">
                             <p className="break-words text-sm font-semibold text-ink">{date.event}</p>
                             {date.sessionLabel ? <p className="break-words text-xs text-ink-soft">{date.sessionLabel}</p> : null}
-                            {source ? <div className="mt-1 text-xs text-ink-soft"><SafeLink href={source.url} className="inline-flex min-h-11 font-bold text-navy-700 underline underline-offset-2">Issuer notice</SafeLink><p>Reviewed {source.reviewed}</p></div> : <p className="mt-1 text-xs text-ink-soft">Catalogue date · issuer source not recorded.</p>}
+                            {source ? <div className="mt-1 text-xs text-ink-soft"><SafeLink href={source.url} className="inline-flex min-h-11 font-bold text-navy-700 underline underline-offset-2">Issuer notice</SafeLink><p>{source.kind === 'structured' ? 'Source checked' : 'Reviewed'} {source.reviewed}</p></div> : <p className="mt-1 text-xs text-ink-soft">Catalogue date · issuer source not recorded.</p>}
                         </div>
                         <div className="min-w-0">
                             <p className="break-words text-sm font-bold text-navy-900">{examDateRange(date)}</p>
                             <div className="mt-2 flex flex-wrap items-center gap-1.5">
                                 {date.isTentative ? <Badge tone="amber">Tentative</Badge> : null}
-                                <Badge tone={source ? 'navy' : 'neutral'}>{source ? 'Issuer schedule' : 'Verify date'}</Badge>
+                                <Badge tone={source ? 'navy' : 'neutral'}>{source ? source.kind === 'structured' ? 'Source-linked catalogue date' : 'Issuer schedule' : 'Verify date'}</Badge>
                                 {phase === 'unknown' && <Badge tone="amber">Check date range</Badge>}
                             </div>
                         </div>

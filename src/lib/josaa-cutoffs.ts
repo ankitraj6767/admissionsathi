@@ -1,14 +1,11 @@
 import { z } from 'zod';
 import supplementalMapping from '../../data/verified/josaa-2026-round5-cohort-2-mapping.json';
 
-export const JOSAA_EXPLORER_PATH = '/josaa-cutoffs';
-export const JOSAA_RESULT_URL = 'https://josaa.admissions.nic.in/Applicant/seatallotmentresult/currentorcr.aspx';
-export const JOSAA_ARCHIVE_URL = 'https://josaa.nic.in/or-cr/';
-export const JOSAA_SEAT_TYPES = [
-    'OPEN', 'EWS', 'OBC-NCL', 'SC', 'ST',
-    'OPEN (PwD)', 'EWS (PwD)', 'OBC-NCL (PwD)', 'SC (PwD)', 'ST (PwD)',
-] as const;
-export const JOSAA_GENDER_POOLS = ['Gender-Neutral', 'Female-only (including Supernumerary)'] as const;
+import 'server-only';
+import {createHash} from 'node:crypto';
+import {JOSAA_RESULT_URL,JOSAA_ARCHIVE_URL,JOSAA_SEAT_TYPES,JOSAA_GENDER_POOLS} from './josaa-cutoff-filters';
+import {JOSAA_ROUND5_COHORT3_SOURCE_CELLS} from './josaa-round5-cohort3-source-cells';
+export * from './josaa-cutoff-filters';
 const rankLists = ['Common Rank List', 'Category rank', 'PwD category rank', 'Preparatory Rank List'] as const;
 const rankRaw = z.string().regex(/^[1-9]\d*P?$/);
 const sourceIds = ['IR-E-U-0306', 'IR-E-I-1074', 'IR-E-I-1075', 'IR-E-U-0456'] as const;
@@ -42,12 +39,11 @@ const rowSchema = z.object({
     openingRankRaw: rankRaw, closingRankRaw: rankRaw,
     openingRankList: z.enum(rankLists), closingRankList: z.enum(rankLists),
     openingRank: z.number().int().positive().optional(), closingRank: z.number().int().positive().optional(),
+    sourceTableRow:z.number().int().min(1).max(3380).optional(),
     sourceUrl: z.literal(JOSAA_RESULT_URL), retrievedOn: z.enum(['2026-12-25','2026-12-26']),
 }).strict();
 
 export type JosaaCutoffRow = z.infer<typeof rowSchema>;
-export type JosaaSeatType = (typeof JOSAA_SEAT_TYPES)[number];
-export type JosaaGenderPool = (typeof JOSAA_GENDER_POOLS)[number];
 export type JosaaRankList = (typeof rankLists)[number];
 
 function rankListFor(row: JosaaCutoffRow): JosaaRankList {
@@ -74,7 +70,7 @@ export function validateJosaaCohort(input: unknown): JosaaCutoffRow[] {
             sourceTableDataRowCount: z.literal(3380), extractedDataRowCount: z.literal(160),
             sourceColumnLabels: z.array(z.string()).length(7),
         }).strict(),
-        notes: z.array(z.string()), rows: z.array(rowSchema.extend({sourceId:z.enum(sourceIds), reportedInstituteName:z.never().optional(), retrievedOn:z.literal('2026-12-25')})).length(160),
+        notes: z.array(z.string()), rows: z.array(rowSchema.extend({sourceId:z.enum(sourceIds), reportedInstituteName:z.never().optional(), sourceTableRow:z.never().optional(), retrievedOn:z.literal('2026-12-25')})).length(160),
     }).strict().parse(input);
     const ids = new Set<string>();
     const programmes = new Set<string>();
@@ -119,7 +115,7 @@ export function validateJosaaSupplement(input: unknown): JosaaCutoffRow[] {
         }).strict(),
         notes:z.array(z.string()),
         rows:z.array(rowSchema.extend({
-            sourceId:z.enum(supplementalIds), reportedInstituteName:z.string().min(1),
+            sourceId:z.enum(supplementalIds), reportedInstituteName:z.string().min(1), sourceTableRow:z.never().optional(),
             retrievedOn:z.literal('2026-12-26'), reportedAcademicProgramName:z.literal(programLabels[0]),
         })).length(141),
     }).strict().parse(input);
@@ -150,47 +146,26 @@ export function combineJosaaCohorts(primary: unknown, supplemental: unknown): Jo
     return rows;
 }
 
-export interface JosaaFilters {
-    institute: string;
-    programme: string;
-    quota: 'AI';
-    seatType: JosaaSeatType;
-    genderPool: JosaaGenderPool;
-}
-export const DEFAULT_JOSAA_FILTERS: JosaaFilters = {
-    institute: 'all', programme: 'all', quota: 'AI', seatType: 'OPEN', genderPool: 'Gender-Neutral',
-};
 
-/** Category, pool and quota are deliberately mandatory and exact. No fallback or numerical ranking. */
-export function filterJosaaRows(rows: readonly JosaaCutoffRow[], filters: JosaaFilters): JosaaCutoffRow[] {
-    return rows.filter(row =>
-        row.year === 2026 && row.round === 5 &&
-        (filters.institute === 'all' || row.sourceId === filters.institute) &&
-        (filters.programme === 'all' || row.reportedAcademicProgramName === filters.programme) &&
-        row.quota === filters.quota && row.seatType === filters.seatType && row.genderPool === filters.genderPool,
-    ).sort((a, b) =>
-        a.institutionName.localeCompare(b.institutionName) ||
-        a.reportedAcademicProgramName.localeCompare(b.reportedAcademicProgramName),
-    );
+const expansionPrograms=[programLabels[1],programLabels[2]] as const;
+const previousRowsSha256='a1ad312c0a4f93cf33b19e6c19a9b02c8cdda23e46f93c2f4c5fccc4b6658082';
+function officialCells(row:JosaaCutoffRow){return [row.reportedInstituteName??row.institutionName,row.reportedAcademicProgramName,row.quota,row.seatType,row.genderPool,row.openingRankRaw,row.closingRankRaw];}
+export function validateJosaaExpansion(input:unknown,previous:readonly JosaaCutoffRow[]):JosaaCutoffRow[]{
+    if(previous.length!==301||createHash('sha256').update(JSON.stringify(previous.map(officialCells)),'utf8').digest('hex')!==previousRowsSha256)throw new Error('Prior 301 JoSAA source rows differ from reviewed official table');
+    const parsed=z.object({
+        schemaVersion:z.literal(1),purpose:z.string(),
+        source:z.object({issuer:z.literal('Joint Seat Allocation Authority (JoSAA), hosted by NIC'),archiveUrl:z.literal(JOSAA_ARCHIVE_URL),url:z.literal(JOSAA_RESULT_URL),academicCycle:z.literal('2026-27'),retrievedOn:z.literal('2026-12-26'),round:z.literal(5),instituteType:z.literal('Indian Institute of Technology'),sourceTableDataRowCount:z.literal(3380),extractedDataRowCount:z.literal(240),sourceColumnLabels:z.tuple([z.literal('Institute'),z.literal('Academic Program Name'),z.literal('Quota'),z.literal('Seat Type'),z.literal('Gender'),z.literal('Opening Rank'),z.literal('Closing Rank')]),tableSha256:z.literal('0d5f42f9a6e582e5093d3cbd3644b52bc070ce42c5f0f840d86f2eec0670b0d5'),previousRowsSha256:z.literal(previousRowsSha256),programmes:z.tuple([z.literal(expansionPrograms[0]),z.literal(expansionPrograms[1])])}).strict(),
+        rows:z.array(rowSchema.extend({reportedInstituteName:z.string().min(1),reportedAcademicProgramName:z.enum(expansionPrograms),programmeSourceUrl:z.literal(JOSAA_RESULT_URL),retrievedOn:z.literal('2026-12-26'),sourceTableRow:z.number().int().min(1).max(3380)})).length(240)
+    }).strict().parse(input);
+    const seen=new Set(previous.map(rowIdentity)),seenSourceRows=new Set<number>(),identities=new Map(previous.map(r=>[r.sourceId,r]));
+    for(const row of parsed.rows){
+        const old=identities.get(row.sourceId),pin=JOSAA_ROUND5_COHORT3_SOURCE_CELLS[String(row.sourceTableRow)],actual=officialCells(row);
+        if(!old||row.institutionName!==old.institutionName||row.city!==old.city||row.state!==old.state||row.reportedInstituteName!==(old.reportedInstituteName??old.institutionName)||row.programmeName!==row.reportedAcademicProgramName||!pin||pin.some((x,i)=>x!==actual[i])||seenSourceRows.has(row.sourceTableRow)||seen.has(rowIdentity(row)))throw new Error('Unverified or duplicate supplemental JoSAA source row');
+        if(row.seatType!==row.category+(row.isPwDSeat?' (PwD)':''))throw new Error('Seat type/category mismatch');
+        const ordinary=rankListFor(row);
+        if(!rankBoundaryMatches(row.openingRankRaw,row.openingRank,row.openingRankList,ordinary)||!rankBoundaryMatches(row.closingRankRaw,row.closingRank,row.closingRankList,ordinary))throw new Error('Raw rank, numeric rank or rank list disagree');
+        if(!row.openingRankRaw.endsWith('P')&&!row.closingRankRaw.endsWith('P')&&row.openingRank!>row.closingRank!)throw new Error('Opening rank exceeds closing rank');
+        seenSourceRows.add(row.sourceTableRow);seen.add(rowIdentity(row));
+    }
+    return parsed.rows;
 }
-
-export function josaaFilterOptions(rows: readonly JosaaCutoffRow[]) {
-    const institutes = [...new Map(rows.map(row => [row.sourceId, row.institutionName])).entries()]
-        .sort((a, b) => a[1].localeCompare(b[1]))
-        .map(([value, label]) => ({ value, label }));
-    const programmes = [...new Set(rows.map(row => row.reportedAcademicProgramName))].sort()
-        .map(value => ({ value, label: value.replace(' (4 Years, Bachelor of Technology)', '') }));
-    return { institutes, programmes };
-}
-
-export function josaaRankListLabel(list: JosaaRankList, seatType: JosaaSeatType): string {
-    if (list === 'Preparatory Rank List') return 'Preparatory rank list (P)';
-    if (list === 'Common Rank List') return 'Common rank list (CRL)';
-    if (list === 'PwD category rank') return seatType.replace(' (PwD)', '') + ' PwD rank list';
-    return seatType + ' category rank list';
-}
-
-export const JOSAA_COVERAGE = {
-    institutions: 14, programmes: 21, rows: 301, preparatoryRows: 13,
-    year: 2026, round: 5, checkedLabel: '25 December 2026 UTC / 26 December 2026 India',
-} as const;

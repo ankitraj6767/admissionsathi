@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Additional issuer admission notice or reference coverage, with upcoming and historical cycles explicitly separated; no current registration or eligibility guarantee",
+  "rows": [
+    {
+      "id": "klef-2027-entrance",
+      "sourceId": "issuer-deemed-koneru-lakshmaiah-education-foundation",
+      "institutionName": "Koneru Lakshmaiah Education Foundation",
+      "city": "Vaddeswaram",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.kluniversity.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Deemed%20University/1452975_Consolidated-Deemed-Universities-List.pdf#page=1",
+      "campusScope": "Shared university admission portal; flagship Vaddeswaram campus identified; confirm selected campus",
+      "programme": "KLEEE and named Phase II admission tests",
+      "cycle": "2027–28 academic year",
+      "sourceUrl": "https://www.kluniversity.in/admissions/",
+      "summary": "The official admissions page announces Phase II for its engineering and other named entrance tests (KLEEE, KLBSAT, KLECET, KLGBS and KLNEET).",
+      "limitation": "The portal is shared across campus/programme routes. The dates concern these named institutional tests, not all courses or national NEET. Check the exact programme, campus, eligibility and latest schedule before applying.",
+      "milestones": [
+        {
+          "label": "Phase II application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-08"
+          }
+        },
+        {
+          "label": "Phase II entrance test dates",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-09",
+            "endDate": "2027-01-10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gnsu-2027-calendar",
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "institutionName": "Gopal Narayan Singh University",
+      "city": "Jamuhar",
+      "state": "Bihar",
+      "ownership": "Private",
+      "officialWebsite": "https://gnsu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "campusScope": "Jamuhar, Rohtas campus; general university calendar",
+      "programme": "University admission process (next academic session)",
+      "cycle": "2027–28 planned calendar",
+      "sourceUrl": "https://gnsu.ac.in/image/academic-calendar/Academic-Calender-2026-27.pdf#page=1",
+      "summary": "The Registrar-signed 2026–27 academic calendar separately schedules the next academic session’s application start and counselling date.",
+      "limitation": "Calendar planning only, not a programme-specific bulletin or guaranteed application opening. Counselling date is not an application deadline; separate regulated admission routes may apply.",
+      "milestones": [
+        {
+          "label": "Planned application start",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-02"
+          }
+        },
+        {
+          "label": "Planned counselling date",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-07-02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "smu-tadong-2027-bcom",
+      "sourceId": "issuer-private-sikkim-manipal-university",
+      "institutionName": "Sikkim Manipal University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "ownership": "Private",
+      "officialWebsite": "https://www.smu.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=17",
+      "campusScope": "School of Humanities, Social Sciences and Liberal Arts, Tadong medical campus, Gangtok",
+      "programme": "B.Com Accounting and Finance",
+      "cycle": "2027 intake",
+      "sourceUrl": "https://www.smu.edu.in/fhssla/bcom.php",
+      "summary": "The programme page gives an August 2027 commencement date and identifies recognised Class XII or equivalent qualifications from any stream.",
+      "limitation": "The programme page refers to 2027 while the general university homepage still refers to 2026. Confirm the current application portal and exact qualification criteria; no application deadline is supplied. Do not infer information about Majitar campus.",
+      "milestones": [
+        {
+          "label": "Scheduled course commencement",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-08-01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rgu-2027-documents",
+      "sourceId": "issuer-private-assam-royal-global-university",
+      "institutionName": "The Assam Royal Global University",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Private",
+      "officialWebsite": "https://rgu.ac/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "campusScope": "Betkuchi, Guwahati university campus",
+      "programme": "Undergraduate application document checklist",
+      "cycle": "2027–28 admission website",
+      "sourceUrl": "https://rgu.ac/index.php/how-to-apply",
+      "summary": "The UG checklist requests self-attested academic certificates and mark sheets for Classes X and XII, age proof, photo, signatures, applicable entrance score and applicable category documentation. Programme-specific criteria precede submission.",
+      "limitation": "The issuer’s page links the 2027–28 admission site but does not give a programme-specific deadline. A separate application page retains a 2026 label; confirm the applicable cycle and checklist before submitting.",
+      "milestones": [],
+      "relatedUrl": "https://rgu.ac/"
+    },
+    {
+      "id": "kaziranga-2027-kuest",
+      "sourceId": "issuer-private-assam-kaziranga-university",
+      "institutionName": "The Assam Kaziranga University",
+      "city": "Jorhat",
+      "state": "Assam",
+      "ownership": "Private",
+      "officialWebsite": "https://www.kazirangauniversity.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "campusScope": "Koraikhowa, Jorhat university campus",
+      "programme": "Kaziranga University Entrance and Scholarship Test (KUEST)",
+      "cycle": "2027 test notice",
+      "sourceUrl": "https://admission.kazirangauniversity.in/",
+      "summary": "The issuer hosts a registration reference for its 2027 entrance and scholarship test.",
+      "limitation": "The reviewed notice does not give a specific registration deadline, test date, course eligibility or award conditions. Do not infer open registration, scholarship entitlement or personal eligibility.",
+      "milestones": []
+    },
+    {
+      "id": "baddi-2026-calendar",
+      "sourceId": "issuer-private-baddi-university",
+      "institutionName": "Baddi University of Emerging Sciences and Technology",
+      "city": "Baddi",
+      "state": "Himachal Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://www.baddiuniv.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=6",
+      "campusScope": "Makhnumajra, Baddi university campus",
+      "programme": "General admission calendar (offline)",
+      "cycle": "2026 historical schedule",
+      "sourceUrl": "https://www.baddiuniv.ac.in/important-dates/",
+      "summary": "The dated offline schedule lists application availability, last submission date and result declaration for 2026.",
+      "limitation": "Historical 2026 timetable, not a 2027 announcement. The page also carries older 2025 orientation text; only the explicitly dated 2026 admission table is reproduced.",
+      "milestones": [
+        {
+          "label": "Offline application availability from",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-04-04"
+          }
+        },
+        {
+          "label": "Offline application submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-06-05"
+          }
+        },
+        {
+          "label": "Scheduled result declaration",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-07-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "umu-2026-general",
+      "sourceId": "issuer-private-usha-martin-university",
+      "institutionName": "Usha Martin University",
+      "city": "Angara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.umu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "campusScope": "Narayansoso, Angara, Ranchi district; information offices are separate",
+      "programme": "On-campus degree admission process",
+      "cycle": "2026–27 historical intake reference",
+      "sourceUrl": "https://www.umu.ac.in/admission-open/",
+      "summary": "The issuer’s 2026–27 intake page lists undergraduate and postgraduate programme families. Its procedure page separately describes form submission and academic and identity documentation.",
+      "limitation": "No verified 2027 intake notice or deadline. The separate procedure page is undated and course-specific requirements vary; do not interpret older portal labels as current registration.",
+      "milestones": [],
+      "relatedUrl": "https://www.umu.ac.in/admission-procedure/"
+    },
+    {
+      "id": "sbu-2026-admissions",
+      "sourceId": "issuer-private-sarala-birla-university",
+      "institutionName": "Sarala Birla University",
+      "city": "Ara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.sbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "campusScope": "Ara village, Ranchi district campus",
+      "programme": "Undergraduate and postgraduate admission reference",
+      "cycle": "2026–27 historical intake reference",
+      "sourceUrl": "https://admission.sbu.ac.in/",
+      "summary": "The 2026–27 admissions portal describes degree options and application steps; its BBA programme page separately describes application documentation and submission routes.",
+      "limitation": "The 2026–27 portal is not evidence of a 2027 intake or an available place. The BBA page is undated and its requirements apply only to that programme.",
+      "milestones": [],
+      "relatedUrl": "https://www.sbu.ac.in/businessmanagement/bba"
+    },
+    {
+      "id": "kku-2024-phd",
+      "sourceId": "issuer-private-kk-university",
+      "institutionName": "K.K. University",
+      "city": "Biharsharif",
+      "state": "Bihar",
+      "ownership": "Private",
+      "officialWebsite": "https://www.kkuniversity.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "campusScope": "Berauti, Nepura, Biharsharif, Nalanda district campus",
+      "programme": "Ph.D. admission guidelines",
+      "cycle": "2024–25 historical policy",
+      "sourceUrl": "https://www.kkuniversity.ac.in/doc/PHDGuidelines2024-25.pdf#page=3",
+      "summary": "The dated doctoral guidelines describe entry assessment through written examination and interview or viva voce, with details notified by the institution.",
+      "limitation": "Historical policy only, not a 2027 call for applications. New regulations, programme offerings and entrance-test exemptions may differ; check the current official notification.",
+      "milestones": []
+    }
+  ]
+}

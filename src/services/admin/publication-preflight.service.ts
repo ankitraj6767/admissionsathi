@@ -4,6 +4,7 @@ import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { siteConfig } from '@/config/site';
 import { buildResourceSchema } from '@/services/admin/crud.service';
 import { editorialPublicationDateField, editorialPublicationFinding } from '@/lib/admin/editorial-publication-date';
+import { prepareExamBaseScheduleMutation } from '@/lib/admin/exam-base-schedule-mutation';
 import { authorizeAdminMutation } from '@/lib/auth/admin-mutation';
 import { can, type SessionActor } from '@/lib/auth/rbac';
 import { safeWebUrl, safeInternalPath } from '@/lib/url';
@@ -92,6 +93,9 @@ export function reviewPublication(resource: AdminResource, actor: SessionActor, 
     if (resource.key === 'colleges' && !present(flat.dataSourceNote)) add('review', 'No data source note recorded. Link evidence for institutional claims, separately from the verified flag.', 'dataSourceNote');
     if (resource.key === 'exams') {
         if (!present(flat.officialWebsite)) add('review', 'No official website recorded; verify dates and eligibility with the conducting authority.', 'officialWebsite');
+        try { prepareExamBaseScheduleMutation('Exam',null,{...flat,status:'published'},'create'); }
+        catch(error) { add('review',error instanceof Error?error.message:'Review the issuer-linked base schedule before publishing.', 'scheduleSourceUrl','Schedule evidence'); }
+
         for (const [start, end] of [['registrationStart', 'registrationEnd'], ['examDateFrom', 'examDateTo']]) {
             if (present(flat[start]) && present(flat[end]) && new Date(String(flat[start])).getTime() > new Date(String(flat[end])).getTime()) add('review', 'End date precedes the start date.', end);
         }

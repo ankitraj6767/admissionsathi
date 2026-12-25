@@ -5,6 +5,7 @@ vi.mock('@/db/connect', () => ({ connectToDatabase: vi.fn() }));
 vi.mock('@/db/models/system.model', () => ({ SavedItem: { findOne: mocks.find, updateOne: mocks.update } }));
 vi.mock('@/db/models/college.model', () => ({ College: { exists: mocks.exists }, CollegeCourse: {} }));
 import { saveOwnedReadinessNote } from '@/db/repositories/application-readiness.repository';
+import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import { readinessNoteRevision } from '@/lib/readiness-note';
 
 const id = new Types.ObjectId(), entityId = new Types.ObjectId();
@@ -26,7 +27,7 @@ describe('owner-scoped exact-note compare-and-set', () => {
     it('checks exact public identity and uses the existing raw legacy note in the final write predicate', async () => {
         expect(await saveOwnedReadinessNote('owner', input)).toEqual({ note: 'New next step', revision: readinessNoteRevision('New next step') });
         expect(mocks.find).toHaveBeenCalledExactlyOnceWith({ _id: String(id), user: 'owner', entityType: 'college' });
-        expect(mocks.exists).toHaveBeenCalledExactlyOnceWith({ _id: entityId, status: 'published', isDeleted: { $ne: true }, slug: expect.any(RegExp) });
+        expect(mocks.exists).toHaveBeenCalledExactlyOnceWith({ _id: entityId, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true }, slug: expect.any(RegExp) });
         expect(mocks.update).toHaveBeenCalledExactlyOnceWith({ _id: id, user: 'owner', entityType: 'college', entityId, note: row.note }, { $set: { note: 'New next step' } }, { runValidators: true });
     });
     it('never writes foreign, stale or disappeared records and does not reveal differing failure causes', async () => {

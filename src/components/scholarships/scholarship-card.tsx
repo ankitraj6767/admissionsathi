@@ -5,7 +5,8 @@ import { listedScholarshipAmount, recordedScholarshipDate, scholarshipSource } f
 import type { ScholarshipDoc } from '@/db/models/finance.model';
 
 /** A public catalogue record, never a promise of award or open applications. */
-export function ScholarshipCard({scholarship}:{scholarship:ScholarshipDoc}) {
+export function ScholarshipCard({scholarship,headingLevel=2}:{scholarship:ScholarshipDoc;headingLevel?:2|3}) {
+    const Heading = headingLevel === 3 ? 'h3' : 'h2';
     const sourceOnly = verifiedAicteDemoScholarship(scholarship);
     const source = scholarshipSource(scholarship);
     return <article className="flex h-full min-w-0 flex-col break-words rounded-panel border border-line bg-white p-4 shadow-card">
@@ -13,9 +14,9 @@ export function ScholarshipCard({scholarship}:{scholarship:ScholarshipDoc}) {
             <Badge tone={scholarship.providerType==='Government'?'navy':'purple'}>{sourceOnly ? 'Official reference' : scholarship.providerType}</Badge>
             {sourceOnly ? <Badge tone="neutral">AY {AICTE_2026_NSP.year}</Badge> : null}
         </div>
-        <h2 className="mt-3 text-base font-extrabold leading-snug text-ink">
+        <Heading className="mt-3 text-base font-extrabold leading-snug text-ink">
             <Link href={`/scholarships/${scholarship.slug}`} className="inline-flex min-h-11 items-center hover:underline">{sourceOnly?.title ?? scholarship.name}</Link>
-        </h2>
+        </Heading>
         <p className="text-sm text-ink-soft">{sourceOnly ? 'AICTE' : scholarship.provider}</p>
         <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-soft">{sourceOnly?.description ?? scholarship.description}</p>
         <dl className="my-3 grid grid-cols-1 gap-2 rounded-xl bg-muted/50 p-3 text-sm sm:grid-cols-2">

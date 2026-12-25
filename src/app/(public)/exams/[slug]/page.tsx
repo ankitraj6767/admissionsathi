@@ -29,6 +29,8 @@ import {
     SectionCard,
 } from '@/components/shared/content-blocks';
 import { ExamResearchLinks } from '@/components/exams/exam-research-links';
+import { BaseExamSchedule } from '@/components/exams/base-exam-schedule-evidence';
+import { getBaseExamScheduleEvidence, hasBaseExamDates } from '@/lib/exam-base-schedule';
 import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
 import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
 import { getExamDetail } from '@/services/exam.service';
@@ -94,11 +96,12 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const conductingBody = verifiedSchedule?.organizer ?? iniSchedule?.organizer ?? (nimcetDemo ? null : exam.conductingBody);
     const officialWebsite = nimcetDemo ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
     const eligibilityEvidence = verifiedExamApplicationEvidence(exam.slug, exam.examYear, 'eligibility', exam.eligibilityHtml);
-    const calendar = selectExamCalendar(dates, exam.examYear);
-    const hasSourcedDates = calendar.some(examDateSource);
     const hasSpecialSchedule = Boolean(nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule);
+    const calendar = selectExamCalendar(dates, exam.examYear, { preserveReviewedOverride: hasSpecialSchedule, expectedShortName: exam.shortName });
+    const hasSourcedDates = calendar.some(examDateSource);
     const portalHref = safeWebUrl(officialWebsite);
-    const keyDates = hasSourcedDates ? calendar : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : calendar.filter((d) => d.isKeyDate).slice(0, 6);
+    const baseSource = !hasSourcedDates && !hasSpecialSchedule ? getBaseExamScheduleEvidence(exam) : null;
+    const keyDates = baseSource ? [] : hasSourcedDates ? calendar : (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? [] : calendar.filter((d) => d.isKeyDate).slice(0, 6);
     // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
     const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : xatSchedule ? xat2027Faqs : (exam.faqs ?? []);
     const faqJson = buildFaqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer })));
@@ -147,7 +150,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         <div className="rounded-2xl border border-navy-100 bg-white p-4 shadow-card sm:p-5">
                             <p className="text-xs font-bold uppercase tracking-[0.1em] text-navy-700">Start with the issuer</p>
                             <h2 className="mt-1 font-display text-lg font-extrabold text-navy-900">Exam dates & application notices</h2>
-                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">{hasSourcedDates ? 'Issuer-linked catalogue dates are shown below with their cited notices; check for changes before applying.' : hasSpecialSchedule ? 'Review the cycle-specific source or pending-status notice below before planning your application.' : keyDates.length ? 'Listed catalogue dates are not issuer-verified here. Confirm the current schedule directly with the conducting body.' : 'No examination dates are recorded in our catalogue for this cycle. Check the conducting body for current notices.'}</p>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">{hasSourcedDates ? 'Issuer-linked catalogue dates are shown below with their cited notices; check for changes before applying.' : hasSpecialSchedule ? 'Review the cycle-specific source or pending-status notice below before planning your application.' : baseSource ? 'Source-linked recorded catalogue dates are shown below. Check the cited issuer notice for changes.' : keyDates.length || hasBaseExamDates(exam) ? 'Listed or previously recorded catalogue dates are not issuer-verified here. Confirm the current schedule directly with the conducting body.' : 'No examination dates are recorded in our catalogue for this cycle. Check the conducting body for current notices.'}</p>
                             <div className="mt-3 flex flex-wrap items-center gap-2">
                                 <SafeLink href={portalHref} className="min-h-10 rounded-xl bg-navy-50 px-3 text-sm font-bold text-navy-700 hover:underline" fallback={<span className="text-xs text-ink-soft">Official portal not recorded.</span>}>Open official portal</SafeLink>
                                 <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Application guide →</Link>
@@ -170,6 +173,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         {xatSchedule && !hasSourcedDates ? <Xat2027Schedule /> : null}
                         {engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
 
+                        {baseSource ? <BaseExamSchedule evidence={baseSource} /> : null}
                         {keyDates.length > 0 ? <SourceExamSchedule dates={keyDates} title="Exam calendar" /> : null}
 
                         <ExamResearchLinks slug={exam.slug} portal={portalHref} />

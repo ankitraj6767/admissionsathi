@@ -14,7 +14,7 @@ export async function generateMetadata() {
 
 function HeaderFallback() {
     return (
-        <div className="sticky top-0 z-50 border-b border-line bg-white">
+        <div data-public-site-header className="sticky top-0 z-50 border-b border-line bg-white">
             <div className="header-shell flex h-16 items-center justify-between">
                 <Skeleton className="h-9 w-44" />
                 <Skeleton className="h-7 w-[420px] max-w-[40vw]" />

@@ -1,4 +1,6 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { BaseExamScheduleSource } from '@/components/exams/base-exam-schedule-evidence';
+import { examScheduleDay, getBaseExamScheduleEvidence } from '@/lib/exam-base-schedule';
 import { Badge, IconTile } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { isNimcet2027DemoCard, nimcetOfficialPortal } from '@/config/nimcet-2027-demo';
@@ -14,7 +16,7 @@ import { examCalendarPhase, formatExamDate } from '@/lib/exam-calendar-display';
 import type { ExamDoc } from '@/db/models/exam.model';
 
 function recordedDate(date?: Date | string | null) {
-    const label = formatExamDate(date ?? undefined);
+    const label = formatExamDate(examScheduleDay(date));
     return label === 'Not announced' ? 'Not recorded' : label;
 }
 
@@ -30,11 +32,13 @@ export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; 
     const engineering = engineering2027Schedule(exam.slug, exam.examYear);
     const hasSnapshot = Boolean(law || jee || ini || gate || xat || engineering);
     const unverified = Boolean(nimcet || pending || cat);
+    const source = !hasSnapshot && !unverified ? getBaseExamScheduleEvidence(exam,asOf) : null;
+    const sourceForCard = source && source.dates.some(row=>['registrationEnd','examDateFrom'].includes(row.field)) ? source : null;
     const pendingPortal = nimcet ? nimcetOfficialPortal : cat ? cat2027.portal : pending?.updates;
     const portal = pendingPortal ?? jee?.portal ?? ini?.keyDates ?? (gate ? gate2027Portal : null) ?? (xat ? xat2027.portal : null) ?? law?.portal ?? engineering?.portal;
-    const registrationPhase = examCalendarPhase(jee?.session2.regularCloses.iso ?? law?.registrationCloses.iso ?? (xat ? xat2027.closes.iso : hasSnapshot || unverified ? undefined : exam.registrationEnd), undefined, asOf);
-    const examinationPhase = examCalendarPhase(ini?.exam.iso ?? law?.exam.iso ?? (xat ? xat2027.exam.iso : engineering?.exam?.iso ?? (hasSnapshot || unverified ? undefined : exam.examDateFrom)),
-        hasSnapshot || unverified ? undefined : exam.examDateTo, asOf);
+    const registrationPhase = examCalendarPhase(jee?.session2.regularCloses.iso ?? law?.registrationCloses.iso ?? (xat ? xat2027.closes.iso : hasSnapshot || unverified ? undefined : examScheduleDay(exam.registrationEnd)), undefined, asOf);
+    const examinationPhase = examCalendarPhase(ini?.exam.iso ?? law?.exam.iso ?? (xat ? xat2027.exam.iso : engineering?.exam?.iso ?? (hasSnapshot || unverified ? undefined : examScheduleDay(exam.examDateFrom))),
+        hasSnapshot || unverified ? undefined : examScheduleDay(exam.examDateTo), asOf);
     const examFrom = recordedDate(exam.examDateFrom);
     const examTo = recordedDate(exam.examDateTo);
     const count = !nimcet && !managementCollegeExam(exam.slug) && !law && typeof exam.acceptedByCollegeCount === 'number' && Number.isInteger(exam.acceptedByCollegeCount) && exam.acceptedByCollegeCount >= 0 ? exam.acceptedByCollegeCount : null;
@@ -47,7 +51,7 @@ export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; 
                     <h2 className="break-words text-base font-extrabold text-navy-900"><Link href={`/exams/${exam.slug}`} className="hover:underline">{exam.shortName} {exam.examYear}</Link></h2>
                     <p className="mt-0.5 break-words text-xs text-ink-soft">{exam.name}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                        <Badge tone={unverified ? 'amber' : hasSnapshot ? 'navy' : 'neutral'}>{unverified ? 'Awaiting verified dates at review' : hasSnapshot ? 'Reviewed issuer reference' : 'Catalogue dates · verify'}</Badge>
+                        <Badge tone={unverified ? 'amber' : hasSnapshot || sourceForCard ? 'navy' : 'neutral'}>{unverified ? 'Awaiting verified dates at review' : hasSnapshot ? 'Reviewed issuer reference' : sourceForCard ? 'Source-linked catalogue dates' : 'Catalogue dates · verify'}</Badge>
                         {exam.predictorEnabled ? <Badge tone="neutral">Predictor tool</Badge> : null}
                     </div>
                 </div>
@@ -68,6 +72,7 @@ export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; 
                 <div className="min-w-0"><dt className="text-ink-soft">Recorded mode</dt><dd className="mt-1 break-words font-semibold text-ink">{exam.mode?.join(', ') || 'Not recorded'}</dd></div>
                 <div className="min-w-0"><dt className="text-ink-soft">Catalogue college count</dt><dd className="mt-1 font-semibold text-ink">{count ?? (nimcet || managementCollegeExam(exam.slug) || law ? 'Not verified' : 'Not recorded')}</dd></div>
             </dl>
+            {sourceForCard?<BaseExamScheduleSource evidence={sourceForCard}/>:null}
             <p className="mt-2 text-xs leading-relaxed text-ink-soft">Date context as of {formatExamDate(asOf)} IST; confirm current applications, results and participation with the issuer.</p>
             <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3">
                 <Link href={`/exams/${exam.slug}/dates`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-3 text-xs font-bold text-white">Important dates</Link>

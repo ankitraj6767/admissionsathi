@@ -2,6 +2,8 @@ import 'server-only';
 import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { STAFF_ROLES } from '@/config/permissions';
+import { notSelfClosedAccountFilter } from '@/lib/auth/closed-account-query';
+import type { ClosureCleanupTicket } from '@/db/repositories/closure-saved-cleanup.repository';
 import { AuthorizationError } from '@/lib/auth/rbac';
 import {
     User,
@@ -82,11 +84,15 @@ export async function updateUserPhone(id: string, phone: string): Promise<void> 
 export async function findUserContact(
     id: unknown,
 ): Promise<Pick<UserDoc, 'email' | 'emailVerified' | 'phone' | 'phoneVerified' | 'notificationPreferences' | 'consent'> | null> {
-    return findOneLean<UserDoc>(
-        User,
-        { _id: id, isDeleted: { $ne: true }, status: 'active' } as FilterQuery<UserDoc>,
-        { projection: { email: 1, emailVerified: 1, phone: 1, phoneVerified: 1, notificationPreferences: 1, 'consent.marketingOptIn': 1 } },
-    );
+    try {
+        await connectToDatabase();
+        // A failed current-contact read must be retried by the existing worker,
+        // not misclassified as an inactive account and permanently cancelled.
+        return await User.findOne(
+            { _id: id, status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter() } as FilterQuery<UserDoc>,
+            { _id: 0, email: 1, emailVerified: 1, phone: 1, phoneVerified: 1, notificationPreferences: 1, 'consent.marketingOptIn': 1 },
+        ).maxTimeMS(4000).lean<Pick<UserDoc, 'email' | 'emailVerified' | 'phone' | 'phoneVerified' | 'notificationPreferences' | 'consent'>>().exec();
+    } catch { throw new Error('Current account contact could not be read.'); }
 }
 
 /** Display names for a known set of ids, so admin lists avoid per-row populates. */
@@ -158,12 +164,12 @@ export async function registerSuccessfulLogin(id: string): Promise<void> {
  * Anonymises and soft-deletes an account. The row is retained so historical
  * leads and bookings keep referential integrity, but every identifier is cleared.
  */
-export async function anonymiseUser(id: string): Promise<void> {
+export async function anonymiseUser(id: string): Promise<ClosureCleanupTicket> {
     await connectToDatabase();
     const closedAt = new Date();
     const result = await User.updateOne(
         {
-            _id: id, status: 'active', isDeleted: { $ne: true },
+            _id: id, status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter(),
             // The DB predicate protects against promotion between the session
             // check and the actual deletion.
             roles: { $nin: [...STAFF_ROLES] },
@@ -171,7 +177,7 @@ export async function anonymiseUser(id: string): Promise<void> {
         {
             $set: {
                 name: 'Deleted user',
-                email: `deleted-${id}@deleted.invalid`,
+                email: `deleted-${id.toLowerCase()}@deleted.invalid`,
                 status: 'suspended',
                 roles: [],
                 extraPermissions: [],
@@ -179,6 +185,7 @@ export async function anonymiseUser(id: string): Promise<void> {
                 isDeleted: true,
                 deletedAt: closedAt,
                 selfClosedAt: closedAt,
+                selfClosureSavedCleanupAt: closedAt,
             },
             $unset: { phone: '', image: '', passwordHash: '', passwordReset: '', emailVerification: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
         },
@@ -186,6 +193,7 @@ export async function anonymiseUser(id: string): Promise<void> {
     if (result.matchedCount !== 1) {
         throw new AuthorizationError('Staff, inactive or changed accounts cannot be closed through self-service.');
     }
+    return { ownerId: id, closedAt };
 }
 
 /* --------------------------- verification tokens -------------------------- */

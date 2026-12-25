@@ -1,3 +1,4 @@
+import type { RankNeutralAdmissionMilestone } from '@/lib/rank-neutral-admission-notices';
 import type { InstitutionAdmissionMilestone } from '@/lib/institution-admission-notices';
 
 export const READINESS_PAGE_SIZE = 20;
@@ -17,8 +18,8 @@ export function indianCalendarDay(now: Date): string {
     return `${get('year')}-${get('month')}-${get('day')}`;
 }
 export type MilestonePeriod = 'past' | 'current-day' | 'future' | 'undated';
-export function readinessMilestonePeriod(timing: InstitutionAdmissionMilestone['timing'], today: string): MilestonePeriod {
-    if (timing.precision === 'approximate') return 'undated';
+export function readinessMilestonePeriod(timing: InstitutionAdmissionMilestone['timing'] | RankNeutralAdmissionMilestone['timing'], today: string): MilestonePeriod {
+    if (timing.precision === 'approximate' || timing.precision === 'month') return 'undated';
     const start = timing.precision === 'day-range' ? timing.startDate : timing.date;
     const end = timing.precision === 'day-range' ? timing.endDate : timing.date;
     if (end < today) return 'past';

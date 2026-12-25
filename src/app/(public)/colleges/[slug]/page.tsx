@@ -12,6 +12,7 @@ import { JsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 import { comparisonSourceStatus } from '@/lib/college-comparison';
 import { getNirfPlacementFallback, hasPublishedPlacementData } from '@/lib/nirf-placement-evidence';
 import { getCampusFacilityFallback, hasAdminFacilities } from '@/lib/campus-facility-evidence';
+import { recordedGuideAmount } from '@/components/shared/guide-content';
 import { isBlankHtml } from '@/lib/html/policy';
 
 const recorded = (value?: number | null) => typeof value === 'number' && Number.isFinite(value) && value >= 0
@@ -73,6 +74,19 @@ export default async function CollegeOverviewPage({
         <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
             {faqJson ? <JsonLd data={faqJson} /> : null}
             <div className="min-w-0 space-y-5">
+                <nav aria-label="Jump within college overview" className="rounded-panel border border-line bg-white p-3 shadow-card">
+                    <p className="text-sm font-extrabold text-navy-900">On this overview</p>
+                    <ul className="mt-2 flex min-w-0 flex-wrap gap-1.5">
+                        {[
+                            { id: 'overview', label: 'About' }, { id: 'courses', label: 'Programmes' },
+                            { id: 'admissions', label: 'Admissions' }, { id: 'placements', label: 'Placements' },
+                            ...(rankings.length ? [{ id: 'rankings', label: 'Rankings' }] : []),
+                            { id: 'facilities', label: 'Facilities' }, { id: 'reviews', label: 'Reviews' },
+                            ...(college.faqs?.length ? [{ id: 'faqs', label: 'FAQs' }] : []),
+                            { id: 'college-contact', label: 'Contact' },
+                        ].map(item => <li key={item.id}><a href={`#${item.id}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500">{item.label}</a></li>)}
+                    </ul>
+                </nav>
                 <SectionCard id="overview" title={`About ${college.shortName ?? college.name}`} icon="Building2">
                     <ProfileFacts
                         className="mb-4"
@@ -169,7 +183,7 @@ export default async function CollegeOverviewPage({
                             {hasPlacementMetrics ? <ProfileFacts className="mb-3" items={placementStats} /> : (
                                 <p className="mb-3 text-sm leading-relaxed text-ink-soft">{hasPlacementContent ? 'A placement entry is recorded but individual overview figures are not available. See placement details for the published information.' : 'Placement figures are not recorded. Missing figures are not evidence of poor outcomes.'}</p>
                             )}
-                            <p className="mb-3 text-xs leading-relaxed text-ink-soft">Recorded outcomes may vary by programme and cohort; confirm with the institution before deciding.</p>
+                            <p className="mb-3 text-xs leading-relaxed text-ink-soft">Recorded outcomes may vary by programme and cohort. Salary pay period and exact cohort scope are not established by these catalogue figures; confirm with the institution before deciding.</p>
                         </>
                     )}
                     <RichText html={college.placement?.summaryHtml} />
@@ -296,9 +310,9 @@ export default async function CollegeOverviewPage({
                 <SectionCard title="Quick facts" icon="Info">
                     <ProfileFacts
                         items={[
-                            { label: 'Annual fee (from)', value: recorded(college.feeRange?.min) },
-                            { label: 'Annual fee (up to)', value: recorded(college.feeRange?.max) },
-                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available (recorded)' : hasResidenceEvidence ? 'Housing described; check allotment' : 'Not recorded' },
+                            { label: 'Annual fee (from)', value: recordedGuideAmount(college.feeRange?.min, college.feeRange?.currency) },
+                            { label: 'Annual fee (up to)', value: recordedGuideAmount(college.feeRange?.max, college.feeRange?.currency) },
+                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available (recorded)' : hasResidenceEvidence ? 'Housing described; check allotment' : 'Availability not confirmed' },
                             {
                                 label: 'Hostel fee',
                                 value: recorded(college.hostelFeeRange?.min),
@@ -308,7 +322,7 @@ export default async function CollegeOverviewPage({
                     <p className="mt-3 text-xs leading-relaxed text-ink-soft">These are catalogue records, not a current fee quote. Confirm inclusions and hostel availability with the institution.</p>
                 </SectionCard>
 
-                <SectionCard title="Contact" icon="Phone">
+                <SectionCard id="college-contact" title="Contact" icon="Phone">
                     {!hasContact ? <p className="text-sm text-ink-soft">Contact details are not recorded.</p> : null}
                     <ul className="space-y-2 text-[12.5px]">
                         {college.contact?.phone ? (
@@ -349,7 +363,7 @@ export default async function CollegeOverviewPage({
                                     >
                                         <span className="block break-words text-[12.5px] font-bold text-ink">{item.name}</span>
                                         <span className="mt-0.5 block text-[11px] text-ink-soft">
-                                            {item.cityName}, {item.stateName} • {recorded(item.feeRange?.min)}
+                                            {item.cityName}, {item.stateName} • {recordedGuideAmount(item.feeRange?.min, item.feeRange?.currency)}
                                         </span>
                                     </Link>
                                 </li>

@@ -108,3 +108,15 @@ describe('compact source hub footer', () => {
         expect(allLinks(next)).not.toContain('/wbjee-historical-ranks');
     });
 });
+
+describe('new reviewed source routes remain hub-accessible', () => {
+    it('keeps new source links on header and hub without duplicating compact footer', () => {
+        const header=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.header),'header'));
+        const footer=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.footer),'footer'));
+        const disabledHub=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.footer),'footer',['/historical-admission-ranks']));
+        for(const path of ['/josaa-nit-historical-ranks', '/josaa-iiit-gfti-historical-ranks', '/nift-pg-historical-ranks']) {
+            expect(header).toContain(path);expect(historicalPaths.has(path)).toBe(true);
+            expect(footer).not.toContain(path);expect(disabledHub).toContain(path);
+        }
+    });
+});

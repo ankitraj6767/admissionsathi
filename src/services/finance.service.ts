@@ -21,6 +21,7 @@ import { toPlain } from '@/db/repositories/base.repository';
 import { isDemoLoanProvider, isDemoLoanProduct } from '@/lib/finance/catalogue-trust';
 import { escapeRegex } from '@/lib/utils';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import type { ScholarshipDoc } from '@/db/models/finance.model';
 import type { EmiResult } from '@/lib/finance/emi';
 import type { Paginated } from '@/types/common';
@@ -145,19 +146,23 @@ export const listFeaturedScholarships = cached(
 );
 
 /**
- * Scholarships to surface on a college page.
- *
- * Prefers schemes targeting the college's state (plus nationwide ones, which
- * have an empty `targetStates`), and falls back to the general published list so
- * the section is never empty for a college in an untargeted state.
+ * Bounded public examples, not personalised eligibility. If the college state
+ * is known, keep its recorded state targeting (or an empty targeting list)
+ * rather than falling back to unrelated states just to fill the page.
  */
 export async function listScholarshipsForCollege(
     stateId?: string,
     limit = 8,
-): Promise<ScholarshipDoc[]> {
-    if (stateId) {
-        const scoped = await listScholarshipsForState(stateId, limit);
-        if (scoped.length > 0) return toPlain(scoped);
+): Promise<{ status: 'ready' | 'unavailable'; scope: 'state' | 'general'; items: ScholarshipDoc[] }> {
+    const scoped = typeof stateId === 'string' && /^[a-f0-9]{24}$/i.test(stateId);
+    const scope = scoped ? 'state' : 'general';
+    try {
+        const rows = await withHealthyReads(() => scoped
+            ? listScholarshipsForState(stateId, limit)
+            : listPublishedScholarships(limit));
+        return { status: 'ready', scope, items: toPlain(rows) };
+    } catch (error) {
+        if (!(error instanceof UncacheableRead)) throw error;
+        return { status: 'unavailable', scope, items: [] };
     }
-    return toPlain(await listPublishedScholarships(limit));
 }

@@ -4,6 +4,8 @@ import { officialAssistantGuide } from '@/lib/assistant-official-guides';
 describe('explicit source-guide navigation', () => {
     it.each([
         ['JoSAA 2026 opening rank', '/josaa-cutoffs'],
+        ['IIIT GFTI historical cutoff', '/josaa-iiit-gfti-historical-ranks'],
+        ['NIT CSE historical rank', '/josaa-nit-historical-ranks'],
         ['NEET UG historical counselling cutoffs', '/neet-historical-ranks'],
         ['MHT CET previous cutoff', '/maharashtra-cap-cutoffs'],
         ['WBJEE closing rank archive', '/wbjee-historical-ranks'],
@@ -22,6 +24,7 @@ describe('explicit source-guide navigation', () => {
         ['HPCET historical cutoff values', '/himachal-hpcet-cutoffs'],
         ['JAC Delhi historical ranks', '/jac-delhi-cutoffs'],
         ['NIFT UG opening rank', '/nift-ug-historical-ranks'],
+        ['NIFT PG historical opening rank', '/nift-pg-historical-ranks'],
         ['UCEED historical opening rank', '/uceed-bdes-historical-ranks'],
         ['CCMT historical GATE scores', '/ccmt-gate-historical-scores'],
         ['CCMN closing rank', '/ccmn-jam-historical-results'],

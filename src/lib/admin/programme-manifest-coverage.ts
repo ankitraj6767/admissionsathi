@@ -4,9 +4,13 @@ import second from '../../../data/verified/programmes-2.json';
 import third from '../../../data/verified/programmes-3.json';
 import rankNeutral from '../../../data/verified/rank-neutral-programme-references-1.json';
 import rankNeutralSecond from '../../../data/verified/rank-neutral-programme-references-2.json';
+import rankNeutralThird from '../../../data/verified/rank-neutral-programme-references-3.json';
+import rankNeutralFourth from '../../../data/verified/rank-neutral-programme-references-4.json';
 import nongovernment from '../../../data/verified/nongovernment-programme-references-1.json';
 import { validateNongovernmentProgrammeReferences, matchReviewedNongovernmentProgrammeInstitution } from '@/lib/nongovernment-programme-references';
 import { validateRankNeutralProgrammeReferencesCohort2 } from '@/lib/rank-neutral-programme-references-cohort2';
+import { validateRankNeutralProgrammeReferencesCohort3 } from '@/lib/rank-neutral-programme-references-cohort3';
+import { validateRankNeutralProgrammeReferencesCohort4 } from '@/lib/rank-neutral-programme-references-cohort4';
 import { validateRankNeutralProgrammeReferences, matchReviewedRankNeutralProgrammeInstitution } from '@/lib/rank-neutral-programme-references';
 import underserved from '../../../data/verified/underserved-ug-programme-references-1.json';
 import mapping2 from '../../../data/verified/programmes-2-mapping.json';
@@ -72,7 +76,7 @@ function loadSources(): { programmes: ManifestProgramme[]; fees: ProgrammeFeeSch
     try {
         const validated = validateProgrammeReferences([first, second, third]);
         const sourceOnly = validateUnderservedProgrammeReferences(underserved);
-        const neutral = [...validateRankNeutralProgrammeReferences(rankNeutral), ...validateRankNeutralProgrammeReferencesCohort2(rankNeutralSecond)];
+        const neutral = [...validateRankNeutralProgrammeReferences(rankNeutral), ...validateRankNeutralProgrammeReferencesCohort2(rankNeutralSecond), ...validateRankNeutralProgrammeReferencesCohort3(rankNeutralThird), ...validateRankNeutralProgrammeReferencesCohort4(rankNeutralFourth)];
         const privateReferences = validateNongovernmentProgrammeReferences(nongovernment);
         const raw = [first, second, third];
         const programmes: ManifestProgramme[] = validated.flatMap(i => {

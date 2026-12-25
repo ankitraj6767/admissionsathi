@@ -1,9 +1,14 @@
 import 'server-only';
-import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
+import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn, type InstitutionAdmissionNotice } from '@/lib/institution-admission-notices';
 import { formatInstitutionAdmissionTiming, INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
-import { rankNeutralAdmissionNotices, rankNeutralAdmissionNoticesReviewedOn, formatRankNeutralAdmissionTiming, rankNeutralTimingLabel } from '@/lib/rank-neutral-admission-notices';
+import { rankNeutralAdmissionNotices, rankNeutralAdmissionNoticesReviewedOn, formatRankNeutralAdmissionTiming, rankNeutralTimingLabel, type RankNeutralAdmissionNotice } from '@/lib/rank-neutral-admission-notices';
 import { matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
-import { matchReviewedRankNeutralProgrammeInstitution } from '@/lib/rank-neutral-programme-references';
+import ranked1 from '../../data/verified/nirf-2025-cohort.json';
+import ranked2 from '../../data/verified/nirf-2025-cohort-2.json';
+import ranked3 from '../../data/verified/nirf-2025-cohort-3.json';
+import ranked4 from '../../data/verified/nirf-2025-cohort-4.json';
+import regionalIdentities1 from '../../data/verified/official-institution-identities-1.json';
+import regionalIdentities2 from '../../data/verified/official-institution-identities-2.json';
 
 import { nongovernmentAdmissionNotices, nongovernmentAdmissionNoticesReviewedOn } from '@/lib/nongovernment-admission-notices';
 import nongovernmentIdentities from '../../data/verified/official-nongovernment-institution-identities-1.json';
@@ -23,9 +28,9 @@ function exactWebsite(actual: string | null | undefined, expected: string): bool
 /** Reuse the already-reviewed notice catalogue, not a programme join: some
  * issuer notices cover multiple tracks and have no separately staged programme
  * reference. A matched identity never implies a stored/active programme. */
-function matchNongovernmentNoticeIdentity(college: CollegeIdentity) {
+function matchIssuerNoticeIdentity(college: CollegeIdentity, identities: readonly { sourceId: string; name: string; city: string; state: string; ownership: string; website: string; governmentSource: string; locationSource: string }[]) {
     if (!college._id || college.status !== 'published' || college.isDeleted !== false) return null;
-    const matches = nongovernmentIdentities.institutions.filter(row =>
+    const matches = identities.filter(row =>
         college.ownership === row.ownership && college.name === row.name
         && college.cityName === row.city && college.stateName === row.state
         && exactWebsite(college.contact?.website, row.website)
@@ -34,36 +39,55 @@ function matchNongovernmentNoticeIdentity(college: CollegeIdentity) {
     return matches.length === 1 ? matches[0]! : null;
 }
 
+export type MatchedCollegeAdmissionNotice =
+    | { family: 'institution'; notice: InstitutionAdmissionNotice; reviewedOn: string }
+    | { family: 'regional' | 'nongovernment'; notice: RankNeutralAdmissionNotice; reviewedOn: string };
+
+/** Shared exact raw-source boundary for public admissions and the authenticated
+ * saved readiness board. No separate programme relation prerequisite for a
+ * reviewed issuer notice. These are historical/source records, not DB status. */
+export function matchedCollegeAdmissionNoticeSources(college: CollegeIdentity): MatchedCollegeAdmissionNotice[] {
+    const programmeIdentity = matchReviewedProgrammeInstitution(college);
+    const ranked = programmeIdentity ? [...ranked1.institutions, ...ranked2.institutions, ...ranked3.institutions, ...ranked4.institutions]
+        .filter(row => row.sourceId === programmeIdentity.sourceId) : [];
+    const reviewed = ranked.length === 1 && ranked[0]!.ownership === college.ownership ? programmeIdentity : null;
+    const regional = matchIssuerNoticeIdentity(college, [...regionalIdentities1.institutions, ...regionalIdentities2.institutions]);
+    const nongovernment = matchIssuerNoticeIdentity(college, nongovernmentIdentities.institutions);
+    const result: MatchedCollegeAdmissionNotice[] = [];
+    const rankedDate = institutionAdmissionNoticesReviewedOn;
+    const regionalDate = rankNeutralAdmissionNoticesReviewedOn;
+    const privateDate = nongovernmentAdmissionNoticesReviewedOn;
+    if (reviewed && rankedDate) result.push(...institutionAdmissionNotices
+        .filter(row => row.sourceId === reviewed.sourceId && row.institutionName === reviewed.institutionName && row.city === reviewed.city && row.state === reviewed.state)
+        .map(notice => ({ family: 'institution' as const, notice, reviewedOn: rankedDate })));
+    if (regional && regionalDate) result.push(...rankNeutralAdmissionNotices
+        .filter(row => row.sourceId === regional.sourceId && row.institutionName === regional.name && row.city === regional.city && row.state === regional.state)
+        .map(notice => ({ family: 'regional' as const, notice, reviewedOn: regionalDate })));
+    if (nongovernment && privateDate) result.push(...nongovernmentAdmissionNotices
+        .filter(row => row.sourceId === nongovernment.sourceId && row.institutionName === nongovernment.name
+            && row.city === nongovernment.city && row.state === nongovernment.state && row.ownership === nongovernment.ownership)
+        .map(notice => ({ family: 'nongovernment' as const, notice, reviewedOn: privateDate })));
+    return result;
+}
+
 export function collegeAdmissionNotices(college: CollegeIdentity) {
-    const reviewed = matchReviewedProgrammeInstitution(college);
-    const regional = matchReviewedRankNeutralProgrammeInstitution(college);
-    const nongovernment = matchNongovernmentNoticeIdentity(college);
-    return [
-        ...(reviewed && institutionAdmissionNoticesReviewedOn ? institutionAdmissionNotices
-            .filter(row => row.sourceId === reviewed.sourceId && row.institutionName === reviewed.institutionName && row.city === reviewed.city && row.state === reviewed.state)
-            .map(row => ({
+    return matchedCollegeAdmissionNoticeSources(college).map(source => {
+        if (source.family === 'institution') {
+            const row = source.notice;
+            return {
                 id: row.id, title: row.programmes.join(' · '), cycle: row.cycle, scope: row.kind,
                 summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl,
-                reviewedOn: institutionAdmissionNoticesReviewedOn, noticeDate: row.noticeDate,
+                reviewedOn: source.reviewedOn, noticeDate: row.noticeDate,
                 milestones: row.milestones.map(milestone => ({ label: milestone.label, timing: formatInstitutionAdmissionTiming(milestone.timing), certainty: INSTITUTION_NOTICE_CERTAINTY[milestone.certainty] })),
-            })) : []),
-        ...(regional && rankNeutralAdmissionNoticesReviewedOn ? rankNeutralAdmissionNotices
-            .filter(row => row.sourceId === regional.sourceId && row.institutionName === regional.institutionName && row.city === regional.city && row.state === regional.state)
-            .map(row => ({
-                id: row.id, title: row.programme, cycle: row.cycle, scope: row.campusScope,
-                summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl,
-                reviewedOn: rankNeutralAdmissionNoticesReviewedOn, noticeDate: row.noticeDate,
-                milestones: row.milestones.map(milestone => ({ label: milestone.label, timing: formatRankNeutralAdmissionTiming(milestone.timing), certainty: rankNeutralTimingLabel(milestone, rankNeutralAdmissionNoticesReviewedOn) })),
-            })) : []),
-        ...(nongovernment && nongovernmentAdmissionNoticesReviewedOn ? nongovernmentAdmissionNotices
-            .filter(row => row.sourceId === nongovernment.sourceId && row.institutionName === nongovernment.name
-                && row.city === nongovernment.city && row.state === nongovernment.state && row.ownership === nongovernment.ownership)
-            .map(row => ({
-                id: row.id, title: row.programme, cycle: row.cycle, scope: row.campusScope,
-                summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl,
-                reviewedOn: nongovernmentAdmissionNoticesReviewedOn, noticeDate: row.noticeDate,
-                milestones: row.milestones.map(milestone => ({ label: milestone.label, timing: formatRankNeutralAdmissionTiming(milestone.timing), certainty: rankNeutralTimingLabel(milestone, nongovernmentAdmissionNoticesReviewedOn) })),
-            })) : []),
-    ];
+            };
+        }
+        const row = source.notice;
+        return {
+            id: row.id, title: row.programme, cycle: row.cycle, scope: row.campusScope,
+            summary: row.summary, limitation: row.limitation, sourceUrl: row.sourceUrl,
+            reviewedOn: source.reviewedOn, noticeDate: row.noticeDate,
+            milestones: row.milestones.map(milestone => ({ label: milestone.label, timing: formatRankNeutralAdmissionTiming(milestone.timing), certainty: rankNeutralTimingLabel(milestone, source.reviewedOn) })),
+        };
+    });
 }
 export type CollegeAdmissionNotice = ReturnType<typeof collegeAdmissionNotices>[number];

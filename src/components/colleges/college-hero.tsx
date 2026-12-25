@@ -8,7 +8,7 @@ import { safeWebUrl } from '@/lib/url';
 import { collegeProfileImage } from '@/lib/media/college-gallery-source';
 import { gallerySourceLabel, publicImageMode } from '@/lib/media/public-gallery-media';
 import { CollegeCardActions } from './college-card-actions';
-import { CollegeTabs } from './college-tabs';
+import { recordedGuideAmount } from '@/components/shared/guide-content';
 import { formatCompactINR } from '@/lib/utils';
 import { PageBannerImage } from '@/components/shared/page-banner-image';
 import type { CollegeDoc } from '@/db/models/college.model';
@@ -35,7 +35,7 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                     { label: college.shortName || college.name },
                 ]} />
 
-                <div className="grid min-w-0 items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-5">
+                <div className="grid min-w-0 items-start gap-4 pb-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-5">
                     <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-line bg-white p-4 shadow-card sm:p-6">
                         {banner ? (
                             <div className="mb-4">
@@ -63,6 +63,7 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                                 <h1 className="break-words font-display text-xl font-extrabold leading-[1.2] tracking-tight text-navy-900 sm:text-3xl lg:text-[32px]">{college.name}</h1>
                                 {logo && logoMode === 'source-only' ? <SafeLink href={logo} className="mt-1 text-xs text-navy-700 underline">Supplied logo source</SafeLink> : null}
                                 {college.shortName && college.shortName !== college.name ? <p className="mt-1 text-sm font-semibold text-navy-700">{college.shortName}</p> : null}
+                                <a href="#college-sections" className="mt-1 inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-2">Jump to college sections <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></a>
                             </div>
                         </div>
 
@@ -91,16 +92,16 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                         <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:gap-3">
                             <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
                                 <p className="text-xs font-medium text-ink-soft">Recorded annual fee (from)</p>
-                                <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{metric(college.feeRange?.min)}</p>
+                                <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{recordedGuideAmount(college.feeRange?.min, college.feeRange?.currency)}</p>
                                 <Link href={`${base}/fees`} className="mt-2 inline-flex text-xs font-semibold text-navy-700 hover:underline">See fees <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
                             </div>
                             <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
-                                <p className="text-xs font-medium text-ink-soft">Recorded average package{college.placement?.year ? ` · ${college.placement.year}` : ''}</p>
+                                <p className="text-xs font-medium text-ink-soft">Recorded average package{college.placement?.year ? ` · ${college.placement.year}` : ' · year not recorded'}</p>
                                 <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{metric(college.placement?.averagePackage)}</p>
                                 <Link href={`${base}/placements`} className="mt-2 inline-flex text-xs font-semibold text-navy-700 hover:underline">See placements <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
                             </div>
                         </div>
-                        <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-soft"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />Recorded figures may be incomplete or out of date. Confirm programme fees, intake and eligibility with the institution.</p>
+                        <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-soft"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />Recorded figures may be incomplete or out of date. Fee basis and salary period/cohort are not established by these figures; confirm programme costs, intake and eligibility with the institution.</p>
                     </div>
 
                     <aside aria-label="Your admission options" className="flex min-w-0 flex-col justify-between gap-4 rounded-[24px] border border-navy-100 bg-white p-4 shadow-card sm:p-5">
@@ -127,7 +128,6 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                     </aside>
                 </div>
 
-                <CollegeTabs base={base} />
             </div>
         </section>
     );

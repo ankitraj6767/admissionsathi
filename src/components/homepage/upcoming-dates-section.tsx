@@ -1,6 +1,8 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarDays } from 'lucide-react';
 import { Badge, Card, SectionHeader } from '@/components/ui/primitives';
+import { examDateSource } from '@/lib/exam-calendar-display';
+import { SafeLink } from '@/components/shared/safe-link';
 import { formatDate } from '@/lib/utils';
 import type { ExamDateDoc } from '@/db/models/exam.model';
 import type { UpcomingDatesConfig } from '@/schemas/homepage.schema';
@@ -53,6 +55,7 @@ export function UpcomingDatesSection({
 
             <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {dates.map((row) => {
+                    const source = examDateSource(row);
                     const countdown = daysUntil(row.startDate);
                     const urgent = countdown !== null && countdown <= 7;
 
@@ -92,6 +95,7 @@ export function UpcomingDatesSection({
                                             </span>
                                         ) : null}
                                     </p>
+                                    {source ? <p className="mt-1 text-xs text-ink-soft"><SafeLink href={source.url} className="font-semibold text-navy-700 underline">Recorded issuer notice</SafeLink> · checked {source.reviewed}</p> : null}
                                 </div>
                             </article>
                         </li>

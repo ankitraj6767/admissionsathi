@@ -54,6 +54,7 @@ export function ProfileForms({
     contact,
     canCloseAccount,
     profileRevision,
+    preferencesRevision,
 }: {
     states: SelectOption[];
     defaults: ProfileValues;
@@ -61,16 +62,19 @@ export function ProfileForms({
     contact: Contact;
     canCloseAccount: boolean;
     profileRevision?: string;
+    preferencesRevision?: string;
 }) {
     const [profileMessage, setProfileMessage] = useState<Message | null>(null);
     const [prefMessage, setPrefMessage] = useState<Message | null>(null);
     const [dangerMessage, setDangerMessage] = useState<Message | null>(null);
     const [pending, setPending] = useState<'export' | 'close' | null>(null);
     const [confirmClose, setConfirmClose] = useState(false);
+    const [closed, setClosed] = useState<{ savedCleanupPending: boolean } | null>(null);
     const closeButton = useRef<HTMLButtonElement>(null);
     const cancelButton = useRef<HTMLButtonElement>(null);
     const [saved, setSaved] = useState(defaults);
     const [revision, setRevision] = useState(profileRevision);
+    const [prefRevision, setPrefRevision] = useState(preferencesRevision);
     const [savedPhoneVerified, setSavedPhoneVerified] = useState(contact.phoneVerified);
 
     const profileForm = useForm<ProfileValues>({
@@ -127,12 +131,25 @@ export function ProfileForms({
         try {
             const result = await deleteMyAccountAction();
             if (!result.ok) { setDangerMessage({ ok: false, text: result.error }); return; }
-            setDangerMessage({ ok: true, text: 'Account closed. Returning to the home page…' });
-            window.location.assign('/');
+            setClosed({ savedCleanupPending: result.data.savedCleanupPending });
+            setDangerMessage({ ok: true, text: result.message ?? 'Your account has been closed.' });
         } catch {
             setDangerMessage({ ok: false, text: 'The closure request could not be completed. Check your account before retrying.' });
         } finally { setPending(null); }
     }
+
+    if (closed) return (
+        <div className="min-w-0 space-y-4">
+            <DashboardIntro title="Your account is closed" description="Sign-in access has ended." />
+            <div role="status" className="rounded-xl border border-line bg-white p-4">
+                <p className="text-sm font-bold text-navy-900">{closed.savedCleanupPending
+                    ? 'Saved-item cleanup is pending. It will be retried when the account cleanup worker runs; completion is not yet confirmed.'
+                    : 'Your saved-item cleanup is confirmed.'}</p>
+                <p className="mt-2 text-sm text-ink-soft">Previously linked service records may remain. This does not cancel bookings, unsubscribe a separate newsletter or remove browser-local plans. Contact support about further retention requests.</p>
+                <Button type="button" variant="navy" className="mt-3" onClick={() => window.location.assign('/')}>Return to home page</Button>
+            </div>
+        </div>
+    );
 
     return (
         <div className="min-w-0 space-y-4">
@@ -222,13 +239,18 @@ export function ProfileForms({
             </SectionCard>
 
             <SectionCard id="notification-preferences" title="Notification preferences" icon="BellRing">
-                <p className="mb-3 text-sm leading-relaxed text-ink-soft">Optional updates use your selected topics and channels. Email, SMS and WhatsApp also require a verified contact and an available delivery provider. Account security and replies to services you request are separate; changing these preferences does not cancel a booking or enquiry.</p>
+                <p className="mb-3 text-sm leading-relaxed text-ink-soft">Optional updates use your selected topics and channels. Email, SMS and WhatsApp also require a verified contact and an available delivery provider. Account security and replies to services you request are separate; changing these preferences does not cancel a booking or enquiry. Changes affect future optional deliveries; a message already dispatched may still arrive.</p>
                 <form onChange={() => setPrefMessage(null)} noValidate
                     onSubmit={prefForm.handleSubmit(async (values) => {
                         setPrefMessage(null);
                         try {
-                            const result = await updateNotificationPreferencesAction(values);
-                            if (result.ok) prefForm.reset(values);
+                            const result = await updateNotificationPreferencesAction({
+                                ...values, ...(prefRevision ? { preferencesRevision: prefRevision } : {}),
+                            });
+                            if (result.ok) {
+                                if (result.data.preferencesRevision) setPrefRevision(result.data.preferencesRevision);
+                                prefForm.reset(values);
+                            }
                             setPrefMessage({ ok: result.ok, text: result.ok ? (result.message ?? 'Preferences saved.') : result.error });
                         } catch { setPrefMessage({ ok: false, text: 'Could not save preferences. Your selections are still here.' }); }
                     })}
@@ -277,7 +299,7 @@ export function ProfileForms({
                     </div>
                     <div className="rounded-xl border border-red-200 p-3">
                         <h3 className="text-sm font-bold text-navy-900">Close your account</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Closing anonymises your profile, removes saved items and ends access to this account. Linked enquiries, bookings, predictions, reviews, loan scenarios, comparisons, alert history and operational records can remain. This does not itself cancel a booking or unsubscribe a separate newsletter. Browser-local planner and decision entries are separate and are not removed or exported by these controls. Contact support for further data or retention requests.</p>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">Closing anonymises your profile, requests removal of saved items and ends access to this account. Saved-item cleanup may finish later. Linked enquiries, bookings, predictions, reviews, loan scenarios, comparisons, alert history and operational records can remain. This does not itself cancel a booking or unsubscribe a separate newsletter. Browser-local planner and decision entries are separate and are not removed or exported by these controls. Contact support for further data or retention requests.</p>
                         {!canCloseAccount ? <p className="mt-2 text-sm font-semibold text-navy-800">Staff accounts must be closed by another authorised administrator.</p> : confirmClose ? (
                             <div className="mt-3 space-y-2">
                                 <p className="text-sm font-bold text-red-alert">Confirm account closure? You will lose access to this account.</p>

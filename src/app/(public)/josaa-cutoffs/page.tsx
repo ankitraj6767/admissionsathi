@@ -2,12 +2,12 @@ import { ArrowUpRight, Database, History, ShieldCheck } from 'lucide-react';
 import { Breadcrumbs } from '@/components/shared/page-header';
 import { JosaaCutoffExplorer } from '@/components/predictors/josaa-cutoff-explorer';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { JOSAA_ARCHIVE_URL, JOSAA_COVERAGE, JOSAA_RESULT_URL } from '@/lib/josaa-cutoffs';
+import { JOSAA_ARCHIVE_URL, JOSAA_COVERAGE, JOSAA_RESULT_URL, packJosaaRows } from '@/lib/josaa-cutoff-filters';
 import { josaaCutoffRows } from '@/lib/josaa-cutoff-data';
 
 export const metadata = buildMetadata({
     title: 'JoSAA 2026 Round 5 IIT Cutoff Explorer | Historical Opening & Closing Ranks',
-    description: 'Explore 301 official historical opening and closing rank records across 21 programme–institute combinations at 14 IITs. Filter by exact seat type, quota and gender pool.',
+    description: 'Explore 541 official historical opening and closing rank records across 41 programme–institute combinations at 14 IITs. Filter by exact seat type, quota and gender pool.',
     path: '/josaa-cutoffs',
 });
 
@@ -43,7 +43,7 @@ export default function JosaaCutoffsPage() {
                         <Database className="mt-0.5 h-5 w-5 shrink-0 text-navy-700" aria-hidden="true" />
                         <div>
                             <h2 className="text-sm font-extrabold text-ink">Limited coverage, explicitly labelled</h2>
-                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Selected B.Tech programmes at 14 IITs, including ten additional Computer Science and Engineering entries. Not the complete JoSAA archive.</p>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Selected B.Tech programmes at 14 IITs, including Computer Science, Electrical, Mechanical and Aerospace Engineering entries. Not the complete JoSAA archive.</p>
                         </div>
                     </div>
                     <div className="flex items-start gap-3 rounded-panel border border-line bg-white p-4 shadow-card">
@@ -54,11 +54,11 @@ export default function JosaaCutoffsPage() {
                         </div>
                     </div>
                 </div>
-                <JosaaCutoffExplorer rows={josaaCutoffRows} />
+                <JosaaCutoffExplorer packedRows={packJosaaRows(josaaCutoffRows)} />
                 <section className="rounded-panel border border-line bg-white p-4 sm:p-5" aria-labelledby="josaa-source-title">
                     <h2 id="josaa-source-title" className="text-sm font-extrabold text-navy-800">Source and interpretation</h2>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                        Published by the Joint Seat Allocation Authority (JoSAA) and hosted by the National Informatics Centre. Both extracts used Round 5, Indian Institute of Technology, all institutes and seat categories. The original 160 records came from the 3,380-row all-programmes table; the additional 141 records came from the 311-row Computer Science and Engineering table. Only selected colleges and programmes are covered.
+                        Published by the Joint Seat Allocation Authority (JoSAA) and hosted by the National Informatics Centre. All three extracts used Round 5, Indian Institute of Technology, all institutes and seat categories. The original 160 records came from the 3,380-row all-programmes table; the additional 141 records came from the 311-row Computer Science and Engineering table, and 240 new Electrical and Mechanical records came from the original all-programmes Round 5 table after checking all 301 existing rows against it. Only selected colleges and programmes are covered.
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                         {JOSAA_COVERAGE.preparatoryRows} records contain preparatory rank P suffixes. Their original rank strings and distinct rank list are displayed, without numeric conversion or comparison. Confirm current counselling rules and official figures before acting.

@@ -35,6 +35,7 @@ export default async function ProfilePage() {
             }}
             canCloseAccount={!isStaff(actor)}
             profileRevision={profile.revision}
+            preferencesRevision={profile.preferencesRevision}
             states={states.map((state) => ({ label: state.name, value: String(state._id) }))}
             defaults={{
                 name: profile.name,

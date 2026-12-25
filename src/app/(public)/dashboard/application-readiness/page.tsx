@@ -62,16 +62,17 @@ function CollegeReadinessCard({ item, reviewedOn }: { item: ReadinessCollegeView
             </section>
             <section aria-label="Reviewed issuer admission notices" className="space-y-2">
                 <h4 className="text-sm font-extrabold text-navy-900">Reviewed issuer notices</h4>
-                <p className="text-xs leading-relaxed text-ink-soft">Independent exact-programme evidence; never a live application status. Later issuer corrections take precedence over reviewed dates{reviewedOn ? ` (reviewed ${reviewedOn})` : ''}.</p>
+                <p className="text-xs leading-relaxed text-ink-soft">Independent exact-campus and programme evidence; never a live application status. Later issuer corrections take precedence over the reviewed dates.</p>
                 {item.notices.length ? item.notices.map(notice => (
                     <div key={notice.id} className="space-y-2.5 rounded-xl border border-line bg-page/65 p-3.5">
                         <div className="flex flex-wrap gap-2">
                             <Badge tone="navy">{notice.cycle} cycle</Badge>
-                            <Badge tone="neutral">{notice.kind}</Badge>
+                            <Badge tone="neutral" className="max-w-full whitespace-normal break-words">{notice.kind}</Badge>
                         </div>
                         <p className="break-words text-sm font-extrabold text-navy-900">{notice.programmes.join(' · ')}</p>
                         <p className="text-sm leading-relaxed text-ink">{notice.summary}</p>
                         {notice.noticeDate ? <p className="text-xs text-ink-soft">Notice dated {notice.noticeDate}</p> : null}
+                        {(notice.reviewedOn ?? reviewedOn) ? <p className="text-xs text-ink-soft">Issuer source reviewed {notice.reviewedOn ?? reviewedOn}</p> : null}
                         {notice.milestones.length ? (
                             <ul className="space-y-2">
                                 {notice.milestones.map((milestone, index) => (

@@ -133,12 +133,46 @@ export interface AdmissionCalendarFilters {
     category: 'all' | AdmissionCategory;
     confidence: CalendarConfidence;
     query: string;
+    /** Month overlapping the recorded source date range, not a predicted date. */
+    month?: string;
+}
+
+function monthIndex(month: string): number | null {
+    if (!/^\d{4}-(?:0[1-9]|1[0-2])$/.test(month)) return null;
+    return Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1;
+}
+
+export function admissionCalendarMonths(events: readonly AdmissionCalendarEvent[]): string[] {
+    const months = new Set<string>();
+    for (const event of events) {
+        if (!admissionEventBounds(event)) continue;
+        const first = monthIndex(event.start.slice(0, 7))!;
+        const last = monthIndex((event.end ?? event.start).slice(0, 7))!;
+        // The reviewed manifest spans a small set of cycles. Bound malformed
+        // extremely long ranges defensively without inventing boundary dates.
+        const indexes = last - first <= 120 ? Array.from({ length: last - first + 1 }, (_, i) => first + i) : [first, last];
+        for (const index of indexes) {
+            months.add(String(Math.floor(index / 12)).padStart(4, '0') + '-' + String(index % 12 + 1).padStart(2, '0'));
+        }
+    }
+    return [...months].sort();
+}
+
+export function formatAdmissionMonth(month: string): string {
+    if (monthIndex(month) === null) return 'Unknown month';
+    return new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(month + '-01T00:00:00Z'));
 }
 
 export function filterAdmissionCalendar(events: readonly AdmissionCalendarEvent[], filters: AdmissionCalendarFilters, now: number): AdmissionCalendarEvent[] {
     const query = filters.query.trim().toLowerCase();
     const filtered = events.filter((event) => {
         if (!admissionEventBounds(event)) return false;
+        if (filters.month && filters.month !== 'all') {
+            const month = monthIndex(filters.month);
+            const first = monthIndex(event.start.slice(0, 7))!;
+            const last = monthIndex((event.end ?? event.start).slice(0, 7))!;
+            if (month === null || month < first || month > last) return false;
+        }
         const status = admissionEventStatus(event, now);
         if (filters.view === 'upcoming' && status === 'past') return false;
         if (filters.view === 'past' && status !== 'past') return false;

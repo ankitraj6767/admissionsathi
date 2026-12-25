@@ -5,6 +5,13 @@ import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { law2027CollegeExam } from '@/config/law-2027-colleges';
 import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
+import { BaseExamScheduleSource } from '@/components/exams/base-exam-schedule-evidence';
+import { examScheduleDay, getBaseExamScheduleEvidence } from '@/lib/exam-base-schedule';
+import { formatExamDate } from '@/lib/exam-calendar-display';
+import { isGate2027 } from '@/components/exams/gate-2027-schedule';
+import { isXat2027 } from '@/components/exams/xat-2027-schedule';
+import { engineering2027Schedule } from '@/config/engineering-2027';
+import { isNimcet2027Demo } from '@/config/nimcet-2027-demo';
 import { Law2027Schedule, law2027Schedule } from '@/components/exams/law-2027-schedule';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
@@ -17,7 +24,6 @@ import { EmptyState } from '@/components/ui/primitives';
 import { getExamBySlug } from '@/db/repositories/exam.repository';
 import { getFeaturedStateLinks } from '@/services/geo.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
-import { formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
@@ -80,7 +86,11 @@ export default async function CollegesByExamPage({
     const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
     const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
     const iniSchedule = iniCetJanuary2027Schedule(exam.slug, exam.examYear);
-    const dateStatus = pendingSchedule ? unverifiedDateStatus : catSchedule ? cat2027.status : null;
+    const otherSpecial=Boolean(isGate2027(exam.slug,exam.examYear)||isXat2027(exam.slug,exam.examYear)||engineering2027Schedule(exam.slug,exam.examYear));
+    const dateStatus = pendingSchedule||isNimcet2027Demo(exam) ? unverifiedDateStatus : catSchedule ? cat2027.status : otherSpecial ? 'See issuer-linked exam dates' : null;
+    const baseSource=!dateStatus&&!lawSchedule&&!jeeSchedule&&!iniSchedule?getBaseExamScheduleEvidence(exam):null;
+    const baseSourceShown=baseSource&&baseSource.dates.some(row=>['registrationEnd','examDateFrom','resultDate'].includes(row.field));
+    const recordedDate=(value:unknown)=>{const day=examScheduleDay(value);return day?formatExamDate(day):'Not recorded';};
     const basePath = `/colleges/exam/${exam.slug}`;
 
     return (
@@ -146,9 +156,9 @@ export default async function CollegesByExamPage({
                             { label: 'AIIMS updates', value: <a href={iniSchedule.keyDates} className="underline">See Key Dates</a> },
                         ] : [
                             { label: 'Conducted by', value: pendingSchedule?.slug === 'gpat' ? 'Not verified for 2027' : exam.conductingBody },
-                            { label: 'Registration ends', value: dateStatus ?? formatDate(exam.registrationEnd) },
-                            { label: 'Exam date', value: dateStatus ?? formatDate(exam.examDateFrom) },
-                            { label: 'Result', value: dateStatus ?? formatDate(exam.resultDate) },
+                            { label: 'Recorded registration end', value: dateStatus ?? recordedDate(exam.registrationEnd) },
+                            { label: 'Recorded exam date', value: dateStatus ?? recordedDate(exam.examDateFrom) },
+                            { label: 'Recorded result date', value: dateStatus ?? recordedDate(exam.resultDate) },
                         ]).map((item) => (
                             <div key={item.label} className="rounded-[10px] border border-line bg-muted/50 px-3 py-2">
                                 <dt className="text-[10.5px] uppercase tracking-wide text-ink-soft">{item.label}</dt>
@@ -156,6 +166,7 @@ export default async function CollegesByExamPage({
                             </div>
                         ))}
                     </dl>
+                    {baseSourceShown&&baseSource?<BaseExamScheduleSource evidence={baseSource}/>:!dateStatus&&!jeeSchedule&&!iniSchedule?<p className="mt-2 text-xs text-ink-soft">Catalogue dates are recorded separately from issuer verification. Confirm the current cycle with the issuer.</p>:null}
                     {jeeSchedule ? (
                         <p className="mt-3 text-sm text-ink-soft">
                             The correction window is for registered candidates only.{' '}

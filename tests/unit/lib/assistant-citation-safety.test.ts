@@ -4,7 +4,7 @@ import { stageAssistantQuestion, takeAssistantQuestion } from '@/lib/assistant-h
 
 describe('assistant citation boundary', () => {
     it('accepts only approved public route shapes, excluding deceptive or private destinations', () => {
-        for (const link of ['/colleges/iit-bombay', '/colleges/city/new-delhi', '/courses/b-tech', '/historical-admission-ranks', '/telangana-eapcet-cutoffs', '/education-loans/sbi', '/book-counselling']) {
+        for (const link of ['/colleges/iit-bombay', '/colleges/city/new-delhi', '/courses/b-tech', '/historical-admission-ranks', '/josaa-nit-historical-ranks', '/josaa-iiit-gfti-historical-ranks', '/nift-pg-historical-ranks', '/telangana-eapcet-cutoffs', '/education-loans/sbi', '/book-counselling']) {
             expect(isPublicAssistantPath(link), link).toBe(true);
         }
         for (const link of ['//evil.test', '/\\evil.test', '/%2f%2fevil.test', 'https://evil.test', 'javascript:alert(1)', '/api/auth', '/dashboard/profile', '/admin', '/verify-email', '/newsletter/unsubscribe', '/colleges/../admin', '/colleges/iit-bombay?next=https://evil.test', '/colleges/iit-bombay#token=private', '/colleges/iit-bombay\n']) {

@@ -1,0 +1,2322 @@
+{
+  "year": 2026,
+  "scope": "NIFT PG Counselling",
+  "rankKind": "Common Merit Rank",
+  "issuer": "National Institute of Fashion Technology",
+  "reviewedOn": "2026-12-26",
+  "source": "https://admissions.nic.in/NIFT/applicant/report/orcrreport.aspx?enc=yVQCIiq12npg+pcvNJRdcx9lwzJqqVW15EnzUWK3tHrNdC7786RwFKNOewZZLv8H",
+  "portal": "https://nift.admissions.nic.in/or-cr/",
+  "tableSha256": "5e795dfe51f454fbe50de300bae9cefb17dc2b6f07bef971b4ad079abfe2742f",
+  "records": [
+    {
+      "sourceSerial": 1,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "Kerala Quota",
+      "category": "OBC",
+      "openingRankRaw": "588",
+      "closingRankRaw": "601"
+    },
+    {
+      "sourceSerial": 2,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "Kerala Quota",
+      "category": "Open",
+      "openingRankRaw": "201",
+      "closingRankRaw": "295"
+    },
+    {
+      "sourceSerial": 3,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "548",
+      "closingRankRaw": "615"
+    },
+    {
+      "sourceSerial": 4,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "168",
+      "closingRankRaw": "375"
+    },
+    {
+      "sourceSerial": 5,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "539",
+      "closingRankRaw": "978"
+    },
+    {
+      "sourceSerial": 6,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "Kerala Quota",
+      "category": "OBC",
+      "openingRankRaw": "653",
+      "closingRankRaw": "698"
+    },
+    {
+      "sourceSerial": 7,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "Kerala Quota",
+      "category": "Open",
+      "openingRankRaw": "450",
+      "closingRankRaw": "468"
+    },
+    {
+      "sourceSerial": 8,
+      "round": "Round 1",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "314",
+      "closingRankRaw": "656"
+    },
+    {
+      "sourceSerial": 9,
+      "round": "Round 1",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "956",
+      "closingRankRaw": "1002"
+    },
+    {
+      "sourceSerial": 10,
+      "round": "Round 1",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "89",
+      "closingRankRaw": "193"
+    },
+    {
+      "sourceSerial": 11,
+      "round": "Round 1",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "893",
+      "closingRankRaw": "944"
+    },
+    {
+      "sourceSerial": 12,
+      "round": "Round 1",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "765",
+      "closingRankRaw": "765"
+    },
+    {
+      "sourceSerial": 13,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "241",
+      "closingRankRaw": "391"
+    },
+    {
+      "sourceSerial": 14,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "263",
+      "closingRankRaw": "444"
+    },
+    {
+      "sourceSerial": 15,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "7",
+      "closingRankRaw": "62"
+    },
+    {
+      "sourceSerial": 16,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open (PwD)",
+      "openingRankRaw": "638",
+      "closingRankRaw": "638"
+    },
+    {
+      "sourceSerial": 17,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "365",
+      "closingRankRaw": "552"
+    },
+    {
+      "sourceSerial": 18,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "496",
+      "closingRankRaw": "568"
+    },
+    {
+      "sourceSerial": 19,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "158",
+      "closingRankRaw": "271"
+    },
+    {
+      "sourceSerial": 20,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "491",
+      "closingRankRaw": "572"
+    },
+    {
+      "sourceSerial": 21,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "23",
+      "closingRankRaw": "72"
+    },
+    {
+      "sourceSerial": 22,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "212",
+      "closingRankRaw": "420"
+    },
+    {
+      "sourceSerial": 23,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "335",
+      "closingRankRaw": "724"
+    },
+    {
+      "sourceSerial": 24,
+      "round": "Round 1",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "293",
+      "closingRankRaw": "816"
+    },
+    {
+      "sourceSerial": 25,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "123",
+      "closingRankRaw": "227"
+    },
+    {
+      "sourceSerial": 26,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "111",
+      "closingRankRaw": "220"
+    },
+    {
+      "sourceSerial": 27,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "1",
+      "closingRankRaw": "32"
+    },
+    {
+      "sourceSerial": 28,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "68",
+      "closingRankRaw": "360"
+    },
+    {
+      "sourceSerial": 29,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "502",
+      "closingRankRaw": "613"
+    },
+    {
+      "sourceSerial": 30,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "93",
+      "closingRankRaw": "479"
+    },
+    {
+      "sourceSerial": 31,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "54",
+      "closingRankRaw": "175"
+    },
+    {
+      "sourceSerial": 32,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "190",
+      "closingRankRaw": "435"
+    },
+    {
+      "sourceSerial": 33,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "4",
+      "closingRankRaw": "42"
+    },
+    {
+      "sourceSerial": 34,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "53",
+      "closingRankRaw": "391"
+    },
+    {
+      "sourceSerial": 35,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "508",
+      "closingRankRaw": "565"
+    },
+    {
+      "sourceSerial": 36,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "99",
+      "closingRankRaw": "369"
+    },
+    {
+      "sourceSerial": 37,
+      "round": "Round 1",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Technology",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "2",
+      "closingRankRaw": "28"
+    },
+    {
+      "sourceSerial": 38,
+      "round": "Round 1",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "741",
+      "closingRankRaw": "991"
+    },
+    {
+      "sourceSerial": 39,
+      "round": "Round 1",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "914",
+      "closingRankRaw": "914"
+    },
+    {
+      "sourceSerial": 40,
+      "round": "Round 1",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "207",
+      "closingRankRaw": "460"
+    },
+    {
+      "sourceSerial": 41,
+      "round": "Round 1",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1064",
+      "closingRankRaw": "1064"
+    },
+    {
+      "sourceSerial": 42,
+      "round": "Round 1",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "Bihar Quota",
+      "category": "OBC",
+      "openingRankRaw": "1030",
+      "closingRankRaw": "1090"
+    },
+    {
+      "sourceSerial": 43,
+      "round": "Round 1",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "Bihar Quota",
+      "category": "Open",
+      "openingRankRaw": "542",
+      "closingRankRaw": "660"
+    },
+    {
+      "sourceSerial": 44,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "465",
+      "closingRankRaw": "562"
+    },
+    {
+      "sourceSerial": 45,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "742",
+      "closingRankRaw": "743"
+    },
+    {
+      "sourceSerial": 46,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "115",
+      "closingRankRaw": "188"
+    },
+    {
+      "sourceSerial": 47,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "509",
+      "closingRankRaw": "702"
+    },
+    {
+      "sourceSerial": 48,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "741",
+      "closingRankRaw": "741"
+    },
+    {
+      "sourceSerial": 49,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "Haryana Quota",
+      "category": "OBC",
+      "openingRankRaw": "605",
+      "closingRankRaw": "655"
+    },
+    {
+      "sourceSerial": 50,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "Haryana Quota",
+      "category": "Open",
+      "openingRankRaw": "368",
+      "closingRankRaw": "438"
+    },
+    {
+      "sourceSerial": 51,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "Haryana Quota",
+      "category": "SC",
+      "openingRankRaw": "765",
+      "closingRankRaw": "765"
+    },
+    {
+      "sourceSerial": 52,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "466",
+      "closingRankRaw": "834"
+    },
+    {
+      "sourceSerial": 53,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "117",
+      "closingRankRaw": "270"
+    },
+    {
+      "sourceSerial": 54,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1017",
+      "closingRankRaw": "1107"
+    },
+    {
+      "sourceSerial": 55,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "Haryana Quota",
+      "category": "OBC",
+      "openingRankRaw": "939",
+      "closingRankRaw": "939"
+    },
+    {
+      "sourceSerial": 56,
+      "round": "Round 1",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "Haryana Quota",
+      "category": "Open",
+      "openingRankRaw": "299",
+      "closingRankRaw": "418"
+    },
+    {
+      "sourceSerial": 57,
+      "round": "Round 1",
+      "campus": "NIFT Raebareli",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1024",
+      "closingRankRaw": "1114"
+    },
+    {
+      "sourceSerial": 58,
+      "round": "Round 1",
+      "campus": "NIFT Raebareli",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1094",
+      "closingRankRaw": "1094"
+    },
+    {
+      "sourceSerial": 59,
+      "round": "Round 1",
+      "campus": "NIFT Raebareli",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "284",
+      "closingRankRaw": "540"
+    },
+    {
+      "sourceSerial": 60,
+      "round": "Round 1",
+      "campus": "NIFT Shillong",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "657",
+      "closingRankRaw": "1111"
+    },
+    {
+      "sourceSerial": 61,
+      "round": "Round 1",
+      "campus": "NIFT Shillong",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "296",
+      "closingRankRaw": "481"
+    },
+    {
+      "sourceSerial": 62,
+      "round": "Round 1",
+      "campus": "NIFT Shillong",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "1092",
+      "closingRankRaw": "1092"
+    },
+    {
+      "sourceSerial": 63,
+      "round": "Round 1",
+      "campus": "NIFT Shillong",
+      "programme": "Master of Fashion Management",
+      "quota": "Meghalaya/Assam/Arunachal Pradesh/Manipur/Mizoram/Sikkim/Nagaland/Tripura Quota",
+      "category": "Open",
+      "openingRankRaw": "629",
+      "closingRankRaw": "806"
+    },
+    {
+      "sourceSerial": 64,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "505",
+      "closingRankRaw": "595"
+    },
+    {
+      "sourceSerial": 65,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "628",
+      "closingRankRaw": "628"
+    },
+    {
+      "sourceSerial": 66,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "113",
+      "closingRankRaw": "207"
+    },
+    {
+      "sourceSerial": 67,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "312",
+      "closingRankRaw": "705"
+    },
+    {
+      "sourceSerial": 68,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "Himachal Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "625",
+      "closingRankRaw": "745"
+    },
+    {
+      "sourceSerial": 69,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "678",
+      "closingRankRaw": "1074"
+    },
+    {
+      "sourceSerial": 70,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "969",
+      "closingRankRaw": "969"
+    },
+    {
+      "sourceSerial": 71,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "111",
+      "closingRankRaw": "374"
+    },
+    {
+      "sourceSerial": 72,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "854",
+      "closingRankRaw": "854"
+    },
+    {
+      "sourceSerial": 73,
+      "round": "Round 1",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "Himachal Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "446",
+      "closingRankRaw": "670"
+    },
+    {
+      "sourceSerial": 74,
+      "round": "Round 1",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "674",
+      "closingRankRaw": "830"
+    },
+    {
+      "sourceSerial": 75,
+      "round": "Round 1",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "60",
+      "closingRankRaw": "219"
+    },
+    {
+      "sourceSerial": 76,
+      "round": "Round 1",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1044",
+      "closingRankRaw": "1070"
+    },
+    {
+      "sourceSerial": 77,
+      "round": "Round 1",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "Rajasthan Quota",
+      "category": "OBC",
+      "openingRankRaw": "882",
+      "closingRankRaw": "995"
+    },
+    {
+      "sourceSerial": 78,
+      "round": "Round 1",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "Rajasthan Quota",
+      "category": "Open",
+      "openingRankRaw": "346",
+      "closingRankRaw": "426"
+    },
+    {
+      "sourceSerial": 79,
+      "round": "Round 1",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "668",
+      "closingRankRaw": "859"
+    },
+    {
+      "sourceSerial": 80,
+      "round": "Round 1",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "16",
+      "closingRankRaw": "334"
+    },
+    {
+      "sourceSerial": 81,
+      "round": "Round 1",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "950",
+      "closingRankRaw": "1075"
+    },
+    {
+      "sourceSerial": 82,
+      "round": "Round 1",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "981",
+      "closingRankRaw": "981"
+    },
+    {
+      "sourceSerial": 83,
+      "round": "Round 1",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "Odisha Quota",
+      "category": "Open",
+      "openingRankRaw": "445",
+      "closingRankRaw": "696"
+    },
+    {
+      "sourceSerial": 84,
+      "round": "Round 1",
+      "campus": "NIFT Srinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "909",
+      "closingRankRaw": "1091"
+    },
+    {
+      "sourceSerial": 85,
+      "round": "Round 1",
+      "campus": "NIFT Srinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "387",
+      "closingRankRaw": "604"
+    },
+    {
+      "sourceSerial": 86,
+      "round": "Round 1",
+      "campus": "NIFT Srinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "Jammu/Kashmir/Ladakh Quota",
+      "category": "Open",
+      "openingRankRaw": "613",
+      "closingRankRaw": "1067"
+    },
+    {
+      "sourceSerial": 87,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "101",
+      "closingRankRaw": "290"
+    },
+    {
+      "sourceSerial": 88,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "449",
+      "closingRankRaw": "513"
+    },
+    {
+      "sourceSerial": 89,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "3",
+      "closingRankRaw": "55"
+    },
+    {
+      "sourceSerial": 90,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "205",
+      "closingRankRaw": "501"
+    },
+    {
+      "sourceSerial": 91,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "303",
+      "closingRankRaw": "494"
+    },
+    {
+      "sourceSerial": 92,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "81",
+      "closingRankRaw": "254"
+    },
+    {
+      "sourceSerial": 93,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "104",
+      "closingRankRaw": "618"
+    },
+    {
+      "sourceSerial": 94,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "10",
+      "closingRankRaw": "71"
+    },
+    {
+      "sourceSerial": 95,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open (PwD)",
+      "openingRankRaw": "165",
+      "closingRankRaw": "165"
+    },
+    {
+      "sourceSerial": 96,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "79",
+      "closingRankRaw": "567"
+    },
+    {
+      "sourceSerial": 97,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "833",
+      "closingRankRaw": "1069"
+    },
+    {
+      "sourceSerial": 98,
+      "round": "Round 1",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "479",
+      "closingRankRaw": "980"
+    },
+    {
+      "sourceSerial": 99,
+      "round": "Round 1",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "708",
+      "closingRankRaw": "952"
+    },
+    {
+      "sourceSerial": 100,
+      "round": "Round 1",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "148",
+      "closingRankRaw": "351"
+    },
+    {
+      "sourceSerial": 101,
+      "round": "Round 1",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "814",
+      "closingRankRaw": "1062"
+    },
+    {
+      "sourceSerial": 102,
+      "round": "Round 1",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "Madhya Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "380",
+      "closingRankRaw": "483"
+    },
+    {
+      "sourceSerial": 103,
+      "round": "Round 1",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "221",
+      "closingRankRaw": "474"
+    },
+    {
+      "sourceSerial": 104,
+      "round": "Round 1",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "659",
+      "closingRankRaw": "1110"
+    },
+    {
+      "sourceSerial": 105,
+      "round": "Round 1",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "73",
+      "closingRankRaw": "159"
+    },
+    {
+      "sourceSerial": 106,
+      "round": "Round 1",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "634",
+      "closingRankRaw": "808"
+    },
+    {
+      "sourceSerial": 107,
+      "round": "Round 1",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "1050",
+      "closingRankRaw": "1050"
+    },
+    {
+      "sourceSerial": 108,
+      "round": "Round 1",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Technology",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "5",
+      "closingRankRaw": "17"
+    },
+    {
+      "sourceSerial": 109,
+      "round": "Round 1",
+      "campus": "NIFT Daman",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "637",
+      "closingRankRaw": "1057"
+    },
+    {
+      "sourceSerial": 110,
+      "round": "Round 1",
+      "campus": "NIFT Daman",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "247",
+      "closingRankRaw": "532"
+    },
+    {
+      "sourceSerial": 111,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "325",
+      "closingRankRaw": "476"
+    },
+    {
+      "sourceSerial": 112,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "549",
+      "closingRankRaw": "717"
+    },
+    {
+      "sourceSerial": 113,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "63",
+      "closingRankRaw": "103"
+    },
+    {
+      "sourceSerial": 114,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "534",
+      "closingRankRaw": "606"
+    },
+    {
+      "sourceSerial": 115,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "629",
+      "closingRankRaw": "710"
+    },
+    {
+      "sourceSerial": 116,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "320",
+      "closingRankRaw": "537"
+    },
+    {
+      "sourceSerial": 117,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "760",
+      "closingRankRaw": "1095"
+    },
+    {
+      "sourceSerial": 118,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "36",
+      "closingRankRaw": "118"
+    },
+    {
+      "sourceSerial": 119,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "576",
+      "closingRankRaw": "883"
+    },
+    {
+      "sourceSerial": 120,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "948",
+      "closingRankRaw": "948"
+    },
+    {
+      "sourceSerial": 121,
+      "round": "Round 1",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "745",
+      "closingRankRaw": "745"
+    },
+    {
+      "sourceSerial": 122,
+      "round": "Round 1",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "325",
+      "closingRankRaw": "503"
+    },
+    {
+      "sourceSerial": 123,
+      "round": "Round 1",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "531",
+      "closingRankRaw": "1010"
+    },
+    {
+      "sourceSerial": 124,
+      "round": "Round 1",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "77",
+      "closingRankRaw": "126"
+    },
+    {
+      "sourceSerial": 125,
+      "round": "Round 1",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "580",
+      "closingRankRaw": "837"
+    },
+    {
+      "sourceSerial": 126,
+      "round": "Round 1",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "622",
+      "closingRankRaw": "1109"
+    },
+    {
+      "sourceSerial": 127,
+      "round": "Round 1",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "699",
+      "closingRankRaw": "699"
+    },
+    {
+      "sourceSerial": 128,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "397",
+      "closingRankRaw": "519"
+    },
+    {
+      "sourceSerial": 129,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "67",
+      "closingRankRaw": "165"
+    },
+    {
+      "sourceSerial": 130,
+      "round": "Round 1",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "587",
+      "closingRankRaw": "727"
+    },
+    {
+      "sourceSerial": 131,
+      "round": "Round 2",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "61",
+      "closingRankRaw": "63"
+    },
+    {
+      "sourceSerial": 132,
+      "round": "Round 2",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "544",
+      "closingRankRaw": "544"
+    },
+    {
+      "sourceSerial": 133,
+      "round": "Round 2",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "663",
+      "closingRankRaw": "663"
+    },
+    {
+      "sourceSerial": 134,
+      "round": "Round 2",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "73",
+      "closingRankRaw": "73"
+    },
+    {
+      "sourceSerial": 135,
+      "round": "Round 2",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "590",
+      "closingRankRaw": "590"
+    },
+    {
+      "sourceSerial": 136,
+      "round": "Round 2",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "1109",
+      "closingRankRaw": "1109"
+    },
+    {
+      "sourceSerial": 137,
+      "round": "Round 2",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "741",
+      "closingRankRaw": "1066"
+    },
+    {
+      "sourceSerial": 138,
+      "round": "Round 2",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "310",
+      "closingRankRaw": "341"
+    },
+    {
+      "sourceSerial": 139,
+      "round": "Round 2",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "476",
+      "closingRankRaw": "503"
+    },
+    {
+      "sourceSerial": 140,
+      "round": "Round 2",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "95",
+      "closingRankRaw": "162"
+    },
+    {
+      "sourceSerial": 141,
+      "round": "Round 2",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "812",
+      "closingRankRaw": "812"
+    },
+    {
+      "sourceSerial": 142,
+      "round": "Round 2",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Technology",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "29",
+      "closingRankRaw": "29"
+    },
+    {
+      "sourceSerial": 143,
+      "round": "Round 2",
+      "campus": "NIFT Daman",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "784",
+      "closingRankRaw": "784"
+    },
+    {
+      "sourceSerial": 144,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "507",
+      "closingRankRaw": "519"
+    },
+    {
+      "sourceSerial": 145,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "743",
+      "closingRankRaw": "743"
+    },
+    {
+      "sourceSerial": 146,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "113",
+      "closingRankRaw": "120"
+    },
+    {
+      "sourceSerial": 147,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "611",
+      "closingRankRaw": "615"
+    },
+    {
+      "sourceSerial": 148,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "741",
+      "closingRankRaw": "741"
+    },
+    {
+      "sourceSerial": 149,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "559",
+      "closingRankRaw": "607"
+    },
+    {
+      "sourceSerial": 150,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "86",
+      "closingRankRaw": "126"
+    },
+    {
+      "sourceSerial": 151,
+      "round": "Round 2",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "893",
+      "closingRankRaw": "902"
+    },
+    {
+      "sourceSerial": 152,
+      "round": "Round 2",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "546",
+      "closingRankRaw": "555"
+    },
+    {
+      "sourceSerial": 153,
+      "round": "Round 2",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "1015",
+      "closingRankRaw": "1110"
+    },
+    {
+      "sourceSerial": 154,
+      "round": "Round 2",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "85",
+      "closingRankRaw": "130"
+    },
+    {
+      "sourceSerial": 155,
+      "round": "Round 2",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "838",
+      "closingRankRaw": "838"
+    },
+    {
+      "sourceSerial": 156,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "530",
+      "closingRankRaw": "580"
+    },
+    {
+      "sourceSerial": 157,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "195",
+      "closingRankRaw": "212"
+    },
+    {
+      "sourceSerial": 158,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "729",
+      "closingRankRaw": "746"
+    },
+    {
+      "sourceSerial": 159,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "Kerala Quota",
+      "category": "Open",
+      "openingRankRaw": "414",
+      "closingRankRaw": "414"
+    },
+    {
+      "sourceSerial": 160,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "647",
+      "closingRankRaw": "698"
+    },
+    {
+      "sourceSerial": 161,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "263",
+      "closingRankRaw": "388"
+    },
+    {
+      "sourceSerial": 162,
+      "round": "Round 2",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management",
+      "quota": "Kerala Quota",
+      "category": "OBC",
+      "openingRankRaw": "702",
+      "closingRankRaw": "737"
+    },
+    {
+      "sourceSerial": 163,
+      "round": "Round 2",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "454",
+      "closingRankRaw": "668"
+    },
+    {
+      "sourceSerial": 164,
+      "round": "Round 2",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "195",
+      "closingRankRaw": "200"
+    },
+    {
+      "sourceSerial": 165,
+      "round": "Round 2",
+      "campus": "NIFT Kolkata",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "950",
+      "closingRankRaw": "1062"
+    },
+    {
+      "sourceSerial": 166,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "392",
+      "closingRankRaw": "435"
+    },
+    {
+      "sourceSerial": 167,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "65",
+      "closingRankRaw": "66"
+    },
+    {
+      "sourceSerial": 168,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "570",
+      "closingRankRaw": "570"
+    },
+    {
+      "sourceSerial": 169,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "710",
+      "closingRankRaw": "710"
+    },
+    {
+      "sourceSerial": 170,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "286",
+      "closingRankRaw": "286"
+    },
+    {
+      "sourceSerial": 171,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Gen-EWS",
+      "openingRankRaw": "618",
+      "closingRankRaw": "618"
+    },
+    {
+      "sourceSerial": 172,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "76",
+      "closingRankRaw": "77"
+    },
+    {
+      "sourceSerial": 173,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "833",
+      "closingRankRaw": "918"
+    },
+    {
+      "sourceSerial": 174,
+      "round": "Round 2",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "700",
+      "closingRankRaw": "700"
+    },
+    {
+      "sourceSerial": 175,
+      "round": "Round 2",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "247",
+      "closingRankRaw": "325"
+    },
+    {
+      "sourceSerial": 176,
+      "round": "Round 2",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "35",
+      "closingRankRaw": "35"
+    },
+    {
+      "sourceSerial": 177,
+      "round": "Round 2",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "117",
+      "closingRankRaw": "117"
+    },
+    {
+      "sourceSerial": 178,
+      "round": "Round 2",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "47",
+      "closingRankRaw": "47"
+    },
+    {
+      "sourceSerial": 179,
+      "round": "Round 2",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "ST",
+      "openingRankRaw": "724",
+      "closingRankRaw": "724"
+    },
+    {
+      "sourceSerial": 180,
+      "round": "Round 2",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "708",
+      "closingRankRaw": "721"
+    },
+    {
+      "sourceSerial": 181,
+      "round": "Round 2",
+      "campus": "NIFT Patna",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "229",
+      "closingRankRaw": "432"
+    },
+    {
+      "sourceSerial": 182,
+      "round": "Round 2",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "567",
+      "closingRankRaw": "607"
+    },
+    {
+      "sourceSerial": 183,
+      "round": "Round 2",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "122",
+      "closingRankRaw": "219"
+    },
+    {
+      "sourceSerial": 184,
+      "round": "Round 2",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "706",
+      "closingRankRaw": "748"
+    },
+    {
+      "sourceSerial": 185,
+      "round": "Round 2",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "615",
+      "closingRankRaw": "842"
+    },
+    {
+      "sourceSerial": 186,
+      "round": "Round 2",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "276",
+      "closingRankRaw": "298"
+    },
+    {
+      "sourceSerial": 187,
+      "round": "Round 2",
+      "campus": "NIFT Raebareli",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1072",
+      "closingRankRaw": "1072"
+    },
+    {
+      "sourceSerial": 188,
+      "round": "Round 2",
+      "campus": "NIFT Raebareli",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "511",
+      "closingRankRaw": "543"
+    },
+    {
+      "sourceSerial": 189,
+      "round": "Round 2",
+      "campus": "NIFT Shillong",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "852",
+      "closingRankRaw": "852"
+    },
+    {
+      "sourceSerial": 190,
+      "round": "Round 2",
+      "campus": "NIFT Shillong",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "498",
+      "closingRankRaw": "507"
+    },
+    {
+      "sourceSerial": 191,
+      "round": "Round 2",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "614",
+      "closingRankRaw": "660"
+    },
+    {
+      "sourceSerial": 192,
+      "round": "Round 2",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "215",
+      "closingRankRaw": "238"
+    },
+    {
+      "sourceSerial": 193,
+      "round": "Round 2",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "702",
+      "closingRankRaw": "744"
+    },
+    {
+      "sourceSerial": 194,
+      "round": "Round 2",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "743",
+      "closingRankRaw": "750"
+    },
+    {
+      "sourceSerial": 195,
+      "round": "Round 2",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "329",
+      "closingRankRaw": "393"
+    },
+    {
+      "sourceSerial": 196,
+      "round": "Round 2",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Fashion Management",
+      "quota": "Himachal Pradesh Quota",
+      "category": "Open",
+      "openingRankRaw": "775",
+      "closingRankRaw": "775"
+    },
+    {
+      "sourceSerial": 197,
+      "round": "Round 2",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "218",
+      "closingRankRaw": "245"
+    },
+    {
+      "sourceSerial": 198,
+      "round": "Round 2",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "Rajasthan Quota",
+      "category": "OBC",
+      "openingRankRaw": "851",
+      "closingRankRaw": "851"
+    },
+    {
+      "sourceSerial": 199,
+      "round": "Round 2",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "Rajasthan Quota",
+      "category": "Open",
+      "openingRankRaw": "612",
+      "closingRankRaw": "612"
+    },
+    {
+      "sourceSerial": 200,
+      "round": "Round 2",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "885",
+      "closingRankRaw": "1024"
+    },
+    {
+      "sourceSerial": 201,
+      "round": "Round 2",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "279",
+      "closingRankRaw": "345"
+    },
+    {
+      "sourceSerial": 202,
+      "round": "Round 2",
+      "campus": "NIFT Srinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "984",
+      "closingRankRaw": "984"
+    },
+    {
+      "sourceSerial": 203,
+      "round": "Round 2",
+      "campus": "NIFT Srinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "591",
+      "closingRankRaw": "606"
+    },
+    {
+      "sourceSerial": 204,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "66",
+      "closingRankRaw": "66"
+    },
+    {
+      "sourceSerial": 205,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "79",
+      "closingRankRaw": "79"
+    },
+    {
+      "sourceSerial": 206,
+      "round": "Round 3",
+      "campus": "NIFT Bengaluru",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "634",
+      "closingRankRaw": "634"
+    },
+    {
+      "sourceSerial": 207,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "220",
+      "closingRankRaw": "220"
+    },
+    {
+      "sourceSerial": 208,
+      "round": "Round 3",
+      "campus": "NIFT Bhopal",
+      "programme": "Master of Fashion Management",
+      "quota": "Madhya Pradesh Quota",
+      "category": "OBC",
+      "openingRankRaw": "942",
+      "closingRankRaw": "942"
+    },
+    {
+      "sourceSerial": 209,
+      "round": "Round 3",
+      "campus": "NIFT Chennai",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "864",
+      "closingRankRaw": "864"
+    },
+    {
+      "sourceSerial": 210,
+      "round": "Round 3",
+      "campus": "NIFT Daman",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "678",
+      "closingRankRaw": "1093"
+    },
+    {
+      "sourceSerial": 211,
+      "round": "Round 3",
+      "campus": "NIFT Gandhinagar",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "530",
+      "closingRankRaw": "530"
+    },
+    {
+      "sourceSerial": 212,
+      "round": "Round 3",
+      "campus": "NIFT Hyderabad",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "819",
+      "closingRankRaw": "819"
+    },
+    {
+      "sourceSerial": 213,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "588",
+      "closingRankRaw": "588"
+    },
+    {
+      "sourceSerial": 214,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "232",
+      "closingRankRaw": "232"
+    },
+    {
+      "sourceSerial": 215,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "748",
+      "closingRankRaw": "759"
+    },
+    {
+      "sourceSerial": 216,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Design",
+      "quota": "Kerala Quota",
+      "category": "OBC",
+      "openingRankRaw": "660",
+      "closingRankRaw": "660"
+    },
+    {
+      "sourceSerial": 217,
+      "round": "Round 3",
+      "campus": "NIFT Kannur",
+      "programme": "Master of Fashion Management-NRI Sponsored",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "616",
+      "closingRankRaw": "616"
+    },
+    {
+      "sourceSerial": 218,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "445",
+      "closingRankRaw": "445"
+    },
+    {
+      "sourceSerial": 219,
+      "round": "Round 3",
+      "campus": "NIFT Mumbai",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "67",
+      "closingRankRaw": "67"
+    },
+    {
+      "sourceSerial": 220,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "343",
+      "closingRankRaw": "343"
+    },
+    {
+      "sourceSerial": 221,
+      "round": "Round 3",
+      "campus": "NIFT New Delhi",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "45",
+      "closingRankRaw": "45"
+    },
+    {
+      "sourceSerial": 222,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "82",
+      "closingRankRaw": "224"
+    },
+    {
+      "sourceSerial": 223,
+      "round": "Round 3",
+      "campus": "NIFT Panchkula",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "727",
+      "closingRankRaw": "753"
+    },
+    {
+      "sourceSerial": 224,
+      "round": "Round 3",
+      "campus": "NIFT Raebareli",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "1080",
+      "closingRankRaw": "1080"
+    },
+    {
+      "sourceSerial": 225,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "663",
+      "closingRankRaw": "670"
+    },
+    {
+      "sourceSerial": 226,
+      "round": "Round 3",
+      "campus": "NIFT Kangra",
+      "programme": "Master of Design",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "240",
+      "closingRankRaw": "243"
+    },
+    {
+      "sourceSerial": 227,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "851",
+      "closingRankRaw": "851"
+    },
+    {
+      "sourceSerial": 228,
+      "round": "Round 3",
+      "campus": "NIFT Jodhpur",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "269",
+      "closingRankRaw": "269"
+    },
+    {
+      "sourceSerial": 229,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "OBC",
+      "openingRankRaw": "866",
+      "closingRankRaw": "866"
+    },
+    {
+      "sourceSerial": 230,
+      "round": "Round 3",
+      "campus": "NIFT Bhubaneswar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "SC",
+      "openingRankRaw": "1083",
+      "closingRankRaw": "1083"
+    },
+    {
+      "sourceSerial": 231,
+      "round": "Round 3",
+      "campus": "NIFT Srinagar",
+      "programme": "Master of Fashion Management",
+      "quota": "All India Quota",
+      "category": "Open",
+      "openingRankRaw": "328",
+      "closingRankRaw": "377"
+    }
+  ]
+}

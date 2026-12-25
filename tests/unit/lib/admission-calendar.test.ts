@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    admissionEventBounds, admissionEventStatus, admissionPrecisionNote, filterAdmissionCalendar,
+    admissionCalendarMonths, formatAdmissionMonth, admissionEventBounds, admissionEventStatus, admissionPrecisionNote, filterAdmissionCalendar,
     formatAdmissionDate, indianCalendarDay, parseAdmissionDate,
     type AdmissionCalendarEvent,
 } from '@/lib/admission-calendar';
@@ -54,5 +54,17 @@ describe('admission calendar India-time precision', () => {
         expect(filterAdmissionCalendar(all, { ...filters, view: 'past', category: 'Law' }, now).map((row) => row.id)).toEqual(['exam-past']);
         expect(filterAdmissionCalendar(all, { ...filters, confidence: 'tentative' }, now).map((row) => row.id)).toEqual(['exam-tentative']);
         expect(filterAdmissionCalendar(all, { ...filters, query: 'scholarship' }, now).map((row) => row.id)).toEqual(['scholarship-test']);
+    });
+
+    it('selects months by exact source overlap without changing date precision or inferring an opening time', () => {
+        const span = { ...event, id: 'scholarship-span', start: '2026-11-15', end: '2027-01-02T16:00:00+05:30' };
+        const invalid = { ...event, id: 'invalid', start: '2027-02-30' };
+        const filters = { view: 'all' as const, category: 'all' as const, confidence: 'all' as const, query: '' };
+        expect(admissionCalendarMonths([span, event, invalid])).toEqual(['2026-11','2026-12','2027-01','2027-02']);
+        expect(formatAdmissionMonth('2026-12')).toBe('December 2026');
+        expect(filterAdmissionCalendar([span, event], {...filters, month:'2026-12'}, Date.parse('2026-12-26'))).toEqual([span]);
+        expect(filterAdmissionCalendar([span, event], {...filters, month:'2027-02'}, Date.parse('2026-12-26'))).toEqual([event]);
+        expect(filterAdmissionCalendar([span, event], {...filters, month:'2027-13'}, Date.parse('2026-12-26'))).toEqual([]);
+        expect(admissionPrecisionNote(span)).toContain('other boundary has date-only precision');
     });
 });

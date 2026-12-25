@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { MILESTONE_PERIOD_LABEL } from '@/lib/application-readiness';
-import { formatInstitutionAdmissionTiming, INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
+import { INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
 import {
     downloadReadinessNoticeCalendar, readinessCalendarSelection, readinessNoticeChoicePeriod,
-    uniqueReadinessCalendarChoices, type ReadinessNoticeCalendarChoice,
+    uniqueReadinessCalendarChoices, formatReadinessNoticeTiming, type ReadinessNoticeCalendarChoice,
 } from '@/lib/readiness-notice-calendar';
 
 export function ReadinessNoticeCalendarExport({ choices, today }: { choices: readonly ReadinessNoticeCalendarChoice[]; today: string }) {
@@ -74,7 +74,7 @@ export function ReadinessNoticeCalendarExport({ choices, today }: { choices: rea
                             <span className="min-w-0 flex-1 space-y-1">
                                 <span className="block break-words text-xs font-extrabold text-navy-900">{choice.institution} · {choice.programmes.join(' / ')} ({choice.cycle})</span>
                                 <span className="block break-words text-sm font-semibold text-ink">{choice.milestoneLabel}</span>
-                                <span className="block text-xs text-ink-soft">{formatInstitutionAdmissionTiming(choice.timing)}</span>
+                                <span className="block text-xs text-ink-soft">{formatReadinessNoticeTiming(choice.timing)}</span>
                             </span>
                         </label>
                         <div className="mt-2 flex flex-wrap gap-1.5">

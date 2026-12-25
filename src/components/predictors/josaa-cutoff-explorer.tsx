@@ -5,8 +5,8 @@ import { ArrowUpRight, Filter, History, Info, RotateCcw, ShieldCheck } from 'luc
 import {
     DEFAULT_JOSAA_FILTERS, filterJosaaRows, josaaFilterOptions, josaaRankListLabel,
     JOSAA_GENDER_POOLS, JOSAA_SEAT_TYPES, JOSAA_RESULT_URL,
-    type JosaaCutoffRow, type JosaaFilters, type JosaaGenderPool, type JosaaSeatType, type JosaaRankList,
-} from '@/lib/josaa-cutoffs';
+    type JosaaPublicRow,type JosaaPackedRow,unpackJosaaRows, type JosaaFilters, type JosaaGenderPool, type JosaaSeatType, type JosaaRankList,
+} from '@/lib/josaa-cutoff-filters';
 
 function FilterSelect({
     id, label, value, options, onChange,
@@ -45,20 +45,23 @@ function RankValue({ raw, list, seatType }: { raw: string; list: JosaaRankList; 
     );
 }
 
-function ProgrammeLabel({ row }: { row: JosaaCutoffRow }) {
+function ProgrammeLabel({ row }: { row: JosaaPublicRow }) {
     return (
         <>
             <span className="font-bold text-ink">{row.reportedAcademicProgramName.replace(' (4 Years, Bachelor of Technology)', '')}</span>
-            <span className="mt-0.5 block text-[11px] text-ink-soft">B.Tech · 4 years</span>
+            <span className="mt-0.5 block text-[11px] text-ink-soft">B.Tech · 4 years</span>{row.sourceTableRow!==undefined&&<span className="mt-0.5 block text-[11px] text-ink-soft">Official all-IIT table row {row.sourceTableRow}</span>}
         </>
     );
 }
 
-export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] }) {
+export function JosaaCutoffExplorer({ packedRows }: { packedRows: readonly JosaaPackedRow[] }) {
+    const rows=useMemo(()=>unpackJosaaRows(packedRows),[packedRows]);
     const [filters, setFilters] = useState<JosaaFilters>(DEFAULT_JOSAA_FILTERS);
+    const [page,setPage]=useState(1);
     const options = useMemo(() => josaaFilterOptions(rows), [rows]);
     const matching = useMemo(() => filterJosaaRows(rows, filters), [rows, filters]);
-    const set = <K extends keyof JosaaFilters>(key: K, value: JosaaFilters[K]) => setFilters(prev => ({ ...prev, [key]: value }));
+    const set = <K extends keyof JosaaFilters>(key: K, value: JosaaFilters[K]) => {setFilters(prev => ({ ...prev, [key]: value }));setPage(1);};
+    const pages=Math.max(1,Math.ceil(matching.length/25)),shown=matching.slice((page-1)*25,page*25);
     const countLabel = matching.length === 1 ? '1 matching record' : matching.length + ' matching records';
 
     return (
@@ -73,7 +76,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                             Choose a specific seat type and gender pool. These are JoSAA allocation pools, not predictions or a statement of your eligibility.
                         </p>
                     </div>
-                    <button type="button" onClick={() => setFilters({ ...DEFAULT_JOSAA_FILTERS })}
+                    <button type="button" onClick={() => {setFilters({ ...DEFAULT_JOSAA_FILTERS });setPage(1);}}
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
                         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Reset filters
                     </button>
@@ -102,7 +105,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                         <h2 id="cutoff-results-heading" className="flex items-center gap-2 text-base font-extrabold text-navy-800">
                             <History className="h-4 w-4" aria-hidden="true" /> JoSAA 2026 · Round 5
                         </h2>
-                        <p role="status" aria-live="polite" className="mt-1 text-sm font-bold text-ink">{countLabel}</p>
+                        <p role="status" aria-live="polite" className="mt-1 text-sm font-bold text-ink">{countLabel}{matching.length>0&&` · Showing ${(page-1)*25+1}–${Math.min(page*25,matching.length)}`}</p>
                         <p className="mt-0.5 text-xs text-ink-soft">All India (AI) · {filters.seatType} · {filters.genderPool}</p>
                     </div>
                     <a href={JOSAA_RESULT_URL} target="_blank" rel="noopener noreferrer"
@@ -132,7 +135,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-line">
-                                    {matching.map(row => (
+                                    {shown.map(row => (
                                         <tr key={row.sourceId + '|' + row.reportedAcademicProgramName} className="align-top hover:bg-muted/30">
                                             <th scope="row" className="px-5 py-3.5 text-sm font-bold text-ink">
                                                 {(row.reportedInstituteName ?? row.institutionName).replace('Indian Institute of Technology ', 'IIT ')}
@@ -147,7 +150,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                             </table>
                         </div>
                         <ul className="grid gap-3 p-3 md:hidden" aria-label="Matching historical records">
-                            {matching.map(row => (
+                            {shown.map(row => (
                                 <li key={row.sourceId + '|' + row.reportedAcademicProgramName} className="rounded-xl border border-line bg-white p-3.5">
                                     <p className="text-xs font-extrabold uppercase tracking-wide text-navy-700">{(row.reportedInstituteName ?? row.institutionName).replace('Indian Institute of Technology ', 'IIT ')}</p>
                                     <div className="mt-1 text-sm"><ProgrammeLabel row={row} /></div>
@@ -165,6 +168,7 @@ export function JosaaCutoffExplorer({ rows }: { rows: readonly JosaaCutoffRow[] 
                                 </li>
                             ))}
                         </ul>
+                        {pages>1&&<nav aria-label="Rank results pages" className="flex flex-wrap items-center justify-center gap-3 border-t border-line p-3"><button type="button" disabled={page===1} onClick={()=>setPage(p=>p-1)} className="min-h-11 rounded-xl border border-line px-3 text-sm font-bold text-navy-700 disabled:opacity-50">Previous</button><span className="text-sm text-ink-soft">Page {page} of {pages}</span><button type="button" disabled={page===pages} onClick={()=>setPage(p=>p+1)} className="min-h-11 rounded-xl border border-line px-3 text-sm font-bold text-navy-700 disabled:opacity-50">Next</button></nav>}
                     </>
                 )}
                 <div className="flex items-start gap-2 border-t border-line bg-muted/30 p-4 text-xs leading-relaxed text-ink-soft">

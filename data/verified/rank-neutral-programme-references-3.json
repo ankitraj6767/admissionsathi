@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Exact issuer nursing, pharmacy, teacher education and allied health programme references for additional government rank-neutral catalogue profiles",
+  "notes": [
+    "Academic structure and programme references only; no present intake, fees, accreditation, personal eligibility or opening inferred.",
+    "Historical sources and undated programme lists retain scope explicitly. Duration missing from a reviewed source is shown as not stated, never guessed.",
+    "References do not constitute stored programme relations."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-rims-imphal",
+      "name": "Regional Institute of Medical Sciences, Imphal",
+      "city": "Imphal",
+      "state": "Manipur",
+      "officialWebsite": "https://rims.edu.in/rimsman/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nursingcollege.rims.edu.in/index.htm",
+          "admissionsUrl": "https://nursingcollege.rims.edu.in/academics.htm",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, RIMS Imphal; issuer academic pages, undated programme table",
+          "evidenceNote": "Issuer lists the duration and admission criteria separately. The academic page distinguishes state-nominated B.Sc. routes and institutional M.Sc. selection; check current cycle, no eligibility or selection guarantee."
+        },
+        {
+          "programmeName": "M.Sc. Nursing",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://nursingcollege.rims.edu.in/index.htm",
+          "admissionsUrl": "https://nursingcollege.rims.edu.in/academics.htm",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, RIMS Imphal; issuer academic pages, undated programme table",
+          "evidenceNote": "Issuer lists the duration and admission criteria separately. The academic page distinguishes state-nominated B.Sc. routes and institutional M.Sc. selection; check current cycle, no eligibility or selection guarantee."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-neigrihms-shillong",
+      "name": "North Eastern Indira Gandhi Regional Institute of Health and Medical Sciences",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "officialWebsite": "https://neigrihms.gov.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years, including six-month internship",
+          "programmeSourceUrl": "https://www.neigrihms.gov.in/bscnursing.html",
+          "admissionsUrl": "https://www.neigrihms.gov.in/examsnotification.html",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Mawdiangdiang, Shillong; older course description and historical 2026–27 prospectus/notification index",
+          "evidenceNote": "Course page identifies duration and internship. Its older admission criteria must not substitute for current notice; issuer index lists a separate 2026–27 prospectus. No current NEET or eligibility inference."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-mangalagiri",
+      "name": "All India Institute of Medical Sciences Mangalagiri",
+      "city": "Mangalagiri",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.aiimsmangalagiri.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years, including six-month integrated internship",
+          "programmeSourceUrl": "https://www.aiimsmangalagiri.edu.in/nursing/academics/courses/bsc-courses-curriculum/",
+          "admissionsUrl": "https://www.aiimsmangalagiri.edu.in/nursing/academics/admission-process/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, Mangalagiri; issuer curriculum introduced AY 2022–23; regulations subject to revision",
+          "evidenceNote": "Issuer documents the four-year course and curriculum regulations describe included internship. Check the relevant AIIMS admission cycle; no current seat or eligibility claim.",
+          "additionalSourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2024/09/BSC.pdf#page=4"
+        },
+        {
+          "programmeName": "M.Sc. Nursing",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.aiimsmangalagiri.edu.in/nursing/academics/courses/msc-courses-and-curriculum/",
+          "admissionsUrl": "https://www.aiimsmangalagiri.edu.in/nursing/academics/admission-process/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, Mangalagiri; programme page identifies AY 2024–25 start",
+          "evidenceNote": "Issuer describes a two-year postgraduate nursing programme. Admission process is subject to institutional/AIIMS guidelines; specific specialisation availability and admissions cycle must be verified."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-bilaspur",
+      "name": "All India Institute of Medical Sciences Bilaspur",
+      "city": "Bilaspur",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://aiimsbilaspur.edu.in/academics/departments/college-of-nursing",
+          "admissionsUrl": "https://www.aiimsbilaspur.edu.in/academics/courses/undergraduate-programs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, Bilaspur; programme table, undated",
+          "evidenceNote": "The programme-specific College of Nursing table reports four years. A different department page describes a different timeline; rely on course college for structure, not admissions, and confirm current prospectus."
+        },
+        {
+          "programmeName": "M.Sc. Nursing",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://aiimsbilaspur.edu.in/academics/departments/college-of-nursing",
+          "admissionsUrl": "https://www.aiimsbilaspur.edu.in/academics",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, Bilaspur; programme table, undated",
+          "evidenceNote": "The College of Nursing course table lists the degree and duration. General academic pages are a reference point; no cycle-specific admissions schedule verified."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-guwahati",
+      "name": "All India Institute of Medical Sciences Guwahati",
+      "city": "Changsari",
+      "state": "Assam",
+      "officialWebsite": "https://aiimsguwahati.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://aiimsguwahati.ac.in/page/coursescon",
+          "admissionsUrl": "https://aiimsguwahati.ac.in/uploads/college_of_nursing/Bsc_Nursing_Admission_seeking_Form_2025.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, Changsari campus; historical 2024 commencement and 2025 admission checklist",
+          "evidenceNote": "The course page identifies the four-year programme; the linked 2025 checklist is historical. Verify the new admission process and avoid treating earlier admission windows as current."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-deoghar",
+      "name": "All India Institute of Medical Sciences Deoghar",
+      "city": "Devipur",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.aiimsdeoghar.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. in Medical Laboratory Technology (BMLT)",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed course list",
+          "programmeSourceUrl": "https://www.aiimsdeoghar.edu.in/academics/courses",
+          "admissionsUrl": "https://www.aiimsdeoghar.edu.in/notice/list",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Devipur campus, Deoghar district; institution-level course list (undated)",
+          "evidenceNote": "Official institute list names this exact programme. It does not state duration, admissions timing or personal requirements in the row. The linked institution notice archive is a separate reference, not proof of this programme’s intake."
+        },
+        {
+          "programmeName": "B.Sc. in Medical Radiology and Imaging Technology (BMRIT)",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed course list",
+          "programmeSourceUrl": "https://www.aiimsdeoghar.edu.in/academics/courses",
+          "admissionsUrl": "https://www.aiimsdeoghar.edu.in/notice/list",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Devipur campus, Deoghar district; institution-level course list (undated)",
+          "evidenceNote": "Official institute list names this exact programme. It does not state duration, admissions timing or personal requirements in the row. The linked institution notice archive is a separate reference, not proof of this programme’s intake."
+        },
+        {
+          "programmeName": "Integrated (BPH + MPH) Program in Public Health",
+          "level": "Integrated",
+          "durationLabel": "Duration not stated in reviewed course list",
+          "programmeSourceUrl": "https://www.aiimsdeoghar.edu.in/academics/courses",
+          "admissionsUrl": "https://www.aiimsdeoghar.edu.in/notice/list",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Devipur campus, Deoghar district; institution-level course list (undated)",
+          "evidenceNote": "Official institute list names this exact programme. It does not state duration, admissions timing or personal requirements in the row. The linked institution notice archive is a separate reference, not proof of this programme’s intake."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-hnb-garhwal-university",
+      "name": "Hemvati Nandan Bahuguna Garhwal University",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "officialWebsite": "https://hnbgu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor in Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://hnbgu.ac.in/school/science/pscience/srinagar/course-details/761",
+          "admissionsUrl": "https://hnbgu.ac.in/index.php/admission-prospectus",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Department of Pharmaceutical Sciences, Chauras campus, Srinagar Garhwal; updated 17 August 2026",
+          "evidenceNote": "Issuer programme page identifies the degree and duration; department contact identifies Chauras campus. Link to general prospectus index, not an assertion of approval, open admissions or available specialisations.",
+          "additionalSourceUrl": "https://hnbgu.ac.in/school/science/pscience/srinagar/contact"
+        },
+        {
+          "programmeName": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://hnbgu.ac.in/school/science/pscience/srinagar/course-details/761",
+          "admissionsUrl": "https://hnbgu.ac.in/index.php/admission-prospectus",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Department of Pharmaceutical Sciences, Chauras campus, Srinagar Garhwal; updated 17 August 2026",
+          "evidenceNote": "Issuer programme page identifies the degree and duration; department contact identifies Chauras campus. Link to general prospectus index, not an assertion of approval, open admissions or available specialisations.",
+          "additionalSourceUrl": "https://hnbgu.ac.in/school/science/pscience/srinagar/contact"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-manipur-university",
+      "name": "Manipur University",
+      "city": "Imphal",
+      "state": "Manipur",
+      "officialWebsite": "https://www.manipuruniv.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Education (B.Ed.)",
+          "level": "Undergraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.manipuruniv.ac.in/p/admission-2026-27",
+          "admissionsUrl": "https://www.manipuruniv.ac.in/p/admission-2026-27",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Canchipur, Imphal; Department of Teacher Education, historical 2026–27 admissions index",
+          "evidenceNote": "Issuer historical 2026–27 index lists two-year Bachelor of Education. The prior cycle’s dates and selection lists are not current-cycle application guidance."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rajiv-gandhi-university-arunachal",
+      "name": "Rajiv Gandhi University",
+      "city": "Doimukh",
+      "state": "Arunachal Pradesh",
+      "officialWebsite": "https://rgu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Integrated Teacher Education Programme (B.A.–B.Ed.)",
+          "level": "Integrated",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf#page=35",
+          "admissionsUrl": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf#page=35",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Rono Hills, Doimukh; historical AY 2026–27 admission bulletin section 2.7",
+          "evidenceNote": "Issuer historical bulletin explicitly identifies four-year B.A.–B.Ed. ITEP. It references NCET 2026 only; verify the applicable new year’s notice and programme-specific rules."
+        },
+        {
+          "programmeName": "Bachelor of Education (B.Ed.)",
+          "level": "Undergraduate",
+          "durationLabel": "2 academic years",
+          "programmeSourceUrl": "https://rgu.ac.in/uploads/act-ordinance/files/17582644264IUjvDjUSoG.pdf#page=117",
+          "admissionsUrl": "https://www.rgu.ac.in/department/department-of-education",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Rono Hills, Doimukh; historical Gazette ordinance and issuer department listing",
+          "evidenceNote": "Ordinance separately defines the two-year B.Ed. degree and issuer department page lists its programme. Check the current ordinance and admission notice, distinct from integrated ITEP."
+        }
+      ]
+    }
+  ]
+}

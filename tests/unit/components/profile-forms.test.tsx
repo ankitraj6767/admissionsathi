@@ -88,6 +88,18 @@ describe('profile forms', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Save preferences' }));
         await waitFor(() => expect(mocks.prefs).toHaveBeenCalledWith({ ...preferences, channels: [] }));
     });
+    it('shows closed access and truthful pending cleanup without leaving private settings active', async () => {
+        mocks.close.mockResolvedValueOnce({ ok: true, data: { savedCleanupPending: true }, message: 'Your account has been closed. Saved-item cleanup is pending.' });
+        mount();
+        fireEvent.click(screen.getByRole('button', { name: 'Close my account' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Confirm closure' }));
+        expect(await screen.findByRole('heading', { name: 'Your account is closed' })).toBeInTheDocument();
+        expect(screen.getByRole('status')).toHaveTextContent('completion is not yet confirmed');
+        expect(screen.queryByText('student@example.test')).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Save profile' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Confirm closure' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Return to home page' })).toBeInTheDocument();
+    });
     it('excludes self-service closure for staff and requires explicit confirmation for students', async () => {
         const staff = mount(false);
         expect(screen.queryByRole('button', { name: 'Close my account' })).not.toBeInTheDocument();

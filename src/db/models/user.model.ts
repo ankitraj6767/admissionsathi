@@ -64,6 +64,8 @@ export interface UserDoc {
     };
     /** Set only by irreversible self-service anonymisation, never an admin archive. */
     selfClosedAt?: Date;
+    /** Pending exact owner shortlist cleanup, set only during explicit self-closure. */
+    selfClosureSavedCleanupAt?: Date;
     isDeleted: boolean;
     deletedAt?: Date | null;
     createdAt: Date;
@@ -92,6 +94,7 @@ const userSchema = new Schema<UserDoc>(
             match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
         },
         selfClosedAt: { type: Date },
+        selfClosureSavedCleanupAt: { type: Date, select: false },
         emailVerified: { type: Date, default: null },
         phone: { type: String, trim: true, match: /^[0-9+\-\s]{6,20}$/ },
         phoneVerified: { type: Date, default: null },
@@ -159,6 +162,7 @@ userSchema.index({ 'passwordReset.tokenHash': 1 }, { unique: true, sparse: true 
 userSchema.index({ 'passwordReset.delivery': 1, 'passwordReset.expiresAt': 1 }, { sparse: true });
 userSchema.index({ 'emailVerification.delivery': 1, 'emailVerification.expiresAt': 1 }, { sparse: true });
 userSchema.index({ phone: 1 }, { sparse: true });
+userSchema.index({ selfClosureSavedCleanupAt: 1 }, { sparse: true, name: 'self_closure_saved_cleanup_v1' });
 
 export const User = registerModel<UserDoc, Model<UserDoc>>('User', userSchema);
 

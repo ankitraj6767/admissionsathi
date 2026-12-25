@@ -22,14 +22,14 @@ const relation: ProgrammeRelation = { _id: relationId, college: collegeId, cours
     provenance: { sourceId: source.sourceId, programmeSourceUrl: source.programme.programmeSourceUrl, admissionsUrl: source.programme.admissionsUrl, retrievedOn: source.programme.retrievedOn } };
 const snapshot = { colleges: [college], courses: [course], categories: [category], relations: [relation] };
 describe('programme and fee manifest coverage', () => {
-    it('validates exactly the 97 importer-reviewed and 71 source-reference rows plus 55 fee schedules', () => {
-        expect(PROGRAMME_MANIFESTS?.programmes).toHaveLength(168);
+    it('validates exactly the 97 importer-reviewed and 111 source-reference rows plus 55 fee schedules', () => {
+        expect(PROGRAMME_MANIFESTS?.programmes).toHaveLength(208);
         expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'underserved')).toHaveLength(15);
-        expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'rank-neutral')).toHaveLength(36);
+        expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'rank-neutral')).toHaveLength(76);
         expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'nongovernment')).toHaveLength(20);
         expect(PROGRAMME_MANIFESTS?.fees).toHaveLength(55);
         expect(PROGRAMME_MANIFESTS?.programmes.filter(row => ['1', '2', '3'].includes(row.cohort) && !row.mapping).map(row => row.programme.programmeName)).toEqual(['B.S. in Physics']);
-        expect(new Set(PROGRAMME_MANIFESTS?.programmes.map(programmeManifestKey)).size).toBe(168);
+        expect(new Set(PROGRAMME_MANIFESTS?.programmes.map(programmeManifestKey)).size).toBe(208);
     });
     it('matches exact active stored canonical course, relationship and issuer provenance', () => {
         expect(classifyProgramme(source, snapshot)).toMatchObject({ state: 'stored_exact', relationId, collegeId });
@@ -53,6 +53,18 @@ describe('programme and fee manifest coverage', () => {
         expect(source.mapping).toBeUndefined();
         expect(classifyProgramme(source, snapshot).state).toBe('source_only');
         expect(classifyProgramme(source, { ...snapshot, colleges: [{ ...neutral, dataSourceNote: 'different evidence' }] }).state).toBe('conflict');
+    });
+    it('classifies a third-cohort government health reference only for exact ownership, provenance and no stored relations', () => {
+        const source = PROGRAMME_MANIFESTS!.programmes.find(row => row.sourceId === 'issuer-rims-imphal')!;
+        const identity = neutral1.institutions.find(row => row.sourceId === source.sourceId)!;
+        const profile: ProgrammeCollege = { _id: expectedImportId('college:' + source.sourceId), name: identity.name, slug: slugify(identity.name + ' ' + identity.city), cityName: identity.city, stateName: identity.state, ownership: 'Government', contact: { website: identity.website }, status: 'published', isDeleted: false, courses: [], dataSourceNote: `Official institution identity (${identity.sourceId}): ${identity.governmentSource}. Campus: ${identity.locationSource}. Rank and other metrics not verified.` };
+        const fixture = { colleges: [profile], courses: [], categories: [], relations: [] };
+        expect(source.mapping).toBeUndefined();
+        expect(classifyProgramme(source, fixture).state).toBe('source_only');
+        expect(classifyProgramme(source, { ...fixture, colleges: [{ ...profile, ownership: 'Private' }] }).state).toBe('conflict');
+        expect(classifyProgramme(source, { ...fixture, colleges: [{ ...profile, courses: ['editor-programme'] }] }).state).toBe('protected');
+        expect(classifyProgramme(source, { ...fixture, relations: [{ ...relation, college: profile._id, courseName: source.programme.programmeName, status: 'archived' }] }).state).toBe('protected');
+        expect(classifyProgramme(source, { ...fixture, relations: [{ ...relation, college: profile._id, courseName: 'Unrelated programme', status: 'archived' }] }).state).toBe('missing');
     });
     it('keeps missing and ambiguous matches distinct', () => {
         expect(classifyProgramme(source, { ...snapshot, colleges: [] }).state).toBe('missing');

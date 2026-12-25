@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { CollegeHero } from '@/components/colleges/college-hero';
+import { CollegeTabs } from '@/components/colleges/college-tabs';
 import { CardSkeleton, Skeleton } from '@/components/ui/primitives';
 import { getCollegeDetail } from '@/services/college.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
@@ -71,7 +72,7 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
     const demonstration = comparisonSourceStatus(college.isVerified, college.dataSourceNote) === 'demonstration';
 
     return (
-        <>
+        <div data-college-profile className="min-w-0">
             <ViewCountTracker entity="college" id={String(college._id)} slug={college.slug} />
             <JsonLd
                 data={[
@@ -99,6 +100,7 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
             />
 
             <CollegeHero college={college} />
+            <CollegeTabs base={`/colleges/${college.slug}`} />
 
             {/*
               An explicit boundary rather than a `loading.tsx`, and placed here on
@@ -111,7 +113,7 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
               What it buys: the hero paints as soon as the college resolves, and
               switching tabs swaps only the panel below it.
             */}
-            <div className="shell py-6">
+            <div id="college-section-content" tabIndex={-1} className="shell scroll-mt-[var(--college-profile-anchor-margin,112px)] py-6 [&_section[id]]:scroll-mt-[var(--college-profile-anchor-margin,112px)]">
                 <Suspense fallback={<CollegeTabFallback />}>{children}</Suspense>
             </div>
 
@@ -124,7 +126,7 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
                     )}
                 </p>
             </div>
-        </>
+        </div>
     );
 }
 

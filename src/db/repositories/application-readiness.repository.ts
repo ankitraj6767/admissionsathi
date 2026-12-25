@@ -3,6 +3,7 @@ import { Types } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { College, CollegeCourse } from '@/db/models/college.model';
 import { SavedItem } from '@/db/models/system.model';
+import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import { READINESS_PAGE_SIZE } from '@/lib/application-readiness';
 import { readinessNoteRevision } from '@/lib/readiness-note';
 import type { ReadinessNoteInput } from '@/schemas/application-readiness.schema';
@@ -26,6 +27,7 @@ export interface ReadinessLiveCollege {
     slug: string;
     cityName?: string;
     stateName?: string;
+    ownership?: string;
     status: string;
     isDeleted?: boolean;
     contact?: { website?: string };
@@ -50,8 +52,8 @@ export async function readSavedReadinessPage(userId: string, page: number) {
     // Explicit current publication predicate; never link through stored slugs
     // or fallback name matching. Programme rows are bounded independently.
     const colleges = ids.length ? await College.aggregate<ReadinessLiveCollege>([
-        { $match: { _id: { $in: ids }, status: 'published', isDeleted: { $ne: true } } },
-        { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, status: 1, isDeleted: 1, 'contact.website': 1, dataSourceNote: 1 } },
+        { $match: { _id: { $in: ids }, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true } } },
+        { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, ownership: 1, status: 1, isDeleted: 1, 'contact.website': 1, dataSourceNote: 1 } },
         { $lookup: {
             from: CollegeCourse.collection.name, localField: '_id', foreignField: 'college', as: 'currentProgrammes',
             pipeline: [
@@ -75,7 +77,7 @@ export async function saveOwnedReadinessNote(userId: string, input: ReadinessNot
         || readinessNoteRevision(owned.note) !== input.expectedRevision) return null;
     // Never expose or modify readiness for an institution that no longer has
     // a current public record. This is an owner-private note, not a public listing.
-    const college = await College.exists({ _id: owned.entityId, status: 'published', isDeleted: { $ne: true }, slug: /^[a-z0-9][a-z0-9-]{0,159}$/ }).maxTimeMS(4_000).exec();
+    const college = await College.exists({ _id: owned.entityId, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true }, slug: /^[a-z0-9][a-z0-9-]{0,159}$/ }).maxTimeMS(4_000).exec();
     if (!college) return null;
     const previous = typeof owned.note === 'string' ? owned.note : '';
     // Explicit save without an edit does not trim/rewrite an older note.

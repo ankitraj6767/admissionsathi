@@ -5,7 +5,7 @@ import { Counsellor, type CounsellorDoc } from '@/db/models/counselling.model';
 import { Predictor, type PredictorDoc } from '@/db/models/predictor.model';
 import { FAQ, type FaqDoc } from '@/db/models/content.model';
 import { Scholarship, type ScholarshipDoc } from '@/db/models/finance.model';
-import { ExamDate, type ExamDateDoc } from '@/db/models/exam.model';
+import { Exam, ExamDate, type ExamDateDoc } from '@/db/models/exam.model';
 import { homeScholarshipEligibilityFilter } from '@/config/home-scholarships';
 import { aggregateLean, findLean } from './base.repository';
 
@@ -80,11 +80,46 @@ export function listHomeScholarshipCards(limit: number, now: Date): Promise<Scho
 }
 
 export function listHomeDateCards(limit: number): Promise<ExamDateDoc[]> {
-    return findLean(ExamDate, { status: 'active', isDeleted: { $ne: true }, startDate: { $gte: new Date() } }, {
-        sort: { startDate: 1 }, limit,
-        projection: {
+    // Active date rows do not independently publish their parent. Filter the
+    // indexed event window, then resolve the exact published parent before
+    // limiting; never let an orphan or draft crowd out eligible later rows.
+    if (!Number.isFinite(limit) || limit < 1) return Promise.resolve([]);
+    const bounded = Math.min(500, Math.floor(limit));
+    return aggregateLean<ExamDateDoc>(ExamDate, [
+        { $match: {
+            status: 'active', isDeleted: { $ne: true }, startDate: { $gte: new Date() },
+            examYear: { $gte: 2000, $lte: 2100 },
+            $expr: { $and: [
+                { $eq: ['$status', 'active'] },
+                { $eq: [{ $type: '$startDate' }, 'date'] },
+                { $eq: [{ $type: '$exam' }, 'objectId'] },
+                { $eq: [{ $type: '$examShortName' }, 'string'] },
+                { $ne: ['$examShortName', ''] },
+                { $cond: [{ $isNumber: '$examYear' }, { $eq: ['$examYear', { $trunc: '$examYear' }] }, false] },
+            ] },
+        } },
+        { $sort: { startDate: 1 } },
+        { $lookup: {
+            from: Exam.collection.name, localField: 'exam', foreignField: '_id',
+            let: { eventExamName: '$examShortName', eventExamYear: '$examYear' },
+            pipeline: [
+                { $match: {
+                    status: 'published', isDeleted: { $ne: true },
+                    $expr: { $and: [
+                        { $eq: ['$status', 'published'] },
+                        { $eq: ['$shortName', '$$eventExamName'] },
+                        { $eq: ['$examYear', '$$eventExamYear'] },
+                    ] },
+                } },
+                { $project: { _id: 1 } },
+            ],
+            as: 'publicParent',
+        } },
+        { $match: { 'publicParent.0': { $exists: true } } },
+        { $limit: bounded },
+        { $project: {
             examShortName: 1, examYear: 1, event: 1, description: 1, startDate: 1, endDate: 1,
-            isTentative: 1, isKeyDate: 1, sessionLabel: 1, sourceUrl: 1, sourceRetrievedAt: 1, sourceNote: 1,
-        },
-    });
+            isTentative: 1, isKeyDate: 1, sessionLabel: 1, sourceUrl: 1, sourceRetrievedAt: 1,
+        } },
+    ]);
 }

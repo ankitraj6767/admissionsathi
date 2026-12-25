@@ -27,6 +27,10 @@ import {
 import { EmptyState } from '@/components/ui/primitives';
 import { getExamDetail } from '@/services/exam.service';
 import { ExamResearchLinks } from '@/components/exams/exam-research-links';
+import { ExamPreparationSources } from '@/components/exams/exam-preparation-sources';
+import { isExamPreparationSection } from '@/lib/exam-preparation-sources';
+import { BaseExamSchedule, baseExamFieldsForSection } from '@/components/exams/base-exam-schedule-evidence';
+import { getBaseExamScheduleEvidence, hasBaseExamDates } from '@/lib/exam-base-schedule';
 import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
 import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
 import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
@@ -85,9 +89,6 @@ export default async function ExamSectionPage({
     if (!detail) notFound();
 
     const { exam, dates, papers, mocks } = detail;
-    const calendar = selectExamCalendar(dates, exam.examYear);
-    const hasSourcedDates = calendar.some(examDateSource);
-    const sectionDates = section === 'dates' ? calendar : section === 'application' ? calendar.filter(d => /registration|application|correction/i.test(d.event)) : section === 'admit-card' ? calendar.filter(d => /admit.card|city/i.test(d.event)) : section === 'result' ? calendar.filter(d => /result/i.test(d.event)) : [];
     const nimcetDemoSection = section !== 'papers' && isNimcet2027Demo(exam);
     const catSchedule = isCat2027(exam.slug, exam.examYear);
     const catScheduleSection = catSchedule && ['dates', 'application', 'admit-card', 'result'].includes(section);
@@ -105,6 +106,12 @@ export default async function ExamSectionPage({
     const iniScheduleSection = isOfficialScheduleSection || section === 'counselling' ? iniSchedule : null;
     const meta = SECTION_META[section]!;
     const hasSpecialSchedule = Boolean(nimcetDemoSection || catSchedule || iniSchedule || pendingSchedule || engineeringSchedule || verifiedSchedule || lawSchedule || gateSchedule || xatSchedule);
+    const calendar = selectExamCalendar(dates, exam.examYear, { preserveReviewedOverride: hasSpecialSchedule, expectedShortName: exam.shortName });
+    const hasSourcedDates = calendar.some(examDateSource);
+    const sectionDates = section === 'dates' ? calendar : section === 'application' ? calendar.filter(d => /registration|application|correction/i.test(d.event)) : section === 'admit-card' ? calendar.filter(d => /admit.card|city/i.test(d.event)) : section === 'result' ? calendar.filter(d => /result/i.test(d.event)) : [];
+    const baseFields=baseExamFieldsForSection(section);
+    const baseSource=isOfficialScheduleSection&&!hasSpecialSchedule&&!hasSourcedDates?getBaseExamScheduleEvidence(exam):null;
+    const hasBaseDates=Boolean(baseSource&&baseSource.dates.some(row=>!baseFields||baseFields.includes(row.field)));
     const portalHref = safeWebUrl(isNimcet2027Demo(exam) ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite));
 
     const htmlBySection: Record<string, string | undefined> = {
@@ -184,14 +191,15 @@ export default async function ExamSectionPage({
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule showDates={!hasSourcedDates} /> : null}
                 {section === 'dates' && xatSchedule && !hasSourcedDates ? <Xat2027Schedule /> : null}
                 {(section === 'dates' || section === 'application') && engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
-                {(sectionDates.length > 0 && !lawAdmitCard && (hasSourcedDates || (section !== 'dates' && !hasSpecialSchedule))) ? <SourceExamSchedule dates={sectionDates} /> : null}
-                {section !== 'dates' && isOfficialScheduleSection && sectionDates.length === 0 && !hasSpecialSchedule ? (
+                {hasBaseDates&&baseSource?<BaseExamSchedule evidence={baseSource} fields={baseFields}/>:null}
+                {(!hasBaseDates && sectionDates.length > 0 && !lawAdmitCard && (hasSourcedDates || (section !== 'dates' && !hasSpecialSchedule))) ? <SourceExamSchedule dates={sectionDates} /> : null}
+                {section !== 'dates' && isOfficialScheduleSection && sectionDates.length === 0 && !hasSpecialSchedule && !hasBaseDates ? (
                     <SectionCard title="No dates recorded for this step" icon="CalendarDays">
                         <GuideContent missing="No matching dates are recorded for this step in the cycle. This does not mean the application, admit card or result is unavailable; check the issuer." />
                     </SectionCard>
                 ) : null}
-                {section === 'dates' && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule && !hasSourcedDates ? (
-                    calendar.length ? <SourceExamSchedule dates={calendar} /> : <SectionCard title="Schedule not published yet in this catalogue" icon="CalendarDays"><GuideContent missing="No examination dates are recorded for this cycle. Check the issuer’s official portal for current notifications." /></SectionCard>
+                {section === 'dates' && !hasBaseDates && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule && !hasSourcedDates ? (
+                    calendar.length ? <SourceExamSchedule dates={calendar} /> : <SectionCard title="Schedule not published yet in this catalogue" icon="CalendarDays"><GuideContent missing={hasBaseExamDates(exam)? "Base catalogue dates have been recorded without matching issuer evidence. Check the issuer’s official portal for the current schedule.":"No examination dates are recorded for this cycle. Check the issuer’s official portal for current notifications."} /></SectionCard>
                 ) : null}
 
                 {section === 'application' && xatSchedule ? (
@@ -214,11 +222,13 @@ export default async function ExamSectionPage({
                     </SectionCard>
                 ) : null}
 
+                {isExamPreparationSection(section) && <ExamPreparationSources slug={exam.slug} examYear={exam.examYear} section={section} officialPortal={portalHref} />}
+
                 {section === 'papers' ? (
                     <>
-                        <SectionCard title="Previous year papers" icon="FileStack">
+                        <SectionCard title="Catalogue previous year papers" icon="FileStack">
                             {papers.length === 0 ? (
-                                <EmptyState icon="FileStack" title="No papers uploaded yet" />
+                                <EmptyState icon="FileStack" title="No papers uploaded to this catalogue" description="Check the issuer references above for available official materials." />
                             ) : (
                                 <ul className="grid gap-2 sm:grid-cols-2">
                                     {papers.map((paper) => (
@@ -241,9 +251,9 @@ export default async function ExamSectionPage({
                             )}
                         </SectionCard>
 
-                        <SectionCard title="Mock tests" icon="ClipboardList">
+                        <SectionCard title="Catalogue mock tests" icon="ClipboardList">
                             {mocks.length === 0 ? (
-                                <EmptyState icon="ClipboardList" title="No mock tests published yet" />
+                                <EmptyState icon="ClipboardList" title="No mock tests published in this catalogue" description="Official practice links, when reviewed, appear separately above." />
                             ) : (
                                 <ul className="grid gap-2 sm:grid-cols-2">
                                     {mocks.map((mock) => (

@@ -165,7 +165,9 @@ const sectionFields = {
 
 export type CourseSection = keyof typeof sectionFields;
 
-const entranceExams = { path: 'entranceExams', model: Exam, select: 'name shortName slug examYear', options: { limit: 12 } };
+// Editorial references do not publish their targets. Filter the target before
+// its projection/limit so draft or archived exams cannot appear on public courses.
+const entranceExams = { path: 'entranceExams', model: Exam, match: { status: 'published', isDeleted: { $ne: true } }, select: 'name shortName slug examYear', options: { limit: 12 } };
 
 export function getCourseSectionBySlug(slug: string, section: CourseSection) {
     return findOneLean<CourseDoc>(Course, { slug, status: 'published' }, {
@@ -180,7 +182,7 @@ export async function getCourseBySlug(slug: string, { populateCategory = true } 
         { slug, status: 'published' },
         {
             populate: populateCategory
-                ? [entranceExams, { path: 'category', model: CourseCategory, select: 'name slug icon themeColor' }]
+                ? [entranceExams, { path: 'category', model: CourseCategory, match: { status: 'active', isDeleted: { $ne: true } }, select: 'name slug icon themeColor' }]
                 : entranceExams,
         },
     );

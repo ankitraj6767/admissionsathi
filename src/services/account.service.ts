@@ -2,13 +2,15 @@ import 'server-only';
 import { Types } from 'mongoose';
 import {
     anonymiseUser,
-    updateUser,
 } from '@/db/repositories/user.repository';
 import { activeProfileCity, activeProfileState, readOwnerProfile, updateOwnerProfile, type OwnerProfileRecord } from '@/db/repositories/owner-profile.repository';
+import { readOwnerNotificationPreferences, updateOwnerNotificationPreferences } from '@/db/repositories/owner-notification-preferences.repository';
+import { enablesNewOptionalDelivery, notificationPreferenceRevision } from '@/lib/notification-owner-revision';
 import { ownerProfileRevision } from '@/lib/owner-profile-revision';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { buildAccountExport } from '@/services/account-export.service';
-import { purgeSavedItems } from '@/services/saved.service';
+import { logger } from '@/lib/logger';
+import { cleanupClosureSavedItems } from '@/services/closure-saved-cleanup.service';
 import type { UpdateProfileInput, NotificationPreferencesInput } from '@/schemas/auth.schema';
 
 export interface ProfileScreenData {
@@ -17,6 +19,7 @@ export interface ProfileScreenData {
     emailVerified: boolean;
     phoneVerified: boolean;
     revision: string;
+    preferencesRevision: string;
     phone: string;
     stateId: string;
     cityId: string;
@@ -45,6 +48,7 @@ export async function getProfileScreenData(userId: string): Promise<ProfileScree
         emailVerified: dateRecorded(user.emailVerified),
         phoneVerified: Boolean(user.phone && dateRecorded(user.phoneVerified)),
         revision: ownerProfileRevision(user),
+        preferencesRevision: notificationPreferenceRevision(user),
         phone: user.phone ?? '',
         stateId: user.profile?.state ? String(user.profile.state) : '',
         cityId: user.profile?.city ? String(user.profile.city) : '',
@@ -114,8 +118,18 @@ export async function saveProfile(userId: string, data: UpdateProfileInput): Pro
 export async function saveNotificationPreferences(
     userId: string,
     data: NotificationPreferencesInput,
-): Promise<void> {
-    await updateUser(userId, { notificationPreferences: data, 'consent.marketingOptIn': data.marketing });
+): Promise<string> {
+    const previous = await readOwnerNotificationPreferences(userId);
+    if (!previous) throw new NotFoundError('Current account preferences are unavailable.');
+    const revision = notificationPreferenceRevision(previous);
+    if ((data.preferencesRevision !== undefined && data.preferencesRevision !== revision)
+        || (data.preferencesRevision === undefined && enablesNewOptionalDelivery(previous, data))) {
+        throw new StaleDataError('Preferences changed or need a current confirmation. Reload your profile before saving.');
+    }
+    if (!await updateOwnerNotificationPreferences(userId, previous, data)) {
+        throw new StaleDataError('Preferences changed or the account is unavailable. Reload before trying again.');
+    }
+    return notificationPreferenceRevision({ notificationPreferences: data, consent: { marketingOptIn: data.marketing } });
 }
 
 /* --------------------------- export and deletion -------------------------- */
@@ -129,7 +143,15 @@ export async function buildDataExport(userId: string): Promise<string> {
  * Closes an account: the row is anonymised rather than removed so leads and
  * bookings keep their references, and the shortlist is purged.
  */
-export async function closeAccount(userId: string): Promise<void> {
-    await anonymiseUser(userId);
-    await purgeSavedItems(userId);
+export async function closeAccount(userId: string): Promise<{ savedCleanupPending: boolean }> {
+    const ticket = await anonymiseUser(userId);
+    // Closure already committed. Never report a false closure failure if a
+    // later strictly scoped cleanup could not finish; its durable marker stays.
+    try {
+        const cleanup = await cleanupClosureSavedItems(ticket);
+        return { savedCleanupPending: cleanup !== 'completed' };
+    } catch {
+        logger.warn('account.saved_closure_cleanup_pending');
+        return { savedCleanupPending: true };
+    }
 }

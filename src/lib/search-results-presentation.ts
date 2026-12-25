@@ -60,12 +60,15 @@ export function publicSearchResultHref(value: unknown): string | null {
         return (url.pathname.replace(/\/+$/, '') || '/') + url.search + url.hash;
     } catch { return null; }
 }
-export function comparisonResultHref(hit: SearchHit): string | null {
-    if (hit.type !== 'college') return null;
+export function comparisonResultSlug(hit: SearchHit): string | null {
+    if (hit.type !== 'college' || hit.promoted) return null;
     const href = publicSearchResultHref(hit.url);
     const slug = href ? /^\/colleges\/([a-z0-9][a-z0-9-]{0,139})\/?$/.exec(href)?.[1] : null;
-    return slug && !['city','state','course','exam','category'].includes(slug)
-        ? '/compare-colleges?colleges=' + encodeURIComponent(slug) : null;
+    return slug && !['city','state','course','exam','category'].includes(slug) ? slug : null;
+}
+export function comparisonResultHref(hit: SearchHit): string | null {
+    const slug = comparisonResultSlug(hit);
+    return slug ? '/compare-colleges?colleges=' + encodeURIComponent(slug) : null;
 }
 function recordedText(value: unknown): string | null {
     if (typeof value !== 'string') return null;

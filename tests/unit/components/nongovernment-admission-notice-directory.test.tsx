@@ -6,14 +6,14 @@ describe('source-only private and deemed admission notices section',()=>{
     it('has independent accessible controls, dated/unknown notices and no open claim',()=>{
         render(<InstitutionAdmissionNoticesPage/>);
         const section=within(screen.getByRole('region',{name:'Private and deemed institution notices: 2026–27 and 2027'}));
-        expect(section.getByRole('status').textContent).toContain('Showing 10 of 10 private/deemed notices');
-        expect(section.getAllByRole('link',{name:/Open official source/})).toHaveLength(10);
+        expect(section.getByRole('status').textContent).toContain('Showing 19 of 19 private/deemed notices');
+        expect(section.getAllByRole('link',{name:/Open official source/})).toHaveLength(19);
         expect(section.getByText(/20 Jan 2027.*Published schedule/)).toBeTruthy();
         expect(section.getByText(/29 Nov 2026.*Historical scheduled date.*subject to change/)).toBeTruthy();
-        expect(section.getAllByText('No applicant schedule date supplied by this reference.')).toHaveLength(2);
+        expect(section.getAllByText('No applicant schedule date supplied by this reference.')).toHaveLength(7);
         expect(section.queryByRole('link',{name:/apply now/i})).toBeNull();
         fireEvent.change(section.getByLabelText('Search private and deemed notices'),{target:{value:'climate'}});
-        expect(section.getByRole('status').textContent).toContain('Showing 1 of 10');
+        expect(section.getByRole('status').textContent).toContain('Showing 1 of 19');
         expect(section.getByRole('heading',{name:'Azim Premji University'})).toBeTruthy();
         expect(within(screen.getByRole('region',{name:'Regional institution notices: 2026–27 and 2027'})).getByRole('status').textContent).toContain('12 of 12');
     });

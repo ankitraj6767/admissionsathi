@@ -19,6 +19,7 @@ import { referenceReadPermission, preserveOmittedReferenceFields } from '@/lib/a
 import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
 import { preserveOmittedEditorialDates } from '@/lib/admin/editorial-publication-date';
 import { preserveOmittedHistoricalRankFields, historicalValue } from '@/lib/admin/historical-nirf-integrity';
+import { EXAM_SCHEDULE_FIELDS, preserveOmittedExamScheduleFields, sameExamScheduleField } from '@/lib/admin/exam-base-schedule-mutation';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
@@ -97,12 +98,14 @@ export async function updateResourceAction(
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = preserveOmittedHistoricalRankFields(resource.model, values, preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update')))));
+        const data = preserveOmittedExamScheduleFields(resource.model, values, preserveOmittedHistoricalRankFields(resource.model, values, preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'))))));
         const { label, previous, appointmentDispatch } = await updateResourceDoc(resource, id, data, actor);
         scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 
         const changedKeys = Object.keys(data).filter(
-            (key) => JSON.stringify(historicalValue(previous,key)) !== JSON.stringify(data[key]),
+            (key) => resource.model==='Exam'&&(EXAM_SCHEDULE_FIELDS as readonly string[]).includes(key)
+                ? !sameExamScheduleField(key,historicalValue(previous,key),data[key])
+                : JSON.stringify(historicalValue(previous,key)) !== JSON.stringify(data[key]),
         );
 
         await recordAudit({

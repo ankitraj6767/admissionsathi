@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import {
     ADMISSION_CATEGORIES, admissionEventStatus, admissionPrecisionNote, admissionStatusLabel,
-    filterAdmissionCalendar, formatAdmissionDate, formatAdmissionRange, indianCalendarDay,
+    admissionCalendarMonths, filterAdmissionCalendar, formatAdmissionDate, formatAdmissionMonth, formatAdmissionRange, indianCalendarDay,
     type AdmissionCalendarData, type AdmissionCalendarEvent, type AdmissionCalendarFilters,
 } from '@/lib/admission-calendar';
 import { downloadAdmissionCalendar } from '@/lib/admission-calendar-ics';
@@ -15,7 +15,7 @@ const clientReady = () => true;
 const serverReady = () => false;
 
 const fieldClass = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink focus:border-navy-500';
-const defaultFilters: AdmissionCalendarFilters = { view: 'upcoming', category: 'all', confidence: 'all', query: '' };
+const defaultFilters: AdmissionCalendarFilters = { view: 'upcoming', category: 'all', confidence: 'all', query: '', month: 'all' };
 
 function CalendarEventCard({
     event,
@@ -32,7 +32,7 @@ function CalendarEventCard({
 }) {
     const status = admissionEventStatus(event, now);
     const statusStyle = status === 'past' ? 'bg-muted text-ink-soft'
-        : status === 'current' ? 'bg-green-50 text-ink' : 'bg-navy-50 text-navy-700';
+        : status === 'current' ? 'bg-navy-50 text-ink' : 'bg-navy-50 text-navy-700';
 
     return (
         <article className="flex min-w-0 flex-col rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
@@ -71,6 +71,7 @@ function CalendarEventCard({
                     aria-label={`Select ${event.subject}: ${event.title} for calendar export`} />
                 <span>{selected ? 'Selected for export' : 'Select for calendar export'}</span>
             </label>
+            {selected && <a href="#calendar-export-heading" className="mt-1 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline underline-offset-2">Review selected dates ↑</a>}
         </article>
     );
 }
@@ -81,6 +82,17 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
     const [filters, setFilters] = useState<AdmissionCalendarFilters>(defaultFilters);
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
     const [notice, setNotice] = useState('');
+    const reviewRef = useRef<HTMLUListElement>(null);
+    const exportHeadingRef = useRef<HTMLHeadingElement>(null);
+    const focusAfterRemove = useRef<number | null>(null);
+    useEffect(() => {
+        const index = focusAfterRemove.current;
+        if (index === null) return;
+        focusAfterRemove.current = null;
+        const buttons = reviewRef.current?.querySelectorAll<HTMLButtonElement>('button');
+        if (buttons?.length) buttons[Math.min(index, buttons.length - 1)]?.focus();
+        else exportHeadingRef.current?.focus();
+    }, [selectedIds]);
 
     useEffect(() => {
         const tick = window.setInterval(() => setNow(Date.now()), 30_000);
@@ -88,9 +100,12 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
     }, []);
 
     const visible = filterAdmissionCalendar(data.events, filters, now);
+    const months = admissionCalendarMonths(data.events);
+    const visibleIds = new Set(visible.map(event => event.id));
     const selected = data.events.filter((event) => selectedIds.includes(event.id));
-    const selectedHidden = selected.filter((event) => !visible.some((row) => row.id === event.id)).length;
+    const selectedHidden = selected.filter((event) => !visibleIds.has(event.id)).length;
     const selectedTentative = selected.filter((event) => event.tentative).length;
+    const selectedPast = selected.filter((event) => admissionEventStatus(event, now) === 'past').length;
     const upcoming = data.events.filter((event) => admissionEventStatus(event, now) !== 'past').length;
     const tentativeCount = data.events.filter((event) => event.tentative).length;
     const today = indianCalendarDay(now);
@@ -116,16 +131,16 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
 
     return (
         <div className="min-w-0 space-y-5" aria-busy={!hydrated}>
-            <div className="grid gap-3 sm:grid-cols-3" aria-label="Reviewed calendar summary">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="Reviewed calendar summary">
                 {[
                     { label: 'Upcoming / current', value: upcoming, detail: 'According to recorded dates in India time' },
-                    { label: 'Tentative entries', value: tentativeCount, detail: 'Clearly marked, subject to issuer updates' },
-                    { label: 'Reviewed date entries', value: data.events.length, detail: '2027 exams and AY 2026–27 scholarships' },
+                    { label: 'Tentative', value: tentativeCount, detail: 'Clearly marked, subject to issuer updates' },
+                    { label: 'Reviewed dates', value: data.events.length, detail: '2027 exams and AY 2026–27 scholarships' },
                 ].map((stat) => (
-                    <div key={stat.label} className="rounded-panel border border-line bg-white p-4 shadow-card">
-                        <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">{stat.label}</p>
-                        <p className="mt-1 text-3xl font-extrabold text-navy-800">{stat.value}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-ink-soft">{stat.detail}</p>
+                    <div key={stat.label} className="min-w-0 rounded-panel border border-line bg-white p-2.5 shadow-card sm:p-4">
+                        <p className="break-words text-xs font-bold text-ink-soft">{stat.label}</p>
+                        <p className="mt-1 text-2xl font-extrabold tabular-nums text-navy-800 sm:text-3xl">{stat.value}</p>
+                        <p className="mt-1 hidden text-xs leading-relaxed text-ink-soft sm:block">{stat.detail}</p>
                     </div>
                 ))}
             </div>
@@ -139,7 +154,7 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
 
             <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="calendar-filters-heading">
                 <h2 id="calendar-filters-heading" className="text-lg font-extrabold text-navy-800">Find admission dates</h2>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     <label className="min-w-0 text-sm font-bold text-ink">
                         Date view
                         <select disabled={!hydrated} className={`${fieldClass} mt-1.5 font-normal`} value={filters.view}
@@ -167,6 +182,15 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
                         </select>
                     </label>
                     <label className="min-w-0 text-sm font-bold text-ink">
+                        Recorded month
+                        <select disabled={!hydrated} className={`${fieldClass} mt-1.5 font-normal`} value={filters.month ?? 'all'}
+                            onChange={event => setFilters(previous => ({ ...previous, month: event.target.value }))}>
+                            <option value="all">All reviewed months</option>
+                            {months.map(month => <option key={month} value={month}>{formatAdmissionMonth(month)}</option>)}
+                        </select>
+                        <span className="mt-1 block text-xs font-normal text-ink-soft">Includes source ranges that overlap the month.</span>
+                    </label>
+                    <label className="min-w-0 text-sm font-bold text-ink">
                         Find exam or scholarship
                         <input type="search" disabled={!hydrated} maxLength={100} value={filters.query} placeholder="e.g. GATE or Pragati"
                             className={`${fieldClass} mt-1.5 font-normal`}
@@ -177,18 +201,24 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
                     <p role="status" className="text-sm font-medium text-ink-soft">Showing {visible.length} of {data.events.length} reviewed dates</p>
                     <Button type="button" variant="ghost" size="md" disabled={!hydrated} onClick={() => setFilters(defaultFilters)}>Reset filters</Button>
                 </div>
+                <nav aria-label="Calendar page sections" className="mt-2 flex flex-wrap gap-2">
+                    <a href="#reviewed-calendar-dates" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-navy-50">Reviewed dates · {visible.length} ↓</a>
+                    {visibleCycles.length > 0 && <a href="#calendar-cycle-notes-heading" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-navy-50">Exam cycle notes ↓</a>}
+                    <a href="#calendar-export-heading" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-navy-50">Export selection · {selected.length} ↓</a>
+                </nav>
             </section>
 
             <section aria-labelledby="calendar-export-heading" className="rounded-panel border border-navy-100 bg-navy-50 p-4 sm:p-5">
                 <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1 basis-56">
-                        <h2 id="calendar-export-heading" className="text-lg font-extrabold text-navy-800">Export selected dates · {selected.length}</h2>
+                        <h2 ref={exportHeadingRef} tabIndex={-1} id="calendar-export-heading" className="scroll-mt-28 text-lg font-extrabold text-navy-800">Export selected dates · {selected.length}</h2>
                         <p className="mt-1 text-sm leading-relaxed text-navy-800">
                             Choose dates below, then download a local .ics file. Application windows export boundary markers; scholarship selections export the student deadline date. Tentative selections remain clearly marked.
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-navy-700">
                             {selectedHidden > 0 && <span className="font-bold">{selectedHidden} selected outside current filters. </span>}
                             {selectedTentative > 0 && <span className="font-bold">{selectedTentative} tentative selected. </span>}
+                            {selectedPast > 0 && <span className="font-bold">{selectedPast} past recorded date{selectedPast === 1 ? '' : 's'} selected. </span>}
                             No account, calendar synchronization or automatic reminders.
                         </p>
                     </div>
@@ -198,25 +228,44 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
                             onClick={() => { setSelectedIds([]); setNotice('Selection cleared.'); }}>Clear selection</Button>
                     </div>
                 </div>
+                {selected.length > 0 && <details open className="mt-3 min-w-0 rounded-xl border border-navy-100 bg-white p-3">
+                    <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-navy-900">Review selected events ({selected.length})</summary>
+                    <ul ref={reviewRef} aria-label="Selected events for calendar export" className="divide-y divide-line">
+                        {selected.map((event, index) => <li key={event.id} className="flex min-w-0 flex-wrap items-start justify-between gap-2 py-3">
+                            <div className="min-w-0 flex-1 basis-40">
+                                <p className="break-words text-sm font-bold text-ink">{event.subject}: {event.title}</p>
+                                <p className="mt-1 break-words text-sm text-ink-soft">{formatAdmissionRange(event)}</p>
+                                <p className="mt-1 text-xs font-semibold text-navy-700">{admissionStatusLabel(event, now)} · {event.tentative ? 'Tentative in source' : 'Issuer-listed date'}{!visibleIds.has(event.id) ? ' · Outside current filters' : ''}</p>
+                                {event.kind === 'scholarship' && event.end && <p className="mt-1 text-xs text-ink-soft">Exports the listed student deadline: {formatAdmissionDate(event.end)}.</p>}
+                            </div>
+                            <Button type="button" variant="outlineNavy" size="md" disabled={!hydrated} onClick={() => { focusAfterRemove.current = index; toggleEvent(event.id); }} aria-label={`Remove ${event.subject}: ${event.title} from export`}>Remove</Button>
+                        </li>)}
+                    </ul>
+                </details>}
                 <p role="status" className={notice ? 'mt-3 rounded-lg bg-white p-3 text-sm font-semibold text-navy-800' : 'sr-only'}>{notice}</p>
             </section>
 
             {visible.length === 0 ? (
-                <div className="rounded-panel border border-dashed border-navy-200 bg-white p-8 text-center">
+                <div id="reviewed-calendar-dates" className="scroll-mt-28 rounded-panel border border-dashed border-navy-200 bg-white p-6 text-center sm:p-8">
                     <h2 className="text-lg font-extrabold text-navy-800">No reviewed dates match this view</h2>
                     <p className="mx-auto mt-2 max-w-md text-sm text-ink-soft">Try a different date view, category or search. Some exam cycles do not yet have a verified issuer date in this snapshot.</p>
                     <Button type="button" variant="outlineNavy" size="md" className="mt-4" disabled={!hydrated} onClick={() => setFilters(defaultFilters)}>Reset filters</Button>
                 </div>
             ) : (
-                <section aria-label="Reviewed dates" className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                <section id="reviewed-calendar-dates" aria-label="Reviewed dates" className="grid min-w-0 scroll-mt-28 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     {visible.map((event) => <CalendarEventCard key={event.id} event={event} now={now} selected={selectedIds.includes(event.id)} interactive={hydrated} onSelect={toggleEvent} />)}
                 </section>
             )}
 
+            {selected.length > 0 && <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-100 bg-navy-50 p-3 text-sm text-navy-800">
+                <span>{selected.length} reviewed date {selected.length === 1 ? 'entry' : 'entries'} selected. Download only when you are ready.</span>
+                <a href="#calendar-export-heading" className="inline-flex min-h-11 items-center rounded-xl border border-navy-200 bg-white px-3 font-bold text-navy-700 underline">Review export selection ↑</a>
+            </div>}
+
             {visibleCycles.length > 0 && (
                 <section className="rounded-panel border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="calendar-cycle-notes-heading">
-                    <h2 id="calendar-cycle-notes-heading" className="text-lg font-extrabold text-navy-800">Exam cycle source notes</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">An exam without a verified date cannot be exported. Review the relevant issuer portal for newer notices or a later session.</p>
+                    <h2 id="calendar-cycle-notes-heading" className="scroll-mt-28 text-lg font-extrabold text-navy-800">Exam cycle source notes</h2>
+                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">Cycle notes are background references filtered by category and search only, not by month, date view or source status. An exam without a verified date cannot be exported. Review the relevant issuer portal for newer notices or a later session.</p>
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {visibleCycles.map((exam) => (
                             <details key={exam.subject} className="min-w-0 rounded-xl border border-line px-3">

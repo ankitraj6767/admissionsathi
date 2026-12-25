@@ -25,7 +25,7 @@ vi.mock('@/services/college.service', () => ({
 function identity() {
     const row = validateProgrammeReferences([programme1, programme2, programme3]).find(item => item.sourceId === 'IR-L-U-0111')!;
     return {
-        _id: 'college', slug: 'example', name: row.institutionName, cityName: row.city, stateName: row.state,
+        _id: 'college', slug: 'example', name: row.institutionName, cityName: row.city, stateName: row.state, ownership: 'Government',
         status: 'published' as const, isDeleted: false, contact: { website: row.officialWebsite },
         dataSourceNote: `Source (${row.sourceId}): ${row.rankingSource}. Identity reviewed.`,
     } as unknown as Parameters<typeof matchReviewedProgrammeInstitution>[0] & { slug: string };
@@ -68,13 +68,14 @@ describe('college admissions application guide', () => {
     it('does not associate a differently located, hidden, or unverified identity with an issuer notice', () => {
         expect(collegeAdmissionNotices(identity()).length).toBeGreaterThan(0);
         expect(collegeAdmissionNotices({ ...identity(), cityName: 'Different city' })).toEqual([]);
+        expect(collegeAdmissionNotices({ ...identity(), ownership: 'Private' })).toEqual([]);
         expect(collegeAdmissionNotices({ ...identity(), dataSourceNote: '' })).toEqual([]);
         expect(collegeAdmissionNotices({ ...identity(), isDeleted: true })).toEqual([]);
     });
     it('preserves exact regional notice scope with its independently reviewed identity', () => {
         const row = validateRankNeutralProgrammeReferences(regionalProgramme).find(item => rankNeutralAdmissionNotices.some(notice => notice.sourceId === item.sourceId))!;
         const exact = {
-            _id: 'r', name: row.institutionName, cityName: row.city, stateName: row.state, status: 'published', isDeleted: false,
+            _id: 'r', name: row.institutionName, cityName: row.city, stateName: row.state, ownership: 'Government', status: 'published', isDeleted: false,
             contact: { website: row.officialWebsite },
             dataSourceNote: `Official institution identity (${row.sourceId}): ${row.governmentSource}. Campus: ${row.locationSource}. Rank and other metrics not verified.`,
         } as unknown as Parameters<typeof matchReviewedProgrammeInstitution>[0];

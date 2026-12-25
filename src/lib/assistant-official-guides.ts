@@ -6,7 +6,9 @@
  */
 type Guide = { label: string; href: string; scope: string; matches: RegExp };
 const HISTORICAL: readonly Guide[] = [
-    { label: 'JoSAA historical ranks', href: '/josaa-cutoffs', scope: 'Official 2026 JoSAA opening and closing rank records; seat type, rank list, round and branch must match.', matches: /\b(?:josaa|jee\s+advanced|jee\s+main)\b/ },
+    { label: 'JoSAA NIT historical ranks', href: '/josaa-nit-historical-ranks', scope: 'Selected NIT CSE and ECE across ten NITs; Electrical and Mechanical at NIT Patna/Jamshedpur only; exact quota/seat/gender/rank list.', matches: /\b(?:nits?|jee\s+main)\b/ },
+    { label: 'JoSAA IIIT/GFTI historical ranks', href: '/josaa-iiit-gfti-historical-ranks', scope: 'Selected CSE four-year rows in two official source institute-type tables, exact campus/seat/gender/quota and rank-list scope.', matches: /\b(?:iiits?|gftis?)\b/ },
+    { label: 'JoSAA historical ranks', href: '/josaa-cutoffs', scope: 'Official 2026 JoSAA IIT Round 5 AI rank pairs for selected programmes; exact rank-list and seat pools matter.', matches: /^(?!.*\b(?:nits?|iiits?|gftis?)\b).*\b(?:josaa|jee\s+advanced)\b/ },
     { label: 'NEET UG historical counselling sources', href: '/neet-historical-ranks', scope: 'Historical MCC UG records; central and state counselling quotas are not interchangeable.', matches: /\b(?:neet\s+ug|mcc\s+ug)\b/ },
     { label: 'Maharashtra CAP historical cutoffs', href: '/maharashtra-cap-cutoffs', scope: 'Official 2026 Stage I state merit evidence, not raw CET rank or a current admission promise.', matches: /\b(?:mht\s*cet|maharashtra\s+cap)\b/ },
     { label: 'WBJEE historical ranks', href: '/wbjee-historical-ranks', scope: 'Official 2026 opening and closing GMR records, with exact category and round scope.', matches: /\bwbjee\b/ },
@@ -26,7 +28,8 @@ const HISTORICAL: readonly Guide[] = [
     { label: 'UCEED B.Des historical ranks', href: '/uceed-bdes-historical-ranks', scope: 'Official 2026 rounds 1–5 opening and closing rank pairs with Open AIR, category and within-category PwD rank scopes kept separate.', matches: /\buceed\b/ },
     { label: 'CCMT GATE historical scores', href: '/ccmt-gate-historical-scores', scope: 'Official regular 2026 Round 3 maximum/minimum GATE scores; exact programme, Group and category, not marks or ranks.', matches: /\bccmt\b/ },
     { label: 'CCMN JAM historical results', href: '/ccmn-jam-historical-results', scope: 'Official 2026 regular rounds 1–3 closing AIR and closing marks; the report does not provide opening values.', matches: /\bccmn\b/ },
-    { label: 'NIFT UG historical ranks', href: '/nift-ug-historical-ranks', scope: 'Official 2026 UG Round 3 Common Merit Rank opening/closing pairs, exact campus, programme and quota labels.', matches: /\bnift\s+ug\b/ },
+    { label: 'NIFT PG historical ranks', href: '/nift-pg-historical-ranks', scope: 'Official postgraduate CMR by exact campus, programme, quota and category; SPOT and UG excluded.', matches: /\bnift\s+(?:pg|postgraduate)\b/ },
+    { label: 'NIFT UG historical ranks', href: '/nift-ug-historical-ranks', scope: 'Official 2026 UG regular rounds 1–3 Common Merit Rank opening/closing pairs, exact campus, programme and quota labels.', matches: /\bnift\s+ug\b/ },
     { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs', scope: 'Official 2024 vocational archive with separately reported historical ranks and marks; not the general academic stream.', matches: /\btnea\b.*\bvocational\b|\bvocational\b.*\btnea\b/ },
 ];
 const ROUTES: readonly Guide[] = [

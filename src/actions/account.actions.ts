@@ -86,15 +86,15 @@ export async function updateProfileAction(input: unknown): Promise<ActionResult<
 
 export async function updateNotificationPreferencesAction(
     input: unknown,
-): Promise<ActionResult<{ id: string }>> {
+): Promise<ActionResult<{ id: string; preferencesRevision: string }>> {
     return runAction({ action: 'account.update_notifications' }, async () => {
         const actor = await requireActor();
         const data = notificationPreferencesSchema.parse(input);
 
-        await saveNotificationPreferences(actor.id, data);
+        const preferencesRevision = await saveNotificationPreferences(actor.id, data);
 
         revalidatePath('/dashboard/profile');
-        return succeed({ id: actor.id }, 'Notification preferences saved.');
+        return succeed({ id: actor.id, preferencesRevision }, 'Notification preferences saved.');
     });
 }
 
@@ -122,23 +122,27 @@ export async function exportMyDataAction(): Promise<ActionResult<{ json: string;
 }
 
 /** Soft-deletes the account and anonymises the profile. */
-export async function deleteMyAccountAction(): Promise<ActionResult<null>> {
+export async function deleteMyAccountAction(): Promise<ActionResult<{ savedCleanupPending: boolean }>> {
     return runAction({ action: 'account.delete' }, async () => {
         const actor = await requireActor();
         if (isStaff(actor)) {
             return fail('Staff accounts must be closed by another authorised administrator.', 'FORBIDDEN');
         }
-        await closeAccount(actor.id);
+        const { savedCleanupPending } = await closeAccount(actor.id);
 
-        await recordAudit({
-            actor,
-            action: 'account.delete',
-            entity: 'User',
-            entityId: actor.id,
-            entityLabel: actor.email,
-            message: 'Account soft-deleted at user request',
-        });
+        try {
+            await recordAudit({
+                actor,
+                action: 'account.delete',
+                entity: 'User',
+                entityId: actor.id,
+                newValues: { savedCleanupPending },
+                message: 'Account self-closed at user request',
+            });
+        } catch { logger.warn('account.closure_audit_failed'); }
 
-        return succeed(null, 'Your account has been closed.');
+        return succeed({ savedCleanupPending }, savedCleanupPending
+            ? 'Your account has been closed. Saved-item cleanup is pending.'
+            : 'Your account has been closed and saved-item cleanup confirmed.');
     });
 }

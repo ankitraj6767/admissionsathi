@@ -70,7 +70,10 @@ describe('verified JEE Main 2027 Session 1 schedule', () => {
 
 describe('live issuer schedule precedence',()=>{
     it.each([getOverview,getSchedule])('renders live Session 2 dates and no duplicate static fallback',async(load)=>{
-        const detail=result('jee-main',2027);
+        const fixture=result('jee-main',2027);
+        // A source-linked event belongs to this exact published exam identity.
+        // A generic parent short name cannot impersonate JEE Main merely by slug.
+        const detail={...fixture,exam:{...fixture.exam,name:'Joint Entrance Examination Main',shortName:'JEE Main',conductingBody:'National Testing Agency',officialWebsite:'https://jeemain.nta.nic.in/'}};
         const sourced={_id:'official',examShortName:'JEE Main',examYear:2027,event:'Session 2 application window',sessionLabel:'Session 2',
             startDate:new Date('2027-01-04T18:30:00Z'),endDate:new Date('2027-02-03T18:20:00Z'),isKeyDate:true,isTentative:true,
             description:'Issuer: https://www.nta.gov.in/uploads/official.pdf; reviewed 2026-12-26. Start date only; no time stated. End time in IST.'};
@@ -82,5 +85,15 @@ describe('live issuer schedule precedence',()=>{
         expect(html).toContain('https://www.nta.gov.in/uploads/official.pdf');
         expect(html).not.toContain('JEE Main 2027: Session 1 and Session 2');
         expect(html).not.toContain('Unverified sample correction');
+    });
+    it.each([getOverview,getSchedule])('does not let an issuer row attached to a different exam identity suppress the reviewed cycle fallback',async(load)=>{
+        const detail=result('jee-main',2027);
+        const sourced={_id:'wrong-parent',examShortName:'JEE Main',examYear:2027,event:'Wrong parent issuer record',startDate:new Date('2027-01-04T18:30:00Z'),isKeyDate:true,isTentative:true,
+            description:'Issuer: https://www.nta.gov.in/uploads/official.pdf; reviewed 2026-12-26.'};
+        vi.mocked(getExamDetail).mockResolvedValue({...detail,dates:[sourced]} as unknown as Awaited<ReturnType<typeof getExamDetail>>);
+        const html=renderToStaticMarkup(await load('jee-main'));
+        expect(html).not.toContain('Wrong parent issuer record');
+        expect(html).not.toContain('https://www.nta.gov.in/uploads/official.pdf');
+        expect(html).toContain('2026-11-29T23:50:00+05:30');
     });
 });

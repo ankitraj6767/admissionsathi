@@ -63,4 +63,41 @@ describe('AdmissionCalendarBoard', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
         expect(download).toBeDisabled();
     });
+
+    it('filters by recorded month overlap and keeps hidden choices reviewable/removable, with no automatic export', () => {
+        render(<AdmissionCalendarBoard data={data} initialNow={now} />);
+        const month = screen.getByRole('combobox', {name:/Recorded month/});
+        expect(within(month).getByRole('option',{name:'July 2026'})).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('checkbox',{name:'Select BITSAT: Tentative application form available by for calendar export'}));
+        fireEvent.change(month,{target:{value:'2026-07'}});
+        const results=screen.getByRole('region',{name:'Reviewed dates'});
+        expect(within(results).queryByText('BITSAT')).not.toBeInTheDocument();
+        expect(within(results).getByText('Pragati')).toBeInTheDocument();
+        const selected=screen.getByRole('list',{name:'Selected events for calendar export'});
+        expect(within(selected).getByText('BITSAT: Tentative application form available by')).toBeInTheDocument();
+        expect(within(selected).getByText(/Tentative in source · Outside current filters/)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('checkbox',{name:'Select Pragati: Student application window for calendar export'}));
+        expect(within(selected).getByText('Exports the listed student deadline: 31 Dec 2026.')).toBeInTheDocument();
+        expect(mocks.download).not.toHaveBeenCalled();
+        fireEvent.click(within(selected).getByRole('button',{name:/Remove BITSAT/}));
+        expect(within(selected).queryByText(/BITSAT/)).not.toBeInTheDocument();
+        expect(within(selected).getByRole('button',{name:/Remove Pragati/})).toHaveFocus();
+        expect(screen.getByRole('link',{name:'Review export selection ↑'})).toHaveAttribute('href','#calendar-export-heading');
+        fireEvent.click(screen.getByRole('button',{name:'Download selected (.ics)'}));
+        expect(mocks.download).toHaveBeenCalledExactlyOnceWith([scholarship]);
+        fireEvent.click(within(selected).getByRole('button',{name:/Remove Pragati/}));
+        expect(screen.getByRole('heading',{name:'Export selected dates · 0'})).toHaveFocus();
+        expect(screen.getByRole('button',{name:'Download selected (.ics)'})).toBeDisabled();
+    });
+    it('preserves a deliberately selected past date and makes the timing context explicit before download', () => {
+        render(<AdmissionCalendarBoard data={data} initialNow={now} />);
+        fireEvent.change(screen.getByLabelText('Date view'),{target:{value:'past'}});
+        fireEvent.click(screen.getByRole('checkbox',{name:'Select CLAT: Exam for calendar export'}));
+        const selected=screen.getByRole('list',{name:'Selected events for calendar export'});
+        expect(within(selected).getByText(/Past recorded date/)).toBeInTheDocument();
+        expect(screen.getByText('1 past recorded date selected.')).toBeInTheDocument();
+        fireEvent.click(screen.getAllByRole('button',{name:'Reset filters'})[0]!);
+        expect(within(selected).getByText(/Outside current filters/)).toBeInTheDocument();
+        expect(mocks.download).not.toHaveBeenCalled();
+    });
 });

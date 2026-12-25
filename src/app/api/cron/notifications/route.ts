@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { timingSafeEqual } from 'node:crypto';
 import { env } from '@/lib/env';
 import { logger, newRequestId } from '@/lib/logger';
+import { retryPendingClosureSavedCleanup } from '@/services/closure-saved-cleanup.service';
 import { processNotificationQueue } from '@/services/notification.service';
 
 /**
@@ -24,10 +25,11 @@ function isAuthorized(request: NextRequest): boolean {
 
     const header = request.headers.get('authorization') ?? '';
     const provided = header.startsWith('Bearer ') ? header.slice(7) : '';
-    if (provided.length !== secret.length) return false;
+    const expectedBytes = Buffer.from(secret), providedBytes = Buffer.from(provided);
+    if (providedBytes.length !== expectedBytes.length) return false;
 
-    // Constant-time compare so the endpoint does not leak the secret by timing.
-    return timingSafeEqual(Buffer.from(provided), Buffer.from(secret));
+    // Constant-time compare after checking bytes, not JS character length.
+    return timingSafeEqual(providedBytes, expectedBytes);
 }
 
 async function handle(request: NextRequest) {
@@ -45,10 +47,15 @@ async function handle(request: NextRequest) {
     const limit = Number.isFinite(limitParam) && limitParam > 0 ? Math.min(limitParam, 100) : 25;
 
     try {
-        const result = await processNotificationQueue(limit);
-        logger.info('cron.notifications_processed', { requestId, ...result });
+        // Isolated bounded cleanup of only newly explicit self-closures;
+        // it never sends notifications and cannot block a failed notification
+        // queue into an apparent successful dispatch.
+        const [result, closureCleanup] = await Promise.all([
+            processNotificationQueue(limit), retryPendingClosureSavedCleanup(),
+        ]);
+        logger.info('cron.notifications_processed', { requestId, ...result, closureCleanup });
         return NextResponse.json(
-            { ok: true, requestId, ...result },
+            { ok: true, requestId, ...result, closureCleanup },
             { headers: { 'Cache-Control': 'no-store' } },
         );
     } catch (error) {

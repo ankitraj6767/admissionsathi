@@ -17,7 +17,7 @@ export async function SiteHeader() {
     const branding = resolveBranding(settings);
 
     return (
-        <header className="sticky top-0 z-50">
+        <header data-public-site-header className="sticky top-0 z-50">
             <UtilityBar settings={settings} />
 
             <HeaderShell>

@@ -1,0 +1,9 @@
+# Exam base schedule source attribution
+
+The event-level ExamDate source workflow remains separate. The base Exam profile now permits editors to record the actual notice URL, checked date and exact notice/cycle description for top-level dates. Newly published or changed dates require complete source evidence; a previously published claim cannot be changed while retaining unchanged source evidence. A known exam slug/identity requires its existing exact issuer hosts (including the restricted CLAT attachment path); an otherwise unknown exam uses the same host as the recorded official site. The URL must be public HTTPS without access credentials. This is an editor-recorded attribution, not independent verification of a remote notice.
+
+Only actual recorded dates are accepted; registration and examination range ends cannot precede their starts. Date-only claims never acquire invented times. Existing published legacy dates remain unchanged on unrelated metadata edits; explicit withdrawals remain possible without fabricating evidence. Draft/scheduled content stays nonpublic. A dated draft without an exact source binding must be published individually rather than bulk-promoted. The mutation uses exact prior schedule, identity and source fields in its CAS.
+
+On successful source review, the editor stores a binding of the exact current cycle/identity/date set, issuer URL and checked day. The public directory/detail/date sections and AI show source-linked recorded dates only while that binding still matches and when the known special/pending or issuer-backed event schedule does not take precedence. Legacy or subsequently mismatched catalogue dates remain unverified/recorded, with no false source label or inferred unknown dates. The public query and components never expose the raw internal schedule note.
+
+No live data was rewritten or newly verified. Existing immutable catalogue pages still need a new verified deployment to reflect CMS edits.

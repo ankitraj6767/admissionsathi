@@ -67,6 +67,8 @@ describe('search results view', () => {
     });
     it.each([
         ['WBJEE','/wbjee-historical-ranks'],
+        ['JoSAA IIIT','/josaa-iiit-gfti-historical-ranks'],
+        ['JoSAA NIT','/josaa-nit-historical-ranks'],
         ['mht   cet','/maharashtra-cap-cutoffs'],
         ['Telangana EAPCET','/telangana-eapcet-cutoffs'],
         ['Gujarat ACPC','/gujarat-acpc-cutoffs'],
@@ -83,6 +85,7 @@ describe('search results view', () => {
         ['Himachal HPCET','/himachal-hpcet-cutoffs'],
         ['JAC Delhi','/jac-delhi-cutoffs'],
         ['NIFT UG','/nift-ug-historical-ranks'],
+        ['NIFT PG','/nift-pg-historical-ranks'],
         ['UCEED','/uceed-bdes-historical-ranks'],
         ['CCMT GATE','/ccmt-gate-historical-scores'],
         ['CCMN JAM','/ccmn-jam-historical-results'],

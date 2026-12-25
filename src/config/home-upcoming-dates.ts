@@ -9,11 +9,16 @@ interface CalendarRow {
     isKeyDate?: boolean;
     event?: string;
     description?: string;
+    sourceUrl?: string;
+    sourceRetrievedAt?: Date | string;
+    startDate?: Date | string;
+    endDate?: Date | string;
 }
 
 export function isHomeCalendarRowEligible(row: CalendarRow): boolean {
     if (/\b(?:demo(?:nstration)?|illustrative|synthetic)\b/i.test(row.description ?? '')) return false;
-    if (row.event && examDateSource({...row,event:row.event})) return true;
+    const source = row.event ? examDateSource({...row,event:row.event}) : null;
+    if (source?.kind === 'legacy') return true;
     // Unsourced calendar rows retain historical safeguards. Withhold exact cycles whose dates
     // are unverified or whose official updates are maintained on the exam pages.
     return !isUnverifiedCat2027HomeDate(row) && !isUnverifiedOrReplaced2027HomeDate(row)

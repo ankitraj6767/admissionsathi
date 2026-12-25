@@ -17,7 +17,7 @@ const entityId = new Types.ObjectId();
 const saved: ReadinessSavedCollege = { _id: new Types.ObjectId(), entityId, entityName: 'Old saved label', note: '  Previous note  ' };
 const college: ReadinessLiveCollege = {
     _id: entityId, name: 'National Law University', slug: 'national-law-university-delhi-current',
-    cityName: 'New Delhi', stateName: 'Delhi', status: 'published', isDeleted: false,
+    cityName: 'New Delhi', stateName: 'Delhi', ownership: 'Government', status: 'published', isDeleted: false,
     contact: { website: 'https://nludelhi.ac.in/' },
     dataSourceNote: 'Source (IR-L-U-0111): https://www.nirfindia.org/Rankings/2025/LawRanking.html. Identity reviewed.',
     currentProgrammes: [{ _id: new Types.ObjectId(), courseName: 'Editor-managed current programme', provenance: { admissionsUrl: 'https://nludelhi.ac.in/admissions' } }],
@@ -64,7 +64,7 @@ describe('saved college evidence scope', () => {
     it('does not match a similar name, unreviewed provenance or spoofed website; unsafe live links suppressed', () => {
         for (const changed of [
             { ...college, name: 'National Law University (other campus)' },
-            { ...college, cityName: 'Bangalore' }, { ...college, dataSourceNote: 'Unreviewed' },
+            { ...college, cityName: 'Bangalore' }, { ...college, ownership: 'Private' }, { ...college, dataSourceNote: 'Unreviewed' },
             { ...college, contact: { website: 'https://nludelhi.ac.in.attacker.example' } },
         ]) {
             const result = presentReadinessCollege(saved, changed, '2026-12-28');

@@ -13,8 +13,8 @@ function collegeFor(sourceId: string) {
 }
 
 describe('college profile private and deemed admission source notices', () => {
-    it('associates all ten validated notices, regardless of active programme catalogue relations', () => {
-        expect(nongovernmentAdmissionNotices).toHaveLength(10);
+    it('associates all nineteen validated notices, regardless of active programme catalogue relations', () => {
+        expect(nongovernmentAdmissionNotices).toHaveLength(19);
         for (const notice of nongovernmentAdmissionNotices) {
             const profile = collegeFor(notice.sourceId);
             const rows = collegeAdmissionNotices(profile);

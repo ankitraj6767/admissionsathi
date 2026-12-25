@@ -125,16 +125,28 @@ describe('source-first guide journeys', () => {
     });
 
     it('exam overview preserves real issuer-linked date rows ahead of overview and links official portal', async () => {
-        controls.pathname = '/exams/fixture-exam';
-        controls.exam.officialWebsite = 'https://jeemain.nta.nic.in/';
-        controls.dates = [{ _id: 'official', examShortName: 'JEE Main', event: 'Fixture registration', examYear: 2027, startDate: '2027-01-01', description: 'Issuer: https://www.nta.gov.in/official.pdf; reviewed 2026-12-25.', isTentative: true, isKeyDate: true }];
-        render(await ExamDetailPage({ params: Promise.resolve({ slug: 'fixture-exam' }) }));
+        controls.pathname = '/exams/jee-main';
+        // Use the actual matching issuer identity and a historical cycle
+        // without a special 2027 schedule override.
+        controls.exam = { ...controls.exam, slug: 'jee-main', name: 'Joint Entrance Examination Main', shortName: 'JEE Main', examYear: 2026, officialWebsite: 'https://jeemain.nta.nic.in/' };
+        controls.dates = [{ _id: 'official', examShortName: 'JEE Main', event: 'Fixture registration', examYear: 2026, startDate: '2026-01-01', description: 'Issuer: https://www.nta.gov.in/official.pdf; reviewed 2026-12-25.', isTentative: true, isKeyDate: true }];
+        render(await ExamDetailPage({ params: Promise.resolve({ slug: 'jee-main' }) }));
         expect(screen.getByText(/Issuer-linked catalogue dates are shown below/)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Issuer notice/ })).toHaveAttribute('href', 'https://www.nta.gov.in/official.pdf');
         expect(screen.getByText('Tentative')).toBeInTheDocument();
         const calendar = screen.getByRole('heading', { name: 'Exam calendar' });
         const overview = screen.getByRole('heading', { name: 'Overview' });
         expect(calendar.compareDocumentPosition(overview) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('withholds an issuer-linked date belonging to a different exam identity', async () => {
+        controls.pathname = '/exams/jee-main';
+        controls.exam = { ...controls.exam, slug: 'jee-main', name: 'Joint Entrance Examination Main', shortName: 'JEE Main', examYear: 2026, officialWebsite: 'https://jeemain.nta.nic.in/' };
+        controls.dates = [{ _id: 'other-exam', examShortName: 'JEE Advanced', event: 'Other test registration', examYear: 2026, startDate: '2026-01-01', description: 'Issuer: https://jeeadv.ac.in/official.pdf; reviewed 2026-12-25.', isTentative: true, isKeyDate: true }];
+        render(await ExamDetailPage({ params: Promise.resolve({ slug: 'jee-main' }) }));
+        expect(screen.getByText(/No examination dates are recorded/)).toBeInTheDocument();
+        expect(screen.queryByText('Other test registration')).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: /Issuer notice/ })).not.toBeInTheDocument();
     });
 
     it('does not contradict an issuer-linked CAT date with an obsolete pending snapshot', async () => {

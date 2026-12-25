@@ -197,8 +197,8 @@ export async function getCollegeBySlug(
         { slug, ...PUBLISHED },
         {
             populate: populateReferences ? [
-                { path: 'examsAccepted', model: Exam, select: 'name shortName slug' },
-                { path: 'categories', model: CourseCategory, select: 'name slug icon themeColor' },
+                { path: 'examsAccepted', model: Exam, match: { status: 'published', isDeleted: { $ne: true } }, select: 'name shortName slug' },
+                { path: 'categories', model: CourseCategory, match: { status: 'active', isDeleted: { $ne: true } }, select: 'name slug icon themeColor' },
             ] : undefined,
         },
     );
@@ -240,7 +240,7 @@ export async function listSimilarColleges(
             _id: { $ne: college._id },
             $or: [{ state: college.state }, { categories: { $in: college.categories ?? [] } }],
         },
-        { sort: { 'rating.overall': -1 }, limit, projection: { name: 1, slug: 1, cityName: 1, stateName: 1, 'feeRange.min': 1 } },
+        { sort: { 'rating.overall': -1 }, limit, projection: { name: 1, slug: 1, cityName: 1, stateName: 1, 'feeRange.min': 1, 'feeRange.currency': 1 } },
     );
 }
 

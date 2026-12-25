@@ -78,6 +78,7 @@ export const notificationPreferencesSchema = z.object({
     admissionAlerts: z.boolean(),
     savedCollegeUpdates: z.boolean(),
     marketing: z.boolean(),
+    preferencesRevision: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 });
 
 /** Architecture placeholder for the OTP login flow (provider added later). */

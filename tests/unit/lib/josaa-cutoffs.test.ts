@@ -1,16 +1,31 @@
 import { describe, expect, it } from 'vitest';
 import supplemental from '../../../data/verified/josaa-2026-round5-iit-cohort-2.json';
+import expansion from '../../../data/verified/josaa-2026-round5-iit-cohort-3.json';
 import data from '../../../data/verified/josaa-2026-round5-iit-cohort.json';
-import { DEFAULT_JOSAA_FILTERS, filterJosaaRows, josaaFilterOptions, josaaRankListLabel, validateJosaaCohort, validateJosaaSupplement } from '@/lib/josaa-cutoffs';
-import { josaaCutoffRows } from '@/lib/josaa-cutoff-data';
+import { DEFAULT_JOSAA_FILTERS, filterJosaaRows, josaaFilterOptions, josaaRankListLabel, validateJosaaCohort, validateJosaaSupplement,validateJosaaExpansion,packJosaaRows,unpackJosaaRows } from '@/lib/josaa-cutoffs';
+import { josaaCutoffRows,josaaPreviousRows } from '@/lib/josaa-cutoff-data';
 
 describe('official JoSAA source reference', () => {
-    it('validates all 301 exact rows, including 13 preparatory rows without numeric projection', () => {
-        expect(josaaCutoffRows).toHaveLength(301);
+    it('cross-checks the existing 301 rows and adds all 240 exact source-coordinate expansion rows',()=>{
+        expect(josaaPreviousRows).toHaveLength(301);expect(josaaCutoffRows.slice(0,301)).toEqual(josaaPreviousRows);
+        const extra=validateJosaaExpansion(expansion,josaaPreviousRows);expect(extra).toHaveLength(240);
+        const patna=filterJosaaRows(extra,{...DEFAULT_JOSAA_FILTERS,institute:'IR-E-U-0064',programme:'Mechanical Engineering (4 Years, Bachelor of Technology)'});
+        expect(patna[0]).toMatchObject({sourceTableRow:2067,openingRankRaw:'9017',closingRankRaw:'12088'});
+        const prep=filterJosaaRows(extra,{...DEFAULT_JOSAA_FILTERS,institute:'IR-E-U-0184',programme:'Mechanical Engineering (4 Years, Bachelor of Technology)',seatType:'OPEN (PwD)'});
+        expect(prep[0]).toMatchObject({openingRankRaw:'554P',closingRankList:'Preparatory Rank List'});expect(prep[0].openingRank).toBeUndefined();
+        const packed=packJosaaRows(josaaCutoffRows),unpacked=unpackJosaaRows(packed);
+        expect(packJosaaRows(unpacked)).toEqual(packed);expect(JSON.stringify(packed).length).toBeLessThan(JSON.stringify(josaaCutoffRows).length*0.6);
+        expect(filterJosaaRows(unpacked,{...DEFAULT_JOSAA_FILTERS,institute:'IR-E-U-0064',programme:'Mechanical Engineering (4 Years, Bachelor of Technology)'})).toHaveLength(1);
+        const previous=structuredClone(josaaPreviousRows);previous[0].openingRankRaw='9999';expect(()=>validateJosaaExpansion(expansion,previous)).toThrow(/Prior 301/);
+        const wrong=structuredClone(expansion);wrong.rows[0].closingRankRaw='99999';expect(()=>validateJosaaExpansion(wrong,josaaPreviousRows)).toThrow(/source row/);
+        const duplicate=structuredClone(expansion);duplicate.rows[0]=duplicate.rows[1];expect(()=>validateJosaaExpansion(duplicate,josaaPreviousRows)).toThrow(/duplicate/);
+    });
+    it('validates all 541 exact rows, including 38 preparatory rows without numeric projection', () => {
+        expect(josaaCutoffRows).toHaveLength(541);
         expect(new Set(josaaCutoffRows.map(row => row.sourceId)).size).toBe(14);
-        expect(new Set(josaaCutoffRows.map(row => row.sourceId + row.programmeName)).size).toBe(21);
+        expect(new Set(josaaCutoffRows.map(row => row.sourceId + row.reportedAcademicProgramName)).size).toBe(41);
         const preparatory = josaaCutoffRows.filter(row => row.openingRankRaw.endsWith('P') || row.closingRankRaw.endsWith('P'));
-        expect(preparatory).toHaveLength(13);
+        expect(preparatory).toHaveLength(38);
         for (const row of preparatory) {
             if (row.openingRankRaw.endsWith('P')) expect(row.openingRank).toBeUndefined();
             if (row.closingRankRaw.endsWith('P')) expect(row.closingRank).toBeUndefined();
@@ -18,7 +33,7 @@ describe('official JoSAA source reference', () => {
     });
     it('enforces exact institute/programme/seat type/pool/quota and does not combine rank lists', () => {
         const rows = filterJosaaRows(josaaCutoffRows, DEFAULT_JOSAA_FILTERS);
-        expect(rows).toHaveLength(21);
+        expect(rows).toHaveLength(41);
         expect(rows.every(row => row.seatType === 'OPEN' && row.genderPool === 'Gender-Neutral' && row.quota === 'AI' && row.openingRankList === 'Common Rank List')).toBe(true);
         const choice = { ...DEFAULT_JOSAA_FILTERS, institute: 'IR-E-U-0456', programme: 'Mechanical Engineering (4 Years, Bachelor of Technology)', seatType: 'SC (PwD)' as const };
         const result = filterJosaaRows(josaaCutoffRows, choice);

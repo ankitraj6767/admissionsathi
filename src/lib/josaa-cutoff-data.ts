@@ -1,5 +1,8 @@
 import data from '../../data/verified/josaa-2026-round5-iit-cohort.json';
 import supplemental from '../../data/verified/josaa-2026-round5-iit-cohort-2.json';
-import { combineJosaaCohorts } from './josaa-cutoffs';
+import 'server-only';
+import expansion from '../../data/verified/josaa-2026-round5-iit-cohort-3.json';
+import { combineJosaaCohorts, validateJosaaExpansion } from './josaa-cutoffs';
 
-export const josaaCutoffRows = combineJosaaCohorts(data, supplemental);
+export const josaaPreviousRows = combineJosaaCohorts(data, supplemental);
+export const josaaCutoffRows = [...josaaPreviousRows,...validateJosaaExpansion(expansion,josaaPreviousRows)];

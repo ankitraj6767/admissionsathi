@@ -37,6 +37,12 @@ export const EXAM_CARD_PROJECTION = {
     examDateFrom: 1,
     examDateTo: 1,
     resultDate: 1,
+    admitCardDate: 1,
+    counsellingStart: 1,
+    officialWebsite: 1,
+    scheduleSourceUrl: 1,
+    scheduleSourceRetrievedAt: 1,
+    scheduleSourceFingerprint: 1,
     logo: 1,
     acceptedByCollegeCount: 1,
     predictorEnabled: 1,
@@ -87,7 +93,7 @@ export async function getExamBySlug(slug: string, { populateRelatedCourses = tru
     return findOneLean<ExamDoc>(
         Exam,
         { slug, status: 'published' },
-        { populate: populateRelatedCourses ? { path: 'relatedCourses', model: Course, select: 'name slug level' } : undefined },
+        { projection: { scheduleSourceNote: 0 }, populate: populateRelatedCourses ? { path: 'relatedCourses', model: Course, match: { status: 'published', isDeleted: { $ne: true } }, select: 'name slug level' } : undefined },
     );
 }
 
@@ -95,7 +101,7 @@ export async function listExamDates(examId: string, examYear?: number): Promise<
     return findLean<ExamDateDoc>(
         ExamDate,
         { exam: examId, status: 'active', isDeleted: { $ne: true }, ...(examYear ? { examYear } : {}) },
-        { sort: { startDate: 1, displayOrder: 1 }, limit: 60 },
+        { sort: { startDate: 1, displayOrder: 1 }, limit: 60, projection: { sourceNote: 0 } },
     );
 }
 
@@ -206,17 +212,18 @@ export async function findExamNameBySlug(
 
 export async function listExamsByIds(ids: string[]): Promise<ExamDoc[]> {
     if (!ids.length) return [];
-    return findLean<ExamDoc>(Exam, { _id: { $in: ids } }, { projection: EXAM_CARD_PROJECTION, limit: 20 });
+    return findLean<ExamDoc>(Exam, { _id: { $in: ids }, ...PUBLISHED, isDeleted: { $ne: true } }, { projection: EXAM_CARD_PROJECTION, limit: 20 });
 }
 
-/** Linked exams in the editorial order specified on the college. */
+/** Current published linked exams in the editorial order specified on the
+ * college. A draft/archived/deleted target is not public through its parent. */
 export async function listExamLinksByIds(ids: string[]) {
     type ExamLink = Pick<ExamDoc, '_id' | 'name' | 'shortName' | 'slug'>;
     const byId = new Map<string, ExamLink>();
     // findLean caps each query at 500, even if a college has more references.
     for (let start = 0; start < ids.length; start += 500) {
         const batch = ids.slice(start, start + 500);
-        const rows = await findLean<ExamDoc>(Exam, { _id: { $in: batch } }, {
+        const rows = await findLean<ExamDoc>(Exam, { _id: { $in: batch }, ...PUBLISHED, isDeleted: { $ne: true } }, {
             projection: { name: 1, shortName: 1, slug: 1 }, limit: batch.length,
         });
         for (const row of rows) byId.set(String(row._id), row);

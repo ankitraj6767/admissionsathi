@@ -54,6 +54,11 @@ export interface ExamDoc {
     admitCardDate?: Date;
     resultDate?: Date;
     counsellingStart?: Date;
+    /** Admin-recorded evidence for the current top-level date set, not independent verification. */
+    scheduleSourceUrl?: string;
+    scheduleSourceRetrievedAt?: Date;
+    scheduleSourceNote?: string;
+    scheduleSourceFingerprint?: string;
 
     totalApplicants?: number;
     totalSeats?: number;
@@ -116,6 +121,10 @@ const examSchema = new Schema<ExamDoc>(
         admitCardDate: Date,
         resultDate: Date,
         counsellingStart: Date,
+        scheduleSourceUrl: { type: String, trim: true, maxlength: 2000 },
+        scheduleSourceRetrievedAt: Date,
+        scheduleSourceNote: { type: String, trim: true, maxlength: 600 },
+        scheduleSourceFingerprint: { type: String, match: /^[a-f0-9]{64}$/ },
 
         totalApplicants: { type: Number, min: 0 },
         totalSeats: { type: Number, min: 0 },

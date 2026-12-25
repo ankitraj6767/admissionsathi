@@ -3,6 +3,8 @@ import { isNimcet2027Demo, nimcet2027PendingCopy, nimcetOfficialSchedule } from 
 import 'server-only';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { cat2027, isCat2027 } from '@/config/cat-2027';
+import { engineering2027Schedule } from '@/config/engineering-2027';
+import { examScheduleDay, getBaseExamScheduleEvidence, hasBaseExamDates } from '@/lib/exam-base-schedule';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, matDecember2026, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { randomUUID } from 'node:crypto';
 import { siteConfig } from '@/config/site';
@@ -554,6 +556,10 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
             const jeeSchedule = jeeMain2027Schedule(exam.slug, exam.examYear);
             const pendingSchedule = pending2027Schedule(exam.slug, exam.examYear);
             const iniSchedule = iniCetJanuary2027Schedule(exam.slug, exam.examYear);
+            const engineeringSchedule = engineering2027Schedule(exam.slug,exam.examYear);
+            const cycleSpecificSchedule = exam.examYear===2027&&['clat','ailet','gate','xat'].includes(exam.slug);
+            const baseEvidence = !catSchedule&&!jeeSchedule&&!pendingSchedule&&!iniSchedule&&!engineeringSchedule&&!cycleSpecificSchedule ? getBaseExamScheduleEvidence(exam) : null;
+
             return {
                 label: `${exam.shortName} — ${exam.name}`,
                 url: `/exams/${exam.slug}`,
@@ -596,12 +602,22 @@ async function enrichHit(hit: SearchHit): Promise<RetrievedPassage> {
                     ] : catSchedule ? [
                         valueFact('Schedule', cat2027.notice),
                         valueFact('Official CAT portal', cat2027.portal),
+                    ] : engineeringSchedule ? [
+                        valueFact('Cycle-specific schedule',engineeringSchedule.notice),
+                        valueFact('Issuer portal',engineeringSchedule.portal),
+                        valueFact('Issuer notice',engineeringSchedule.source),
+                    ] : cycleSpecificSchedule ? [
+                        valueFact('Cycle-specific schedule','Use the cycle-specific issuer-linked dates on Admission Sathi and confirm with the conducting body; older catalogue dates are not used for this cycle.'),
+                        valueFact('Exam dates page','/exams/'+exam.slug+'/dates'),
                     ] : [
-                        valueFact('Registration starts', dateValue(exam.registrationStart)),
-                        valueFact('Registration ends', dateValue(exam.registrationEnd)),
-                        valueFact('Exam starts', dateValue(exam.examDateFrom)),
-                        valueFact('Exam ends', dateValue(exam.examDateTo)),
-                        valueFact('Result date', dateValue(exam.resultDate)),
+                        valueFact('Recorded catalogue registration starts', dateValue(examScheduleDay(exam.registrationStart))),
+                        valueFact('Recorded catalogue registration ends', dateValue(examScheduleDay(exam.registrationEnd))),
+                        valueFact('Recorded catalogue exam starts', dateValue(examScheduleDay(exam.examDateFrom))),
+                        valueFact('Recorded catalogue exam ends', dateValue(examScheduleDay(exam.examDateTo))),
+                        valueFact('Recorded catalogue result date', dateValue(examScheduleDay(exam.resultDate))),
+                        valueFact('Recorded issuer schedule notice',baseEvidence?.url),
+                        valueFact('Recorded source checked on',baseEvidence?.checkedOn),
+                        valueFact('Schedule source status',baseEvidence?'Source-linked catalogue dates, not a live verification; confirm any changes with the issuer.':hasBaseExamDates(exam)?'Recorded catalogue dates are not issuer-verified here; confirm with the conducting body.':'No base catalogue dates recorded; check the issuer notices.'),
                         valueFact('General application fee', exam.applicationFee?.general !== undefined ? formatCompactINR(exam.applicationFee.general) : null),
                         valueFact('Reserved application fee', exam.applicationFee?.reserved !== undefined ? formatCompactINR(exam.applicationFee.reserved) : null),
                     ]),

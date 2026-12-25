@@ -259,7 +259,7 @@ const loadFeed = cached(
         options.reviews ? loadHomeReviews(options.reviews) : { reviews: [], aggregate: { average: 0, count: 0 } },
         options.articles ? loadHomeArticles(options.articles) : [],
     ] as const),
-    ['home-feed-v3-review-privacy'],
+    ['home-feed-v5-published-exam-parent'],
     {
         tags: [CACHE_TAGS.homepage, CACHE_TAGS.trending, CACHE_TAGS.news, CACHE_TAGS.exams,
             CACHE_TAGS.reviews, CACHE_TAGS.colleges, CACHE_TAGS.articles],

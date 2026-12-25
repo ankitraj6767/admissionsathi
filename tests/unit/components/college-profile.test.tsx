@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CollegeHero } from '@/components/colleges/college-hero';
-import { CollegeTabs } from '@/components/colleges/college-tabs';
+import { CollegeTabs, collegeActiveSegment, collegeTabsGeometry } from '@/components/colleges/college-tabs';
 import CollegeOverviewPage from '@/app/(public)/colleges/[slug]/page';
 import CollegeCoursesPage from '@/app/(public)/colleges/[slug]/courses/page';
 import facilitiesEvidence from '../../../data/verified/campus-facilities-evidence.json';
 import placementEvidence from '../../../data/verified/nirf-2025-placement-evidence.json';
 import type { CollegeDoc } from '@/db/models/college.model';
 
-const selections = vi.hoisted(() => ({ pathname: '/colleges/example', courses: [] as unknown[], profileOverride: {} as Partial<CollegeDoc> }));
+const selections = vi.hoisted(() => ({ pathname: '/colleges/example', courses: [] as unknown[], similar: [] as unknown[], profileOverride: {} as Partial<CollegeDoc> }));
 vi.mock('next/navigation', () => ({
     usePathname: () => selections.pathname,
     useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
@@ -22,7 +22,7 @@ vi.mock('@/services/college.service', () => ({
     getCollegeDetail: async () => ({ college: { ...profile, ...selections.profileOverride } }),
     getCollegeDetailCourses: async () => selections.courses,
     getCollegeExamLinks: async () => [],
-    getCollegeOverviewLists: async () => ({ reviews: [], similar: [], rankings: [] }),
+    getCollegeOverviewLists: async () => ({ reviews: [], similar: selections.similar, rankings: [] }),
 }));
 
 const profile = {
@@ -56,6 +56,7 @@ const rows = [
 beforeEach(() => {
     selections.pathname = '/colleges/example';
     selections.courses = [];
+    selections.similar = [];
     selections.profileOverride = {};
 });
 
@@ -77,7 +78,7 @@ describe('college profile', () => {
 
     it('preserves genuine website, dated rankings and a recorded zero fee', () => {
         render(<CollegeHero college={{ ...profile, contact: { website: 'https://example.edu' }, feeRange: { min: 0, currency: 'INR' }, ranking: { nirfOverall: 12, year: 2026 } }} />);
-        expect(screen.getByText('₹ 0')).toBeInTheDocument();
+        expect(screen.getByText('₹0')).toBeInTheDocument();
         expect(screen.getByText('NIRF Overall #12 · 2026')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Institution website/ })).toHaveAttribute('href', 'https://example.edu');
     });
@@ -88,6 +89,7 @@ describe('college profile', () => {
         const nav = screen.getByRole('navigation', { name: 'College sections' });
         expect(within(nav).getAllByRole('link')).toHaveLength(10);
         expect(within(nav).getByRole('link', { name: 'Scholarships' })).toHaveAttribute('aria-current', 'page');
+        expect(within(nav).getByRole('link', { name: 'Scholarships' })).toHaveAttribute('href', '/colleges/example/scholarships#college-section-content');
         expect(within(nav).getByRole('link', { name: 'Overview' })).not.toHaveAttribute('aria-current');
     });
 
@@ -167,5 +169,71 @@ describe('college profile', () => {
         expect(screen.getByRole('link', { name: /Admissions source/ })).toHaveAttribute('href', 'https://example.edu/apply');
         expect(container.innerHTML).not.toContain('javascript:');
         expect(container.querySelectorAll('#programme-1')).toHaveLength(1);
+    });
+
+    it('does not apply INR to a foreign or unknown annual fee, and keeps exact recorded zero', async () => {
+        const { rerender, unmount } = render(<CollegeHero college={{...profile, feeRange: { min: 1234.5, currency: 'USD' }}} />);
+        expect(screen.getByText(/US\$1,234.5|\$1,234.5/)).toBeInTheDocument();
+        rerender(<CollegeHero college={{...profile, feeRange: { min: 1234, currency: '' }}} />);
+        expect(screen.getByText('1,234 (currency not recorded)')).toBeInTheDocument();
+        expect(screen.queryByText('₹ 1,234')).toBeNull();
+        unmount();
+        selections.profileOverride = { feeRange: { min: 1234.5, max: 0, currency: 'USD' }, hostelAvailable: false };
+        selections.similar = [{ _id: 'similar', slug: 'similar', name: 'Similar college', cityName: 'A', stateName: 'B', feeRange: { min: 987 } }];
+        render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        expect(screen.getByText(/US\$1,234.5|\$1,234.5/)).toBeInTheDocument();
+        expect(screen.getByText(/US\$0|\$0/)).toBeInTheDocument();
+        expect(screen.getByText(/987 \(currency not recorded\)/)).toBeInTheDocument();
+        expect(screen.getByText('Availability not confirmed')).toBeInTheDocument();
+    });
+
+    it('shows only overview anchors that actually exist, with conditional sections omitted', async () => {
+        const { container } = render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        const nav = screen.getByRole('navigation', { name: 'Jump within college overview' });
+        expect(within(nav).queryByRole('link', { name: 'Rankings' })).not.toBeInTheDocument();
+        expect(within(nav).queryByRole('link', { name: 'FAQs' })).not.toBeInTheDocument();
+        for (const link of within(nav).getAllByRole('link')) {
+            expect(container.querySelector(link.getAttribute('href')!)).toBeInTheDocument();
+        }
+    });
+
+    it('uses exact nested segment matching and disables sticky treatment on short viewports', () => {
+        expect(collegeActiveSegment('/colleges/example/courses/', '/colleges/example')).toBe('courses');
+        expect(collegeActiveSegment('/colleges/examples/courses', '/colleges/example')).toBe('');
+        expect(collegeTabsGeometry(100, 64, 640, 96)).toEqual({ top: 100, anchorMargin: 80 });
+        expect(collegeTabsGeometry(140, 64, 390, 96)).toEqual({ top: null, anchorMargin: 56 });
+        expect(collegeTabsGeometry(0, 64, 640, 96)).toEqual({ top: null, anchorMargin: 12 });
+    });
+
+    it('updates measured rail positioning and anchor margin when a header resizes', () => {
+        const callbacks: ResizeObserverCallback[] = [];
+        let headerHeight = 100;
+        const spy = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function(this: HTMLElement) {
+            const height = this.hasAttribute('data-public-site-header') ? headerHeight : this.id === 'college-sections' ? 64 : 0;
+            return { height, top: 0, bottom: height, left: 0, right: 320, width: 320, x: 0, y: 0, toJSON() {} };
+        });
+        class MockResizeObserver {
+            constructor(callback: ResizeObserverCallback) { callbacks.push(callback); }
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        }
+        vi.stubGlobal('ResizeObserver', MockResizeObserver);
+        const previous = document.documentElement.style.scrollPaddingTop;
+        document.documentElement.style.scrollPaddingTop = '96px';
+        try {
+            const { container } = render(<><header data-public-site-header /><div data-college-profile><CollegeTabs base="/colleges/example" /></div></>);
+            const nav = screen.getByRole('navigation', { name: 'College sections' });
+            expect(nav).toHaveStyle({ top: '100px' });
+            expect(container.querySelector<HTMLElement>('[data-college-profile]')?.style.getPropertyValue('--college-profile-anchor-margin')).toBe('80px');
+            headerHeight = 125;
+            act(() => callbacks.forEach(fn => fn([], {} as ResizeObserver)));
+            expect(nav).toHaveStyle({ top: '125px' });
+            expect(container.querySelector<HTMLElement>('[data-college-profile]')?.style.getPropertyValue('--college-profile-anchor-margin')).toBe('105px');
+        } finally {
+            spy.mockRestore();
+            vi.unstubAllGlobals();
+            document.documentElement.style.scrollPaddingTop = previous;
+        }
     });
 });

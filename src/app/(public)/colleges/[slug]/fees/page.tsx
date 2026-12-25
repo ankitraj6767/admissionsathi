@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { checkCollegeProgrammeRelations, getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
 import { CollegeFeeTable } from '@/components/colleges/college-fee-table';
-import { formatCompactINR } from '@/lib/utils';
+import { CollegeFundingJourney } from '@/components/colleges/college-funding-journey';
+import { recordedGuideAmount } from '@/components/shared/guide-content';
 import { ProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
 import { HostelCostEvidence } from '@/components/colleges/hostel-cost-evidence';
 import { getHostelCostEvidence } from '@/lib/hostel-cost-evidence';
@@ -30,7 +31,8 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     const scheduleCount = programmes.reduce((total, programme) => total + programme.schedules.length, 0);
 
     return (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
+            <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
             {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · amounts retain their exact academic cycle, category, currency and fee basis.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />
                 {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
@@ -45,10 +47,10 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
                     columns={4}
                     className="mb-4"
                     items={[
-                        { label: 'Annual fee (from)', value: college.feeRange?.min != null ? formatCompactINR(college.feeRange.min) : "Not recorded" },
-                        { label: 'Annual fee (up to)', value: college.feeRange?.max != null ? formatCompactINR(college.feeRange.max) : "Not recorded" },
-                        { label: 'Hostel fee (from)', value: hostelMin != null ? formatCompactINR(hostelMin) : 'Not recorded' },
-                        { label: 'Hostel fee (up to)', value: hostelMax != null ? formatCompactINR(hostelMax) : 'Not recorded' },
+                        { label: 'Annual fee (from)', value: recordedGuideAmount(college.feeRange?.min, college.feeRange?.currency) },
+                        { label: 'Annual fee (up to)', value: recordedGuideAmount(college.feeRange?.max, college.feeRange?.currency) },
+                        { label: 'Hostel fee (from)', value: recordedGuideAmount(hostelMin, 'INR') },
+                        { label: 'Hostel fee (up to)', value: recordedGuideAmount(hostelMax, 'INR') },
                     ]}
                 />
 
@@ -69,8 +71,8 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             </SectionCard>
 
             <CtaBanner
-                title="Estimate your monthly EMI for this fee"
-                description="Use the education loan calculator, then compare lenders on rate, tenure and moratorium."
+                title="Model a possible education loan"
+                description="Enter your own funding gap, rate and term in the calculator. This is a local estimate, not a lender quote or approval."
                 ctaLabel="Open loan calculator"
                 ctaUrl="/education-loans/calculator"
                 tone="orange"
