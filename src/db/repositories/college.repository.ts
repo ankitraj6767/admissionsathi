@@ -1,5 +1,5 @@
 import 'server-only';
-import type { FilterQuery, PipelineStage, ProjectionType } from 'mongoose';
+import { Types, type FilterQuery, type PipelineStage, type ProjectionType } from 'mongoose';
 import {
     College,
     CollegeCourse,
@@ -427,15 +427,51 @@ export async function distinctOfferedCourseIds(): Promise<unknown[]> {
     });
 }
 
-/** Fee examples shown on course pages. They have no pagination controls. */
-export async function listCourseCollegeFeeOptions(
-    courseId: string,
-): Promise<CollegeCourseDoc[]> {
-    return findLean<CollegeCourseDoc>(CollegeCourse, { course: courseId, status: 'active', college: { $nin: await demoCollegeIds() } }, {
-        sort: { annualFee: 1 },
-        limit: 10,
-        projection: { collegeName: 1, collegeSlug: 1, durationLabel: 1, studyMode: 1, totalSeats: 1, annualFee: 1, totalFee: 1 },
-    });
+export type CourseCollegeFeeOption = Pick<CollegeCourseDoc,
+    '_id' | 'college' | 'collegeName' | 'collegeSlug' | 'courseName' | 'durationLabel' | 'studyMode' | 'totalSeats' | 'annualFee' | 'totalFee'
+    | 'provenance' | 'admissionOpen' | 'applicationDeadline' | 'status'> & { feeScheduleCount: number };
+
+/** Bounded public programme examples. Join the active relation to its actual
+ * published, non-deleted, non-demo college. Never join by a copied name/slug
+ * alone; stale/mismatched denormalised identity is withheld pending correction. */
+export async function listCourseCollegeFeeOptions(courseId: string): Promise<CourseCollegeFeeOption[]> {
+    if (!/^[a-f0-9]{24}$/i.test(courseId)) return [];
+    type Joined = Omit<CourseCollegeFeeOption, 'feeScheduleCount'> & {
+        institution: Pick<CollegeDoc, 'name' | 'slug' | 'cityName' | 'stateName' | 'dataSourceNote' | 'contact'>;
+        feeEvidence?: CollegeCourseDoc['feeEvidence'];
+    };
+    const rows = await aggregateLean<Joined>(CollegeCourse, [
+        { $match: { course: new Types.ObjectId(courseId), status: 'active' } },
+        { $sort: { annualFee: 1 } },
+        { $lookup: {
+            from: College.collection.name, localField: 'college', foreignField: '_id', as: 'institution',
+            pipeline: [
+                { $match: { ...PUBLISHED, isDeleted: { $ne: true } } },
+                { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, dataSourceNote: 1, 'contact.website': 1 } },
+            ],
+        } },
+        { $unwind: '$institution' },
+        { $match: { $expr: { $and: [
+            { $eq: ['$collegeName', '$institution.name'] },
+            { $eq: ['$collegeSlug', '$institution.slug'] },
+        ] } } },
+        { $limit: 10 },
+        { $project: {
+            college: 1, collegeName: 1, collegeSlug: 1, courseName: 1, durationLabel: 1, studyMode: 1,
+            totalSeats: 1, annualFee: 1, totalFee: 1, admissionOpen: 1, applicationDeadline: 1, status: 1,
+            'provenance.sourceId': 1, 'provenance.programmeSourceUrl': 1, 'provenance.admissionsUrl': 1,
+            'provenance.retrievedOn': 1, feeEvidence: 1, institution: 1,
+        } },
+    ]);
+    // Resolve exactly the same persisted/source snapshot schedules as the
+    // college fee page; don't put identity notes or raw schedules in this cache.
+    if (rows.length === 0) return [];
+    const { resolveProgrammeFeeSchedules } = await import('@/lib/programme-fee-fallback');
+    return rows.filter((row) => row.status === 'active' && row.collegeName === row.institution?.name && row.collegeSlug === row.institution?.slug)
+        .map(({ institution, feeEvidence, ...relation }) => ({
+        ...relation,
+        feeScheduleCount: resolveProgrammeFeeSchedules(institution, { ...relation, ...(feeEvidence === undefined ? {} : { feeEvidence }) }).schedules.length,
+    }));
 }
 
 /* --------------------------------- rankings ------------------------------ */

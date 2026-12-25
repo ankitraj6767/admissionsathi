@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DataNotice, SectionCard } from '@/components/shared/content-blocks';
+import { CourseCollegeOption } from '@/components/courses/course-college-option';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 
@@ -35,23 +36,13 @@ export default async function CourseFeesPage({ params }: { params: Promise<{ slu
                             <DataNotice className="mt-3" note={course.averageFee?.note} />
                         </SectionCard>
 
-                        <SectionCard title="Recorded fees by college" icon="Building2" description="Catalogue amounts are separate from official programme fee schedules. Select an institution to see its own source-linked notices when available.">
+                        <SectionCard title="Recorded fees by college" icon="Building2" description="Up to ten published institution-programme examples. Scalar catalogue amounts are separate from official programme fee schedules; confirm the applicable cycle and category.">
                             {colleges.length === 0 ? (
                                 <GuideContent missing="No college-level fee records are published for this course. This is not evidence that fees are zero or that the course is unavailable." />
                             ) : (
-                                <ul className="grid gap-3 sm:grid-cols-2">
-                                    {colleges.map((row) => (
-                                        <li key={String(row._id)} className="min-w-0 rounded-2xl border border-line p-4">
-                                            <Link href={`/colleges/${row.collegeSlug}`} className="break-words text-sm font-extrabold text-navy-900 hover:underline">{row.collegeName}</Link>
-                                            <GuideFacts className="mt-3" items={[
-                                                { label: 'Recorded annual fee', value: recordedGuideAmount(row.annualFee, 'INR') },
-                                                { label: 'Recorded total fee', value: recordedGuideAmount(row.totalFee, 'INR') },
-                                                { label: 'Seats recorded', value: row.totalSeats ?? 'Not recorded' },
-                                            ]} />
-                                            <Link href={`/colleges/${row.collegeSlug}/fees`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">View college fee sources →</Link>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <div className="grid min-w-0 gap-3 md:grid-cols-2">
+                                    {colleges.map((row) => <CourseCollegeOption key={String(row._id)} row={row} showTotalFee />)}
+                                </div>
                             )}
                             <Link
                                 href={`/colleges/course/${course.slug}`}

@@ -374,6 +374,8 @@ export const RESERVED_PAGE_SLUGS = [
     'law-admission-policies',
     'medical-admission-routes',
     'teacher-pharmacy-admission-routes',
+    'design-agriculture-admission-routes',
+    'telangana-eapcet-cutoffs',
     'newsletter',
     'reset-password',
     'api',

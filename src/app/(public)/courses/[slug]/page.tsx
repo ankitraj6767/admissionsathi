@@ -13,6 +13,7 @@ import { CourseCard, toCourseCard } from '@/components/courses/course-card';
 import { getCourseDetail } from '@/services/course.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
+import { CourseCollegeOption } from '@/components/courses/course-college-option';
 import { CourseTabs } from '@/components/courses/course-tabs';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildCourseJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
@@ -124,7 +125,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             <GuideContent html={course.overview} missing="A detailed overview is not published in our catalogue. Check the exact curriculum and award with individual institutions." />
                         </SectionCard>
 
-                        <SectionCard title="Eligibility" icon="ShieldCheck">
+                        <SectionCard title="Eligibility" icon="ShieldCheck" description="General catalogue guidance, not an eligibility decision. Check the specific programme and admission cycle.">
                             <GuideContent html={course.eligibility} missing="Eligibility requirements are not recorded. Verify your qualification, subjects and category against each institution’s official admission notice." />
                             <Link href={`/courses/${course.slug}/admission`} className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-navy-700 underline underline-offset-2">Review admission requirements →</Link>
                         </SectionCard>
@@ -191,33 +192,18 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
                         {colleges.length > 0 ? (
                             <SectionCard
-                                title={`Colleges offering ${course.shortName ?? course.name}`}
+                                title={`Institution programmes linked to ${course.shortName ?? course.name}`}
                                 icon="Building2"
+                                description="Up to six recorded programme examples from published institutions, not a complete or current admission list."
                                 actions={
                                     <Link href={`/colleges/course/${course.slug}`} className="link-more">
                                         Browse directory →
                                     </Link>
                                 }
                             >
-                                <ul className="divide-y divide-line">
-                                    {colleges.slice(0, 6).map((row) => (
-                                        <li key={String(row._id)} className="flex flex-wrap items-start justify-between gap-3 py-3">
-                                            <div className="min-w-0">
-                                                <Link
-                                                    href={`/colleges/${row.collegeSlug}`}
-                                                    className="block break-words text-sm font-bold text-ink hover:text-navy-700"
-                                                >
-                                                    {row.collegeName}
-                                                </Link>
-                                                <p className="text-[11px] text-ink-soft">
-                                                    {row.durationLabel || 'Duration not recorded'} · {row.studyMode || 'Mode not recorded'}
-                                                    {row.totalSeats != null ? ` · ${row.totalSeats} seats recorded` : ' · Seats not recorded'}
-                                                </p>
-                                            </div>
-                                            <Link href={`/colleges/${row.collegeSlug}/fees`} className="min-w-0 rounded-xl bg-navy-50 px-3 py-2 text-xs font-semibold text-navy-700 hover:underline"><span className="block">Recorded annual fee</span><span className="block font-bold">{recordedGuideAmount(row.annualFee, 'INR')}</span><span className="block mt-1">College fee sources →</span></Link>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <div className="grid min-w-0 gap-3 xl:grid-cols-2">
+                                    {colleges.slice(0, 6).map((row) => <CourseCollegeOption key={String(row._id)} row={row} />)}
+                                </div>
                             </SectionCard>
                         ) : (
                             <SectionCard title="College options" icon="Building2">
@@ -245,7 +231,9 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             <div className="grid gap-2">
                                 <Link href={`/courses/${course.slug}/admission`} className="flex min-h-11 items-center justify-between rounded-xl bg-navy px-3 py-2 text-sm font-bold text-white hover:bg-navy-800">Check eligibility →</Link>
                                 <Link href="/college-match" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Find matching colleges →</Link>
-                                <Link href="/scholarships" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore scholarships →</Link>
+                                <Link href="/scholarship-finder" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore scholarship sources →</Link>
+                                <Link href="/institution-admission-notices" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Check official institution notices →</Link>
+                                <Link href="/compare-colleges" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Compare shortlisted colleges →</Link>
                                 <Link href={`/book-counselling?course=${course.slug}`} className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Get free guidance →</Link>
                             </div>
                         </SectionCard>

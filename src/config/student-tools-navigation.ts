@@ -20,6 +20,8 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/law-admission-policies', headerGroup: 'Official admission policies', label: 'Law admission policies', icon: 'BookOpenCheck', description: 'Official CLAT and AILET institution routes', headerParent: '/courses', footerParent: '/counselling' },
     { url: '/medical-admission-routes', headerGroup: 'Official admission policies', label: 'Medical & dental admission routes', icon: 'BookOpenCheck', description: 'Official NEET, INI-CET and state counselling routes', headerParent: '/courses', footerParent: '/counselling' },
     { url: '/teacher-pharmacy-admission-routes', headerGroup: 'Official admission policies', label: 'Teacher education & pharmacy routes', icon: 'BookOpenCheck', description: 'Official ITEP, B.Ed., B.Pharm. and Pharm.D. pathways', headerParent: '/courses', footerParent: '/counselling' },
+    { url: '/design-agriculture-admission-routes', headerGroup: 'Official admission policies', label: 'Design, agriculture & architecture routes', icon: 'BookOpenCheck', description: 'Official UCEED, NATA, ICAR and related programmes', headerParent: '/courses', footerParent: '/counselling' },
+    { url: '/telangana-eapcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Telangana EAPCET historical ranks', icon: 'BarChart3', description: 'Official 2025 phase and category last ranks', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 // The database must recognise inactive/archived rows for every bootstrap

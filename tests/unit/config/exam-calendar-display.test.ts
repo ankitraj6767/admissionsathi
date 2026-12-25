@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { examDateRange, examDateSource, selectExamCalendar, type PublicExamDate } from '@/lib/exam-calendar-display';
+import { examCalendarPhase, examDateRange, examDateSource, selectExamCalendar, type PublicExamDate } from '@/lib/exam-calendar-display';
 import { selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
 import { jeeMain2027Schedule } from '@/config/exam-calendar-2027';
 const row:PublicExamDate={examYear:2027,examShortName:'JEE Main',event:'Session 2 application window',sessionLabel:'Session 2',
@@ -21,6 +21,15 @@ describe('source-linked public calendar',()=>{
     it('includes source-backed previously withheld JEE Main homepage date',()=>{
         expect(selectHomeUpcomingDates([row],{limit:8,keyDatesOnly:true})).toEqual([row]);
         expect(selectHomeUpcomingDates([{...row,description:'Legacy row'}],{limit:8,keyDatesOnly:true})).toEqual([]);
+    });
+    it('uses inclusive Indian calendar days, not guessed opening or closing times', () => {
+        const now = new Date('2027-01-04T19:00:00Z'); // 5 Jan, 00:30 IST
+        expect(examCalendarPhase(row.startDate, row.endDate, now)).toBe('today');
+        expect(examCalendarPhase('2027-01-04', undefined, now)).toBe('past');
+        expect(examCalendarPhase('2027-01-06', undefined, now)).toBe('future');
+        expect(examCalendarPhase('2027-01-06', '2027-01-02', now)).toBe('unknown');
+        expect(examCalendarPhase(undefined, undefined, now)).toBe('unknown');
+        expect(examDateSource({...row, description: row.description!.replace('2026-12-26','2026-02-30')})).toBeNull();
     });
     it('retains both source-backed fallback JEE sessions',()=>{
         const s=jeeMain2027Schedule('jee-main',2027)!;

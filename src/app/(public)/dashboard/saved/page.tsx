@@ -16,7 +16,7 @@ export default async function SavedItemsPage() {
 
     return (
         <div className="min-w-0 space-y-4">
-            <DashboardIntro title="Your saved items" description={`${shown} recent ${shown === 1 ? 'item' : 'items'} shown, up to 100 from this account. Use your shortlist to research, compare and make a plan.`} actions={[{ label: 'Browse colleges', href: '/colleges' }, { label: 'Find matches', href: '/college-match' }, { label: 'Open admission planner', href: '/admission-planner' }]} />
+            <DashboardIntro title="Your saved items" description={`${shown} recent ${shown === 1 ? 'item' : 'items'} shown, up to 100 from this account. Use your shortlist to research, compare and make a plan.`} actions={[{ label: 'Application readiness', href: '/dashboard/application-readiness' }, { label: 'Browse colleges', href: '/colleges' }, { label: 'Find matches', href: '/college-match' }, { label: 'Open admission planner', href: '/admission-planner' }]} />
             {groups.length === 0 ? (
                 <DashboardEmpty icon="Bookmark" title="You have not saved anything yet" description="Use Save on a college profile to build a shortlist linked to your account. Your personal planner and choice worksheet are separate, browser-based tools." actions={[{ label: 'Explore colleges', href: '/colleges' }, { label: 'Compare priorities', href: '/college-decision' }]} />
             ) : groups.map(([type, items]) => {

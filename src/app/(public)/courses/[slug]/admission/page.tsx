@@ -34,7 +34,7 @@ export default async function CourseAdmissionPage({
 
                 return (
                     <>
-                        <SectionCard title="Eligibility" icon="ShieldCheck">
+                        <SectionCard title="Eligibility" icon="ShieldCheck" description="General course guidance only. Exact entry qualifications and selection criteria depend on the institution and admission cycle.">
                             <GuideContent html={course.eligibility} missing="Eligibility requirements are not recorded. Confirm qualifications, required subjects and category criteria directly with each institution." />
                         </SectionCard>
 
@@ -62,6 +62,15 @@ export default async function CourseAdmissionPage({
                                 </ul>
                             </SectionCard>
                         ) : null}
+
+                        <SectionCard title="Find the current official requirements" icon="Landmark" description="Check actual institution notices and designated counselling authorities; a course overview is not an application portal.">
+                            <div className="grid gap-2 sm:grid-cols-2">
+                                <Link href="/institution-admission-notices" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-bold text-navy-700">Institution admission notices →</Link>
+                                <Link href="/counselling-authorities" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-bold text-navy-700">Official counselling authorities →</Link>
+                                <Link href={`/colleges/course/${course.slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-bold text-navy-700">Browse linked colleges →</Link>
+                                <Link href="/admission-calendar" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-bold text-navy-700">Source-linked admission calendar →</Link>
+                            </div>
+                        </SectionCard>
 
                         <SectionCard title="General document checklist" icon="FileCheck" description="These are common examples, not institution-specific requirements. Check the official notice before applying.">
                             <ul className="list-disc space-y-1.5 pl-5 text-[12.5px] text-ink-soft">

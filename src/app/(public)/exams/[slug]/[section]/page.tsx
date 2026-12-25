@@ -26,6 +26,7 @@ import {
 } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { getExamDetail } from '@/services/exam.service';
+import { ExamResearchLinks } from '@/components/exams/exam-research-links';
 import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
 import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
 import { GuideContent, GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
@@ -103,6 +104,7 @@ export default async function ExamSectionPage({
     const jeeScheduleSection = isOfficialScheduleSection ? verifiedSchedule : null;
     const iniScheduleSection = isOfficialScheduleSection || section === 'counselling' ? iniSchedule : null;
     const meta = SECTION_META[section]!;
+    const hasSpecialSchedule = Boolean(nimcetDemoSection || catSchedule || iniSchedule || pendingSchedule || engineeringSchedule || verifiedSchedule || lawSchedule || gateSchedule || xatSchedule);
     const portalHref = safeWebUrl(isNimcet2027Demo(exam) ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite));
 
     const htmlBySection: Record<string, string | undefined> = {
@@ -163,11 +165,11 @@ export default async function ExamSectionPage({
                         Confirm the cycle, category, exact fee and deadline using the conducting body’s official notice; unrecorded dates are not evidence that an application is closed.
                     </p>
                 ) : null}
-                {catScheduleSection ? <Cat2027Schedule /> : null}
+                {catScheduleSection && !hasSourcedDates ? <Cat2027Schedule /> : null}
                 {iniScheduleSection ? <IniCetJanuary2027Schedule schedule={iniScheduleSection} showExam={section !== 'dates' || !hasSourcedDates} /> : null}
                 {pendingScheduleSection && !hasSourcedDates ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}
                 {pendingScheduleSection?.slug === 'mat' ? <MatDecember2026Schedule /> : null}
-                {nimcetDemoSection ? <Nimcet2027Pending /> : null}
+                {nimcetDemoSection && !hasSourcedDates ? <Nimcet2027Pending /> : null}
                 {jeeScheduleSection && section !== 'result' && !hasSourcedDates ? <JeeMain2027Schedule schedule={jeeScheduleSection} /> : null}
                 {section === 'application' && verifiedSchedule ? <JeeMain2027Fee schedule={verifiedSchedule} /> : null}
                 {section === 'result' && verifiedSchedule ? (
@@ -182,7 +184,12 @@ export default async function ExamSectionPage({
                 {section === 'dates' && gateSchedule ? <Gate2027Schedule showDates={!hasSourcedDates} /> : null}
                 {section === 'dates' && xatSchedule && !hasSourcedDates ? <Xat2027Schedule /> : null}
                 {(section === 'dates' || section === 'application') && engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
-                {(hasSourcedDates && sectionDates.length > 0 && !lawAdmitCard) ? <SourceExamSchedule dates={sectionDates} /> : null}
+                {(sectionDates.length > 0 && !lawAdmitCard && (hasSourcedDates || (section !== 'dates' && !hasSpecialSchedule))) ? <SourceExamSchedule dates={sectionDates} /> : null}
+                {section !== 'dates' && isOfficialScheduleSection && sectionDates.length === 0 && !hasSpecialSchedule ? (
+                    <SectionCard title="No dates recorded for this step" icon="CalendarDays">
+                        <GuideContent missing="No matching dates are recorded for this step in the cycle. This does not mean the application, admit card or result is unavailable; check the issuer." />
+                    </SectionCard>
+                ) : null}
                 {section === 'dates' && !nimcetDemoSection && !catSchedule && !iniSchedule && !pendingSchedule && !engineeringSchedule && !verifiedSchedule && !lawSchedule && !gateSchedule && !xatSchedule && !hasSourcedDates ? (
                     calendar.length ? <SourceExamSchedule dates={calendar} /> : <SectionCard title="Schedule not published yet in this catalogue" icon="CalendarDays"><GuideContent missing="No examination dates are recorded for this cycle. Check the issuer’s official portal for current notifications." /></SectionCard>
                 ) : null}
@@ -274,6 +281,8 @@ export default async function ExamSectionPage({
                         <GuideContent html={htmlBySection[section]} missing="This information is not recorded for the cycle. Check the conducting body’s current official bulletin for requirements and instructions." />
                     </SectionCard>
                 ) : null}
+
+                {['application', 'cutoff', 'counselling', 'result'].includes(section) && <ExamResearchLinks slug={exam.slug} portal={portalHref} section={section} />}
 
                 <CtaBanner
                     title={`Have questions about ${exam.shortName}?`}

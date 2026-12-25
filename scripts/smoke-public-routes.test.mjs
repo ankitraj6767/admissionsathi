@@ -14,10 +14,10 @@ test('protected redirect must remain on same origin and expected login page', ()
 test('checks public HTML markers and never reads response data for protected routes', async () => {
     let secretBodyRead=false;
     const requests=[];
-    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification MCC Maharashtra WBJEE Institution MBA Law Medical and dental Teacher education';
+    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification MCC Maharashtra WBJEE Institution MBA Law Medical and dental Teacher education Design Telangana';
     const results=await smokePublicRoutes('https://example.invalid',async (url,options)=>{
         requests.push({path:url.pathname,options});
-        if(['/dashboard','/admin'].includes(url.pathname))return {
+        if(['/dashboard','/dashboard/application-readiness','/admin','/admin/catalogue-quality/freshness'].includes(url.pathname))return {
             status:307,headers:new Headers({location:'/login'}),
             body:{cancel:async()=>{}},text:async()=>{secretBodyRead=true;return 'not expected';}
         };

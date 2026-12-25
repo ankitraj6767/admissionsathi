@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import manifest from '../../data/verified/institution-scholarship-sources-1.json';
 import { matchReviewedProgrammeInstitution } from './programme-reference-fallback';
+import { getInstitutionScholarshipSourcesCohort2, institutionScholarshipSourcesCohort2ReviewedOn } from './institution-scholarship-sources-cohort2';
 
 const approvedDomains: Record<string,string> = {
     'IR-E-U-0456':'iitm.ac.in', 'IR-E-I-1074':'iitd.ac.in', 'IR-E-U-0306':'iitb.ac.in',
@@ -37,14 +38,13 @@ const datasetSchema = z.object({
 export type InstitutionScholarshipSource = z.infer<typeof rowSchema>;
 export function validateInstitutionScholarshipSources(input:unknown) { return datasetSchema.parse(input); }
 const reviewed=datasetSchema.safeParse(manifest);
-export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.data.retrievedOn:undefined;
+export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.data.retrievedOn:institutionScholarshipSourcesCohort2ReviewedOn;
 
 /** The institution identity check includes exact published NIRF marker, name,
  * city/state and reviewed website (including only explicitly reviewed aliases).
  * Reference links are independent from, and never replace, admin scholarship data. */
 export function getInstitutionScholarshipSources(college:Parameters<typeof matchReviewedProgrammeInstitution>[0]): InstitutionScholarshipSource[] {
-    if(!reviewed.success) return [];
-    const identity=matchReviewedProgrammeInstitution(college);
-    if(!identity) return [];
-    return reviewed.data.rows.filter(row=>row.sourceId===identity.sourceId&&row.institutionName===identity.institutionName);
+    const identity=reviewed.success?matchReviewedProgrammeInstitution(college):null;
+    const first=reviewed.success&&identity?reviewed.data.rows.filter(row=>row.sourceId===identity.sourceId&&row.institutionName===identity.institutionName):[];
+    return [...first,...getInstitutionScholarshipSourcesCohort2(college)];
 }

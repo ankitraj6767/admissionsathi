@@ -178,6 +178,9 @@ export default async function CatalogueQualityPage({ searchParams }: { searchPar
             <Link href="/admin/catalogue-quality/imports" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="BookOpenCheck" /> Verified-source import review <Icon name="ChevronRight" />
             </Link>
+            <Link href="/admin/catalogue-quality/freshness" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
+                <Icon name="CalendarDays" /> Source freshness review <Icon name="ChevronRight" />
+            </Link>
             <SectionCard title="Evidence-first editorial workflow" icon="BookOpenCheck">
                 <div className="grid gap-3 md:grid-cols-3">
                     {[

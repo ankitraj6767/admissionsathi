@@ -30,13 +30,13 @@ export function Gate2027Schedule({ showDates = true }: { showDates?: boolean } =
     return (
         <SectionCard title={showDates ? "Official schedule" : "GATE official notices"} icon="CalendarDays">
             <dl className="divide-y divide-line text-sm">
-                <div className="grid gap-1 py-2 sm:grid-cols-2">
+                {showDates ? <div className="grid gap-1 py-2 sm:grid-cols-2">
                     <dt className="font-semibold text-ink">Free correction of defects flagged during scrutiny</dt>
                     <dd className="text-ink-soft">
                         <time dateTime="2026-11-30">30 Nov 2026</time>
                         <p className="mt-1">Only for existing applicants notified of a defect. Sign in to GOAPS through the official GATE portal. IIT Madras has not published a cutoff time.</p>
                     </dd>
-                </div>
+                </div> : null}
                 <div className="grid gap-1 py-2 sm:grid-cols-2">
                     <dt className="font-semibold text-ink">New applications</dt>
                     <dd className="text-ink-soft">Registration closed</dd>

@@ -165,7 +165,7 @@ export const getCourseSection = cache(cached(
             colleges: section === 'fees' ? await listCourseCollegeFeeOptions(id) : [],
         });
     },
-    ['course-section'],
+    ['course-section-programme-sources-v2'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));
 
@@ -186,7 +186,7 @@ const loadCourseDetail = cached(
 
         return toPlain({ course, specializations, colleges, related, articles });
     },
-    ['course-detail'],
+    ['course-detail-programme-sources-v2'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.articles, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 );
 

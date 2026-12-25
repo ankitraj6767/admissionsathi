@@ -25,8 +25,10 @@ const publicChecks = [
     ['/law-admission-policies', 'Law'],
     ['/medical-admission-routes', 'Medical and dental'],
     ['/teacher-pharmacy-admission-routes', 'Teacher education'],
+    ['/design-agriculture-admission-routes', 'Design'],
+    ['/telangana-eapcet-cutoffs', 'Telangana'],
 ];
-const protectedChecks = ['/dashboard', '/admin'];
+const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness'];
 
 export function parsePublicOrigin(value) {
     const u = new URL(value);

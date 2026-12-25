@@ -28,6 +28,7 @@ import {
     FaqAccordion,
     SectionCard,
 } from '@/components/shared/content-blocks';
+import { ExamResearchLinks } from '@/components/exams/exam-research-links';
 import { SourceExamSchedule } from '@/components/exams/source-exam-schedule';
 import { examDateSource, selectExamCalendar } from '@/lib/exam-calendar-display';
 import { getExamDetail } from '@/services/exam.service';
@@ -153,7 +154,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </div>
                         </div>
 
-                        {catSchedule ? <Cat2027Schedule /> : null}
+                        {catSchedule && !hasSourcedDates ? <Cat2027Schedule /> : null}
                         {verifiedSchedule ? (
                             <>
                                 {!hasSourcedDates ? <JeeMain2027Schedule schedule={verifiedSchedule} /> : null}
@@ -163,13 +164,15 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         {iniSchedule ? <IniCetJanuary2027Schedule schedule={iniSchedule} showExam={!hasSourcedDates} /> : null}
                         {pendingSchedule && !hasSourcedDates ? <Unverified2027Schedule cycle={pendingSchedule} /> : null}
                         {pendingSchedule?.slug === 'mat' ? <MatDecember2026Schedule /> : null}
-                        {nimcetDemo ? <Nimcet2027Pending /> : null}
+                        {nimcetDemo && !hasSourcedDates ? <Nimcet2027Pending /> : null}
                         {lawSchedule ? <Law2027Schedule schedule={lawSchedule} showDates={!hasSourcedDates} /> : null}
                         {gateSchedule ? <Gate2027Schedule showDates={!hasSourcedDates} /> : null}
                         {xatSchedule && !hasSourcedDates ? <Xat2027Schedule /> : null}
                         {engineeringSchedule && !hasSourcedDates ? <Engineering2027Schedule schedule={engineeringSchedule} /> : null}
 
                         {keyDates.length > 0 ? <SourceExamSchedule dates={keyDates} title="Exam calendar" /> : null}
+
+                        <ExamResearchLinks slug={exam.slug} portal={portalHref} />
 
                         <SectionCard title="Overview" icon="FileText">
                             <GuideFacts
@@ -215,7 +218,8 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
 
                         {shownColleges.length > 0 ? (
                             <SectionCard
-                                title={managementExam ? 'Related directory listings' : nimcetDemo || lawColleges ? 'Directory links (not a verified 2027 list)' : `Colleges accepting ${exam.shortName}`}
+                                title={managementExam ? 'Related directory listings' : nimcetDemo || lawColleges ? 'Directory links (not a verified 2027 list)' : `Catalogue colleges linked to ${exam.shortName}`}
+                                description="Check the institution’s current acceptance, programme and admission rules. This is not a verified admission or participation list."
                                 icon="Building2"
                                 actions={!nimcetDemo ? (
                                     <Link href={`/colleges?exam=${exam.slug}`} className="link-more">
@@ -266,7 +270,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </div>
                         </SectionCard>
                         {predictors.length > 0 ? (
-                            <SectionCard title="Predictors" icon="Target">
+                            <SectionCard title="Predictor tools" icon="Target" description="Estimates and exploration tools, separate from historical source records. They do not determine admission eligibility or guarantee a seat.">
                                 <ul className="space-y-1.5">
                                     {predictors.map((predictor) => (
                                         <li key={String(predictor._id)}>

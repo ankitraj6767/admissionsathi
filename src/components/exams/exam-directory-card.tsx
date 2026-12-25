@@ -1,0 +1,79 @@
+import { IntentLink as Link } from '@/components/ui/intent-link';
+import { Badge, IconTile } from '@/components/ui/primitives';
+import { SafeLink } from '@/components/shared/safe-link';
+import { isNimcet2027DemoCard, nimcetOfficialPortal } from '@/config/nimcet-2027-demo';
+import { managementCollegeExam } from '@/config/management-exam-colleges';
+import { cat2027, isCat2027 } from '@/config/cat-2027';
+import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule, unverifiedDateStatus } from '@/config/exam-calendar-2027';
+import { Engineering2027ExamDate } from '@/components/exams/engineering-2027-schedule';
+import { engineering2027Schedule } from '@/config/engineering-2027';
+import { isXat2027, xat2027 } from '@/components/exams/xat-2027-schedule';
+import { Gate2027ExamDates, gate2027Portal, isGate2027 } from '@/components/exams/gate-2027-schedule';
+import { law2027Schedule } from '@/components/exams/law-2027-schedule';
+import { examCalendarPhase, formatExamDate } from '@/lib/exam-calendar-display';
+import type { ExamDoc } from '@/db/models/exam.model';
+
+function recordedDate(date?: Date | string | null) {
+    const label = formatExamDate(date ?? undefined);
+    return label === 'Not announced' ? 'Not recorded' : label;
+}
+
+export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; asOf?: Date }) {
+    const law = law2027Schedule(exam.slug, exam.examYear);
+    const cat = isCat2027(exam.slug, exam.examYear);
+    const jee = jeeMain2027Schedule(exam.slug, exam.examYear);
+    const pending = pending2027Schedule(exam.slug, exam.examYear);
+    const nimcet = isNimcet2027DemoCard(exam);
+    const ini = iniCetJanuary2027Schedule(exam.slug, exam.examYear);
+    const gate = isGate2027(exam.slug, exam.examYear);
+    const xat = isXat2027(exam.slug, exam.examYear);
+    const engineering = engineering2027Schedule(exam.slug, exam.examYear);
+    const hasSnapshot = Boolean(law || jee || ini || gate || xat || engineering);
+    const unverified = Boolean(nimcet || pending || cat);
+    const pendingPortal = nimcet ? nimcetOfficialPortal : cat ? cat2027.portal : pending?.updates;
+    const portal = pendingPortal ?? jee?.portal ?? ini?.keyDates ?? (gate ? gate2027Portal : null) ?? (xat ? xat2027.portal : null) ?? law?.portal ?? engineering?.portal;
+    const registrationPhase = examCalendarPhase(jee?.session2.regularCloses.iso ?? law?.registrationCloses.iso ?? (xat ? xat2027.closes.iso : hasSnapshot || unverified ? undefined : exam.registrationEnd), undefined, asOf);
+    const examinationPhase = examCalendarPhase(ini?.exam.iso ?? law?.exam.iso ?? (xat ? xat2027.exam.iso : engineering?.exam?.iso ?? (hasSnapshot || unverified ? undefined : exam.examDateFrom)),
+        hasSnapshot || unverified ? undefined : exam.examDateTo, asOf);
+    const examFrom = recordedDate(exam.examDateFrom);
+    const examTo = recordedDate(exam.examDateTo);
+    const count = !nimcet && !managementCollegeExam(exam.slug) && !law && typeof exam.acceptedByCollegeCount === 'number' && Number.isInteger(exam.acceptedByCollegeCount) && exam.acceptedByCollegeCount >= 0 ? exam.acceptedByCollegeCount : null;
+    const phase = (value: ReturnType<typeof examCalendarPhase>) => value === 'past' ? <p className="mt-1 text-xs font-medium text-ink-soft">Listed date passed</p> : value === 'today' ? <p className="mt-1 text-xs font-medium text-ink-soft">Listed date includes today (IST)</p> : value === 'future' ? <p className="mt-1 text-xs font-medium text-navy-700">Later listed date</p> : null;
+    return (
+        <article className="flex h-full min-w-0 flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200">
+            <div className="flex min-w-0 items-start gap-3">
+                <IconTile icon="FileText" tone="navy" />
+                <div className="min-w-0 flex-1">
+                    <h2 className="break-words text-base font-extrabold text-navy-900"><Link href={`/exams/${exam.slug}`} className="hover:underline">{exam.shortName} {exam.examYear}</Link></h2>
+                    <p className="mt-0.5 break-words text-xs text-ink-soft">{exam.name}</p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                        <Badge tone={unverified ? 'amber' : hasSnapshot ? 'navy' : 'neutral'}>{unverified ? 'Awaiting verified dates at review' : hasSnapshot ? 'Reviewed issuer reference' : 'Catalogue dates · verify'}</Badge>
+                        {exam.predictorEnabled ? <Badge tone="neutral">Predictor tool</Badge> : null}
+                    </div>
+                </div>
+            </div>
+            <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-muted/40 p-3 text-xs">
+                <div className="min-w-0">
+                    <dt className="text-ink-soft">{jee ? 'Session 2 regular registration deadline' : ini ? 'Official schedule' : engineering ? 'Registration notice' : gate ? 'Registration (issuer report)' : hasSnapshot ? 'Listed registration deadline' : unverified ? 'Registration ends' : 'Recorded registration end'}</dt>
+                    <dd className="mt-1 break-words font-bold text-ink">{jee ? <time dateTime={jee.session2.regularCloses.iso}>{jee.session2.regularCloses.label}</time> : ini ? <SafeLink href={ini.keyDates} className="underline">See AIIMS Key Dates</SafeLink> : (nimcet || pending) ? unverifiedDateStatus : cat ? cat2027.status : gate ? 'Registration closed' : law ? <time dateTime={law.registrationCloses.iso}>{law.registrationCloses.label}</time> : xat ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineering ? engineering.registration : recordedDate(exam.registrationEnd)}</dd>
+                    {phase(registrationPhase)}
+                </div>
+                <div className="min-w-0">
+                    <dt className="text-ink-soft">{jee ? 'Session 1 and 2 exam dates' : ini ? 'January 2027 session exam' : gate ? 'Exam dates (tentative)' : hasSnapshot ? 'Listed examination date' : unverified ? 'Exam date' : 'Recorded examination date'}</dt>
+                    <dd className="mt-1 break-words font-bold text-ink">{jee ? <>{jee.examDates}; {jee.session2.examDates}</> : ini ? <time dateTime={ini.exam.iso}>{ini.exam.label}</time> : (nimcet || pending) ? unverifiedDateStatus : cat ? cat2027.status : gate ? <Gate2027ExamDates /> : law ? <time dateTime={law.exam.iso}>{law.exam.label}</time> : xat ? <time dateTime={xat2027.exam.iso}>{xat2027.exam.label}</time> : engineering ? <Engineering2027ExamDate schedule={engineering} /> : examFrom !== 'Not recorded' && examTo !== 'Not recorded' && examFrom !== examTo ? `${examFrom} to ${examTo}` : examFrom}</dd>
+                    {phase(examinationPhase)}
+                </div>
+                {ini ? <div className="min-w-0"><dt className="text-ink-soft">January 2027 session result (source report)</dt><dd className="mt-1 font-semibold text-ink"><SafeLink href={ini.results} className="underline">{ini.resultsStatus}</SafeLink></dd></div> : null}
+                {jee ? <div className="min-w-0"><dt className="text-ink-soft">Session 2 correction deadline (registered candidates)</dt><dd className="mt-1 break-words font-semibold text-ink"><time dateTime={jee.session2.correctionCloses.iso}>{jee.session2.correctionCloses.label}</time></dd>{phase(examCalendarPhase(jee.session2.correctionCloses.iso, undefined, asOf))}</div> : null}
+                <div className="min-w-0"><dt className="text-ink-soft">Recorded mode</dt><dd className="mt-1 break-words font-semibold text-ink">{exam.mode?.join(', ') || 'Not recorded'}</dd></div>
+                <div className="min-w-0"><dt className="text-ink-soft">Catalogue college count</dt><dd className="mt-1 font-semibold text-ink">{count ?? (nimcet || managementCollegeExam(exam.slug) || law ? 'Not verified' : 'Not recorded')}</dd></div>
+            </dl>
+            <p className="mt-2 text-xs leading-relaxed text-ink-soft">Date context as of {formatExamDate(asOf)} IST; confirm current applications, results and participation with the issuer.</p>
+            <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3">
+                <Link href={`/exams/${exam.slug}/dates`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-3 text-xs font-bold text-white">Important dates</Link>
+                <Link href={`/exams/${exam.slug}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700">Exam details</Link>
+                <SafeLink href={portal} className="min-h-11 rounded-xl border border-line px-3 text-xs font-bold text-navy-700">Issuer website</SafeLink>
+            </div>
+        </article>
+    );
+}

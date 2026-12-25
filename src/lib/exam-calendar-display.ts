@@ -18,6 +18,8 @@ const issuerHosts:Record<string,string[]>={
 export function examDateSource(row:PublicExamDate):{url:string;reviewed:string}|null{
     const match=row.description?.match(/^Issuer: (https:\/\/[^;\s]+); reviewed (\d{4}-\d{2}-\d{2})\./);
     if(!match)return null;
+    const reviewDate = new Date(match[2] + 'T00:00:00Z');
+    if (!Number.isFinite(reviewDate.getTime()) || reviewDate.toISOString().slice(0, 10) !== match[2]) return null;
     try{
         const url=new URL(match[1]!);
         if(url.protocol!=='https:'||url.username||url.password||url.port||!issuerHosts[row.examShortName]?.includes(url.hostname))return null;
@@ -52,4 +54,21 @@ export function selectExamCalendar<T extends PublicExamDate>(rows:readonly T[],y
         const key=r.event.toLowerCase().trim()+'|'+(r.sessionLabel??'')+'|'+asDate(r.startDate)!.toISOString()+'|'+(asDate(r.endDate)?.toISOString()??'');
         if(seen.has(key))return false;seen.add(key);return true;
     });
+}
+
+const istDayFormatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+export type ExamCalendarPhase = 'today' | 'future' | 'past' | 'unknown';
+
+/** Date-window context only. Date-only notices must not acquire a fabricated
+ * opening/cutoff time; even a timed event is not proof of live availability.
+ * Compare calendar days in IST, including both ends of a published range. */
+export function examCalendarPhase(startValue: Date | string | undefined, endValue: Date | string | undefined, now: Date): ExamCalendarPhase {
+    const start = asDate(startValue);
+    const end = endValue === undefined || endValue === null ? start : asDate(endValue);
+    if (!start || !end || !Number.isFinite(now.getTime())) return 'unknown';
+    const first = istDayFormatter.format(start), last = istDayFormatter.format(end), today = istDayFormatter.format(now);
+    if (last < first) return 'unknown';
+    if (last < today) return 'past';
+    if (first > today) return 'future';
+    return 'today';
 }

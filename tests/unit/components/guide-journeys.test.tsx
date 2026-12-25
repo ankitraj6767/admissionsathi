@@ -97,6 +97,22 @@ describe('source-first guide journeys', () => {
         expect(screen.getByText(/0 seats recorded/)).toBeInTheDocument();
     });
 
+    it('uses exact institution relation title, source and fee anchor without treating unknown fees as zero', async () => {
+        controls.collegeRows = [{
+            _id: 'programme-actual', collegeSlug: 'example-college', collegeName: 'Example college', courseName: 'Specific advanced programme',
+            feeScheduleCount: 1, admissionOpen: true, provenance: { programmeSourceUrl: 'https://college.example.edu/programme', admissionsUrl: 'javascript:alert(1)', retrievedOn: '2026-12-25' },
+        }];
+        const { container } = render(await CourseDetailPage({ params: Promise.resolve({ slug: 'fixture' }) }));
+        expect(screen.getByRole('heading', { name: 'Specific advanced programme' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /1 source-linked fee schedule/ })).toHaveAttribute('href', '/colleges/example-college/fees#programme-fees-programme-actual');
+        expect(screen.getByRole('link', { name: /View programme record/ })).toHaveAttribute('href', '/colleges/example-college/courses#programme-programme-actual');
+        expect(screen.getByRole('link', { name: /Recorded programme source/ })).toHaveAttribute('href', 'https://college.example.edu/programme');
+        expect(screen.getByText('Admissions source not recorded')).toBeInTheDocument();
+        expect(screen.getByText('Reported open')).toBeInTheDocument();
+        expect(container.innerHTML).not.toContain('javascript:');
+        expect(screen.getByRole('link', { name: 'Review in planner' })).toHaveAttribute('href', '/admission-planner?college=example-college#catalogue-import');
+    });
+
     it('exam overview gives explicit no-date/eligibility states and never exposes an unsafe portal', async () => {
         controls.pathname = '/exams/fixture-exam';
         const { container } = render(await ExamDetailPage({ params: Promise.resolve({ slug: 'fixture-exam' }) }));
@@ -119,6 +135,23 @@ describe('source-first guide journeys', () => {
         const calendar = screen.getByRole('heading', { name: 'Exam calendar' });
         const overview = screen.getByRole('heading', { name: 'Overview' });
         expect(calendar.compareDocumentPosition(overview) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('does not contradict an issuer-linked CAT date with an obsolete pending snapshot', async () => {
+        controls.exam = { ...controls.exam, slug: 'cat', name: 'Common Admission Test', shortName: 'CAT', examYear: 2027 };
+        controls.dates = [{ _id: 'issuer', examShortName: 'CAT', event: 'Registration notice', examYear: 2027, startDate: '2027-07-01', description: 'Issuer: https://iimcat.ac.in/notice.pdf; reviewed 2026-12-26.', isTentative: true }];
+        render(await ExamDetailPage({ params: Promise.resolve({ slug: 'cat' }) }));
+        expect(screen.getByRole('heading', { name: 'Exam calendar' })).toBeInTheDocument();
+        expect(screen.getByText('Registration notice')).toBeInTheDocument();
+        expect(screen.queryByText('No official CAT 2027 schedule has been verified.')).not.toBeInTheDocument();
+    });
+
+    it('shows a relevant admin-recorded application date for a general exam without implying issuer verification', async () => {
+        controls.dates = [{ _id: 'record', examShortName: 'Fixture', event: 'Application window', examYear: 2027, startDate: '2027-01-01', endDate: '2027-02-01', description: 'Editorial date' }];
+        render(await ExamSectionPage({ params: Promise.resolve({ slug: 'fixture-exam', section: 'application' }) }));
+        expect(screen.getByText('Application window')).toBeInTheDocument();
+        expect(screen.getByText(/Catalogue date · issuer source not recorded/)).toBeInTheDocument();
+        expect(screen.getByText('Verify date')).toBeInTheDocument();
     });
 
     it('missing exam section displays an actionable no-data state, not an empty decorative panel', async () => {

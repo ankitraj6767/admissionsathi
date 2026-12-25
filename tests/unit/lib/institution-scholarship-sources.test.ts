@@ -16,7 +16,7 @@ describe('official institution aid source references',()=>{
     it('every one of the 15 source references matches only the exact verified institution, independent of editor programmes',()=>{
         expect(data.rows).toHaveLength(15);
         for(const row of data.rows) expect(getInstitutionScholarshipSources(profile(row.sourceId))).toEqual([row]);
-        expect(getInstitutionScholarshipSources(profile('IR-E-U-0467'))).toEqual([]);
+        expect(getInstitutionScholarshipSources(profile('IR-L-U-0585'))).toEqual([]);
     });
     it('rejects fake/mismatched identity, other city or state, spoof domain, absent provenance, inactive or deleted college',()=>{
         const p=profile(data.rows[0]!.sourceId);

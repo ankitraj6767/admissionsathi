@@ -161,10 +161,11 @@ describe('college profile', () => {
         const { container } = render(await CollegeCoursesPage({ params: Promise.resolve({ slug: 'example' }) }));
         expect(screen.getByRole('navigation', { name: 'Programme levels' })).toBeInTheDocument();
         expect(screen.getByText(/2 published programme records across 2 levels · 1 with a recorded programme source/)).toBeInTheDocument();
-        expect(screen.getAllByText('Check admissions')).toHaveLength(2);
-        expect(screen.getAllByText('Reported closed')).toHaveLength(2);
-        expect(screen.getAllByText('₹ 0')).toHaveLength(2);
-        expect(screen.getByRole('link', { name: /Official admissions/ })).toHaveAttribute('href', 'https://example.edu/apply');
+        expect(screen.getAllByText('Check admissions')).toHaveLength(1);
+        expect(screen.getAllByText('Reported closed')).toHaveLength(1);
+        expect(screen.getAllByText('₹0')).toHaveLength(1);
+        expect(screen.getByRole('link', { name: /Admissions source/ })).toHaveAttribute('href', 'https://example.edu/apply');
         expect(container.innerHTML).not.toContain('javascript:');
+        expect(container.querySelectorAll('#programme-1')).toHaveLength(1);
     });
 });

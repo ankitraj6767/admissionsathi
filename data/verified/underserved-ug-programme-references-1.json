@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Official institution programme references only, not catalogue records or admission decisions",
+  "notes": [
+    "Source scope and historical references are explicit. No fees, eligibility, seats, study-mode, application status or accreditation claims.",
+    "Use only when exact institution is published and no stored programme relation exists in any status."
+  ],
+  "institutions": [
+    {
+      "sourceId": "IR-C-C-8308",
+      "name": "Pachhunga University College",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "officialWebsite": "https://pucollege.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A. – Mizo major",
+          "level": "Undergraduate",
+          "durationLabel": "3-year bachelor / 4-year honours or research (earlier NEP framework)",
+          "programmeSourceUrl": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf#page=11",
+          "admissionsUrl": "https://pucollege.edu.in/page/ug-admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 prospectus; 2022–23 AQAR duration framework",
+          "evidenceNote": "The prospectus lists this arts major. The earlier institutional NEP framework documents alternative degree pathways; confirm the current intake exit rules before choosing.",
+          "additionalSourceUrl": "https://pucollege.edu.in/storage/IQAC/AQAR/AQAR%202022-2023.pdf#page=15"
+        },
+        {
+          "programmeName": "B.A. – Public Administration major",
+          "level": "Undergraduate",
+          "durationLabel": "3-year bachelor / 4-year honours or research (earlier NEP framework)",
+          "programmeSourceUrl": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf#page=11",
+          "admissionsUrl": "https://pucollege.edu.in/page/ug-admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 prospectus; 2022–23 AQAR duration framework",
+          "evidenceNote": "The prospectus lists this arts major. The earlier institutional NEP framework documents alternative degree pathways; confirm the current intake exit rules before choosing.",
+          "additionalSourceUrl": "https://pucollege.edu.in/storage/IQAC/AQAR/AQAR%202022-2023.pdf#page=15"
+        },
+        {
+          "programmeName": "B.A. – Sociology major",
+          "level": "Undergraduate",
+          "durationLabel": "3-year bachelor / 4-year honours or research (earlier NEP framework)",
+          "programmeSourceUrl": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf#page=11",
+          "admissionsUrl": "https://pucollege.edu.in/page/ug-admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 prospectus; 2022–23 AQAR duration framework",
+          "evidenceNote": "The prospectus lists this arts major. The earlier institutional NEP framework documents alternative degree pathways; confirm the current intake exit rules before choosing.",
+          "additionalSourceUrl": "https://pucollege.edu.in/storage/IQAC/AQAR/AQAR%202022-2023.pdf#page=15"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-43705",
+      "name": "Govt. College for Women, Thiruvananthapuram",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "officialWebsite": "https://gcwtvm.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A. – Music",
+          "level": "Undergraduate",
+          "durationLabel": "3-year undergraduate degree / 4-year honours or honours with research",
+          "programmeSourceUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf#page=35",
+          "admissionsUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2025–26 FYUGP prospectus (historical)",
+          "evidenceNote": "The college-specific annexure lists this discipline for the three-/four-year degree pathways. The college still links this prospectus; check the current university admission and award rules.",
+          "additionalSourceUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf#page=4"
+        },
+        {
+          "programmeName": "B.Sc. – Home Science",
+          "level": "Undergraduate",
+          "durationLabel": "3-year undergraduate degree / 4-year honours or honours with research",
+          "programmeSourceUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf#page=35",
+          "admissionsUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2025–26 FYUGP prospectus (historical)",
+          "evidenceNote": "The college-specific annexure lists this discipline for the three-/four-year degree pathways. The college still links this prospectus; check the current university admission and award rules.",
+          "additionalSourceUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf#page=4"
+        },
+        {
+          "programmeName": "B.Sc. – Psychology",
+          "level": "Undergraduate",
+          "durationLabel": "3-year undergraduate degree / 4-year honours or honours with research",
+          "programmeSourceUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf#page=35",
+          "admissionsUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2025–26 FYUGP prospectus (historical)",
+          "evidenceNote": "The college-specific annexure lists this discipline for the three-/four-year degree pathways. The college still links this prospectus; check the current university admission and award rules.",
+          "additionalSourceUrl": "https://gcwtvm.ac.in/wp-content/uploads/2025/05/FYUGP_Prospectus_2025.pdf#page=4"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0368",
+      "name": "Jawaharlal Institute of Post Graduate Medical Education & Research",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "officialWebsite": "https://jipmer.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://jipmer.edu.in/sites/default/files/Courses%20in%20JIPMER.pdf#page=2",
+          "admissionsUrl": "https://jipmer.edu.in/sites/default/files/Information%20Brochure%20%E2%80%93%20Revised.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 final counselling notice and official course list",
+          "evidenceNote": "The course list confirms duration and the November 2026 final counselling brochure names the programme. That cycle has passed; this is not evidence of a future opening or current regulatory permission."
+        },
+        {
+          "programmeName": "Bachelor of Medical Laboratory Sciences",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (includes 6-month compulsory internship)",
+          "programmeSourceUrl": "https://jipmer.edu.in/sites/default/files/Courses%20in%20JIPMER.pdf#page=2",
+          "admissionsUrl": "https://jipmer.edu.in/sites/default/files/Information%20Brochure%20%E2%80%93%20Revised.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 final counselling notice and official course list",
+          "evidenceNote": "The course list confirms duration and the November 2026 final counselling brochure names the programme. That cycle has passed; this is not evidence of a future opening or current regulatory permission."
+        },
+        {
+          "programmeName": "B.Sc. Anaesthesia Technology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (AHS includes 1-year compulsory internship)",
+          "programmeSourceUrl": "https://jipmer.edu.in/sites/default/files/Courses%20in%20JIPMER.pdf#page=2",
+          "admissionsUrl": "https://jipmer.edu.in/sites/default/files/Information%20Brochure%20%E2%80%93%20Revised.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 final counselling notice and official course list",
+          "evidenceNote": "The course list confirms duration and the November 2026 final counselling brochure names the programme. That cycle has passed; this is not evidence of a future opening or current regulatory permission."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0234",
+      "name": "Manipal Academy of Higher Education-Manipal",
+      "city": "Manipal",
+      "state": "Karnataka",
+      "officialWebsite": "https://www.manipal.edu/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Medical Laboratory Science (BMLS) – MCHP Manipal",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (3 years + 1-year internship)",
+          "programmeSourceUrl": "https://www.manipal.edu/academics/programs/bsc-medical-laboratory-technology-mchp-manipal",
+          "admissionsUrl": "https://admissions.manipal.edu/manipal/allied-health-ug/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MCHP Manipal; programme and 2026 admissions reference",
+          "evidenceNote": "Named constituent college at MAHE Manipal; not a different MAHE campus. Confirm current programme and admissions details."
+        },
+        {
+          "programmeName": "Bachelor of Medical Radiology & Imaging Technology (BMRIT) – MCHP Manipal",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (3 years + 1-year internship)",
+          "programmeSourceUrl": "https://admissions.manipal.edu/manipal/allied-health-ug/",
+          "admissionsUrl": "https://admissions.manipal.edu/manipal/allied-health-ug/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MCHP Manipal undergraduate programme listing; year not stated",
+          "evidenceNote": "Constituent college-specific programme reference, not other MAHE campuses. No inference about current cycle or recognition."
+        },
+        {
+          "programmeName": "B.Sc. Nursing – UNB (MCON Manipal)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.manipal.edu/academics/programs/bsc-nursing-unb-mcon-manipal",
+          "admissionsUrl": "https://www.manipal.edu/content/dam/manipal/mu/documents/Admissions/adm2026/2026%20BSc%20Nursing_BSc%20Nursing%20-UNB%20_Online_Counseling_Information_Brochure.pdf#page=3",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MCON Manipal; UNB programme and 2026 counselling brochure",
+          "evidenceNote": "Official four-year undergraduate programme at the named constituent institution, distinct from the standard B.Sc. Nursing route; no guarantee of international licensing or mobility."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0555",
+      "name": "Graphic Era University",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "officialWebsite": "https://geu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Des. (Graphic and Visual Communication Design)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://geu.ac.in/department/school-of-design/program/undergraduate",
+          "admissionsUrl": "https://geu.ac.in/course/bdes-graphic-and-visual-communication-design",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Dehradun School of Design; 2027 programme information",
+          "evidenceNote": "The school lists this four-year undergraduate degree; current admission eligibility or availability must be checked separately."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0564",
+      "name": "UPES",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "officialWebsite": "https://www.upes.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.upes.ac.in/school-of-design/bdes",
+          "admissionsUrl": "https://www.upes.ac.in/admissions/bdes",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "2027 programme admissions information",
+          "evidenceNote": "The institution-provided undergraduate degree and duration, not an inference of eligibility, admission availability or specialisation allocation."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0190",
+      "name": "Shoolini University of Biotechnology and Management Sciences",
+      "city": "Solan",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://shooliniuniversity.com/",
+      "programmes": [
+        {
+          "programmeName": "B.A./B.Sc. (Hons) Behavioural & Neuro Psychology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://shooliniuniversity.com/ba-bsc-behavioural-neuro-psychology",
+          "admissionsUrl": "https://shooliniuniversity.com/ba-bsc-behavioural-neuro-psychology",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Institution programme page; admission year not stated",
+          "evidenceNote": "Issuer lists a four-year undergraduate program with BA/BSc designation; no claim of professional clinical registration, licensing, or personal eligibility."
+        }
+      ]
+    }
+  ]
+}

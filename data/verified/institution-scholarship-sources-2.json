@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "institution-issued reference routes only; not scholarship catalogue records, award claims or eligibility determinations",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0564",
+      "institutionName": "UPES",
+      "sourceUrl": "https://www.upes.ac.in/admissions/scholarships",
+      "sourceKind": "Scholarship and domicile concession policy",
+      "reviewNote": "See the Uttarakhand domicile and undergraduate/management policy sections for document requirements and award combinations. The source contains a mixture of dated sections and an older page title; use the explicitly 2026–27 clauses only and verify the next intake separately.",
+      "cycleLabel": "AY 2026–27 clauses; other sections may differ"
+    },
+    {
+      "sourceId": "IR-E-U-0555",
+      "institutionName": "Graphic Era University",
+      "sourceUrl": "https://dl.geu.ac.in/uploads/doc/scholarship-policy-2025.pdf#page=1",
+      "sourceKind": "Published merit and fee concession policy",
+      "reviewNote": "The Dehradun deemed university policy describes academic awards, concessions for female candidates and dependants of defence personnel, continuation rules and document verification. This is the 2025 intake policy, not confirmation of 2027 amounts or conditions.",
+      "cycleLabel": "2025 intake (historical)"
+    },
+    {
+      "sourceId": "IR-O-U-0190",
+      "institutionName": "Shoolini University of Biotechnology and Management Sciences",
+      "sourceUrl": "https://shooliniuniversity.com/media/scholarships",
+      "sourceKind": "Merit and financial need scholarship scheme",
+      "reviewNote": "The scheme links distinct undergraduate, postgraduate, doctoral and MBA terms. It describes case-by-case selection with scholarship committee and document review for need-based aid. Hostel fees are explicitly excluded; meeting conditions does not ensure an award.",
+      "cycleLabel": "AY 2026–27"
+    },
+    {
+      "sourceId": "IR-E-U-0379",
+      "institutionName": "Lovely Professional University",
+      "sourceUrl": "https://www.lpu.in/scholarship/scholarship.php",
+      "sourceKind": "Institution scholarship and financial aid directory",
+      "reviewNote": "Includes separate routes for need-based assistance, orphaned applicants and persons with specified disabilities, alongside programme-specific merit routes. Check individual schemes, phases and applicable terms before applying; published dates can change.",
+      "cycleLabel": "Directory; individual intake and phase rules vary"
+    },
+    {
+      "sourceId": "IR-E-U-0747",
+      "institutionName": "Chandigarh University",
+      "sourceUrl": "https://www.cuchd.in/scholarship/",
+      "sourceKind": "2027–28 scholarship and concession schemes",
+      "reviewNote": "The Mohali university publishes CUCET and other award routes, including defence-family concessions and architecture-specific rules. Renewal has academic and conduct requirements. Check exact programme and year conditions, not a universal tuition reduction.",
+      "cycleLabel": "AY 2027–28"
+    },
+    {
+      "sourceId": "IR-E-U-0490",
+      "institutionName": "Vellore Institute of Technology",
+      "sourceUrl": "https://vit.ac.in/ug-science-and-humanities",
+      "sourceKind": "Local district UG science and humanities scholarship reference",
+      "reviewNote": "The Vellore admissions page describes the GV School Development programme for applicants who completed higher secondary education in Vellore, Ranipet, Tirupattur or Tiruvannamalai. Terms apply. Scope is the listed Vellore UG science and humanities programmes only.",
+      "cycleLabel": "AY 2027–28 admission page"
+    },
+    {
+      "sourceId": "IR-E-U-0473",
+      "institutionName": "S.R.M. Institute of Science and Technology",
+      "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2025/srmist-university-prospectus-2025-26.pdf#page=53",
+      "sourceKind": "Engineering scholarship prospectus reference",
+      "reviewNote": "Historical prospectus section describes merit, socioeconomic and other tuition concessions, including routes for financially constrained, tribal and differently abled applicants. Confirm the applicable campus, programme and current eligibility with the institute.",
+      "cycleLabel": "AY 2025–26 prospectus (historical)"
+    },
+    {
+      "sourceId": "IR-O-U-0056",
+      "institutionName": "Tezpur University",
+      "sourceUrl": "https://www.tezu.ernet.in/academic/scholarship.html",
+      "sourceKind": "Scholarship notices and institute verification guidance",
+      "reviewNote": "University notice index includes the 28 October 2026 disability scholarship invitation and 13 August 2026 scholarship/application guidance. Notices are separately dated; their presence does not establish that their deadlines are still open.",
+      "cycleLabel": "2026 notices, including 28 October and 13 August"
+    },
+    {
+      "sourceId": "IR-O-U-0345",
+      "institutionName": "Mizoram University",
+      "sourceUrl": "https://site.mzu.edu.in/wp-content/uploads/2025/06/MZU_Ordinances_879_1748588453.pdf#page=215",
+      "sourceKind": "Students’ Aid Fund ordinance OF-2",
+      "reviewNote": "The university ordinance establishes needs-based assistance for education expenses and, in assessed cases, other essential student expenses. The fund explicitly is not a scholarship, fellowship or stipend scheme. Apply through the appropriate school under the separately notified dates; no current call verified.",
+      "cycleLabel": "Published ordinances; current award window unknown"
+    },
+    {
+      "sourceId": "IR-L-U-0358",
+      "institutionName": "National Law University",
+      "sourceUrl": "https://nluo.ac.in/scholarship-schemes/",
+      "sourceKind": "Scholarship and work-based student aid information",
+      "reviewNote": "The Cuttack university lists institutional and external scholarship resources and a merit/need assessed library work programme with limited positions. Remuneration and application notices depend on the institution; no guaranteed role, award or open window.",
+      "cycleLabel": "Policy information; cycle not stated"
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "sourceUrl": "https://nalsar.ac.in/news/nalsar-student-scholarships-2026-27/",
+      "sourceKind": "Student scholarship application notice",
+      "reviewNote": "Notice dated 1 December 2026 specifies 31 December 2026 as the published submission deadline. It requires income certification by the competent revenue authority and appropriate academic records for means-and-merit assessment. Recheck the official notice for any revised instructions; no time or award amount stated.",
+      "cycleLabel": "AY 2026–27; published deadline 31 Dec 2026"
+    },
+    {
+      "sourceId": "IR-M-S-8937",
+      "institutionName": "Indian Institute of Management Shillong",
+      "sourceUrl": "https://www.iimshillong.ac.in/pgp/faq",
+      "sourceKind": "PGP need-based financial aid reference",
+      "reviewNote": "The public PGP FAQ describes support assessed on household income, financial need and suitability. The award and amount are decided by the institute. Other programmes and government scholarship conditions are separate; consult the programme office for the applicable batch.",
+      "cycleLabel": "PGP policy reference; intake not stated"
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/need-based-financial-assistance-nbfa/",
+      "sourceKind": "Need Based Financial Assistance (NBFA)",
+      "reviewNote": "Published application route for admitted PGP, PGP-HRM and IPM participants. Financial circumstances and documentation are assessed by the institute; forms come from the respective programme office. Quota categories are addressed in the linked policy. No intake-specific deadline or fixed award shown.",
+      "cycleLabel": "PGP, PGP-HRM, IPM policy; cycle not stated"
+    },
+    {
+      "sourceId": "IR-E-U-0619",
+      "institutionName": "National Institute of Technology Meghalaya",
+      "sourceUrl": "https://www.nitm.ac.in/nitmeghalaya/ckfinder/userfiles/files/Ordinance-VI_Amended%202021.pdf#page=2",
+      "sourceKind": "Scholarship ordinance VI (amended 2021)",
+      "reviewNote": "The ordinance describes scholarship principles for undergraduate and postgraduate students, semester review, academic and attendance conditions and restrictions on simultaneous awards. Historical policy reference, not a verified current call or entitlement; check later revisions.",
+      "cycleLabel": "2021 amendment (policy reference)"
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "sourceUrl": "https://nitt.edu/home/id/scholarship/",
+      "sourceKind": "Alumni and student aid scholarship notices",
+      "reviewNote": "The institute lists RECT student aid and economically weaker section alumni scholarship routes. The 2026–27 calls in this directory had published deadlines in June 2026 and results are listed. This is a reference to past rounds, not an open call.",
+      "cycleLabel": "AY 2026–27 rounds (listed as completed)"
+    }
+  ]
+}

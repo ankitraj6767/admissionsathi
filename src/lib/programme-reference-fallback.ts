@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { matchReviewedUnderservedProgrammeInstitution } from './underserved-ug-programme-references';
 import programme1 from '../../data/verified/programmes-1.json';
 import programme2 from '../../data/verified/programmes-2.json';
 import programme3 from '../../data/verified/programmes-3.json';
@@ -46,7 +47,10 @@ export type ProgrammeReference = {
     durationLabel: string;
     programmeSourceUrl: string;
     admissionsUrl: string;
-    retrievedOn: '2026-12-25';
+    retrievedOn: '2026-12-25' | '2026-12-26';
+    sourceScope?: string;
+    evidenceNote?: string;
+    additionalSourceUrl?: string;
 };
 export type ProgrammeReferenceInstitution = {
     sourceId: string;
@@ -147,7 +151,7 @@ export function programmeReferenceCandidate(college: CollegeIdentity, activeProg
     // Denormalised college.courses may hold editor-defined links even if joining
     // records have not been loaded; never pretend those records don't exist.
     if (activeProgrammes.length || college.courses?.length) return null;
-    return matchReviewedProgrammeInstitution(college);
+    return matchReviewedProgrammeInstitution(college) ?? matchReviewedUnderservedProgrammeInstitution(college);
 }
 
 /** No stored relation of ANY status may exist. Read uncertainty is not absence.

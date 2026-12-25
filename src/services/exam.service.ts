@@ -19,7 +19,7 @@ import type { Paginated, SortOption } from '@/types/common';
 
 export const EXAM_SORTS: SortOption[] = [
     { label: 'Recommended', value: 'default' },
-    { label: 'Upcoming first', value: 'upcoming' },
+    { label: 'Recorded exam date', value: 'upcoming' },
     { label: 'Most viewed', value: 'popular' },
     { label: 'Name A–Z', value: 'name-asc' },
 ];
