@@ -727,7 +727,16 @@ export async function aggregateCollegeRating(
 /** Public shortlist review counts and means from the approved non-demo set,
  * never the potentially stale denormalized college rating. One bounded batch. */
 export async function aggregateComparisonReviewRatings(collegeIds:string[]):Promise<{_id:Types.ObjectId;count:number;average:number}[]> {
-    const ids=collegeIds.slice(0,4).filter(id=>Types.ObjectId.isValid(id)).map(id=>new Types.ObjectId(id));
+    return aggregatePublicReviewRatings(collegeIds, 4);
+}
+
+/** Directory page-only public aggregate, never one read per card. */
+export async function aggregateDirectoryReviewRatings(collegeIds: string[]): Promise<{_id:Types.ObjectId;count:number;average:number}[]> {
+    return aggregatePublicReviewRatings(collegeIds, 24);
+}
+
+async function aggregatePublicReviewRatings(collegeIds: string[], max: number): Promise<{_id:Types.ObjectId;count:number;average:number}[]> {
+    const ids=[...new Set(collegeIds.slice(0,max).filter(id=>/^[a-f0-9]{24}$/i.test(id)))].map(id=>new Types.ObjectId(id));
     if(!ids.length)return [];
     return aggregateLean<{_id:Types.ObjectId;count:number;average:number}>(Review,[
         {$match:{...publicApprovedReviewFilter(),college:{$in:ids}}},

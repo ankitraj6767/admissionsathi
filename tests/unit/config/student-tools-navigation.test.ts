@@ -120,3 +120,15 @@ describe('new reviewed source routes remain hub-accessible', () => {
         }
     });
 });
+
+describe('new reviewed source routes remain hub-accessible', () => {
+    it('keeps new source links on header and hub without duplicating compact footer', () => {
+        const header=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.header),'header'));
+        const footer=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.footer),'footer'));
+        const disabledHub=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.footer),'footer',['/historical-admission-ranks']));
+        for(const path of ['/kerala-medical-historical-ranks', '/kerala-ayush-allied-historical-ranks', '/kerala-architecture-historical-ranks']) {
+            expect(header).toContain(path);expect(historicalPaths.has(path)).toBe(true);
+            expect(footer).not.toContain(path);expect(disabledHub).toContain(path);
+        }
+    });
+});

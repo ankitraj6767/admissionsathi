@@ -1,13 +1,15 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { CourseCard, toCourseCard } from '@/components/courses/course-card';
 import { SearchBox } from '@/components/search/search-box';
-import { EmptyState, IconTile } from '@/components/ui/primitives';
+import { CourseStreamShortcuts } from '@/components/courses/course-stream-shortcuts';
+import { CourseDirectoryRecovery, CourseSortNotice } from '@/components/courses/course-directory-recovery';
+import { COURSE_FILTER_LABELS, normalizeCourseSearchParams } from '@/lib/course-directory-query';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import {
     COURSE_SORTS,
     buildCourseFilterGroups,
@@ -24,7 +26,7 @@ export async function generateMetadata({
 }: {
     searchParams: Promise<CourseSearchParams>;
 }): Promise<Metadata> {
-    const params = await searchParams;
+    const params = normalizeCourseSearchParams(await searchParams);
     return buildMetadata({
         title: 'Courses in India — Eligibility, Fees, Duration & Colleges',
         description:
@@ -39,13 +41,20 @@ export default async function CoursesPage({
 }: {
     searchParams: Promise<CourseSearchParams>;
 }) {
-    const params = await searchParams;
-    const [result, filterGroups, categories] = await Promise.all([
-        resolveCourseFilters(params).then(searchCourses),
-        buildCourseFilterGroups(),
-        getCourseCategoryOptions(),
+    const params = normalizeCourseSearchParams(await searchParams);
+    async function read<T>(load:()=>Promise<T>):Promise<{data:T;unavailable:boolean}> {
+        try{return {data:await withHealthyReads(load),unavailable:false};}
+        catch(error){if(!(error instanceof UncacheableRead))throw error;return {data:error.getFallback() as T,unavailable:true};}
+    }
+    const [resultRead, filtersRead, categoriesRead] = await Promise.all([
+        read(async()=>{const filters=await resolveCourseFilters(params);return {result:await searchCourses(filters),unresolved:filters.unresolvedFilters??[]};}),
+        read(buildCourseFilterGroups),
+        read(getCourseCategoryOptions),
     ]);
-
+    const {result,unresolved}=resultRead.data;
+    const filterGroups=filtersRead.data;
+    const categories=categoriesRead.data;
+    const outOfRange=!resultRead.unavailable&&result.total>0&&result.page>result.totalPages;
     const cards = result.items.map(toCourseCard);
 
     return (
@@ -76,56 +85,25 @@ export default async function CoursesPage({
             </PageHeader>
 
             <div className="shell py-6">
-                {/* Category tiles */}
-                <ul className="mb-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
-                    {categories.map((category) => (
-                        <li key={String(category._id)}>
-                            <Link
-                                href={`/courses/category/${category.slug}`}
-                                className="flex h-full flex-col items-center gap-1.5 rounded-[12px] border border-line bg-white px-2 py-3 text-center transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card"
-                            >
-                                <IconTile icon={category.icon} tone={category.themeColor} size="sm" />
-                                <span className="text-xs font-bold leading-snug text-ink">{category.name}</span>
-                                <span className="text-xs text-ink-soft">{category.courseCount} courses</span>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-
+                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 p-3 text-sm leading-relaxed text-navy-800">Compare recorded course details; institution-specific fees, curriculum and eligibility may differ. Fee filters use recorded INR fee floors, not total course costs.</p>
+                <Suspense><CourseStreamShortcuts categories={categories.map(category=>({label:category.name,value:category.slug}))} initialParams={params}/></Suspense>
+                {(filtersRead.unavailable||categoriesRead.unavailable)&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some filter options could not be loaded. Existing selections can still be removed.</p>}
                 <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={filterGroups.map((group) => ({ ...group, type: group.key === 'level' ? 'radio' : group.type }))} basePath="/courses" className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={filterGroups} basePath="/courses" contextFilters={Object.entries(COURSE_FILTER_LABELS).filter(([key])=>!!params[key as keyof CourseSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 
-                    <div>
+                    <section aria-label="Course directory results" className="min-w-0">
                         <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
-                            <p className="text-sm text-ink-soft">
-                                <span className="font-bold text-ink">{result.total}</span> courses found
-                            </p>
-                            <Suspense><SortSelect options={COURSE_SORTS} basePath="/courses" defaultValue="default" /></Suspense>
+                            <p role="status" className="text-sm text-ink-soft">{resultRead.unavailable?'Course directory results unavailable or incomplete':unresolved.length?'Resolve unavailable selections':<><span className="font-bold text-ink">{result.total}</span> published courses match</>}</p>
+                            <Suspense><SortSelect options={COURSE_SORTS} basePath="/courses" defaultValue="default" descriptionId={params.sort && ['fee-low','fee-high','colleges'].includes(params.sort)?'course-sort-note':undefined}/></Suspense>
                         </div>
 
-                        {cards.length === 0 ? (
-                            <EmptyState
-                                icon="GraduationCap"
-                                title="No courses match these filters"
-                                description="Try a different stream, level or fee range."
-                                action={
-                                    <Link
-                                        href="/courses"
-                                        className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white"
-                                    >
-                                        Reset filters
-                                    </Link>
-                                }
-                            />
-                        ) : (
-                            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                                {cards.map((course) => (
-                                    <CourseCard key={course.id} course={course} />
-                                ))}
-                            </div>
-                        )}
+                        <CourseSortNotice sort={params.sort}/>
+                        <CourseDirectoryRecovery basePath="/courses" params={params} result={result} unavailable={resultRead.unavailable} unresolved={unresolved}/>
+                        {cards.length>0&&!outOfRange&&(!unresolved.length||resultRead.unavailable)&&<div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                            {cards.map(course=><CourseCard key={course.id} course={course}/>)}
+                        </div>}
 
-                        <Pagination
+                        {!resultRead.unavailable&&!outOfRange&&!unresolved.length&&<Pagination
                             className="mt-6"
                             basePath="/courses"
                             params={params as Record<string, string | undefined>}
@@ -133,8 +111,8 @@ export default async function CoursesPage({
                             totalPages={result.totalPages}
                             total={result.total}
                             pageSize={result.pageSize}
-                        />
-                    </div>
+                        />}
+                    </section>
                 </div>
             </div>
         </>

@@ -15,6 +15,6 @@ describe('source-only private and deemed admission notices section',()=>{
         fireEvent.change(section.getByLabelText('Search private and deemed notices'),{target:{value:'climate'}});
         expect(section.getByRole('status').textContent).toContain('Showing 1 of 19');
         expect(section.getByRole('heading',{name:'Azim Premji University'})).toBeTruthy();
-        expect(within(screen.getByRole('region',{name:'Regional institution notices: 2026–27 and 2027'})).getByRole('status').textContent).toContain('12 of 12');
+        expect(within(screen.getByRole('region',{name:'Regional institution notices: 2026–27 and 2027'})).getByRole('status').textContent).toContain('21 of 21');
     });
 });

@@ -1,9 +1,11 @@
 import { z } from 'zod';
+import supplemental from '../../data/verified/rank-neutral-admission-notices-2.json';
 import manifest from '../../data/verified/rank-neutral-admission-notices-1.json';
 import first from '../../data/verified/official-institution-identities-1.json';
 import second from '../../data/verified/official-institution-identities-2.json';
 
-const identities=[...first.institutions,...second.institutions];
+import third from '../../data/verified/official-institution-identities-3.json';
+const identities=[...first.institutions,...second.institutions,...third.institutions];
 const text=(max:number)=>z.string().trim().min(1).max(max);
 const day=z.string().regex(/^202[67]-\d\d-\d\d$/).refine(raw=>{
     const date=new Date(raw+'T00:00:00.000Z');
@@ -23,7 +25,7 @@ const schema=z.object({schemaVersion:z.literal(1),reviewedOn:z.literal('2026-12-
         institutionName:text(220),city:text(120),state:text(100),officialWebsite:z.string().url(),governmentSource:z.string().url(),
         campusScope:text(300),programme:text(200),cycle:text(100),sourceUrl:z.string().url(),relatedUrl:z.string().url().optional(),
         summary:text(500),limitation:text(600),milestones:z.array(milestone).max(5),noticeDate:day.optional(),
-    }).strict()).length(12),
+    }).strict()),
 }).strict();
 export type RankNeutralAdmissionNotice=z.infer<typeof schema>['rows'][number];
 export type RankNeutralAdmissionMilestone=z.infer<typeof milestone>;
@@ -36,24 +38,33 @@ function approvedSource(raw:string,website:string){
 }
 /** Static, exact source identity only. No DB row, admission status, rank, seat or eligibility inference. */
 export function validateRankNeutralAdmissionNotices(input:unknown){
-    const decoded=schema.parse(input),reviewed=schema.parse(manifest);
-    if(JSON.stringify(decoded)!==JSON.stringify(reviewed))throw new Error('Unreviewed admission source snapshot');
+    const decoded=schema.parse(input);
+    const reviewed=[manifest,supplemental].map(value=>schema.parse(value)).find(value=>JSON.stringify(value)===JSON.stringify(decoded));
+    if(!reviewed)throw new Error('Unreviewed admission source snapshot');
     const seen=new Set<string>(),sourceIds=new Set<string>();
     for(const row of decoded.rows) {
         const matched=identities.filter(i=>i.sourceId===row.sourceId);
         const id=matched[0];
-        if(!id||matched.length!==1||seen.has(row.id)||sourceIds.has(row.sourceId)||row.institutionName!==id.name||row.city!==id.city
+        if(!id||id.ownership!=='Government'||matched.length!==1||seen.has(row.id)||sourceIds.has(row.sourceId)||row.institutionName!==id.name||row.city!==id.city
             ||row.state!==id.state||row.officialWebsite!==id.website||row.governmentSource!==id.governmentSource)
             throw new Error('Unreviewed or duplicate institution');
         seen.add(row.id);sourceIds.add(row.sourceId);
-        if(!approvedSource(row.sourceUrl,id.website)||(row.relatedUrl&&!approvedSource(row.relatedUrl,id.website))
+        const verifiedAlias = (url:string) => row.sourceId === 'issuer-central-university-kashmir' && [
+            'https://docs.cukashmir.in/docs/home/1798020693193-Admission-Notificatio-24122026161139.pdf',
+            'https://cukashmir.in/pages/admissions/cuet-pg-2027',
+        ].includes(url);
+        if((!approvedSource(row.sourceUrl,id.website)&&!verifiedAlias(row.sourceUrl))||(row.relatedUrl&&!approvedSource(row.relatedUrl,id.website)&&!verifiedAlias(row.relatedUrl))
             ||(row.noticeDate&&row.noticeDate>decoded.reviewedOn))throw new Error('Unreviewed issuer source');
     }
     if(decoded.rows.flatMap(r=>r.milestones).length!==15)throw new Error('Incomplete source dates');
     return decoded;
 }
 let data:ReturnType<typeof validateRankNeutralAdmissionNotices>|null=null;
-try{data=validateRankNeutralAdmissionNotices(manifest);}catch{/* fail closed */}
+try{
+    const base=validateRankNeutralAdmissionNotices(manifest),extra=validateRankNeutralAdmissionNotices(supplemental);
+    if(new Set([...base.rows,...extra.rows].map(r=>r.sourceId)).size!==base.rows.length+extra.rows.length)throw new Error('Duplicate cross-cohort institution');
+    data={...base,rows:[...base.rows,...extra.rows]};
+}catch{/* fail closed */}
 export const rankNeutralAdmissionNotices=data?.rows??[];
 export const rankNeutralAdmissionNoticesReviewedOn=data?.reviewedOn;
 const dateLabel=(date:string)=>new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00.000Z'));

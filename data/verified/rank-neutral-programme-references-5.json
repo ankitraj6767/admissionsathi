@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Representative reviewed regional programme references for remaining twelve government rank-neutral institutions",
+  "notes": [
+    "Academic references only; no current eligibility, fees, seats, ranks or approval inferred. Historical or unclear durations explicitly labelled.",
+    "Central University of Kashmir dual domains explicitly cross-listed by issuer, only exact selected alternate-domain sources permitted. Canonical catalogue identity unchanged."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-sikkim-university",
+      "name": "Sikkim University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "officialWebsite": "https://www.cus.ac.in/index.php/en/",
+      "programmes": [
+        {
+          "programmeName": "Four-Year Undergraduate Programme in Music (BPA reference)",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://www.cus.ac.in/images/content/dynamic/noti/2026/admission%202026/Prospectus%20for%20UG-PG%20%282026-27%29.pdf#page=22",
+          "admissionsUrl": "https://cus.ac.in/index.php/en/admission-landing-page-2026-27",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Department of Music, 5th Mile Tadong, Gangtok; historical 2026–27 prospectus",
+          "evidenceNote": "Prospectus lists Music FYUG for eight semesters and department identifies BPA. Confirm exact award and new prospectus; no Yangang campus claim.",
+          "additionalSourceUrl": "https://music.cus.ac.in/academic-programmes/"
+        },
+        {
+          "programmeName": "Master of Performing Arts (Music)",
+          "level": "Postgraduate",
+          "durationLabel": "4 semesters",
+          "programmeSourceUrl": "https://www.cus.ac.in/images/content/dynamic/noti/2026/admission%202026/Prospectus%20for%20UG-PG%20%282026-27%29.pdf#page=22",
+          "admissionsUrl": "https://cus.ac.in/index.php/en/admission-landing-page-2026-27",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Department of Music, Tadong, Gangtok; historical AY2026–27 prospectus",
+          "evidenceNote": "Historical four-semester MPA row, with separate issuer department reference. Verify new intake and alternate track.",
+          "additionalSourceUrl": "https://music.cus.ac.in/academic-programmes/"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-north-eastern-hill-university",
+      "name": "North-Eastern Hill University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "officialWebsite": "https://nehu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Architecture (B.Arch.)",
+          "level": "Undergraduate",
+          "durationLabel": "5 years (10 semesters)",
+          "programmeSourceUrl": "https://nehu.ac.in/department/20",
+          "admissionsUrl": "https://nehu.ac.in/admission/announcement",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Shillong Department of Architecture; issuer department page and historical admission notices",
+          "evidenceNote": "Issuer describes the five-year Shillong programme. No current Council of Architecture approval, admission procedure or available seats inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-goa-university",
+      "name": "Goa University",
+      "city": "Taleigao",
+      "state": "Goa",
+      "officialWebsite": "https://unigoa.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (2024 ordinance)",
+          "programmeSourceUrl": "https://www.unigoa.ac.in/uploads/confg_docs/20241204.042518~Ordinances_Part_B_2Dec24.pdf#page=91",
+          "admissionsUrl": "https://unigoa.ac.in/pockets/admission-news.html",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Goa Business School, Taleigao Plateau; historical ordinance and AY2027–28 Round I notice",
+          "evidenceNote": "Issuer ordinance describes duration. Admission news separately lists 5 March 2027 as Round I application deadline for MBA and MBA (Financial Services); verify exact programme and latest notice.",
+          "additionalSourceUrl": "https://www.unigoa.ac.in/uploads/confg_docs/20260211.102101~Admission_Notificat_MBA_Gen_26.pdf#page=1"
+        },
+        {
+          "programmeName": "MBA (Financial Services)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (historical 2026–28 cohort)",
+          "programmeSourceUrl": "https://www.unigoa.ac.in/uploads/confg_docs/20260211.102101~Admission_Notificat_MBA_FS_26.pdf#page=1",
+          "admissionsUrl": "https://unigoa.ac.in/pockets/admission-news.html",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Goa Business School, Taleigao Plateau; historical 2026–28 degree notice and AY2027–28 Round I notice",
+          "evidenceNote": "Historical programme notice specifies two years. Current admission news separately states Round I deadline 5 March 2027 for both named MBA routes; no prior selection criteria carried forward."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kashmir",
+      "name": "Central University of Kashmir",
+      "city": "Ganderbal",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://cukashmir.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Voc Tourism & Hospitality Management",
+          "level": "Undergraduate",
+          "durationLabel": "3 years (6 semesters; August 2026 framework)",
+          "programmeSourceUrl": "https://docs.cukashmir.in/docs/tourism-studies/BVoc-T-HM-Scheme-and-syllabus-Final-08122026203403.pdf#page=1",
+          "admissionsUrl": "https://www.cukashmir.in/pages/admissions/cuet-ug-2026",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Tourism Studies, Green Campus, Dudherhama, Ganderbal; August 2026 framework",
+          "evidenceNote": "Issuer scheme identifies three-year B.Voc with earlier exit qualifications; department identifies Green Campus. Linked admission notice is historical. Both website domains cross-listed by issuer.",
+          "additionalSourceUrl": "https://www.cukashmir.in/tourism-studies/programmes/bvoc-thm"
+        },
+        {
+          "programmeName": "Master of Business Administration (Travel & Tourism Management)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (programme launched 2024)",
+          "programmeSourceUrl": "https://www.cukashmir.in/tourism-studies/pages/about",
+          "admissionsUrl": "https://www.cukashmir.in/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Tourism Studies, Green Campus, Ganderbal; issuer department history",
+          "evidenceNote": "Issuer distinguishes MBA (TTM) since 2024 from earlier MTTM award. Confirm campus, new cycle and current admissions procedure; homepage is an institutional reference."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+      "name": "Baba Ghulam Shah Badshah University",
+      "city": "Rajouri",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.bgsbu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://www.bgsbu.ac.in/api/files/26828/download#page=1",
+          "admissionsUrl": "https://bgsbu.ac.in/admissions/Admissions",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Nursing, Rajouri only; historical AY2026–27 notification",
+          "evidenceNote": "Notice lists Rajouri, Jammu and Kishtwar separately. This reference concerns Rajouri and that historical cycle; no current approval, eligibility or seats inferred.",
+          "additionalSourceUrl": "https://bgsbu.ac.in/academics/nursing-biomedical/nursing-rajouri"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-university-ladakh",
+      "name": "University of Ladakh",
+      "city": "Leh",
+      "state": "Ladakh",
+      "officialWebsite": "https://uol.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Hospitality Management",
+          "level": "Undergraduate",
+          "durationLabel": "3 years",
+          "programmeSourceUrl": "https://uol.ac.in/programmes/leh-campus-university-of-ladakh/bachelor-of-hospitality-management",
+          "admissionsUrl": "https://uol.ac.in/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Leh campus, Hospitality Management; issuer programme page and AY2026–27 admission page",
+          "evidenceNote": "Issuer identifies Leh campus and three-year degree. Website status labels not independently verified for a future intake."
+        },
+        {
+          "programmeName": "Integrated BSc–MSc Forensic Science",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://uol.ac.in/colleges/leh-campus-university-of-ladakh/forensic-science-1",
+          "admissionsUrl": "https://uol.ac.in/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Leh campus, Forensic Science; issuer programme list, cycle unstated",
+          "evidenceNote": "Issuer names integrated five-year programme separately from two-year M.Sc. Forensic Science. No Kargil campus or admissions claim."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-lalit-narayan-mithila-university",
+      "name": "Lalit Narayan Mithila University",
+      "city": "Darbhanga",
+      "state": "Bihar",
+      "officialWebsite": "https://lnmu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A. Maithili",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters; historical curriculum)",
+          "programmeSourceUrl": "https://lnmu.ac.in/upload/course/syllabus/Maithiliq.pdf#page=4",
+          "admissionsUrl": "https://www.lnmu.ac.in/document-notice",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "University academic programme, Darbhanga; historical curriculum and 2026–28 PG notice index",
+          "evidenceNote": "University syllabus identifies two-year PG Maithili. General PG notice archive includes 2026–28 admissions but does not verify current Maithili intake; confirm latest university department prospectus."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vinoba-bhave-university",
+      "name": "Vinoba Bhave University",
+      "city": "Hazaribag",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.vbu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Library & Information Science (BLIS)",
+          "level": "Undergraduate",
+          "durationLabel": "1 year (historical 2023–24 notice)",
+          "programmeSourceUrl": "https://www.vbu.ac.in/ftpwebapps/vbu/resources/vbu_web/notice/notice4493.pdf#page=1",
+          "admissionsUrl": "https://www.vbu.ac.in/ftpwebapps/vbu/resources/vbu_web/notice/notice4493.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "University Department, Hazaribag; historic 2023–24 vocational BLIS notice",
+          "evidenceNote": "Historic notice names university department plus separate colleges and one-year BLIS. Bachelor nomenclature does not imply direct Class XII entry; verify latest prerequisite qualifications."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-himachal-pradesh",
+      "name": "Central University of Himachal Pradesh",
+      "city": "Dharamshala",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://www.cuhimachal.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A. (Journalism & Mass Communication)",
+          "level": "Postgraduate",
+          "durationLabel": "Duration depends on PG track; not stated separately in reviewed row",
+          "programmeSourceUrl": "https://www.cuhimachal.ac.in/admin/assets/uploads/docs/202605142156121c9f80b503.pdf#page=25",
+          "admissionsUrl": "https://cuhimachal.ac.in/index.php/Student_corner/pg_admission_archive",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Dharamshala university profile; historical 2026 prospectus row and departmental examination archive",
+          "evidenceNote": "Issuer lists MA Journalism & Mass Communication and broader PG framework. Duration not assigned separately in row; verify track and campus.",
+          "additionalSourceUrl": "https://www.cuhimachal.ac.in/index.php/Student_corner/exam_schedule_archive"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-pandit-ravishankar-shukla-university",
+      "name": "Pandit Ravishankar Shukla University",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "officialWebsite": "https://www.prsu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Pharmacy (B.Pharm.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters; ordinance)",
+          "programmeSourceUrl": "https://www.prsu.ac.in/backend/web/theme/sub_ordinance/19072023-050650.pdf#page=1",
+          "admissionsUrl": "https://www.prsu.ac.in/backend/web/theme/news/18072025040704.pdf#page=2",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "University Institute of Pharmacy, Raipur; historical ordinance and 2025 institute brochure",
+          "evidenceNote": "University ordinance identifies four-year degree; historical institute brochure identifies pharmacy programmes. Verify new admission notice and regulator record independently."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-shaheed-mahendra-karma-vishwavidyalaya",
+      "name": "Shaheed Mahendra Karma Vishwavidyalaya, Bastar",
+      "city": "Jagdalpur",
+      "state": "Chhattisgarh",
+      "officialWebsite": "https://www.smkvbastar.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A./M.Sc. Anthropology & Tribal Studies",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://smkvbastar.ac.in/en/page/academic-programmes.aspx",
+          "admissionsUrl": "https://smkvbastar.ac.in/en/page/admission-details.aspx?tag=MzE%3D",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Dharampura-2, Jagdalpur institutional profile; issuer academic table and historical admission archive",
+          "evidenceNote": "Issuer names two-year degree; university operates multiple facilities. Verify teaching location and latest notice. No applicant merit records or current eligibility reproduced."
+        },
+        {
+          "programmeName": "Master of Social Work",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://smkvbastar.ac.in/en/page/academic-programmes.aspx",
+          "admissionsUrl": "https://smkvbastar.ac.in/en/page/admission-details.aspx?tag=MzE%3D",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Dharampura-2, Jagdalpur institutional profile; issuer academic table and historical admission archive",
+          "evidenceNote": "Issuer names two-year degree; university operates multiple facilities. Verify teaching location and latest notice. No applicant merit records or current eligibility reproduced."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rama-devi-womens-university",
+      "name": "Rama Devi Women's University",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "officialWebsite": "https://rdwu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A. Gender Studies",
+          "level": "Postgraduate",
+          "durationLabel": "4-semester curriculum (2022 admission batch framework)",
+          "programmeSourceUrl": "https://rdwu.ac.in/pdf/syllabus/PG/Gender-Studies-Syb-PG.pdf#page=1",
+          "admissionsUrl": "https://rdwu.ac.in/AdmissionPG.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Vidya Vihar, Bhubaneswar; Controller-signed curriculum effective 2022 admission batch",
+          "evidenceNote": "Issuer syllabus identifies MA and four-semester framework. Current programme list identifies Gender Studies. Verify new-cycle duration and rules.",
+          "additionalSourceUrl": "https://rdwu.ac.in/AcademicSyllabus.aspx"
+        },
+        {
+          "programmeName": "M.Sc. Biotechnology",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters; historical 2024 notice)",
+          "programmeSourceUrl": "https://rdwu.ac.in/pdf/17.pdf#page=2",
+          "admissionsUrl": "https://rdwu.ac.in/AdmissionPG.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Vidya Vihar, Bhubaneswar; historical 2024 DBT-supported programme notice",
+          "evidenceNote": "Issuer historical document specifies duration for that cohort; general PG page identifies separate routes. Confirm latest intake and requirements; no funding guarantee."
+        }
+      ]
+    }
+  ]
+}

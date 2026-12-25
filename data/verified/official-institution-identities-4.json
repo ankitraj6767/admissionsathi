@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility",
+  "notes": [
+    "sourceId is a local provenance key, not a government registry identifier.",
+    "Government PMSSY, DPIIT and Ministry of Education listings establish identity only; clinical activity, historical metrics, programme availability and approval are not imported.",
+    "Design labels describe the institution identity only; no database programme category, programme relation or eligibility inferred."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-aiims-bathinda",
+      "name": "All India Institute of Medical Sciences Bathinda",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsbathinda.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://aiimsbathinda.edu.in/Contact.aspx",
+      "aliases": [
+        "AIIMS Bathinda"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institution contact identifies Mandi Dabwali Road, Bathinda, Punjab."
+    },
+    {
+      "sourceId": "issuer-aiims-gorakhpur",
+      "name": "All India Institute of Medical Sciences Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsgorakhpur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://aiimsgorakhpur.edu.in/",
+      "aliases": [
+        "AIIMS Gorakhpur"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institution site identifies Kunraghat, Gorakhpur, Uttar Pradesh."
+    },
+    {
+      "sourceId": "issuer-aiims-raebareli",
+      "name": "All India Institute of Medical Sciences Raebareli",
+      "city": "Raebareli",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsrbl.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index4.php?font=Normal&lang=1&level=0&lid=108&linkid=81",
+      "locationSource": "https://recruitment.aiimsrbl.edu.in/",
+      "aliases": [
+        "AIIMS Raebareli"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer site identifies Dalmau Road, Munshiganj, Raebareli, Uttar Pradesh."
+    },
+    {
+      "sourceId": "issuer-aiims-bibinagar",
+      "name": "All India Institute of Medical Sciences Bibinagar",
+      "city": "Bibinagar",
+      "state": "Telangana",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsbibinagar.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://aiimsbibinagar.edu.in/pdf/AiimsBibinagarLocation.pdf#page=1",
+      "aliases": [
+        "AIIMS Bibinagar"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institution location document identifies Bibinagar, Telangana; not central Hyderabad."
+    },
+    {
+      "sourceId": "issuer-aiims-kalyani",
+      "name": "All India Institute of Medical Sciences Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimskalyani.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://recruitments.aiimskalyani.edu.in/",
+      "aliases": [
+        "AIIMS Kalyani"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institution site identifies the NH-34 connector campus at Basantapur, Saguna, Kalyani, West Bengal."
+    },
+    {
+      "sourceId": "issuer-aiims-nagpur",
+      "name": "All India Institute of Medical Sciences Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsnagpur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://aiimsnagpur.edu.in/about-us",
+      "aliases": [
+        "AIIMS Nagpur"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies the permanent MIHAN campus in Nagpur, Maharashtra."
+    },
+    {
+      "sourceId": "issuer-aiims-rajkot",
+      "name": "All India Institute of Medical Sciences Rajkot",
+      "city": "Khandheri",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "category": "Medical",
+      "categorySlug": "medical",
+      "website": "https://aiimsrajkot.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://recruite.aiimsrajkot.edu.in/contact",
+      "aliases": [
+        "AIIMS Rajkot"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Khanderi (also Khandheri), Rajkot district, Gujarat; village campus, not city-centre address."
+    },
+    {
+      "sourceId": "issuer-nid-ahmedabad",
+      "name": "National Institute of Design Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "category": "Design",
+      "categorySlug": null,
+      "website": "https://www.nid.edu/",
+      "governmentSource": "https://www.dpiit.gov.in/ministry/our-organisation",
+      "locationSource": "https://nid.edu/about/campuses.html",
+      "aliases": [
+        "NID Ahmedabad"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main Ahmedabad campus at Paldi, Gujarat; other campuses of the same institute are not separate identity rows."
+    },
+    {
+      "sourceId": "issuer-nid-andhra-pradesh",
+      "name": "National Institute of Design Andhra Pradesh",
+      "city": "Sakhamuru",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "Design",
+      "categorySlug": null,
+      "website": "https://www.nid.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "locationSource": "https://nid.ac.in/contact-us",
+      "aliases": [
+        "NID AP",
+        "NID Andhra Pradesh"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies the Sakhamuru, Mandadam campus in Amaravati region, Andhra Pradesh."
+    },
+    {
+      "sourceId": "issuer-nid-assam",
+      "name": "National Institute of Design Assam",
+      "city": "Jorhat",
+      "state": "Assam",
+      "ownership": "Government",
+      "category": "Design",
+      "categorySlug": null,
+      "website": "https://nidj.ac.in/en/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "locationSource": "https://nidj.ac.in/en/contact-us/",
+      "aliases": [
+        "NID Assam",
+        "NID Jorhat"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Campus address Tocklai, Rajabari, Jorhat, Assam."
+    },
+    {
+      "sourceId": "issuer-nid-haryana",
+      "name": "National Institute of Design Haryana",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "ownership": "Government",
+      "category": "Design",
+      "categorySlug": null,
+      "website": "https://www.nidh.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "locationSource": "https://www.nidh.ac.in/_files/ugd/f0c2c3_f4c153070157453c88abb2415defc913.pdf#page=2",
+      "aliases": [
+        "NID Haryana",
+        "NID Kurukshetra"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institution RTI manual identifies the Kurukshetra campus, Haryana."
+    },
+    {
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "name": "National Institute of Design Madhya Pradesh",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "category": "Design",
+      "categorySlug": null,
+      "website": "https://nidmp.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "locationSource": "https://nidmp.ac.in/about-the-institute/",
+      "aliases": [
+        "NID MP",
+        "NID Bhopal"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institution identifies the campus at Acharpura in Bhopal, Madhya Pradesh."
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "name": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.efluniversity.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.efluniversity.ac.in/contact-us.php",
+      "aliases": [
+        "EFLU",
+        "English and Foreign Languages University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main Hyderabad campus near Tarnaka; constituent Lucknow and Shillong campuses excluded."
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "name": "Maulana Azad National Urdu University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://manuu.edu.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://manuu.edu.in/contact",
+      "aliases": [
+        "MANUU"
+      ],
+      "legacyDomains": [
+        "manuu.ac.in"
+      ],
+      "locationNote": "Hyderabad main campus at Gachibowli; historic manuu.ac.in site links new university website. Other campuses excluded."
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "name": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.cukerala.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cukerala.ac.in/About/About_CUK_Location",
+      "aliases": [],
+      "legacyDomains": [],
+      "locationNote": "Main Tejaswini Hills campus at Periye, Kasaragod district; distinct law and capital-centre campuses excluded."
+    }
+  ]
+}

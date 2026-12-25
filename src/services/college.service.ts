@@ -16,7 +16,7 @@ import {
     listSimilarColleges,
     type CollegeListFilters,
 } from '@/db/repositories/college.repository';
-import { aggregateCollegeRating, listCollegeReviewPreviews } from '@/db/repositories/content.repository';
+import { aggregateCollegeRating, aggregateDirectoryReviewRatings, listCollegeReviewPreviews } from '@/db/repositories/content.repository';
 import {
     findCourseIdBySlug,
     getCourseCategoryBySlug,
@@ -31,6 +31,7 @@ import {
     STUDY_MODES,
 } from '@/config/constants';
 import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from '@/lib/cache';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import type { FilterGroup } from '@/components/shared/filter-panel';
 import type { CollegeDoc } from '@/db/models/college.model';
 import type { Paginated, SortOption } from '@/types/common';
@@ -38,7 +39,7 @@ import type { Paginated, SortOption } from '@/types/common';
 export const COLLEGE_SORTS: SortOption[] = [
     { label: 'Recommended (catalogue)', value: 'relevance' },
     { label: 'Recorded NIRF rank', value: 'ranking' },
-    { label: 'Recorded review rating', value: 'rating' },
+    { label: 'Stored catalogue rating', value: 'rating' },
     { label: 'Recorded fee: low to high', value: 'fee-low' },
     { label: 'Recorded fee: high to low', value: 'fee-high' },
     { label: 'Recorded average package', value: 'placement' },
@@ -115,6 +116,7 @@ const COLLEGE_DIRECTORY_PROJECTION = {
     slug: 1,
     shortName: 1,
     'logo.url': 1,
+    'logo.mediaId': 1,
     cityName: 1,
     stateName: 1,
     ownership: 1,
@@ -122,21 +124,45 @@ const COLLEGE_DIRECTORY_PROJECTION = {
     approvals: 1,
     accreditation: 1,
     'feeRange.min': 1, 'feeRange.currency': 1,
-    'rating.overall': 1,
-    'rating.count': 1,
     'ranking.nirfOverall': 1, 'ranking.nirfCategory': 1, 'ranking.nirfCategoryName': 1, 'ranking.year': 1,
     'placement.averagePackage': 1,
     'placement.placementPercentage': 1,
+    'placement.year': 1,
     isFeatured: 1,
     isVerified: 1,
 } as const;
 
+export type DirectoryCollegeDoc = CollegeDoc & {
+    directoryReview: { count: number; average: number | null } | null;
+};
+
+async function loadDirectoryCollegePage(filters: CollegeListFilters): Promise<Paginated<DirectoryCollegeDoc>> {
+    const result = await listColleges(filters, COLLEGE_DIRECTORY_PROJECTION);
+    const ids = [...new Set(result.items.map(item => String(item._id)).filter(id => /^[a-f0-9]{24}$/i.test(id)))].slice(0,24);
+    let summaries: Awaited<ReturnType<typeof aggregateDirectoryReviewRatings>> | null = null;
+    if (ids.length) {
+        try { summaries = await withHealthyReads(() => aggregateDirectoryReviewRatings(ids)); }
+        catch (error) { if (!(error instanceof UncacheableRead)) throw error; }
+    }
+    const byId = new Map((summaries ?? []).map(row => [String(row._id), row]));
+    const readIds = new Set(ids);
+    const items = result.items.map(college => {
+        const id = String(college._id);
+        const row = byId.get(id);
+        const valid = row && Number.isSafeInteger(row.count) && row.count > 0 && Number.isFinite(row.average) && row.average >= 1 && row.average <= 5;
+        const directoryReview = summaries === null || !readIds.has(id) ? null
+            : row ? valid ? { count: row.count, average: row.average } : null
+                : { count: 0, average: null };
+        return { ...college, directoryReview };
+    });
+    return toPlain({ ...result, items });
+}
+
 export const searchColleges = cachePublicFirstPage(
-    async (filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> =>
-        toPlain(await listColleges(filters, COLLEGE_DIRECTORY_PROJECTION)),
-    'college-directory-search-v2-recorded-facets',
+    loadDirectoryCollegePage,
+    'college-directory-search-v3-approved-review-summary',
     {
-        tags: [CACHE_TAGS.colleges, CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.geo, CACHE_TAGS.exams],
+        tags: [CACHE_TAGS.colleges, CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.geo, CACHE_TAGS.exams, CACHE_TAGS.reviews],
         revalidate: CACHE_TTL.medium,
         firstPage: { page: 1, pageSize: 12 },
         defaultSort: 'relevance',
@@ -167,7 +193,7 @@ export async function buildCollegeFilterGroups(
         { key: 'exam', label: 'Exam linked in catalogue', type: 'select', options: facets.exams, collapsed: true },
         { key: 'mode', label: 'Study mode (recorded)', type: 'radio', options: facets.modes, collapsed: true },
         { key: 'ranking', label: 'Recorded NIRF overall rank', type: 'select', options: facets.ranking, collapsed: true },
-        { key: 'rating', label: 'Recorded review rating', type: 'radio', options: facets.rating, collapsed: true },
+        { key: 'rating', label: 'Stored catalogue rating', type: 'radio', options: facets.rating, collapsed: true },
         { key: 'feeMax', label: 'Recorded annual fee (₹, from)', type: 'select', options: facets.fees },
         { key: 'placement', label: 'Recorded placement rate', type: 'radio', options: facets.placement, collapsed: true },
         { key: 'hostel', label: 'Hostel', type: 'radio', options: facets.hostel, collapsed: true },
@@ -221,16 +247,16 @@ export function getCollegeExamLinks(examIds: string[]) {
 }
 
 export const getCollegeOverviewLists = cached(
-    async (college: Pick<CollegeDoc, '_id' | 'state' | 'categories'>) => {
+    async (college: Pick<CollegeDoc, '_id' | 'name' | 'state' | 'categories'>) => {
         const collegeId = String(college._id);
         const [reviews, similar, rankings] = await Promise.all([
             listCollegeReviewPreviews(collegeId),
             listSimilarColleges(college, 5),
-            listCollegeRankings(collegeId),
+            listCollegeRankings(collegeId, college.name),
         ]);
         return toPlain({ reviews, similar, rankings });
     },
-    ['college-overview-lists-v2-review-privacy'],
+    ['college-overview-lists-v3-ranking-evidence'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 

@@ -81,6 +81,7 @@ export async function getCourseCategoryBySlug(slug: string): Promise<CourseCateg
 
 export interface CourseListFilters {
     q?: string;
+    unresolvedFilters?: string[];
     categorySlug?: string;
     categoryId?: string;
     level?: string;
@@ -116,7 +117,9 @@ export async function listPopularCourseOptions(): Promise<{ label: string; value
 }
 
 export async function listCourses(filters: CourseListFilters): Promise<Paginated<CourseDoc>> {
-    const filter: FilterQuery<CourseDoc> = { ...PUBLISHED };
+    const empty = () => ({ items: [], page: filters.page ?? 1, pageSize: filters.pageSize ?? 12, total: 0, totalPages: 1, hasNext: false, hasPrev: false });
+    if (filters.unresolvedFilters?.length) return empty();
+    const filter: FilterQuery<CourseDoc> = { ...PUBLISHED, isDeleted: { $ne: true } };
 
     if (filters.q) {
         Object.assign(filter, catalogQuery([filters.q], 'course'));
@@ -125,15 +128,26 @@ export async function listCourses(filters: CourseListFilters): Promise<Paginated
     if (filters.categorySlug && !filters.categoryId) {
         const category = await getCourseCategoryBySlug(filters.categorySlug);
         if (!category) {
-            return { items: [], page: 1, pageSize: 12, total: 0, totalPages: 1, hasNext: false, hasPrev: false };
+            return empty();
         }
         filter.category = category._id;
     }
     if (filters.level) filter.level = filters.level;
     if (filters.studyMode) filter.studyModes = filters.studyMode;
-    if (filters.durationMax) filter.durationMonths = { $lte: filters.durationMax };
+    if (filters.durationMax !== undefined) {
+        if (!Number.isSafeInteger(filters.durationMax) || filters.durationMax < 1 || filters.durationMax > 120) return empty();
+        filter.durationMonths = { $type: 'number', $gte: 1, $lte: filters.durationMax };
+    }
     if (filters.examId) filter.entranceExams = filters.examId;
-    if (filters.feeMax) filter['averageFee.min'] = { $lte: filters.feeMax };
+    if (filters.feeMax !== undefined) {
+        if (!Number.isFinite(filters.feeMax) || filters.feeMax < 0 || filters.feeMax > Number.MAX_SAFE_INTEGER) return empty();
+        filter['averageFee.currency'] = 'INR';
+        filter['averageFee.min'] = { $type: 'number', $gte: 0, $lte: filters.feeMax };
+    }
+    const scalarConditions: object[] = [];
+    if (filters.durationMax !== undefined) scalarConditions.push({ $isNumber: '$durationMonths' });
+    if (filters.feeMax !== undefined) scalarConditions.push({ $isNumber: '$averageFee.min' }, { $eq: ['$averageFee.currency', 'INR'] });
+    if (scalarConditions.length) filter.$and = [...(filter.$and ?? []), { $expr: { $and: scalarConditions } }];
     if (filters.featured) filter.isFeatured = true;
 
     return paginate<CourseDoc>(Course, {

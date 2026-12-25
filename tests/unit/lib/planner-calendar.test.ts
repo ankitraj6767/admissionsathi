@@ -26,6 +26,20 @@ describe('personal iCalendar export', () => {
         expect(ics.endsWith('END:VCALENDAR\r\n')).toBe(true);
     });
 
+    it('excludes past personal dates unless explicitly included and labels them without changing calendar precision', () => {
+        const past = { ...dated, id: 'past', targetDate: '2020-01-02', status: 'applied' as const };
+        const today = { ...dated, id: 'today', targetDate: '2026-12-25' };
+        const snapshot = new Date(2026, 11, 25, 12);
+        expect(calendarEligiblePlans([past, today, dated], '2026-12-25')).toEqual([today, dated]);
+        expect(calendarEligiblePlans([past, today, dated], '2026-12-25', true)).toEqual([past, today, dated]);
+        expect(buildPlannerCalendar([past, today, dated], snapshot)).not.toContain('20200102');
+        const historical = buildPlannerCalendar([past, today, dated], snapshot, true).replace(/\r\n /g, '');
+        expect(historical).toContain('DTSTART;VALUE=DATE:20200102');
+        expect(historical).toContain('SUMMARY:[Past personal date] Personal target:');
+        expect(historical).toContain('not an upcoming task');
+        expect(historical).toContain('DTSTART;VALUE=DATE:20261225');
+    });
+
     it('escapes newlines and delimiter characters instead of injecting calendar properties', () => {
         const text = 'College, One;\\nName\r\nATTENDEE:mailto:fake@test.test';
         expect(escapeCalendarText(text)).toBe('College\\, One\\;\\\\nName\\nATTENDEE:mailto:fake@test.test');

@@ -109,7 +109,30 @@ describe('browser-private planner import', () => {
         fireEvent.click(within(manual).getByRole('button', { name: /Add to my plan/i }));
         await waitFor(() => expect(download).toBeEnabled());
         fireEvent.click(download);
-        expect(mocks.download).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ college: 'Personal plan', targetDate: '2028-02-29' })]);
+        expect(mocks.download).toHaveBeenCalledExactlyOnceWith([expect.objectContaining({ college: 'Personal plan', targetDate: '2028-02-29' })], false, expect.any(Date));
         expect(mocks.fetch).not.toHaveBeenCalled();
     });
+    it('requires explicit historical export and checks the latest date at download', async () => {
+        const past = createPlan({ college: 'Past plan', programme: '', targetDate: '2000-01-01' }, 'past');
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([past]));
+        render(<AdmissionPlanner />);
+        await screen.findByRole('article', { name: 'Past plan' });
+        const download = screen.getByRole('button', { name: 'Download calendar (.ics)' });
+        expect(download).toBeDisabled();
+        fireEvent.click(screen.getByRole('checkbox', { name: /include 1 past personal date/i }));
+        expect(download).toBeEnabled();
+        expect(mocks.download).not.toHaveBeenCalled();
+        fireEvent.click(download);
+        expect(mocks.download).toHaveBeenCalledExactlyOnceWith([past], true, expect.any(Date));
+        fireEvent.click(screen.getByRole('checkbox', { name: /include 1 past personal date/i }));
+        const upcoming = { ...past, targetDate: '2099-01-01' };
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([upcoming]));
+        fireEvent(window, new Event('focus'));
+        expect(download).toBeEnabled();
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([past]));
+        fireEvent.click(download);
+        expect(mocks.download).toHaveBeenCalledTimes(1);
+        expect(screen.getByText('No active plans have a personal target date in the selected scope now.')).toBeInTheDocument();
+    });
+
 });

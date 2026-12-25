@@ -8,7 +8,8 @@ export interface CourseCardData {
     level: string;
     durationLabel: string;
     feeMin?: number;
-    collegeCount: number;
+    feeCurrency?: string;
+    collegeCount?: number;
     icon?: string;
     themeColor?: string;
     isFeatured?: boolean;
@@ -23,7 +24,8 @@ export function toCourseCard(course: CourseDoc): CourseCardData {
         level: course.level,
         durationLabel: course.durationLabel,
         feeMin: course.averageFee?.min,
-        collegeCount: course.collegeCount ?? 0,
+        feeCurrency: course.averageFee?.currency,
+        collegeCount: course.collegeCount,
         icon: course.icon,
         themeColor: course.themeColor,
         isFeatured: course.isFeatured,

@@ -1,4 +1,5 @@
 import { describe,expect,it } from 'vitest';
+import supplemental from '../../../data/verified/rank-neutral-admission-notices-2.json';
 import manifest from '../../../data/verified/rank-neutral-admission-notices-1.json';
 import { validateRankNeutralAdmissionNotices,rankNeutralAdmissionNotices,filterRankNeutralAdmissionNotices,formatRankNeutralAdmissionTiming,rankNeutralTimingLabel } from '@/lib/rank-neutral-admission-notices';
 describe('regional admission reference notices',()=>{
@@ -8,7 +9,20 @@ describe('regional admission reference notices',()=>{
         expect(rows.flatMap(r=>r.milestones)).toHaveLength(15);
         expect(new Set(rows.map(r=>r.sourceId)).size).toBe(12);
         expect(rows.every(r=>!('rankingSource' in r))).toBe(true);
-        expect(rankNeutralAdmissionNotices).toEqual(rows);
+        expect(rankNeutralAdmissionNotices.slice(0,12)).toEqual(rows);
+    });
+    it('pins the nine supplemental government identities and corrected schedules',()=>{
+        const rows=validateRankNeutralAdmissionNotices(supplemental).rows;
+        expect(rows).toHaveLength(9);
+        expect(rows.flatMap(row=>row.milestones)).toHaveLength(15);
+        expect(rankNeutralAdmissionNotices).toHaveLength(21);
+        expect(new Set(rankNeutralAdmissionNotices.map(row=>row.sourceId)).size).toBe(21);
+        expect(rows.find(row=>row.id==='goa-mba-round1-2027')?.milestones[0]?.timing).toEqual({precision:'day',date:'2027-03-05'});
+        expect(rows.find(row=>row.id==='cuk-cuet-pg-2027')?.milestones.every(m=>m.certainty==='tentative')).toBe(true);
+        expect(rows.find(row=>row.id==='cujammu-pg-2027')?.milestones).toEqual([]);
+        const changed=structuredClone(supplemental);
+        changed.rows[1]!.sourceUrl='https://unverified.cukashmir.in/notice.pdf';
+        expect(()=>validateRankNeutralAdmissionNotices(changed)).toThrow();
     });
     it('never accepts changed identity, source, cycle or date',()=>{
         for(const field of ['sourceId','sourceUrl','city','cycle','governmentSource'] as const){

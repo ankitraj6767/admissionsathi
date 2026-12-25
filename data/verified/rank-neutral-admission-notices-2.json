@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Government issuer admission references; exact programme and notice timing only, not live availability or eligibility",
+  "rows": [
+    {
+      "id": "goa-mba-round1-2027",
+      "sourceId": "issuer-goa-university",
+      "institutionName": "Goa University",
+      "city": "Taleigao",
+      "state": "Goa",
+      "officialWebsite": "https://unigoa.ac.in/",
+      "governmentSource": "https://www.goa.gov.in/department/goa-university/",
+      "campusScope": "Taleigao university admission index",
+      "programme": "MBA and MBA (Financial Services)",
+      "cycle": "2027–28, Round I",
+      "sourceUrl": "https://unigoa.ac.in/pockets/admission-news.html",
+      "summary": "The university admission news index lists Round I applications for both named MBA programmes and the March deadline.",
+      "limitation": "The index is accessible; the linked notice could not be reopened. No application start, closing time, admission route, eligibility or live application status is asserted.",
+      "milestones": [
+        {
+          "label": "Round I application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuk-cuet-pg-2027",
+      "sourceId": "issuer-central-university-kashmir",
+      "institutionName": "Central University of Kashmir",
+      "city": "Ganderbal",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://cukashmir.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Green Campus, Ganderbal; national CUET-PG schedule reproduced by university",
+      "programme": "Listed postgraduate programmes via CUET (PG)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://docs.cukashmir.in/docs/home/1798020693193-Admission-Notificatio-24122026161139.pdf",
+      "summary": "The university notification lists postgraduate programme routes and reproduces a tentative national exam registration timetable.",
+      "limitation": "These are national CUET (PG) application activity dates, not Central University of Kashmir admission or counselling deadlines. The beta domain identifies the existing university site. Programme-specific routes and eligibility are in the issuer notice; no admission guarantee or precise closing time is asserted.",
+      "milestones": [
+        {
+          "label": "CUET (PG) regular registration (national)",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-12-21",
+            "endDate": "2027-01-11"
+          }
+        },
+        {
+          "label": "CUET (PG) late registration activity (national; see issuer conditions)",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-12",
+            "endDate": "2027-01-15"
+          }
+        },
+        {
+          "label": "CUET (PG) correction activity (national)",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-16",
+            "endDate": "2027-01-18"
+          }
+        }
+      ],
+      "relatedUrl": "https://cukashmir.in/pages/admissions/cuet-pg-2027",
+      "noticeDate": "2026-12-23"
+    },
+    {
+      "id": "cujammu-pg-2027",
+      "sourceId": "issuer-central-university-jammu",
+      "institutionName": "Central University of Jammu",
+      "city": "Bagla",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.cujammu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Central University of Jammu, Bagla campus; PG admission index",
+      "programme": "Postgraduate programmes via CUET (PG)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://cujammu.ac.in/en/pgadmissions/",
+      "summary": "The current section identifies the 2027–28 PG cycle and links the national CUET (PG) 2027 public notice and programme codes.",
+      "limitation": "Older paragraphs on this index concern 2026 registration and must not be used for the 2027 cycle. No university-specific deadline has been verified.",
+      "milestones": []
+    },
+    {
+      "id": "iiitdm-kurnool-phd-jan-2027",
+      "sourceId": "issuer-iiitdm-kurnool",
+      "institutionName": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://iiitk.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf",
+      "campusScope": "Kurnool doctoral programme; reopened full-time applications",
+      "programme": "Full-time Ph.D. programmes",
+      "cycle": "January 2027 session",
+      "sourceUrl": "https://iiitk.ac.in/Phd-Admissions-jan2027/page",
+      "summary": "The January 2027 full-time application reopening gives a revised deadline. Department-specific interview timing and results schedules are published separately within the page.",
+      "limitation": "Historical scheduled activity, not proof interviews/results occurred on those dates. Other part-time schemes have different dates; seat acceptance/reporting dates are not provided here.",
+      "milestones": [
+        {
+          "label": "Reopened full-time application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-15"
+          }
+        },
+        {
+          "label": "Scheduled shortlisted applicant notification",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-20"
+          }
+        },
+        {
+          "label": "Tentative department-dependent interview schedule",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-11-30",
+            "endDate": "2026-12-01"
+          }
+        },
+        {
+          "label": "Scheduled final results publication",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nituk-phd-even-2027",
+      "sourceId": "issuer-nit-uttarakhand",
+      "institutionName": "National Institute of Technology Uttarakhand",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "officialWebsite": "https://www.nituk.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24",
+      "campusScope": "Operating Srinagar Garhwal campus; PhD even semester notice",
+      "programme": "Ph.D. programmes",
+      "cycle": "Even Semester 2027",
+      "sourceUrl": "https://nituk.ac.in/uploads/topics/17916321374212.pdf#page=6",
+      "summary": "The institute brochure gives the original application and selection timetable for the even semester doctoral intake.",
+      "limitation": "Historical brochure schedule only, not evidence actual selection occurred or that a new round is available. Check later institute notices.",
+      "milestones": [
+        {
+          "label": "Original brochure application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-16"
+          }
+        },
+        {
+          "label": "Scheduled eligible-list publication",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-25"
+          }
+        },
+        {
+          "label": "Scheduled test/interview",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-09"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neigrihms-md-ms-round3-2026",
+      "sourceId": "issuer-neigrihms-shillong",
+      "institutionName": "North Eastern Indira Gandhi Regional Institute of Health and Medical Sciences",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "officialWebsite": "https://neigrihms.gov.in/",
+      "governmentSource": "https://www.mohfw.gov.in/sites/default/files/FinalforNetEnglishMoHFW040222_1.pdf#page=408",
+      "campusScope": "Mawdiangdiang, Shillong; institute PG counselling notice",
+      "programme": "MD/MS",
+      "cycle": "2026–27, counselling Round 3",
+      "sourceUrl": "https://neigrihms.gov.in/Latest%20News/academics/2026/PG/PG%202026-27/Counselling%20Notice%20to%20candidates.pdf#page=1",
+      "summary": "The institute issued an application-document submission and counselling schedule for its specified third round.",
+      "limitation": "Historical institute-specific counselling only; the notice determines participating categories and rules. Not national counselling equivalent, current seat availability or personal eligibility.",
+      "milestones": [
+        {
+          "label": "Round 3 document submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-08"
+          }
+        },
+        {
+          "label": "Round 3 scheduled counselling",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-11"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lnmu-community-health-2026",
+      "sourceId": "issuer-lalit-narayan-mithila-university",
+      "institutionName": "Lalit Narayan Mithila University",
+      "city": "Darbhanga",
+      "state": "Bihar",
+      "officialWebsite": "https://lnmu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated%20State%20%20University%20List.pdf#page=3",
+      "campusScope": "Darbhanga issuing university; conditional proposed certificate session",
+      "programme": "Certificate in Community Health and Wellness",
+      "cycle": "Proposed December 2026 – November 2027",
+      "sourceUrl": "https://www.lnmu.ac.in/upload/Notice/19-Nov-20261510.pdf#page=1",
+      "summary": "The Registrar notification describes a proposed certificate session conditional on required approvals and administrative formalities.",
+      "limitation": "The proposed session is not an application period or a degree programme. No actual application deadline, availability, approval, award or personal eligibility has been verified.",
+      "milestones": [],
+      "noticeDate": "2026-11-17"
+    },
+    {
+      "id": "bgsbu-rajouri-nursing-2026",
+      "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+      "institutionName": "Baba Ghulam Shah Badshah University",
+      "city": "Rajouri",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.bgsbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=15",
+      "campusScope": "Rajouri campus only; other nursing college locations in the same notice excluded",
+      "programme": "B.Sc. Nursing",
+      "cycle": "2026–27",
+      "sourceUrl": "https://www.bgsbu.ac.in/api/files/26828/download#page=1",
+      "summary": "The university nursing admission notification includes the Rajouri college and its application timetable.",
+      "limitation": "Historical notice; no current 2027 cycle, seat, approval or programme eligibility assertion. Jammu and Kishtwar campuses are not covered by this profile.",
+      "milestones": [
+        {
+          "label": "Historical application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-07-15"
+          }
+        }
+      ],
+      "noticeDate": "2026-05-15"
+    },
+    {
+      "id": "nitmizoram-btech-reporting-2026",
+      "sourceId": "issuer-nit-mizoram",
+      "institutionName": "National Institute of Technology Mizoram",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "officialWebsite": "https://nitmz.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "campusScope": "Aizawl operating campus; previously allotted JoSAA/CSAB students",
+      "programme": "B.Tech. physical reporting",
+      "cycle": "2026–27",
+      "sourceUrl": "https://nitmz.ac.in/admissions/b-tech-admissions/",
+      "summary": "The institute B.Tech. admission page includes the physical reporting period for students already allotted through JoSAA or CSAB.",
+      "limitation": "Historical post-allotment reporting only, not an application period or evidence of any current seat allocation.",
+      "milestones": [
+        {
+          "label": "Physical reporting for allotted students",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-08-17",
+            "endDate": "2026-08-21"
+          }
+        }
+      ]
+    }
+  ]
+}

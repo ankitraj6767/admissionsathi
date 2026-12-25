@@ -33,4 +33,18 @@ describe('college directory UX',()=>{
         expect(screen.getByRole('link',{name:'Last available page'})).toHaveAttribute('href','/colleges?q=law&page=2');
         expect(screen.queryByText(/Showing/)).toBeNull();
     });
+
+    it('withholds stale stored ratings and unsupported image URLs, distinguishes actual zero and approved counts',()=>{
+        const base={id:'id',name:'College',slug:'college',cityName:'Delhi',stateName:'Delhi',ownership:'Government',approvals:[],accreditation:[],rating:4.9,ratingCount:800,logoUrl:'https://unsupported.example/logo.png',averagePackage:100000,placementYear:2025};
+        const {rerender,container}=render(<CollegeCard college={base}/>);
+        expect(screen.getByText('Approved review summary unavailable')).toBeInTheDocument();
+        expect(container.querySelector('img')?.getAttribute('src')).not.toContain('unsupported.example');
+        expect(screen.getByText(/Placement reporting: 2025/)).toBeInTheDocument();
+        rerender(<CollegeCard college={{...base,reviewStatus:'approved',ratingCount:0,rating:undefined}}/>);
+        expect(screen.getByText('No published reviews')).toBeInTheDocument();
+        rerender(<CollegeCard college={{...base,reviewStatus:'approved',ratingCount:2,rating:4.5}}/>);
+        expect(screen.queryByText('Approved review summary unavailable')).not.toBeInTheDocument();
+        expect(screen.queryByText('No published reviews')).not.toBeInTheDocument();
+        expect(container.textContent).toContain('4.5');
+    });
 });

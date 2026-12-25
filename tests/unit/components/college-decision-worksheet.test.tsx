@@ -2,7 +2,7 @@
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CollegeDecisionWorksheet } from '@/components/college-decision/college-decision-worksheet';
-import { DECISION_STORAGE_KEY } from '@/lib/college-decision';
+import { createDecisionCandidate, DECISION_STORAGE_KEY, emptyDecisionWorksheet, encodeDecisionWorksheet, decodeDecisionWorksheet } from '@/lib/college-decision';
 const mocks = vi.hoisted(() => ({ fetch: vi.fn(), download: vi.fn() }));
 vi.mock('@/hooks/use-comparison', () => ({ useComparison: () => ({ slugs: ['public-a', 'public-b'], ready: true }) }));
 vi.mock('@/lib/college-decision-export', () => ({ downloadDecisionCsv: mocks.download }));
@@ -54,4 +54,41 @@ describe('private choice worksheet', () => {
         await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Local storage is unavailable'));
         expect(localStorage.getItem(DECISION_STORAGE_KEY)).toBe('{"version":99}');
     });
+    it('does not overwrite a concurrent tab’s independent ratings, notes or weights', async () => {
+        const candidate = createDecisionCandidate('Shared college', 'shared');
+        const initial = { ...emptyDecisionWorksheet(), candidates: [candidate] };
+        localStorage.setItem(DECISION_STORAGE_KEY, encodeDecisionWorksheet(initial));
+        render(<CollegeDecisionWorksheet />);
+        await screen.findByRole('heading', { name: 'Shared college' });
+        localStorage.setItem(DECISION_STORAGE_KEY, encodeDecisionWorksheet({ ...initial, weights: { ...initial.weights, career: 3 }, candidates: [{ ...candidate, notes: { ...candidate.notes, career: 'Other tab' }, ratings: { ...candidate.ratings, career: 5 } }] }));
+        fireEvent.change(screen.getByLabelText('Shared college Programme fit rating'), { target: { value: '4' } });
+        expect(decodeDecisionWorksheet(localStorage.getItem(DECISION_STORAGE_KEY))).toMatchObject({ weights: { career: 3 }, candidates: [{ ratings: { career: 5, programme: 4 }, notes: { career: 'Other tab' } }] });
+    });
+    it('does not resurrect a concurrent removal from a stale rendered field', async () => {
+        const candidate = createDecisionCandidate('Gone college', 'gone');
+        localStorage.setItem(DECISION_STORAGE_KEY, encodeDecisionWorksheet({ ...emptyDecisionWorksheet(), candidates: [candidate] }));
+        render(<CollegeDecisionWorksheet />);
+        const rating = await screen.findByLabelText('Gone college Programme fit rating');
+        localStorage.setItem(DECISION_STORAGE_KEY, encodeDecisionWorksheet(emptyDecisionWorksheet()));
+        fireEvent.change(rating, { target: { value: '5' } });
+        expect(screen.getByRole('alert')).toHaveTextContent('no longer in the worksheet');
+        expect(screen.queryByRole('heading', { name: 'Gone college' })).not.toBeInTheDocument();
+        expect(decodeDecisionWorksheet(localStorage.getItem(DECISION_STORAGE_KEY))?.candidates).toEqual([]);
+    });
+    it('requires a fresh confirmation before removing concurrently edited work, then restores focus', async () => {
+        const candidate = createDecisionCandidate('Edited college', 'edited');
+        const initial = { ...emptyDecisionWorksheet(), candidates: [candidate] };
+        localStorage.setItem(DECISION_STORAGE_KEY, encodeDecisionWorksheet(initial));
+        render(<CollegeDecisionWorksheet />);
+        fireEvent.click(await screen.findByRole('button', { name: 'Remove Edited college' }));
+        localStorage.setItem(DECISION_STORAGE_KEY, encodeDecisionWorksheet({ ...initial, candidates: [{ ...candidate, notes: { ...candidate.notes, career: 'New notes' } }] }));
+        fireEvent.click(screen.getByRole('button', { name: 'Confirm removal' }));
+        expect(screen.getByRole('alert')).toHaveTextContent('changed in another tab');
+        expect(screen.getByLabelText('Edited college Career preparation notes')).toHaveValue('New notes');
+        fireEvent.click(screen.getByRole('button', { name: 'Remove Edited college' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Confirm removal' }));
+        expect(screen.getByLabelText('College name')).toHaveFocus();
+        expect(decodeDecisionWorksheet(localStorage.getItem(DECISION_STORAGE_KEY))?.candidates).toEqual([]);
+    });
+
 });

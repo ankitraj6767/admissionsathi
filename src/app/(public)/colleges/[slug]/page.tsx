@@ -6,6 +6,7 @@ import { Badge, RatingStars } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
 import { safeWebUrl } from '@/lib/url';
+import { PublicRankingTable } from '@/components/colleges/public-ranking-table';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
 import { formatCompactINR, formatDate } from '@/lib/utils';
 import { JsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
@@ -47,7 +48,7 @@ export default async function CollegeOverviewPage({
     const [courses, exams, { reviews, similar, rankings }] = await Promise.all([
         getCollegeDetailCourses(String(college._id)),
         getCollegeExamLinks((college.examsAccepted ?? []).map(String)),
-        getCollegeOverviewLists({ _id: college._id, state: college.state, categories: college.categories }),
+        getCollegeOverviewLists({ _id: college._id, name: college.name, state: college.state, categories: college.categories }),
     ]);
 
     // Resolved once so the Contact card can decide whether to render the row at
@@ -198,30 +199,7 @@ export default async function CollegeOverviewPage({
                     ) : null}
                 </SectionCard>
 
-                {rankings.length > 0 ? (
-                    <SectionCard id="rankings" title="Rankings" icon="Trophy">
-                        <div className="overflow-x-auto"><table className="min-w-full text-left text-[12.5px]">
-                            <thead>
-                                <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                    <th className="py-2 pr-3">Publisher</th>
-                                    <th className="py-2 pr-3">Category</th>
-                                    <th className="py-2 pr-3">Year</th>
-                                    <th className="py-2">Rank</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {rankings.map((row) => (
-                                    <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
-                                        <td className="py-2.5 pr-3 text-ink">{safeWebUrl(row.sourceUrl) ? <SafeLink href={row.sourceUrl} className="font-semibold text-navy-700 underline underline-offset-2">{row.publisher}</SafeLink> : row.publisher}</td>
-                                        <td className="py-2.5 pr-3 text-ink-soft">{row.categoryName}</td>
-                                        <td className="py-2.5 pr-3 text-ink-soft">{row.year}</td>
-                                        <td className="py-2.5 font-bold text-ink">#{row.rank}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table></div>
-                    </SectionCard>
-                ) : null}
+                <PublicRankingTable rankings={rankings} />
 
                 <SectionCard id="facilities" title="Campus facilities" icon="Building2"
                     actions={<Link href={`/colleges/${college.slug}/facilities`} className="link-more">Facility details →</Link>}>

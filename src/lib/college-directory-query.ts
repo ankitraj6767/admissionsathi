@@ -59,7 +59,7 @@ const referenceKeys = ['state','city','course','category','exam'] as const;
 export const COLLEGE_FILTER_LABELS: Record<string, string> = {
     ownership: 'Ownership', approval: 'Approvals', accreditation: 'Accreditation', mode: 'Study mode',
     state: 'State', city: 'City', course: 'Course', category: 'Stream', exam: 'Exam',
-    ranking: 'NIRF rank', feeMax: 'Annual fee', rating: 'Review rating', hostel: 'Hostel', placement: 'Placement rate',
+    ranking: 'NIRF rank', feeMax: 'Annual fee', rating: 'Stored catalogue rating', hostel: 'Hostel', placement: 'Placement rate',
 };
 export function collegeNumericFilter(value?: string): number | undefined {
     return value !== undefined && /^(?:\d+)(?:\.\d+)?$/.test(value) && Number.isFinite(Number(value)) ? Number(value) : undefined;

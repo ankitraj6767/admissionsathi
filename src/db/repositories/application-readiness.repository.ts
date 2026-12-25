@@ -67,18 +67,30 @@ export async function readSavedReadinessPage(userId: string, page: number) {
     return { items, colleges, hasNext };
 }
 
+// Shared strict current owner/public identity boundary for refresh and save.
+async function findCurrentOwnedNote(userId: string, savedId: string, expectedRevision?: string) {
+    await connectToDatabase();
+    const owned = await SavedItem.findOne({ _id: savedId, user: userId, entityType: 'college' })
+        .select('_id entityId note').maxTimeMS(4_000).lean<ReadinessSavedCollege>().exec();
+    if (!owned || (owned.note !== undefined && owned.note !== null && typeof owned.note !== 'string')
+        || (expectedRevision !== undefined && readinessNoteRevision(owned.note) !== expectedRevision)) return null;
+    const college = await College.exists({ _id: owned.entityId, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true }, slug: /^[a-z0-9][a-z0-9-]{0,159}$/ }).maxTimeMS(4_000).exec();
+    if (!college) return null;
+    return owned;
+}
+
+/** Explicit, owner-only conflict recovery; no note mutation, no saved-row
+ * identifiers or unrelated private data in the returned view. */
+export async function readOwnedReadinessNote(userId: string, savedId: string): Promise<{ note: string; revision: string } | null> {
+    const owned = await findCurrentOwnedNote(userId, savedId);
+    return owned ? { note: typeof owned.note === 'string' ? owned.note : '', revision: readinessNoteRevision(owned.note) } : null;
+}
+
 /** Existing note field, owner + college + expected-note CAS. A stale note,
  * foreign row, vanished row or unavailable college gets the same result. */
 export async function saveOwnedReadinessNote(userId: string, input: ReadinessNoteInput): Promise<{ note: string; revision: string } | null> {
-    await connectToDatabase();
-    const owned = await SavedItem.findOne({ _id: input.savedId, user: userId, entityType: 'college' })
-        .select('_id entityId note').maxTimeMS(4_000).lean<ReadinessSavedCollege>().exec();
-    if (!owned || (owned.note !== undefined && owned.note !== null && typeof owned.note !== 'string')
-        || readinessNoteRevision(owned.note) !== input.expectedRevision) return null;
-    // Never expose or modify readiness for an institution that no longer has
-    // a current public record. This is an owner-private note, not a public listing.
-    const college = await College.exists({ _id: owned.entityId, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true }, slug: /^[a-z0-9][a-z0-9-]{0,159}$/ }).maxTimeMS(4_000).exec();
-    if (!college) return null;
+    const owned = await findCurrentOwnedNote(userId, input.savedId, input.expectedRevision);
+    if (!owned) return null;
     const previous = typeof owned.note === 'string' ? owned.note : '';
     // Explicit save without an edit does not trim/rewrite an older note.
     if (input.note === previous) return { note: previous, revision: readinessNoteRevision(owned.note) };

@@ -11,8 +11,8 @@ const now = new Date('2026-12-27T10:00:00Z');
 const unfold = (text: string) => text.replace(/\r\n /g, '');
 
 describe('expanded exact public notice calendar', () => {
-    it('validates all 37 private/deemed and 15 regional milestones without inventing precision', () => {
-        expect(choices).toHaveLength(52);
+    it('validates all 37 private/deemed and 30 regional milestones without inventing precision', () => {
+        expect(choices).toHaveLength(67);
         expect(choices.every(choice => validateReadinessCalendarChoice(choice))).toBe(true);
         expect(new Set(choices.map(choice => choice.key)).size).toBe(choices.length);
     });

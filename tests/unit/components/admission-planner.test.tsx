@@ -68,6 +68,23 @@ describe('planner cross-tab reliability', () => {
         ]);
     });
 
+    it('does not delete concurrently updated work before a fresh confirmation', async () => {
+        const first = createPlan({ college: 'First', programme: '', targetDate: '' }, 'first');
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([first]));
+        render(<AdmissionPlanner />);
+        const card = await screen.findByRole('article', { name: 'First' });
+        fireEvent.click(within(card).getByRole('button', { name: 'Remove from planner' }));
+        const latest = { ...first, status: 'offered' as const, completed: ['research' as const] };
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([latest]));
+        fireEvent.click(within(card).getByRole('button', { name: 'Remove plan' }));
+        expect(within(card).getByRole('alert')).toHaveTextContent('changed in another tab');
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([latest]);
+        fireEvent.click(within(card).getByRole('button', { name: 'Remove from planner' }));
+        fireEvent.click(within(card).getByRole('button', { name: 'Remove plan' }));
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([]);
+        expect(screen.getByRole('heading', { name: 'My application plans' })).toHaveFocus();
+    });
+
     it('rejects a stale detail edit and preserves the newer date', async () => {
         const first = createPlan({ college: 'First', programme: '', targetDate: '2028-01-01' }, 'first');
         window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([first]));

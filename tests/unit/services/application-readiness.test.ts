@@ -2,16 +2,17 @@ import { Types } from 'mongoose';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ReadinessLiveCollege, ReadinessSavedCollege } from '@/db/repositories/application-readiness.repository';
 
-const mocks = vi.hoisted(() => ({ read: vi.fn(), save: vi.fn(), actor: vi.fn() }));
+const mocks = vi.hoisted(() => ({ read: vi.fn(), save: vi.fn(), reload: vi.fn(), actor: vi.fn(), limit: vi.fn() }));
 vi.mock('@/db/repositories/application-readiness.repository', () => ({
-    readSavedReadinessPage: mocks.read, saveOwnedReadinessNote: mocks.save,
+    readSavedReadinessPage: mocks.read, saveOwnedReadinessNote: mocks.save, readOwnedReadinessNote: mocks.reload,
 }));
+vi.mock('@/lib/rate-limit', () => ({ rateLimit: mocks.limit }));
 vi.mock('@/lib/auth/session', () => ({ getCurrentActor: mocks.actor }));
 
 import { getApplicationReadiness, presentReadinessCollege } from '@/services/application-readiness.service';
 import { institutionAdmissionNotices } from '@/lib/institution-admission-notices';
 import { readinessNoteRevision } from '@/lib/readiness-note';
-import { saveReadinessNoteAction } from '@/actions/application-readiness.actions';
+import { reloadReadinessNoteAction, saveReadinessNoteAction } from '@/actions/application-readiness.actions';
 
 const entityId = new Types.ObjectId();
 const saved: ReadinessSavedCollege = { _id: new Types.ObjectId(), entityId, entityName: 'Old saved label', note: '  Previous note  ' };
@@ -109,5 +110,31 @@ describe('private note action', () => {
         expect(mocks.save).toHaveBeenCalledWith('owner', input);
         mocks.save.mockResolvedValue({ note: input.note, revision: readinessNoteRevision(input.note) });
         expect(await saveReadinessNoteAction(input)).toMatchObject({ ok: true, data: { note: input.note } });
+    });
+});
+
+describe('private note reload action', () => {
+    it('accepts only a saved row id and current actor, applies account rate limit, returns note/revision only', async () => {
+        const id = String(saved._id);
+        mocks.actor.mockResolvedValueOnce(null);
+        expect(await reloadReadinessNoteAction(id)).toMatchObject({ ok: false, code: 'UNAUTHENTICATED' });
+        mocks.actor.mockResolvedValue({ id: 'owner' });
+        expect(await reloadReadinessNoteAction({ savedId: id, userId: 'other' })).toMatchObject({ ok: false, code: 'VALIDATION' });
+        mocks.limit.mockResolvedValueOnce({ success: false });
+        expect(await reloadReadinessNoteAction(id)).toMatchObject({ ok: false, code: 'RATE_LIMITED' });
+        expect(mocks.reload).not.toHaveBeenCalled();
+        mocks.limit.mockResolvedValue({ success: true });
+        mocks.reload.mockResolvedValueOnce({ note: 'Current', revision: 'r2' });
+        expect(await reloadReadinessNoteAction(id)).toMatchObject({ ok: true, data: { note: 'Current', revision: 'r2' } });
+        expect(mocks.reload).toHaveBeenCalledExactlyOnceWith('owner', id);
+        expect(mocks.limit).toHaveBeenCalledWith({ key: 'readiness:note:reload', identifier: 'owner', limit: 30, windowSeconds: 60 });
+        expect(mocks.save).not.toHaveBeenCalled();
+    });
+    it('gives identical generic results for unavailable/foreign row IDs without a write', async () => {
+        mocks.actor.mockResolvedValue({ id: 'owner' });
+        mocks.limit.mockResolvedValue({ success: true });
+        mocks.reload.mockResolvedValue(null);
+        expect(await reloadReadinessNoteAction(String(saved._id))).toEqual(await reloadReadinessNoteAction(String(new Types.ObjectId())));
+        expect(mocks.save).not.toHaveBeenCalled();
     });
 });

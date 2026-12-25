@@ -16,4 +16,12 @@ describe('CCMT historical score explorer',()=>{it('paginates and filters exact p
  expect(within(table).getByRole('link',{name:/Sr.No 6104/})).toHaveAttribute('href',CCMT_GATE_SOURCE+'#ORCRGridView');
  fireEvent.change(screen.getByLabelText('Published group'),{target:{value:'Group 4'}});
  expect(screen.getByRole('status')).toHaveTextContent('0 matching published score pairs');
+ fireEvent.change(screen.getByLabelText('Published round'),{target:{value:'Round 1'}});
+ expect(screen.getByLabelText('Published group')).toHaveValue('G1');
+ expect(screen.getByRole('status')).toHaveTextContent('Showing 1–25');
+ fireEvent.change(screen.getByLabelText('Institute'),{target:{value:'National Institute of Technology Patna'}});
+ fireEvent.change(screen.getByLabelText('Published programme'),{target:{value:'Cyber Security'}});
+ expect(within(screen.getByRole('table')).getByText('573')).toBeInTheDocument();
+ expect(within(screen.getByRole('table')).getByText('532')).toBeInTheDocument();
+ expect(within(screen.getByRole('table')).getByRole('link',{name:/Sr.No 1260/})).toHaveAttribute('href',CCMT_GATE_SOURCE+'#ORCRGridView');
 });});

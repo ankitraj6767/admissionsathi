@@ -7,7 +7,7 @@ const historical: Readonly<Record<string, { label: string; href: string; detail:
     'jee-advanced': { label: 'JoSAA historical opening & closing ranks', href: '/josaa-cutoffs', detail: 'Official 2026 round records; filter the applicable seat type, branch and category.' },
     'neet-ug': { label: 'MCC UG historical counselling sources', href: '/neet-historical-ranks', detail: 'Historical official MCC records, not a current rank or seat forecast.' },
     'wbjee': { label: 'WBJEE historical opening & closing ranks', href: '/wbjee-historical-ranks', detail: 'Official 2026 GMR records; verify the category, round and seat scope.' },
-    gate: { label: 'CCMT historical GATE scores', href: '/ccmt-gate-historical-scores', detail: 'Selected official 2026 regular Round 3 programme, group and category scores. These are not ranks, raw marks or percentiles.' },
+    gate: { label: 'CCMT historical GATE scores', href: '/ccmt-gate-historical-scores', detail: 'Official 2026 regular Rounds 1–3 programme, group and category scores. These are not ranks, raw marks or percentiles.' },
     'mht-cet': { label: 'Maharashtra CAP historical state merit', href: '/maharashtra-cap-cutoffs', detail: '2026 state merit records, not your raw exam rank or an admission prediction.' },
 };
 

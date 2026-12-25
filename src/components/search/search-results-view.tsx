@@ -133,6 +133,9 @@ const SOURCE_GUIDES = {
     tnea: { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs' },
     karnataka: { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs' },
     kerala: { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs' },
+    keralaArchitecture: { label: 'Kerala CEE architecture historical ranks', href: '/kerala-architecture-historical-ranks' },
+    keralaAyushAllied: { label: 'Kerala CEE AYUSH/allied historical ranks', href: '/kerala-ayush-allied-historical-ranks' },
+    keralaMedical: { label: 'Kerala CEE MBBS/BDS historical ranks', href: '/kerala-medical-historical-ranks' },
     odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
     bihar: { label: 'Bihar UGEAC historical ranks', href: '/bihar-ugeac-cutoffs' },
     mp: { label: 'Madhya Pradesh DTE historical ranks', href: '/mp-dte-cutoffs' },
@@ -174,6 +177,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'tnea vocational') keys = ['tnea', 'exams', 'counselling'];
         if (exactGuideTopic === 'karnataka kcet' || exactGuideTopic === 'kcet') keys = ['karnataka', 'exams', 'counselling'];
         if (exactGuideTopic === 'kerala keam' || exactGuideTopic === 'keam') keys = ['kerala', 'exams', 'counselling'];
+        if (['kerala architecture','kerala b.arch','kerala barch','keam architecture','keam b.arch'].includes(exactGuideTopic)) keys = ['keralaArchitecture','exams','counselling'];
+        if (['kerala ayush','kerala allied','kerala bams','kerala bhms','kerala agriculture','keam ayush','keam allied'].includes(exactGuideTopic)) keys = ['keralaAyushAllied','exams','counselling'];
+        if (['kerala mbbs','kerala bds','kerala medical','kerala neet','keam mbbs','keam bds'].includes(exactGuideTopic)) keys = ['keralaMedical','neet','counselling'];
         if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];
         if (exactGuideTopic === 'bihar ugeac' || exactGuideTopic === 'ugeac') keys = ['bihar', 'exams', 'historical'];
         if (exactGuideTopic === 'mp dte' || exactGuideTopic === 'madhya pradesh dte') keys = ['mp', 'exams', 'historical'];

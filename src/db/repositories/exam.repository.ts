@@ -5,6 +5,7 @@ import { Course } from '@/db/models/course.model';
 import { connectToDatabase } from '@/db/connect';
 import { escapeRegex } from '@/lib/utils';
 import {
+    aggregateLean,
     countDocs,
     findLean,
     findOneLean,
@@ -51,6 +52,7 @@ export const EXAM_CARD_PROJECTION = {
 
 export interface ExamListFilters {
     q?: string;
+    unresolvedFilters?: string[];
     category?: string;
     level?: string;
     mode?: string;
@@ -69,7 +71,9 @@ const EXAM_SORTS: Record<string, Record<string, 1 | -1>> = {
 };
 
 export async function listExams(filters: ExamListFilters): Promise<Paginated<ExamDoc>> {
-    const filter: FilterQuery<ExamDoc> = { ...PUBLISHED };
+    const empty=()=>({items:[],total:0,page:filters.page??1,pageSize:filters.pageSize??12,totalPages:1,hasNext:false,hasPrev:false});
+    if(filters.unresolvedFilters?.length)return empty();
+    const filter: FilterQuery<ExamDoc> = { ...PUBLISHED, isDeleted: { $ne: true } };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
         filter.$or = [{ name: rx }, { shortName: rx }, { conductingBody: rx }];
@@ -77,7 +81,11 @@ export async function listExams(filters: ExamListFilters): Promise<Paginated<Exa
     if (filters.category) filter.category = filters.category;
     if (filters.level) filter.level = filters.level;
     if (filters.mode) filter.mode = filters.mode;
-    if (filters.year) filter.examYear = filters.year;
+    if(filters.year!==undefined){
+        if(!Number.isSafeInteger(filters.year)||filters.year<2000||filters.year>2100)return empty();
+        filter.examYear=filters.year;
+        filter.$expr={$isNumber:'$examYear'};
+    }
     if (filters.featured) filter.isFeatured = true;
 
     return paginate<ExamDoc>(Exam, {
@@ -87,6 +95,17 @@ export async function listExams(filters: ExamListFilters): Promise<Paginated<Exa
         sort: EXAM_SORTS[filters.sort ?? 'default'] ?? EXAM_SORTS.default,
         projection: EXAM_CARD_PROJECTION,
     });
+}
+
+/** Bounded cycle options from actual visible exam rows, never inferred years. */
+export async function listPublishedExamYears():Promise<number[]> {
+    const rows=await aggregateLean<{_id:number}>(Exam,[
+        {$match:{...PUBLISHED,isDeleted:{$ne:true},examYear:{$type:'number',$gte:2000,$lte:2100},$expr:{$isNumber:'$examYear'}}},
+        {$group:{_id:'$examYear'}},
+        {$sort:{_id:-1}},
+        {$limit:24},
+    ]);
+    return rows.map(row=>row._id).filter(year=>Number.isSafeInteger(year)&&year>=2000&&year<=2100);
 }
 
 export async function getExamBySlug(slug: string, { populateRelatedCourses = true } = {}): Promise<ExamDoc | null> {

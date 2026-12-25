@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Badge, RatingStars } from '@/components/ui/primitives';
+import { publicImageMode, publicMediaUrl } from '@/lib/media/public-gallery-media';
 import { CollegeCardActions } from './college-card-actions';
 import type { CollegeCardData } from './college-card';
 
@@ -19,16 +20,20 @@ const validRank = (value?: number) => typeof value === 'number' && Number.isSafe
 /** One accessible profile destination and separate compare/save controls.
  * Numerical values are catalogue records, with unknowns distinct from zero. */
 export function CollegeCard({ college }: { college: CollegeCardData }) {
-    const hasReviews = Number.isSafeInteger(college.ratingCount) && college.ratingCount > 0;
-    const validRating = Number.isFinite(college.rating) && college.rating >= 1 && college.rating <= 5;
+    const hasReviews = typeof college.ratingCount === 'number' && Number.isSafeInteger(college.ratingCount) && college.ratingCount > 0;
+    const validRating = typeof college.rating === 'number' && Number.isFinite(college.rating) && college.rating >= 1 && college.rating <= 5;
+    const logo = publicMediaUrl(college.logoUrl);
+    const logoMode = logo ? publicImageMode(logo) : 'source-only';
+    const placementYear = Number.isInteger(college.placementYear) && college.placementYear! >= 1900 && college.placementYear! <= 2100 ? String(college.placementYear) : 'year not recorded';
     const rankCaption = validRank(college.nirfRank) ? `NIRF Overall #${college.nirfRank}`
         : validRank(college.nirfCategoryRank) && college.nirfCategoryName ? `NIRF ${college.nirfCategoryName} #${college.nirfCategoryRank}` : null;
+    const hasPlacement = nonnegative(college.averagePackage) || nonnegative(college.placementPercentage) && college.placementPercentage! <= 100;
     const rankYear = Number.isInteger(college.nirfYear) && college.nirfYear! >= 1900 && college.nirfYear! <= 2100 ? String(college.nirfYear) : 'year not recorded';
     return (
         <article className="group min-w-0 rounded-panel border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200">
             <div className="flex min-w-0 items-start gap-3">
                 <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-navy-50">
-                    <Image src={college.logoUrl ?? '/brand/college-placeholder.svg'} alt="" width={56} height={56} className="h-14 w-14 object-contain p-1" />
+                    <Image src={logo && logoMode !== 'source-only' ? logo : '/brand/college-placeholder.svg'} unoptimized={logoMode === 'direct'} alt="" width={56} height={56} className="h-14 w-14 object-contain p-1" />
                 </span>
                 <div className="min-w-0 flex-1">
                     <h3 className="break-words text-base font-extrabold leading-snug text-navy-900 [overflow-wrap:anywhere]">
@@ -41,7 +46,7 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                         {college.establishedYear ? ` · Est. ${college.establishedYear}` : ''}
                     </p>
                     <div className="mt-2 flex min-w-0 flex-wrap items-center gap-2">
-                        {hasReviews && validRating ? <RatingStars value={college.rating} count={college.ratingCount} /> : <span className="text-xs text-ink-soft">{hasReviews ? 'Rating unavailable' : 'No published reviews'}</span>}
+                        {college.reviewStatus === 'approved' && hasReviews && validRating ? <RatingStars value={college.rating!} count={college.ratingCount!} /> : <span className="text-xs text-ink-soft">{college.reviewStatus === 'approved' && college.ratingCount === 0 ? 'No published reviews' : 'Approved review summary unavailable'}</span>}
                         {rankCaption && <Badge tone="navy" className="break-words">{rankCaption} · {rankYear}</Badge>}
                     </div>
                 </div>
@@ -65,6 +70,7 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                     <dd className="mt-1 font-bold text-ink">{nonnegative(college.placementPercentage) && college.placementPercentage! <= 100 ? `${college.placementPercentage}%` : 'Not recorded'}</dd>
                 </div>
             </dl>
+            {(rankCaption || hasPlacement) && <p className="mt-2 text-xs leading-relaxed text-ink-soft">Recorded figures, not independently verified by this card.{hasPlacement ? ` Placement reporting: ${placementYear}; exact salary period and cohort not stated here.` : ''}</p>}
             <div className="mt-3 flex flex-wrap items-center gap-2">
                 <CollegeCardActions slug={college.slug} name={college.name} id={college.id} className="[&_button]:min-h-11" />
             </div>

@@ -12,6 +12,7 @@ import { City, State } from '@/db/models/geo.model';
 import { CourseCategory } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
+import { publicRankingRow, type PublicRankingRow, type RankingScopeRow } from '@/lib/public-ranking-evidence';
 import { markReadFailure } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
@@ -558,12 +559,33 @@ export async function listCourseCollegeFeeOptions(courseId: string, options: { c
 
 /* --------------------------------- rankings ------------------------------ */
 
-export async function listCollegeRankings(collegeId: string): Promise<RankingDoc[]> {
-    return findLean<RankingDoc>(
-        Ranking,
-        { college: collegeId, status: 'active', publisher: { $ne: 'NIRF (demonstration data)' } },
-        { sort: { year: -1, rank: 1 }, limit: 20, projection: { publisher: 1, categoryName: 1, year: 1, rank: 1 } },
-    );
+export async function listCollegeRankings(collegeId: string, collegeName: string): Promise<PublicRankingRow[]> {
+    if (!Types.ObjectId.isValid(collegeId)) return [];
+    // One institution's indexed active ranks: collapse exact publisher/year/
+    // category scope (case/outer whitespace only) before limiting. Multiple
+    // rows are ambiguous, including identical-looking duplicate ranks.
+    const rows = await aggregateLean<RankingScopeRow>(Ranking, [
+        { $match: {
+            college: new Types.ObjectId(collegeId), status: 'active', isDeleted: { $ne: true },
+            publisher: { $ne: 'NIRF (demonstration data)' }, year: { $gte: 2000, $lte: 2100 },
+            $expr: { $and: [
+                { $eq: ['$status', 'active'] }, { $eq: [{ $type: '$college' }, 'objectId'] },
+                { $eq: [{ $type: '$publisher' }, 'string'] }, { $eq: [{ $type: '$categoryName' }, 'string'] },
+                { $cond: [{ $isNumber: '$year' }, { $eq: ['$year', { $trunc: '$year' }] }, false] },
+            ] },
+        } },
+        { $group: {
+            _id: { publisher: { $toLower: { $trim: { input: '$publisher' } } }, year: '$year', category: { $toLower: { $trim: { input: '$categoryName' } } } },
+            recordId: { $first: '$_id' }, publisher: { $first: '$publisher' }, categoryName: { $first: '$categoryName' },
+            year: { $first: '$year' }, rank: { $first: '$rank' }, collegeName: { $first: '$collegeName' },
+            sourceUrl: { $first: '$sourceUrl' }, sourceRetrievedAt: { $first: '$sourceRetrievedAt' }, count: { $sum: 1 },
+        } },
+        { $match: { '_id.publisher': { $nin: ['', 'nirf (demonstration data)'] }, '_id.category': { $ne: '' } } },
+        { $sort: { year: -1, publisher: 1, categoryName: 1 } },
+        { $limit: 20 },
+        { $project: { _id: '$recordId', publisher: 1, categoryName: 1, year: 1, rank: 1, count: 1, collegeName: 1, sourceUrl: 1, sourceRetrievedAt: 1 } },
+    ]);
+    return rows.map(row => publicRankingRow(row, collegeName));
 }
 
 /** Public comparison-only bounded batch. Exact selected institution/edition/category

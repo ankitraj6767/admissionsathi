@@ -17,6 +17,8 @@ import { listCourseCollegeFeeOptions } from '@/db/repositories/college.repositor
 import { listArticlesForEntity } from '@/db/repositories/content.repository';
 import { findExamIdBySlug, listPublishedExamOptions } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
+import { courseNumericFilter, invalidCourseFilterKeys, normalizeCourseSearchParams, type CourseSearchParams } from '@/lib/course-directory-query';
+export type { CourseSearchParams } from '@/lib/course-directory-query';
 import { COURSE_LEVELS, STUDY_MODES } from '@/config/constants';
 import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from '@/lib/cache';
 import type { FilterGroup } from '@/components/shared/filter-panel';
@@ -24,55 +26,46 @@ import type { CourseDoc } from '@/db/models/course.model';
 import type { Paginated, SortOption } from '@/types/common';
 
 export const COURSE_SORTS: SortOption[] = [
-    { label: 'Recommended', value: 'default' },
-    { label: 'Most colleges', value: 'colleges' },
-    { label: 'Fees: low to high', value: 'fee-low' },
-    { label: 'Fees: high to low', value: 'fee-high' },
+    { label: 'Recommended (catalogue)', value: 'default' },
+    { label: 'Stored college count', value: 'colleges' },
+    { label: 'Recorded fee: low to high', value: 'fee-low' },
+    { label: 'Recorded fee: high to low', value: 'fee-high' },
     { label: 'Name A–Z', value: 'name-asc' },
 ];
 
-export interface CourseSearchParams {
-    q?: string;
-    category?: string;
-    level?: string;
-    mode?: string;
-    duration?: string;
-    exam?: string;
-    feeMax?: string;
-    sort?: string;
-    page?: string;
-}
-
 export async function resolveCourseFilters(
-    params: CourseSearchParams,
+    input: CourseSearchParams,
     overrides: Partial<CourseListFilters> = {},
 ): Promise<CourseListFilters> {
-    const examId = params.exam ? await findExamIdBySlug(params.exam) : null;
-
-    const numeric = (value?: string) => {
-        const n = Number(value);
-        return Number.isFinite(n) && n > 0 ? n : undefined;
-    };
-
+    const params = normalizeCourseSearchParams(input);
+    const invalid = new Set(invalidCourseFilterKeys(params));
+    if (overrides.level) invalid.delete('level');
+    if (overrides.categoryId) invalid.delete('category');
+    if (overrides.examId) invalid.delete('exam');
+    const [category, examId] = await Promise.all([
+        params.category && !overrides.categoryId && !invalid.has('category') ? getCourseCategoryBySlug(params.category) : null,
+        params.exam && !overrides.examId && !invalid.has('exam') ? findExamIdBySlug(params.exam) : null,
+    ]);
+    const categoryId = overrides.categoryId ?? (category ? String(category._id) : undefined);
+    const resolvedExam = overrides.examId ?? examId ?? undefined;
+    if (params.category && !categoryId) invalid.add('category');
+    if (params.exam && !resolvedExam) invalid.add('exam');
     return {
-        q: params.q?.slice(0, 80),
-        categorySlug: params.category,
-        level: params.level && (COURSE_LEVELS as readonly string[]).includes(params.level) ? params.level : undefined,
-        studyMode: params.mode && (STUDY_MODES as readonly string[]).includes(params.mode) ? params.mode : undefined,
-        durationMax: numeric(params.duration),
-        examId: examId ?? undefined,
-        feeMax: numeric(params.feeMax),
-        sort: params.sort,
-        page: Number(params.page) || 1,
-        pageSize: 12,
+        q: params.q, categoryId, examId: resolvedExam,
+        level: invalid.has('level') ? undefined : params.level,
+        studyMode: invalid.has('mode') ? undefined : params.mode,
+        durationMax: courseNumericFilter(params.duration,'duration'),
+        feeMax: courseNumericFilter(params.feeMax,'fee'),
+        sort: params.sort, page: Number(params.page) || 1, pageSize: 12,
+        ...(invalid.size ? { unresolvedFilters: [...invalid] } : {}),
         ...overrides,
     };
 }
 
 export const searchCourses = cachePublicFirstPage(
     async (filters: CourseListFilters): Promise<Paginated<CourseDoc>> => toPlain(await listCourses(filters)),
-    'course-search',
-    { tags: [CACHE_TAGS.courses], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
+    'course-search-v2-validated-facets',
+    { tags: [CACHE_TAGS.courses,CACHE_TAGS.courseCategories,CACHE_TAGS.exams], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
 
 // Both course directory URLs and scholarship listings use the same summary.
@@ -100,23 +93,23 @@ export const buildCourseFilterGroups = cached(
                 key: 'category',
                 label: 'Stream',
                 type: 'radio',
-                options: categories.map((c) => ({ label: c.name, value: c.slug, count: c.courseCount })),
+                options: categories.map((c) => ({ label: c.name, value: c.slug })),
             },
             {
                 key: 'level',
                 label: 'Level',
-                type: 'checkbox',
+                type: 'radio',
                 options: COURSE_LEVELS.map((l) => ({ label: l, value: l })),
             },
             {
                 key: 'mode',
-                label: 'Study mode',
+                label: 'Recorded study mode',
                 type: 'radio',
                 options: STUDY_MODES.map((m) => ({ label: m, value: m })),
             },
             {
                 key: 'duration',
-                label: 'Maximum duration',
+                label: 'Recorded maximum duration',
                 type: 'select',
                 options: [
                     { label: 'Up to 1 year', value: '12' },
@@ -128,24 +121,25 @@ export const buildCourseFilterGroups = cached(
             },
             {
                 key: 'exam',
-                label: 'Entrance exam',
+                label: 'Exam linked in catalogue',
                 type: 'select',
                 options: exams.map((e) => ({ label: e.shortName, value: e.slug })),
             },
             {
                 key: 'feeMax',
-                label: 'Maximum fee (₹)',
+                label: 'Recorded fee from (₹)',
                 type: 'select',
                 options: [
-                    { label: 'Under ₹50,000', value: '50000' },
-                    { label: 'Under ₹1 Lakh', value: '100000' },
-                    { label: 'Under ₹3 Lakh', value: '300000' },
-                    { label: 'Under ₹10 Lakh', value: '1000000' },
+                    { label: '₹0 recorded', value: '0' },
+                    { label: 'Up to ₹50,000', value: '50000' },
+                    { label: 'Up to ₹1 Lakh', value: '100000' },
+                    { label: 'Up to ₹3 Lakh', value: '300000' },
+                    { label: 'Up to ₹10 Lakh', value: '1000000' },
                 ],
             },
         ];
     },
-    ['course-filter-groups'],
+    ['course-filter-groups-v2-recorded'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 );
 

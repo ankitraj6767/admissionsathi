@@ -8,6 +8,7 @@ import second from '../../data/verified/official-institution-identities-2.json';
 import third from '../../data/verified/official-institution-identities-3.json';
 import type { matchReviewedProgrammeInstitution } from './programme-reference-fallback';
 import type { RankNeutralProgrammeReferenceInstitution } from './rank-neutral-programme-references';
+import { matchReviewedRankNeutralProgrammeInstitutionCohort5 } from './rank-neutral-programme-references-cohort5';
 const catalogue=[...first.institutions,...second.institutions,...third.institutions];
 const prior=new Set([...previous.institutions,...previous2.institutions,...previous3.institutions].map(i=>i.sourceId));
 const text=(limit:number)=>z.string().trim().min(1).max(limit);
@@ -82,5 +83,5 @@ export function matchReviewedRankNeutralProgrammeInstitutionCohort4(c:College):R
     if(!c._id||c.status!=='published'||c.isDeleted!==false||c.ownership!=='Government'||typeof c.dataSourceNote!=='string')return null;
     const matches=reviewed.filter(r=>c.name===r.institutionName&&c.cityName===r.city&&c.stateName===r.state&&sameWebsite(c.contact?.website,r.officialWebsite)
         &&c.dataSourceNote==='Official institution identity ('+r.sourceId+'): '+r.governmentSource+'. Campus: '+r.locationSource+'. Rank and other metrics not verified.');
-    return matches.length===1?matches[0]!:null;
+    return matches.length===1?matches[0]!:matches.length===0?matchReviewedRankNeutralProgrammeInstitutionCohort5(c):null;
 }

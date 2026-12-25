@@ -9,6 +9,7 @@ import ranked3 from '../../data/verified/nirf-2025-cohort-3.json';
 import ranked4 from '../../data/verified/nirf-2025-cohort-4.json';
 import regionalIdentities1 from '../../data/verified/official-institution-identities-1.json';
 import regionalIdentities2 from '../../data/verified/official-institution-identities-2.json';
+import regionalIdentities3 from '../../data/verified/official-institution-identities-3.json';
 
 import { nongovernmentAdmissionNotices, nongovernmentAdmissionNoticesReviewedOn } from '@/lib/nongovernment-admission-notices';
 import nongovernmentIdentities from '../../data/verified/official-nongovernment-institution-identities-1.json';
@@ -51,7 +52,7 @@ export function matchedCollegeAdmissionNoticeSources(college: CollegeIdentity): 
     const ranked = programmeIdentity ? [...ranked1.institutions, ...ranked2.institutions, ...ranked3.institutions, ...ranked4.institutions]
         .filter(row => row.sourceId === programmeIdentity.sourceId) : [];
     const reviewed = ranked.length === 1 && ranked[0]!.ownership === college.ownership ? programmeIdentity : null;
-    const regional = matchIssuerNoticeIdentity(college, [...regionalIdentities1.institutions, ...regionalIdentities2.institutions]);
+    const regional = matchIssuerNoticeIdentity(college, [...regionalIdentities1.institutions, ...regionalIdentities2.institutions,...regionalIdentities3.institutions]);
     const nongovernment = matchIssuerNoticeIdentity(college, nongovernmentIdentities.institutions);
     const result: MatchedCollegeAdmissionNotice[] = [];
     const rankedDate = institutionAdmissionNoticesReviewedOn;

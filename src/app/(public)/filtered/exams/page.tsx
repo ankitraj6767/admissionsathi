@@ -7,7 +7,9 @@ import { FilterPanel } from '@/components/shared/filter-panel';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { SearchBox } from '@/components/search/search-box';
-import { EmptyState } from '@/components/ui/primitives';
+import { ExamDirectoryRecovery, ExamSortNotice } from '@/components/exams/exam-directory-recovery';
+import { EXAM_FILTER_LABELS, normalizeExamSearchParams } from '@/lib/exam-directory-query';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import {
     EXAM_SORTS,
     buildExamFilterGroups,
@@ -23,7 +25,7 @@ export async function generateMetadata({
 }: {
     searchParams: Promise<ExamSearchParams>;
 }): Promise<Metadata> {
-    const params = await searchParams;
+    const params = normalizeExamSearchParams(await searchParams);
     return buildMetadata({
         title: 'Entrance Exams in India — Dates, Eligibility, Pattern & Results',
         description:
@@ -38,9 +40,15 @@ export default async function ExamsPage({
 }: {
     searchParams: Promise<ExamSearchParams>;
 }) {
-    const params = await searchParams;
+    const params = normalizeExamSearchParams(await searchParams);
     const filters = resolveExamFilters(params);
-    const [result, filterGroups] = await Promise.all([searchExams(filters), buildExamFilterGroups()]);
+    async function read<T>(load:()=>Promise<T>):Promise<{data:T;unavailable:boolean}>{
+        try{return {data:await withHealthyReads(load),unavailable:false};}
+        catch(error){if(!(error instanceof UncacheableRead))throw error;return {data:error.getFallback() as T,unavailable:true};}
+    }
+    const [resultRead, groupsRead] = await Promise.all([read(()=>searchExams(filters)),read(buildExamFilterGroups)]);
+    const result=resultRead.data,filterGroups=groupsRead.data,unresolved=filters.unresolvedFilters??[];
+    const outOfRange=!resultRead.unavailable&&result.total>0&&result.page>result.totalPages;
 
     return (
         <>
@@ -72,28 +80,28 @@ export default async function ExamsPage({
             <div className="shell py-6">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-100 bg-navy-50 p-3">
                     <p className="min-w-0 text-sm leading-relaxed text-ink-soft">Use the source-linked calendar for upcoming dates. Directory dates may be historical or unverified.</p>
-                    <Link href="/admission-calendar" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Official date calendar →</Link>
+                    <div className="flex flex-wrap gap-2">
+                        <Link href="/admission-calendar" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Official date calendar →</Link>
+                        <Link href="/official-exam-resources" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Official preparation sources →</Link>
+                    </div>
                 </div>
+                {groupsRead.unavailable&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some exam cycle options could not be loaded. Existing selections can still be removed.</p>}
                 <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={filterGroups.map((group) => ({ ...group, type: group.key === 'level' ? 'radio' : group.type }))} basePath="/exams" contextFilters={[{ key: 'year', label: 'Exam year' }]} className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={filterGroups} basePath="/exams" contextFilters={Object.entries(EXAM_FILTER_LABELS).filter(([key])=>!!params[key as keyof ExamSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 
-                    <div>
+                    <section aria-label="Exam directory results" className="min-w-0">
                         <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
-                            <p className="text-sm text-ink-soft">
-                                <span className="font-bold text-ink">{result.total}</span> exams tracked
-                            </p>
-                            <Suspense><SortSelect options={EXAM_SORTS} basePath="/exams" defaultValue="default" /></Suspense>
+                            <p role="status" className="text-sm text-ink-soft">{resultRead.unavailable?'Exam directory results unavailable or incomplete':unresolved.length?'Resolve unavailable selections':<><span className="font-bold text-ink">{result.total}</span> published exams match</>}</p>
+                            <Suspense><SortSelect options={EXAM_SORTS} basePath="/exams" defaultValue="default" descriptionId={params.sort==='upcoming'?'exam-sort-note':undefined}/></Suspense>
                         </div>
 
-                        {result.items.length === 0 ? (
-                            <EmptyState icon="FileText" title="No exams match these filters" description="Try a different keyword or remove a filter. An empty result does not mean that an exam is unavailable." action={<Link href="/exams" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Reset filters</Link>} />
-                        ) : (
-                            <ul className="grid gap-3 sm:grid-cols-2">
-                                {result.items.map((exam) => <li key={String(exam._id)} className="min-w-0"><ExamDirectoryCard exam={exam} /></li>)}
-                            </ul>
-                        )}
+                        <ExamSortNotice sort={params.sort}/>
+                        <ExamDirectoryRecovery basePath="/exams" params={params} result={result} unavailable={resultRead.unavailable} unresolved={unresolved}/>
+                        {result.items.length>0&&!outOfRange&&(!unresolved.length||resultRead.unavailable)&&<ul className="grid min-w-0 gap-3 sm:grid-cols-2">
+                            {result.items.map(exam=><li key={String(exam._id)} className="min-w-0"><ExamDirectoryCard exam={exam}/></li>)}
+                        </ul>}
 
-                        <Pagination
+                        {!resultRead.unavailable&&!outOfRange&&!unresolved.length&&<Pagination
                             className="mt-6"
                             basePath="/exams"
                             params={params as Record<string, string | undefined>}
@@ -101,8 +109,8 @@ export default async function ExamsPage({
                             totalPages={result.totalPages}
                             total={result.total}
                             pageSize={result.pageSize}
-                        />
-                    </div>
+                        />}
+                    </section>
                 </div>
             </div>
         </>

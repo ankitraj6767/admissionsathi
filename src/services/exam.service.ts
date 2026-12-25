@@ -5,11 +5,14 @@ import {
     getExamBySlug,
     listExamDates,
     listExams,
+    listPublishedExamYears,
     type ExamListFilters,
 } from '@/db/repositories/exam.repository';
 import { listRankedCollegeLinks } from '@/db/repositories/college.repository';
 import { listArticlesForEntity, listResourcesForExam } from '@/db/repositories/content.repository';
 import { listPredictors } from '@/db/repositories/predictor.repository';
+import { examCycleYear, invalidExamFilterKeys, normalizeExamSearchParams, type ExamSearchParams } from '@/lib/exam-directory-query';
+export type { ExamSearchParams } from '@/lib/exam-directory-query';
 import { toPlain } from '@/db/repositories/base.repository';
 import { EXAM_CATEGORIES, EXAM_LEVELS, EXAM_MODES } from '@/config/constants';
 import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from '@/lib/cache';
@@ -18,45 +21,33 @@ import type { ExamDoc } from '@/db/models/exam.model';
 import type { Paginated, SortOption } from '@/types/common';
 
 export const EXAM_SORTS: SortOption[] = [
-    { label: 'Recommended', value: 'default' },
-    { label: 'Recorded exam date', value: 'upcoming' },
-    { label: 'Most viewed', value: 'popular' },
+    { label: 'Recommended (catalogue)', value: 'default' },
+    { label: 'Recorded catalogue start date', value: 'upcoming' },
+    { label: 'Recorded views', value: 'popular' },
     { label: 'Name A–Z', value: 'name-asc' },
 ];
 
-export interface ExamSearchParams {
-    q?: string;
-    category?: string;
-    level?: string;
-    mode?: string;
-    year?: string;
-    sort?: string;
-    page?: string;
-}
-
-export function resolveExamFilters(params: ExamSearchParams): ExamListFilters {
+export function resolveExamFilters(input: ExamSearchParams): ExamListFilters {
+    const params=normalizeExamSearchParams(input);
+    const invalid=invalidExamFilterKeys(params);
     return {
-        q: params.q?.slice(0, 80),
-        category:
-            params.category && (EXAM_CATEGORIES as readonly string[]).includes(params.category)
-                ? params.category
-                : undefined,
-        level: params.level && (EXAM_LEVELS as readonly string[]).includes(params.level) ? params.level : undefined,
-        mode: params.mode && (EXAM_MODES as readonly string[]).includes(params.mode) ? params.mode : undefined,
-        year: Number(params.year) || undefined,
-        sort: params.sort,
-        page: Number(params.page) || 1,
-        pageSize: 12,
+        q:params.q,
+        category:invalid.includes('category')?undefined:params.category,
+        level:invalid.includes('level')?undefined:params.level,
+        mode:invalid.includes('mode')?undefined:params.mode,
+        year:examCycleYear(params.year),
+        sort:params.sort,page:Number(params.page)||1,pageSize:12,
+        ...(invalid.length?{unresolvedFilters:invalid}:{}),
     };
 }
 
 export const searchExams = cachePublicFirstPage(
     async (filters: ExamListFilters): Promise<Paginated<ExamDoc>> => toPlain(await listExams(filters)),
-    'exam-search',
+    'exam-search-v2-exact-facets',
     { tags: [CACHE_TAGS.exams], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
 
-// These filters come entirely from code. No remote cache lookup is needed.
+// Enum facets come from code; the cycle selector uses actual published years.
 const examFilterGroups: FilterGroup[] = [
     {
         key: 'category',
@@ -64,12 +55,16 @@ const examFilterGroups: FilterGroup[] = [
         type: 'radio',
         options: EXAM_CATEGORIES.map((c) => ({ label: c, value: c })),
     },
-    { key: 'level', label: 'Level', type: 'checkbox', options: EXAM_LEVELS.map((l) => ({ label: l, value: l })) },
-    { key: 'mode', label: 'Mode', type: 'radio', options: EXAM_MODES.map((m) => ({ label: m, value: m })) },
+    { key: 'level', label: 'Level', type: 'radio', options: EXAM_LEVELS.map((l) => ({ label: l, value: l })) },
+    { key: 'mode', label: 'Recorded exam mode', type: 'radio', options: EXAM_MODES.map((m) => ({ label: m, value: m })) },
 ];
 
-export function buildExamFilterGroups() {
-    return examFilterGroups;
+const loadExamYearOptions=cached(async()=>toPlain(await listPublishedExamYears()),['exam-directory-published-years-v1'],{
+    tags:[CACHE_TAGS.exams],revalidate:CACHE_TTL.medium,
+});
+export async function buildExamFilterGroups():Promise<FilterGroup[]> {
+    const years=await loadExamYearOptions();
+    return [...examFilterGroups,{key:'year',label:'Exam cycle year',type:'select',options:years.map(year=>({label:String(year),value:String(year)}))}];
 }
 
 const loadExam = cached(async (slug: string) => toPlain(await getExamBySlug(slug, { populateRelatedCourses: false })),

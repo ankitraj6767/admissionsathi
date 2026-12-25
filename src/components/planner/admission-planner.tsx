@@ -75,7 +75,7 @@ function PlanCard({
     item: PlanItem;
     today: string;
     onUpdate: (transform: (current: PlanItem, all: PlanItem[]) => PlanItem | string) => PlannerAddResult;
-    onRemove: () => void;
+    onRemove: (expected: PlanItem) => PlannerAddResult;
 }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState<PlanInput>(item);
@@ -86,11 +86,13 @@ function PlanCard({
     const removeConfirm = useRef<HTMLButtonElement>(null);
     const editPanel = useId();
     const [error, setError] = useState('');
-    const [confirmRemove, setConfirmRemove] = useState(false);
+    const [confirmRemove, setConfirmRemove] = useState<PlanItem | null>(null);
+    const [removeError, setRemoveError] = useState('');
     const heading = useId();
     const statusLabel = useId();
     const progress = Math.round(item.completed.length / PLAN_STEPS.length * 100);
     const late = isPastTarget(item, today);
+    const pastDate = Boolean(today && item.targetDate && item.targetDate < today);
 
     function saveEdit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -123,7 +125,7 @@ function PlanCard({
                     {item.catalogueSlug && <Link href={`/colleges/${encodeURIComponent(item.catalogueSlug)}`} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 hover:underline">Catalogue profile →</Link>}
                     <p className="mt-2 text-xs font-semibold text-ink-soft">
                         Personal target: {item.targetDate ? displayDate(item.targetDate) : 'Not set'}
-                        {late && <span className="ml-2 inline-block rounded-full bg-orange-50 px-2 py-0.5 font-bold text-orange-700">Target passed</span>}
+                        {pastDate && <span className={`ml-2 inline-block rounded-full px-2 py-0.5 font-bold ${late ? 'bg-orange-50 text-orange-700' : 'bg-navy-50 text-navy-700'}`}>{late ? 'Target passed' : 'Past personal date'}</span>}
                     </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -133,7 +135,7 @@ function PlanCard({
                             setEditBase(item);
                             setEditing(!editing);
                             setError('');
-                            setConfirmRemove(false);
+                            setConfirmRemove(null);
                         }}>
                         {editing ? 'Cancel edit' : 'Edit details'}
                     </button>
@@ -179,16 +181,20 @@ function PlanCard({
                 </ul>
             </fieldset>
             <div className="mt-3 border-t border-line pt-3">
+                {removeError && <p role="alert" className="mb-2 text-sm font-semibold text-red-alert">{removeError}</p>}
                 {confirmRemove ? (
                     <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="text-xs font-medium">Remove this college and its checklist?</p>
                         <div className="flex flex-wrap gap-2">
-                            <button type="button" ref={removeConfirm} onClick={() => { setConfirmRemove(false); requestAnimationFrame(() => removeButton.current?.focus()); }} className={secondaryButton}>Keep it</button>
-                            <button type="button" onClick={onRemove} className="min-h-11 rounded-xl bg-red-alert px-3 text-sm font-bold text-white">Remove plan</button>
+                            <button type="button" ref={removeConfirm} onClick={() => { setConfirmRemove(null); requestAnimationFrame(() => removeButton.current?.focus()); }} className={secondaryButton}>Keep it</button>
+                            <button type="button" onClick={() => {
+                                const result = onRemove(confirmRemove);
+                                if (!result.ok) { setRemoveError(result.error); setConfirmRemove(null); requestAnimationFrame(() => removeButton.current?.focus()); }
+                            }} className="min-h-11 rounded-xl bg-red-alert px-3 text-sm font-bold text-white">Remove plan</button>
                         </div>
                     </div>
                 ) : (
-                    <button type="button" ref={removeButton} onClick={() => setConfirmRemove(true)} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-red-alert hover:bg-red-50">
+                    <button type="button" ref={removeButton} onClick={() => { setRemoveError(''); setConfirmRemove(item); }} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-red-alert hover:bg-red-50">
                         Remove from planner
                     </button>
                 )}
@@ -207,6 +213,7 @@ export function AdmissionPlanner() {
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const [calendarNotice, setCalendarNotice] = useState('');
+    const [includeHistorical, setIncludeHistorical] = useState(false);
     const [filter, setFilter] = useState<Filter>('all');
     const [query, setQuery] = useState('');
     const [today, setToday] = useState('');
@@ -235,7 +242,8 @@ export function AdmissionPlanner() {
 
     const all = items ?? [];
     const activeCount = all.filter(isActivePlan).length;
-    const calendarCount = calendarEligiblePlans(all).length;
+    const calendarCount = calendarEligiblePlans(all, today, includeHistorical).length;
+    const historicalCount = calendarEligiblePlans(all, today, true).filter(item => item.targetDate < today).length;
     const pastTargetCount = all.filter((item) => isPastTarget(item, today)).length;
     const submittedCount = all.filter((item) => item.completed.includes('submit') || ['applied', 'counselling', 'offered', 'enrolled'].includes(item.status)).length;
     const visible = sortPlans(all).filter((item) => {
@@ -294,10 +302,16 @@ export function AdmissionPlanner() {
 
     function onExportCalendar() {
         const latest = store.refresh();
-        if (calendarEligiblePlans(latest).length === 0) { setCalendarNotice('No active plans have a personal target date now.'); return; }
+        const now = new Date();
+        const currentDay = todayDate(now);
+        setToday(currentDay);
+        if (calendarEligiblePlans(latest, currentDay, includeHistorical).length === 0) {
+            setCalendarNotice('No active plans have a personal target date in the selected scope now.'); return;
+        }
         try {
-            downloadPlannerCalendar(latest);
-            setCalendarNotice('Personal calendar file generated. Import it into your calendar if you choose; no calendar was connected or updated.');
+            const exported = downloadPlannerCalendar(latest, includeHistorical, now);
+            setCalendarNotice(exported ? `${exported} personal date marker${exported === 1 ? '' : 's'} prepared in a local calendar file. Import it only if you choose; no calendar was connected or updated.`
+                : 'No personal dates remain in the selected scope.');
         } catch {
             setCalendarNotice('Could not download the calendar file in this browser. Your planner has not changed.');
         }
@@ -336,9 +350,14 @@ export function AdmissionPlanner() {
                 <div className="min-w-0 flex-1">
                     <h2 id="planner-calendar-heading" className="text-lg font-extrabold text-navy-800">Personal calendar export</h2>
                     <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-                        Export {calendarCount} active plan{calendarCount === 1 ? '' : 's'} with your own target dates as an all-day calendar file.
+                        Export {calendarCount} active plan{calendarCount === 1 ? '' : 's'} with your own target dates as an all-day calendar file. Today and future dates are included by default.
                         These are personal targets, not official deadlines. The file is created locally and nothing is sent or connected automatically.
                     </p>
+                    <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-navy-800">
+                        <input type="checkbox" checked={includeHistorical} className="h-5 w-5 shrink-0 accent-navy-700" onChange={event => { setIncludeHistorical(event.target.checked); setCalendarNotice(''); }} />
+                        Include {historicalCount} past personal date{historicalCount === 1 ? '' : 's'} (labelled as past)
+                    </label>
+                    <p className="text-xs text-ink-soft">Dates use your device’s calendar day. Closed or enrolled plans are excluded. Previously imported calendar entries do not update automatically.</p>
                 </div>
                 <button type="button" className={`${secondaryButton} mt-3 sm:mt-0`} disabled={items === null || calendarCount === 0}
                     onClick={onExportCalendar}>Download calendar (.ics)</button>
@@ -414,10 +433,22 @@ export function AdmissionPlanner() {
                                         if (!result.ok) setNotice(result.error);
                                         return result.ok ? { ok: true } : result;
                                     }}
-                                    onRemove={() => {
-                                        const result = store.mutate((latest) => ({ ok: true, items: latest.filter((current) => current.id !== item.id) }));
-                                        setNotice(result.ok ? `${item.college} removed from your planner.` : result.error);
+                                    onRemove={(expected) => {
+                                        const result = store.mutate((latest) => {
+                                            const current = latest.find(plan => plan.id === expected.id);
+                                            if (!current) return { ok: false, error: 'This plan was already removed.' };
+                                            if (current.college !== expected.college || current.programme !== expected.programme
+                                                || current.targetDate !== expected.targetDate || current.catalogueSlug !== expected.catalogueSlug
+                                                || current.status !== expected.status || current.completed.length !== expected.completed.length
+                                                || current.completed.some(step => !expected.completed.includes(step))) {
+                                                return { ok: false, error: 'This plan changed in another tab. Review it and confirm removal again.' };
+                                            }
+                                            return { ok: true, items: latest.filter(plan => plan.id !== expected.id) };
+                                        });
+                                        if (!result.ok) return result;
+                                        setNotice(`${expected.college} removed from your planner.`);
                                         plansHeading.current?.focus();
+                                        return { ok: true };
                                     }} />
                             ))}
                         </div>

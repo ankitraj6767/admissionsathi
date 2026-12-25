@@ -36,7 +36,7 @@ describe('bounded programme snapshot service', () => {
         mock.connect.mockResolvedValue(undefined);
         mock.college.mockReturnValue(result([])); mock.course.mockReturnValue(result([])); mock.category.mockReturnValue(result([]));
         const report = await getProgrammeManifestCoverage(actor);
-        expect(report?.programmes).toHaveLength(208);
+        expect(report?.programmes).toHaveLength(226);
         expect(report?.fees).toHaveLength(55);
         expect(report?.programmes.every(row => row.state === 'missing')).toBe(true);
         expect(mock.relation).not.toHaveBeenCalled();
