@@ -8,10 +8,14 @@ import { FilterPanel } from '@/components/shared/filter-panel';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
-import { CardSkeleton, Chip, EmptyState } from '@/components/ui/primitives';
+import { CardSkeleton, EmptyState } from '@/components/ui/primitives';
 import { isLawCollegeExam, law2027CollegeExam } from '@/config/law-2027-colleges';
 import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
 import { getExamBySlug } from '@/db/repositories/exam.repository';
+import { CollegeFacetShortcuts } from '@/components/colleges/college-facet-shortcuts';
+import { COLLEGE_FILTER_LABELS, normalizeCollegeSearchParams } from '@/lib/college-directory-query';
+import { directoryHref } from '@/lib/directory-query';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { SearchBox } from '@/components/search/search-box';
 import {
     COLLEGE_SORTS,
@@ -29,7 +33,7 @@ export async function generateMetadata({
 }: {
     searchParams: Promise<CollegeSearchParams>;
 }): Promise<Metadata> {
-    const params = await searchParams;
+    const params = normalizeCollegeSearchParams(await searchParams);
     const page = Number(params.page) || 1;
 
     return buildMetadata({
@@ -49,30 +53,41 @@ export default async function CollegesPage({
 }: {
     searchParams: Promise<CollegeSearchParams>;
 }) {
-    const params = await searchParams;
+    const params = normalizeCollegeSearchParams(await searchParams);
     const managementExam = managementCollegeExam(params.exam);
-    const facetsPromise = getCollegeFacets();
+    async function read<T>(load: () => Promise<T>): Promise<{ data: T; unavailable: boolean }> {
+        try { return { data: await withHealthyReads(load), unavailable: false }; }
+        catch (error) {
+            if (!(error instanceof UncacheableRead)) throw error;
+            return { data: error.getFallback() as T, unavailable: true };
+        }
+    }
+    const facetsPromise = read(() => getCollegeFacets());
     const loadResults = async () => {
         const exam = isLawCollegeExam(params.exam) ? await getExamBySlug(params.exam, { populateRelatedCourses: false }) : null;
         const lawColleges = exam ? law2027CollegeExam(exam.slug, exam.examYear) : null;
-        const references = params.state || params.city || params.category ? await facetsPromise : undefined;
+        const facetRead = params.state || params.city || params.category ? await facetsPromise : undefined;
+        const references = facetRead?.unavailable ? undefined : facetRead?.data;
         const filters = lawColleges && exam
             ? await resolveCollegeFilters({ ...params, exam: undefined }, { examId: String(exam._id), excludeLaw2027Demo: true }, references)
             : await resolveCollegeFilters(params, {}, references);
-        return { result: await searchColleges(filters), lawColleges };
+        return { result: await searchColleges(filters), lawColleges, unresolved: filters.unresolvedFilters ?? [] };
     };
-    const [{ result, lawColleges }, filterGroups, facets] = await Promise.all([
-        loadResults(),
-        buildCollegeFilterGroups(),
-        facetsPromise,
-    ]);
+    const [resultRead, facetsRead] = await Promise.all([read(loadResults), facetsPromise]);
+    const { result, lawColleges, unresolved } = resultRead.data;
+    const facets = facetsRead.data;
+    const filterGroups = await buildCollegeFilterGroups(facets, params);
     const directoryOnly = Boolean(lawColleges || managementExam);
-    // Category is one slug in resolveCollegeFilters; a comma-separated selection never matches.
     const shownFilterGroups = filterGroups.map((group) => ({
         ...group,
         type: group.key === 'category' ? 'radio' as const : group.type,
-        options: directoryOnly ? group.options?.map((option) => ({ ...option, count: undefined })) : group.options,
+        options: directoryOnly || facetsRead.unavailable ? group.options?.map((option) => ({ ...option, count: undefined })) : group.options,
     }));
+    const unresolvedLabel = unresolved.map((key) => COLLEGE_FILTER_LABELS[key] ?? 'Filter').join(', ');
+    const removeUnresolved = directoryHref('/colleges', { ...params }, Object.fromEntries(unresolved.map((key) => [key, undefined])));
+    const clearFacets = directoryHref('/colleges', { ...params }, Object.fromEntries(Object.keys(COLLEGE_FILTER_LABELS).map((key) => [key, undefined])));
+    const outOfRange = !resultRead.unavailable && result.total > 0 && result.page > result.totalPages;
+    const hasFacet = Object.keys(COLLEGE_FILTER_LABELS).some((key) => Boolean(params[key as keyof CollegeSearchParams]));
     const cards = result.items.map(toCollegeCard);
 
     return (
@@ -118,42 +133,50 @@ export default async function CollegesPage({
                 <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3 text-sm leading-relaxed text-navy-800">Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college.</p>
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}
-                <div className="mb-4 flex flex-wrap gap-1.5">
-                    {facets.categories.slice(0, 8).map((category) => (
-                        <Chip key={category.value} href={`/colleges?category=${encodeURIComponent(category.value)}`}>
-                            {category.label}
-                            {!directoryOnly ? <span className="text-ink-soft">{category.count}</span> : null}
-                        </Chip>
-                    ))}
-                </div>
+                {facetsRead.unavailable && <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Filter options are temporarily unavailable. Your existing selections can still be changed or removed.</p>}
+                <Suspense><CollegeFacetShortcuts categories={facets.categories.slice(0, 8)} initialParams={params} showCounts={!directoryOnly && !facetsRead.unavailable} /></Suspense>
 
                 <div className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }]} className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }, ...Object.entries(COLLEGE_FILTER_LABELS).filter(([key]) => key !== 'course' && !!params[key as keyof CollegeSearchParams] && !shownFilterGroups.some((group) => group.key === key)).map(([key,label]) => ({key,label}))]} className="sticky top-24 self-start" /></Suspense>
 
-                    <div>
+                    <section aria-labelledby="college-results-heading" className="min-w-0">
+                        <h2 id="college-results-heading" className="sr-only">College directory results</h2>
                         <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
-                            {directoryOnly ? <p className="text-sm text-ink-soft">Directory links</p> : (
-                                <p className="text-[13px] text-ink-soft">
-                                    <span className="font-bold text-ink">{result.total}</span> colleges found
-                                </p>
+                            {resultRead.unavailable ? <p role="status" className="text-sm font-semibold text-ink-soft">Directory results unavailable{cards.length ? ' or incomplete' : ''}</p> : directoryOnly ? <p role="status" className="text-sm text-ink-soft">Directory links</p> : unresolved.length ? <p role="status" className="text-sm font-semibold text-ink-soft">Resolve unavailable selections</p> : (
+                                <p role="status" className="text-[13px] text-ink-soft"><span className="font-bold text-ink">{result.total}</span> published colleges match</p>
                             )}
-                            <Suspense><SortSelect options={COLLEGE_SORTS} basePath="/colleges" defaultValue="relevance" /></Suspense>
+                            <Suspense><SortSelect options={COLLEGE_SORTS} basePath="/colleges" defaultValue="relevance" descriptionId={['ranking','fee-low'].includes(params.sort ?? '') ? 'college-sort-note' : undefined} /></Suspense>
                         </div>
 
+                        {['ranking','fee-low'].includes(params.sort ?? '') && <p id="college-sort-note" className="mb-3 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-ink-soft">This sort uses recorded values and missing ranks or fees can appear before recorded ones. Apply the corresponding recorded-rank or fee filter to exclude missing values.</p>}
+                        {resultRead.unavailable && <div role="alert" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+                            <p className="font-bold">College catalogue could not be fully searched.</p>
+                            <p className="mt-1">This is not evidence that no colleges match. Try again shortly.</p>
+                            <a href={directoryHref('/colleges', {...params}, { page: params.page })} className="mt-2 inline-flex min-h-11 items-center rounded-lg font-bold underline">Retry this search</a>
+                        </div>}
                         <Suspense fallback={<CardSkeleton lines={5} />}>
-                            {cards.length === 0 ? (
+                            {!resultRead.unavailable && unresolved.length > 0 ? (
+                                <EmptyState icon="Building2" title="Some filter selections are unavailable"
+                                    description={`We could not resolve: ${unresolvedLabel}. These selections were not silently ignored; remove them to continue with the other filters.`}
+                                    action={<Link href={removeUnresolved} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Remove unavailable filters</Link>} />
+                            ) : outOfRange ? (
+                                <EmptyState icon="Building2" title="This results page is no longer available"
+                                    description="There are matching colleges on earlier pages. Your filters are unchanged."
+                                    action={<div className="flex flex-wrap justify-center gap-2">
+                                        <Link href={directoryHref('/colleges', {...params}, {page:undefined})} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">First page</Link>
+                                        {result.totalPages > 1 && <Link href={directoryHref('/colleges', {...params}, {page:String(result.totalPages)})} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Last available page</Link>}
+                                    </div>} />
+                            ) : cards.length === 0 && !resultRead.unavailable ? (
                                 <EmptyState
                                     icon="Building2"
                                     title="No colleges match these filters"
-                                    description="Try widening the fee range, removing a filter, or search by college name."
-                                    action={
-                                        <Link
-                                            href="/colleges"
-                                            className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white"
-                                        >
-                                            Reset filters
-                                        </Link>
-                                    }
+                                    description="Try widening your criteria. Filters requiring a recorded fee, rank or placement exclude unknown values; a missing record is not a quality judgement."
+                                    action={<div className="flex flex-wrap justify-center gap-2">
+                                        {hasFacet && <Link href={clearFacets} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Clear filters, keep keyword</Link>}
+                                        {params.q && <Link href={directoryHref('/colleges', {...params}, {q:undefined})} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Remove keyword</Link>}
+                                        <Link href="/colleges" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Reset all</Link>
+                                        <Link href="/college-match" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Find college matches</Link>
+                                    </div>}
                                 />
                             ) : (
                                 <div className="space-y-3">
@@ -164,7 +187,7 @@ export default async function CollegesPage({
                             )}
                         </Suspense>
 
-                        <Pagination
+                        {!resultRead.unavailable && !outOfRange && !unresolved.length && <Pagination
                             className="mt-6"
                             basePath="/colleges"
                             params={params as Record<string, string | undefined>}
@@ -173,8 +196,8 @@ export default async function CollegesPage({
                             total={result.total}
                             pageSize={result.pageSize}
                             showTotal={!directoryOnly}
-                        />
-                    </div>
+                        />}
+                    </section>
                 </div>
             </div>
         </>

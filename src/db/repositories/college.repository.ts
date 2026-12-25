@@ -17,6 +17,7 @@ import { logger } from '@/lib/logger';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
 import { catalogQuery, rankCatalogCandidates } from '@/lib/catalog-search';
+import { ACCREDITATIONS, APPROVAL_BODIES, OWNERSHIP_TYPES, STUDY_MODES } from '@/config/constants';
 import { DEMO_COLLEGE_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     aggregateLean,
@@ -53,6 +54,7 @@ export const COLLEGE_CARD_PROJECTION = {
     accreditation: 1,
     'feeRange.min': 1,
     'feeRange.max': 1,
+    'feeRange.currency': 1,
     'rating.overall': 1,
     'rating.count': 1,
     'ranking.nirfOverall': 1,
@@ -75,6 +77,8 @@ export const COLLEGE_CARD_PROJECTION = {
  */
 export interface CollegeListFilters {
     q?: string;
+    /** Invalid or unresolved public facet selections must never broaden results. */
+    unresolvedFilters?: string[];
     stateId?: string;
     cityId?: string;
     courseId?: string;
@@ -114,6 +118,7 @@ const COLLEGE_SORTS: Record<string, Record<string, 1 | -1>> = {
 export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<CollegeDoc> {
     const filter: FilterQuery<CollegeDoc> = { ...PUBLISHED };
 
+    if (filters.unresolvedFilters?.length) filter._id = { $in: [] };
     if (filters.q) {
         Object.assign(filter, catalogQuery([filters.q], 'college'));
     }
@@ -135,14 +140,18 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
     if (filters.accreditation?.length) filter.accreditation = { $in: filters.accreditation };
     if (filters.rankingMax) filter['ranking.nirfOverall'] = { $lte: filters.rankingMax, $gt: 0 };
     if (filters.studyMode) filter.studyModes = filters.studyMode;
-    if (filters.ratingMin) filter['rating.overall'] = { $gte: filters.ratingMin };
+    if (filters.ratingMin !== undefined) {
+        filter['rating.overall'] = { $gte: filters.ratingMin, $lte: 5 };
+        filter['rating.count'] = { $gt: 0 };
+    }
     if (filters.hostel) filter.hostelAvailable = true;
-    if (filters.placementMin) filter['placement.placementPercentage'] = { $gte: filters.placementMin };
+    if (filters.placementMin !== undefined) filter['placement.placementPercentage'] = { $gte: filters.placementMin, $lte: 100 };
     if (filters.featured) filter.isFeatured = true;
 
     if (filters.feeMin !== undefined || filters.feeMax !== undefined) {
+        filter['feeRange.currency'] = 'INR';
         filter['feeRange.min'] = {
-            ...(filters.feeMin !== undefined ? { $gte: filters.feeMin } : {}),
+            $gte: Math.max(0, filters.feeMin ?? 0),
             ...(filters.feeMax !== undefined ? { $lte: filters.feeMax } : {}),
         };
     }
@@ -154,6 +163,10 @@ export async function listColleges(
     filters: CollegeListFilters,
     projection: ProjectionType<CollegeDoc> = COLLEGE_CARD_PROJECTION,
 ): Promise<Paginated<CollegeDoc>> {
+    if (filters.unresolvedFilters?.length) {
+        const page = filters.page ?? 1, pageSize = filters.pageSize ?? 12;
+        return { items: [], total: 0, page, pageSize, totalPages: 1, hasNext: false, hasPrev: false };
+    }
     return paginate<CollegeDoc>(College, {
         filter: buildCollegeFilter(filters),
         page: filters.page,
@@ -276,62 +289,113 @@ interface FacetOption {
     count: number;
 }
 
-interface CollegeFacets {
-    ownership: Omit<FacetOption, 'id'>[];
+type CountedFacet = Omit<FacetOption, 'id'>;
+export interface CollegeFacets {
+    ownership: CountedFacet[];
     states: FacetOption[];
     cities: FacetOption[];
     categories: FacetOption[];
     exams: Pick<FacetOption, 'label' | 'value'>[];
+    approvals: CountedFacet[];
+    accreditation: CountedFacet[];
+    modes: CountedFacet[];
+    ranking: CountedFacet[];
+    fees: CountedFacet[];
+    rating: CountedFacet[];
+    placement: CountedFacet[];
+    hostel: CountedFacet[];
 }
 
-function optionsBranch(
-    key: 'states' | 'cities' | 'categories' | 'exams',
-    coll: string,
-    sort: Record<string, 1 | -1>,
-    limit: number,
-): PipelineStage.UnionWith {
-    const exams = key === 'exams';
-    return {
-        $unionWith: {
-            coll,
+type FacetStage = PipelineStage.FacetPipelineStage;
+
+function recordedEnumBranch(field: string, values: readonly string[], array = true): FacetStage[] {
+    return [
+        ...(array ? [{ $unwind: '$' + field }, { $group: { _id: { college: '$_id', value: '$' + field } } }, { $group: { _id: '$_id.value', count: { $sum: 1 } } }] as FacetStage[]
+            : [{ $group: { _id: '$' + field, count: { $sum: 1 } } }] as FacetStage[]),
+        { $match: { _id: { $in: [...values] } } },
+        { $sort: { count: -1, _id: 1 } },
+        { $project: { _id: 0, label: '$_id', value: '$_id', count: 1 } },
+    ];
+}
+
+function recordedReferenceBranch(field: string, collection: string, limit: number, array = false, exam = false): FacetStage[] {
+    return [
+        ...(array ? [{ $unwind: '$' + field }, { $group: { _id: { college: '$_id', value: '$' + field } } }, { $group: { _id: '$_id.value', count: { $sum: 1 } } }] as FacetStage[]
+            : [{ $group: { _id: '$' + field, count: { $sum: 1 } } }] as FacetStage[]),
+        { $match: { _id: { $type: 'objectId' } } },
+        { $lookup: {
+            from: collection, localField: '_id', foreignField: '_id', as: 'reference',
             pipeline: [
-                // Aggregations bypass the exam model's soft-delete find hook.
-                { $match: exams ? { status: 'published', isDeleted: { $ne: true } } : { status: 'active' } },
-                { $sort: sort },
-                { $limit: limit },
-                // Preserve the directory's top-N window before excluding empty locations.
-                ...(key === 'states' || key === 'cities' ? [{ $match: { collegeCount: { $gt: 0 } } }] : []),
-                { $project: exams
-                    ? { _id: 0, label: '$shortName', value: '$slug' }
-                    : { _id: 0, id: { $toString: '$_id' }, label: '$name', value: '$slug', count: '$collegeCount' },
-                },
-                { $group: { _id: key, options: { $push: '$$ROOT' } } },
+                { $match: { status: exam ? 'published' : 'active', isDeleted: { $ne: true } } },
+                { $project: { name: 1, shortName: 1, slug: 1, displayOrder: 1 } },
             ],
+        } },
+        { $unwind: '$reference' },
+        { $sort: { 'reference.displayOrder': 1, count: -1, 'reference.slug': 1 } },
+        { $limit: limit },
+        { $project: exam
+            ? { _id: 0, label: '$reference.shortName', value: '$reference.slug' }
+            : { _id: 0, id: { $toString: '$_id' }, label: '$reference.name', value: '$reference.slug', count: 1 },
         },
-    };
+    ];
 }
 
-// One pool checkout per refresh. Each branch returns a single ordered group,
-// so even a full directory fits in the first MongoDB cursor batch.
+type MetricThreshold = { value: string; label: string; condition: Record<string, unknown> };
+function thresholdBranch(thresholds: MetricThreshold[]): FacetStage[] {
+    const sums = Object.fromEntries(thresholds.map((threshold, index) => ['n' + index, { $sum: { $cond: [threshold.condition, 1, 0] } }]));
+    return [
+        { $group: { _id: null, ...sums } },
+        { $project: { _id: 0, options: thresholds.map((threshold, index) => ({ value: threshold.value, label: threshold.label, count: '$n' + index })) } },
+    ];
+}
+
+const boundedMetric = (path: string, min: number, max: number) => ({ $and: [{ $isNumber: '$' + path }, { $gte: ['$' + path, min] }, { $lte: ['$' + path, max] }] });
+
+/** A single bounded aggregate over published, non-demo college documents.
+ * Reference counts come from actual eligible relationships, never the
+ * denormalized totals on city/state/category documents. Array facets
+ * count each college once per option even if an old record repeats a value. */
 export async function loadCollegeFacets(): Promise<CollegeFacets> {
-    type Group = { [K in keyof CollegeFacets]: { _id: K; options: CollegeFacets[K] } }[keyof CollegeFacets];
-    const groups = await aggregateLean<Group>(College, [
+    type Direct = Pick<CollegeFacets, 'ownership' | 'states' | 'cities' | 'categories' | 'exams' | 'approvals' | 'accreditation' | 'modes'>;
+    type Metrics = Pick<CollegeFacets, 'ranking' | 'fees' | 'rating' | 'placement' | 'hostel'>;
+    const [row] = await aggregateLean<Direct & { [K in keyof Metrics]: { options: CountedFacet[] }[] }>(College, [
         { $match: { ...PUBLISHED, isDeleted: { $ne: true } } },
-        { $group: { _id: '$ownership', count: { $sum: 1 } } },
-        { $sort: { count: -1 } },
-        { $group: { _id: 'ownership', options: { $push: { label: '$_id', value: '$_id', count: '$count' } } } },
-        optionsBranch('states', State.collection.name, { displayOrder: 1, name: 1 }, 40),
-        optionsBranch('cities', City.collection.name, { displayOrder: 1, collegeCount: -1, name: 1 }, 40),
-        optionsBranch('categories', CourseCategory.collection.name, { displayOrder: 1 }, 12),
-        optionsBranch('exams', Exam.collection.name, { displayOrder: 1 }, 20),
+        { $project: { ownership: 1, state: 1, city: 1, categories: 1, examsAccepted: 1, approvals: 1, accreditation: 1, studyModes: 1,
+            'ranking.nirfOverall': 1, 'feeRange.min': 1, 'feeRange.currency': 1, 'rating.overall': 1, 'rating.count': 1, 'placement.placementPercentage': 1, hostelAvailable: 1 } },
+        { $facet: {
+            ownership: recordedEnumBranch('ownership', OWNERSHIP_TYPES, false),
+            states: recordedReferenceBranch('state', State.collection.name, 40),
+            cities: recordedReferenceBranch('city', City.collection.name, 40),
+            categories: recordedReferenceBranch('categories', CourseCategory.collection.name, 12, true),
+            // Exam link counts can include non-admission directory associations;
+            // show only actual linked published exam options, no acceptance claim.
+            exams: recordedReferenceBranch('examsAccepted', Exam.collection.name, 20, true, true),
+            approvals: recordedEnumBranch('approvals', APPROVAL_BODIES),
+            accreditation: recordedEnumBranch('accreditation', ACCREDITATIONS),
+            modes: recordedEnumBranch('studyModes', STUDY_MODES),
+            ranking: thresholdBranch([25,50,100,200].map(value => ({
+                value: String(value), label: 'Top ' + value, condition: { $and: [{ $isNumber: '$ranking.nirfOverall' }, { $gt: ['$ranking.nirfOverall', 0] }, { $lte: ['$ranking.nirfOverall', value] }] },
+            }))),
+            fees: thresholdBranch([0,50000,100000,200000,500000,1000000].map(value => ({
+                value: String(value), label: value === 0 ? '₹0 (recorded annual fee floor)' : 'Up to ₹' + value.toLocaleString('en-IN'), condition: { $and: [{ $eq: ['$feeRange.currency', 'INR'] }, boundedMetric('feeRange.min', 0, value)] },
+            }))),
+            rating: thresholdBranch([4.5,4,3.5].map(value => ({
+                value: String(value), label: value.toFixed(1) + ' and above', condition: { $and: [boundedMetric('rating.overall', value, 5), { $isNumber: '$rating.count' }, { $gt: ['$rating.count', 0] }] },
+            }))),
+            placement: thresholdBranch([90,80,70].map(value => ({
+                value: String(value), label: value + '% and above', condition: boundedMetric('placement.placementPercentage', value, 100),
+            }))),
+            hostel: thresholdBranch([{ value: 'true', label: 'Hostel recorded as available', condition: { $eq: ['$hostelAvailable', true] } }]),
+        } },
     ]);
-    const result: CollegeFacets = { ownership: [], states: [], cities: [], categories: [], exams: [] };
-    for (const group of groups) {
-        if (group._id === 'ownership') result.ownership = group.options;
-        else if (group._id === 'exams') result.exams = group.options;
-        else result[group._id] = group.options;
-    }
-    return result;
+    const positive = (options: CountedFacet[] | undefined) => (options ?? []).filter(option => typeof option.count === 'number' && option.count > 0);
+    const linked = (options: FacetOption[] | undefined) => (options ?? []).filter(option => typeof option.count === 'number' && option.count > 0);
+    return {
+        ownership: positive(row?.ownership), states: linked(row?.states), cities: linked(row?.cities), categories: linked(row?.categories), exams: row?.exams ?? [],
+        approvals: positive(row?.approvals), accreditation: positive(row?.accreditation), modes: positive(row?.modes),
+        ranking: positive(row?.ranking?.[0]?.options), fees: positive(row?.fees?.[0]?.options), rating: positive(row?.rating?.[0]?.options),
+        placement: positive(row?.placement?.[0]?.options), hostel: positive(row?.hostel?.[0]?.options),
+    };
 }
 
 /** Ids for a set of slugs, used when persisting a comparison. */

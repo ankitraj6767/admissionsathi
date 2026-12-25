@@ -1,0 +1,650 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Official source-only selected fee component references; not stored relation records, scalar fee amounts or totals",
+  "rows": [
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "programmeName": "B.Sc. (Hons.) Economics",
+      "programmeSourceUrl": "https://cuap.ac.in/wp-content/uploads/2026/01/List-of-UG-Programmes-Offered-in-CUAP-for-the-AY-2026-27-1.pdf#page=1",
+      "academicCycle": "AY 2025–26 even semester",
+      "sourceScope": "Existing students; specific cohort and semester; not fresh admission fee",
+      "sourceUrl": "https://cuap.ac.in/assets/docs/notification/fees/Fee%20Notification%20for%20AY%202025-26-%28Even%20Semester%20%29%20%26%20Sem%20Reg%20form.pdf",
+      "sourceNotes": [
+        "Fee payable in the specified semester as published, not annual tuition; components not broken down. Historical cohort amounts are not current admission fees."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Semester fee payable",
+          "amount": 7025,
+          "currency": "INR",
+          "period": "Semester VI, 2023 entry batch",
+          "category": "B.Sc. Economics 2023 batch"
+        },
+        {
+          "label": "Semester fee payable",
+          "amount": 8100,
+          "currency": "INR",
+          "period": "Semester IV, 2024 entry batch",
+          "category": "B.Sc. Economics 2024 batch"
+        },
+        {
+          "label": "Semester fee payable",
+          "amount": 8700,
+          "currency": "INR",
+          "period": "Semester II, 2025 entry batch",
+          "category": "B.Sc. Economics 2025 batch"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "institutionName": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "programmeName": "B.Sc. Botany (Honours/Honours with Research)",
+      "programmeSourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/01/Brochure-CTUAP-CUET-2026.pdf#page=1",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "UG counselling notice; year-wise fee-details image and separate other-fees text",
+      "sourceUrl": "https://www.ctuap.ac.in/ug-admissions-open-counselling-for-the-leftover-seats-for-the-a-y-2026-27/",
+      "sourceNotes": [
+        "The year-wise fee details image provides programme year amounts without a separate component breakdown. Deposit is separate and subject to a no-dues certificate at completion. Do not infer four-year total or current availability."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 3020,
+          "currency": "INR",
+          "period": "Programme year 1",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 2690,
+          "currency": "INR",
+          "period": "Programme year 2",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 2690,
+          "currency": "INR",
+          "period": "Programme year 3",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 3240,
+          "currency": "INR",
+          "period": "Programme year 4",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "All admitted students in notice",
+          "refundable": true,
+          "notes": "Refund requires no-dues certificate after programme completion."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "institutionName": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "programmeName": "BBA Tourism & Travel Management (Honours/Honours with Research)",
+      "programmeSourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/01/Brochure-CTUAP-CUET-2026.pdf#page=1",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "UG counselling notice; year-wise fee-details image and separate other-fees text",
+      "sourceUrl": "https://www.ctuap.ac.in/ug-admissions-open-counselling-for-the-leftover-seats-for-the-a-y-2026-27/",
+      "sourceNotes": [
+        "The year-wise fee details image provides programme year amounts without a separate component breakdown. Deposit is separate and subject to a no-dues certificate at completion. Do not infer four-year total or current availability."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 2980,
+          "currency": "INR",
+          "period": "Programme year 1",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 2620,
+          "currency": "INR",
+          "period": "Programme year 2",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 2620,
+          "currency": "INR",
+          "period": "Programme year 3",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Year-wise fee details as published",
+          "amount": 5500,
+          "currency": "INR",
+          "period": "Programme year 4",
+          "category": "2026–27 admitted programme cohort; no category split shown"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "All admitted students in notice",
+          "refundable": true,
+          "notes": "Refund requires no-dues certificate after programme completion."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "institutionName": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "programmeName": "M.A. Tribal Studies",
+      "programmeSourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/01/Brochure-CTUAP-CUET-2026.pdf#page=1",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "PG information brochure fee table",
+      "sourceUrl": "https://www.ctuap.ac.in/wp-content/uploads/2026/05/Admission-Brochure-for-PG-Programmes-A.Y-2026-27.pdf#page=6",
+      "sourceNotes": [
+        "The brochure lists year-wise fee details and separate refundable caution deposit. Official PG admission notice labels year amounts tuition. No other charges inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Year-wise tuition",
+          "amount": 3020,
+          "currency": "INR",
+          "period": "Programme year 1",
+          "category": "2026–27 admitted M.A. Tribal Studies cohort"
+        },
+        {
+          "label": "Year-wise tuition",
+          "amount": 2580,
+          "currency": "INR",
+          "period": "Programme year 2",
+          "category": "2026–27 admitted M.A. Tribal Studies cohort"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "All admitted students",
+          "refundable": true,
+          "notes": "Refund requires no-dues certificate upon successful completion."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "programmeName": "Integrated B.A.–B.Ed. (ITEP)",
+      "programmeSourceUrl": "https://www.cuj.ac.in/BEd%20NCET%2026.php",
+      "academicCycle": "2026–30 entry cohort",
+      "sourceScope": "13 May 2026 fee structure; selected semester I and recurring fee components",
+      "sourceUrl": "https://www.cuj.ac.in/file/Fee%20structure%20for%20integrated%20BA%20BEd%20and%20B.sc%20B2026.pdf#page=1",
+      "sourceNotes": [
+        "All amounts are explicitly provisional and subject to change under UGC/MoEd guidance. Tuition, lab and professional activity vary by semester; only Semester I values selected. Other charges and later semesters in source."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 1500,
+          "currency": "INR",
+          "period": "One time, Semester I",
+          "category": "Category split not stated",
+          "refundable": false,
+          "provisional": true
+        },
+        {
+          "label": "Library caution money",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "One time, Semester I",
+          "category": "Category split not stated",
+          "refundable": true,
+          "provisional": true
+        },
+        {
+          "label": "University caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "One time, Semester I",
+          "category": "Category split not stated",
+          "refundable": true,
+          "provisional": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 20421,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "Category split not stated",
+          "provisional": true
+        },
+        {
+          "label": "Professional activity fee",
+          "amount": 2808,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "Category split not stated",
+          "provisional": true
+        },
+        {
+          "label": "Lab fee",
+          "amount": 1021,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "Category split not stated",
+          "provisional": true
+        },
+        {
+          "label": "Test / examination fee",
+          "amount": 1500,
+          "currency": "INR",
+          "period": "Each semester as published",
+          "category": "Category split not stated",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "programmeName": "Integrated B.Sc.–B.Ed. (ITEP)",
+      "programmeSourceUrl": "https://www.cuj.ac.in/BEd%20NCET%2026.php",
+      "academicCycle": "2026–30 entry cohort",
+      "sourceScope": "13 May 2026 fee structure; selected semester I and recurring fee components",
+      "sourceUrl": "https://www.cuj.ac.in/file/Fee%20structure%20for%20integrated%20BA%20BEd%20and%20B.sc%20B2026.pdf#page=3",
+      "sourceNotes": [
+        "All amounts are explicitly provisional and subject to change under UGC/MoEd guidance. Tuition, lab and professional activity vary by semester; only Semester I values selected. Other charges and later semesters in source."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 1500,
+          "currency": "INR",
+          "period": "One time, Semester I",
+          "category": "Category split not stated",
+          "refundable": false,
+          "provisional": true
+        },
+        {
+          "label": "Library caution money",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "One time, Semester I",
+          "category": "Category split not stated",
+          "refundable": true,
+          "provisional": true
+        },
+        {
+          "label": "University caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "One time, Semester I",
+          "category": "Category split not stated",
+          "refundable": true,
+          "provisional": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 20421,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "Category split not stated",
+          "provisional": true
+        },
+        {
+          "label": "Professional activity fee",
+          "amount": 2808,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "Category split not stated",
+          "provisional": true
+        },
+        {
+          "label": "Lab fee",
+          "amount": 5743,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "Category split not stated",
+          "provisional": true
+        },
+        {
+          "label": "Test / examination fee",
+          "amount": 1500,
+          "currency": "INR",
+          "period": "Each semester as published",
+          "category": "Category split not stated",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "programmeName": "B.Sc. (Hons.) Forestry",
+      "programmeSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=62",
+      "academicCycle": "AY 2025–26",
+      "sourceScope": "Historical prospectus, Section 10: fee details A and B",
+      "sourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=75",
+      "sourceNotes": [
+        "Historical prospectus fees subject to change. Selected components only; other charges listed in source. Do not add these into a total."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Development fee",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Library caution money",
+          "amount": 600,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "Admitted programme; category split not stated",
+          "refundable": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 230,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Specified B.Sc./B.Tech. programme"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "programmeName": "B.Tech in Dairy Technology",
+      "programmeSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=62",
+      "academicCycle": "AY 2025–26",
+      "sourceScope": "Historical prospectus, Section 10: fee details A and B",
+      "sourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=75",
+      "sourceNotes": [
+        "Historical prospectus fees subject to change. Selected components only; other charges listed in source. Do not add these into a total."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Development fee",
+          "amount": 30000,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Library caution money",
+          "amount": 600,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "Admitted programme; category split not stated",
+          "refundable": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 6200,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 230,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Specified B.Sc./B.Tech. programme"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "programmeName": "Bachelor of Education (B.Ed.)",
+      "programmeSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=62",
+      "academicCycle": "AY 2025–26",
+      "sourceScope": "Historical prospectus, Section 10: fee details A and B",
+      "sourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=75",
+      "sourceNotes": [
+        "Historical prospectus fees subject to change. Selected components only; other charges listed in source. Do not add these into a total."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Development fee",
+          "amount": 11000,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Library caution money",
+          "amount": 600,
+          "currency": "INR",
+          "period": "At admission",
+          "category": "Admitted programme; category split not stated",
+          "refundable": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 5200,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Admitted programme; category split not stated"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 230,
+          "currency": "INR",
+          "period": "Beginning of each semester",
+          "category": "Admitted programme; category split not stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nerist",
+      "institutionName": "North Eastern Regional Institute of Science and Technology",
+      "city": "Nirjuli",
+      "state": "Arunachal Pradesh",
+      "programmeName": "B.Sc. (Hons.) Forestry",
+      "programmeSourceUrl": "https://nerist.ac.in/programs/",
+      "academicCycle": "AY 2026–27 and 2027–28",
+      "sourceScope": "Degree Module (B.Sc.), institute-wide B.Sc. table; Forestry degree reference is a B.Sc. route",
+      "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/05/UG-Fee-Structures-2026-27_2027-28.pdf#page=3",
+      "sourceNotes": [
+        "The shared B.Sc. degree-module table is not a branch-specific fee notice. The issuer states repeater tuition exception separately. Hostel mess charged separately; no hostel availability inferred. Refundability of institute caution money is not specified in this table."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 6600,
+          "currency": "INR",
+          "period": "First semester",
+          "category": "GE/OBC as printed"
+        },
+        {
+          "label": "Admission fee",
+          "amount": 4400,
+          "currency": "INR",
+          "period": "First semester",
+          "category": "SC/ST/PWD as printed"
+        },
+        {
+          "label": "Semester tuition fee",
+          "amount": 4400,
+          "currency": "INR",
+          "period": "Each semester",
+          "category": "Categories printed in table",
+          "notes": "Exception in source for repeaters with no back paper."
+        },
+        {
+          "label": "Registration fee",
+          "amount": 1650,
+          "currency": "INR",
+          "period": "First semester only",
+          "category": "Both first-semester categories printed"
+        },
+        {
+          "label": "Institute caution money",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "First semester only",
+          "category": "Both first-semester categories printed"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 1110,
+          "currency": "INR",
+          "period": "Each semester",
+          "category": "Categories printed in table"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "city": "Suryamaninagar",
+      "state": "Tripura",
+      "programmeName": "Integrated Master’s Degree in Rural Studies",
+      "programmeSourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=28",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "E-prospectus page 74, UG/IMD grouped fee row for Indian applicants",
+      "sourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=81",
+      "sourceNotes": [
+        "Selected programme fee components from the explicitly named grouped row. Other fees in source; examination not included in subsequent-semester totals. No annual or programme total inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Enrolment fee",
+          "amount": 700,
+          "currency": "INR",
+          "period": "One time",
+          "category": "Indian applicants"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "Indian applicants"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "Indian applicants",
+          "notes": "Subsequent semester totals in source exclude examination fees."
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "From seventh semester onwards",
+          "category": "Indian applicants",
+          "notes": "IMD footnote explicitly limits laboratory fee start."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "city": "Suryamaninagar",
+      "state": "Tripura",
+      "programmeName": "M.A. Archaeology & Ancient Indian Culture",
+      "programmeSourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=45",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "E-prospectus page 74, PG grouped fee row for Indian applicants",
+      "sourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=81",
+      "sourceNotes": [
+        "Selected programme fee components from the explicitly named grouped row. Other fees in source; examination not included in subsequent-semester totals. No annual or programme total inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Enrolment fee",
+          "amount": 700,
+          "currency": "INR",
+          "period": "One time",
+          "category": "Indian applicants"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "Indian applicants"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "Indian applicants",
+          "notes": "Subsequent semester totals in source exclude examination fees."
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "Indian applicants"
+        }
+      ]
+    }
+  ]
+}

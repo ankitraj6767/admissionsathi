@@ -3,6 +3,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { getAnonymousId } from '@/lib/analytics/client';
 import type { AiSource } from '@/services/ai.service';
+import { isAssistantAnswerMode, redactAssistantSecrets, safeAssistantCitations, type AssistantAnswerMode } from '@/lib/assistant-citation-safety';
+import { stageAssistantQuestion } from '@/lib/assistant-handoff';
 
 /**
  * Single source of truth for the browser side of the assistant.
@@ -17,9 +19,7 @@ export const MAX_QUESTION_LENGTH = 600;
 
 /** Hand-off link used by every compact entry point (homepage panel, nav, CTAs). */
 export function buildAssistantHref(question: string): string {
-    const clean = question.trim();
-    if (clean.length < MIN_QUESTION_LENGTH) return '/ai-assistant';
-    return `/ai-assistant?q=${encodeURIComponent(clean.slice(0, MAX_QUESTION_LENGTH))}`;
+    return stageAssistantQuestion(question);
 }
 
 export interface ChatMessage {
@@ -27,6 +27,7 @@ export interface ChatMessage {
     role: 'user' | 'assistant';
     content: string;
     sources: AiSource[];
+    mode?: AssistantAnswerMode;
     /** True while deltas are still arriving, so the UI can show a caret. */
     streaming: boolean;
 }
@@ -39,12 +40,12 @@ export interface AiChatError {
     rateLimited: boolean;
 }
 
-interface StreamMeta {
-    sessionId?: string;
-    sessionProof?: string;
-    restarted?: boolean;
-    provider?: string;
-    grounded?: boolean;
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return Boolean(value && typeof value === 'object' && !Array.isArray(value));
+}
+
+function anonymousId(): string | undefined {
+    try { return getAnonymousId() || undefined; } catch { return undefined; }
 }
 
 function messageId(): string {
@@ -111,7 +112,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
 
     const ask = useCallback(
         async (question: string) => {
-            const clean = question.trim().slice(0, MAX_QUESTION_LENGTH);
+            const clean = redactAssistantSecrets(question.trim().slice(0, MAX_QUESTION_LENGTH)).slice(0, MAX_QUESTION_LENGTH);
             if (clean.length < MIN_QUESTION_LENGTH || busyRef.current) return;
 
             busyRef.current = true;
@@ -123,7 +124,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
             const assistantId = messageId();
             const history = messages.slice(-6).map((message) => ({
                 role: message.role,
-                content: message.content,
+                content: redactAssistantSecrets(message.content).slice(0, 4000),
             }));
 
             setMessages((prev) => [
@@ -155,7 +156,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
                         question: clean,
                         sessionId: sessionIdRef.current,
                         sessionProof: sessionProofRef.current,
-                        anonymousId: getAnonymousId(),
+                        anonymousId: anonymousId(),
                         consent,
                         history,
                     }),
@@ -168,7 +169,7 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
                     finish({
                         rateLimited,
                         message:
-                            payload?.error ??
+                            (typeof payload?.error === 'string' ? redactAssistantSecrets(payload.error).slice(0, 200) : undefined) ??
                             (rateLimited
                                 ? 'You have asked a lot of questions in a short time. Please try again shortly, or talk to a counsellor.'
                                 : 'The assistant could not answer right now. Please try again in a moment.'),
@@ -179,66 +180,81 @@ export function useAiChat(options: { consent?: boolean } = {}): UseAiChatResult 
                 const reader = response.body.getReader();
                 const decoder = new TextDecoder();
                 let buffer = '';
-                let grounded = true;
+                let grounded = false;
+                let receivedMeta = false;
+                let receivedDone = false;
+                let answer = '';
+                let citations: AiSource[] = [];
+                let mode: AssistantAnswerMode | undefined;
 
                 while (true) {
                     const { value, done } = await reader.read();
-                    if (done) break;
+                    if (done) {
+                        buffer += decoder.decode();
+                        break;
+                    }
                     buffer += decoder.decode(value, { stream: true });
-
                     const blocks = buffer.split('\n\n');
                     buffer = blocks.pop() ?? '';
+                    if (buffer.length > 64_000) throw new Error('Invalid assistant event.');
 
                     for (const block of blocks) {
+                        if (block.length > 64_000) throw new Error('Invalid assistant event.');
                         const parsed = parseEvent(block);
-                        if (!parsed) continue;
+                        if (!parsed || !isRecord(parsed.data) || receivedDone) throw new Error('Invalid assistant event.');
+                        const data = parsed.data;
 
                         if (parsed.event === 'meta') {
-                            const meta = parsed.data as StreamMeta;
-                            if (meta.sessionId && meta.sessionProof) {
-                                sessionIdRef.current = meta.sessionId;
-                                sessionProofRef.current = meta.sessionProof;
-                            } else {
-                                // An older server response cannot authorize a continuation.
-                                sessionIdRef.current = undefined;
-                                sessionProofRef.current = undefined;
+                            if (receivedMeta || typeof data.sessionId !== 'string' || data.sessionId.length > 80 ||
+                                typeof data.sessionProof !== 'string' || data.sessionProof.length > 80) {
+                                throw new Error('Invalid assistant session.');
                             }
-                            if (meta.restarted) {
+                            receivedMeta = true;
+                            sessionIdRef.current = data.sessionId;
+                            sessionProofRef.current = data.sessionProof;
+                            if (data.restarted === true) {
                                 setRestarted(true);
-                                setMessages((prev) => prev.filter((message) => message.id === userMessageId || message.id === assistantId));
+                                setMessages(prev => prev.filter(message => message.id === userMessageId || message.id === assistantId));
                             }
-                            grounded = meta.grounded !== false;
+                            grounded = data.grounded === true;
                             setStatus('streaming');
+                        } else if (parsed.event === 'error') {
+                            throw new Error('Assistant response interrupted.');
+                        } else if (!receivedMeta) {
+                            throw new Error('Assistant session not established.');
                         } else if (parsed.event === 'delta') {
-                            const { text } = parsed.data as { text?: string };
-                            if (!text) continue;
-                            setMessages((prev) =>
-                                prev.map((message) =>
-                                    message.id === assistantId
-                                        ? { ...message, content: message.content + text }
-                                        : message,
-                                ),
-                            );
+                            if (typeof data.text !== 'string') throw new Error('Invalid assistant text.');
+                            answer += data.text;
+                            if (answer.length > 16_000) throw new Error('Assistant answer exceeded limit.');
+                            setMessages(prev => prev.map(message => message.id === assistantId
+                                ? { ...message, content: redactAssistantSecrets(answer) } : message));
                         } else if (parsed.event === 'sources') {
-                            const { sources } = parsed.data as { sources?: AiSource[] };
-                            setMessages((prev) =>
-                                prev.map((message) =>
-                                    message.id === assistantId
-                                        ? { ...message, sources: sources ?? [] }
-                                        : message,
-                                ),
-                            );
+                            citations = safeAssistantCitations(data.sources);
+                        } else if (parsed.event === 'done') {
+                            if (data.sessionId !== sessionIdRef.current || !isAssistantAnswerMode(data.mode) || !answer.trim()) {
+                                throw new Error('Invalid assistant completion.');
+                            }
+                            mode = data.mode;
+                            receivedDone = true;
                         }
                     }
                 }
-
-                setUncertain(!grounded);
+                if (!receivedMeta || !receivedDone || !mode || buffer.trim()) throw new Error('Incomplete assistant answer.');
+                // No partial response or unvalidated source list is published as
+                // complete; only the explicit completion event sets provenance.
+                if (!citations.length && (mode === 'source-model' || mode === 'reviewed-guide' || mode === 'source-fallback')) {
+                    mode = mode === 'source-model' ? 'general-model' : 'general-fallback';
+                }
+                const completedMode = mode;
+                setMessages(prev => prev.map(message => message.id === assistantId
+                    ? { ...message, sources: citations, mode: completedMode } : message));
+                setUncertain(!grounded || mode === 'general-model' || mode === 'general-fallback' || mode === 'unavailable');
                 finish();
             } catch {
                 setMessages((prev) => prev.filter((message) => message.id !== assistantId));
                 finish({
                     rateLimited: false,
-                    message: 'Your connection dropped before the answer arrived. Please try again.',
+                    message: 'The answer did not finish. An incomplete response is not shown as a completed answer. Please try again.',
                 });
             }
         },

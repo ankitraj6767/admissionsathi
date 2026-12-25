@@ -1,7 +1,7 @@
 import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
-import { getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
+import { checkCollegeProgrammeRelations, getCollegeDetail, getCollegeDetailCourses } from '@/services/college.service';
 import { CollegeFeeTable } from '@/components/colleges/college-fee-table';
 import { formatCompactINR } from '@/lib/utils';
 import { ProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
@@ -9,6 +9,8 @@ import { HostelCostEvidence } from '@/components/colleges/hostel-cost-evidence';
 import { getHostelCostEvidence } from '@/lib/hostel-cost-evidence';
 import { SafeLink } from '@/components/shared/safe-link';
 import { safeWebUrl } from '@/lib/url';
+import { resolveRankNeutralFeeReferences, rankNeutralFeeReviewedOn } from '@/lib/rank-neutral-programme-fee-references';
+import { RankNeutralProgrammeFeeReferences } from '@/components/colleges/rank-neutral-programme-fee-references';
 
 export default async function CollegeFeesPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -18,6 +20,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     const { college } = detail;
     const hostelReferences = getHostelCostEvidence(college);
     const courses = await getCollegeDetailCourses(String(college._id));
+    const feeReferences = await resolveRankNeutralFeeReferences(college,courses,id=>checkCollegeProgrammeRelations(id));
     const hostelMin = college.hostelFeeRange?.min;
     const hostelMax = college.hostelFeeRange?.max;
     const programmes = courses.map((course) => ({ id: String(course._id), name: course.courseName, ...resolveProgrammeFeeSchedules(college, course) }));
@@ -25,10 +28,12 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
 
     return (
         <div className="space-y-4">
-            <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · amounts retain their exact academic cycle, category, currency and fee basis.`}>
+            {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · amounts retain their exact academic cycle, category, currency and fee basis.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />
                 {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
-            </SectionCard>
+            </SectionCard> : null}
+
+            <RankNeutralProgrammeFeeReferences rows={feeReferences} reviewedOn={rankNeutralFeeReviewedOn}/>
 
             <HostelCostEvidence rows={hostelReferences} />
 

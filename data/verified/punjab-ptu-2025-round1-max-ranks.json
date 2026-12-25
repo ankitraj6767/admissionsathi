@@ -1,0 +1,2307 @@
+{
+  "year": 2025,
+  "session": "2025-26",
+  "round": "1st Round",
+  "programme": "B.Tech. 1st Year",
+  "rankKind": "Max Rank (rank list not specified)",
+  "sourceVerifiedOn": "2025-07-01",
+  "issuer": "I.K. Gujral Punjab Technical University",
+  "reviewedOn": "2026-12-26",
+  "source": "https://ptu.ac.in/wp-content/uploads/2025/07/Cutoff-Rank-Rd-1-B.Tech-2025-26.pdf",
+  "portal": "https://ptu.ac.in/admission-2025-26/centralized-online-counseling/",
+  "sourceSha256": "f1d2334862293c4f436cd3e0b455ce298c7237bb847582136dfc2bdb440a15ad",
+  "institutions": [
+    {
+      "key": "college-1",
+      "university": "IKGPTU",
+      "name": "Amritsar Group of Colleges, Amritsar"
+    },
+    {
+      "key": "college-2",
+      "university": "IKGPTU",
+      "name": "Apeejay Institute of Management & Engineering Technical Campus, Jalandhar"
+    },
+    {
+      "key": "college-3",
+      "university": "IKGPTU",
+      "name": "Baba Banda Singh Bahadur Engineering College, Fatehgarh Sahib"
+    },
+    {
+      "key": "college-4",
+      "university": "IKGPTU",
+      "name": "Bhai Gurdas Institute of Engineering & Technology, Sangrur"
+    },
+    {
+      "key": "college-5",
+      "university": "IKGPTU",
+      "name": "CGC College of Engineering, Landran, Mohali"
+    },
+    {
+      "key": "college-6",
+      "university": "IKGPTU",
+      "name": "CT Institute of Engineering Management & Technology, Shahpur, Jalandhar"
+    },
+    {
+      "key": "college-7",
+      "university": "IKGPTU",
+      "name": "Chandigarh College of Engineering, Jhanjeri, Mohali"
+    },
+    {
+      "key": "college-8",
+      "university": "IKGPTU",
+      "name": "Chandigarh Engineering College, Jhanjeri, Mohali"
+    },
+    {
+      "key": "college-9",
+      "university": "IKGPTU",
+      "name": "Chandigarh Engineering College-CGC, Landran, Mohali"
+    },
+    {
+      "key": "college-10",
+      "university": "IKGPTU",
+      "name": "D.A.V. Institute of Engineering & Technology, Jalandhar"
+    },
+    {
+      "key": "college-11",
+      "university": "IKGPTU",
+      "name": "Global Group of Institutes, Sohian Khurd, Amritsar"
+    },
+    {
+      "key": "college-12",
+      "university": "IKGPTU",
+      "name": "Gulzar Group of Institutions, Khanna, Ludhiana"
+    },
+    {
+      "key": "college-13",
+      "university": "IKGPTU",
+      "name": "Guru Nanak Dev Engineering College, Ludhiana"
+    },
+    {
+      "key": "college-14",
+      "university": "IKGPTU",
+      "name": "Guru Nanak Institute of Engineering & Management, Dalewal, Hoshiarpur"
+    },
+    {
+      "key": "college-15",
+      "university": "IKGPTU",
+      "name": "I.K. Gujral Punjab Technical University Campus, Amritsar"
+    },
+    {
+      "key": "college-16",
+      "university": "IKGPTU",
+      "name": "I.K. Gujral Punjab Technical University Campus, Hoshiarpur"
+    },
+    {
+      "key": "college-17",
+      "university": "IKGPTU",
+      "name": "I.K. Gujral Punjab Technical University Campus, Mohali - I"
+    },
+    {
+      "key": "college-18",
+      "university": "IKGPTU",
+      "name": "I.K. Gujral Punjab Technical University Main Campus, Kapurthala"
+    },
+    {
+      "key": "college-19",
+      "university": "IKGPTU",
+      "name": "Indo Global College of Engineering, Abhipur, Mohali"
+    },
+    {
+      "key": "college-20",
+      "university": "IKGPTU",
+      "name": "Khalsa College of Engineering & Technology, Amritsar"
+    },
+    {
+      "key": "college-21",
+      "university": "IKGPTU",
+      "name": "Ludhiana Group of Colleges, Chowk Chowkimann, Ludhiana"
+    },
+    {
+      "key": "college-22",
+      "university": "IKGPTU",
+      "name": "Lyallpur Khalsa College of Technical Campus, Cantt Road, Jalandhar"
+    },
+    {
+      "key": "college-23",
+      "university": "IKGPTU",
+      "name": "Malout Institute of Management & Information Technology, Malout"
+    },
+    {
+      "key": "college-24",
+      "university": "IKGPTU",
+      "name": "Modern Group of Colleges (Engineering), Mukerian, Hoshiarpur"
+    },
+    {
+      "key": "college-25",
+      "university": "IKGPTU",
+      "name": "PCTE Institute of Engineering & Technology, PCTE Campus, Jhande, Ludhiana"
+    },
+    {
+      "key": "college-26",
+      "university": "IKGPTU",
+      "name": "Quest Infosys Foundation Group of Institutions, Jhanjeri, Mohali"
+    },
+    {
+      "key": "college-27",
+      "university": "IKGPTU",
+      "name": "Ramgarhia Institute of Engineering & Technology, Phagwara"
+    },
+    {
+      "key": "college-28",
+      "university": "IKGPTU",
+      "name": "Rayat Bahra Institute of Engineering and Nano-Technology, Hoshiarpur"
+    },
+    {
+      "key": "college-29",
+      "university": "IKGPTU",
+      "name": "St. Soldier Group of Institutions, Jalandhar- Amritsar Bye Pass, Jalandhar"
+    },
+    {
+      "key": "college-30",
+      "university": "IKGPTU",
+      "name": "Swami Vivekanand Institute of Engineering & Technology, Ramnagar, Banur, Patiala"
+    },
+    {
+      "key": "college-31",
+      "university": "MRSPTU",
+      "name": "Baba Farid College of Engineering & Technology, Bathinda"
+    },
+    {
+      "key": "college-32",
+      "university": "MRSPTU",
+      "name": "Giani Zail Singh Campus College of Engineering & Technology, MRSPTU, Dabwali Road, Bathinda"
+    }
+  ],
+  "records": [
+    {
+      "institutionKey": "college-1",
+      "programme": "B.Tech. (Computer Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1375",
+      "totalSeatsRaw": "6",
+      "page": 6,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-1",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1326",
+      "totalSeatsRaw": "85",
+      "page": 6,
+      "row": 19
+    },
+    {
+      "institutionKey": "college-1",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "776",
+      "totalSeatsRaw": "15",
+      "page": 7,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-1",
+      "programme": "B.Tech. (Electrical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "425",
+      "totalSeatsRaw": "2",
+      "page": 7,
+      "row": 18
+    },
+    {
+      "institutionKey": "college-2",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "53",
+      "totalSeatsRaw": "2",
+      "page": 12,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-3",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1469",
+      "totalSeatsRaw": "60",
+      "page": 29,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-3",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "414",
+      "totalSeatsRaw": "11",
+      "page": 30,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-3",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "80",
+      "totalSeatsRaw": "34",
+      "page": 32,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-31",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "266",
+      "totalSeatsRaw": "51",
+      "page": 33,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-31",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1235",
+      "totalSeatsRaw": "9",
+      "page": 34,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-31",
+      "programme": "B.Tech. CSE (Internet of Things and Cyber Security including Block Chain Technology) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1285",
+      "totalSeatsRaw": "3",
+      "page": 37,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1510",
+      "totalSeatsRaw": "17",
+      "page": 40,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1562",
+      "totalSeatsRaw": "43",
+      "page": 42,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1573",
+      "totalSeatsRaw": "10",
+      "page": 42,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "990",
+      "totalSeatsRaw": "8",
+      "page": 42,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1535",
+      "totalSeatsRaw": "17",
+      "page": 43,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "802",
+      "totalSeatsRaw": "9",
+      "page": 45,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-4",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1220",
+      "totalSeatsRaw": "2",
+      "page": 45,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "757",
+      "totalSeatsRaw": "17",
+      "page": 49,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1509",
+      "totalSeatsRaw": "4",
+      "page": 49,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "276",
+      "totalSeatsRaw": "3",
+      "page": 49,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Artificial Intelligence (AI) and Data Science)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "806",
+      "totalSeatsRaw": "17",
+      "page": 50,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Artificial Intelligence (AI) and Data Science) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "773",
+      "totalSeatsRaw": "3",
+      "page": 50,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1491",
+      "totalSeatsRaw": "102",
+      "page": 51,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1608",
+      "totalSeatsRaw": "25",
+      "page": 51,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-5",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1412",
+      "totalSeatsRaw": "18",
+      "page": 51,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-7",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "737",
+      "totalSeatsRaw": "85",
+      "page": 54,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-7",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1345",
+      "totalSeatsRaw": "21",
+      "page": 54,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-7",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "906",
+      "totalSeatsRaw": "15",
+      "page": 54,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-7",
+      "programme": "B.Tech. (Computer Science & Engineering) (Cyber Security) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1496",
+      "totalSeatsRaw": "6",
+      "page": 55,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1593",
+      "totalSeatsRaw": "6",
+      "page": 57,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Artificial Intelligence (AI) and Data Science) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "412",
+      "totalSeatsRaw": "12",
+      "page": 58,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Civil Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1085",
+      "totalSeatsRaw": "2",
+      "page": 59,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1538",
+      "totalSeatsRaw": "51",
+      "page": 59,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1139",
+      "totalSeatsRaw": "13",
+      "page": 59,
+      "row": 16
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1494",
+      "totalSeatsRaw": "9",
+      "page": 60,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Computer Science & Engineering) (Data Science)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1065",
+      "totalSeatsRaw": "17",
+      "page": 60,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Computer Science & Engineering) (Data Science) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "512",
+      "totalSeatsRaw": "3",
+      "page": 61,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "472",
+      "totalSeatsRaw": "17",
+      "page": 61,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Mechanical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "912",
+      "totalSeatsRaw": "2",
+      "page": 62,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-8",
+      "programme": "B.Tech. (Robotics & Artificial Intelligence) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1364",
+      "totalSeatsRaw": "3",
+      "page": 63,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1555",
+      "totalSeatsRaw": "4",
+      "page": 65,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "639",
+      "totalSeatsRaw": "3",
+      "page": 65,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Artificial Intelligence (AI) and Data Science)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "489",
+      "totalSeatsRaw": "4",
+      "page": 65,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Artificial Intelligence (AI) and Data Science) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1071",
+      "totalSeatsRaw": "3",
+      "page": 66,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1615",
+      "totalSeatsRaw": "119",
+      "page": 66,
+      "row": 14
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1418",
+      "totalSeatsRaw": "29",
+      "page": 66,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "781",
+      "totalSeatsRaw": "21",
+      "page": 67,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Computer Science & Engineering) (Cyber Security)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "840",
+      "totalSeatsRaw": "17",
+      "page": 67,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Computer Science & Engineering) (Cyber Security) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1258",
+      "totalSeatsRaw": "3",
+      "page": 68,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Computer Science & Engineering) (Data Science) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1466",
+      "totalSeatsRaw": "6",
+      "page": 69,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1513",
+      "totalSeatsRaw": "51",
+      "page": 69,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Electronics & Communication Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1271",
+      "totalSeatsRaw": "9",
+      "page": 70,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Information Technology) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1021",
+      "totalSeatsRaw": "9",
+      "page": 71,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "719",
+      "totalSeatsRaw": "17",
+      "page": 71,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. (Robotics & Artificial Intelligence) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1061",
+      "totalSeatsRaw": "3",
+      "page": 72,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-9",
+      "programme": "B.Tech. CSE (Internet of Things and Cyber Security including Block Chain Technology) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1386",
+      "totalSeatsRaw": "6",
+      "page": 74,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-6",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1172",
+      "totalSeatsRaw": "3",
+      "page": 74,
+      "row": 14
+    },
+    {
+      "institutionKey": "college-6",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "410",
+      "totalSeatsRaw": "85",
+      "page": 75,
+      "row": 16
+    },
+    {
+      "institutionKey": "college-6",
+      "programme": "B.Tech. (Mechanical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "355",
+      "totalSeatsRaw": "2",
+      "page": 78,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-10",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1339",
+      "totalSeatsRaw": "17",
+      "page": 83,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-10",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1616",
+      "totalSeatsRaw": "51",
+      "page": 84,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-10",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "991",
+      "totalSeatsRaw": "12",
+      "page": 84,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-10",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1355",
+      "totalSeatsRaw": "9",
+      "page": 85,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-10",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1603",
+      "totalSeatsRaw": "51",
+      "page": 85,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-10",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1465",
+      "totalSeatsRaw": "9",
+      "page": 86,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "Children/ Widows of Defense Personnel/ ex-servicemen etc. (DP)",
+      "quota": "Punjab",
+      "maxRankRaw": "1552",
+      "totalSeatsRaw": "1",
+      "page": 97,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "947",
+      "totalSeatsRaw": "25",
+      "page": 97,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1581",
+      "totalSeatsRaw": "13",
+      "page": 98,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Civil Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "134",
+      "totalSeatsRaw": "3",
+      "page": 98,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "1415",
+      "totalSeatsRaw": "7",
+      "page": 98,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1171",
+      "totalSeatsRaw": "64",
+      "page": 99,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1594",
+      "totalSeatsRaw": "16",
+      "page": 99,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Riot Affected/ Terrorist Affected Families (RT)",
+      "quota": "Punjab",
+      "maxRankRaw": "1358",
+      "totalSeatsRaw": "2",
+      "page": 99,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1569",
+      "totalSeatsRaw": "32",
+      "page": 99,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "187",
+      "totalSeatsRaw": "8",
+      "page": 100,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "1323",
+      "totalSeatsRaw": "2",
+      "page": 100,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "Border Areas (BR)",
+      "quota": "Punjab",
+      "maxRankRaw": "1296",
+      "totalSeatsRaw": "1",
+      "page": 100,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1044",
+      "totalSeatsRaw": "26",
+      "page": 100,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1456",
+      "totalSeatsRaw": "7",
+      "page": 100,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1596",
+      "totalSeatsRaw": "13",
+      "page": 101,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electrical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "257",
+      "totalSeatsRaw": "3",
+      "page": 101,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1613",
+      "totalSeatsRaw": "25",
+      "page": 102,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1057",
+      "totalSeatsRaw": "6",
+      "page": 102,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Electronics & Communication Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "349",
+      "totalSeatsRaw": "3",
+      "page": 102,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1585",
+      "totalSeatsRaw": "39",
+      "page": 103,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1606",
+      "totalSeatsRaw": "10",
+      "page": 103,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Textile Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1550",
+      "totalSeatsRaw": "25",
+      "page": 104,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-32",
+      "programme": "B.Tech. (Textile Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1352",
+      "totalSeatsRaw": "6",
+      "page": 104,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-11",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "356",
+      "totalSeatsRaw": "9",
+      "page": 107,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-11",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "549",
+      "totalSeatsRaw": "9",
+      "page": 108,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-11",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1487",
+      "totalSeatsRaw": "68",
+      "page": 109,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-11",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1333",
+      "totalSeatsRaw": "12",
+      "page": 109,
+      "row": 14
+    },
+    {
+      "institutionKey": "college-11",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1429",
+      "totalSeatsRaw": "9",
+      "page": 111,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-12",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "986",
+      "totalSeatsRaw": "85",
+      "page": 115,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-12",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1408",
+      "totalSeatsRaw": "15",
+      "page": 115,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-12",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "951",
+      "totalSeatsRaw": "51",
+      "page": 116,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-12",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1568",
+      "totalSeatsRaw": "9",
+      "page": 117,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-12",
+      "programme": "B.Tech. CSE (Internet of Things and Cyber Security including Block Chain Technology) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "755",
+      "totalSeatsRaw": "3",
+      "page": 120,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "1419",
+      "totalSeatsRaw": "1",
+      "page": 120,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1330",
+      "totalSeatsRaw": "37",
+      "page": 120,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1209",
+      "totalSeatsRaw": "15",
+      "page": 120,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1537",
+      "totalSeatsRaw": "3",
+      "page": 120,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Civil Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "428",
+      "totalSeatsRaw": "6",
+      "page": 120,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "392",
+      "totalSeatsRaw": "2",
+      "page": 120,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Backward Classes (BC)",
+      "quota": "Other",
+      "maxRankRaw": "1383",
+      "totalSeatsRaw": "1",
+      "page": 120,
+      "row": 14
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Border Areas (BR)",
+      "quota": "Punjab",
+      "maxRankRaw": "569",
+      "totalSeatsRaw": "1",
+      "page": 120,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Children/ Widows of Defense Personnel/ ex-servicemen etc. (DP)",
+      "quota": "Punjab",
+      "maxRankRaw": "420",
+      "totalSeatsRaw": "1",
+      "page": 121,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "332",
+      "totalSeatsRaw": "58",
+      "page": 121,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1167",
+      "totalSeatsRaw": "27",
+      "page": 121,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Persons with Disabilities (PwD)",
+      "quota": "Punjab",
+      "maxRankRaw": "1151",
+      "totalSeatsRaw": "2",
+      "page": 121,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Riot Affected/ Terrorist Affected Families (RT)",
+      "quota": "Punjab",
+      "maxRankRaw": "734",
+      "totalSeatsRaw": "1",
+      "page": 121,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "727",
+      "totalSeatsRaw": "10",
+      "page": 121,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Other",
+      "maxRankRaw": "1362",
+      "totalSeatsRaw": "6",
+      "page": 121,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Single Girl Child (SGC)",
+      "quota": "Punjab",
+      "maxRankRaw": "362",
+      "totalSeatsRaw": "1",
+      "page": 121,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Sports Persons (SP)",
+      "quota": "Punjab",
+      "maxRankRaw": "1503",
+      "totalSeatsRaw": "1",
+      "page": 121,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "38",
+      "totalSeatsRaw": "15",
+      "page": 121,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "1405",
+      "totalSeatsRaw": "1",
+      "page": 121,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1379",
+      "totalSeatsRaw": "45",
+      "page": 121,
+      "row": 16
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1595",
+      "totalSeatsRaw": "15",
+      "page": 122,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1497",
+      "totalSeatsRaw": "3",
+      "page": 122,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electrical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "282",
+      "totalSeatsRaw": "6",
+      "page": 122,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1490",
+      "totalSeatsRaw": "52",
+      "page": 122,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1553",
+      "totalSeatsRaw": "11",
+      "page": 122,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1614",
+      "totalSeatsRaw": "3",
+      "page": 122,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Electronics & Communication Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "222",
+      "totalSeatsRaw": "5",
+      "page": 122,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "1050",
+      "totalSeatsRaw": "1",
+      "page": 122,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "950",
+      "totalSeatsRaw": "85",
+      "page": 123,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1619",
+      "totalSeatsRaw": "23",
+      "page": 123,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1268",
+      "totalSeatsRaw": "6",
+      "page": 123,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Information Technology)",
+      "category": "Sports Persons (SP)",
+      "quota": "Punjab",
+      "maxRankRaw": "1278",
+      "totalSeatsRaw": "1",
+      "page": 123,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Information Technology) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "153",
+      "totalSeatsRaw": "9",
+      "page": 123,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1612",
+      "totalSeatsRaw": "65",
+      "page": 123,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1236",
+      "totalSeatsRaw": "14",
+      "page": 123,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Mechanical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "339",
+      "totalSeatsRaw": "6",
+      "page": 124,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Robotics & Artificial Intelligence)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "424",
+      "totalSeatsRaw": "15",
+      "page": 124,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Robotics & Artificial Intelligence)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "905",
+      "totalSeatsRaw": "3",
+      "page": 124,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Robotics & Artificial Intelligence)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "666",
+      "totalSeatsRaw": "1",
+      "page": 124,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-13",
+      "programme": "B.Tech. (Robotics & Artificial Intelligence)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Other",
+      "maxRankRaw": "1059",
+      "totalSeatsRaw": "1",
+      "page": 124,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-14",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1152",
+      "totalSeatsRaw": "17",
+      "page": 124,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-14",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1010",
+      "totalSeatsRaw": "9",
+      "page": 125,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-15",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1442",
+      "totalSeatsRaw": "51",
+      "page": 126,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-15",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1433",
+      "totalSeatsRaw": "13",
+      "page": 126,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-15",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "277",
+      "totalSeatsRaw": "6",
+      "page": 126,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-15",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "378",
+      "totalSeatsRaw": "13",
+      "page": 126,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-15",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1540",
+      "totalSeatsRaw": "3",
+      "page": 126,
+      "row": 16
+    },
+    {
+      "institutionKey": "college-15",
+      "programme": "B.Tech. (Mechanical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "164",
+      "totalSeatsRaw": "2",
+      "page": 127,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-16",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1567",
+      "totalSeatsRaw": "13",
+      "page": 127,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-16",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1479",
+      "totalSeatsRaw": "38",
+      "page": 128,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-16",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1113",
+      "totalSeatsRaw": "9",
+      "page": 128,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-16",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "367",
+      "totalSeatsRaw": "5",
+      "page": 129,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-16",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1610",
+      "totalSeatsRaw": "13",
+      "page": 129,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-16",
+      "programme": "B.Tech. (Mechanical Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "714",
+      "totalSeatsRaw": "2",
+      "page": 129,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-17",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1556",
+      "totalSeatsRaw": "26",
+      "page": 130,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-17",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1303",
+      "totalSeatsRaw": "6",
+      "page": 130,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-17",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1448",
+      "totalSeatsRaw": "25",
+      "page": 131,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-17",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "502",
+      "totalSeatsRaw": "6",
+      "page": 131,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-17",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Other",
+      "maxRankRaw": "1547",
+      "totalSeatsRaw": "2",
+      "page": 131,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "Backward Classes (BC)",
+      "quota": "Punjab",
+      "maxRankRaw": "1602",
+      "totalSeatsRaw": "1",
+      "page": 132,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "958",
+      "totalSeatsRaw": "13",
+      "page": 132,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "778",
+      "totalSeatsRaw": "3",
+      "page": 132,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1112",
+      "totalSeatsRaw": "7",
+      "page": 132,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Other",
+      "maxRankRaw": "1414",
+      "totalSeatsRaw": "1",
+      "page": 132,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1259",
+      "totalSeatsRaw": "13",
+      "page": 133,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1528",
+      "totalSeatsRaw": "3",
+      "page": 133,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Civil Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "92",
+      "totalSeatsRaw": "2",
+      "page": 133,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1580",
+      "totalSeatsRaw": "153",
+      "page": 133,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1620",
+      "totalSeatsRaw": "38",
+      "page": 133,
+      "row": 16
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "458",
+      "totalSeatsRaw": "18",
+      "page": 134,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "693",
+      "totalSeatsRaw": "13",
+      "page": 134,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1411",
+      "totalSeatsRaw": "3",
+      "page": 134,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1598",
+      "totalSeatsRaw": "13",
+      "page": 135,
+      "row": 8
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "890",
+      "totalSeatsRaw": "2",
+      "page": 135,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Electronics and Computer Science)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1527",
+      "totalSeatsRaw": "13",
+      "page": 136,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1582",
+      "totalSeatsRaw": "13",
+      "page": 136,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-18",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "988",
+      "totalSeatsRaw": "2",
+      "page": 136,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-19",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "856",
+      "totalSeatsRaw": "26",
+      "page": 138,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-20",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1331",
+      "totalSeatsRaw": "34",
+      "page": 150,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-20",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "391",
+      "totalSeatsRaw": "6",
+      "page": 151,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-20",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Other",
+      "maxRankRaw": "1498",
+      "totalSeatsRaw": "4",
+      "page": 151,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-20",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "148",
+      "totalSeatsRaw": "3",
+      "page": 152,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-20",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "850",
+      "totalSeatsRaw": "8",
+      "page": 153,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-21",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1517",
+      "totalSeatsRaw": "9",
+      "page": 153,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-21",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1218",
+      "totalSeatsRaw": "3",
+      "page": 154,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1307",
+      "totalSeatsRaw": "8",
+      "page": 156,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1560",
+      "totalSeatsRaw": "8",
+      "page": 156,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "920",
+      "totalSeatsRaw": "26",
+      "page": 157,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "130",
+      "totalSeatsRaw": "5",
+      "page": 158,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Data Science)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1424",
+      "totalSeatsRaw": "8",
+      "page": 158,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Electronics & Communication Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1075",
+      "totalSeatsRaw": "9",
+      "page": 158,
+      "row": 14
+    },
+    {
+      "institutionKey": "college-22",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "883",
+      "totalSeatsRaw": "9",
+      "page": 159,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-23",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "423",
+      "totalSeatsRaw": "51",
+      "page": 160,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-23",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "742",
+      "totalSeatsRaw": "6",
+      "page": 160,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-24",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1182",
+      "totalSeatsRaw": "9",
+      "page": 163,
+      "row": 13
+    },
+    {
+      "institutionKey": "college-25",
+      "programme": "B.Tech. (Civil Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1617",
+      "totalSeatsRaw": "2",
+      "page": 165,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-25",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1591",
+      "totalSeatsRaw": "51",
+      "page": 166,
+      "row": 2
+    },
+    {
+      "institutionKey": "college-25",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1122",
+      "totalSeatsRaw": "9",
+      "page": 166,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-25",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1249",
+      "totalSeatsRaw": "17",
+      "page": 167,
+      "row": 5
+    },
+    {
+      "institutionKey": "college-25",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "175",
+      "totalSeatsRaw": "3",
+      "page": 168,
+      "row": 1
+    },
+    {
+      "institutionKey": "college-26",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "857",
+      "totalSeatsRaw": "17",
+      "page": 169,
+      "row": 15
+    },
+    {
+      "institutionKey": "college-26",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "262",
+      "totalSeatsRaw": "3",
+      "page": 170,
+      "row": 6
+    },
+    {
+      "institutionKey": "college-26",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "77",
+      "totalSeatsRaw": "17",
+      "page": 170,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-26",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "197",
+      "totalSeatsRaw": "3",
+      "page": 171,
+      "row": 4
+    },
+    {
+      "institutionKey": "college-27",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "712",
+      "totalSeatsRaw": "3",
+      "page": 175,
+      "row": 9
+    },
+    {
+      "institutionKey": "college-28",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "595",
+      "totalSeatsRaw": "43",
+      "page": 177,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-28",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "798",
+      "totalSeatsRaw": "8",
+      "page": 177,
+      "row": 12
+    },
+    {
+      "institutionKey": "college-28",
+      "programme": "B.Tech. (Computer Science & Engineering) (Artificial Intelligence & Machine Learning) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1391",
+      "totalSeatsRaw": "3",
+      "page": 178,
+      "row": 10
+    },
+    {
+      "institutionKey": "college-29",
+      "programme": "B.Tech. (Civil Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1154",
+      "totalSeatsRaw": "17",
+      "page": 198,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-29",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1123",
+      "totalSeatsRaw": "17",
+      "page": 199,
+      "row": 3
+    },
+    {
+      "institutionKey": "college-29",
+      "programme": "B.Tech. (Computer Science & Engineering)",
+      "category": "Schedule Castes/ Scheduled Tribes (SC/ST)",
+      "quota": "Punjab",
+      "maxRankRaw": "1549",
+      "totalSeatsRaw": "9",
+      "page": 199,
+      "row": 7
+    },
+    {
+      "institutionKey": "college-29",
+      "programme": "B.Tech. (Electrical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1371",
+      "totalSeatsRaw": "17",
+      "page": 199,
+      "row": 16
+    },
+    {
+      "institutionKey": "college-29",
+      "programme": "B.Tech. (Mechanical Engineering)",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "1164",
+      "totalSeatsRaw": "17",
+      "page": 200,
+      "row": 11
+    },
+    {
+      "institutionKey": "college-30",
+      "programme": "B.Tech. (Computer Science & Engineering) - TFW",
+      "category": "General",
+      "quota": "Punjab",
+      "maxRankRaw": "463",
+      "totalSeatsRaw": "12",
+      "page": 205,
+      "row": 3
+    }
+  ]
+}

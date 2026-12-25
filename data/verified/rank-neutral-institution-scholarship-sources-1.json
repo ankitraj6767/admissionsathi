@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Institution-issued reference routes only; not scholarship catalogue records, awards, eligibility or current availability",
+  "rows": [
+    {
+      "sourceId": "issuer-nit-arunachal-pradesh",
+      "institutionName": "National Institute of Technology Arunachal Pradesh",
+      "sourceKind": "Doctoral fellowship conditions",
+      "cycleLabel": "January–June 2027 Ph.D. intake",
+      "sourceUrl": "https://api.nitap.ac.in/nitap/documents/cmmopvzkf000007ohp63p4zvb/1793784262040-Advertisement_Jan-June_2027.pdf#page=3",
+      "reviewNote": "The doctoral advertisement describes possible institute fellowship for full-time candidates, subject to funding and applicable norms. Check the specific admission and fellowship conditions; not a fellowship award."
+    },
+    {
+      "sourceId": "issuer-nit-nagaland",
+      "institutionName": "National Institute of Technology Nagaland",
+      "sourceKind": "Visvesvaraya doctoral scheme notice",
+      "cycleLabel": "AY 2026–27; December 2026 scheme-specific advertisement",
+      "sourceUrl": "https://www.nitnagaland.ac.in/templates/g5_helium/PDF/PHD/Visvesvaraya_Detail%20Notification%20%26%20Guidelines_Phase2_2026_2.pdf#page=1",
+      "reviewNote": "The institute describes separate funding provisions for full-time and part-time doctoral applicants under the Electronics and IT scheme, Phase II. Not the general doctoral intake or an award determination."
+    },
+    {
+      "sourceId": "issuer-nit-sikkim",
+      "institutionName": "National Institute of Technology Sikkim",
+      "sourceKind": "Tuition remission and external scholarships",
+      "cycleLabel": "Historical AY 2023–24 annual report",
+      "sourceUrl": "https://nitsikkim.ac.in/documents/Informations/Annual%20Reports/2023-24/NIT%20Sikkim%20AR%202023-24%20English.pdf#page=30",
+      "reviewNote": "The annual report distinguishes tuition remission for B.Tech. students by category and family-income group and records external scholarship routes. Historical description, not a current fee schedule or remission eligibility."
+    },
+    {
+      "sourceId": "issuer-nit-manipur",
+      "institutionName": "National Institute of Technology Manipur",
+      "sourceKind": "Scholarship and finance guidance",
+      "cycleLabel": "Academic FAQ; application year not stated",
+      "sourceUrl": "https://nitmanipur.ac.in/DisplayPage.aspx?page=ckaeeq",
+      "reviewNote": "The institute FAQ references central and state scholarships for reserved-category students and institute or project support for doctoral scholars. Check programme-specific rules and the applicable issuer notice."
+    },
+    {
+      "sourceId": "issuer-north-eastern-hill-university",
+      "institutionName": "North-Eastern Hill University",
+      "sourceKind": "Postgraduate scholarship and students aid fund",
+      "cycleLabel": "AY 2026–27 prospectus",
+      "sourceUrl": "https://nehu.ac.in/public/uploads/Prospectus_2026-27.pdf#page=37",
+      "reviewNote": "The prospectus describes postgraduate merit scholarships and a separate Students Aid Fund for students needing support with educational expenses. Neither is an automatic award; confirm the specific funding process."
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "sourceKind": "Fellowships and scholarships reference",
+      "cycleLabel": "AY 2026–27 e-prospectus",
+      "sourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=68",
+      "reviewNote": "The prospectus lists merit-cum-means and doctoral non-NET references plus external government scholarship routes. The list does not establish that every named external scheme remains active; verify each issuer separately."
+    },
+    {
+      "sourceId": "issuer-cit-kokrajhar",
+      "institutionName": "Central Institute of Technology Kokrajhar",
+      "sourceKind": "AICTE tuition fee waiver notice",
+      "cycleLabel": "Historical 2024 and 2025 scheme periods; notice March 2026",
+      "sourceUrl": "https://cit.ac.in/notice-tuition-fee-waiver-scheme-of-aicte-for-the-years-2024-and-2025",
+      "reviewNote": "The institute’s dated notice links its fee-waiver process for the specified historical years. It does not establish current waiver availability or award amounts."
+    },
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "institutionName": "Indian Institute of Technology Tirupati",
+      "sourceKind": "Postgraduate institutional scholarship policy",
+      "cycleLabel": "PG scholarship page; academic year not stated",
+      "sourceUrl": "https://www.iittp.ac.in/scholarships-for-pg-students",
+      "reviewNote": "The official PG page distinguishes merit-cum-means support and free studentship categories, with separate academic performance and income considerations. Confirm current rules for the programme and cohort."
+    },
+    {
+      "sourceId": "issuer-iiitdm-kurnool",
+      "institutionName": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "sourceKind": "Institution scholarship information portal",
+      "cycleLabel": "Institution scholarship portal; scheme-specific periods vary",
+      "sourceUrl": "https://scholarship.iiitk.ac.in/",
+      "reviewNote": "The institute hosts information on state-level scholarship and reimbursement routes, including document requirements. State domicile, programme, scheme and current-year conditions must be checked with the appropriate authority."
+    },
+    {
+      "sourceId": "issuer-rama-devi-womens-university",
+      "institutionName": "Rama Devi Women's University",
+      "sourceKind": "DBT-supported M.Sc. Biotechnology reference",
+      "cycleLabel": "PG admissions page; specific academic year not stated",
+      "sourceUrl": "https://rdwu.ac.in/AdmissionPG.aspx",
+      "reviewNote": "The university distinguishes the DBT-supported Biotechnology intake and a studentship associated with that category. Confirm the latest GAT-B route, programme notice and funding conditions; no general PG entitlement."
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "sourceKind": "University freeship application reference",
+      "cycleLabel": "Historical AY 2024–25 notice and blank application form",
+      "sourceUrl": "https://www.cuj.ac.in/file/Notice%20Freeship%2C%20Form%20for%20Students.pdf#page=1",
+      "reviewNote": "The university published a historical freeship application process requiring submission via the academic department and listed documents. The next cycle, decision and award are not established by this form."
+    },
+    {
+      "sourceId": "issuer-manipur-university",
+      "institutionName": "Manipur University",
+      "sourceKind": "Doctoral fellowship claim and extension forms",
+      "cycleLabel": "Forms directory; application year not stated",
+      "sourceUrl": "https://manipuruniv.ac.in/p/forms-brochures",
+      "reviewNote": "The university lists doctoral fellowship claim forms and a separate assessment form for extension of a university fellowship. These are claim or renewal routes, not new funding eligibility or an award."
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "sourceKind": "Scholarship, freeship and fellowship policy reference",
+      "cycleLabel": "Historical AY 2025–26 prospectus",
+      "sourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=68",
+      "reviewNote": "The prospectus describes UG/PG/doctoral funding references, conditional freeships and scribe/reader support for visually challenged students. Check later notices for award rules, funding and the applicable batch."
+    },
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "sourceKind": "Institutional merit scholarship policy",
+      "cycleLabel": "AY 2025–26 entry batch onwards per July 2025 notice",
+      "sourceUrl": "https://cuap.ac.in/assets/docs/scholarship/CUAP%20Scholarship%20Scheme.pdf#page=1",
+      "reviewNote": "The university notified a tuition rebate scheme based on semester academic performance for specified UG and PG cohorts. Confirm current details and programme-specific conditions; no automatic award inferred."
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "institutionName": "National Institute of Technology Andhra Pradesh",
+      "sourceKind": "B.Tech. fee remission and scholarship notices",
+      "cycleLabel": "AY 2026–27 notice index",
+      "sourceUrl": "https://nitandhra.ac.in/main/scholarships.php",
+      "reviewNote": "The institute lists B.Tech. fee-remission notices for different year groups and separate state/NSP scheme notices. Review the relevant year notice and agency rules; no present application window or entitlement asserted."
+    }
+  ]
+}

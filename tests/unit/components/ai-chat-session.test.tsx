@@ -6,7 +6,7 @@ import { useAiChat } from '@/hooks/use-ai-chat';
 
 function response(meta: Record<string, unknown>, answer = 'Answered') {
     const event = (name: string, data: unknown) => `event: ${name}\ndata: ${JSON.stringify(data)}\n\n`;
-    return new Response(event('meta', meta) + event('delta', { text: answer }) + event('done', {}));
+    return new Response(event('meta', meta) + event('delta', { text: answer }) + event('done', { sessionId: meta.sessionId, mode: 'general-fallback' }));
 }
 afterEach(() => { vi.unstubAllGlobals(); });
 

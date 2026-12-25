@@ -35,13 +35,16 @@ const publicChecks = [
     ['/bihar-ugeac-cutoffs', 'Bihar'],
     ['/mp-dte-cutoffs', 'Madhya Pradesh'],
     ['/ap-eapcet-cutoffs', 'Andhra Pradesh'],
+    ['/chhattisgarh-dte-cutoffs', 'Chhattisgarh'],
+    ['/punjab-ptu-cutoffs', 'Punjab'],
+    ['/haryana-hstes-cutoffs', 'Haryana'],
     ['/historical-admission-ranks', 'Historical admission ranks'],
     ['/verify-email', 'Verify account email', true],
     ['/reset-password', 'password', true],
     ['/newsletter/confirm', 'subscription', true],
     ['/newsletter/unsubscribe', 'unsubscribe', true],
 ];
-const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness', '/admin/catalogue-quality/coverage'];
+const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness', '/admin/catalogue-quality/coverage', '/admin/programmes/coverage'];
 
 export function parsePublicOrigin(value) {
     const u = new URL(value);

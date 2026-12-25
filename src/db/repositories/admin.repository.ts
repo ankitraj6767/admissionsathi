@@ -22,6 +22,7 @@ export interface AdminListArgs {
     page?: number;
     pageSize?: number;
     sort: Record<string, 1 | -1>;
+    projection: Record<string, 1>;
 }
 
 export async function paginateAdminDocs(
@@ -34,7 +35,7 @@ export async function paginateAdminDocs(
     const page = Number.isFinite(args.page) ? Math.max(1, Math.min(10_000, Math.floor(args.page!))) : 1;
     const pageSize = Number.isFinite(args.pageSize) ? Math.max(1, Math.min(100, Math.floor(args.pageSize!))) : 20;
     const [items, total] = await Promise.all([
-        model.find(args.filter).sort(args.sort).skip((page - 1) * pageSize).limit(pageSize).maxTimeMS(8_000).lean<AdminDoc[]>().exec(),
+        model.find(args.filter).select(args.projection).sort(args.sort).skip((page - 1) * pageSize).limit(pageSize).maxTimeMS(8_000).lean<AdminDoc[]>().exec(),
         model.countDocuments(args.filter).maxTimeMS(8_000).exec(),
     ]);
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -45,9 +46,12 @@ export async function findAdminDocById(
     model: Model<AdminDoc>,
     id: string,
     includeDeleted = false,
+    projection?: Record<string, 1>,
 ): Promise<AdminDoc | null> {
     await connectToDatabase();
-    return model.findById(id).setOptions({ includeDeleted }).lean<AdminDoc>().exec();
+    const query = model.findById(id).setOptions({ includeDeleted });
+    if (projection) query.select(projection).maxTimeMS(8_000);
+    return query.lean<AdminDoc>().exec();
 }
 
 /** Bounded authorization snapshot for bulk mutations; never serialize full records. */

@@ -3,6 +3,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
+import { can } from '@/lib/auth/rbac';
 import { requirePermissionPage } from '@/lib/auth/session';
 import { formatDate } from '@/lib/utils';
 import { listProgrammeEvidence, parseProgrammeReviewQuery, programmeReviewHref, canEditProgrammeEvidence } from '@/services/admin/programme-evidence.service';
@@ -19,7 +20,7 @@ export default async function AdminProgrammesPage({ searchParams }: { searchPara
 
     return (
         <div className="mx-auto max-w-[1500px] space-y-4">
-            <AdminPageHeader title="Programme evidence" icon="GraduationCap" description="Review source-linked college programme records and student-facing admissions information. Unknown admissions stay unknown, never assumed open." breadcrumbs={[{ label: 'Programme evidence' }]} actions={<Link href="/admin/catalogue-quality" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-navy-700">Catalogue quality</Link>} />
+            <AdminPageHeader title="Programme evidence" icon="GraduationCap" description="Review source-linked college programme records and student-facing admissions information. Unknown admissions stay unknown, never assumed open." breadcrumbs={[{ label: 'Programme evidence' }]} actions={<><Link href="/admin/catalogue-quality" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-navy-700">Catalogue quality</Link>{editable && can(actor, 'course.read') ? <Link href="/admin/programmes/coverage" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-navy-700">Source manifest coverage</Link> : null}</>} />
             <SectionCard title="Review official programme sources" icon="ShieldCheck">
                 <p className="text-sm leading-relaxed text-ink-soft">Open a programme to review its recorded official programme and admissions links, retrieved date, study mode and admission status. The evidence editor preserves other programme details and imported source identity. {editable ? 'You can make evidence corrections within your college editing permissions.' : 'Your role has read-only access to this workspace.'}</p>
             </SectionCard>

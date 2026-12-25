@@ -44,14 +44,14 @@ export interface ReviewsHubSearchParams {
  * unbounded read or an unexpected sort key into Mongo.
  */
 export function resolveReviewFilters(params: ReviewsHubSearchParams): ApprovedReviewFilters {
-    const rating = Number(params.rating);
+    const rating = typeof params.rating === 'string' && /^[1-5](?:\.\d{1,2})?$/.test(params.rating) ? Number(params.rating) : NaN;
     const sort = REVIEW_SORTS.some((option) => option.value === params.sort) ? params.sort : 'recent';
 
     return {
         collegeSlug: typeof params.college === 'string' ? params.college.trim().slice(0, 160) || undefined : undefined,
         minRating: Number.isFinite(rating) && rating >= 1 && rating <= 5 ? rating : undefined,
         sort,
-        page: Math.min(1000, Math.max(1, Math.floor(Number(params.page) || 1))),
+        page: Math.min(1000, Math.max(1, typeof params.page === 'string' && /^\d+$/.test(params.page) ? Math.floor(Number(params.page) || 1) : 1)),
         pageSize: 10,
     };
 }

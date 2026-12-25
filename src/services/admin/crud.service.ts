@@ -30,6 +30,7 @@ import { knownRoleKeys, resolveLiveAccess } from '@/lib/auth/live-permissions';
 import { hasSourceClaimPolicy, isSourceClaimField, sourceClaimGuardFields, validateSourceClaimMutation } from '@/lib/admin/source-claims';
 import { requiresRetainedOwner } from '@/lib/auth/owner-safety';
 import { withRetainedRecoveryOwner } from '@/db/repositories/owner-safety.repository';
+import { adminDetailProjection, adminDetailViewSnapshot, adminListProjection, adminListViewRow } from '@/lib/admin/view-data';
 import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/lib/admin/list-controls';
 import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
 import { BOOKING_SLOT_FIELDS, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
@@ -358,9 +359,11 @@ export async function listResourceDocs(
         page: normalized.page,
         pageSize: query.pageSize ?? 20,
         sort: adminServerSort(resource, normalized),
+        projection: adminListProjection(resource),
     });
 
-    return toPlain(result) as Paginated<Record<string, unknown>>;
+    const plain = toPlain(result);
+    return { ...plain, items: plain.items.map(row => adminListViewRow(resource, row)) };
 }
 
 export async function getResourceDoc(
@@ -369,8 +372,8 @@ export async function getResourceDoc(
 ): Promise<Record<string, unknown> | null> {
     if (!Types.ObjectId.isValid(id)) return null;
     const model = modelFor(resource);
-    const doc = await findAdminDocById(model, id);
-    return doc ? (toPlain(doc) as Record<string, unknown>) : null;
+    const doc = await findAdminDocById(model, id, false, adminDetailProjection(resource));
+    return doc ? adminDetailViewSnapshot(resource, toPlain(doc)) : null;
 }
 
 /** Reference options for the form pickers (bounded). */

@@ -13,27 +13,27 @@ const EXCERPT_LENGTH = 420;
  * Takes an already-projected plain object (no `email`/`ipHash`), so this component
  * cannot leak reviewer PII even if a caller passes a wider document.
  */
-export function ReviewCard({ review }: { review: PublicReview }) {
-    const excerpt = truncate(review.reviewText, EXCERPT_LENGTH);
+export function ReviewCard({ review, full = false }: { review: PublicReview; full?: boolean }) {
+    const excerpt = full ? review.reviewText : truncate(review.reviewText, EXCERPT_LENGTH);
 
     return (
-        <article className="rounded-panel border border-line bg-white p-4 shadow-card transition-shadow hover:shadow-raised">
+        <article id={full ? `review-${String(review._id)}` : undefined} className="min-w-0 scroll-mt-28 break-words rounded-panel border border-line bg-white p-4 shadow-card transition-shadow hover:shadow-raised">
             <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="min-w-0">
+                {!full ? <div className="min-w-0">
                     <p className="text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">College</p>
                     <h3 className="mt-0.5 text-[14px] font-extrabold leading-snug text-navy-800">
                         <Link href={`/colleges/${review.collegeSlug}`} className="hover:text-orange">
                             {review.collegeName}
                         </Link>
                     </h3>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
+                </div> : null}
+                <div className="flex flex-wrap items-center gap-2">
                     {review.isFeatured ? <Badge tone="orange">Featured</Badge> : null}
-                    <RatingStars value={review.ratings.overall} showValue />
+                    {validPublicReviewRating(review.ratings.overall) ? <RatingStars value={review.ratings.overall} showValue /> : <span className="text-xs text-ink-soft">Rating not recorded</span>}
                 </div>
             </div>
 
-            <p className="mt-2.5 text-[13.5px] font-extrabold text-ink">{review.title}</p>
+            <h3 className="mt-2.5 text-base font-extrabold text-ink">{review.title}</h3>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-soft">{excerpt}</p>
 
             {review.pros || review.cons ? (
@@ -41,13 +41,13 @@ export function ReviewCard({ review }: { review: PublicReview }) {
                     {review.pros ? (
                         <div className="rounded-[9px] border border-green/25 bg-green-50 px-2.5 py-2">
                             <p className="text-[10.5px] font-bold uppercase tracking-wide text-green">Pros</p>
-                            <p className="mt-0.5 text-[12px] leading-relaxed text-ink">{truncate(review.pros, 200)}</p>
+                            <p className="mt-0.5 text-[12px] leading-relaxed text-ink">{full ? review.pros : truncate(review.pros, 200)}</p>
                         </div>
                     ) : null}
                     {review.cons ? (
                         <div className="rounded-[9px] border border-orange-100 bg-orange-50 px-2.5 py-2">
                             <p className="text-[10.5px] font-bold uppercase tracking-wide text-orange-700">Cons</p>
-                            <p className="mt-0.5 text-[12px] leading-relaxed text-ink">{truncate(review.cons, 200)}</p>
+                            <p className="mt-0.5 text-[12px] leading-relaxed text-ink">{full ? review.cons : truncate(review.cons, 200)}</p>
                         </div>
                     ) : null}
                 </div>
@@ -59,15 +59,15 @@ export function ReviewCard({ review }: { review: PublicReview }) {
                     const recorded = validPublicReviewRating(value);
                     return (
                         <div key={field.key} className="flex items-center justify-between gap-2">
-                            <dt className="truncate text-[11px] text-ink-soft">{field.label}</dt>
+                            <dt className="min-w-0 text-[11px] text-ink-soft">{field.label}</dt>
                             <dd className="flex shrink-0 items-center gap-1.5">
-                                <span className="h-1.5 w-14 overflow-hidden rounded-full bg-line">
+                                <span aria-hidden className="hidden h-1.5 w-14 sm:block overflow-hidden rounded-full bg-line">
                                     <span
                                         className="block h-full rounded-full bg-navy-600"
                                         style={{ width: recorded ? `${(value / 5) * 100}%` : '0%' }}
                                     />
                                 </span>
-                                <span className="w-6 text-[11px] font-bold text-ink">{recorded ? value.toFixed(1) : '—'}</span>
+                                <span aria-label={recorded ? `${value.toFixed(1)} out of 5` : "Not recorded"} className="w-6 text-[11px] font-bold text-ink">{recorded ? value.toFixed(1) : '—'}</span>
                             </dd>
                         </div>
                     );
@@ -88,6 +88,7 @@ export function ReviewCard({ review }: { review: PublicReview }) {
                 {!review.isAnonymous && review.passingYear ? <span>• Batch of {review.passingYear}</span> : null}
                 <span>• {formatDate(review.createdAt)}</span>
             </div>
+            {!full ? <Link href={`/colleges/${review.collegeSlug}/reviews`} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline underline-offset-4">Read college reviews <span className="sr-only">for {review.collegeName}</span></Link> : null}
         </article>
     );
 }

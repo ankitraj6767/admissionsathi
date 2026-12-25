@@ -2,110 +2,71 @@
 
 import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { GraduationCap, MapPin, TrendingUp } from 'lucide-react';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { CollegeCardActions } from './college-card-actions';
-import { formatCompactINR } from '@/lib/utils';
 import type { CollegeCardData } from './college-card';
 
-/** Listing card used by /colleges and every college-related landing page. */
+const currency = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const nonnegative = (value?: number) => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+function amount(value?: number, code = 'INR') {
+    if (!nonnegative(value)) return 'Not recorded';
+    if (!/^[A-Z]{3}$/.test(code)) return value!.toLocaleString('en-IN') + ' (currency not recorded)';
+    if (code === 'INR') return currency.format(value!);
+    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: code, minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value!);
+}
+const validRank = (value?: number) => typeof value === 'number' && Number.isSafeInteger(value) && value > 0;
+
+/** One accessible profile destination and separate compare/save controls.
+ * Numerical values are catalogue records, with unknowns distinct from zero. */
 export function CollegeCard({ college }: { college: CollegeCardData }) {
+    const hasReviews = Number.isSafeInteger(college.ratingCount) && college.ratingCount > 0;
+    const validRating = Number.isFinite(college.rating) && college.rating >= 1 && college.rating <= 5;
+    const rankCaption = validRank(college.nirfRank) ? `NIRF Overall #${college.nirfRank}`
+        : validRank(college.nirfCategoryRank) && college.nirfCategoryName ? `NIRF ${college.nirfCategoryName} #${college.nirfCategoryRank}` : null;
+    const rankYear = Number.isInteger(college.nirfYear) && college.nirfYear! >= 1900 && college.nirfYear! <= 2100 ? String(college.nirfYear) : 'year not recorded';
     return (
-        <article className="group flex flex-col gap-3 rounded-panel border border-line bg-white p-4 shadow-card transition-all duration-300 hover:border-navy-200 hover:shadow-raised sm:flex-row">
-            <div className="flex shrink-0 items-start gap-3">
-                <span className="inline-flex h-14 w-14 items-center justify-center overflow-hidden rounded-[12px] border border-line bg-navy-50">
-                    <Image
-                        src={college.logoUrl ?? '/brand/college-placeholder.svg'}
-                        alt=""
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 object-contain p-1"
-                    />
+        <article className="group min-w-0 rounded-panel border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200">
+            <div className="flex min-w-0 items-start gap-3">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-navy-50">
+                    <Image src={college.logoUrl ?? '/brand/college-placeholder.svg'} alt="" width={56} height={56} className="h-14 w-14 object-contain p-1" />
                 </span>
+                <div className="min-w-0 flex-1">
+                    <h3 className="break-words text-base font-extrabold leading-snug text-navy-900 [overflow-wrap:anywhere]">
+                        <Link href={`/colleges/${college.slug}`} className="inline-flex min-h-11 items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-navy-600">
+                            {college.name}<span aria-hidden="true" className="shrink-0 text-sm text-navy-600">→</span>
+                        </Link>
+                    </h3>
+                    <p className="text-xs leading-relaxed text-ink-soft">
+                        {[college.cityName, college.stateName].filter(Boolean).join(', ') || 'Location not recorded'} · {college.ownership || 'Ownership not recorded'}
+                        {college.establishedYear ? ` · Est. ${college.establishedYear}` : ''}
+                    </p>
+                    <div className="mt-2 flex min-w-0 flex-wrap items-center gap-2">
+                        {hasReviews && validRating ? <RatingStars value={college.rating} count={college.ratingCount} /> : <span className="text-xs text-ink-soft">{hasReviews ? 'Rating unavailable' : 'No published reviews'}</span>}
+                        {rankCaption && <Badge tone="navy" className="break-words">{rankCaption} · {rankYear}</Badge>}
+                    </div>
+                </div>
             </div>
-
-            <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                        <h3 className="text-[14.5px] font-extrabold leading-snug text-ink">
-                            <Link href={`/colleges/${college.slug}`} className="hover:text-navy-700">
-                                {college.name}
-                            </Link>
-                        </h3>
-                        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-ink-soft">
-                            <span className="inline-flex items-center gap-1">
-                                <MapPin className="h-3 w-3" aria-hidden />
-                                {college.cityName}, {college.stateName}
-                            </span>
-                            <span aria-hidden>•</span>
-                            <span>{college.ownership}</span>
-                            {college.establishedYear ? (
-                                <>
-                                    <span aria-hidden>•</span>
-                                    <span>Est. {college.establishedYear}</span>
-                                </>
-                            ) : null}
-                        </p>
-                    </div>
-
-                    <div className="flex flex-col items-end gap-1">
-                        {college.ratingCount > 0 ? <RatingStars value={college.rating} count={college.ratingCount} /> : <span className="text-xs text-ink-soft">No published reviews</span>}
-                        {college.nirfRank ? (
-                            <Badge tone="navy">NIRF Overall #{college.nirfRank}{college.nirfYear ? " | " + college.nirfYear : ""}</Badge>
-                        ) : college.nirfCategoryRank && college.nirfCategoryName ? (
-                            <Badge tone="navy">NIRF {college.nirfCategoryName} #{college.nirfCategoryRank}{college.nirfYear ? " | " + college.nirfYear : ""}</Badge>
-                        ) : null}
-                    </div>
+            {(college.isFeatured || college.approvals.length > 0 || college.accreditation.length > 0) && <div className="mt-3 flex flex-wrap gap-1.5">
+                {college.isFeatured && <Badge tone="solidOrange">Featured</Badge>}
+                {college.approvals.slice(0, 3).map((approval, index) => <Badge key={approval + index} tone="neutral">{approval}</Badge>)}
+                {college.accreditation.slice(0, 1).map((item) => <Badge key={item} tone="neutral">{item}</Badge>)}
+            </div>}
+            <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-muted/45 p-3 text-xs sm:grid-cols-3">
+                <div className="min-w-0">
+                    <dt className="break-words text-ink-soft">Recorded annual fee (from)</dt>
+                    <dd className="mt-1 break-words font-bold text-ink">{amount(college.feeMin, college.feeCurrency ?? '')}</dd>
                 </div>
-
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {college.isFeatured ? <Badge tone="solidOrange">Featured</Badge> : null}
-                    {college.approvals.slice(0, 3).map((approval) => (
-                        <Badge key={approval} tone="neutral">
-                            {approval}
-                        </Badge>
-                    ))}
-                    {college.accreditation.slice(0, 1).map((item) => (
-                        <Badge key={item} tone="green">
-                            {item}
-                        </Badge>
-                    ))}
+                <div className="min-w-0">
+                    <dt className="break-words text-ink-soft">Recorded average package</dt>
+                    <dd className="mt-1 break-words font-bold text-ink">{amount(college.averagePackage)}</dd>
                 </div>
-
-                <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-3 sm:grid-cols-3">
-                    <div>
-                        <dt className="text-[10px] uppercase tracking-wide text-ink-soft">Annual fee (from)</dt>
-                        <dd className="text-[13px] font-bold text-ink">
-                            {college.feeMin != null ? `${formatCompactINR(college.feeMin)}` : '—'}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt className="text-[10px] uppercase tracking-wide text-ink-soft">Avg. package</dt>
-                        <dd className="flex items-center gap-1 text-[13px] font-bold text-ink">
-                            {college.averagePackage != null ? formatCompactINR(college.averagePackage) : '—'}
-                            {college.averagePackage ? (
-                                <TrendingUp className="h-3 w-3 text-green" aria-hidden />
-                            ) : null}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt className="text-[10px] uppercase tracking-wide text-ink-soft">Placement</dt>
-                        <dd className="text-[13px] font-bold text-ink">
-                            {college.placementPercentage != null ? `${college.placementPercentage}%` : '—'}
-                        </dd>
-                    </div>
-                </dl>
-
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <Link
-                        href={`/colleges/${college.slug}`}
-                        className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] bg-navy px-3.5 text-[12px] font-bold text-white hover:bg-navy-800"
-                    >
-                        <GraduationCap className="h-3.5 w-3.5" aria-hidden />
-                        View details
-                    </Link>
-                    <CollegeCardActions slug={college.slug} name={college.name} id={college.id} />
+                <div className="min-w-0">
+                    <dt className="text-ink-soft">Recorded placement rate</dt>
+                    <dd className="mt-1 font-bold text-ink">{nonnegative(college.placementPercentage) && college.placementPercentage! <= 100 ? `${college.placementPercentage}%` : 'Not recorded'}</dd>
                 </div>
+            </dl>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+                <CollegeCardActions slug={college.slug} name={college.name} id={college.id} className="[&_button]:min-h-11" />
             </div>
         </article>
     );

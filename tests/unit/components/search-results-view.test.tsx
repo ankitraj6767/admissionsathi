@@ -77,6 +77,9 @@ describe('search results view', () => {
         ['Bihar UGEAC','/bihar-ugeac-cutoffs'],
         ['MP DTE','/mp-dte-cutoffs'],
         ['AP EAPCET','/ap-eapcet-cutoffs'],
+        ['Chhattisgarh DTE','/chhattisgarh-dte-cutoffs'],
+        ['Punjab PTU','/punjab-ptu-cutoffs'],
+        ['Haryana HSTES','/haryana-hstes-cutoffs'],
     ])('offers exact %s source navigation but does not fabricate a match', (term, href) => {
         render(<SearchResultsView term={term} scope="exam" result={{...empty,term}} examples={examples} />);
         expect(screen.getByRole('status')).toHaveTextContent('No matches found');

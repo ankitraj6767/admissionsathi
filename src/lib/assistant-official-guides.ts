@@ -18,6 +18,9 @@ const HISTORICAL: readonly Guide[] = [
     { label: 'Bihar UGEAC historical ranks', href: '/bihar-ugeac-cutoffs', scope: 'Official 2025 combined first and second round opening and closing ranks with separate UR and CAT columns.', matches: /\b(?:bihar\s+ugeac|ugeac)\b/ },
     { label: 'Madhya Pradesh DTE historical ranks', href: '/mp-dte-cutoffs', scope: 'Official 2025 B.Tech second-round JEE Main common-merit opening and closing rank pairs; exact eligible/allotted category and domicile matter.', matches: /\b(?:mp\s+dte|madhya\s+pradesh\s+dte)\b/ },
     { label: 'Andhra Pradesh AP EAPCET historical ranks', href: '/ap-eapcet-cutoffs', scope: 'Official 2024 end-of-web-counselling last-rank workbook, selected colleges and programmes; no numbered round stated.', matches: /\b(?:andhra\s+pradesh\s+eapcet|ap\s+eapcet|ap\s+eamcet)\b/ },
+    { label: 'Chhattisgarh DTE historical ranks', href: '/chhattisgarh-dte-cutoffs', scope: 'Official 2026–27 B.Tech Round 2 State Quota opening and closing rank pairs; specific entrance rank list is not stated.', matches: /\b(?:chhattisgarh\s+dte|cg\s+dte)\b/ },
+    { label: 'Punjab PTU historical ranks', href: '/punjab-ptu-cutoffs', scope: 'Official 2025–26 first-round B.Tech Max Rank cells; rank-list type is unspecified.', matches: /\b(?:punjab\s+ptu|ikgptu)\b/ },
+    { label: 'Haryana HSTES historical ranks', href: '/haryana-hstes-cutoffs', scope: 'Official 2025–26 previous-session selected institution–branch Min/Max rank tables, retaining Co No and category scope.', matches: /\b(?:haryana\s+hstes|hstes)\b/ },
     { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs', scope: 'Official 2024 vocational archive with separately reported historical ranks and marks; not the general academic stream.', matches: /\btnea\b.*\bvocational\b|\bvocational\b.*\btnea\b/ },
 ];
 const ROUTES: readonly Guide[] = [

@@ -1,9 +1,10 @@
 import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
 import supplemental from '../../data/verified/nirf-2025-placement-evidence-cohort2.json';
 import cohort3 from '../../data/verified/nirf-2025-placement-evidence-cohort3.json';
+import cohort4 from '../../data/verified/nirf-2025-placement-evidence-cohort4.json';
 
-export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number];
-const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions];
+export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number] | typeof cohort4.institutions[number];
+const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions, ...cohort4.institutions];
 export type NirfPlacementCohort = NirfPlacementEvidence['cohorts'][number];
 
 type PlacementFields = {
@@ -59,6 +60,7 @@ export function getNirfPlacementFallback(college: CollegeIdentity): NirfPlacemen
             || college.stateName !== institution.state || !sameWebsite(college.contact?.website, institution.officialWebsite)
             || typeof college.dataSourceNote !== 'string') return false;
         const profileNote = college.dataSourceNote;
+        if (/demonstration data|demo data|illustrative samples?|synthetic data/i.test(profileNote)) return false;
         return [': ', ', '].some((delimiter) => {
             const marker = '(' + institution.sourceId + ')' + delimiter + institution.rankingSource;
             const index = profileNote.indexOf(marker);
@@ -79,6 +81,7 @@ export function formatNirfMedian(cohort: NirfPlacementCohort): string {
     if (cohort.medianStatus === 'reported' && cohort.medianAnnualSalaryInr !== null) return currencyFormat.format(cohort.medianAnnualSalaryInr) + ' / year';
     if (cohort.medianStatus === 'not-applicable-zero-placed') return 'Not applicable (zero placed)';
     if (cohort.medianStatus === 'withheld-source-discrepancy') return 'Withheld: source discrepancy';
+    if (cohort.medianStatus === 'withheld-period-not-stated') return 'Withheld: salary period not stated';
     return 'Not reported';
 }
 export function formatNirfPlacementShare(cohort: NirfPlacementCohort): string {

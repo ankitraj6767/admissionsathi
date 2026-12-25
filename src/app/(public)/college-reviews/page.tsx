@@ -10,12 +10,12 @@ import { ReviewSummaryBand } from '@/components/reviews/review-summary-band';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/primitives';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { withHealthyReads } from '@/lib/db-read-context';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 import {
     REVIEW_SORTS,
     buildReviewFilterGroups,
     getApprovedReviewSummary,
-    getReviewedCollegeName,
     resolveReviewFilters,
     searchApprovedReviews,
     type ReviewsHubSearchParams,
@@ -27,13 +27,10 @@ export async function generateMetadata({
     searchParams: Promise<ReviewsHubSearchParams>;
 }): Promise<Metadata> {
     const params = await searchParams;
-    const page = Number(params.page) || 1;
-    const collegeName = params.college ? await getReviewedCollegeName(params.college) : null;
+    const page = resolveReviewFilters(params).page ?? 1;
 
     return buildMetadata({
-        title: collegeName
-            ? `${collegeName} College Reviews — Admission Sathi`
-            : page > 1
+        title: page > 1
                 ? `College Reviews — Page ${page}`
                 : 'College Reviews — Ratings, Pros & Cons',
         description:
@@ -51,11 +48,13 @@ export default async function CollegeReviewsHubPage({
     const filters = resolveReviewFilters(params);
 
     const [reviews, summary, filterGroups] = await Promise.all([
-        searchApprovedReviews(filters),
-        getApprovedReviewSummary(),
-        buildReviewFilterGroups(),
+        withHealthyReads(() => searchApprovedReviews(filters)).catch(() => null),
+        withHealthyReads(() => getApprovedReviewSummary()).catch(() => null),
+        withHealthyReads(() => buildReviewFilterGroups()).catch(() => null),
     ]);
 
+    const canonical = { college: filters.collegeSlug, rating: filters.minRating?.toString(), sort: filters.sort !== "recent" ? filters.sort : undefined };
+    const outOfRange = reviews && reviews.page > reviews.totalPages;
     return (
         <>
             <JsonLd
@@ -65,7 +64,7 @@ export default async function CollegeReviewsHubPage({
                         { label: 'College Reviews', href: '/college-reviews' },
                     ]),
                     buildItemListJsonLd(
-                        reviews.items.map((review) => ({
+                        (reviews?.items ?? []).map((review) => ({
                             name: `${review.collegeName} — ${review.title}`,
                             url: `/colleges/${review.collegeSlug}/reviews`,
                         })),
@@ -92,25 +91,23 @@ export default async function CollegeReviewsHubPage({
             <div className="shell py-6">
                 <div className="grid gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
                     <div>
-                        <FilterPanel groups={filterGroups} basePath="/college-reviews" title="Filter reviews" />
+                        <FilterPanel groups={filterGroups ?? []} basePath="/college-reviews" title="Filter reviews" />
+                        {!filterGroups ? <p className="mt-2 text-xs text-ink-soft">Filter options are temporarily unavailable.</p> : null}
                     </div>
 
                     <div className="min-w-0 space-y-4">
-                        <ReviewSummaryBand summary={summary} />
+                        {summary ? <ReviewSummaryBand summary={summary} /> : <p className="rounded-xl border border-line p-4 text-sm text-ink-soft">All-college rating summary temporarily unavailable.</p>}
 
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="text-[12.5px] text-ink-soft">
-                                <span className="font-bold text-ink">{reviews.total.toLocaleString('en-IN')}</span>{' '}
-                                review{reviews.total === 1 ? '' : 's'} match your filters
-                            </p>
+                            <p role="status" className="text-sm text-ink-soft">{reviews ? `${reviews.total.toLocaleString("en-IN")} review${reviews.total === 1 ? "" : "s"} match your filters` : "Reviews unavailable"}</p>
                             <SortSelect options={REVIEW_SORTS} basePath="/college-reviews" defaultValue="recent" />
                         </div>
 
-                        {reviews.items.length === 0 ? (
+                        {!reviews ? <EmptyState icon="Star" title="Reviews could not be loaded" description="The published count is temporarily unavailable. Try again later." action={<Link href="/college-reviews" className="font-semibold underline">Return to reviews</Link>} /> : outOfRange ? <EmptyState icon="Star" title="This review page is no longer available" description="Return to the first page to browse published submissions." action={<Link href="/college-reviews" className="font-semibold underline">Back to reviews</Link>} /> : reviews.items.length === 0 ? (
                             <EmptyState
                                 icon="Star"
-                                title="No reviews match these filters"
-                                description="Try a different college or lower the minimum rating. New reviews appear here as soon as they clear moderation."
+                                title={filters.collegeSlug || filters.minRating ? "No reviews match these filters" : "No published reviews yet"}
+                                description={filters.collegeSlug || filters.minRating ? "Try a different college or lower the minimum rating." : "Submissions appear only after approval. Publication is not guaranteed."}
                                 action={
                                     <Button asChild variant="outline" size="sm">
                                         <Link href="/college-reviews">Clear filters</Link>
@@ -127,14 +124,14 @@ export default async function CollegeReviewsHubPage({
                             </ul>
                         )}
 
-                        <Pagination
+                        {reviews && !outOfRange && reviews.items.length > 0 ? <Pagination
                             basePath="/college-reviews"
-                            params={params as Record<string, string | undefined>}
+                            params={canonical}
                             page={reviews.page}
                             totalPages={reviews.totalPages}
                             total={reviews.total}
                             pageSize={reviews.pageSize}
-                        />
+                        /> : null}
                     </div>
                 </div>
             </div>

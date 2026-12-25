@@ -5,7 +5,9 @@ import '@/db/models';
 import { College } from '@/db/models/college.model';
 import { State, City } from '@/db/models/geo.model';
 import { Exam } from '@/db/models/exam.model';
-import { CourseCategory } from '@/db/models/course.model';
+import { findCourseIdBySlug } from '@/db/repositories/course.repository';
+import { findExamIdBySlug } from '@/db/repositories/exam.repository';
+import { Course, CourseCategory } from '@/db/models/course.model';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { PUBLIC_COLLEGE_FILTER, DEMO_COLLEGE_SLUGS } from '@/config/demo-catalog';
 import {
@@ -103,7 +105,8 @@ describe('buildCollegeFilter', () => {
 
     it('builds a bounded fee range from either or both bounds', () => {
         expect(buildCollegeFilter({ feeMin: 50_000 })['feeRange.min']).toEqual({ $gte: 50_000 });
-        expect(buildCollegeFilter({ feeMax: 200_000 })['feeRange.min']).toEqual({ $lte: 200_000 });
+        expect(buildCollegeFilter({ feeMax: 200_000 })['feeRange.min']).toEqual({ $gte: 0, $lte: 200_000 });
+        expect(buildCollegeFilter({ feeMax: 0 })).toMatchObject({ 'feeRange.currency': 'INR', 'feeRange.min': { $gte: 0, $lte: 0 } });
         expect(buildCollegeFilter({ feeMin: 1, feeMax: 2 })['feeRange.min']).toEqual({
             $gte: 1,
             $lte: 2,
@@ -121,9 +124,10 @@ describe('buildCollegeFilter', () => {
             }),
         ).toMatchObject({
             studyModes: 'Full Time',
-            'rating.overall': { $gte: 4 },
+            'rating.overall': { $gte: 4, $lte: 5 },
+            'rating.count': { $gt: 0 },
             hostelAvailable: true,
-            'placement.placementPercentage': { $gte: 80 },
+            'placement.placementPercentage': { $gte: 80, $lte: 100 },
             isFeatured: true,
         });
     });
@@ -421,31 +425,66 @@ describe('adjustCollegeSavedCount', () => {
 
 describe('college directory facets', () => {
     it('retains every group when collections are empty', async () => {
-        expect(await loadCollegeFacets()).toEqual({ ownership: [], states: [], cities: [], categories: [], exams: [] });
+        expect(await loadCollegeFacets()).toEqual({ ownership: [], states: [], cities: [], categories: [], exams: [], approvals: [], accreditation: [], modes: [], ranking: [], fees: [], rating: [], placement: [], hostel: [] });
     });
 
-    it('preserves public counts, display order and the limit before excluding empty locations', async () => {
-        await seedCollege();
-        await seedCollege({ slug: 'unpublished', status: 'draft' });
-        await seedCollege({ slug: 'removed', isDeleted: true });
-        await Exam.collection.insertMany([
-            { slug: 'visible', shortName: 'Visible', status: 'published' },
-            { slug: 'deleted', shortName: 'Deleted', status: 'published', isDeleted: true },
-            { slug: 'draft', shortName: 'Draft', status: 'draft' },
+    it('counts real public college links, not stale counters, duplicates, draft, deleted or demo records', async () => {
+        await State.collection.insertMany([
+            { _id: STATE_ID, slug: 'maharashtra', name: 'Maharashtra', displayOrder: 1, status:'active', collegeCount: 999 },
+            { slug: 'unused', name: 'Unused State', displayOrder: 0, status:'active', collegeCount: 999 },
         ]);
-        await State.collection.insertMany(Array.from({ length: 41 }, (_, i) => ({
-            slug: 's-' + i, name: 'State ' + i, code: String(i), displayOrder: i,
-            status: 'active', collegeCount: i,
-        })));
-        const city = await City.collection.insertOne({
-            slug: 'city', name: 'City', status: 'active', collegeCount: 3, state: STATE_ID,
+        await City.collection.insertOne({ _id: CITY_ID,slug:'mumbai',name:'Mumbai',status:'active',collegeCount:999,state:STATE_ID });
+        const category = await CourseCategory.collection.insertOne({ status:'active',name:'Engineering',slug:'engineering',collegeCount:999 });
+        await CourseCategory.collection.insertOne({ status:'active',name:'Unused Law',slug:'unused-law',collegeCount:999 });
+        const exams = await Exam.collection.insertMany([
+            { slug:'visible',shortName:'Visible',status:'published' },
+            { slug:'deleted',shortName:'Deleted',status:'published',isDeleted:true },
+            { slug:'draft',shortName:'Draft',status:'draft' },
+            { slug:'unused',shortName:'Unused',status:'published' },
+        ]);
+        const active = await seedCollege({
+            categories:[category.insertedId, category.insertedId], examsAccepted:[exams.insertedIds[0],exams.insertedIds[1],exams.insertedIds[2]],
+            approvals:['UGC','UGC'], accreditation:['NAAC A'], studyModes:['Full Time','Full Time'],
+            feeRange:{min:0,currency:'INR'}, ranking:{nirfOverall:12,year:2025},
+            rating:{overall:4.5,count:2}, placement:{placementPercentage:90}, hostelAvailable:true,
         });
-        await CourseCategory.collection.insertOne({ status: 'active', name: 'Law', slug: 'law', collegeCount: 0 });
+        await seedCollege({slug:'other',feeRange:{min:0,currency:'USD'},rating:{overall:5,count:0}});
+        await seedCollege({ slug:'draft',status:'draft',approvals:['AICTE'],feeRange:{min:0,currency:'INR'} });
+        await seedCollege({ slug:'removed',isDeleted:true,approvals:['AICTE'],feeRange:{min:0,currency:'INR'} });
+        await seedCollege({ slug:DEMO_COLLEGE_SLUGS[0],dataSourceNote:DEMO_DATA_NOTICE,approvals:['AICTE'],feeRange:{min:0,currency:'INR'} });
         const facets = await loadCollegeFacets();
-        expect(facets.ownership).toEqual([{ label: 'Government', value: 'Government', count: 1 }]);
-        expect(facets.exams).toEqual([{ label: 'Visible', value: 'visible' }]);
-        expect(facets.states.map((s) => s.count)).toEqual(Array.from({ length: 39 }, (_, i) => i + 1));
-        expect(facets.cities).toEqual([{ id: String(city.insertedId), label: 'City', value: 'city', count: 3 }]);
-        expect(facets.categories).toEqual([{ id: expect.any(String), label: 'Law', value: 'law', count: 0 }]);
+        expect(facets.ownership).toEqual([{label:'Government',value:'Government',count:2}]);
+        expect(facets.states).toEqual([{id:String(STATE_ID),label:'Maharashtra',value:'maharashtra',count:2}]);
+        expect(facets.cities).toEqual([{id:String(CITY_ID),label:'Mumbai',value:'mumbai',count:2}]);
+        expect(facets.categories).toEqual([{id:String(category.insertedId),label:'Engineering',value:'engineering',count:1}]);
+        expect(facets.exams).toEqual([{ label:'Visible',value:'visible' }]);
+        expect(facets.approvals).toEqual([{label:'UGC',value:'UGC',count:1}]);
+        expect(facets.accreditation).toEqual([{label:'NAAC A',value:'NAAC A',count:1}]);
+        expect(facets.modes).toEqual([{label:'Full Time',value:'Full Time',count:2}]);
+        for (const group of [facets.ranking,facets.fees,facets.rating,facets.placement,facets.hostel]) {
+            expect(group.length).toBeGreaterThan(0);
+            expect(group.every(option=>option.count===1)).toBe(true);
+        }
+        const zeroFees = await listColleges({ feeMax: 0 });
+        expect(zeroFees.items.map(row => String(row._id))).toEqual([String(active._id)]);
+        const rated = await listColleges({ratingMin:4});
+        expect(rated.items.map(row => String(row._id))).toEqual([String(active._id)]);
+    });
+
+    it('does not resolve hidden or deleted course/exam slugs in public filters', async () => {
+        await Course.collection.insertMany([
+            {slug:'course-public',status:'published'},
+            {slug:'course-draft',status:'draft'},
+            {slug:'course-deleted',status:'published',isDeleted:true},
+        ]);
+        await Exam.collection.insertMany([
+            {slug:'exam-public',status:'published'},
+            {slug:'exam-draft',status:'draft'},
+            {slug:'exam-deleted',status:'published',isDeleted:true},
+        ]);
+        expect(await findCourseIdBySlug('course-public')).toEqual(expect.any(String));
+        expect(await findExamIdBySlug('exam-public')).toEqual(expect.any(String));
+        for (const slug of ['course-draft','course-deleted','course-missing']) expect(await findCourseIdBySlug(slug)).toBeNull();
+        for (const slug of ['exam-draft','exam-deleted','exam-missing']) expect(await findExamIdBySlug(slug)).toBeNull();
     });
 });

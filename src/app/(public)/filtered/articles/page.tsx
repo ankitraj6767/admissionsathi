@@ -135,7 +135,7 @@ export default async function ArticlesPage({
                     </ul>
                 )}
 
-                <Pagination
+                {!(outOfRange && result.items.length === 0) && <Pagination
                     className="mt-6"
                     basePath="/articles"
                     params={params as Record<string, string | undefined>}
@@ -143,7 +143,7 @@ export default async function ArticlesPage({
                     totalPages={result.totalPages}
                     total={result.total}
                     pageSize={result.pageSize}
-                />
+                />}
             </div>
         </>
     );

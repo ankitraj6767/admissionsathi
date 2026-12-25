@@ -1,5 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
+import { collegeNumericFilter, invalidCollegeFilterKeys, normalizeCollegeSearchParams, type CollegeSearchParams } from '@/lib/college-directory-query';
+export type { CollegeSearchParams } from '@/lib/college-directory-query';
 import { managementCollegeExam } from '@/config/management-exam-colleges';
 import {
     loadCollegeFacets,
@@ -34,34 +36,14 @@ import type { CollegeDoc } from '@/db/models/college.model';
 import type { Paginated, SortOption } from '@/types/common';
 
 export const COLLEGE_SORTS: SortOption[] = [
-    { label: 'Relevance', value: 'relevance' },
-    { label: 'Ranking', value: 'ranking' },
-    { label: 'Rating', value: 'rating' },
-    { label: 'Fees: low to high', value: 'fee-low' },
-    { label: 'Fees: high to low', value: 'fee-high' },
-    { label: 'Placement', value: 'placement' },
+    { label: 'Recommended (catalogue)', value: 'relevance' },
+    { label: 'Recorded NIRF rank', value: 'ranking' },
+    { label: 'Recorded review rating', value: 'rating' },
+    { label: 'Recorded fee: low to high', value: 'fee-low' },
+    { label: 'Recorded fee: high to low', value: 'fee-high' },
+    { label: 'Recorded average package', value: 'placement' },
     { label: 'Name A–Z', value: 'name-asc' },
 ];
-
-export interface CollegeSearchParams {
-    q?: string;
-    state?: string;
-    city?: string;
-    course?: string;
-    category?: string;
-    exam?: string;
-    ownership?: string;
-    approval?: string;
-    accreditation?: string;
-    ranking?: string;
-    feeMax?: string;
-    mode?: string;
-    rating?: string;
-    hostel?: string;
-    placement?: string;
-    sort?: string;
-    page?: string;
-}
 
 type FacetReference = { id: string; value: string };
 
@@ -79,25 +61,29 @@ function resolveFacetId(
 
 /** Converts URL search params into repository filters (all values validated). */
 export async function resolveCollegeFilters(
-    params: CollegeSearchParams,
+    input: CollegeSearchParams,
     overrides: Partial<CollegeListFilters> = {},
     facets?: Pick<Awaited<ReturnType<typeof getCollegeFacets>>, 'states' | 'cities' | 'categories'>,
 ): Promise<CollegeListFilters> {
+    const params = normalizeCollegeSearchParams(input);
+    const invalid = new Set(invalidCollegeFilterKeys(params));
+    const authoritative = { state: overrides.stateId, city: overrides.cityId, course: overrides.courseId, category: overrides.categoryId, exam: overrides.examId };
+    for (const [key, id] of Object.entries(authoritative)) if (id) invalid.delete(key);
     const [stateId, cityId, courseId, categoryId, examId] = await Promise.all([
-        overrides.stateId ?? resolveFacetId(params.state, facets?.states, getStateBySlug),
-        overrides.cityId ?? resolveFacetId(params.city, facets?.cities, getCityBySlug),
-        params.course && !overrides.courseId ? findCourseIdBySlug(params.course) : null,
-        overrides.categoryId ?? resolveFacetId(params.category, facets?.categories, getCourseCategoryBySlug),
-        params.exam && !overrides.examId ? findExamIdBySlug(params.exam) : null,
+        overrides.stateId ?? resolveFacetId(invalid.has('state') ? undefined : params.state, facets?.states, getStateBySlug),
+        overrides.cityId ?? resolveFacetId(invalid.has('city') ? undefined : params.city, facets?.cities, getCityBySlug),
+        params.course && !overrides.courseId && !invalid.has('course') ? findCourseIdBySlug(params.course) : null,
+        overrides.categoryId ?? resolveFacetId(invalid.has('category') ? undefined : params.category, facets?.categories, getCourseCategoryBySlug),
+        params.exam && !overrides.examId && !invalid.has('exam') ? findExamIdBySlug(params.exam) : null,
     ]);
 
-    const numeric = (value?: string) => {
-        const n = Number(value);
-        return Number.isFinite(n) && n > 0 ? n : undefined;
-    };
+    for (const [key, id] of Object.entries({ state: stateId, city: cityId, course: courseId ?? overrides.courseId, category: categoryId, exam: examId ?? overrides.examId })) {
+        if (params[key as keyof CollegeSearchParams] && !id) invalid.add(key);
+    }
 
     return {
-        q: params.q?.slice(0, 80),
+        q: params.q,
+        ...(invalid.size ? { unresolvedFilters: [...invalid] } : {}),
         stateId,
         cityId,
         courseId: courseId ?? undefined,
@@ -109,12 +95,12 @@ export async function resolveCollegeFilters(
         accreditation: params.accreditation
             ?.split(',')
             .filter((v) => (ACCREDITATIONS as readonly string[]).includes(v)),
-        rankingMax: numeric(params.ranking),
-        feeMax: numeric(params.feeMax),
+        rankingMax: collegeNumericFilter(params.ranking),
+        feeMax: collegeNumericFilter(params.feeMax),
         studyMode: params.mode && (STUDY_MODES as readonly string[]).includes(params.mode) ? params.mode : undefined,
-        ratingMin: numeric(params.rating),
+        ratingMin: collegeNumericFilter(params.rating),
         hostel: params.hostel === 'true' || params.hostel === '1',
-        placementMin: numeric(params.placement),
+        placementMin: collegeNumericFilter(params.placement),
         sort: params.sort,
         page: Number(params.page) || 1,
         pageSize: 12,
@@ -135,10 +121,10 @@ const COLLEGE_DIRECTORY_PROJECTION = {
     establishedYear: 1,
     approvals: 1,
     accreditation: 1,
-    'feeRange.min': 1,
+    'feeRange.min': 1, 'feeRange.currency': 1,
     'rating.overall': 1,
     'rating.count': 1,
-    'ranking.nirfOverall': 1,
+    'ranking.nirfOverall': 1, 'ranking.nirfCategory': 1, 'ranking.nirfCategoryName': 1, 'ranking.year': 1,
     'placement.averagePackage': 1,
     'placement.placementPercentage': 1,
     isFeatured: 1,
@@ -148,7 +134,7 @@ const COLLEGE_DIRECTORY_PROJECTION = {
 export const searchColleges = cachePublicFirstPage(
     async (filters: CollegeListFilters): Promise<Paginated<CollegeDoc>> =>
         toPlain(await listColleges(filters, COLLEGE_DIRECTORY_PROJECTION)),
-    'college-directory-search',
+    'college-directory-search-v2-recorded-facets',
     {
         tags: [CACHE_TAGS.colleges, CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.geo, CACHE_TAGS.exams],
         revalidate: CACHE_TTL.medium,
@@ -161,88 +147,34 @@ export const searchColleges = cachePublicFirstPage(
 
 export const getCollegeFacets = cache(cached(
     loadCollegeFacets,
-    ['college-facets'],
+    ['college-facets-v2-recorded-values'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.geo, CACHE_TAGS.courseCategories, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));
 
-export async function buildCollegeFilterGroups(): Promise<FilterGroup[]> {
-    const facets = await getCollegeFacets();
+export async function buildCollegeFilterGroups(
+    supplied?: Awaited<ReturnType<typeof getCollegeFacets>>,
+    params: CollegeSearchParams = {},
+): Promise<FilterGroup[]> {
+    const facets = supplied ?? await getCollegeFacets();
     const option = ({ label, value, count }: { label: string; value: string; count: number }) => ({ label, value, count });
-
-    return [
-        { key: 'ownership', label: 'Ownership', type: 'checkbox', options: facets.ownership },
+    const groups: FilterGroup[] = [
+        { key: 'ownership', label: 'Ownership (recorded)', type: 'checkbox', options: facets.ownership },
         { key: 'state', label: 'State', type: 'select', options: facets.states.map(option) },
         { key: 'city', label: 'City', type: 'select', options: facets.cities.map(option) },
-        { key: 'category', label: 'Stream', type: 'checkbox', options: facets.categories.map(option) },
-        {
-            key: 'approval',
-            label: 'Approvals',
-            type: 'checkbox',
-            options: APPROVAL_BODIES.map((a) => ({ label: a, value: a })),
-        },
-        {
-            key: 'accreditation',
-            label: 'Accreditation',
-            type: 'checkbox',
-            options: ACCREDITATIONS.map((a) => ({ label: a, value: a })),
-        },
-        {
-            key: 'exam',
-            label: 'Exam accepted',
-            type: 'select',
-            options: facets.exams.map((e) => ({ label: e.label, value: e.value })),
-        },
-        {
-            key: 'mode',
-            label: 'Study mode',
-            type: 'radio',
-            options: STUDY_MODES.map((m) => ({ label: m, value: m })),
-        },
-        {
-            key: 'ranking',
-            label: 'NIRF rank within',
-            type: 'select',
-            options: [
-                { label: 'Top 25', value: '25' },
-                { label: 'Top 50', value: '50' },
-                { label: 'Top 100', value: '100' },
-                { label: 'Top 200', value: '200' },
-            ],
-        },
-        {
-            key: 'rating',
-            label: 'Minimum rating',
-            type: 'radio',
-            options: [
-                { label: '4.5 and above', value: '4.5' },
-                { label: '4.0 and above', value: '4' },
-                { label: '3.5 and above', value: '3.5' },
-            ],
-        },
-        {
-            key: 'feeMax',
-            label: 'Maximum annual fee (₹)',
-            type: 'select',
-            options: [
-                { label: 'Under ₹50,000', value: '50000' },
-                { label: 'Under ₹1 Lakh', value: '100000' },
-                { label: 'Under ₹2 Lakh', value: '200000' },
-                { label: 'Under ₹5 Lakh', value: '500000' },
-                { label: 'Under ₹10 Lakh', value: '1000000' },
-            ],
-        },
-        {
-            key: 'placement',
-            label: 'Placement rate',
-            type: 'radio',
-            options: [
-                { label: '90% and above', value: '90' },
-                { label: '80% and above', value: '80' },
-                { label: '70% and above', value: '70' },
-            ],
-        },
-        { key: 'hostel', label: 'Hostel', type: 'radio', options: [{ label: 'Hostel available', value: 'true' }] },
+        { key: 'category', label: 'Stream', type: 'radio', options: facets.categories.map(option) },
+        { key: 'approval', label: 'Approvals (recorded)', type: 'checkbox', options: facets.approvals, collapsed: true },
+        { key: 'accreditation', label: 'Accreditation (recorded)', type: 'checkbox', options: facets.accreditation, collapsed: true },
+        { key: 'exam', label: 'Exam linked in catalogue', type: 'select', options: facets.exams, collapsed: true },
+        { key: 'mode', label: 'Study mode (recorded)', type: 'radio', options: facets.modes, collapsed: true },
+        { key: 'ranking', label: 'Recorded NIRF overall rank', type: 'select', options: facets.ranking, collapsed: true },
+        { key: 'rating', label: 'Recorded review rating', type: 'radio', options: facets.rating, collapsed: true },
+        { key: 'feeMax', label: 'Recorded annual fee (₹, from)', type: 'select', options: facets.fees },
+        { key: 'placement', label: 'Recorded placement rate', type: 'radio', options: facets.placement, collapsed: true },
+        { key: 'hostel', label: 'Hostel', type: 'radio', options: facets.hostel, collapsed: true },
     ];
+    // No empty unsupported options on a fresh directory. Keep applied
+    // deep-link values removable even when outside the capped facet set.
+    return groups.filter((group) => Boolean(group.options?.length || params[group.key as keyof CollegeSearchParams]));
 }
 
 /** Shared record and approved-review rating for the layout, metadata and tabs. */

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import manifest from '../../data/verified/institution-scholarship-sources-1.json';
 import { matchReviewedProgrammeInstitution } from './programme-reference-fallback';
+import { getRankNeutralInstitutionScholarshipSources, rankNeutralInstitutionScholarshipSourcesReviewedOn } from './rank-neutral-institution-scholarship-sources';
 import { getInstitutionScholarshipSourcesCohort2, institutionScholarshipSourcesCohort2ReviewedOn } from './institution-scholarship-sources-cohort2';
 
 const approvedDomains: Record<string,string> = {
@@ -38,7 +39,7 @@ const datasetSchema = z.object({
 export type InstitutionScholarshipSource = z.infer<typeof rowSchema>;
 export function validateInstitutionScholarshipSources(input:unknown) { return datasetSchema.parse(input); }
 const reviewed=datasetSchema.safeParse(manifest);
-export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.data.retrievedOn:institutionScholarshipSourcesCohort2ReviewedOn;
+export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.data.retrievedOn:(institutionScholarshipSourcesCohort2ReviewedOn??rankNeutralInstitutionScholarshipSourcesReviewedOn);
 
 /** The institution identity check includes exact published NIRF marker, name,
  * city/state and reviewed website (including only explicitly reviewed aliases).
@@ -46,5 +47,5 @@ export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.d
 export function getInstitutionScholarshipSources(college:Parameters<typeof matchReviewedProgrammeInstitution>[0]): InstitutionScholarshipSource[] {
     const identity=reviewed.success?matchReviewedProgrammeInstitution(college):null;
     const first=reviewed.success&&identity?reviewed.data.rows.filter(row=>row.sourceId===identity.sourceId&&row.institutionName===identity.institutionName):[];
-    return [...first,...getInstitutionScholarshipSourcesCohort2(college)];
+    return [...first,...getInstitutionScholarshipSourcesCohort2(college),...getRankNeutralInstitutionScholarshipSources(college)];
 }

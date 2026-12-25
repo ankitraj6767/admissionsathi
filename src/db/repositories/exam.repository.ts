@@ -193,7 +193,7 @@ export async function listExamDirectoryRows(limit = 80): Promise<ExamDirectoryRo
 
 /** Resolves an exam slug to its id, for filter params that arrive as slugs. */
 export async function findExamIdBySlug(slug: string): Promise<string | null> {
-    const exam = await findOneLean<ExamDoc>(Exam, { slug }, { projection: { _id: 1 } });
+    const exam = await findOneLean<ExamDoc>(Exam, { slug, status: 'published', isDeleted: { $ne: true } }, { projection: { _id: 1 } });
     return exam ? String(exam._id) : null;
 }
 

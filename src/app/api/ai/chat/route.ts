@@ -4,6 +4,7 @@ import { getCurrentActor } from '@/lib/auth/session';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
 import { resolveAiSession } from '@/lib/ai-session-access';
+import { assistantAnswerMode, redactAssistantSecrets, safeAssistantCitations, safeAssistantTextStream } from '@/lib/assistant-citation-safety';
 import { saveConversationTurn, streamAssistant } from '@/services/ai.service';
 import { recordAnalyticsEvent } from '@/services/analytics-collector.service';
 
@@ -55,16 +56,17 @@ export async function POST(request: NextRequest) {
         );
     }
 
+    const question = redactAssistantSecrets(payload.question);
     let result: Awaited<ReturnType<typeof streamAssistant>>;
     let session: ReturnType<typeof resolveAiSession>;
     try {
         session = resolveAiSession({ sessionId: payload.sessionId, sessionProof: payload.sessionProof,
             userId: actor?.id, anonymousId: payload.anonymousId });
         result = await streamAssistant({
-            question: payload.question,
+            question,
             // A rejected or legacy continuation cannot carry old browser
             // history into a new account/guest thread.
-            history: session.continued ? payload.history : undefined,
+            history: session.continued ? payload.history?.map(message => ({ ...message, content: redactAssistantSecrets(message.content) })) : undefined,
             sessionId: session.access.sessionId,
             userId: actor?.id,
             anonymousId: payload.anonymousId,
@@ -79,6 +81,7 @@ export async function POST(request: NextRequest) {
         );
     }
 
+    const sources = safeAssistantCitations(result.sources);
     const encoder = new TextEncoder();
 
     const stream = new ReadableStream<Uint8Array>({
@@ -98,16 +101,20 @@ export async function POST(request: NextRequest) {
             let answer = '';
             let completed = false;
             try {
-                for await (const text of result.textStream) {
+                for await (const text of safeAssistantTextStream(result.textStream)) {
                     answer += text;
                     send('delta', { text });
                 }
 
-                send('sources', { sources: result.sources });
-                send('done', { sessionId: session.access.sessionId });
+                if (!answer.trim()) throw new Error('Assistant returned no answer.');
+                const completion = result.completion ?? { provider: result.provider, model: result.model,
+                    mode: assistantAnswerMode(result.provider, result.grounded) };
+                send('sources', { sources });
+                send('done', { sessionId: session.access.sessionId, mode: completion.mode });
                 completed = true;
             } catch {
                 logger.error('ai.response_stream_failed');
+                if (!request.signal.aborted) send('error', { message: 'The answer was interrupted. Please try again.' });
             } finally {
                 if (completed && answer.trim() && !request.signal.aborted) {
                     // Finish the best-effort scoped write before closing the
@@ -115,11 +122,11 @@ export async function POST(request: NextRequest) {
                     if (payload.consent === true) await saveConversationTurn({
                         access: session.access,
                         consentGiven: true,
-                        question: payload.question,
+                        question,
                         answer,
-                        sources: result.sources,
-                        provider: result.provider,
-                        model: result.model,
+                        sources,
+                        provider: result.completion?.provider ?? result.provider,
+                        model: result.completion?.model ?? result.model,
                     });
 
                     void recordAnalyticsEvent({
@@ -129,9 +136,9 @@ export async function POST(request: NextRequest) {
                         anonymousId: payload.anonymousId,
                         sessionId: session.access.sessionId,
                         properties: {
-                            provider: result.provider,
+                            provider: result.completion?.provider ?? result.provider,
                             grounded: result.grounded,
-                            sourceCount: result.sources.length,
+                            sourceCount: sources.length,
                         },
                     });
                 }

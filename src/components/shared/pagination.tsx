@@ -50,6 +50,13 @@ export function Pagination({
     showTotal?: boolean;
     className?: string;
 }) {
+    if (total > 0 && page > totalPages) {
+        return <nav aria-label="Pagination" className={cn('flex min-w-0 flex-wrap items-center justify-center gap-2 rounded-panel border border-line bg-white p-3', className)}>
+            <p className="w-full text-center text-sm text-ink-soft">This page is no longer available. Browse an available page with the same filters.</p>
+            <Link href={pageHref(basePath, params, 1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700">First page</Link>
+            {totalPages > 1 && <Link href={pageHref(basePath, params, totalPages)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700">Last available page</Link>}
+        </nav>;
+    }
     if (totalPages <= 1) {
         if (!showTotal) return null;
         return (

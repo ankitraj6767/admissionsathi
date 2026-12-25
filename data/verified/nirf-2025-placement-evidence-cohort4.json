@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "publisher": "National Institutional Ranking Framework, Ministry of Education, Government of India",
+  "sourceBasis": "Selected 2025 edition institution-submitted programme group outcomes; official NIRF public submissions or exact institution-issued DCS disclosure; no 2026 ranks",
+  "currency": "INR",
+  "salaryBasis": "Annual median salary of placed graduates only when expressly stated; withheld when source period is unspecified or conflicting.",
+  "placementShareFormula": "placed / graduatingInMinimumTime * 100, rounded to 2 decimal places; calculated from the same source row; not a recruitment participation rate",
+  "publicationPolicy": "historical programme-group-specific evidence; do not populate institution-wide highest, average, median or generic placement percentage fields",
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0092",
+      "institutionName": "National Institute of Technology, Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0092.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 1000,
+          "placed": 724,
+          "medianAnnualSalaryInr": 850000,
+          "selectedForHigherStudies": 49,
+          "placementSharePercent": 72.4,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 70,
+          "placed": 25,
+          "medianAnnualSalaryInr": 750000,
+          "selectedForHigherStudies": 21,
+          "placementSharePercent": 35.71,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 18,
+          "placed": 7,
+          "medianAnnualSalaryInr": 600000,
+          "selectedForHigherStudies": 1,
+          "placementSharePercent": 38.89,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://nitrr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "institutionName": "Lady Shri Ram College For Women",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-6415.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 1299,
+          "placed": 350,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 882,
+          "placementSharePercent": 26.94,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-source-discrepancy",
+          "tableLocator": "Placement & Higher Studies > UG [3 Years Program(s)] > graduating academic year 2023-24",
+          "notes": "The source gives 925000 in numerals but nine lakh twenty thousand in words. Median withheld; counts preserved unchanged."
+        },
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 57,
+          "placed": 24,
+          "medianAnnualSalaryInr": 640000,
+          "selectedForHigherStudies": 33,
+          "placementSharePercent": 42.11,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 123,
+          "placed": 73,
+          "medianAnnualSalaryInr": 615000,
+          "selectedForHigherStudies": 41,
+          "placementSharePercent": 59.35,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://lsr.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8918.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 635,
+          "placed": 633,
+          "medianAnnualSalaryInr": 2550000,
+          "selectedForHigherStudies": 2,
+          "placementSharePercent": 99.69,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.iimidr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html"
+    },
+    {
+      "sourceId": "IR-N-C-14033",
+      "institutionName": "Govt. Dental College, Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "sourceCategory": "Dental",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Dental/IR-N-C-14033.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 37,
+          "placed": 20,
+          "medianAnnualSalaryInr": 750000,
+          "selectedForHigherStudies": 17,
+          "placementSharePercent": 54.05,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 19,
+          "placed": 19,
+          "medianAnnualSalaryInr": 1250000,
+          "selectedForHigherStudies": 0,
+          "placementSharePercent": 100.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://gdcnagpur.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html"
+    },
+    {
+      "sourceId": "IR-O-U-0056",
+      "institutionName": "Tezpur University",
+      "city": "Tezpur",
+      "state": "Assam",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0056.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 185,
+          "placed": 22,
+          "medianAnnualSalaryInr": 360000,
+          "selectedForHigherStudies": 96,
+          "placementSharePercent": 11.89,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.tezu.ernet.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+    },
+    {
+      "sourceId": "IR-O-U-0392",
+      "institutionName": "Central University of Rajasthan",
+      "city": "Kishangarh",
+      "state": "Rajasthan",
+      "sourceCategory": "Overall",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://curaj.ac.in/public/files/ranking/NIRF-2025%20%28Overall%20Discipline%29.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 167,
+          "placed": 17,
+          "medianAnnualSalaryInr": 252000,
+          "selectedForHigherStudies": 137,
+          "placementSharePercent": 10.18,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [3 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 613,
+          "placed": 231,
+          "medianAnnualSalaryInr": 350000,
+          "selectedForHigherStudies": 341,
+          "placementSharePercent": 37.68,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 100,
+          "placed": 28,
+          "medianAnnualSalaryInr": 500000,
+          "selectedForHigherStudies": 51,
+          "placementSharePercent": 28.0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [3 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://curaj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+    },
+    {
+      "sourceId": "IR-L-U-0677",
+      "institutionName": "National Law University and Judicial Academy",
+      "city": "Kamrup",
+      "state": "Assam",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0677.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 58,
+          "placed": 18,
+          "medianAnnualSalaryInr": 890000,
+          "selectedForHigherStudies": 16,
+          "placementSharePercent": 31.03,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [5 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 1 year",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 38,
+          "placed": 6,
+          "medianAnnualSalaryInr": 180000,
+          "selectedForHigherStudies": 12,
+          "placementSharePercent": 15.79,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [1 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://www.nluassam.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+    },
+    {
+      "sourceId": "IR-P-U-0051",
+      "institutionName": "Dibrugarh University",
+      "city": "Dibrugarh",
+      "state": "Assam",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://dibru-files.sgp1.cdn.digitaloceanspaces.com/website/fwuD6N3PnUGdcs0x3aSVAmF90gVsjpAaIcCXAB6L.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 46,
+          "placed": 21,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 21,
+          "placementSharePercent": 45.65,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24",
+          "notes": "The institution-hosted submission supplies a salary figure but does not explicitly identify its period. No annual median displayed."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 26,
+          "placed": 23,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 3,
+          "placementSharePercent": 88.46,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24",
+          "notes": "The institution-hosted submission supplies a salary figure but does not explicitly identify its period. No annual median displayed."
+        }
+      ],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+    },
+    {
+      "sourceId": "IR-P-U-0085",
+      "institutionName": "Guru Ghasidas Vishwavidyalaya",
+      "city": "Bilaspur",
+      "state": "Chhattisgarh",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-U-0085.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 72,
+          "placed": 47,
+          "medianAnnualSalaryInr": 300000,
+          "selectedForHigherStudies": 23,
+          "placementSharePercent": 65.28,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://ggu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+    },
+    {
+      "sourceId": "IR-G-U-0060",
+      "institutionName": "Bihar Agriculture University",
+      "city": "Bhagalpur",
+      "state": "Bihar",
+      "sourceCategory": "Agriculture",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0060.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 303,
+          "placed": 109,
+          "medianAnnualSalaryInr": 660000,
+          "selectedForHigherStudies": 149,
+          "placementSharePercent": 35.97,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > UG [4 Years Program(s)] > graduating academic year 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 89,
+          "placed": 51,
+          "medianAnnualSalaryInr": 900000,
+          "selectedForHigherStudies": 36,
+          "placementSharePercent": 57.3,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "reported",
+          "tableLocator": "Placement & Higher Studies > PG [2 Years Program(s)] > graduating academic year 2023-24"
+        }
+      ],
+      "officialWebsite": "https://bausabour.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+    }
+  ]
+}

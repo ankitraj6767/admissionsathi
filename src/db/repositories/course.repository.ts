@@ -281,7 +281,7 @@ export async function incrementCourseViewCount(id: string): Promise<void> {
 
 /** Resolves a course slug to its id, for filter params that arrive as slugs. */
 export async function findCourseIdBySlug(slug: string): Promise<string | null> {
-    const course = await findOneLean<CourseDoc>(Course, { slug }, { projection: { _id: 1 } });
+    const course = await findOneLean<CourseDoc>(Course, { slug, status: 'published', isDeleted: { $ne: true } }, { projection: { _id: 1 } });
     return course ? String(course._id) : null;
 }
 

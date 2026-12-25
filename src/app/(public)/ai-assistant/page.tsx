@@ -4,7 +4,7 @@ import { CalendarCheck, MessageSquareText, ShieldCheck, Sparkles } from 'lucide-
 import { AssistantChat } from '@/components/ai/assistant-chat';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
-import { Alert, Badge } from '@/components/ui/primitives';
+import { Alert } from '@/components/ui/primitives';
 import { Button } from '@/components/ui/button';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
@@ -39,7 +39,7 @@ export async function generateMetadata({
     return buildMetadata({
         title: 'Ask Admission Sathi AI — Instant Admission Guidance',
         description:
-            'Ask about courses, colleges, eligibility, entrance exams, the admission process and counselling. Every answer is built from Admission Sathi pages and cites its sources.',
+            'Ask about courses, colleges, eligibility, entrance exams, the admission process and counselling. Matched catalogue sources and reviewed guides are linked when available; model guidance without a source is labelled.',
         path: '/ai-assistant',
         noIndex: Boolean(params.q),
     });
@@ -50,7 +50,9 @@ export default async function AiAssistantPage({
 }: {
     searchParams: Promise<{ q?: string }>;
 }) {
-    const [params, config] = await Promise.all([searchParams, getAiConfig()]);
+    // Legacy URL questions are not submitted automatically or passed to the browser.
+    void searchParams;
+    const config = await getAiConfig();
 
     return (
         <>
@@ -94,7 +96,6 @@ export default async function AiAssistantPage({
                         placeholder={config.placeholder}
                         disclaimer={config.disclaimer}
                         starters={STARTER_QUESTIONS}
-                        initialQuestion={params.q}
                         enabled={config.enabled}
                     />
 
@@ -145,16 +146,14 @@ export default async function AiAssistantPage({
                             <ul className="space-y-2 text-[12px] leading-relaxed text-ink-soft">
                                 <li className="flex items-start gap-2">
                                     <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-orange" aria-hidden />
-                                    Answers link only to Admission Sathi pages, so you can check everything yourself.
+                                    Only matched public pages and fixed assistance links are actionable. Review the provenance label before relying on an answer.
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green" aria-hidden />
-                                    Chats are stored only if you tick the follow-up box.
+                                    Completed chats are stored by Admission Sathi only if you tick the saving box. A configured external model may still process your question.
                                 </li>
                             </ul>
-                            <p className="mt-3">
-                                <Badge tone="neutral">Powered by {config.provider}</Badge>
-                            </p>
+                            <p className="mt-3 text-xs text-ink-soft">Each completed answer shows whether it used a reviewed guide, a model, a source fallback, or general guidance without a matched source.</p>
                         </SectionCard>
                     </aside>
                 </div>

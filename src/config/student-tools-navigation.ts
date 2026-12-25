@@ -31,6 +31,9 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/bihar-ugeac-cutoffs', headerGroup: 'Historical rank evidence', label: 'Bihar UGEAC historical ranks', icon: 'BarChart3', description: 'Official 2025 combined first and second round', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/mp-dte-cutoffs', headerGroup: 'Historical rank evidence', label: 'Madhya Pradesh DTE historical ranks', icon: 'BarChart3', description: 'Official 2025 B.Tech second-round common-merit rank pairs', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/ap-eapcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Andhra Pradesh EAPCET historical ranks', icon: 'BarChart3', description: 'Official 2024 end-of-web-counselling records', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/chhattisgarh-dte-cutoffs', headerGroup: 'Historical rank evidence', label: 'Chhattisgarh DTE historical ranks', icon: 'BarChart3', description: 'Official 2026 round-two State Quota rank pairs', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/punjab-ptu-cutoffs', headerGroup: 'Historical rank evidence', label: 'Punjab PTU historical ranks', icon: 'BarChart3', description: 'Official 2025–26 first-round Max Rank records', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/haryana-hstes-cutoffs', headerGroup: 'Historical rank evidence', label: 'Haryana HSTES historical ranks', icon: 'BarChart3', description: 'Official 2025–26 published Min/Max rank tables', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 // The database must recognise inactive/archived rows for every bootstrap

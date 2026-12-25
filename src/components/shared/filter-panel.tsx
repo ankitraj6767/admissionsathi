@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useOptimistic, useState, useTransition } from 'react';
+import { useEffect, useId, useOptimistic, useRef, useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronDown, Filter, Loader2, X } from 'lucide-react';
@@ -28,8 +28,9 @@ export interface FilterGroup {
 
 interface ContextFilter { key: string; label: string }
 
-function selections(params: URLSearchParams, key: string): string[] {
-    return (params.get(key) ?? '').split(',').filter(Boolean);
+function selections(params: URLSearchParams, key: string, multiple = true): string[] {
+    const values = multiple ? params.getAll(key).flatMap((value) => value.split(',')) : [params.get(key) ?? ''];
+    return [...new Set(values.map((value) => value.trim()).filter(Boolean))];
 }
 
 /**
@@ -65,14 +66,30 @@ export function FilterPanel({
     const currentParams = draft ?? committed;
     const definitions: (FilterGroup | ContextFilter)[] = [...groups, ...contextFilters];
     const hasCounts = groups.some((group) => group.options?.some((option) => option.count !== undefined));
-    const chips = definitions.flatMap((group) => selections(currentParams, group.key).map((value) => {
-        const optionLabel = 'options' in group
-            ? group.options?.find((option) => option.value === value)?.label
-            : undefined;
-        const display = optionLabel ?? (('unit' in group && group.unit) ? value + group.unit : value.replace(/-/g, ' '));
-        return { key: group.key, value, label: group.label + ': ' + display };
-    }));
-    const activeCount = chips.length;
+    const desktopHeading = useRef<HTMLHeadingElement>(null);
+    function chipsFor(params: URLSearchParams) {
+        return definitions.flatMap((group) => selections(params, group.key, 'type' in group && group.type === 'checkbox').map((value) => {
+            const optionLabel = 'options' in group
+                ? group.options?.find((option) => option.value === value)?.label
+                : undefined;
+            const display = optionLabel ?? (('unit' in group && group.unit) ? value + group.unit : value.replace(/-/g, ' '));
+            return { key: group.key, value, label: group.label + ': ' + display };
+        }));
+    }
+    const appliedChips = chipsFor(committed);
+    const draftChips = draft ? chipsFor(draft) : appliedChips;
+    const activeCount = appliedChips.length;
+    const draftChanged = Boolean(draft && draft.toString() !== committed.toString());
+
+    // Crossing a responsive breakpoint must not leave a stale mobile modal
+    // over the desktop filter rail or accidentally commit staged changes.
+    useEffect(() => {
+        if (!mobileOpen || typeof window.matchMedia !== 'function') return;
+        const media = window.matchMedia('(min-width: 1024px)');
+        const closeOnDesktop = (event: MediaQueryListEvent) => { if (event.matches) setSheet(null); };
+        media.addEventListener?.('change', closeOnDesktop);
+        return () => media.removeEventListener?.('change', closeOnDesktop);
+    }, [mobileOpen]);
 
     function apply(params: URLSearchParams) {
         if (params.toString() === optimisticQuery) return;
@@ -112,25 +129,27 @@ export function FilterPanel({
         else params.delete(key);
     });
     const removeChip = (key: string, value: string) => pushParams((params) => {
-        const remaining = selections(params, key).filter((item) => item !== value);
+        const multiple = groups.some((group) => group.key === key && group.type === 'checkbox');
+        const remaining = selections(params, key, multiple).filter((item) => item !== value);
         if (remaining.length) params.set(key, remaining.join(','));
         else params.delete(key);
     });
     const clearAll = () => pushParams((params) => definitions.forEach((group) => params.delete(group.key)));
 
-    function activeChips() {
+    function activeChips(isDraft = false) {
+        const chips = isDraft ? draftChips : appliedChips;
         if (chips.length === 0) return null;
         return (
             <div className="mb-4 rounded-xl bg-navy-50/60 p-3">
-                <p className="mb-2 text-xs font-bold text-navy-800">{draft ? 'Selected filters' : 'Applied filters'}</p>
-                <ul className="flex flex-wrap gap-1.5" aria-label={draft ? "Selected filters" : "Applied filters"}>
+                <p className="mb-2 text-xs font-bold text-navy-800">{isDraft ? 'Selected filters' : 'Applied filters'}</p>
+                <ul className="flex flex-wrap gap-1.5" aria-label={isDraft ? "Selected filters" : "Applied filters"}>
                     {chips.map((chip) => (
                         <li key={chip.key + ':' + chip.value} className="max-w-full min-w-0">
                             <button
                                 type="button"
                                 onClick={() => removeChip(chip.key, chip.value)}
                                 aria-label={'Remove ' + chip.label}
-                                className="flex min-h-9 max-w-full items-center gap-1.5 rounded-xl border border-navy-200 bg-white px-2.5 text-left text-xs font-semibold text-navy-800 transition-colors hover:bg-navy-100"
+                                className="flex min-h-11 max-w-full items-center gap-1.5 rounded-xl border border-navy-200 bg-white px-2.5 text-left text-xs font-semibold text-navy-800 transition-colors hover:bg-navy-100"
                             >
                                 <span className="min-w-0 break-words">{chip.label}</span>
                                 <X className="h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -146,11 +165,11 @@ export function FilterPanel({
         return (
             <div className="space-y-1">
                 {groups.map((group) => {
-                    const selected = selections(currentParams, group.key);
+                    const selected = selections(currentParams, group.key, group.type === 'checkbox');
                     const optionValues = new Set(group.options?.map((option) => option.value));
                     // Deep-linked facet values may be outside the capped display list.
                     const options = [
-                        ...selected.filter((value) => !optionValues.has(value)).map((value) => ({ label: value.replace(/-/g, ' '), value, count: undefined })),
+                        ...selected.filter((value) => !optionValues.has(value)).map((value) => ({ label: value.replace(/-/g, ' ') + ' (not in shown options)', value, count: undefined })),
                         ...(group.options ?? []),
                     ];
                     return (
@@ -242,7 +261,7 @@ export function FilterPanel({
     }
 
     return (
-        <>
+        <div className={cn('min-w-0 lg:rounded-panel lg:border lg:border-line lg:bg-white lg:p-4 lg:shadow-card lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain max-lg:static',className)}>
             {pending ? <span role="status" className="sr-only">Updating filtered results</span> : null}
             <Dialog.Root
                 open={mobileOpen}
@@ -256,17 +275,31 @@ export function FilterPanel({
                                 {activeCount > 0 ? <span className="rounded-full bg-navy px-2 py-0.5 text-xs font-bold text-white">{activeCount}</span> : null}
                             </Button>
                         </Dialog.Trigger>
-                        {activeCount > 0 ? (
-                            <button type="button" onClick={clearAll} className="min-h-11 px-2 text-sm font-bold text-navy-700 hover:underline">Clear all</button>
-                        ) : null}
+                        {activeCount > 0 ? <button type="button" onClick={clearAll} className="min-h-11 px-2 text-sm font-bold text-navy-700 hover:underline">Clear all</button> : null}
                         {pending ? <span className="text-xs text-ink-soft" aria-hidden="true">Updating…</span> : null}
                     </div>
-                    {!mobileOpen && activeChips()}
                 </div>
+                <div className="mb-3 hidden flex-wrap items-center justify-between gap-2 border-b border-line pb-3 lg:flex">
+                    <h2 ref={desktopHeading} tabIndex={-1} className="flex items-center gap-2 text-base font-extrabold text-navy-900">
+                        <Filter className="h-4 w-4 text-navy-600" aria-hidden />{title}
+                        {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-hidden /> : null}
+                    </h2>
+                    {activeCount > 0 ? <button type="button" onClick={clearAll} className="min-h-11 text-xs font-bold text-navy-700 hover:underline">Clear ({activeCount})</button> : null}
+                    <p className="w-full text-xs text-ink-soft">Narrow your results with the options below.{hasCounts ? ' Counts refer to the published directory, not this filtered result.' : ''}</p>
+                </div>
+                {!mobileOpen && activeChips()}
+                <aside className="hidden lg:block" aria-label={title} aria-busy={pending || undefined}>
+                    {groups.length === 0 ? <p className="rounded-xl bg-muted p-3 text-sm text-ink-soft">No additional filters are available. Try another search.</p> : body('desktop')}
+                </aside>
 
                 <Dialog.Portal>
                     <Dialog.Overlay className="fixed inset-0 z-[100] bg-navy-900/60 backdrop-blur-sm" />
-                    <Dialog.Content className="fixed inset-x-0 bottom-0 z-[101] flex max-h-[90dvh] min-w-0 flex-col rounded-t-[24px] bg-white shadow-raised outline-none lg:inset-x-auto lg:left-1/2 lg:w-[min(480px,95vw)] lg:-translate-x-1/2">
+                    <Dialog.Content onCloseAutoFocus={(event) => {
+                        if (typeof window.matchMedia === 'function' && window.matchMedia('(min-width: 1024px)').matches) {
+                            event.preventDefault();
+                            desktopHeading.current?.focus();
+                        }
+                    }} className="fixed inset-x-0 bottom-0 z-[101] flex max-h-[90dvh] min-w-0 flex-col rounded-t-[24px] bg-white shadow-raised outline-none lg:inset-x-auto lg:left-1/2 lg:w-[min(480px,95vw)] lg:-translate-x-1/2">
                         <header className="flex items-center justify-between gap-3 border-b border-line p-4">
                             <div className="min-w-0">
                                 <Dialog.Title className="text-lg font-extrabold text-navy-900">{title}</Dialog.Title>
@@ -280,8 +313,9 @@ export function FilterPanel({
                         </header>
 
                         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
-                            {hasCounts && <p className="mb-3 text-xs text-ink-soft">Option counts refer to the published directory.</p>}
-                            {activeChips()}
+                            {hasCounts && <p className="mb-3 text-xs text-ink-soft">Option counts refer to the published directory, not this filtered result.</p>}
+                            {activeChips(true)}
+                            {draftChanged && <p role="status" className="mb-3 text-xs font-semibold text-navy-800">Your selection has not been applied yet.</p>}
                             {groups.length === 0 ? <p className="rounded-xl bg-muted p-3 text-sm text-ink-soft">No additional filters are available. Try another search or remove an existing selection.</p> : body('mobile')}
                         </div>
                         <div className="grid grid-cols-2 gap-2 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
@@ -291,25 +325,6 @@ export function FilterPanel({
                     </Dialog.Content>
                 </Dialog.Portal>
             </Dialog.Root>
-
-            <aside
-                className={cn('hidden min-w-0 rounded-panel border border-line bg-white p-4 shadow-card lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain', className)}
-                aria-label={title}
-                aria-busy={pending || undefined}
-            >
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
-                    <h2 className="flex items-center gap-2 text-base font-extrabold text-navy-900">
-                        <Filter className="h-4 w-4 text-navy-600" aria-hidden />{title}
-                        {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-hidden /> : null}
-                    </h2>
-                    {activeCount > 0 ? (
-                        <button type="button" onClick={clearAll} className="min-h-9 text-xs font-bold text-navy-700 hover:underline">Clear ({activeCount})</button>
-                    ) : null}
-                    <p className="w-full text-xs text-ink-soft">Narrow your results with the options below.{hasCounts ? ' Counts refer to the published directory.' : ''}</p>
-                </div>
-                {!mobileOpen && activeChips()}
-                {groups.length === 0 ? <p className="rounded-xl bg-muted p-3 text-sm text-ink-soft">No additional filters are available. Try another search.</p> : body('desktop')}
-            </aside>
-        </>
+        </div>
     );
 }

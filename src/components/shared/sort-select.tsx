@@ -11,10 +11,12 @@ export function SortSelect({
     options,
     basePath,
     defaultValue,
+    descriptionId,
 }: {
     options: SortOption[];
     basePath: string;
     defaultValue: string;
+    descriptionId?: string;
 }) {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -36,6 +38,8 @@ export function SortSelect({
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 aria-label="Sort results"
+                aria-describedby={descriptionId}
+                aria-busy={pending || undefined}
                 className="min-h-11 min-w-0 max-w-full rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink focus:border-navy-300"
             >
                 {options.map((option) => (

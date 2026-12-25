@@ -246,7 +246,7 @@ export async function ResourceListing({
                     </ul>
                 )}
 
-                <Pagination
+                {!(outOfRange && result.items.length === 0) && <Pagination
                     className="mt-6"
                     basePath={basePath}
                     params={searchParams as Record<string, string | undefined>}
@@ -254,7 +254,7 @@ export async function ResourceListing({
                     totalPages={result.totalPages}
                     total={result.total}
                     pageSize={result.pageSize}
-                />
+                />}
             </div>
         </>
     );

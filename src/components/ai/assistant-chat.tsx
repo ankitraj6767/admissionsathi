@@ -11,6 +11,8 @@ import {
     type ChatMessage,
 } from '@/hooks/use-ai-chat';
 import { cn } from '@/lib/utils';
+import { assistantInlineHref, redactAssistantSecrets, safeAssistantCitations, type AssistantCitation, type AssistantAnswerMode } from '@/lib/assistant-citation-safety';
+import { takeAssistantQuestion } from '@/lib/assistant-handoff';
 
 /** Markdown subset the assistant actually emits: `[label](url)` and `**bold**`. */
 const INLINE_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
@@ -20,7 +22,7 @@ const INLINE_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
  * Only in-platform links (paths starting with `/`) become anchors — an answer can
  * never turn into an outbound link we did not author.
  */
-function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
+function renderInline(text: string, keyPrefix: string, sources: readonly AssistantCitation[], links: boolean): React.ReactNode[] {
     const nodes: React.ReactNode[] = [];
     let cursor = 0;
     let index = 0;
@@ -31,11 +33,12 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
 
         const [, label, href, bold] = match;
         if (label && href) {
+            const safeHref = links ? assistantInlineHref(href, sources) : null;
             nodes.push(
-                href.startsWith('/') ? (
+                safeHref ? (
                     <Link
                         key={`${keyPrefix}-l${index}`}
-                        href={href}
+                        href={safeHref}
                         className="font-semibold text-navy-600 underline underline-offset-2 hover:text-orange"
                     >
                         {label}
@@ -51,7 +54,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
             // inner text is rendered through the same pass.
             nodes.push(
                 <strong key={`${keyPrefix}-b${index}`} className="font-bold text-ink">
-                    {renderInline(bold, `${keyPrefix}-b${index}`)}
+                    {renderInline(bold, `${keyPrefix}-b${index}`, sources, links)}
                 </strong>,
             );
         }
@@ -64,9 +67,9 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     return nodes;
 }
 
-function AnswerBody({ id, content }: { id: string; content: string }) {
+export function AnswerBody({ id, content, sources = [], links = false }: { id: string; content: string; sources?: AssistantCitation[]; links?: boolean }) {
     const blocks: React.ReactNode[] = [];
-    const lines = content.split('\n');
+    const lines = redactAssistantSecrets(content).split('\n');
     let bullets: string[] = [];
 
     const flushBullets = (key: string) => {
@@ -74,7 +77,7 @@ function AnswerBody({ id, content }: { id: string; content: string }) {
         blocks.push(
             <ul key={key} className="ml-4 list-disc space-y-1">
                 {bullets.map((bullet, i) => (
-                    <li key={`${key}-${i}`}>{renderInline(bullet, `${key}-${i}`)}</li>
+                    <li key={`${key}-${i}`}>{renderInline(bullet, `${key}-${i}`, sources, links)}</li>
                 ))}
             </ul>,
         );
@@ -89,7 +92,7 @@ function AnswerBody({ id, content }: { id: string; content: string }) {
         }
         flushBullets(`${id}-ul-${lineIndex}`);
         if (line.length > 0) {
-            blocks.push(<p key={`${id}-p-${lineIndex}`}>{renderInline(line, `${id}-p-${lineIndex}`)}</p>);
+            blocks.push(<p key={`${id}-p-${lineIndex}`}>{renderInline(line, `${id}-p-${lineIndex}`, sources, links)}</p>);
         }
     });
     flushBullets(`${id}-ul-end`);
@@ -97,15 +100,15 @@ function AnswerBody({ id, content }: { id: string; content: string }) {
     return <div className="space-y-2 text-[13px] leading-relaxed text-ink">{blocks}</div>;
 }
 
-function SourceList({ message }: { message: ChatMessage }) {
-    const internal = message.sources.filter((source) => source.url.startsWith('/'));
+export function SourceList({ message }: { message: ChatMessage }) {
+    const internal = safeAssistantCitations(message.sources);
     if (internal.length === 0) return null;
 
     return (
         <div className="mt-3 border-t border-line pt-2.5">
             <p className="mb-1.5 flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
                 <Link2 className="h-3 w-3" aria-hidden />
-                Sources on Admission Sathi
+                Matched Admission Sathi pages
             </p>
             <ul className="flex flex-wrap gap-1.5">
                 {internal.map((source) => (
@@ -114,7 +117,7 @@ function SourceList({ message }: { message: ChatMessage }) {
                             href={source.url}
                             className="inline-flex min-h-[32px] max-w-full items-center gap-1 rounded-pill border border-line bg-muted px-2.5 py-1 text-[11.5px] font-semibold text-navy-700 hover:border-navy-200 hover:bg-navy-50"
                         >
-                            <span className="truncate">{source.label}</span>
+                            <span className="break-words">{source.label}</span>
                         </Link>
                     </li>
                 ))}
@@ -123,13 +126,28 @@ function SourceList({ message }: { message: ChatMessage }) {
     );
 }
 
+const MODE_LABELS: Record<AssistantAnswerMode, { title: string; detail: string }> = {
+    'reviewed-guide': { title: 'Reviewed source guide', detail: 'Direct navigation to source-linked guides; check the issuer and cycle before applying.' },
+    'conversation': { title: 'General conversation', detail: 'No admissions evidence was needed for this reply.' },
+    'unavailable': { title: 'Request not answered', detail: 'No admissions claim is made by this reply.' },
+    'source-model': { title: 'Model-assisted · catalogue matches', detail: 'Matched pages support context, not every generated statement. Verify changing details with the issuer.' },
+    'source-fallback': { title: 'Source-based fallback · no live model answer', detail: 'Recorded catalogue matches are shown. Check the linked pages and current official notices.' },
+    'general-model': { title: 'General model guidance · no matched source', detail: 'Not verified against Admission Sathi or official notices. Do not rely on it for current fees, deadlines, ranks or eligibility.' },
+    'general-fallback': { title: 'General guidance · no matched source', detail: 'No live model answer with matched evidence. Check the current official notice before making admission decisions.' },
+};
+export function AnswerProvenance({ mode }: { mode?: AssistantAnswerMode }) {
+    if (!mode) return null;
+    const info = MODE_LABELS[mode];
+    return <div className="mb-2 rounded-lg border border-line bg-white p-2 text-[11px] leading-relaxed text-ink-soft">
+        <p className="font-bold text-navy-700">{info.title}</p><p>{info.detail}</p>
+    </div>;
+}
+
 export interface AssistantChatProps {
     greeting: string;
     placeholder: string;
     disclaimer: string;
     starters: string[];
-    /** Pre-filled question handed over from a compact composer (`?q=`). */
-    initialQuestion?: string;
     enabled: boolean;
 }
 
@@ -144,7 +162,6 @@ export function AssistantChat({
     placeholder,
     disclaimer,
     starters,
-    initialQuestion,
     enabled,
 }: AssistantChatProps) {
     const [value, setValue] = React.useState('');
@@ -153,14 +170,14 @@ export function AssistantChat({
     const threadRef = React.useRef<HTMLDivElement | null>(null);
     const autoAsked = React.useRef(false);
 
-    // Hand-off from the homepage composer: ask straight away, once.
+    // Only a locally submitted homepage question may be asked automatically.
     React.useEffect(() => {
         if (autoAsked.current || !enabled) return;
-        const question = initialQuestion?.trim();
+        const question = takeAssistantQuestion()?.trim();
         if (!question || question.length < MIN_QUESTION_LENGTH) return;
         autoAsked.current = true;
         void ask(question);
-    }, [ask, enabled, initialQuestion]);
+    }, [ask, enabled]);
 
     React.useEffect(() => {
         const node = threadRef.current;
@@ -189,9 +206,9 @@ export function AssistantChat({
 
             <div
                 ref={threadRef}
-                aria-live="polite"
-                aria-atomic="false"
-                aria-busy={isBusy}
+                role="region"
+                aria-label="Assistant conversation messages"
+                tabIndex={0}
                 className="max-h-[58vh] min-h-[240px] space-y-3 overflow-y-auto p-3.5 md:max-h-[62vh] md:p-4"
             >
                 {messages.length === 0 ? (
@@ -218,7 +235,7 @@ export function AssistantChat({
                     message.role === 'user' ? (
                         <div key={message.id} className="flex justify-end gap-2">
                             <p className="max-w-[85%] rounded-[14px] rounded-br-[6px] bg-navy-800 px-3.5 py-2.5 text-[13px] leading-relaxed text-white">
-                                {message.content}
+                                <span className="sr-only">You: </span>{message.content}
                             </p>
                             <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-50 text-navy-700">
                                 <User className="h-3.5 w-3.5" aria-hidden />
@@ -241,7 +258,9 @@ export function AssistantChat({
                                     </p>
                                 ) : (
                                     <>
-                                        <AnswerBody id={message.id} content={message.content} />
+                                        <span className="sr-only">Assistant: </span>
+                                        {!message.streaming ? <AnswerProvenance mode={message.mode} /> : null}
+                                        <AnswerBody id={message.id} content={message.content} sources={message.sources} links={!message.streaming} />
                                         {message.streaming ? (
                                             <span className="sr-only">Answer still being written</span>
                                         ) : (
@@ -326,7 +345,7 @@ export function AssistantChat({
                         value={value}
                         onChange={(event) => setValue(event.target.value.slice(0, MAX_QUESTION_LENGTH))}
                         onKeyDown={(event) => {
-                            if (event.key === 'Enter' && !event.shiftKey) {
+                            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                                 event.preventDefault();
                                 submit(value);
                             }
@@ -340,6 +359,7 @@ export function AssistantChat({
                     />
                     <Button
                         type="submit"
+                        aria-label="Ask Admission Sathi AI"
                         size="md"
                         loading={isBusy}
                         loadingText="Thinking…"
@@ -359,7 +379,7 @@ export function AssistantChat({
                             onChange={(event) => setConsent(event.target.checked)}
                             className="h-3.5 w-3.5 accent-orange"
                         />
-                        Save this chat so a counsellor can follow up
+                        Save new completed chat messages for counsellor review
                     </label>
                     <span className="flex items-center gap-2">
                         <span className="text-[11px] text-ink-soft">
@@ -380,10 +400,10 @@ export function AssistantChat({
                 </div>
 
                 <p id="assistant-disclaimer" className="mt-2.5 text-[11px] leading-relaxed text-ink-soft">
-                    {disclaimer}
+                    {disclaimer} Do not enter passwords, access codes or personal ID numbers. An enabled external model may process the question even if chat saving is off.
                 </p>
                 <p className="sr-only" role="status">
-                    {status === 'streaming' ? 'Answer streaming' : status === 'thinking' ? 'Preparing answer' : ''}
+                    {status === 'streaming' ? 'Answer streaming' : status === 'thinking' ? 'Preparing answer' : status === 'idle' && messages.some(message => message.role === 'assistant') ? 'Answer ready. Review the conversation and its source label.' : ''}
                 </p>
             </form>
         </section>

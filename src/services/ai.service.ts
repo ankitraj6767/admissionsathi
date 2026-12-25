@@ -34,6 +34,7 @@ import { env } from '@/lib/env';
 import { officialAssistantGuide } from '@/lib/assistant-official-guides';
 import { logger } from '@/lib/logger';
 import type { AiConversationAccess } from '@/lib/ai-session-access';
+import { assistantAnswerMode, isPublicAssistantPath, safeAssistantCitations, type AssistantAnswerMode } from '@/lib/assistant-citation-safety';
 import { formatCompactINR, stripHtml, truncate } from '@/lib/utils';
 import { globalSearch, type SearchHit } from '@/services/search.service';
 import { getSettings, readBool, readString } from '@/services/settings.service';
@@ -938,7 +939,7 @@ export async function retrieveContext(question: string, conversationContext?: st
         .flatMap((search) => search?.groups ?? [])
         .flatMap((group) => group.hits.slice(0, 3))
         // Articles are retrieved separately with their real excerpt/content.
-        .filter((hit) => hit.type !== 'article')
+        .filter((hit) => hit.type !== 'article' && !hit.promoted && isPublicAssistantPath(hit.url))
         .filter((hit, index, allHits) => allHits.findIndex((candidate) => candidate.url === hit.url) === index)
         .slice(0, 8);
 
@@ -988,7 +989,7 @@ export async function retrieveContext(question: string, conversationContext?: st
     const seen = new Set<string>();
     const ranked = all
         .filter((passage) => {
-            if (seen.has(passage.url)) return false;
+            if (!isPublicAssistantPath(passage.url) || seen.has(passage.url)) return false;
             seen.add(passage.url);
             return true;
         })
@@ -1257,8 +1258,8 @@ const mockAdapter: ProviderAdapter = {
         });
 
         return [
-            fallbackNotice ? 'I’m using verified Admission Sathi information while the live assistant reconnects.' : undefined,
-            `Admission Sathi source matches for “${truncate(question, 90)}”:`,
+            fallbackNotice ? 'I’m using recorded Admission Sathi catalogue information while the live assistant reconnects.' : undefined,
+            'Matching Admission Sathi pages:',
             '',
             ...lines,
             '',
@@ -1412,7 +1413,8 @@ function nvidiaResponseText(payload: unknown): string {
 
 async function nvidiaComplete(request: ProviderRequest): Promise<string> {
     const response = await nvidiaRequest(request, false);
-    const payload = (await response.json()) as unknown;
+    const payload = (await response.json()) as { choices?: Array<{ finish_reason?: unknown }> };
+    if (payload.choices?.[0]?.finish_reason !== 'stop') throw new NvidiaApiError(502, 'NVIDIA returned an incomplete response.');
     const text = polishGeneratedAnswer(nvidiaResponseText(payload));
     if (!text) throw new NvidiaApiError(502, 'NVIDIA returned a response without message content.');
     return text;
@@ -1424,7 +1426,8 @@ function parseNvidiaEvent(event: string): { text?: string; done?: boolean; error
         .filter((line) => line.startsWith('data:'))
         .map((line) => line.slice(5).trim())
         .join('');
-    if (!data || data === '[DONE]') return { done: true };
+    if (!data) return {}; // SSE heartbeat/comment, not terminal evidence.
+    if (data === '[DONE]') return { done: true };
     let payload: unknown;
     try {
         payload = JSON.parse(data);
@@ -1434,7 +1437,11 @@ function parseNvidiaEvent(event: string): { text?: string; done?: boolean; error
     if (payload && typeof payload === 'object' && 'error' in payload) {
         return { error: truncate(JSON.stringify((payload as { error: unknown }).error), 600) };
     }
-    const choice = (payload as { choices?: Array<{ delta?: { content?: unknown } }> }).choices?.[0];
+    if (!payload || typeof payload !== 'object') return { error: 'Invalid model event.' };
+    const choice = (payload as { choices?: Array<{ delta?: { content?: unknown }; finish_reason?: unknown }> }).choices?.[0];
+    if (typeof choice?.finish_reason === 'string' && choice.finish_reason !== 'stop') {
+        return { error: 'The model did not finish the answer normally.' };
+    }
     return { text: nvidiaContent(choice?.delta?.content) };
 }
 
@@ -1446,11 +1453,13 @@ async function* nvidiaStream(request: ProviderRequest): AsyncIterable<string> {
     const decoder = new TextDecoder();
     let buffer = '';
     let emitted = false;
+    let terminal = false;
 
     const consume = async function* (event: string): AsyncIterable<string> {
         const parsed = parseNvidiaEvent(event);
         if (parsed.error) throw new NvidiaApiError(502, parsed.error);
-        if (parsed.text) {
+        if (parsed.done) terminal = true;
+        if (parsed.text && !terminal) {
             emitted = true;
             yield parsed.text;
         }
@@ -1461,11 +1470,15 @@ async function* nvidiaStream(request: ProviderRequest): AsyncIterable<string> {
         buffer += decoder.decode(value ?? new Uint8Array(), { stream: !done });
         const events = buffer.split(/\r?\n\r?\n/);
         buffer = events.pop() ?? '';
-        for (const event of events) yield* consume(event);
-        if (done) break;
+        for (const event of events) {
+            yield* consume(event);
+            if (terminal) break;
+        }
+        if (terminal || done) break;
     }
-    if (buffer.trim()) yield* consume(buffer);
-    if (!emitted) throw new NvidiaApiError(502, 'NVIDIA returned no text content.');
+    if (!terminal && buffer.trim()) yield* consume(buffer);
+    if (!terminal || !emitted) throw new NvidiaApiError(502, 'NVIDIA returned an incomplete response.');
+    await reader.cancel().catch(() => undefined);
 }
 
 const nvidiaAdapter: ProviderAdapter = {
@@ -1499,7 +1512,7 @@ function providerFailureNotice(error: unknown): string {
     // failures in the chat makes the experience feel broken and leaks
     // implementation details to visitors.
     void error;
-    return 'I’m using verified Admission Sathi information while the live assistant reconnects.';
+    return 'I’m using recorded Admission Sathi catalogue information while the live assistant reconnects.';
 }
 
 const openaiAdapter: ProviderAdapter = {
@@ -1520,8 +1533,10 @@ const openaiAdapter: ProviderAdapter = {
         });
 
         if (!res.ok) throw new Error(`OpenAI responded ${res.status}`);
-        const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
-        return polishGeneratedAnswer(data.choices?.[0]?.message?.content ?? '') || NO_CONTEXT_REPLY;
+        const data = (await res.json()) as { choices?: { message?: { content?: string }; finish_reason?: string }[] };
+        const answer = polishGeneratedAnswer(data.choices?.[0]?.message?.content ?? '');
+        if (!answer || data.choices?.[0]?.finish_reason !== 'stop') throw new Error('OpenAI returned an incomplete response.');
+        return answer;
     },
 };
 
@@ -1551,8 +1566,10 @@ const anthropicAdapter: ProviderAdapter = {
         });
 
         if (!res.ok) throw new Error(`Anthropic responded ${res.status}`);
-        const data = (await res.json()) as { content?: { text?: string }[] };
-        return polishGeneratedAnswer(data.content?.map((part) => part.text ?? '').join('') ?? '') || NO_CONTEXT_REPLY;
+        const data = (await res.json()) as { content?: { text?: string }[]; stop_reason?: string };
+        const answer = polishGeneratedAnswer(data.content?.map((part) => part.text ?? '').join('') ?? '');
+        if (!answer || (data.stop_reason !== 'end_turn' && data.stop_reason !== 'stop_sequence')) throw new Error('Anthropic returned an incomplete response.');
+        return answer;
     },
 };
 
@@ -1587,10 +1604,7 @@ interface PreparedAssistant {
 }
 
 function sourcesFrom(passages: RetrievedPassage[]): AiSource[] {
-    return passages.slice(0, 6).map((passage) => ({
-        label: truncate(passage.label, 90),
-        url: passage.url,
-    }));
+    return safeAssistantCitations(passages.map((passage) => ({ label: passage.label, url: passage.url })));
 }
 
 async function prepareAssistant(input: AskInput): Promise<PreparedAssistant> {
@@ -1709,8 +1723,8 @@ async function prepareAssistant(input: AskInput): Promise<PreparedAssistant> {
     const adapter = adapterFor(config.provider);
     const fallbackNotice = adapter.id === 'mock'
         ? config.provider === 'mock'
-            ? 'The live model is not connected in this environment, so I’m showing verified Admission Sathi source matches.'
-            : `The ${config.provider} model is not configured, so I’m showing verified Admission Sathi source matches.`
+            ? 'The live model is not connected in this environment, so I’m showing recorded Admission Sathi source matches.'
+            : `The ${config.provider} model is not configured, so I’m showing recorded Admission Sathi source matches.`
         : undefined;
 
     return {
@@ -1729,18 +1743,18 @@ async function prepareAssistant(input: AskInput): Promise<PreparedAssistant> {
     };
 }
 
-async function completePrepared(prepared: PreparedAssistant): Promise<string> {
-    if (prepared.immediate) return prepared.immediate.answer;
+async function completePrepared(prepared: PreparedAssistant): Promise<{ answer: string; provider: string; model: string }> {
+    if (prepared.immediate) return prepared.immediate;
     const request = prepared.providerRequest!;
 
     try {
-        return await prepared.adapter.complete(request);
+        return { answer: await prepared.adapter.complete(request), provider: prepared.adapter.id, model: prepared.adapter.model };
     } catch (error) {
         logger.error('ai.provider_failed', {
             provider: prepared.adapter.id,
             ...providerErrorDetails(error),
         });
-        return mockAdapter.complete({ ...request, fallbackNotice: providerFailureNotice(error) });
+        return { answer: await mockAdapter.complete({ ...request, fallbackNotice: providerFailureNotice(error) }), provider: mockAdapter.id, model: mockAdapter.model };
     }
 }
 
@@ -1748,15 +1762,13 @@ export async function askAssistant(input: AskInput): Promise<AiAnswer & { sessio
     const prepared = await prepareAssistant(input);
     if (prepared.immediate) return prepared.immediate;
 
-    const answer = await completePrepared(prepared);
+    const completed = await completePrepared(prepared);
 
     return {
         sessionId: prepared.sessionId,
-        answer,
+        ...completed,
         sources: prepared.sources,
         grounded: prepared.grounded,
-        provider: prepared.adapter.id,
-        model: prepared.adapter.model,
     };
 }
 
@@ -1767,6 +1779,8 @@ export interface AiAnswerStream {
     provider: string;
     model: string;
     textStream: AsyncIterable<string>;
+    /** Actual completion provenance; may change if a provider fails before the first token. */
+    completion: { provider: string; model: string; mode: AssistantAnswerMode };
 }
 
 async function* chunkCompletedAnswer(answer: string): AsyncIterable<string> {
@@ -1788,10 +1802,14 @@ export async function streamAssistant(input: AskInput): Promise<AiAnswerStream> 
             provider: prepared.immediate.provider,
             model: prepared.immediate.model,
             textStream: chunkCompletedAnswer(prepared.immediate.answer),
+            completion: { provider: prepared.immediate.provider, model: prepared.immediate.model,
+                mode: assistantAnswerMode(prepared.immediate.provider, prepared.grounded) },
         };
     }
 
     const request = prepared.providerRequest!;
+    const completion = { provider: prepared.adapter.id, model: prepared.adapter.model,
+        mode: assistantAnswerMode(prepared.adapter.id, prepared.grounded) };
     let textStream: AsyncIterable<string>;
 
     if (prepared.adapter.stream) {
@@ -1811,9 +1829,14 @@ export async function streamAssistant(input: AskInput): Promise<AiAnswerStream> 
                     provider: prepared.adapter.id,
                     ...providerErrorDetails(error),
                 });
+                // An interrupted live answer is not a completed response and
+                // must not be represented or persisted as one.
+                if (emitted) throw new Error('Assistant response interrupted.');
             }
 
             if (!emitted) {
+                Object.assign(completion, { provider: mockAdapter.id, model: mockAdapter.model,
+                    mode: assistantAnswerMode(mockAdapter.id, prepared.grounded) });
                 yield await mockAdapter.complete({
                     ...request,
                     fallbackNotice: providerFailureNotice(providerError),
@@ -1822,7 +1845,10 @@ export async function streamAssistant(input: AskInput): Promise<AiAnswerStream> 
         })();
     } else {
         textStream = (async function* completedProviderStream() {
-            yield* chunkCompletedAnswer(await completePrepared(prepared));
+            const completed = await completePrepared(prepared);
+            Object.assign(completion, { provider: completed.provider, model: completed.model,
+                mode: assistantAnswerMode(completed.provider, prepared.grounded) });
+            yield* chunkCompletedAnswer(completed.answer);
         })();
     }
 
@@ -1833,6 +1859,7 @@ export async function streamAssistant(input: AskInput): Promise<AiAnswerStream> 
         provider: prepared.adapter.id,
         model: prepared.adapter.model,
         textStream,
+        completion,
     };
 }
 

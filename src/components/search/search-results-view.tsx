@@ -132,6 +132,9 @@ const SOURCE_GUIDES = {
     bihar: { label: 'Bihar UGEAC historical ranks', href: '/bihar-ugeac-cutoffs' },
     mp: { label: 'Madhya Pradesh DTE historical ranks', href: '/mp-dte-cutoffs' },
     ap: { label: 'Andhra Pradesh EAPCET historical ranks', href: '/ap-eapcet-cutoffs' },
+    chhattisgarh: { label: 'Chhattisgarh DTE historical ranks', href: '/chhattisgarh-dte-cutoffs' },
+    punjab: { label: 'Punjab PTU historical ranks', href: '/punjab-ptu-cutoffs' },
+    haryana: { label: 'Haryana HSTES historical ranks', href: '/haryana-hstes-cutoffs' },
     historical: { label: 'All historical rank source guides', href: '/historical-admission-ranks' },
 } as const;
 type GuideKey = keyof typeof SOURCE_GUIDES;
@@ -161,6 +164,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'bihar ugeac' || exactGuideTopic === 'ugeac') keys = ['bihar', 'exams', 'historical'];
         if (exactGuideTopic === 'mp dte' || exactGuideTopic === 'madhya pradesh dte') keys = ['mp', 'exams', 'historical'];
         if (exactGuideTopic === 'ap eapcet' || exactGuideTopic === 'andhra pradesh eapcet') keys = ['ap', 'exams', 'historical'];
+        if (exactGuideTopic === 'chhattisgarh dte' || exactGuideTopic === 'cg dte') keys = ['chhattisgarh', 'exams', 'historical'];
+        if (exactGuideTopic === 'punjab ptu' || exactGuideTopic === 'ikgptu') keys = ['punjab', 'exams', 'historical'];
+        if (exactGuideTopic === 'haryana hstes' || exactGuideTopic === 'hstes') keys = ['haryana', 'exams', 'historical'];
     }
     if ((!scope || scope === 'course') && topic === 'MBA') keys = ['mba', 'notices', 'recognition'];
     return <div className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-left">

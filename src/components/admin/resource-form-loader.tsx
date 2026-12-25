@@ -1,4 +1,5 @@
 import { ResourceForm } from './resource-form';
+import { adminFormViewSnapshot } from '@/lib/admin/view-data';
 import { getReferenceOptions } from '@/services/admin/crud.service';
 import type { AdminResource } from '@/config/admin-resources';
 
@@ -42,7 +43,7 @@ export async function ResourceFormLoader({
       }}
       mode={mode}
       docId={docId}
-      initialValues={initialValues}
+      initialValues={adminFormViewSnapshot(resource, initialValues)}
       referenceOptions={Object.fromEntries(entries)}
       publicUrl={publicUrl}
       canDelete={canDelete}

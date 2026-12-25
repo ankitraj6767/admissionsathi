@@ -13,6 +13,7 @@ export interface CollegeCardData {
     approvals: string[];
     accreditation: string[];
     feeMin?: number;
+    feeCurrency?: string;
     rating: number;
     ratingCount: number;
     nirfRank?: number;
@@ -39,6 +40,7 @@ export function toCollegeCard(college: CollegeDoc): CollegeCardData {
         approvals: college.approvals ?? [],
         accreditation: college.accreditation ?? [],
         feeMin: college.feeRange?.min,
+        feeCurrency: college.feeRange?.currency,
         rating: college.rating?.overall ?? 0,
         ratingCount: college.rating?.count ?? 0,
         nirfRank: college.ranking?.nirfOverall,
