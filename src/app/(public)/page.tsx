@@ -208,6 +208,7 @@ export default async function HomePage() {
                                 ctaLabel={compare.ctaLabel}
                                 ctaUrl={compare.ctaUrl}
                                 maxColleges={compare.config.maxColleges}
+                                suggestionLimit={compare.config.suggestionLimit}
                                 defaultSlugs={compare.config.defaultCollegeSlugs}
                                 defaultColleges={miniColleges}
                             />

@@ -1,12 +1,13 @@
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { resolve, join, relative } from 'node:path';
+import { readFileSync, mkdirSync, writeFileSync, realpathSync } from 'node:fs';
+import { resolve, join, relative, isAbsolute, sep } from 'node:path';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { MongoClient, ObjectId, BSON } from 'mongodb';
 import { z } from 'zod';
 
 const url = z.string().url().refine(value => {
   const parsed = new URL(value);
-  return parsed.protocol === 'https:' && !parsed.username && !parsed.password;
+  return parsed.protocol === 'https:' && !parsed.username && !parsed.password && !parsed.port;
 });
 const rowsSchema = z.object({
   schemaVersion: z.literal(1),
@@ -34,6 +35,8 @@ const rowsSchema = z.object({
       ctx.addIssue({ code:'custom', path:['institutions',i,'rankingSource'], message:'Ranking source must match official category and year.' });
     if (seen.has(row.sourceId)) ctx.addIssue({ code:'custom', path:['institutions',i,'sourceId'], message:'Duplicate NIRF ID.' });
     seen.add(row.sourceId);
+    const expectedSlug = ({Engineering:'engineering',Medical:'medical',Management:'management',Law:'law',Pharmacy:'pharmacy',Dental:'dental','Architecture and Planning':'architecture','Agriculture and Allied Sectors':'agriculture'})[row.category] ?? null;
+    if (row.categorySlug !== null && row.categorySlug !== expectedSlug) ctx.addIssue({ code:'custom', path:['institutions',i,'categorySlug'], message:'Category mapping must match the official ranking category.' });
   }
 });
 const demoNotice = 'Demonstration data \u2014 figures shown are illustrative samples for development and must be replaced with verified information before production use.';
@@ -47,57 +50,40 @@ const stateMeta = {
 };
 const affected = ['colleges','rankings','states','cities','coursecategories'];
 const categoryMeta={dental:'Dental',architecture:'Architecture and Planning',agriculture:'Agriculture and Allied Sectors'};
-const apply = process.argv.includes('--apply');
-const file = process.argv.find(arg=>arg.startsWith('--file='))?.slice(7) ?? 'data/verified/nirf-2025-cohort.json';
-const backupArg = process.argv.find(arg=>arg.startsWith('--backup-dir='))?.slice(13);
-const dbName = process.argv.find(arg=>arg.startsWith('--database='))?.slice(11);
-const data = rowsSchema.parse(JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,'')));
-if (process.argv.includes('--validate-only')) {
-  if (apply) throw new Error('--validate-only cannot be combined with --apply.');
-  for (const row of data.institutions) {
-    const sourceNote='Identity and ownership reviewed; NIRF '+row.rankingYear+' '+row.category+' #'+row.rank+' ('+row.sourceId+'): '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Other profile metrics not verified.';
-    if(sourceNote.length>400) throw new Error('Source note too long for '+row.name);
-  }
-  console.log(JSON.stringify({mode:'validate-only',rows:data.institutions.length,schemaValid:true,databaseConnected:false},null,2));
-  process.exit(0);
+
+const hash = body => createHash('sha256').update(body).digest('hex');
+const encode = value => BSON.EJSON.stringify(value, { relaxed: false });
+const deterministicId = key => new ObjectId(hash('verified-college-v2:'+key).slice(0,24));
+
+export function validateCollegeCohort(input) {
+    const data=rowsSchema.parse(input);
+    const todayInIndia=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    if(data.retrievedOn>todayInIndia) throw new Error('Future evidence retrieval date');
+    const identities=new Set();
+    for(const row of data.institutions) {
+        const sourceNote='Identity and ownership reviewed; NIRF '+row.rankingYear+' '+row.category+' #'+row.rank+' ('+row.sourceId+'): '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Other profile metrics not verified.';
+        if(sourceNote.length>400) throw new Error('Source note too long for '+row.name);
+        const identity=slugify(row.name+' '+row.city);
+        if(identities.has(identity)) throw new Error('Duplicate institution and city identity: '+row.name);
+        identities.add(identity);
+    }
+    return data;
 }
-if (!dbName || !process.env.MONGODB_URI) throw new Error('Explicit --database and temporary MONGODB_URI required.');
-if (apply && !backupArg) throw new Error('--apply requires --backup-dir outside repository.');
-const client = new MongoClient(process.env.MONGODB_URI,{serverSelectionTimeoutMS:20000});
-function backup(dbDocs) {
-  const folder = resolve(backupArg);
-  const relativePath = relative(process.cwd(), folder);
-  if (!relativePath.startsWith('..') && !relativePath.startsWith('/') && !relativePath.includes(':'))
-    throw new Error('Backup directory must be outside repo.');
-  mkdirSync(folder,{recursive:true});
-  const manifest = [];
-  for (const [collection,docs] of Object.entries(dbDocs)) {
-    const target = join(folder,collection+'.ejson');
-    const body = BSON.EJSON.stringify(docs,{relaxed:false});
-    writeFileSync(target,body,{flag:'wx',mode:0o600});
-    const actual = readFileSync(target,'utf8');
-    if (BSON.EJSON.parse(actual).length !== docs.length || actual !== body) throw new Error('Backup verification failed '+collection);
-    manifest.push({collection,count:docs.length,sha256:createHash('sha256').update(actual).digest('hex')});
-  }
-  writeFileSync(join(folder,'manifest.json'),JSON.stringify({database:dbName,createdAt:new Date().toISOString(),collections:manifest},null,2),{flag:'wx',mode:0o600});
-  return manifest;
-}
-try {
-  await client.connect();
-  const db=client.db(dbName);
-  const docs=Object.fromEntries(await Promise.all(affected.map(async name=>[name,await db.collection(name).find({}).toArray()])));
+
+export function planCollegeCohort(input, docs) {
+  const data=validateCollegeCohort(input);
   const categories=docs.coursecategories.filter(row=>row.status==='active');
   const planned={states:[],cities:[],coursecategories:[],colleges:[],rankings:[]};
   const skipped=[];
-  const now=new Date();
+  const now=new Date(0);
   for(const row of data.institutions) {
     const slug=slugify(row.name+' '+row.city);
-    const same=docs.colleges.filter(c=>c.slug===slug || (String(c.name).toLowerCase()===row.name.toLowerCase() && c.cityName===row.city));
+    const same=docs.colleges.filter(c=>c.slug===slug || (String(c.name).toLowerCase()===row.name.toLowerCase() && c.cityName===row.city) || (typeof c.dataSourceNote==='string' && c.dataSourceNote.includes('('+row.sourceId+')')));
     if(same.length) { skipped.push({name:row.name,reason:'Existing identity preserved; no overwrite'});continue; }
     let state=[...docs.states,...planned.states].find(s=>s.name===row.state && s.status==='active');
     if(!state) {
       if(!stateMeta[row.state]) {skipped.push({name:row.name,reason:'No verified state mapping'});continue;}
-      state={_id:new ObjectId(),name:row.state,slug:slugify(row.state),...stateMeta[row.state],collegeCount:0,displayOrder:0,isFeatured:false,status:'active',createdAt:now,updatedAt:now};
+      state={_id:deterministicId('state:'+row.state),name:row.state,slug:slugify(row.state),...stateMeta[row.state],collegeCount:0,displayOrder:0,isFeatured:false,status:'active',createdAt:now,updatedAt:now};
       if(docs.states.some(s=>s.slug===state.slug || s.name===state.name)) throw new Error('State slug/name conflict: '+state.name);
       planned.states.push(state);
     }
@@ -106,39 +92,129 @@ try {
       let citySlug=slugify(row.city);
       if([...docs.cities,...planned.cities].some(c=>c.slug===citySlug)) citySlug=slugify(row.city+' '+row.state+' territory');
       if([...docs.cities,...planned.cities].some(c=>c.slug===citySlug)) throw new Error('City slug conflict: '+citySlug);
-      city={_id:new ObjectId(),name:row.city,slug:citySlug,state:state._id,stateName:state.name,...(row.city==='Delhi'?{isMetro:true}:{}),collegeCount:0,isFeatured:false,displayOrder:0,status:'active',createdAt:now,updatedAt:now};
+      city={_id:deterministicId('city:'+row.city+':'+row.state),name:row.city,slug:citySlug,state:state._id,stateName:state.name,...(row.city==='Delhi'?{isMetro:true}:{}),collegeCount:0,isFeatured:false,displayOrder:0,status:'active',createdAt:now,updatedAt:now};
       planned.cities.push(city);
     }
     let category=[...categories,...planned.coursecategories].find(c=>c.slug===row.categorySlug);
     if(!category && row.categorySlug && categoryMeta[row.categorySlug]) {
       if(docs.coursecategories.some(c=>c.slug===row.categorySlug || c.name===categoryMeta[row.categorySlug])) throw new Error('Category conflict: '+row.categorySlug);
-      category={_id:new ObjectId(),slug:row.categorySlug,name:categoryMeta[row.categorySlug],icon:'GraduationCap',themeColor:'navy',collegeCount:0,courseCount:0,isFeatured:true,displayOrder:0,status:'active',createdAt:now,updatedAt:now};
+      category={_id:deterministicId('category:'+row.categorySlug),slug:row.categorySlug,name:categoryMeta[row.categorySlug],icon:'GraduationCap',themeColor:'navy',collegeCount:0,courseCount:0,isFeatured:true,displayOrder:0,status:'active',createdAt:now,updatedAt:now};
       planned.coursecategories.push(category);
     }
     const sourceNote='Identity and ownership reviewed; NIRF '+row.rankingYear+' '+row.category+' #'+row.rank+' ('+row.sourceId+'): '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Other profile metrics not verified.';
     if(sourceNote.length>400) throw new Error('Source note too long for '+row.name);
-    const college={_id:new ObjectId(),name:row.name,slug,aliases:[],slugHistory:[],description:'Source-linked institution profile. NIRF '+row.rankingYear+' '+row.category+' rank #'+row.rank+'. Visit the official website for current programme and admission details.',gallery:[],state:state._id,stateName:state.name,city:city._id,cityName:city.name,ownership:row.ownership,approvals:[],accreditation:[],categories:category?[category._id]:[],courses:[],examsAccepted:[],studyModes:[],feeRange:{currency:'INR'},ranking:{nirfCategory:row.rank,nirfCategoryName:row.category,year:row.rankingYear},rating:{overall:0,placement:0,faculty:0,infrastructure:0,campusLife:0,valueForMoney:0,count:0},placement:{topRecruiters:[]},facilities:[],contact:{website:row.website},faqs:[],highlights:[],isFeatured:row.rank<=3,isTrending:false,isVerified:false,isSponsored:false,displayOrder:row.rank,viewCount:0,compareCount:0,savedCount:0,leadCount:0,status:'published',publishedAt:now,isDeleted:false,dataSourceNote:sourceNote,createdAt:now,updatedAt:now};
+    const college={_id:deterministicId('college:'+row.sourceId),name:row.name,slug,aliases:[],slugHistory:[],description:'Source-linked institution profile. NIRF '+row.rankingYear+' '+row.category+' rank #'+row.rank+'. Visit the official website for current programme and admission details.',gallery:[],state:state._id,stateName:state.name,city:city._id,cityName:city.name,ownership:row.ownership,approvals:[],accreditation:[],categories:category?[category._id]:[],courses:[],examsAccepted:[],studyModes:[],feeRange:{currency:'INR'},ranking:{nirfCategory:row.rank,nirfCategoryName:row.category,year:row.rankingYear},rating:{overall:0,placement:0,faculty:0,infrastructure:0,campusLife:0,valueForMoney:0,count:0},placement:{topRecruiters:[]},facilities:[],contact:{website:row.website},faqs:[],highlights:[],isFeatured:row.rank<=3,isTrending:false,isVerified:false,isSponsored:false,displayOrder:row.rank,viewCount:0,compareCount:0,savedCount:0,leadCount:0,status:'published',publishedAt:now,isDeleted:false,dataSourceNote:sourceNote,createdAt:now,updatedAt:now};
+    if(docs.rankings.some(r=>r.publisher==='NIRF'&&r.year===row.rankingYear&&r.categoryName===row.category&&r.collegeName===row.name)) throw new Error('Existing ranking needs identity reconciliation: '+row.name);
     planned.colleges.push(college);
-    planned.rankings.push({_id:new ObjectId(),publisher:'NIRF',year:row.rankingYear,categoryName:row.category,college:college._id,collegeName:college.name,rank:row.rank,score:row.score,sourceUrl:row.rankingSource,status:'active',createdAt:now,updatedAt:now});
+    planned.rankings.push({_id:deterministicId('ranking:'+row.sourceId+':'+row.rankingYear),publisher:'NIRF',year:row.rankingYear,categoryName:row.category,college:college._id,collegeName:college.name,rank:row.rank,score:row.score,sourceUrl:row.rankingSource,status:'active',createdAt:now,updatedAt:now});
   }
-  const summary={database:dbName,mode:apply?'apply':'dry-run',newRecords:Object.fromEntries(Object.entries(planned).map(([name,rows])=>[name,rows.length])),demoColleges:docs.colleges.filter(x=>x.dataSourceNote===demoNotice).length,skipped,profiles:planned.colleges.map(x=>({name:x.name,slug:x.slug,category:x.ranking.nirfCategoryName,rank:x.ranking.nirfCategory}))};
-  if(!apply) {console.log(JSON.stringify(summary,null,2));}
-  else {
-    if(!planned.colleges.length) throw new Error('No new verified colleges to insert; nothing written.');
-    const manifest=backup(docs);
-    const session=client.startSession();
+
+  for(const name of affected) {
+      const ids=new Set(docs[name].map(x=>String(x._id)));
+      for(const row of planned[name]) {
+          const key=String(row._id);
+          if(ids.has(key)) throw new Error('Deterministic identity collision: '+name);
+          ids.add(key);
+      }
+  }
+  return {planned,skipped};
+}
+
+const identityFields={
+    colleges:['_id','name','slug','cityName','stateName','status','isDeleted','dataSourceNote'],
+    rankings:['_id','publisher','year','categoryName','college','collegeName','rank','score','sourceUrl','status'],
+    states:['_id','name','slug','status','code','region','isUnionTerritory'],
+    cities:['_id','name','slug','status','state','stateName'],
+    coursecategories:['_id','name','slug','status'],
+};
+export function collegeCohortDigest(data,docs,plan,database) {
+    const snapshot=Object.fromEntries(affected.map(name=>[name,docs[name].map(row=>Object.fromEntries(identityFields[name].filter(key=>row[key]!==undefined).map(key=>[key,row[key]])))]));
+    return hash(encode({version:2,database,source:validateCollegeCohort(data),snapshot,plan}));
+}
+
+export function backupCollegeSnapshot(backupArg,database,docs,digest) {
+  const root=realpathSync(process.cwd());
+  const outside=folder=>{const rel=relative(root,folder);return rel!==''&&(isAbsolute(rel)||rel==='..'||rel.startsWith('..'+sep));};
+  const folder=resolve(backupArg);
+  if(!outside(folder))throw new Error('Backup directory must be outside repo.');
+  mkdirSync(folder,{recursive:true});
+  const actualFolder=realpathSync(folder);
+  if(!outside(actualFolder))throw new Error('Backup directory must be outside repo.');
+  const manifest=[];
+  for(const [collection,rows] of Object.entries(docs)) {
+    const target=join(actualFolder,collection+'.ejson');
+    const body=encode(rows);
+    writeFileSync(target,body,{flag:'wx',mode:0o600});
+    const actual=readFileSync(target,'utf8');
+    if(actual!==body||BSON.EJSON.parse(actual,{relaxed:false}).length!==rows.length)throw new Error('Backup verification failed '+collection);
+    manifest.push({collection,count:rows.length,sha256:hash(actual)});
+  }
+  const path=join(actualFolder,'manifest.json');
+  const body=JSON.stringify({database,digest,createdAt:new Date().toISOString(),collections:manifest},null,2);
+  writeFileSync(path,body,{flag:'wx',mode:0o600});
+  if(readFileSync(path,'utf8')!==body)throw new Error('Backup manifest verification failed');
+  return manifest;
+}
+
+async function readSnapshot(db,session) {
+    const docs={};
+    for(const name of affected)docs[name]=await db.collection(name).find({},{session}).sort({_id:1}).toArray();
+    return docs;
+}
+function actualDates(row,now) {
+    return {...row,createdAt:now,updatedAt:now,...(row.publishedAt?{publishedAt:now}:{})};
+}
+
+async function main() {
+  const args=process.argv.slice(2), get=key=>args.find(arg=>arg.startsWith('--'+key+'='))?.slice(key.length+3);
+  if(args.some(arg=>!/^--(?:file|backup-dir|database|expect-digest)=/.test(arg)&&!['--apply','--validate-only'].includes(arg)))throw new Error('Unknown flag');
+  const data=validateCollegeCohort(JSON.parse(readFileSync(get('file')??'data/verified/nirf-2025-cohort.json','utf8').replace(/^\uFEFF/,'')));
+  const apply=args.includes('--apply');
+  if(args.includes('--validate-only')) {
+    if(apply)throw new Error('--validate-only cannot be combined with --apply.');
+    console.log(JSON.stringify({mode:'validate-only',rows:data.institutions.length,schemaValid:true,databaseConnected:false},null,2));
+    return;
+  }
+  const database=get('database'), backupDir=get('backup-dir'), expectDigest=get('expect-digest');
+  if(!database||!/^[A-Za-z0-9_-]+$/.test(database)||!process.env.MONGODB_URI)throw new Error('Explicit --database and temporary MONGODB_URI required.');
+  if(apply&&(!backupDir||!expectDigest||!/^[a-f0-9]{64}$/.test(expectDigest)))throw new Error('--apply requires --expect-digest and --backup-dir outside repository');
+  const client=new MongoClient(process.env.MONGODB_URI,{serverSelectionTimeoutMS:20000});
+  try {
+    await client.connect();
+    const db=client.db(database),session=client.startSession();
     try {
-      await session.withTransaction(async()=>{
-        for(const name of affected) if(planned[name].length){
-          const result=await db.collection(name).insertMany(planned[name],{session,ordered:true});
-          if(result.insertedCount!==planned[name].length) throw new Error('Unexpected insert count for '+name);
-        }
-      });
-    } finally {await session.endSession();}
-    for(const name of affected) if(planned[name].length) {
-      const count=await db.collection(name).countDocuments({_id:{$in:planned[name].map(x=>x._id)}});
-      if(count!==planned[name].length) throw new Error('Post-commit verification mismatch '+name);
+      session.startTransaction({readConcern:{level:'snapshot'},writeConcern:{w:'majority'},readPreference:'primary'});
+      const docs=await readSnapshot(db,session);
+      const plan=planCollegeCohort(data,docs),{planned,skipped}=plan;
+      const digest=collegeCohortDigest(data,docs,plan,database);
+      const summary={database,mode:apply?'apply':'dry-run',digest,newRecords:Object.fromEntries(Object.entries(planned).map(([name,rows])=>[name,rows.length])),demoColleges:docs.colleges.filter(x=>x.dataSourceNote===demoNotice).length,skipped,profiles:planned.colleges.map(x=>({name:x.name,slug:x.slug,category:x.ranking.nirfCategoryName,rank:x.ranking.nirfCategory}))};
+      if(!apply){await session.abortTransaction();console.log(JSON.stringify(summary,null,2));return;}
+      if(digest!==expectDigest)throw new Error('Catalogue snapshot or source changed since preview; rerun and review the dry run.');
+      if(!planned.colleges.length){await session.abortTransaction();console.log(JSON.stringify({...summary,verifiedInserted:false},null,2));return;}
+      const manifest=backupCollegeSnapshot(backupDir,database,docs,digest),now=new Date();
+      // Snapshot and backup are the exact reviewed identity set; no automatic retry
+      // with a different snapshot or backup. Unique slugs/identifiers prevent a
+      // competing same-identity insert from silently overwriting existing data.
+      for(const name of affected)if(planned[name].length) {
+        const result=await db.collection(name).insertMany(planned[name].map(row=>actualDates(row,now)),{session,ordered:true});
+        if(result.insertedCount!==planned[name].length)throw new Error('Unexpected insert count for '+name);
+      }
+      await session.commitTransaction();
+      for(const name of affected)if(planned[name].length){
+        const count=await db.collection(name).countDocuments({_id:{$in:planned[name].map(x=>x._id)}});
+        if(count!==planned[name].length)throw new Error('Post-commit verification mismatch '+name);
+      }
+      console.log(JSON.stringify({...summary,verifiedInserted:true,backup:manifest},null,2));
+    } finally {
+      if(session.inTransaction())await session.abortTransaction();
+      await session.endSession();
     }
-    console.log(JSON.stringify({...summary,verifiedInserted:true,backup:manifest},null,2));
-  }
-} finally { await client.close(); }
+  } finally {await client.close();}
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href) {
+    main().catch(error=>{
+        const message=(error instanceof Error?error.message:'Unknown error').replace(/mongodb(?:\+srv)?:\/\/[^\s'"]+/gi,'[redacted database connection]');
+        console.error('Verified college import did not complete. '+message);
+        process.exitCode=1;
+    });
+}

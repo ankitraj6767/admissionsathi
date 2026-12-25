@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ResourceFormLoader } from '@/components/admin/resource-form-loader';
+import { AdminResourceReadonly } from '@/components/admin/admin-resource-readonly';
 import { Badge } from '@/components/ui/primitives';
 import { getAdminResource } from '@/config/admin-resources';
 import { getResourceDoc } from '@/services/admin/crud.service';
@@ -18,7 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { resource } = await params;
     const config = getAdminResource(resource);
-    return { title: `Edit ${config?.labelSingular ?? 'record'}` };
+    return { title: config?.labelSingular ?? 'Record' };
 }
 
 export default async function AdminResourceEditPage({
@@ -58,14 +59,14 @@ export default async function AdminResourceEditPage({
                 }
             />
 
-            <ResourceFormLoader
+            {can(actor, resource.permissions.update) ? <ResourceFormLoader
                 resource={resource}
                 mode="edit"
                 docId={id}
                 initialValues={doc}
                 publicUrl={publicUrl}
                 canDelete={can(actor, resource.permissions.delete)}
-            />
+            /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} />}
         </>
     );
 }

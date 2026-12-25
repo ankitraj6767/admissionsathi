@@ -24,7 +24,15 @@ export interface EmiResult {
     emi: number;
     principal: number;
     moratoriumInterest: number;
+    /** Interest charged in the repayment schedule, after the moratorium. */
+    repaymentInterest: number;
+    /** All interest including moratorium interest, capitalised or separately paid. */
     totalInterest: number;
+    /** Cash paid by instalments during the repayment period. */
+    repaymentPeriodPayments: number;
+    /** Interest paid before repayment when not capitalised. */
+    moratoriumInterestPaidSeparately: number;
+    /** All principal/interest payments across both periods, excluding fees. */
     totalRepayment: number;
     processingFee: number;
     totalCost: number;
@@ -44,12 +52,19 @@ export function calculateEmi(input: EmiInput): EmiResult {
         capitaliseMoratoriumInterest = true,
     } = input;
 
-    if (loanAmount <= 0 || tenureMonths <= 0) {
+    if (!Number.isFinite(loanAmount) || loanAmount <= 0 || loanAmount > 50_000_000
+        || !Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 30
+        || !Number.isInteger(tenureMonths) || tenureMonths <= 0 || tenureMonths > 360
+        || !Number.isInteger(moratoriumMonths) || moratoriumMonths < 0 || moratoriumMonths > 120
+        || !Number.isFinite(processingFeePercent) || processingFeePercent < 0 || processingFeePercent > 10) {
         return {
             emi: 0,
             principal: 0,
             moratoriumInterest: 0,
+            repaymentInterest: 0,
             totalInterest: 0,
+            repaymentPeriodPayments: 0,
+            moratoriumInterestPaidSeparately: 0,
             totalRepayment: 0,
             processingFee: 0,
             totalCost: 0,
@@ -62,48 +77,55 @@ export function calculateEmi(input: EmiInput): EmiResult {
 
     // Simple interest accrued while the student is still studying.
     const moratoriumInterest = round(loanAmount * monthlyRate * moratoriumMonths);
-    const principal = capitaliseMoratoriumInterest ? round(loanAmount + moratoriumInterest) : loanAmount;
+    const principal = capitaliseMoratoriumInterest ? round(loanAmount + moratoriumInterest) : round(loanAmount);
 
     const emi =
         monthlyRate === 0
             ? round(principal / tenureMonths)
             : round(
-                (principal * monthlyRate * (1 + monthlyRate) ** tenureMonths) /
-                ((1 + monthlyRate) ** tenureMonths - 1),
+                principal * monthlyRate / -Math.expm1(-tenureMonths * Math.log1p(monthlyRate)),
             );
 
     const schedule: AmortisationRow[] = [];
     let balance = principal;
-    let totalInterest = 0;
+    let repaymentInterest = 0;
+    let repaymentPeriodPayments = 0;
 
     for (let month = 1; month <= tenureMonths; month += 1) {
         const interest = round(balance * monthlyRate);
-        let principalPaid = round(emi - interest);
+        let principalPaid = Math.max(0, Math.min(round(balance), round(emi - interest)));
         if (month === tenureMonths) principalPaid = round(balance);
+        const payment = round(principalPaid + interest);
         const closing = round(Math.max(0, balance - principalPaid));
 
         schedule.push({
             month,
             openingBalance: round(balance),
-            emi: month === tenureMonths ? round(principalPaid + interest) : emi,
+            emi: payment,
             interest,
             principal: principalPaid,
             closingBalance: closing,
         });
 
-        totalInterest = round(totalInterest + interest);
+        repaymentInterest = round(repaymentInterest + interest);
+        repaymentPeriodPayments = round(repaymentPeriodPayments + payment);
         balance = closing;
         if (balance <= 0) break;
     }
 
     const processingFee = round((loanAmount * processingFeePercent) / 100);
-    const totalRepayment = round(principal + totalInterest);
+    const moratoriumInterestPaidSeparately = capitaliseMoratoriumInterest ? 0 : moratoriumInterest;
+    const totalInterest = round(moratoriumInterest + repaymentInterest);
+    const totalRepayment = round(repaymentPeriodPayments + moratoriumInterestPaidSeparately);
 
     return {
         emi,
         principal,
         moratoriumInterest,
+        repaymentInterest,
         totalInterest,
+        repaymentPeriodPayments,
+        moratoriumInterestPaidSeparately,
         totalRepayment,
         processingFee,
         totalCost: round(totalRepayment + processingFee),
@@ -112,89 +134,54 @@ export function calculateEmi(input: EmiInput): EmiResult {
     };
 }
 
-export interface EligibilityInput {
-    courseFee: number;
-    coApplicantMonthlyIncome: number;
-    existingMonthlyEmi?: number;
-    collateralValue?: number;
-    isCollateralAvailable: boolean;
-    courseType: 'domestic' | 'abroad';
-    cibilBand: 'excellent' | 'good' | 'average' | 'unknown';
+export interface RepaymentBudgetInput {
+    amount: number;
+    monthlyPaymentBudget: number;
+    annualRatePercent: number;
+    tenureMonths: number;
+    moratoriumMonths?: number;
 }
 
-export interface EligibilityResult {
-    maxEligibleAmount: number;
-    recommendedAmount: number;
-    requiresCollateral: boolean;
-    affordableEmi: number;
-    band: 'strong' | 'moderate' | 'weak';
-    notes: string[];
+export interface RepaymentBudgetResult {
+    modelledEmi: number;
+    monthlyPaymentBudget: number;
+    budgetDifference: number;
+    scenarioPrincipal: number;
+    scenarioGap: number;
 }
 
-/**
- * Indicative eligibility estimate.
- * Uses a conservative FOIR (fixed obligation to income ratio) of 50% and
- * standard collateral-free ceilings. It is guidance only — lenders decide.
- */
-export function estimateEligibility(input: EligibilityInput): EligibilityResult {
-    const notes: string[] = [];
-    const foirCap = 0.5;
-    const disposable = Math.max(
-        0,
-        input.coApplicantMonthlyIncome * foirCap - (input.existingMonthlyEmi ?? 0),
-    );
-
-    const assumedRate = input.courseType === 'abroad' ? 11.5 : 10;
-    const assumedTenure = 120;
-    const monthlyRate = assumedRate / 12 / 100;
-
-    // Reverse the EMI formula to get the serviceable principal.
-    const serviceable =
-        disposable > 0
-            ? Math.floor(
-                (disposable * ((1 + monthlyRate) ** assumedTenure - 1)) /
-                (monthlyRate * (1 + monthlyRate) ** assumedTenure),
-            )
-            : 0;
-
-    const collateralFreeCeiling = input.courseType === 'abroad' ? 4_000_000 : 750_000;
-    let ceiling = collateralFreeCeiling;
-
-    if (input.isCollateralAvailable && input.collateralValue) {
-        ceiling = Math.max(ceiling, Math.floor(input.collateralValue * 0.75));
-        notes.push('Collateral increases the sanction ceiling to about 75% of its assessed value.');
-    } else {
-        notes.push(
-            `Without collateral most lenders cap education loans near ₹${(collateralFreeCeiling / 100000).toFixed(1)} lakh for ${input.courseType === 'abroad' ? 'overseas' : 'domestic'} programmes.`,
-        );
+/** Fixed-input repayment arithmetic only. No lender-specific eligibility or affordability decision. */
+export function estimateRepaymentBudget(input: RepaymentBudgetInput): RepaymentBudgetResult {
+    const { amount, monthlyPaymentBudget, annualRatePercent, tenureMonths, moratoriumMonths = 0 } = input;
+    if (!Number.isFinite(monthlyPaymentBudget) || monthlyPaymentBudget < 0 || monthlyPaymentBudget > 10_000_000
+        || !Number.isFinite(amount) || amount <= 0 || amount > 50_000_000
+        || !Number.isFinite(annualRatePercent) || annualRatePercent < 0 || annualRatePercent > 30
+        || !Number.isInteger(tenureMonths) || tenureMonths < 6 || tenureMonths > 360
+        || !Number.isInteger(moratoriumMonths) || moratoriumMonths < 0 || moratoriumMonths > 120) {
+        throw new RangeError('Invalid repayment scenario inputs');
     }
-
-    const cibilFactor =
-        input.cibilBand === 'excellent' ? 1 : input.cibilBand === 'good' ? 0.95 : input.cibilBand === 'average' ? 0.85 : 0.9;
-
-    const maxEligibleAmount = Math.max(0, Math.floor(Math.min(serviceable, ceiling) * cibilFactor));
-    const recommendedAmount = Math.min(maxEligibleAmount, Math.ceil(input.courseFee * 1.1));
-
-    if (input.courseFee > maxEligibleAmount) {
-        notes.push('The course fee exceeds the indicative eligibility. Consider collateral, a stronger co-applicant or a scholarship.');
+    const result = calculateEmi({ loanAmount: amount, annualRatePercent, tenureMonths, moratoriumMonths });
+    // Invert the same fixed-rate annuity, removing the simple capitalised moratorium factor.
+    const monthlyRate = annualRatePercent / 1200;
+    const budgetCents = Math.floor(monthlyPaymentBudget * 100 + 1e-8) / 100;
+    const presentValue = monthlyRate === 0 ? budgetCents * tenureMonths
+        : budgetCents * -Math.expm1(-tenureMonths * Math.log1p(monthlyRate)) / monthlyRate;
+    let scenarioPrincipal = Math.floor(Math.min(50_000_000, presentValue / (1 + monthlyRate * moratoriumMonths)));
+    // Safeguard against cent rounding in the actual EMI calculation.
+    if (scenarioPrincipal > 0 && calculateEmi({ loanAmount: scenarioPrincipal, annualRatePercent, tenureMonths, moratoriumMonths }).emi > monthlyPaymentBudget) {
+        let low = 0, high = scenarioPrincipal;
+        while (low < high) {
+            const candidate = Math.ceil((low + high) / 2);
+            if (calculateEmi({ loanAmount: candidate, annualRatePercent, tenureMonths, moratoriumMonths }).emi <= monthlyPaymentBudget) low = candidate;
+            else high = candidate - 1;
+        }
+        scenarioPrincipal = low;
     }
-    if ((input.existingMonthlyEmi ?? 0) > 0) {
-        notes.push('Existing EMIs reduce the serviceable amount because lenders cap total obligations.');
-    }
-
-    const band: EligibilityResult['band'] =
-        maxEligibleAmount >= input.courseFee
-            ? 'strong'
-            : maxEligibleAmount >= input.courseFee * 0.6
-                ? 'moderate'
-                : 'weak';
-
     return {
-        maxEligibleAmount,
-        recommendedAmount,
-        requiresCollateral: recommendedAmount > collateralFreeCeiling,
-        affordableEmi: Math.floor(disposable),
-        band,
-        notes,
+        modelledEmi: result.emi,
+        monthlyPaymentBudget,
+        budgetDifference: round(monthlyPaymentBudget - result.emi),
+        scenarioPrincipal,
+        scenarioGap: Math.max(0, round(amount - scenarioPrincipal)),
     };
 }

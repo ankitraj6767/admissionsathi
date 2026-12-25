@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic';
 /** Bounds mirror `calculatorSchema` in src/actions/finance.actions.ts. */
 const querySchema = z.object({
     amount: z.coerce.number().min(10_000).max(50_000_000),
-    rate: z.coerce.number().min(1).max(30),
+    rate: z.coerce.number().min(0).max(30),
     tenure: z.coerce.number().int().min(6).max(360),
     moratorium: z.coerce.number().int().min(0).max(120).default(0),
     fee: z.coerce.number().min(0).max(10).default(0),
@@ -99,23 +99,25 @@ export async function GET(request: NextRequest) {
                 ],
                 ['Principal repaid', formatCurrency(result.principal), '', '', '', ''],
                 ['Monthly EMI', formatCurrency(result.emi), '', '', '', ''],
-                ['Total interest', formatCurrency(result.totalInterest), '', '', '', ''],
+                ['Interest during repayment', formatCurrency(result.repaymentInterest), '', '', '', ''],
+                ['All interest (incl. moratorium)', formatCurrency(result.totalInterest), '', '', '', ''],
+                ['Moratorium interest paid separately', formatCurrency(result.moratoriumInterestPaidSeparately), '', '', '', ''],
                 ['Processing fee', formatCurrency(result.processingFee), `${fee}%`, '', '', ''],
-                ['Total repayment', formatCurrency(result.totalRepayment), '', '', '', ''],
-                ['Total cost of loan', formatCurrency(result.totalCost), '', '', '', ''],
+                ['Total principal and interest paid', formatCurrency(result.totalRepayment), '', '', '', ''],
+                ['Total outflow incl. assumed fee', formatCurrency(result.totalCost), '', '', '', ''],
                 ['Total commitment', `${result.effectiveTenureMonths} months`, '', '', '', ''],
             ],
         };
 
         const pdf = renderTablePdf({
-            title: 'Education Loan Summary',
+            title: 'Hypothetical Education Loan Summary',
             subtitle: `${formatCurrency(amount)} at ${rate}% over ${tenure} months   |   Generated ${formatDate(new Date())}`,
             columns: ['Period', 'Opening balance', 'EMI', 'Interest', 'Principal', 'Closing balance'],
             columnWidths: [1.2, 1.15, 1, 1, 1, 1.15],
             sections: [summary, ...scheduleSections(result.schedule)],
             footerNote: `${siteConfig.name} — ${siteConfig.tagline} · ${siteConfig.url}`,
             disclaimer:
-                'This is an indicative calculation, not a loan offer. Actual EMI, interest rate, processing fee and moratorium treatment are set by the lender at sanction and may differ. Confirm the final schedule with your lender before committing.',
+                'Hypothetical only, not a loan offer. Assumes full upfront disbursal, fixed annual rate, simple moratorium interest, and monthly repayment. Fee is paid separately; taxes, insurance, staged disbursal and rate changes are excluded. Final instalment may differ by rounding. Confirm the lender’s written schedule.',
         });
 
         return new NextResponse(pdf as unknown as BodyInit, {

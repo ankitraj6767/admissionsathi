@@ -1,15 +1,14 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Download, Loader2 } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { calculateEmi, type EmiResult } from '@/lib/finance/emi';
 import { calculateLoanAction } from '@/actions/finance.actions';
-import { Field, Input, Select } from '@/components/ui/field';
+import { Field, Input } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { KeyValueGrid } from '@/components/shared/content-blocks';
 import { formatCompactINR, formatCurrency } from '@/lib/utils';
-import { getAnonymousId, track } from '@/lib/analytics/client';
-import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
+import { getAnonymousId } from '@/lib/analytics/client';
 
 /**
  * Education loan EMI calculator.
@@ -17,11 +16,9 @@ import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
  * calculation server-side (same pure function) so history stays trustworthy.
  */
 export function LoanCalculator({
-    providers,
     defaultAmount = 500000,
     defaultRate = 10.5,
 }: {
-    providers: { label: string; value: string; rate?: number }[];
     defaultAmount?: number;
     defaultRate?: number;
 }) {
@@ -34,6 +31,11 @@ export function LoanCalculator({
     const [saving, setSaving] = useState(false);
     const [savedId, setSavedId] = useState<string | null>(null);
     const [showSchedule, setShowSchedule] = useState(false);
+    const [saveError, setSaveError] = useState<string | null>(null);
+    const valid = Number.isFinite(courseFee) && courseFee >= 0 && courseFee <= 100_000_000
+        && Number.isFinite(loanAmount) && loanAmount >= 10_000 && loanAmount <= 50_000_000
+        && Number.isFinite(rate) && rate >= 0 && rate <= 30;
+
 
     const result: EmiResult = useMemo(
         () =>
@@ -49,38 +51,41 @@ export function LoanCalculator({
 
     useEffect(() => {
         setSavedId(null);
-    }, [loanAmount, rate, years, moratorium, processingFee]);
+        setSaveError(null);
+    }, [courseFee, loanAmount, rate, years, moratorium, processingFee]);
 
     const onSave = async () => {
+        if (!valid) return;
         setSaving(true);
-        const response = await calculateLoanAction({
-            courseFee,
-            loanAmount,
-            interestRate: rate,
-            tenureMonths: years * 12,
-            moratoriumMonths: moratorium,
-            processingFeePercent: processingFee,
-            anonymousId: getAnonymousId(),
-        });
-        setSaving(false);
-        if (response.ok) {
-            setSavedId(response.data.calculationId ?? 'saved');
-            track({ name: ANALYTICS_EVENTS.loanCalculated, properties: { loanAmount, rate, years } });
+        setSavedId(null);
+        setSaveError(null);
+        try {
+            const response = await calculateLoanAction({
+                courseFee, loanAmount, interestRate: rate, tenureMonths: years * 12,
+                moratoriumMonths: moratorium, processingFeePercent: processingFee, anonymousId: getAnonymousId(),
+            });
+            if (response.ok && response.data.calculationId) setSavedId(response.data.calculationId);
+            else setSaveError('Calculation could not be saved. Your local estimate is still shown.');
+        } catch {
+            setSaveError('Calculation could not be saved. Your local estimate is still shown.');
+        } finally {
+            setSaving(false);
         }
     };
 
     const downloadCsv = () => {
-        const header = 'Month,Opening balance,EMI,Interest,Principal,Closing balance\n';
+        if (!valid) return;
+        const header = 'Month,Opening balance,EMI,Interest,Principal,Closing balance,Scenario assumptions\n';
         const body = result.schedule
             .map((row) =>
-                [row.month, row.openingBalance, row.emi, row.interest, row.principal, row.closingBalance].join(','),
+                [row.month, row.openingBalance, row.emi, row.interest, row.principal, row.closingBalance, 'Hypothetical fixed-rate model; upfront disbursal; simple moratorium interest capitalised; not a lender quote'].join(','),
             )
             .join('\n');
         const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `admission-sathi-loan-schedule-${loanAmount}.csv`;
+        link.download = `admission-sathi-hypothetical-loan-schedule-${loanAmount}.csv`;
         link.click();
         URL.revokeObjectURL(url);
     };
@@ -94,13 +99,15 @@ export function LoanCalculator({
                 }}
                 className="space-y-3 rounded-panel border border-line bg-white p-4 shadow-card"
             >
-                <h2 className="text-[15px] font-extrabold text-navy-800">Loan details</h2>
+                <h2 className="text-[15px] font-extrabold text-navy-800">Hypothetical loan details</h2>
+                <p className="text-xs leading-relaxed text-ink-soft">Editable example assumptions; not current lender rates or a loan offer. Course fee is saved for reference and does not determine EMI.</p>
 
                 <Field label="Total course fee (₹)" htmlFor="courseFee">
                     <Input
                         id="courseFee"
                         type="number"
                         min={0}
+                        max={100000000}
                         value={courseFee}
                         onChange={(e) => setCourseFee(Number(e.target.value))}
                     />
@@ -111,36 +118,15 @@ export function LoanCalculator({
                         id="loanAmount"
                         type="number"
                         min={10000}
+                        max={50000000}
                         value={loanAmount}
                         onChange={(e) => setLoanAmount(Number(e.target.value))}
                     />
                 </Field>
 
-                {providers.length > 0 ? (
-                    <Field label="Prefill rate from a lender" htmlFor="provider">
-                        <Select
-                            id="provider"
-                            placeholder="Choose a lender"
-                            options={providers.map((p) => ({ label: p.label, value: p.value }))}
-                            onChange={(e) => {
-                                const provider = providers.find((p) => p.value === e.target.value);
-                                if (provider?.rate) setRate(provider.rate);
-                            }}
-                        />
-                    </Field>
-                ) : null}
-
-                <Field label={`Interest rate: ${rate}% p.a.`} htmlFor="rate">
-                    <input
-                        id="rate"
-                        type="range"
-                        min={7}
-                        max={18}
-                        step={0.05}
-                        value={rate}
-                        onChange={(e) => setRate(Number(e.target.value))}
-                        className="w-full accent-orange"
-                    />
+                <Field label="Assumed fixed annual interest rate (%)" htmlFor="rate">
+                    <Input id="rate" type="number" min={0} max={30} step="0.01" value={Number.isFinite(rate) ? rate : ''}
+                        onChange={(e) => setRate(e.target.valueAsNumber)} />
                 </Field>
 
                 <Field label={`Repayment tenure: ${years} years`} htmlFor="years">
@@ -156,7 +142,7 @@ export function LoanCalculator({
                     />
                 </Field>
 
-                <Field label={`Moratorium: ${moratorium} months`} htmlFor="moratorium" hint="Study period before EMIs start">
+                <Field label={`Moratorium: ${moratorium} months`} htmlFor="moratorium" hint="Assumed time before repayment; simple interest is added to principal">
                     <input
                         id="moratorium"
                         type="range"
@@ -182,9 +168,10 @@ export function LoanCalculator({
                     />
                 </Field>
 
-                <Button type="submit" variant="navy" full loading={saving} loadingText="Saving…">
+                <Button type="submit" variant="navy" full disabled={!valid} loading={saving} loadingText="Saving…">
                     Save this calculation
                 </Button>
+                {saveError ? <p role="alert" className="text-sm text-red-alert">{saveError}</p> : null}
                 {savedId ? (
                     <p className="text-center text-[11.5px] font-semibold text-green">
                         Saved. Signed-in users can see it under dashboard → loan history.
@@ -193,8 +180,9 @@ export function LoanCalculator({
             </form>
 
             <div className="space-y-4">
+                {!valid ? <p role="alert" className="rounded-xl border border-line bg-white p-4 text-sm text-ink-soft">Enter valid hypothetical amounts and rate to calculate or download the schedule.</p> : <>
                 <div className="rounded-panel border border-line bg-white p-4 shadow-card">
-                    <h2 className="mb-3 text-[15px] font-extrabold text-navy-800">Your EMI</h2>
+                    <h2 className="mb-3 text-[15px] font-extrabold text-navy-800">Modelled EMI</h2>
                     <p className="text-[30px] font-extrabold leading-none text-navy-800">
                         {formatCurrency(result.emi)}
                         <span className="ml-1 text-[13px] font-semibold text-ink-soft">/ month</span>
@@ -206,10 +194,11 @@ export function LoanCalculator({
                         items={[
                             { label: 'Principal (with moratorium interest)', value: formatCurrency(result.principal) },
                             { label: 'Interest during moratorium', value: formatCurrency(result.moratoriumInterest) },
-                            { label: 'Total interest', value: formatCurrency(result.totalInterest) },
-                            { label: 'Total repayment', value: formatCurrency(result.totalRepayment) },
+                            { label: 'Interest during repayment', value: formatCurrency(result.repaymentInterest) },
+                            { label: 'All interest (including moratorium)', value: formatCurrency(result.totalInterest) },
+                            { label: 'Total principal and interest paid', value: formatCurrency(result.totalRepayment) },
                             { label: 'Processing fee', value: formatCurrency(result.processingFee) },
-                            { label: 'Total cost of loan', value: formatCurrency(result.totalCost) },
+                            { label: 'Total outflow incl. assumed fee', value: formatCurrency(result.totalCost) },
                             { label: 'EMIs', value: `${result.schedule.length} months` },
                             { label: 'Total commitment', value: `${result.effectiveTenureMonths} months` },
                         ]}
@@ -269,9 +258,9 @@ export function LoanCalculator({
                 ) : null}
 
                 <p className="rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[11.5px] text-orange-700">
-                    Figures are indicative. Lenders apply their own rate resets, insurance charges and prepayment
-                    rules — confirm the final schedule with the bank before signing.
+                    Assumes the entire amount is disbursed at the start, fixed annual interest, simple moratorium interest added to principal, repayment monthly, and the selected fee paid separately. It excludes staged disbursals, insurance, taxes and rate changes. The final instalment may differ by rounding. Confirm the written schedule with the lender.
                 </p>
+                </>}
             </div>
         </div>
     );

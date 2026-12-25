@@ -23,7 +23,7 @@ export function AdminPageHeader({
                 <nav aria-label="Breadcrumb" className="mb-2">
                     <ol className="flex flex-wrap items-center gap-1 text-[11px] text-ink-soft">
                         <li className="flex items-center gap-1">
-                            <Link href="/admin" className="hover:text-navy-700">
+                            <Link href="/admin" className="rounded px-0.5 hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
                                 Admin
                             </Link>
                             <ChevronRight className="h-3 w-3" aria-hidden />
@@ -31,11 +31,11 @@ export function AdminPageHeader({
                         {breadcrumbs.map((item, index) => (
                             <li key={`${item.label}-${index}`} className="flex items-center gap-1">
                                 {item.href && index < breadcrumbs.length - 1 ? (
-                                    <Link href={item.href} className="hover:text-navy-700">
+                                    <Link href={item.href} className="rounded px-0.5 hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
                                         {item.label}
                                     </Link>
                                 ) : (
-                                    <span className="font-semibold text-ink">{item.label}</span>
+                                    <span aria-current={index === breadcrumbs.length - 1 ? 'page' : undefined} className="font-semibold text-ink">{item.label}</span>
                                 )}
                                 {index < breadcrumbs.length - 1 ? (
                                     <ChevronRight className="h-3 w-3" aria-hidden />

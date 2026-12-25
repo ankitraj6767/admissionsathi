@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, FaqAccordion, SectionCard } from '@/components/shared/content-blocks';
 import { LoanCalculator } from '@/components/finance/loan-calculator';
-import { listLoanProviders } from '@/services/finance.service';
 import { LOAN_FAQS } from '@/config/finance';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
@@ -15,7 +15,6 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function LoanCalculatorPage() {
-    const providers = await listLoanProviders();
     const faqJson = buildFaqJsonLd(LOAN_FAQS);
 
     return (
@@ -34,7 +33,7 @@ export default async function LoanCalculatorPage() {
             <PageHeader
                 eyebrow="Loan tools"
                 title="Education loan EMI calculator"
-                description="Model the real cost of your loan: moratorium interest, processing fee, total interest and the full repayment schedule."
+                description="Model hypothetical repayments under editable fixed-interest assumptions, including moratorium interest and the selected fee. Not a lender offer or sanction."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Education loans', href: '/education-loans' },
@@ -43,29 +42,24 @@ export default async function LoanCalculatorPage() {
             />
 
             <div className="shell space-y-4 py-6">
-                <LoanCalculator
-                    providers={providers.map((p) => ({
-                        label: `${p.name} (${p.interestRateMin}%+)`,
-                        value: p.slug,
-                        rate: p.interestRateMin,
-                    }))}
-                />
+                <LoanCalculator />
 
                 <SectionCard title="How to read these numbers" icon="Info">
                     <ul className="list-disc space-y-1.5 pl-5 text-[12.5px] text-ink-soft">
                         <li>
-                            <strong className="text-ink">Moratorium interest</strong> accrues while you study. If you do not
-                            service it monthly, it is added to the principal and you pay interest on interest.
+                            <strong className="text-ink">Moratorium interest</strong> in this model is simple interest on the full starting amount, capitalised before monthly repayments begin.
                         </li>
                         <li>
-                            <strong className="text-ink">Total repayment</strong> is what leaves your account over the tenure —
-                            compare this, not just the EMI.
+                            <strong className="text-ink">Total principal and interest paid</strong> includes both original principal and interest over the assumed loan period. The selected fee is added to the total modelled outflow.
                         </li>
                         <li>
-                            A longer tenure lowers the EMI but raises total interest. Prepayment (where allowed without penalty)
-                            is the cheapest way to cut cost.
+                            For the same positive fixed rate, a longer repayment period generally reduces the monthly instalment while increasing interest. Actual prepayment charges and terms vary.
                         </li>
                     </ul>
+                </SectionCard>
+
+                <SectionCard title="Official borrowing resources" icon="Landmark">
+                    <p className="text-sm leading-relaxed text-ink-soft">Review the lender&rsquo;s written terms and applicable Key Facts Statement, including APR and charges. See <a href="https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663" className="font-bold text-navy-700 underline">RBI&rsquo;s KFS guidance</a> and <Link href="/education-funding" className="font-bold text-navy-700 underline">official education funding resources</Link>.</p>
                 </SectionCard>
 
                 <SectionCard title="Education loan FAQs" icon="CircleHelp">
@@ -73,8 +67,8 @@ export default async function LoanCalculatorPage() {
                 </SectionCard>
 
                 <CtaBanner
-                    title="Want help getting the loan sanctioned?"
-                    description="A finance counsellor reviews your documents and lender options — free."
+                    title="Explore your funding options"
+                    description="Check the lender’s current terms and official funding resources before deciding."
                     ctaLabel="Talk to a finance counsellor"
                     ctaUrl="/book-counselling?type=loan"
                 />

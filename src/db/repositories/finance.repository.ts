@@ -12,6 +12,7 @@ import {
 } from '@/db/models/finance.model';
 import { LoanCalculation, type LoanCalculationDoc } from '@/db/models/system.model';
 import { Course, type CourseDoc } from '@/db/models/course.model';
+import { nonDemoLoanProviderFilter, nonDemoLoanProductFilter } from '@/lib/finance/catalogue-trust';
 import { escapeRegex } from '@/lib/utils';
 import {
     distinctLean,
@@ -35,13 +36,13 @@ const SITEMAP_FILTER = {
 export async function listPublishedLoanProviders(limit = 40): Promise<LoanProviderDoc[]> {
     return findLean<LoanProviderDoc>(
         LoanProvider,
-        { status: 'published' },
+        { status: 'published', isDeleted: { $ne: true }, ...nonDemoLoanProviderFilter },
         { sort: { isFeatured: -1, displayOrder: 1 }, limit },
     );
 }
 
 export async function getLoanProviderBySlug(slug: string): Promise<LoanProviderDoc | null> {
-    return findOneLean<LoanProviderDoc>(LoanProvider, { slug, status: 'published' });
+    return findOneLean<LoanProviderDoc>(LoanProvider, { slug, status: 'published', isDeleted: { $ne: true }, ...nonDemoLoanProviderFilter });
 }
 
 export async function listProductsForProvider(
@@ -50,7 +51,7 @@ export async function listProductsForProvider(
 ): Promise<LoanProductDoc[]> {
     return findLean<LoanProductDoc>(
         LoanProduct,
-        { provider: providerId, status: 'active' } as FilterQuery<LoanProductDoc>,
+        { provider: providerId, status: 'active', ...nonDemoLoanProductFilter } as FilterQuery<LoanProductDoc>,
         { sort: { displayOrder: 1 }, limit },
     );
 }
@@ -142,7 +143,7 @@ export async function listScholarshipSitemapSlugs(limit: number): Promise<SlugRo
 export async function listLoanProviderSitemapSlugs(limit: number): Promise<SlugRow[]> {
     return listSlugRows<LoanProviderDoc>(
         LoanProvider,
-        SITEMAP_FILTER as FilterQuery<LoanProviderDoc>,
+        { ...SITEMAP_FILTER, ...nonDemoLoanProviderFilter } as FilterQuery<LoanProviderDoc>,
         { limit },
     );
 }

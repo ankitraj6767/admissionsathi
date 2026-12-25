@@ -5,26 +5,26 @@ import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState, IconTile } from '@/components/ui/primitives';
 import { listLoanProviders } from '@/services/finance.service';
 import { LOAN_DOCUMENT_CHECKLIST } from '@/config/finance';
-import { formatCompactINR } from '@/lib/utils';
+import { isDemoLoanProvider, recordedLoanRange, recordedLoanMoney, recordedLoanDuration, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Education Loans — Compare Rates, Eligibility & EMI',
+    title: 'Education loans — Funding resources and repayment scenarios',
     description:
-        'Compare education loans from banks and NBFCs on interest rate, collateral limits, moratorium and processing fee. Check eligibility and calculate your EMI.',
+        'Explore recorded lender details, official funding sources and hypothetical loan repayment tools. Confirm actual terms directly with the lender.',
     path: '/education-loans',
 });
 
 const TOOLS = [
-    { title: 'Check eligibility', detail: 'Estimate how much you can borrow', icon: 'ShieldCheck', url: '/education-loans/eligibility' },
+    { title: 'Repayment budget', detail: 'Model a chosen monthly payment', icon: 'ShieldCheck', url: '/education-loans/eligibility' },
     { title: 'EMI calculator', detail: 'Monthly EMI and full schedule', icon: 'Calculator', url: '/education-loans/calculator' },
-    { title: 'Compare lenders', detail: 'Rates and limits side by side', icon: 'GitCompare', url: '/education-loans/compare' },
-    { title: 'Scholarships', detail: 'Reduce the loan you need', icon: 'Award', url: '/scholarships' },
+    { title: 'Recorded lender details', detail: 'Compare catalogue fields with caveats', icon: 'GitCompare', url: '/education-loans/compare' },
+    { title: 'Official funding resources', detail: 'Public schemes and loan portals', icon: 'Award', url: '/education-funding' },
 ];
 
 export default async function EducationLoansPage() {
-    const providers = await listLoanProviders();
+    const providers = (await listLoanProviders()).filter(provider => !isDemoLoanProvider(provider));
 
     return (
         <>
@@ -44,7 +44,7 @@ export default async function EducationLoansPage() {
             <PageHeader
                 eyebrow="Loan & finance"
                 title="Education loans"
-                description="Compare lenders on what actually matters: interest rate band, collateral-free limit, moratorium, processing fee and turnaround time."
+                description="Explore public funding routes, view recorded lender details and model hypothetical repayments. Actual loan approval and terms are decided by financing institutions."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Education loans' }]}
                 actions={
                     <Link
@@ -74,8 +74,13 @@ export default async function EducationLoansPage() {
                     ))}
                 </ul>
 
+                <div className="rounded-xl border border-line bg-white p-4 text-sm leading-relaxed text-ink-soft">
+                    <p>{LOAN_CATALOGUE_NOTICE}</p>
+                    <Link href="/education-funding" className="mt-2 inline-block font-semibold text-navy-700 underline">See independently reviewed official funding resources</Link>
+                </div>
+
                 <SectionCard
-                    title={`${providers.length} lenders tracked`}
+                    title={`${providers.length} catalogue lender profiles`}
                     icon="Landmark"
                     actions={
                         <Link href="/education-loans/compare" className="link-more">
@@ -84,7 +89,7 @@ export default async function EducationLoansPage() {
                     }
                 >
                     {providers.length === 0 ? (
-                        <EmptyState icon="Landmark" title="No lenders published yet" />
+                        <EmptyState icon="Landmark" title="No non-demonstration lender profiles published" />
                     ) : (
                         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {providers.map((provider) => (
@@ -99,7 +104,7 @@ export default async function EducationLoansPage() {
                                                 </h3>
                                                 <p className="text-[11px] text-ink-soft">{provider.providerType}</p>
                                             </div>
-                                            {provider.isFeatured ? <Badge tone="solidOrange">Popular</Badge> : null}
+                                            {provider.isFeatured ? <Badge tone="neutral">Featured listing</Badge> : null}
                                         </div>
 
                                         <p className="mt-2 line-clamp-2 text-[11.5px] text-ink-soft">{provider.summary}</p>
@@ -108,22 +113,22 @@ export default async function EducationLoansPage() {
                                             <div>
                                                 <dt className="text-ink-soft">Interest</dt>
                                                 <dd className="font-bold text-ink">
-                                                    {provider.interestRateMin}% – {provider.interestRateMax}%
+                                                    {recordedLoanRange(provider.interestRateMin, provider.interestRateMax)}
                                                 </dd>
                                             </div>
                                             <div>
                                                 <dt className="text-ink-soft">Max amount</dt>
-                                                <dd className="font-bold text-ink">{formatCompactINR(provider.maxLoanAmount)}</dd>
+                                                <dd className="font-bold text-ink">{recordedLoanMoney(provider.maxLoanAmount)}</dd>
                                             </div>
                                             <div>
                                                 <dt className="text-ink-soft">Collateral-free up to</dt>
                                                 <dd className="font-bold text-ink">
-                                                    {formatCompactINR(provider.maxLoanAmountWithoutCollateral)}
+                                                    {recordedLoanMoney(provider.maxLoanAmountWithoutCollateral)}
                                                 </dd>
                                             </div>
                                             <div>
                                                 <dt className="text-ink-soft">Moratorium</dt>
-                                                <dd className="font-bold text-ink">{provider.moratoriumMonths ?? 0} months</dd>
+                                                <dd className="font-bold text-ink">{recordedLoanDuration(provider.moratoriumMonths, 'months')}</dd>
                                             </div>
                                         </dl>
 
@@ -135,7 +140,7 @@ export default async function EducationLoansPage() {
                                                 Details
                                             </Link>
                                             <Link
-                                                href={`/education-loans/calculator?rate=${provider.interestRateMin}`}
+                                                href="/education-loans/calculator"
                                                 className="inline-flex h-9 flex-1 items-center justify-center rounded-[9px] bg-navy text-[12px] font-bold text-white hover:bg-navy-800"
                                             >
                                                 Calculate EMI
@@ -148,7 +153,7 @@ export default async function EducationLoansPage() {
                     )}
                 </SectionCard>
 
-                <SectionCard id="documents" title="Documents required" icon="FileCheck">
+                <SectionCard id="documents" title="Documents to ask your lender about" icon="FileCheck">
                     <ul className="grid gap-2 sm:grid-cols-2">
                         {LOAN_DOCUMENT_CHECKLIST.map((document) => (
                             <li
@@ -163,7 +168,7 @@ export default async function EducationLoansPage() {
 
                 <CtaBanner
                     title="Need help choosing a lender?"
-                    description="A finance counsellor compares your options and reviews your documents — free."
+                    description="Discuss your education funding questions and independently verify the lender’s written terms."
                     ctaLabel="Talk to a finance counsellor"
                     ctaUrl="/book-counselling?type=loan"
                     tone="teal"

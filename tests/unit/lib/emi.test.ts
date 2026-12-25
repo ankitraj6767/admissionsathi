@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateEmi, estimateEligibility } from '@/lib/finance/emi';
+import { calculateEmi, estimateRepaymentBudget } from '@/lib/finance/emi';
 
 describe('calculateEmi', () => {
     it('computes the standard EMI for a plain loan', () => {
@@ -177,93 +177,64 @@ describe('calculateEmi', () => {
     });
 });
 
-describe('estimateEligibility', () => {
-    it('rates a strong co-applicant income as eligible for the full fee', () => {
-        const result = estimateEligibility({
-            courseFee: 500_000,
-            coApplicantMonthlyIncome: 120_000,
-            isCollateralAvailable: false,
-            courseType: 'domestic',
-            cibilBand: 'excellent',
-        });
-
-        expect(result.maxEligibleAmount).toBeGreaterThanOrEqual(500_000);
-        expect(result.band).toBe('strong');
-        expect(result.affordableEmi).toBe(60_000);
-        expect(result.notes.length).toBeGreaterThan(0);
+describe('full-period cost', () => {
+    it.each([true, false])('includes moratorium interest exactly once with capitalisation=%s', (capitaliseMoratoriumInterest) => {
+        const input = { loanAmount: 600_000, annualRatePercent: 10, tenureMonths: 60, moratoriumMonths: 12, processingFeePercent: 1, capitaliseMoratoriumInterest };
+        const result = calculateEmi(input);
+        const schedulePayments = result.schedule.reduce((sum, row) => sum + row.emi, 0);
+        expect(result.moratoriumInterest).toBe(60_000);
+        expect(result.totalInterest).toBeCloseTo(result.repaymentInterest + result.moratoriumInterest, 2);
+        expect(result.repaymentPeriodPayments).toBeCloseTo(schedulePayments, 2);
+        expect(result.moratoriumInterestPaidSeparately).toBe(capitaliseMoratoriumInterest ? 0 : 60_000);
+        expect(result.totalRepayment).toBeCloseTo(input.loanAmount + result.totalInterest, 2);
+        expect(result.totalRepayment).toBeCloseTo(schedulePayments + result.moratoriumInterestPaidSeparately, 2);
+        expect(result.totalCost).toBeCloseTo(result.totalRepayment + result.processingFee, 2);
+        expect(result.schedule.at(-1)?.closingBalance).toBe(0);
     });
 
-    it('returns zero eligibility when there is no serviceable income', () => {
-        const result = estimateEligibility({
-            courseFee: 400_000,
-            coApplicantMonthlyIncome: 0,
-            isCollateralAvailable: false,
-            courseType: 'domestic',
-            cibilBand: 'unknown',
-        });
-
-        expect(result.maxEligibleAmount).toBe(0);
-        expect(result.affordableEmi).toBe(0);
-        expect(result.band).toBe('weak');
-        expect(result.notes.join(' ')).toContain('exceeds the indicative eligibility');
+    it('rejects invalid input rather than generating an unbounded schedule or non-finite result', () => {
+        const base = { loanAmount: 500000, annualRatePercent: 10, tenureMonths: 60 };
+        for (const patch of [{ loanAmount: Infinity }, { annualRatePercent: NaN }, { annualRatePercent: -1 }, { tenureMonths: 361 }, { tenureMonths: 12.5 }, { moratoriumMonths: 121 }, { processingFeePercent: -1 }]) {
+            expect(calculateEmi({ ...base, ...patch }).schedule).toEqual([]);
+        }
     });
 
-    it('existing EMIs reduce the serviceable amount and add a note', () => {
-        const base = {
-            // Income kept low enough that the serviceable amount, not the
-            // collateral-free ceiling, is the binding constraint.
-            courseFee: 900_000,
-            coApplicantMonthlyIncome: 12_000,
-            isCollateralAvailable: false,
-            courseType: 'domestic' as const,
-            cibilBand: 'good' as const,
-        };
-        const clean = estimateEligibility(base);
-        const burdened = estimateEligibility({ ...base, existingMonthlyEmi: 2_000 });
+    it('handles a very small positive rate without unstable denominator', () => {
+        const result = calculateEmi({ loanAmount: 120000, annualRatePercent: 0.00000001, tenureMonths: 12 });
+        expect(result.emi).toBeCloseTo(10000, 2);
+        expect(result.schedule.at(-1)?.closingBalance).toBe(0);
+    });
+});
 
-        expect(burdened.maxEligibleAmount).toBeLessThan(clean.maxEligibleAmount);
-        expect(burdened.notes.join(' ')).toContain('Existing EMIs');
+describe('estimateRepaymentBudget', () => {
+    const base = { amount: 500000, monthlyPaymentBudget: 10000, annualRatePercent: 10, tenureMonths: 84, moratoriumMonths: 12 };
+    it('uses the same EMI formula and includes capitalised moratorium interest in the scenario', () => {
+        const result = estimateRepaymentBudget(base);
+        expect(result.modelledEmi).toBe(calculateEmi({ loanAmount: base.amount, annualRatePercent: base.annualRatePercent, tenureMonths: base.tenureMonths, moratoriumMonths: base.moratoriumMonths }).emi);
+        const model = calculateEmi({ loanAmount: result.scenarioPrincipal, annualRatePercent: base.annualRatePercent, tenureMonths: base.tenureMonths, moratoriumMonths: base.moratoriumMonths });
+        expect(model.emi).toBeLessThanOrEqual(base.monthlyPaymentBudget);
+        expect(result.budgetDifference).toBeCloseTo(base.monthlyPaymentBudget - result.modelledEmi, 2);
+        expect(estimateRepaymentBudget({ ...base, moratoriumMonths: 0 }).scenarioPrincipal).toBeGreaterThan(result.scenarioPrincipal);
     });
 
-    it('collateral lifts the ceiling to about 75% of the assessed value', () => {
-        const result = estimateEligibility({
-            courseFee: 2_000_000,
-            coApplicantMonthlyIncome: 400_000,
-            isCollateralAvailable: true,
-            collateralValue: 8_000_000,
-            courseType: 'domestic',
-            cibilBand: 'excellent',
-        });
-
-        expect(result.maxEligibleAmount).toBeGreaterThan(750_000);
-        expect(result.notes.join(' ')).toContain('Collateral increases the sanction ceiling');
+    it('does not return sanction amounts, collateral decisions or credit bands', () => {
+        const result = estimateRepaymentBudget(base);
+        for (const forbidden of ['maxEligibleAmount', 'requiresCollateral', 'recommendedAmount', 'band', 'affordableEmi']) expect(result).not.toHaveProperty(forbidden);
     });
 
-    it('a weaker CIBIL band never increases the eligible amount', () => {
-        const base = {
-            courseFee: 700_000,
-            coApplicantMonthlyIncome: 90_000,
-            isCollateralAvailable: false,
-            courseType: 'abroad' as const,
-        };
-
-        const excellent = estimateEligibility({ ...base, cibilBand: 'excellent' });
-        const good = estimateEligibility({ ...base, cibilBand: 'good' });
-        const average = estimateEligibility({ ...base, cibilBand: 'average' });
-
-        expect(good.maxEligibleAmount).toBeLessThanOrEqual(excellent.maxEligibleAmount);
-        expect(average.maxEligibleAmount).toBeLessThanOrEqual(good.maxEligibleAmount);
+    it('handles zero budget/rate and does not pretend a funding gap is covered', () => {
+        const zero = estimateRepaymentBudget({ ...base, monthlyPaymentBudget: 0 });
+        expect(zero.scenarioPrincipal).toBe(0); expect(zero.scenarioGap).toBe(base.amount);
+        const interestFree = estimateRepaymentBudget({ ...base, annualRatePercent: 0, tenureMonths: 60, monthlyPaymentBudget: 5000 });
+        expect(interestFree.scenarioPrincipal).toBe(300000);
+        expect(interestFree.scenarioGap).toBe(200000);
     });
 
-    it('never recommends more than 110% of the course fee', () => {
-        const result = estimateEligibility({
-            courseFee: 300_000,
-            coApplicantMonthlyIncome: 200_000,
-            isCollateralAvailable: false,
-            courseType: 'domestic',
-            cibilBand: 'excellent',
-        });
-
-        expect(result.recommendedAmount).toBeLessThanOrEqual(Math.ceil(300_000 * 1.1));
+    it('uses the selected assumptions rather than provider thresholds and rejects invalid inputs', () => {
+        expect(estimateRepaymentBudget({ ...base, annualRatePercent: 15 }).scenarioPrincipal).toBeLessThan(estimateRepaymentBudget(base).scenarioPrincipal);
+        expect(estimateRepaymentBudget({ ...base, monthlyPaymentBudget: 20000 }).scenarioPrincipal).toBeGreaterThan(estimateRepaymentBudget(base).scenarioPrincipal);
+        expect(() => estimateRepaymentBudget({ ...base, monthlyPaymentBudget: NaN })).toThrow();
+        expect(() => estimateRepaymentBudget({ ...base, tenureMonths: 500 })).toThrow();
+        expect(() => estimateRepaymentBudget({ ...base, annualRatePercent: -1 })).toThrow();
     });
 });

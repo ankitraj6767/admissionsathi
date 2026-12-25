@@ -35,10 +35,12 @@ The additive importer is idempotent by identity, never overwrites a matching col
 node scripts/import-verified-colleges.mjs --database=admissionssathi
 ```
 
-After reconciling the preview and reviewing the evidence, authorize insertion with a new backup directory outside the checkout. It writes and verifies BSON/EJSON backups of the affected catalog collections and inserts new records atomically using a MongoDB transaction. Existing identities are skipped, not overwritten. A post-commit read verifies all inserted IDs.
+After reconciling the preview and reviewing the evidence, pass its exact digest and a new backup directory outside the checkout. A changed catalogue identity snapshot or source manifest aborts before writes. The preview and apply both use a transaction snapshot; the importer never retries a changed snapshot automatically. It writes and verifies BSON/EJSON backups of the affected catalog collections and inserts new records atomically using a MongoDB transaction. Existing identities are skipped, not overwritten. A post-commit read verifies all inserted IDs.
 
 ```sh
-node scripts/import-verified-colleges.mjs --database=admissionssathi --apply --backup-dir=/path/outside/repo/new-backup-directory
+node scripts/import-verified-colleges.mjs --database=admissionssathi --apply --expect-digest=REVIEWED_64_HEX_DIGEST --backup-dir=/path/outside/repo/new-backup-directory
 ```
 
 An institution profile remains unverified in the full-profile admin flag until the remaining claims have been individually reviewed. View its NIRF evidence under Rankings and the official website for current admissions. Do not substitute a category rank for an overall rank.
+
+For a structurally validated batch without a database, use `node scripts/import-verified-colleges.mjs --file=data/verified/nirf-2025-cohort-3.json --validate-only`. Always review the named source documents independently; structural checks are not a substitute for factual verification.

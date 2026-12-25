@@ -15,6 +15,7 @@ import {
     paginateScholarships,
 } from '@/db/repositories/finance.repository';
 import { toPlain } from '@/db/repositories/base.repository';
+import { isDemoLoanProvider, isDemoLoanProduct } from '@/lib/finance/catalogue-trust';
 import { escapeRegex } from '@/lib/utils';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { ScholarshipDoc } from '@/db/models/finance.model';
@@ -24,17 +25,17 @@ import type { Paginated } from '@/types/common';
 /* --------------------------------- loans --------------------------------- */
 
 export const listLoanProviders = cached(
-    async () => toPlain(await listPublishedLoanProviders(40)),
-    ['loan-providers'],
+    async () => toPlain((await listPublishedLoanProviders(40)).filter(provider => !isDemoLoanProvider(provider))),
+    ['loan-providers-trusted-v2'],
     { tags: [CACHE_TAGS.loanProviders], revalidate: CACHE_TTL.long },
 );
 
 const loadLoanProvider = cached(async (slug: string) => {
     const provider = await getLoanProviderBySlug(slug);
-    if (!provider) return null;
+    if (!provider || isDemoLoanProvider(provider)) return null;
     const products = await listProductsForProvider(provider._id, 10);
-    return toPlain({ provider, products });
-}, ['loan-provider-detail'], {
+    return toPlain({ provider, products: products.filter(product => !isDemoLoanProduct(product)) });
+}, ['loan-provider-detail-trusted-v2'], {
     tags: [CACHE_TAGS.loanProviders], revalidate: CACHE_TTL.medium,
 });
 

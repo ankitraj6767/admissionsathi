@@ -2,27 +2,28 @@ import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
-import { CtaBanner, KeyValueGrid, LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState, IconTile, RatingStars } from '@/components/ui/primitives';
+import { CtaBanner, LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
+import { EmptyState } from '@/components/ui/primitives';
 import { listCities } from '@/db/repositories/geo.repository';
 import { getFeaturedStateLinks, readStateBySlug } from '@/services/geo.service';
-import { listCounsellorsForState } from '@/db/repositories/counsellor.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { listRankedCollegeLinks } from '@/db/repositories/college.repository';
 import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
+import { reviewedStateCounsellingRoutes } from '@/lib/counselling-authorities';
+import { OfficialRouteCard } from '@/components/counselling-authorities/official-route-card';
+import { COUNSELLING_CHECKLIST } from '@/config/counselling-authorities';
 
 // Only resolved state IDs reach the cache, so arbitrary URLs cannot add keys.
 const getStateDirectory = cached(async (stateId: string) => {
-    const [counsellors, colleges, cities] = await Promise.all([
-        listCounsellorsForState(stateId, 6),
+    const [colleges, cities] = await Promise.all([
         listRankedCollegeLinks({ stateId }, 6),
         listCities({ stateId, limit: 16 }),
     ]);
-    return toPlain({ counsellors, colleges, cities });
+    return toPlain({ colleges, cities });
 }, ['state-counselling-directory'], {
-    tags: [CACHE_TAGS.counsellors, CACHE_TAGS.colleges, CACHE_TAGS.geo],
+    tags: [CACHE_TAGS.colleges, CACHE_TAGS.geo],
     revalidate: CACHE_TTL.medium,
 });
 
@@ -37,8 +38,8 @@ export async function generateMetadata({
         return buildMetadata({ title: 'State not found', path: `/counselling/state/${slug}`, noIndex: true });
     }
     return buildMetadata({
-        title: `${state.name} Admission Counselling — Free Expert Guidance`,
-        description: `Free counselling for ${state.name} admissions: state quota rules, domicile requirements, document checklist and college shortlisting.`,
+        title: `${state.name} Admission Counselling | Official Routes & College Directory`,
+        description: `Explore reviewed counselling routes where available, official programme checks and published college listings in ${state.name}.`,
         path: `/counselling/state/${state.slug}`,
     });
 }
@@ -49,11 +50,12 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
     if (!state) notFound();
 
     const stateId = String(state._id);
-    const [{ counsellors, colleges, cities }, otherStates] = await Promise.all([
+    const [{ colleges, cities }, otherStates] = await Promise.all([
         getStateDirectory(stateId),
         getFeaturedStateLinks(),
     ]);
 
+    const routes = reviewedStateCounsellingRoutes(state.slug);
     const bookingHref = `/book-counselling?type=college&state=${state.slug}`;
 
     return (
@@ -69,7 +71,7 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
             <PageHeader
                 eyebrow="Counselling by state"
                 title={`${state.name} admission counselling`}
-                description={`State-quota seats, domicile proof and document verification work differently in every state. Our counsellors walk you through the ${state.name} process end to end — at no cost.`}
+                description={`Find selected source-reviewed routes for ${state.name} and explore published colleges. Rules differ by programme, seat type and academic cycle.`}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Counselling', href: '/counselling' },
@@ -77,118 +79,32 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
                 ]}
                 actions={
                     <Link
-                        href={bookingHref}
+                        href="/counselling-authorities"
                         className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                     >
-                        Book free counselling
+                        Official authority directory
                     </Link>
                 }
             />
 
             <div className="shell space-y-4 py-6">
-                <SectionCard title={`How ${state.name} counselling works`} icon="Landmark">
-                    <KeyValueGrid
-                        columns={4}
-                        items={[
-                            { label: 'Counselling authority', value: state.counsellingAuthority ?? 'Announced per exam' },
-                            { label: 'Colleges listed', value: state.collegeCount },
-                            { label: 'Cities covered', value: cities.length },
-                            { label: 'Counsellors available', value: counsellors.length },
-                        ]}
-                    />
-                    <ol className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                        {[
-                            {
-                                title: 'Confirm your eligibility',
-                                detail: `We check your qualifying exam, category and ${state.name} domicile status before you register.`,
-                            },
-                            {
-                                title: 'Register on the state portal',
-                                detail: 'Registration, fee payment and choice filling happen on the official counselling portal — we sit with you through it.',
-                            },
-                            {
-                                title: 'Fill choices in the right order',
-                                detail: 'Choice order decides your allotment. We help you sequence colleges against previous cut-off trends.',
-                            },
-                            {
-                                title: 'Document verification & reporting',
-                                detail: 'We share the exact document checklist and reporting deadlines so an allotment is never lost on paperwork.',
-                            },
-                        ].map((step, index) => (
-                            <li
-                                key={step.title}
-                                className="flex gap-3 rounded-[12px] border border-line bg-muted/40 px-3.5 py-3"
-                            >
-                                <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
-                                    {index + 1}
-                                </span>
-                                <div className="min-w-0">
-                                    <p className="text-[12.5px] font-bold text-ink">{step.title}</p>
-                                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">{step.detail}</p>
-                                </div>
-                            </li>
-                        ))}
-                    </ol>
-                    <p className="mt-3 text-[11.5px] leading-relaxed text-ink-soft">
-                        Counselling schedules and seat matrices are published by the authority itself. Always confirm dates on the
-                        official portal — we help you interpret them, we do not replace them.
-                    </p>
+                <SectionCard title="Official counselling routes" icon="Landmark">
+                    <p className="text-sm leading-relaxed text-ink-soft">An authority can differ by programme, seat type and year. We show only selected source-reviewed routes, not an automatic state authority or a live application status.</p>
+                    {routes.length ? (
+                        <div className="mt-4 grid gap-3 lg:grid-cols-2">{routes.map(route => <OfficialRouteCard key={route.id} route={route} />)}</div>
+                    ) : <p className="mt-3 rounded-xl border border-line bg-muted/30 p-3 text-sm text-ink-soft">We have not verified a state-specific route for this state in this directory. Confirm the designated authority with the official institution and programme notices.</p>}
+                    <Link href="/counselling-authorities" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Browse national and selected state authorities</Link>
+                </SectionCard>
+                <SectionCard title="Before you register or fill choices" icon="FileText">
+                    <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-ink-soft">{COUNSELLING_CHECKLIST.map(step => <li key={step}>{step}</li>)}</ol>
                 </SectionCard>
 
                 <SectionCard
-                    title={`Counsellors covering ${state.name}`}
-                    icon="UserCheck"
-                    actions={
-                        <Link href="/counsellors" className="link-more whitespace-nowrap">
-                            All counsellors
-                        </Link>
-                    }
-                >
-                    {counsellors.length === 0 ? (
-                        <EmptyState icon="UserCheck" title="No counsellors listed yet" />
-                    ) : (
-                        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {counsellors.map((counsellor) => (
-                                <li key={String(counsellor._id)}>
-                                    <article className="flex h-full flex-col rounded-panel border border-line bg-white p-4 shadow-card">
-                                        <div className="flex items-start gap-3">
-                                            <IconTile icon="UserCheck" tone="teal" />
-                                            <div className="min-w-0">
-                                                <h3 className="truncate text-[13.5px] font-extrabold text-ink">
-                                                    <Link href={`/counsellors/${counsellor.slug}`} className="hover:text-navy-700">
-                                                        {counsellor.name}
-                                                    </Link>
-                                                </h3>
-                                                <p className="mt-0.5 line-clamp-1 text-[11.5px] text-ink-soft">
-                                                    {counsellor.designation ?? 'Admission counsellor'}
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                                            <RatingStars value={counsellor.rating?.average ?? 0} size="sm" count={counsellor.rating?.count} />
-                                            {counsellor.experienceYears ? (
-                                                <Badge tone="neutral">{counsellor.experienceYears}+ yrs</Badge>
-                                            ) : null}
-                                        </div>
-                                        <Link
-                                            href={`/book-counselling?counsellor=${counsellor.slug}&state=${state.slug}`}
-                                            className="mt-auto inline-flex h-9 items-center justify-center rounded-[9px] bg-navy px-3 text-[12px] font-bold text-white hover:bg-navy-800"
-                                        >
-                                            Book a session
-                                        </Link>
-                                    </article>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </SectionCard>
-
-                <SectionCard
-                    title={`Top colleges in ${state.name}`}
+                    title={`Selected published colleges in ${state.name}`}
                     icon="Building2"
                     actions={
                         <Link href={`/colleges/state/${state.slug}`} className="link-more whitespace-nowrap">
-                            All {state.collegeCount} colleges
+                            Browse colleges
                         </Link>
                     }
                 >
@@ -199,20 +115,18 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
                             items={colleges.map((college) => ({
                                 label: college.name,
                                 href: `/colleges/${college.slug}`,
-                                description: `${college.cityName ?? ''} • ${college.ownership}`,
-                                meta: college.ranking?.nirfOverall ? `#${college.ranking.nirfOverall}` : undefined,
+                                description: [college.cityName, college.ownership].filter(Boolean).join(' · '),
                             }))}
                         />
                     )}
                 </SectionCard>
 
                 {cities.length > 0 ? (
-                    <SectionCard title={`Cities in ${state.name}`} icon="MapPin">
+                    <SectionCard title={`Selected listed cities in ${state.name}`} icon="MapPin">
                         <div className="flex flex-wrap gap-1.5">
                             {cities.map((city) => (
                                 <Link key={String(city._id)} href={`/colleges/city/${city.slug}`} className="chip">
                                     {city.name}
-                                    <span className="text-ink-soft">{city.collegeCount}</span>
                                 </Link>
                             ))}
                         </div>
@@ -232,9 +146,9 @@ export default async function CounsellingByStatePage({ params }: { params: Promi
                 </SectionCard>
 
                 <CtaBanner
-                    title={`Talk to a ${state.name} admission counsellor`}
-                    description="Free 30-minute session. Bring your scorecard and we will build a realistic choice list with you."
-                    ctaLabel="Book free counselling"
+                    title="Explore independent admissions guidance"
+                    description="Admission Sathi guidance is separate from official seat allocation. Confirm all current programme requirements and deadlines with the issuer."
+                    ctaLabel="View counselling guidance options"
                     ctaUrl={bookingHref}
                 />
             </div>

@@ -9,6 +9,8 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/college-decision', label: 'College choice worksheet', icon: 'ClipboardList', description: 'Compare colleges using your own criteria', headerParent: '/colleges', footerParent: '/predictors' },
     { url: '/official-exam-resources', label: 'Official exam resources', icon: 'BookOpenCheck', description: 'Issuer-provided preparation links', headerParent: '/exams', footerParent: '/resources' },
     { url: '/career-explorer', label: 'Career explorer', icon: 'Compass', description: 'Explore study routes and career pathways', headerParent: '/counselling', footerParent: '/counselling' },
+    { url: '/scholarship-finder', label: 'Scholarship finder', icon: 'Award', description: 'Explore reviewed government scholarship schemes', headerParent: '/education-loans', footerParent: '/education-loans' },
+    { url: '/counselling-authorities', label: 'Official counselling authorities', icon: 'Landmark', description: 'Find the official national and state seat-allocation portals', headerParent: '/counselling', footerParent: '/counselling' },
 ] as const;
 
 const normalizedPath = (url: string) => url.split(/[?#]/, 1)[0].replace(/\/$/, '');

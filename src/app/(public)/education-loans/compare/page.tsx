@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { Badge, EmptyState } from '@/components/ui/primitives';
 import { listLoanProviders } from '@/services/finance.service';
-import { formatCompactINR } from '@/lib/utils';
+import { isDemoLoanProvider, recordedLoanRange, recordedLoanMoney, recordedLoanDuration, recordedLoanRate, recordedLoanPositiveFlag, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function CompareLoansPage() {
-    const providers = await listLoanProviders();
+    const providers = (await listLoanProviders()).filter(provider => !isDemoLoanProvider(provider));
 
     return (
         <>
@@ -31,7 +31,7 @@ export default async function CompareLoansPage() {
             <PageHeader
                 eyebrow="Loan tools"
                 title="Compare education loans"
-                description="The full comparison, in one table. Sorted by the lowest starting interest rate."
+                description="Side-by-side editorial fields, sorted by lender name. These are not current verified offers or rankings."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Education loans', href: '/education-loans' },
@@ -40,9 +40,9 @@ export default async function CompareLoansPage() {
             />
 
             <div className="shell space-y-4 py-6">
-                <SectionCard title={`${providers.length} lenders compared`} icon="GitCompare">
+                <SectionCard title={`${providers.length} catalogue lender profiles`} icon="GitCompare">
                     {providers.length === 0 ? (
-                        <EmptyState icon="Landmark" title="No lenders published yet" />
+                        <EmptyState icon="Landmark" title="No non-demonstration lender profiles published" />
                     ) : (
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[900px] text-left text-[12px]">
@@ -62,7 +62,7 @@ export default async function CompareLoansPage() {
                                 </thead>
                                 <tbody>
                                     {[...providers]
-                                        .sort((a, b) => (a.interestRateMin ?? 99) - (b.interestRateMin ?? 99))
+                                        .sort((a, b) => a.name.localeCompare(b.name))
                                         .map((provider) => (
                                             <tr key={String(provider._id)} className="border-b border-line/70 last:border-0">
                                                 <td className="py-2.5 pr-3">
@@ -74,30 +74,26 @@ export default async function CompareLoansPage() {
                                                     </Link>
                                                     {provider.isFeatured ? (
                                                         <Badge tone="orange" className="ml-1.5">
-                                                            Popular
+                                                            Featured listing
                                                         </Badge>
                                                     ) : null}
                                                 </td>
                                                 <td className="py-2.5 pr-3 text-ink-soft">{provider.providerType}</td>
                                                 <td className="py-2.5 pr-3 font-bold text-ink">
-                                                    {provider.interestRateMin}% – {provider.interestRateMax}%
+                                                    {recordedLoanRange(provider.interestRateMin, provider.interestRateMax)}
                                                 </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{formatCompactINR(provider.maxLoanAmount)}</td>
+                                                <td className="py-2.5 pr-3 text-ink-soft">{recordedLoanMoney(provider.maxLoanAmount)}</td>
                                                 <td className="py-2.5 pr-3 text-ink-soft">
-                                                    {formatCompactINR(provider.maxLoanAmountWithoutCollateral)}
+                                                    {recordedLoanMoney(provider.maxLoanAmountWithoutCollateral)}
                                                 </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{provider.moratoriumMonths ?? 0} mo</td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{provider.maxTenureYears ?? '—'} yrs</td>
+                                                <td className="py-2.5 pr-3 text-ink-soft">{recordedLoanDuration(provider.moratoriumMonths, 'months')}</td>
+                                                <td className="py-2.5 pr-3 text-ink-soft">{recordedLoanDuration(provider.maxTenureYears, 'years')}</td>
                                                 <td className="py-2.5 pr-3 text-ink-soft">
-                                                    {provider.processingFeePercent === 0 ? 'Nil' : `${provider.processingFeePercent}%`}
+                                                    {recordedLoanRate(provider.processingFeePercent)}
                                                 </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{provider.processingTimeDays ?? '—'}</td>
+                                                <td className="py-2.5 pr-3 text-ink-soft">{provider.processingTimeDays?.trim() || 'Not recorded'}</td>
                                                 <td className="py-2.5">
-                                                    {provider.coversAbroad ? (
-                                                        <Badge tone="green">Yes</Badge>
-                                                    ) : (
-                                                        <Badge tone="neutral">No</Badge>
-                                                    )}
+                                                    {recordedLoanPositiveFlag(provider.coversAbroad)}
                                                 </td>
                                             </tr>
                                         ))}
@@ -106,15 +102,16 @@ export default async function CompareLoansPage() {
                         </div>
                     )}
                     <p className="mt-3 rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[11.5px] text-orange-700">
-                        Rates and limits shown are demonstration values maintained in the admin dashboard. Confirm current
-                        terms directly with the lender before applying.
+                        {LOAN_CATALOGUE_NOTICE}
                     </p>
                 </SectionCard>
 
+                <Link href="/education-funding" className="inline-block font-semibold text-navy-700 underline">Review official funding resources</Link>
+
                 <CtaBanner
                     title="Not sure which lender fits your profile?"
-                    description="Share your details and a finance counsellor will shortlist lenders for you — free."
-                    ctaLabel="Get lender recommendations"
+                    description="Explore the official application portals and ask lenders for current written terms."
+                    ctaLabel="Ask about funding options"
                     ctaUrl="/book-counselling?type=loan"
                 />
             </div>

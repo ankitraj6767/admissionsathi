@@ -68,13 +68,16 @@ export function useComparison(maxColleges: number = COMPARISON_MAX) {
     }, [maxColleges]);
 
     const add = useCallback(
-        (slug: string) => {
+        (slug: string, limitOverride: number = maxColleges) => {
             const current = read();
+            const limit = Number.isFinite(limitOverride)
+                ? Math.min(maxColleges, COMPARISON_MAX, Math.max(0, Math.floor(limitOverride)))
+                : Math.min(maxColleges, COMPARISON_MAX);
             const [valid] = normalizeComparisonSlugs(slug, 1);
             if (!valid || valid !== slug) return { ok: false as const, error: 'This college cannot be added.' };
             if (current.includes(valid)) return { ok: true as const };
-            if (current.length >= maxColleges) {
-                return { ok: false as const, error: `You can compare up to ${maxColleges} colleges.` };
+            if (current.length >= limit) {
+                return { ok: false as const, error: limitOverride === maxColleges ? `You can compare up to ${limit} colleges.` : `You can add up to ${limit} colleges here. Remove a choice before adding another.` };
             }
             replace([...current, valid]);
             return { ok: true as const };

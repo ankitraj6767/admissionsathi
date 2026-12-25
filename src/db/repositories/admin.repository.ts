@@ -5,7 +5,7 @@ import '@/db/models';
 import { connectToDatabase } from '@/db/connect';
 import { escapeRegex } from '@/lib/utils';
 import { StaleDataError } from '@/lib/action-helpers';
-import { paginate } from './base.repository';
+
 import type { Paginated } from '@/types/common';
 
 /**
@@ -28,7 +28,17 @@ export async function paginateAdminDocs(
     model: Model<AdminDoc>,
     args: AdminListArgs,
 ): Promise<Paginated<AdminDoc>> {
-    return paginate<AdminDoc>(model, args);
+    // An admin outage is not a genuinely empty collection. Let the admin
+    // error boundary handle connection/query failures instead of returning zeros.
+    await connectToDatabase();
+    const page = Number.isFinite(args.page) ? Math.max(1, Math.min(10_000, Math.floor(args.page!))) : 1;
+    const pageSize = Number.isFinite(args.pageSize) ? Math.max(1, Math.min(100, Math.floor(args.pageSize!))) : 20;
+    const [items, total] = await Promise.all([
+        model.find(args.filter).sort(args.sort).skip((page - 1) * pageSize).limit(pageSize).maxTimeMS(8_000).lean<AdminDoc[]>().exec(),
+        model.countDocuments(args.filter).maxTimeMS(8_000).exec(),
+    ]);
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    return { items, total, page, pageSize, totalPages, hasNext: page < totalPages, hasPrev: page > 1 };
 }
 
 export async function findAdminDocById(
@@ -172,11 +182,13 @@ export async function bulkSetAdminDocValues(
 /** Document counts per status, for the admin listing filter chips. */
 export async function aggregateAdminStatusCounts(
     model: Model<AdminDoc>,
+    statusField: 'status' | 'moderationStatus' = 'status',
 ): Promise<{ _id: string; count: number }[]> {
     await connectToDatabase();
     return model
         .aggregate<{ _id: string; count: number }>([
-            { $group: { _id: '$status', count: { $sum: 1 } } },
+            { $match: { isDeleted: { $ne: true } } },
+            { $group: { _id: '$' + statusField, count: { $sum: 1 } } },
         ])
         .exec();
 }

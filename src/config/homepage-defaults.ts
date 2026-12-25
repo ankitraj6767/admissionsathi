@@ -111,7 +111,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         ctaUrl: '/compare-colleges',
         config: {
             maxColleges: 4,
-            /** Pre-filled example colleges (slugs). Users can remove/replace them. */
+            /** Suggested starter colleges; students choose whether to add them. */
             defaultCollegeSlugs: [],
             suggestionLimit: 3,
         },

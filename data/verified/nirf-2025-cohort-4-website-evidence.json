@@ -1,0 +1,410 @@
+{
+  "retrievedOn": "2026-12-26",
+  "evidence": [
+    {
+      "sourceId": "IR-L-U-0358",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Cuttack",
+      "nirfState": "Odisha",
+      "ownershipSource": "https://nluo.ac.in/about/",
+      "websiteSource": "https://nluo.ac.in/about/",
+      "website": "https://nluo.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0063",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Patna",
+      "nirfState": "Bihar",
+      "ownershipSource": "https://www.cnlu.ac.in/wp-content/uploads/2025/04/CHANAKYA-NATIONAL-LAW-UNIVERSITY-ACT-2006.pdf#page=1",
+      "websiteSource": "https://www.cnlu.ac.in/wp-content/uploads/2025/04/CHANAKYA-NATIONAL-LAW-UNIVERSITY-ACT-2006.pdf#page=1",
+      "website": "https://www.cnlu.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0511",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Lucknow",
+      "nirfState": "Uttar Pradesh",
+      "ownershipSource": "https://www.indiacode.nic.in/bitstream/123456789/17518/1/english_28_of_2005.pdf#page=1",
+      "websiteSource": "https://consortiumofnlus.ac.in/clat-2026/nlus/brochure/RMLNLU.pdf#page=6",
+      "website": "https://www.rmlnlu.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0062",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Gaya",
+      "nirfState": "Bihar",
+      "ownershipSource": "https://www.cusb.ac.in/images/2025/admission_25/ug/cusb%20information%20bulletin%202025%20ug.pdf#page=3",
+      "websiteSource": "https://www.cusb.ac.in/images/2025/admission_25/ug/cusb%20information%20bulletin%202025%20ug.pdf#page=3",
+      "website": "https://www.cusb.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0285",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Bhopal",
+      "nirfState": "Madhya Pradesh",
+      "ownershipSource": "https://nliu.ac.in/wp-content/uploads/2026/03/MCLIS-Admission_2026-18-March-2026.pdf#page=4",
+      "websiteSource": "https://nliu.ac.in/wp-content/uploads/2026/03/MCLIS-Admission_2026-18-March-2026.pdf#page=4",
+      "website": "https://nliu.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0880",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Nagpur",
+      "nirfState": "Maharashtra",
+      "ownershipSource": "https://www.nlunagpur.ac.in/about_nlu.php",
+      "websiteSource": "https://www.nlunagpur.ac.in/about_nlu.php",
+      "website": "https://www.nlunagpur.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0600",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Ranchi",
+      "nirfState": "Jharkhand",
+      "ownershipSource": "https://nusrlranchi.ac.in/",
+      "websiteSource": "https://nusrlranchi.ac.in/",
+      "website": "https://nusrlranchi.ac.in/"
+    },
+    {
+      "sourceId": "IR-L-U-0677",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Kamrup",
+      "nirfState": "Assam",
+      "ownershipSource": "https://www.nluassam.ac.in/about_us.php",
+      "websiteSource": "https://www.nluassam.ac.in/about_us.php",
+      "website": "https://www.nluassam.ac.in/"
+    },
+    {
+      "sourceId": "IR-N-C-30756",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "nirfCity": "Rohtak",
+      "nirfState": "Haryana",
+      "ownershipSource": "https://www.pgids.ac.in/",
+      "websiteSource": "https://www.pgids.ac.in/",
+      "website": "https://www.pgids.ac.in/"
+    },
+    {
+      "sourceId": "IR-N-N-153",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "nirfCity": "Mumbai",
+      "nirfState": "Maharashtra",
+      "ownershipSource": "https://nairhospitaldentalcollege.edu.in/pdf/BDS-JOINING-NOTIFICATION-2026-27.pdf#page=1",
+      "websiteSource": "https://nairhospitaldentalcollege.edu.in/pdf/BDS-JOINING-NOTIFICATION-2026-27.pdf#page=1",
+      "website": "https://nairhospitaldentalcollege.edu.in/"
+    },
+    {
+      "sourceId": "IR-N-C-14033",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "nirfCity": "Nagpur",
+      "nirfState": "Maharashtra",
+      "ownershipSource": "https://gdcnagpur.edu.in/",
+      "websiteSource": "https://gdcnagpur.edu.in/",
+      "website": "https://gdcnagpur.edu.in/"
+    },
+    {
+      "sourceId": "IR-N-C-13829",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "nirfCity": "Mumbai",
+      "nirfState": "Maharashtra",
+      "ownershipSource": "https://gdcmumbai.edu.in/about-us/",
+      "websiteSource": "https://gdcmumbai.edu.in/about-us/",
+      "website": "https://gdcmumbai.edu.in/"
+    },
+    {
+      "sourceId": "IR-N-C-6548",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "nirfCity": "Pondicherry",
+      "nirfState": "Pondicherry",
+      "ownershipSource": "https://mgpgi.py.gov.in/about-us",
+      "websiteSource": "https://mgpgi.py.gov.in/about-us",
+      "website": "https://mgpgi.py.gov.in/"
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "nirfCity": "Thiruvananthapuram",
+      "nirfState": "Kerala",
+      "ownershipSource": "https://www.cet.ac.in/the-college/",
+      "websiteSource": "https://www.cet.ac.in/the-college/",
+      "website": "https://www.cet.ac.in/"
+    },
+    {
+      "sourceId": "IR-A-U-0575",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "nirfCity": "Kolkata",
+      "nirfState": "West Bengal",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf",
+      "websiteSource": "https://jadavpuruniversity.in/storage/2024/06/EOA-Report-2024-2025.pdf#page=1",
+      "website": "https://jadavpuruniversity.in/"
+    },
+    {
+      "sourceId": "IR-A-U-0284",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "nirfCity": "Bhopal",
+      "nirfState": "Madhya Pradesh",
+      "ownershipSource": "https://www.manit.ac.in/sites/default/files/RevisedChange%20in%20name%20of%20the%20Administrative%20Ministry%20of%20the%20Institute_0.pdf#page=1",
+      "websiteSource": "https://www.manit.ac.in/sites/default/files/RevisedChange%20in%20name%20of%20the%20Administrative%20Ministry%20of%20the%20Institute_0.pdf#page=1",
+      "website": "https://www.manit.ac.in/"
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "nirfCity": "Vijayawada",
+      "nirfState": "Andhra Pradesh",
+      "ownershipSource": "https://spav.ac.in/2024/pdf/B.Arch%20Brochure%202024.pdf#page=2",
+      "websiteSource": "https://spav.ac.in/2024/pdf/B.Arch%20Brochure%202024.pdf#page=2",
+      "website": "https://spav.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Mohali",
+      "nirfState": "Punjab",
+      "ownershipSource": "https://www.pharma-dept.gov.in/en/agencies-under-department",
+      "websiteSource": "https://pharma-dept.gov.in/en/niper",
+      "website": "https://www.niper.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-I-1073",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Guwahati",
+      "nirfState": "Assam",
+      "ownershipSource": "https://www.pharma-dept.gov.in/en/agencies-under-department",
+      "websiteSource": "https://pharma-dept.gov.in/en/niper",
+      "website": "https://www.niperguwahati.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-N-26",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Lucknow",
+      "nirfState": "Uttar Pradesh",
+      "ownershipSource": "https://www.pharma-dept.gov.in/en/agencies-under-department",
+      "websiteSource": "https://pharma-dept.gov.in/en/niper",
+      "website": "https://niperraebareli.edu.in/"
+    },
+    {
+      "sourceId": "IR-P-U-0853",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Delhi",
+      "nirfState": "Delhi",
+      "ownershipSource": "https://dpsru.edu.in/aboutUs",
+      "websiteSource": "https://dpsru.edu.in/aboutUs",
+      "website": "https://dpsru.edu.in/"
+    },
+    {
+      "sourceId": "IR-P-U-0372",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Bathinda",
+      "nirfState": "Punjab",
+      "ownershipSource": "https://www.cup.edu.in/about_1",
+      "websiteSource": "https://www.cup.edu.in/about_1",
+      "website": "https://www.cup.edu.in/"
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Gandhinagar",
+      "nirfState": "Gujarat",
+      "ownershipSource": "https://www.pharma-dept.gov.in/en/agencies-under-department",
+      "websiteSource": "https://pharma-dept.gov.in/en/niper",
+      "website": "https://www.niperahm.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0293",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Mumbai",
+      "nirfState": "Maharashtra",
+      "ownershipSource": "https://www.cife.edu.in/about-cife",
+      "websiteSource": "https://www.cife.edu.in/about-cife",
+      "website": "https://www.cife.edu.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0554",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Pantnagar",
+      "nirfState": "Uttarakhand",
+      "ownershipSource": "https://icar.gov.in/sites/default/files/Circulars/ICAR-Telephone-Directory-2026.pdf#page=208",
+      "websiteSource": "https://www.gbpuat.ac.in/",
+      "website": "https://www.gbpuat.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0159",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Hisar",
+      "nirfState": "Haryana",
+      "ownershipSource": "https://www.hau.ac.in/pages/about",
+      "websiteSource": "https://www.hau.ac.in/pages/about",
+      "website": "https://www.hau.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0248",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Bengaluru",
+      "nirfState": "Karnataka",
+      "ownershipSource": "https://www.uasbangalore.edu.in/en/org-set-up/",
+      "websiteSource": "https://www.uasbangalore.edu.in/en/org-set-up/",
+      "website": "https://www.uasbangalore.edu.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Thrissur",
+      "nirfState": "Kerala",
+      "ownershipSource": "https://www.kau.in/sites/default/files/documents/kau_act_0.pdf#page=2",
+      "websiteSource": "https://www.kau.in/sites/default/files/documents/kau_act_0.pdf#page=2",
+      "website": "https://www.kau.in/"
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Thanjavur",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://mofpi.gov.in/api/documents/file/Final%20MOFPI_Annual%20Report_2025-26_English_03.09.2026_Web.pdf#page=127",
+      "websiteSource": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf#page=1",
+      "website": "https://niftem-t.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0075",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Samastipur",
+      "nirfState": "Bihar",
+      "ownershipSource": "https://rpcau.ac.in/contact-us/",
+      "websiteSource": "https://rpcau.ac.in/contact-us/",
+      "website": "https://rpcau.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0568",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Nadia",
+      "nirfState": "West Bengal",
+      "ownershipSource": "https://bckv.edu.in/images/pdf/SSR-University_bckv.pdf#page=131",
+      "websiteSource": "https://bckv.edu.in/images/pdf/SSR-University_bckv.pdf#page=131",
+      "website": "https://bckv.edu.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0048",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Jorhat",
+      "nirfState": "Assam",
+      "ownershipSource": "https://aau.ac.in/about",
+      "websiteSource": "https://aau.ac.in/about",
+      "website": "https://aau.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0360",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Khordha",
+      "nirfState": "Odisha",
+      "ownershipSource": "https://ouat.ac.in/wp-content/uploads/2026/06/Post-Graduate-Prosectus-for-the-session-2026-27.pdf#page=5",
+      "websiteSource": "https://ouat.ac.in/wp-content/uploads/2026/06/Post-Graduate-Prosectus-for-the-session-2026-27.pdf#page=5",
+      "website": "https://ouat.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0181",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Solan",
+      "nirfState": "Himachal Pradesh",
+      "ownershipSource": "https://icar.gov.in/sites/default/files/Circulars/ICAR-Telephone-Directory-2026.pdf#page=208",
+      "websiteSource": "https://www.yspuniversity.ac.in/",
+      "website": "https://www.yspuniversity.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Sonipat",
+      "nirfState": "Haryana",
+      "ownershipSource": "https://mofpi.gov.in/api/documents/file/Final%20MOFPI_Annual%20Report_2025-26_English_03.09.2026_Web.pdf#page=127",
+      "websiteSource": "https://www.niftem.ac.in/storage/tenders/documents/tender_1780403655_Tender%20%282%29.pdf#page=1",
+      "website": "https://www.niftem.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0496",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Aligarh",
+      "nirfState": "Uttar Pradesh",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=235",
+      "websiteSource": "https://www.amu.ac.in/about-us/facts",
+      "website": "https://www.amu.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0042",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Hyderabad",
+      "nirfState": "Telangana",
+      "ownershipSource": "https://www.uohyd.ac.in/about/overview",
+      "websiteSource": "https://www.uohyd.ac.in/about/overview",
+      "website": "https://www.uohyd.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0439",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Chennai",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf",
+      "websiteSource": "https://onlinecde.annauniv.edu/pluginfile.php/46866/mod_resource/content/1/UGC_Portal1.pdf#page=1",
+      "website": "https://www.annauniv.edu/"
+    },
+    {
+      "sourceId": "IR-O-U-0006",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Visakhapatnam",
+      "nirfState": "Andhra Pradesh",
+      "ownershipSource": "https://www.andhrauniversity.edu.in/img/pdf/sde/cdoe/Application%20submitted%20to%20UGC%20DEB%20on%2024-12-2023.pdf#page=1",
+      "websiteSource": "https://www.andhrauniversity.edu.in/img/pdf/sde/cdoe/Application%20submitted%20to%20UGC%20DEB%20on%2024-12-2023.pdf#page=1",
+      "website": "https://www.andhrauniversity.edu.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0260",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Thiruvananthapuram",
+      "nirfState": "Kerala",
+      "ownershipSource": "https://keralauniversity.ac.in/pdfs/Annual_Report-2024.pdf#page=1",
+      "websiteSource": "https://keralauniversity.ac.in/pdfs/Annual_Report-2024.pdf#page=1",
+      "website": "https://keralauniversity.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Delhi",
+      "nirfState": "Delhi",
+      "ownershipSource": "https://hinducollege.ac.in/download/IQAC/AQAR%202021-22.pdf#page=2",
+      "websiteSource": "https://hinducollege.ac.in/download/IQAC/AQAR%202021-22.pdf#page=2",
+      "website": "https://hinducollege.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-6425",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Delhi",
+      "nirfState": "Delhi",
+      "ownershipSource": "https://www.hansrajcollege.ac.in/files/AQAR_Hansraj_FINAL.pdf#page=1",
+      "websiteSource": "https://www.hansrajcollege.ac.in/files/AQAR_Hansraj_FINAL.pdf#page=1",
+      "website": "https://www.hansrajcollege.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "New Delhi",
+      "nirfState": "Delhi",
+      "ownershipSource": "https://lsr.edu.in/wp-content/uploads/2022/07/NAAC-SSR-2021.pdf#page=12",
+      "websiteSource": "https://lsr.edu.in/wp-content/uploads/2022/07/NAAC-SSR-2021.pdf#page=12",
+      "website": "https://lsr.edu.in/"
+    },
+    {
+      "sourceId": "IR-C-C-6380",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "New Delhi",
+      "nirfState": "Delhi",
+      "ownershipSource": "https://www.andcollege.du.ac.in/uploads/rti/newfiles/ATR%20CAG%202021-22.pdf#page=2",
+      "websiteSource": "https://www.andcollege.du.ac.in/uploads/rti/newfiles/ATR%20CAG%202021-22.pdf#page=2",
+      "website": "https://www.andcollege.du.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-43671",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Thiruvananthapuram",
+      "nirfState": "Kerala",
+      "ownershipSource": "https://collegiateedu.kerala.gov.in/?page_id=179",
+      "websiteSource": "https://universitycollege.ac.in/?page_id=584",
+      "website": "https://universitycollege.ac.in/"
+    }
+  ]
+}

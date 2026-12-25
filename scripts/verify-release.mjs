@@ -9,9 +9,13 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 export function offlineReleaseEnv(source = process.env) {
     return {
         ...source,
-        MONGODB_URI: 'mongodb://127.0.0.1:27017/admission-sathi',
-        MONGODB_DB_NAME: 'admission-sathi',
-        AUTH_SECRET: 'build-time-placeholder-secret-value',
+        ADMISSIONSATHI_OFFLINE_BUILD: '1',
+        // Explicit blanks prevent dotenv/Next from loading live credentials. The build-time
+        // env loader supplies its own fail-closed placeholders when these are absent.
+        // A configured URI would correctly enable the production static-read failure guard.
+        MONGODB_URI: '',
+        MONGODB_DB_NAME: '',
+        AUTH_SECRET: '',
         EMAIL_PROVIDER: 'console',
         SMS_PROVIDER: 'console',
         WHATSAPP_PROVIDER: 'console',
@@ -37,14 +41,19 @@ export function releaseSteps({ testsOnly = false } = {}) {
 
 function main() {
     const args = process.argv.slice(2);
-    if (args.some(arg => arg !== '--tests-only')) {
-        console.error('Usage: node scripts/verify-release.mjs [--tests-only]');
+    if (args.some(arg => arg !== '--tests-only' && arg !== '--plan')) {
+        console.error('Usage: node scripts/verify-release.mjs [--tests-only] [--plan]');
         return 2;
     }
+    const steps = releaseSteps({ testsOnly: args.includes('--tests-only') });
+    if (args.includes('--plan')) {
+        console.log(steps.map(([label]) => label).join('\n'));
+        return 0;
+    }
     const env = offlineReleaseEnv();
-    for (const [label, args] of releaseSteps({ testsOnly: args.includes('--tests-only') })) {
+    for (const [label, stepArgs] of steps) {
         console.log('\n=== ' + label + ' ===');
-        const result = spawnSync(process.execPath, args, { cwd: root, env, stdio: 'inherit', shell: false });
+        const result = spawnSync(process.execPath, stepArgs, { cwd: root, env, stdio: 'inherit', shell: false });
         if (result.error || result.status !== 0) {
             console.error('Release gate failed: ' + label);
             return result.status ?? 1;

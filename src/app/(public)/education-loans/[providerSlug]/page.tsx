@@ -10,14 +10,13 @@ import {
     RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
-import { Badge } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { ExternalLink } from 'lucide-react';
 import { getLoanProvider } from '@/services/finance.service';
 import { displayHost, safeWebUrl } from '@/lib/url';
-import { formatCompactINR } from '@/lib/utils';
+import { isDemoLoanProvider, isDemoLoanProduct, recordedLoanRange, recordedLoanMoney, recordedLoanDuration, recordedLoanRate, recordedLoanPositiveFlag, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
+import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
 export async function generateMetadata({
     params,
@@ -26,12 +25,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { providerSlug } = await params;
     const detail = await getLoanProvider(providerSlug);
-    if (!detail) {
+    if (!detail || isDemoLoanProvider(detail.provider)) {
         return buildMetadata({ title: 'Lender not found', path: `/education-loans/${providerSlug}`, noIndex: true });
     }
     const { provider } = detail;
     return buildMetadata({
-        title: provider.seo?.title ?? `${provider.name} Education Loan — Rate, Eligibility & Documents`,
+        title: provider.seo?.title ?? `${provider.name} Education loan — Recorded lender profile`,
         description: provider.seo?.description ?? provider.summary,
         path: `/education-loans/${provider.slug}`,
     });
@@ -44,13 +43,11 @@ export default async function LoanProviderPage({
 }) {
     const { providerSlug } = await params;
     const detail = await getLoanProvider(providerSlug);
-    if (!detail) notFound();
+    if (!detail || isDemoLoanProvider(detail.provider)) notFound();
 
-    const { provider, products } = detail;
+    const { provider } = detail;
+    const products = detail.products.filter(product => !isDemoLoanProduct(product));
     const applyHref = safeWebUrl(provider.applyUrl);
-    const faqJson = buildFaqJsonLd(
-        (provider.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })),
-    );
 
     return (
         <>
@@ -61,7 +58,6 @@ export default async function LoanProviderPage({
                         { label: 'Education loans', href: '/education-loans' },
                         { label: provider.name, href: `/education-loans/${provider.slug}` },
                     ]),
-                    ...(faqJson ? [faqJson] : []),
                 ]}
             />
 
@@ -77,7 +73,7 @@ export default async function LoanProviderPage({
                 actions={
                     <>
                         <Link
-                            href={`/education-loans/calculator?rate=${provider.interestRateMin}`}
+                            href="/education-loans/calculator"
                             className="inline-flex h-10 items-center rounded-[10px] bg-white px-4 text-[13px] font-bold text-navy-800"
                         >
                             Calculate EMI
@@ -86,7 +82,7 @@ export default async function LoanProviderPage({
                             href="/book-counselling?type=loan"
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                         >
-                            Apply with help
+                            Ask about funding
                         </Link>
                     </>
                 }
@@ -95,32 +91,32 @@ export default async function LoanProviderPage({
             <div className="shell py-6">
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <div className="space-y-4">
-                        <SectionCard title="Loan terms at a glance" icon="Landmark">
+                        <SectionCard title="Recorded loan terms (unverified)" icon="Landmark">
                             <KeyValueGrid
                                 columns={4}
                                 items={[
                                     {
                                         label: 'Interest rate',
-                                        value: `${provider.interestRateMin}% – ${provider.interestRateMax}%`,
+                                        value: recordedLoanRange(provider.interestRateMin, provider.interestRateMax),
                                     },
-                                    { label: 'Maximum sanction', value: formatCompactINR(provider.maxLoanAmount) },
+                                    { label: 'Maximum sanction', value: recordedLoanMoney(provider.maxLoanAmount) },
                                     {
                                         label: 'Collateral-free up to',
-                                        value: formatCompactINR(provider.maxLoanAmountWithoutCollateral),
+                                        value: recordedLoanMoney(provider.maxLoanAmountWithoutCollateral),
                                     },
-                                    { label: 'Moratorium', value: `${provider.moratoriumMonths ?? 0} months` },
-                                    { label: 'Maximum tenure', value: `${provider.maxTenureYears ?? '—'} years` },
+                                    { label: 'Moratorium', value: recordedLoanDuration(provider.moratoriumMonths, 'months') },
+                                    { label: 'Maximum tenure', value: recordedLoanDuration(provider.maxTenureYears, 'years') },
                                     {
                                         label: 'Processing fee',
-                                        value: provider.processingFeePercent === 0 ? 'Nil' : `${provider.processingFeePercent}%`,
+                                        value: recordedLoanRate(provider.processingFeePercent),
                                     },
-                                    { label: 'Processing time', value: provider.processingTimeDays ?? '—' },
-                                    { label: 'Study abroad', value: provider.coversAbroad ? 'Covered' : 'Not covered' },
+                                    { label: 'Processing time', value: provider.processingTimeDays?.trim() || 'Not recorded' },
+                                    { label: 'Study abroad', value: recordedLoanPositiveFlag(provider.coversAbroad) },
                                 ]}
                             />
                             <DataNotice
                                 className="mt-3"
-                                note="Terms shown are demonstration values maintained in the admin dashboard. Confirm current rates and charges with the lender."
+                                note={LOAN_CATALOGUE_NOTICE}
                             />
                         </SectionCard>
 
@@ -128,12 +124,12 @@ export default async function LoanProviderPage({
                             <RichText html={provider.detailsHtml} />
                         </SectionCard>
 
-                        <SectionCard title="Eligibility" icon="ShieldCheck">
+                        <SectionCard title="Recorded eligibility guidance (confirm with lender)" icon="ShieldCheck">
                             <RichText html={provider.eligibilityHtml} />
                         </SectionCard>
 
                         {products.length > 0 ? (
-                            <SectionCard title="Loan products" icon="Wallet">
+                            <SectionCard title="Recorded loan products (unverified)" icon="Wallet">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-[12.5px]">
                                         <thead>
@@ -151,17 +147,13 @@ export default async function LoanProviderPage({
                                                     <td className="py-2.5 pr-3 font-semibold text-ink">{product.name}</td>
                                                     <td className="py-2.5 pr-3 text-ink-soft">{product.purpose}</td>
                                                     <td className="py-2.5 pr-3 text-ink">
-                                                        {product.interestRateMin}% – {product.interestRateMax}%
+                                                        {recordedLoanRange(product.interestRateMin, product.interestRateMax)}
                                                     </td>
                                                     <td className="py-2.5 pr-3 text-ink-soft">
-                                                        {formatCompactINR(product.minAmount)} – {formatCompactINR(product.maxAmount)}
+                                                        {recordedLoanRange(product.minAmount, product.maxAmount, 'money')}
                                                     </td>
                                                     <td className="py-2.5">
-                                                        {product.collateralFree ? (
-                                                            <Badge tone="green">Yes</Badge>
-                                                        ) : (
-                                                            <Badge tone="neutral">No</Badge>
-                                                        )}
+                                                        {recordedLoanPositiveFlag(product.collateralFree)}
                                                     </td>
                                                 </tr>
                                             ))}
@@ -172,7 +164,7 @@ export default async function LoanProviderPage({
                         ) : null}
 
                         {provider.faqs?.length ? (
-                            <SectionCard title="FAQs" icon="CircleHelp">
+                            <SectionCard title="Recorded profile FAQs (verify terms)" icon="CircleHelp">
                                 <FaqAccordion faqs={provider.faqs.map((f) => ({ question: f.question, answer: f.answer }))} />
                             </SectionCard>
                         ) : null}
@@ -184,10 +176,10 @@ export default async function LoanProviderPage({
                           rather than replacing it.
                         */}
                         {applyHref ? (
-                            <SectionCard title={`Apply with ${provider.name}`} icon="ExternalLink">
+                            <SectionCard title={`Recorded application link for ${provider.name}`} icon="ExternalLink">
                                 <p className="text-[12.5px] text-ink-soft">
                                     You will continue on {displayHost(applyHref)}. Admission Sathi does
-                                    not process loan applications.
+                                    not process loan applications. Independently confirm this is the lender’s official site before sharing documents.
                                 </p>
                                 <SafeLink
                                     href={applyHref}
@@ -195,7 +187,7 @@ export default async function LoanProviderPage({
                                     className="mt-2.5 h-10 rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white hover:bg-navy-800"
                                     data-analytics="loan_apply_click"
                                 >
-                                    Go to the application
+                                    Open recorded lender link
                                     <ExternalLink className="h-3.5 w-3.5" aria-hidden />
                                     <span className="sr-only">(opens in a new tab)</span>
                                 </SafeLink>
@@ -204,14 +196,14 @@ export default async function LoanProviderPage({
 
                         <CtaBanner
                             title={`Applying to ${provider.name}?`}
-                            description="Get your document set reviewed before you submit — it avoids most rejections."
+                            description="Review the lender’s official criteria and required documents before submitting."
                             ctaLabel="Get free help"
                             ctaUrl="/book-counselling?type=loan"
                         />
                     </div>
 
                     <aside className="space-y-4">
-                        <SectionCard title="Documents required" icon="FileCheck">
+                        <SectionCard title="Recorded document checklist" icon="FileCheck">
                             <ul className="list-disc space-y-1.5 pl-5 text-[12px] text-ink-soft">
                                 {provider.documentsRequired.map((document) => (
                                     <li key={document}>{document}</li>
@@ -223,7 +215,7 @@ export default async function LoanProviderPage({
                             <ul className="space-y-2 text-[12.5px]">
                                 <li>
                                     <Link href="/education-loans/eligibility" className="font-semibold text-navy-600 hover:text-orange">
-                                        Check your eligibility →
+                                        Model a repayment budget →
                                     </Link>
                                 </li>
                                 <li>

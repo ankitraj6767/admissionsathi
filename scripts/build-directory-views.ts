@@ -7,6 +7,10 @@ import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 // Only the deployment's own public links are eligible. Never read searches,
 // analytics, draft records, or user profiles to generate the routing table.
 async function collect(): Promise<DirectoryView[]> {
+    if (process.env.ADMISSIONSATHI_OFFLINE_BUILD === '1') {
+        if (process.env.VERCEL_ENV === 'production') throw new Error('Offline catalog generation is not allowed for a production deployment');
+        return [];
+    }
     if (!process.env.MONGODB_URI) {
         if (process.env.VERCEL_ENV === 'production') throw new Error('A catalog database is required for production');
         return [];

@@ -28,6 +28,7 @@ import { knownRoleKeys, resolveLiveAccess } from '@/lib/auth/live-permissions';
 import { hasSourceClaimPolicy, isSourceClaimField, sourceClaimGuardFields, validateSourceClaimMutation } from '@/lib/admin/source-claims';
 import { requiresRetainedOwner } from '@/lib/auth/owner-safety';
 import { withRetainedRecoveryOwner } from '@/db/repositories/owner-safety.repository';
+import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/lib/admin/list-controls';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import type { Paginated } from '@/types/common';
@@ -326,23 +327,20 @@ export async function listResourceDocs(
 ): Promise<Paginated<Record<string, unknown>>> {
     const model = modelFor(resource);
 
+    const normalized = normalizeAdminListQuery(resource, query);
     const filter: FilterQuery<Record<string, unknown>> = {};
-
-    if (query.q) {
-        const rx = new RegExp(escapeRegex(String(query.q)), 'i');
+    if (normalized.q) {
+        const rx = new RegExp(escapeRegex(normalized.q), 'i');
         filter.$or = resource.searchFields.map((field) => ({ [field]: rx }));
     }
-    if (query.status) filter.status = query.status;
-
-    const sort: Record<string, 1 | -1> = query.sort
-        ? { [query.sort]: query.order === 'asc' ? 1 : -1 }
-        : resource.defaultSort;
+    const status = adminStatusField(resource);
+    if (status && normalized.status) filter[status.field] = normalized.status;
 
     const result = await paginateAdminDocs(model, {
         filter,
-        page: query.page,
+        page: normalized.page,
         pageSize: query.pageSize ?? 20,
-        sort,
+        sort: adminServerSort(resource, normalized),
     });
 
     return toPlain(result) as Paginated<Record<string, unknown>>;
@@ -640,10 +638,12 @@ export async function bulkUpdateStatus(
 const loadStatusCounts = cached(
     async (resource: AdminResource): Promise<Record<string, number>> => {
         const model = modelFor(resource);
-        const rows = await aggregateAdminStatusCounts(model);
-        return Object.fromEntries(rows.filter((r) => r._id).map((r) => [r._id, r.count]));
+        const status = adminStatusField(resource);
+        if (!status) return {};
+        const rows = await aggregateAdminStatusCounts(model, status.field);
+        return Object.fromEntries(rows.filter((row) => status.options.includes(row._id)).map((row) => [row._id, row.count]));
     },
-    ['admin-status-counts'],
+    ['admin-status-counts-v2'],
     { tags: [CACHE_TAGS.adminCounts], revalidate: CACHE_TTL.short },
 );
 

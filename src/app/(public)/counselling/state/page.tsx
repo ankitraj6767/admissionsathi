@@ -6,11 +6,12 @@ import { EmptyState } from '@/components/ui/primitives';
 import { listStates } from '@/db/repositories/geo.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
+import { reviewedStateCounsellingRoutes } from '@/lib/counselling-authorities';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Counselling by State — State Quota, Domicile & Document Rules',
+    title: 'Counselling by State | Reviewed Official Routes & College Directory',
     description:
-        'State-wise admission counselling guidance: counselling authority, domicile rules, choice filling and document verification for every state we cover.',
+        'Browse state college directories and selected source-reviewed counselling authorities. Confirm current programme and quota rules directly with the issuer.',
     path: '/counselling/state',
 });
 
@@ -36,7 +37,7 @@ export default async function CounsellingByStateIndexPage() {
             <PageHeader
                 eyebrow="Directory"
                 title="Counselling by state"
-                description="Every state runs its own counselling authority, quota split and document checklist. Pick your state to see how the process works there."
+                description="Counselling authorities differ by programme, seat type and academic cycle. Explore states and selected verified official routes without assuming a single state-wide process."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Counselling', href: '/counselling' },
@@ -44,15 +45,16 @@ export default async function CounsellingByStateIndexPage() {
                 ]}
                 actions={
                     <Link
-                        href="/book-counselling"
+                        href="/counselling-authorities"
                         className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                     >
-                        Book free counselling
+                        Official authority directory
                     </Link>
                 }
             />
 
             <div className="shell space-y-4 py-6">
+                <section className="rounded-panel border border-line bg-white p-4 shadow-card"><h2 className="font-extrabold text-navy-900">Check the official route before applying</h2><p className="mt-1 text-sm text-ink-soft">The state list is a published college-directory index. A verified route label refers to at least one selected counselling route, not every programme in that state.</p><Link href="/counselling-authorities" className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Browse the national and selected state authority guide</Link></section>
                 {states.length === 0 ? (
                     <EmptyState icon="Map" title="No states published yet" />
                 ) : (
@@ -63,7 +65,7 @@ export default async function CounsellingByStateIndexPage() {
                                 items={group.map((state) => ({
                                     label: state.name,
                                     href: `/counselling/state/${state.slug}`,
-                                    meta: `${state.collegeCount}`,
+                                    meta: reviewedStateCounsellingRoutes(state.slug).length > 0 ? 'Reviewed route available' : undefined,
                                 }))}
                             />
                         </SectionCard>

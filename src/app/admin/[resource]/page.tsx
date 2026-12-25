@@ -8,7 +8,7 @@ import { getAdminResource } from '@/config/admin-resources';
 import { countByStatus, listResourceDocs } from '@/services/admin/crud.service';
 import { requirePermissionPage } from '@/lib/auth/session';
 import { can } from '@/lib/auth/rbac';
-import { CONTENT_STATUS, ENTITY_STATUS, LEAD_STATUSES, MODERATION_STATUSES } from '@/config/constants';
+import { adminBulkOptions, adminStatusField, normalizeAdminListQuery } from '@/lib/admin/list-controls';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,20 +20,6 @@ export async function generateMetadata({
     const { resource } = await params;
     const config = getAdminResource(resource);
     return { title: config?.label ?? 'Admin' };
-}
-
-function statusOptionsFor(model: string): string[] {
-    if (model === 'Lead') return [...LEAD_STATUSES];
-    if (model === 'Review') return [...MODERATION_STATUSES];
-    if (
-        ['College', 'Course', 'Exam', 'Article', 'NewsPost', 'Resource', 'Scholarship', 'LoanProvider', 'Predictor'].includes(
-            model,
-        )
-    ) {
-        return [...CONTENT_STATUS];
-    }
-    if (['CounsellingBooking', 'ContactSubmission', 'User'].includes(model)) return [];
-    return [...ENTITY_STATUS];
 }
 
 export default async function AdminResourceListPage({
@@ -48,20 +34,17 @@ export default async function AdminResourceListPage({
     if (!resource) notFound();
 
     const actor = await requirePermissionPage(resource.permissions.read);
+    const filters = normalizeAdminListQuery(resource, query);
+    const statusOptions = adminStatusField(resource)?.options ?? [];
 
     const [result, statusCounts] = await Promise.all([
         listResourceDocs(resource, {
-            q: query.q,
-            status: query.status,
-            page: Number(query.page) || 1,
+            ...filters,
             pageSize: 20,
-            sort: query.sort,
-            order: query.order === 'asc' ? 'asc' : 'desc',
         }),
-        countByStatus(resource).catch(() => ({})),
+        !filters.q && statusOptions.length ? countByStatus(resource).catch(() => ({})) : Promise.resolve({} as Record<string, number>),
     ]);
 
-    const statusOptions = statusOptionsFor(resource.model);
     const canCreate = can(actor, resource.permissions.create);
 
     return (
@@ -86,13 +69,13 @@ export default async function AdminResourceListPage({
             {Object.keys(statusCounts).length > 0 ? (
                 <div className="mb-3 flex flex-wrap gap-1.5">
                     <Link href={`/admin/${resource.key}`}>
-                        <Badge tone={!query.status ? 'solidNavy' : 'neutral'} size="lg">
-                            All {result.total}
+                        <Badge tone={!filters.status ? 'solidNavy' : 'neutral'} size="lg">
+                            All records
                         </Badge>
                     </Link>
                     {Object.entries(statusCounts).map(([status, count]) => (
                         <Link key={status} href={`/admin/${resource.key}?status=${status}`}>
-                            <Badge tone={query.status === status ? 'solidNavy' : 'neutral'} size="lg">
+                            <Badge tone={filters.status === status ? 'solidNavy' : 'neutral'} size="lg">
                                 {status.replace(/_/g, ' ')} {count}
                             </Badge>
                         </Link>
@@ -101,7 +84,12 @@ export default async function AdminResourceListPage({
             ) : null}
 
             <DataTable
+                key={JSON.stringify([resource.key, filters, result.page])}
                 resourceKey={resource.key}
+                titleField={resource.titleField}
+                filters={filters}
+                softDelete={resource.softDelete}
+                bulkStatusOptions={adminBulkOptions(resource)}
                 columns={resource.columns}
                 rows={result.items}
                 page={result.page}

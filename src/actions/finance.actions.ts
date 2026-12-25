@@ -11,7 +11,7 @@ import type { ActionResult } from '@/types/common';
 const calculatorSchema = z.object({
     courseFee: z.coerce.number().min(0).max(100_000_000).optional(),
     loanAmount: z.coerce.number().min(10_000).max(50_000_000),
-    interestRate: z.coerce.number().min(1).max(30),
+    interestRate: z.coerce.number().min(0).max(30),
     tenureMonths: z.coerce.number().int().min(6).max(360),
     moratoriumMonths: z.coerce.number().int().min(0).max(120).default(0),
     processingFeePercent: z.coerce.number().min(0).max(10).default(0),
