@@ -24,6 +24,9 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/telangana-eapcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Telangana EAPCET historical ranks', icon: 'BarChart3', description: 'Official 2025 phase and category last ranks', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/gujarat-acpc-cutoffs', headerGroup: 'Historical rank evidence', label: 'Gujarat ACPC historical ranks', icon: 'BarChart3', description: 'Official 2026 GUJCET first-round last-admitted ranks', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/tnea-vocational-cutoffs', headerGroup: 'Historical rank evidence', label: 'Tamil Nadu TNEA vocational cutoffs', icon: 'BarChart3', description: 'Official 2024 vocational rank and mark archive', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/karnataka-kcet-cutoffs', headerGroup: 'Historical rank evidence', label: 'Karnataka KCET historical cutoffs', icon: 'BarChart3', description: 'Official 2025 Session 1 selected cutoff ranks', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/kerala-keam-cutoffs', headerGroup: 'Historical rank evidence', label: 'Kerala KEAM historical ranks', icon: 'BarChart3', description: 'Official 2026 second-phase engineering last ranks', headerParent: '/predictors', footerParent: '/predictors' },
+    { url: '/odisha-ojee-cutoffs', headerGroup: 'Historical rank evidence', label: 'Odisha OJEE historical ranks', icon: 'BarChart3', description: 'Official 2025 B.Tech opening/closing rank pairs', headerParent: '/predictors', footerParent: '/predictors' },
 ] as const;
 
 // The database must recognise inactive/archived rows for every bootstrap

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BrandLogo } from '@/components/layout/brand-logo';
+import { BrandLogo, brandEmblemImage } from '@/components/layout/brand-logo';
 import { DEFAULT_BRANDING, type BrandingConfig } from '@/lib/branding';
 
 const branding: BrandingConfig = {
@@ -32,10 +32,12 @@ describe('BrandLogo', () => {
             'href',
             '/',
         );
-        expect(container.querySelector('img')).toHaveAttribute(
-            'src',
-            branding.logoUrl,
-        );
+        const image = container.querySelector('img')!;
+        const light = new URL(image.src, 'https://site.example');
+        expect(light.pathname === '/_next/image' ? light.searchParams.get('url') : image.getAttribute('src')).toBe(branding.logoUrl);
+        expect(image).toHaveAttribute('width','48');
+        expect(image).toHaveAttribute('height','48');
+        expect(image).toHaveAttribute('loading','eager');
         expect(container.querySelector('img')).toHaveClass(
             'h-12',
             'w-12',
@@ -47,10 +49,11 @@ describe('BrandLogo', () => {
         expect(screen.getByText('Find your next step')).toHaveStyle({ color: '#667085' });
 
         rerender(<BrandLogo variant="dark" branding={branding} />);
-        expect(container.querySelector('img')).toHaveAttribute(
-            'src',
-            branding.logoDarkUrl,
-        );
+        const darkImage = container.querySelector('img')!;
+        const dark = new URL(darkImage.src, 'https://site.example');
+        expect(dark.pathname === '/_next/image' ? dark.searchParams.get('url') : darkImage.getAttribute('src')).toBe(branding.logoDarkUrl);
+        expect(darkImage).toHaveAttribute('loading','lazy');
+        expect(darkImage).toHaveAttribute('fetchpriority','low');
         expect(screen.getByText('Campus')).toHaveStyle({ color: '#FFFFFF' });
         expect(screen.getByText('Guide')).toHaveClass('text-orange');
         expect(screen.getByText('Find your next step')).toHaveStyle({
@@ -74,5 +77,11 @@ describe('BrandLogo', () => {
         expect(screen.getByText('Campus')).toBeInTheDocument();
         expect(screen.getByText('Guide')).toBeInTheDocument();
         expect(screen.getByText('Find your next step')).toBeInTheDocument();
+    });
+    it('reserves a compact emblem box and keeps unsupported custom destinations unchanged', () => {
+        const {container} = render(<BrandLogo compact branding={branding} />);
+        expect(container.querySelector('img')).toHaveAttribute('width','44');
+        expect(container.querySelector('img')).toHaveAttribute('height','44');
+        expect(brandEmblemImage('https://other.example/logo.png',44)).toEqual({src:'https://other.example/logo.png'});
     });
 });

@@ -1,0 +1,2074 @@
+{
+  "year": 2026,
+  "phase": "Second Phase Allotment",
+  "issuer": "Office of the Commissioner for Entrance Examinations, Thiruvananthapuram",
+  "reviewedOn": "2026-12-26",
+  "publishedOn": "2026-07-20",
+  "source": "https://cee.kerala.gov.in/keam2026/list/lastrank/lastrank_engg_p2.pdf",
+  "institutions": [
+    {
+      "code": "KKE",
+      "name": "Government Engineering College, Kozhikkode",
+      "type": "G"
+    },
+    {
+      "code": "TVE",
+      "name": "College of Engineering,Thiruvananthapuram.",
+      "type": "G"
+    },
+    {
+      "code": "RET",
+      "name": "Rajagiri School of Engineering and Technology, Ernakulam",
+      "type": "S"
+    },
+    {
+      "code": "KCT",
+      "name": "Kelappaji College of Agricultural Engineering and Food Technology, Tavanur",
+      "type": "G"
+    },
+    {
+      "code": "MAC",
+      "name": "Mar Athanasius College of Engineering, Kothamangalam",
+      "type": "G"
+    },
+    {
+      "code": "TCR",
+      "name": "Govt. Engineering College,Thrissur.",
+      "type": "G"
+    },
+    {
+      "code": "KNR",
+      "name": "Government College of Engineering, Kannur",
+      "type": "G"
+    },
+    {
+      "code": "KTE",
+      "name": "Govt. Rajiv Gandhi Institute of Tech., Kottayam.",
+      "type": "G"
+    },
+    {
+      "code": "NSS",
+      "name": "N S S College of Engineering, Palakkad",
+      "type": "G"
+    },
+    {
+      "code": "PKD",
+      "name": "Government Engineering College, Palakkad",
+      "type": "G"
+    },
+    {
+      "code": "TKM",
+      "name": "T K M College of Engineering, Kollam.",
+      "type": "G"
+    },
+    {
+      "code": "TRV",
+      "name": "Government Engineering College Barton Hill, Thiruvananthapuram",
+      "type": "G"
+    }
+  ],
+  "records": [
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "SM",
+      "rankRaw": "9347",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "EZ",
+      "rankRaw": "14245",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "MU",
+      "rankRaw": "11681",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "LA",
+      "rankRaw": "39051",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "DV",
+      "rankRaw": "54377",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "VK",
+      "rankRaw": "15026",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "BH",
+      "rankRaw": "19454",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "BX",
+      "rankRaw": "60124",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "SC",
+      "rankRaw": "58970",
+      "page": 1
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "EW",
+      "rankRaw": "30308",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "SM",
+      "rankRaw": "1683",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "EZ",
+      "rankRaw": "2541",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "MU",
+      "rankRaw": "2010",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "LA",
+      "rankRaw": "4293",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "DV",
+      "rankRaw": "6824",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "VK",
+      "rankRaw": "4171",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "BH",
+      "rankRaw": "1906",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "BX",
+      "rankRaw": "3878",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "KN",
+      "rankRaw": "17337",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "KU",
+      "rankRaw": "47092",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "SC",
+      "rankRaw": "17440",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "ST",
+      "rankRaw": "55227",
+      "page": 1
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "EW",
+      "rankRaw": "5985",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "SM",
+      "rankRaw": "16028",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "EZ",
+      "rankRaw": "20484",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "MU",
+      "rankRaw": "17091",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "LA",
+      "rankRaw": "22401",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "VK",
+      "rankRaw": "21048",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "BH",
+      "rankRaw": "20632",
+      "page": 1
+    },
+    {
+      "collegeCode": "RET",
+      "branchName": "Applied Electronics & Instrumentation",
+      "category": "SC",
+      "rankRaw": "63887",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "SM",
+      "rankRaw": "17999",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "EZ",
+      "rankRaw": "21080",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "MU",
+      "rankRaw": "21316",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "LA",
+      "rankRaw": "56777",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "DV",
+      "rankRaw": "34855",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "VK",
+      "rankRaw": "26293",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "BH",
+      "rankRaw": "38448",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "BX",
+      "rankRaw": "64860",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "SC",
+      "rankRaw": "45614",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "ST",
+      "rankRaw": "47307",
+      "page": 1
+    },
+    {
+      "collegeCode": "KCT",
+      "branchName": "B.Tech. (Agricultural Engg.)",
+      "category": "EW",
+      "rankRaw": "40711",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "SM",
+      "rankRaw": "5743",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "EZ",
+      "rankRaw": "6709",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "MU",
+      "rankRaw": "6009",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "LA",
+      "rankRaw": "12375",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "DV",
+      "rankRaw": "21628",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "VK",
+      "rankRaw": "8262",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "BH",
+      "rankRaw": "7373",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "KU",
+      "rankRaw": "29083",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "SC",
+      "rankRaw": "29207",
+      "page": 1
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Artificial Intelligence and Machine Learning",
+      "category": "ST",
+      "rankRaw": "27546",
+      "page": 1
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "SM",
+      "rankRaw": "6865",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "EZ",
+      "rankRaw": "8861",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "MU",
+      "rankRaw": "8052",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "LA",
+      "rankRaw": "17684",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "DV",
+      "rankRaw": "19050",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "VK",
+      "rankRaw": "9053",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "BH",
+      "rankRaw": "9303",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "BX",
+      "rankRaw": "26058",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "KN",
+      "rankRaw": "26041",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "KU",
+      "rankRaw": "58843",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "SC",
+      "rankRaw": "36294",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Cyber Physical Systems",
+      "category": "EW",
+      "rankRaw": "16917",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "11788",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "16043",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "14255",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "30329",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "27835",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "12615",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "13185",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "16652",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "53942",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "47343",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "38875",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "48077",
+      "page": 3
+    },
+    {
+      "collegeCode": "KKE",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "25559",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "11535",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "16794",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "14483",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "43926",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "33746",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "13355",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "16252",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "38268",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "48559",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "44476",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "38362",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "23998",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "11841",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "13573",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "13035",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "20636",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "25658",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "13936",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "15180",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "15511",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "32727",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "38237",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "35079",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "60958",
+      "page": 3
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "17938",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "11829",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "13833",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "12895",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "24651",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "32024",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "13977",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "15233",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "26154",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "33182",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "29451",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "43253",
+      "page": 3
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "61172",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "11743",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "17756",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "14634",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "26176",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "36912",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "19046",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "17885",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "34578",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "29081",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "43287",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "48293",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "53225",
+      "page": 3
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "27379",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "11765",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "17421",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "14755",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "44883",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "39048",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "19796",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "16939",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "37077",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "45506",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "47412",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "48450",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "51922",
+      "page": 3
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "36511",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "8100",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "10188",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "8560",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "20914",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "16721",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "9642",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "11798",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "15651",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "17603",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "26008",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "28032",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "50023",
+      "page": 3
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "16894",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "8758",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "11041",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "8970",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "10752",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "21004",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "10871",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "14020",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "14893",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "30218",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "31593",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "28649",
+      "page": 3
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "58930",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "10673",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "13127",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "12577",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "15344",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "31141",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "12143",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "15053",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "11727",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "33388",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "49511",
+      "page": 3
+    },
+    {
+      "collegeCode": "TRV",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "18593",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "SM",
+      "rankRaw": "4984",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "EZ",
+      "rankRaw": "6132",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "MU",
+      "rankRaw": "6143",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "LA",
+      "rankRaw": "8676",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "DV",
+      "rankRaw": "20382",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "VK",
+      "rankRaw": "7239",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "BH",
+      "rankRaw": "5772",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "BX",
+      "rankRaw": "5392",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "KN",
+      "rankRaw": "13625",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "KU",
+      "rankRaw": "20392",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "SC",
+      "rankRaw": "15550",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "ST",
+      "rankRaw": "39690",
+      "page": 3
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Civil Engineering",
+      "category": "EW",
+      "rankRaw": "11758",
+      "page": 3
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "3561",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "5585",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "4813",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "9348",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "12055",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "5208",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "5408",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "32405",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "21143",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "16602",
+      "page": 11
+    },
+    {
+      "collegeCode": "KNR",
+      "branchName": "Computer Science and Engineering",
+      "category": "EW",
+      "rankRaw": "7537",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "3149",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "3764",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "3548",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "5328",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "11435",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "4028",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "3483",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "12678",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "KN",
+      "rankRaw": "15277",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "6912",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "19157",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "47357",
+      "page": 11
+    },
+    {
+      "collegeCode": "KTE",
+      "branchName": "Computer Science and Engineering",
+      "category": "EW",
+      "rankRaw": "4705",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "2286",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "2463",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "2616",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "5533",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "8311",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "2953",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "2375",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "11928",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "KN",
+      "rankRaw": "14545",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "15637",
+      "page": 11
+    },
+    {
+      "collegeCode": "MAC",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "33860",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "3594",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "4923",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "4611",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "9276",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "12597",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "6794",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "4518",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "16707",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "15784",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "19921",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "52478",
+      "page": 11
+    },
+    {
+      "collegeCode": "NSS",
+      "branchName": "Computer Science and Engineering",
+      "category": "EW",
+      "rankRaw": "7010",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "3552",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "7202",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "4649",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "13042",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "12917",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "7172",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "6884",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "19786",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "KN",
+      "rankRaw": "6710",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "20495",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "24607",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "44341",
+      "page": 11
+    },
+    {
+      "collegeCode": "PKD",
+      "branchName": "Computer Science and Engineering",
+      "category": "EW",
+      "rankRaw": "8234",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "947",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "1288",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "1051",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "4605",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "4586",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "1224",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "962",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "9522",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "KN",
+      "rankRaw": "4645",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "9593",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "8152",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "22632",
+      "page": 11
+    },
+    {
+      "collegeCode": "TCR",
+      "branchName": "Computer Science and Engineering",
+      "category": "EW",
+      "rankRaw": "2231",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "1596",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "1818",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "1753",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "3568",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "8878",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "2079",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "2091",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "3102",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "KN",
+      "rankRaw": "9261",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "15551",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "13465",
+      "page": 11
+    },
+    {
+      "collegeCode": "TKM",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "30898",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "SM",
+      "rankRaw": "584",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "EZ",
+      "rankRaw": "890",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "MU",
+      "rankRaw": "750",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "LA",
+      "rankRaw": "2086",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "DV",
+      "rankRaw": "1016",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "VK",
+      "rankRaw": "808",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "BH",
+      "rankRaw": "749",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "BX",
+      "rankRaw": "1495",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "KN",
+      "rankRaw": "4021",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "KU",
+      "rankRaw": "2593",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "SC",
+      "rankRaw": "7027",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "ST",
+      "rankRaw": "13156",
+      "page": 11
+    },
+    {
+      "collegeCode": "TVE",
+      "branchName": "Computer Science and Engineering",
+      "category": "EW",
+      "rankRaw": "1452",
+      "page": 11
+    }
+  ]
+}

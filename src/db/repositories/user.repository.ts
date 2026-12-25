@@ -178,7 +178,7 @@ export async function anonymiseUser(id: string): Promise<void> {
                 isDeleted: true,
                 deletedAt: new Date(),
             },
-            $unset: { phone: '', image: '', passwordHash: '', passwordReset: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
+            $unset: { phone: '', image: '', passwordHash: '', passwordReset: '', emailVerification: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
         },
     ).exec();
     if (result.matchedCount !== 1) {

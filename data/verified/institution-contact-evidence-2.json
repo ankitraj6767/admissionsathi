@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "public institution-issued admission office references only; not admissions status or personalised contact advice",
+  "rows": [
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "offices": [
+        {
+          "label": "University admission office",
+          "sourceUrl": "https://cuap.ac.in/contact/",
+          "sourceNote": "University contact page lists a separate admissions office mailbox; not a central CUET exam helpdesk.",
+          "email": "officeofadmissions@cuap.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "institutionName": "Central Tribal University of Andhra Pradesh",
+      "offices": [
+        {
+          "label": "Undergraduate admissions enquiries",
+          "sourceUrl": "https://www.ctuap.ac.in/ug-admissions-counselling-notification-for-the-a-y-2026-27/",
+          "sourceNote": "Contact listed in the 2026–27 CUET-UG counselling notice; verify the next cycle separately.",
+          "email": "admission@ctuap.ac.in",
+          "phone": "08922296033",
+          "cycleLabel": "AY 2026–27 UG counselling source"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "offices": [
+        {
+          "label": "Admission cell help desk",
+          "sourceUrl": "https://cuo.ac.in/admission/2025/PHD/PhD-Prospectus-2025_26.pdf#page=11",
+          "sourceNote": "Role mailbox printed in the institution’s Ph.D. prospectus for 2025–26; confirm current programme contact before use.",
+          "email": "admission@cuo.ac.in",
+          "cycleLabel": "AY 2025–26 Ph.D. prospectus (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "offices": [
+        {
+          "label": "University admission cell",
+          "sourceUrl": "https://cuj.ac.in/admission%20cell.php",
+          "sourceNote": "Shared admissions mailbox listed by the university admission committee. WhatsApp-only number and personal staff details omitted.",
+          "email": "admissionhelpdesk@cuj.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-himachal-pradesh",
+      "institutionName": "Central University of Himachal Pradesh",
+      "offices": [
+        {
+          "label": "Admission help desk",
+          "sourceUrl": "https://www.cuhimachal.ac.in/admin/assets/uploads/docs/20261112103530f646518015.pdf#page=11",
+          "sourceNote": "Admission-related queries in the Ph.D. 2026–27 second-stage notice; technical and subject-specific contacts are separate.",
+          "email": "admission@hpcu.ac.in",
+          "phone": "01892224377",
+          "cycleLabel": "AY 2026–27 Ph.D. admission source"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-hnb-garhwal-university",
+      "institutionName": "Hemvati Nandan Bahuguna Garhwal University",
+      "offices": [
+        {
+          "label": "CUET-UG admissions office",
+          "sourceUrl": "https://www.hnbgu.ac.in/sites/default/files/2026-07/Circular-222_CUET-UG%202026%20Admissions_0.pdf#page=1",
+          "sourceNote": "University-issued July 2026 CUET-UG admissions circular publishes an office telephone. Individual affiliated colleges may have separate contacts.",
+          "phone": "01346297333",
+          "cycleLabel": "AY 2026–27 UG admissions circular"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "institutionName": "National Institute of Technology Andhra Pradesh",
+      "offices": [
+        {
+          "label": "Institute admissions office",
+          "sourceUrl": "https://nitandhra.ac.in/main/contact.php",
+          "sourceNote": "Institute lists a distinct Admissions contact and telephone, separate from administration.",
+          "email": "admissions@nitandhra.ac.in",
+          "phone": "08818235073"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-uttarakhand",
+      "institutionName": "National Institute of Technology Uttarakhand",
+      "offices": [
+        {
+          "label": "Academic section – admissions support",
+          "sourceUrl": "https://nituk.ac.in/index.php/nituk-contact",
+          "sourceNote": "Institute contact directory lists this academic office channel for admission, fees, scholarships and student matters. Not the permanent campus under construction.",
+          "email": "academics@nituk.ac.in",
+          "phone": "01346257422"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "institutionName": "Indian Institute of Technology Tirupati",
+      "offices": [
+        {
+          "label": "B.Tech joining and admissions enquiries",
+          "sourceUrl": "https://iittp.ac.in/Information_for_btech_students",
+          "sourceNote": "The current body of the official joining-information page welcomes B.Tech 2026 entrants and publishes this shared query mailbox and office telephone; page title is a legacy heading.",
+          "email": "admissions@iittp.ac.in",
+          "phone": "08772503532",
+          "cycleLabel": "B.Tech 2026 joining-information source"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiitdm-kurnool",
+      "institutionName": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "offices": [
+        {
+          "label": "Undergraduate admissions – academic section",
+          "sourceUrl": "https://admissions.iiitk.ac.in/btech2025/?q=contactus",
+          "sourceNote": "Institute B.Tech 2025 admissions portal lists the shared academic section mailbox and office number; later-cycle contacts not confirmed here.",
+          "email": "ugadmission@iiitk.ac.in",
+          "phone": "08518289104",
+          "cycleLabel": "B.Tech 2025 admissions portal (historical)",
+          "address": "Academic Section, Jaganathagattu, Dinnedevarapadu, Kurnool, Andhra Pradesh 518008"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-cit-kokrajhar",
+      "institutionName": "Central Institute of Technology Kokrajhar",
+      "offices": [
+        {
+          "label": "Admission cell – academic and admissions support",
+          "sourceUrl": "https://admission.cit.ac.in/contact",
+          "sourceNote": "Institution’s admissions site labels this mailbox for academic/admission assistance for 2026. No individual telephone or response hours inferred.",
+          "email": "citadmission@cit.ac.in",
+          "cycleLabel": "CIT Kokrajhar admissions 2026 source",
+          "address": "Admission Cell, Balagaon, Kokrajhar, Assam 783370"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-sikkim",
+      "institutionName": "National Institute of Technology Sikkim",
+      "offices": [
+        {
+          "label": "Institute Admission Test technical helpdesk",
+          "sourceUrl": "https://nitsikkim.ac.in/admissions/iat.php",
+          "sourceNote": "The institute IAT page lists this mailbox for technical queries concerning the postgraduate self-finance and sponsored admission route. Not general JoSAA support.",
+          "email": "IAT@nitsikkim.ac.in",
+          "cycleLabel": "Institute Admission Test 2026 source"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nagaland-university",
+      "institutionName": "Nagaland University",
+      "offices": [
+        {
+          "label": "Technical support – university admissions portal",
+          "sourceUrl": "https://admission.nagalanduniversity.ac.in/contact_us",
+          "sourceNote": "Admissions portal directs login, registration and form-access issues to this role mailbox. Programme admission queries should go to the concerned department instead.",
+          "email": "system.admin@nagalanduniversity.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "offices": [
+        {
+          "label": "Admission cell – academic section",
+          "sourceUrl": "https://tripurauniv.ac.in/site/images/pdf/tripura-university-eprospectus-2026-27.pdf#page=85",
+          "sourceNote": "University-issued e-prospectus lists the admissions cell shared role mailbox and correspondence address. Check the relevant admission notice before submitting materials.",
+          "email": "admission_tu@tripurauniv.ac.in",
+          "address": "Admission Cell, Academic Section, Ground Floor, Pariksha Bhawan, Tripura University, Suryamaninagar, Tripura 799022",
+          "cycleLabel": "AY 2026–27 e-prospectus"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-north-eastern-hill-university",
+      "institutionName": "North-Eastern Hill University",
+      "offices": [
+        {
+          "label": "Computer Centre – online admission help desk",
+          "sourceUrl": "https://nehu.ac.in/public/uploads/Prospectus_2026-27.pdf#page=43",
+          "sourceNote": "Institution prospectus identifies an online admission application assistance mailbox. Programme-specific admission questions should go to the respective department; full dialling codes were not stated here.",
+          "email": "helpdesk@nehu.ac.in",
+          "cycleLabel": "AY 2026–27 prospectus"
+        }
+      ]
+    }
+  ]
+}

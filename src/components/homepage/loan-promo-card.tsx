@@ -1,7 +1,7 @@
 'use client';
 
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { ArrowRight } from 'lucide-react';
+import { HomeArrow } from './home-arrow';
 import { Icon } from '@/components/ui/icon';
 import { hasHomepageSource } from '@/config/homepage-sources';
 import { HomepageSourceAttribution } from './source-attribution';
@@ -87,7 +87,7 @@ export function LoanPromoCard({
                 className="relative mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-navy-800 transition-colors hover:bg-navy-50"
             >
                 {ctaLabel}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                <HomeArrow className="h-3.5 w-3.5" />
             </Link>
         </section>
     );

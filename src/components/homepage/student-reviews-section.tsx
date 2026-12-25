@@ -39,6 +39,7 @@ export function StudentReviewsSection({
     return (
         <Card as="section" aria-labelledby="student-reviews-heading">
             <SectionHeader
+                headingId="student-reviews-heading"
                 title={/verified|authentic|genuine/i.test(heading) ? 'Moderated college reviews' : heading}
                 description={description && /verified|authentic|genuine/i.test(description) ? 'Published after moderation; student status is not independently verified.' : description}
                 ctaLabel={ctaLabel}

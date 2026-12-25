@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { changedLeadFollowUpInput, leadFollowUpInputValue } from '@/lib/admin/lead-follow-up';
 import { Field, Select, Textarea } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { updateLeadWorkflowAction } from '@/actions/admin/lead.actions';
@@ -17,15 +18,6 @@ export interface LeadWorkflowState {
     assignedTo?: string;
     followUpAt?: string;
     lostReason?: string;
-}
-
-/** Converts a stored date into the `datetime-local` value shape. */
-function toLocalInput(value?: string): string {
-    if (!value) return '';
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return '';
-    const offset = date.getTimezoneOffset() * 60_000;
-    return new Date(date.getTime() - offset).toISOString().slice(0, 16);
 }
 
 /**
@@ -51,7 +43,8 @@ export function LeadWorkflowForm({
     const [status, setStatus] = useState(lead.status);
     const [priority, setPriority] = useState(lead.priority);
     const [assignedTo, setAssignedTo] = useState(lead.assignedTo ?? '');
-    const [followUpAt, setFollowUpAt] = useState(toLocalInput(lead.followUpAt));
+    const [followUpAt, setFollowUpAt] = useState(leadFollowUpInputValue(lead.followUpAt));
+    const [savedFollowUpDisplay, setSavedFollowUpDisplay] = useState(leadFollowUpInputValue(lead.followUpAt));
     const [callOutcome, setCallOutcome] = useState('');
     const [note, setNote] = useState('');
     const [lostReason, setLostReason] = useState(lead.lostReason ?? '');
@@ -66,7 +59,7 @@ export function LeadWorkflowForm({
                 // Only send assignment when the actor may change it, so a
                 // lead.update-only role never trips the lead.assign check.
                 ...(canAssign ? { assignedTo } : {}),
-                followUpAt: followUpAt || undefined,
+                ...(changedLeadFollowUpInput(followUpAt, savedFollowUpDisplay) !== undefined ? { followUpAt } : {}),
                 callOutcome: callOutcome || undefined,
                 note: note || undefined,
                 lostReason: lostReason || undefined,
@@ -76,6 +69,7 @@ export function LeadWorkflowForm({
                 setNotice({ tone: 'ok', text: result.message ?? 'Lead updated.' });
                 setNote('');
                 setCallOutcome('');
+                setSavedFollowUpDisplay(followUpAt);
                 router.refresh();
             } else {
                 setNotice({ tone: 'error', text: result.error });
@@ -124,7 +118,7 @@ export function LeadWorkflowForm({
                     </Field>
                 ) : null}
 
-                <Field label="Follow-up reminder" htmlFor="lead-followup" hint="Queues an in-app reminder for the team.">
+                <Field label="Follow-up time (IST)" htmlFor="lead-followup" hint="Use India time. Clear the field to remove the saved follow-up; staff reminders are queued separately.">
                     <input
                         id="lead-followup"
                         type="datetime-local"

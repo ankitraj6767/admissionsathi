@@ -1,10 +1,9 @@
-'use client';
-
-import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { ArrowRight, CalendarDays, Compass, Search } from 'lucide-react';
+import { CalendarDays, Compass, Search } from 'lucide-react';
 import { SearchBox } from '@/components/search/search-box';
 import { Icon } from '@/components/ui/icon';
+import { HomeArrow } from './home-arrow';
+import { BUNDLED_HERO_IMAGE, HeroArtwork, resolveHeroImage } from './hero-art';
 import { HomepageSourceAttribution } from './source-attribution';
 import { hasHomepageSource } from '@/config/homepage-sources';
 import { toneStyles } from '@/components/ui/primitives';
@@ -18,18 +17,6 @@ interface HeroSectionProps {
     quickActions: ResolvedSection<QuickActionsConfig>;
     formContent?: ReactNode;
     showQuickActions: boolean;
-}
-
-const PHOTO_HERO_URL = '/brand/hero-students-photo.png';
-const LEGACY_HERO_URLS = new Set([
-    '/brand/hero-students.svg',
-    '/brand/hero-students-mobile.svg',
-]);
-
-/** Respect custom editorial images; upgrade only the original seeded illustrations. */
-function resolveHeroImage<T extends { url: string } | null | undefined>(image: T): T {
-    if (!image || !LEGACY_HERO_URLS.has(image.url)) return image;
-    return { ...image, url: PHOTO_HERO_URL } as T;
 }
 
 /**
@@ -47,7 +34,6 @@ export function HeroSection({
     const image = resolveHeroImage(config.heroImage);
     const mobileImage = resolveHeroImage(config.heroImageMobile ?? image);
     const hasDesktopImage = Boolean(image?.url);
-    const hasSameImage = image?.url === mobileImage?.url;
     const cards: QuickActionsConfig['cards'] = quickActions.config.cards.length
         ? quickActions.config.cards
         : [
@@ -57,6 +43,11 @@ export function HeroSection({
             { title: 'Get counselling', subtitle: 'Get help planning your next step', icon: 'Headphones', url: '/book-counselling', tone: 'orange' },
         ];
     const trustStats = config.trustStats.filter(hasHomepageSource);
+    const existingPaths = new Set([...cards.map((card) => card.url), ...config.popularSearches.map((chip) => chip.url), quickActions.ctaUrl]);
+    const guideLinks = showQuickActions && image?.url === BUNDLED_HERO_IMAGE ? [
+        { url: '/college-match', title: 'Find my college match' },
+        { url: '/admission-calendar', title: 'Check official admission dates' },
+    ].filter((link) => !existingPaths.has(link.url)) : [];
 
     return (
         <section aria-labelledby="hero-heading" className="relative pb-7 pt-4 sm:pt-6 lg:pb-9 lg:pt-8">
@@ -115,52 +106,13 @@ export function HeroSection({
                                             </div>
                                         </div>
                                     ) : null}
+                                    {guideLinks.length > 0 && <nav aria-label="Admission decision tools" className="mt-3 flex flex-wrap gap-2 border-t border-navy-100 pt-3">
+                                        {guideLinks.map((link) => <Link key={link.url} href={link.url} className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-navy-100 bg-white px-3 text-xs font-bold text-navy-800 hover:bg-navy-50">{link.title}<HomeArrow className="text-navy-600" /></Link>)}
+                                    </nav>}
                                 </div>
                             </div>
 
-                            {/* Keep the separate mobile editorial image, when configured. A shared
-                                source renders once, avoiding two priority requests. */}
-                            {image?.url ? (
-                                <div className={cn(
-                                    'relative min-w-0 overflow-hidden rounded-b-[24px] bg-linear-to-br from-navy-50 to-orange-50 lg:m-2 lg:ml-0 lg:rounded-[22px]',
-                                    hasSameImage ? 'h-40 sm:h-52 lg:h-auto' : 'hidden lg:block',
-                                )}>
-                                    {showQuickActions && image.url === PHOTO_HERO_URL ? (
-                                        <div className="absolute inset-x-4 top-5 z-10 hidden space-y-2 lg:block">
-                                            <p className="px-1 text-[10px] font-extrabold uppercase tracking-[0.16em] text-navy-700">Make your next decision</p>
-                                            <Link href="/college-match" className="flex items-center gap-2 rounded-xl border border-white/80 bg-white/80 px-3 py-2 text-xs font-bold text-navy-900 shadow-sm transition hover:bg-white">
-                                                <Compass className="h-4 w-4 shrink-0 text-orange-700" aria-hidden />
-                                                <span className="flex-1">Find my college match</span>
-                                                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                                            </Link>
-                                            <Link href="/admission-calendar" className="flex items-center gap-2 rounded-xl border border-white/80 bg-white/80 px-3 py-2 text-xs font-bold text-navy-900 shadow-sm transition hover:bg-white">
-                                                <CalendarDays className="h-4 w-4 shrink-0 text-orange-700" aria-hidden />
-                                                <span className="flex-1">Check official admission dates</span>
-                                                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                                            </Link>
-                                        </div>
-                                    ) : null}
-                                    <Image
-                                        src={image.url}
-                                        alt={image.alt ?? ''}
-                                        fill
-                                        priority
-                                        sizes="(min-width: 1024px) 28vw, (min-width: 640px) 80vw, 95vw"
-                                        className="object-contain object-bottom"
-                                    />
-                                </div>
-                            ) : null}
-                            {!hasSameImage && mobileImage?.url ? (
-                                <div className="relative h-40 overflow-hidden rounded-b-[24px] bg-linear-to-br from-navy-50 to-orange-50 sm:h-52 lg:hidden">
-                                    <Image
-                                        src={mobileImage.url}
-                                        alt={mobileImage.alt ?? ''}
-                                        fill
-                                        sizes="(min-width: 640px) 90vw, 95vw"
-                                        className="object-contain object-bottom"
-                                    />
-                                </div>
-                            ) : null}
+                            <HeroArtwork desktop={image} mobile={mobileImage} withForm={Boolean(form)} />
                         </div>
 
                         {trustStats.length > 0 ? (
@@ -202,7 +154,7 @@ export function HeroSection({
                                 >
                                     <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
                                     {quickActions.ctaLabel || "Plan my applications"}
-                                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                                    <HomeArrow className="h-4 w-4 shrink-0" />
                                 </Link>
                             </div>
                             {cards.length > 0 ? (
@@ -225,7 +177,7 @@ export function HeroSection({
                                                         <span className="mt-1 block break-words text-xs leading-relaxed text-ink-soft">{card.subtitle}</span>
                                                     ) : null}
                                                 </span>
-                                                <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-navy-600 transition-colors group-hover:text-orange-700" aria-hidden />
+                                                <HomeArrow className="mt-1 h-4 w-4 shrink-0 text-navy-600 transition-colors group-hover:text-orange-700" />
                                             </Link>
                                         </li>
                                     ))}

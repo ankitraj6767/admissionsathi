@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import feeBatch1 from '../../data/verified/programme-fee-evidence-1.json';
 import feeBatch2 from '../../data/verified/programme-fee-evidence-2.json';
+import { isFeeCohort3Row, loadFeeCohort3, matchesFeeCohort3Profile } from './programme-fee-cohort3';
 import {
     isOfficialFeeEvidenceUrl,
     programmeFeeDatasetSchema,
@@ -16,6 +17,8 @@ interface FeeInstitution {
     cityName?: string;
     stateName?: string;
     dataSourceNote?: string;
+    status?: string;
+    isDeleted?: boolean;
     contact?: { website?: string | null };
 }
 interface FeeRelation {
@@ -23,7 +26,7 @@ interface FeeRelation {
     collegeSlug?: string;
     collegeName?: string;
     status?: string;
-    provenance?: { sourceId?: string; programmeSourceUrl?: string };
+    provenance?: { sourceId?: string; programmeSourceUrl?: string; admissionsUrl?: string };
     feeEvidence?: unknown;
 }
 
@@ -50,7 +53,7 @@ const sourceBatches = [feeBatch1, feeBatch2].flatMap(batch => {
         && isOfficialFeeEvidenceUrl(row.programmeSourceUrl, row.sourceId));
 });
 const scheduleIndex = new Map<string, ProgrammeFeeSchedule[]>();
-for (const row of sourceBatches) {
+for (const row of [...sourceBatches, ...loadFeeCohort3()]) {
     const key = row.sourceId + '\0' + row.programmeName + '\0' + row.programmeSourceUrl;
     scheduleIndex.set(key, [...(scheduleIndex.get(key) ?? []), row]);
 }
@@ -85,7 +88,9 @@ export function resolveProgrammeFeeSchedules(college: FeeInstitution, relation: 
 
     if ((relation.collegeSlug && relation.collegeSlug !== college.slug) || (relation.collegeName && relation.collegeName !== college.name)) return { schedules: [], snapshot: false };
     const key = provenance.sourceId + '\0' + relation.courseName + '\0' + provenance.programmeSourceUrl;
-    const candidates = (scheduleIndex.get(key) ?? []).filter(row => matchesInstitution(college, row)).map(stored);
+    const candidates = (scheduleIndex.get(key) ?? []).filter(row => isFeeCohort3Row(row)
+        ? matchesFeeCohort3Profile(college, relation, row)
+        : matchesInstitution(college, row)).map(stored);
     const unique = new Map(candidates.map(row => [row.evidenceId, row]));
     // Conflicting duplicate schedules must remain unavailable, rather than
     // picking an arbitrary academic-period document.

@@ -1,0 +1,1550 @@
+{
+  "year": 2025,
+  "cycle": "2025-26",
+  "session": "Session- 1 Allotment Cut-Off",
+  "seatType": "Rest Of karnataka Cut-Off Ranks",
+  "issuer": "Karnataka Examinations Authority",
+  "reviewedOn": "2026-12-26",
+  "generatedAt": "04-08-2025 13:21:42",
+  "source": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2025/PROF_CODE_E_R_R1english.pdf",
+  "institutions": [
+    {
+      "code": "E001",
+      "sourceName": "Univesity of Visvesvaraya College of Engineering (A State Autonomous Public University on IIT Model) K R Circle, Bangalore",
+      "name": "University of Visvesvaraya College of Engineering",
+      "page": 1
+    },
+    {
+      "code": "E003",
+      "sourceName": "B M S College of Engineering, Basavanagudi, Bangalore (AUTONOMOUS)",
+      "name": "B M S College of Engineering",
+      "page": 1
+    },
+    {
+      "code": "E005",
+      "sourceName": "R. V. College of Engineering, Bangalore(AUTONOMOUS)",
+      "name": "R. V. College of Engineering",
+      "page": 2
+    },
+    {
+      "code": "E006",
+      "sourceName": "M S Ramaiah Institute of Technology, Bangalore(AUTONOMOUS)",
+      "name": "M S Ramaiah Institute of Technology",
+      "page": 3
+    }
+  ],
+  "records": [
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "1G",
+      "rankRaw": "6560.5",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "5714",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "8937",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "4061",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "4329",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GM",
+      "rankRaw": "3473",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "4239",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "5010",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "21248",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "STG",
+      "rankRaw": "16132",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "1G",
+      "rankRaw": "10346",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2AG",
+      "rankRaw": "9710",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2BG",
+      "rankRaw": "17880",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3AG",
+      "rankRaw": "7313",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3BG",
+      "rankRaw": "7588",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GM",
+      "rankRaw": "5418",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMK",
+      "rankRaw": "11324",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMR",
+      "rankRaw": "8782",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "SCG",
+      "rankRaw": "35273",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "STG",
+      "rankRaw": "36359",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "1G",
+      "rankRaw": "21811",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "22042.5",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "28586",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "18870",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "19267",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GM",
+      "rankRaw": "13703",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "22918",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "23214",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "55146",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "STG",
+      "rankRaw": "57867",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "1G",
+      "rankRaw": "54331",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "53770",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "75437",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "38626",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "44587",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GM",
+      "rankRaw": "32642",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "51206",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "49783",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "98210",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "STG",
+      "rankRaw": "99846",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "1G",
+      "rankRaw": "70257",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "63957",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "69408",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "52560",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "54863",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "GM",
+      "rankRaw": "45486",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "49643",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "56287",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "68785",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "STG",
+      "rankRaw": "83075",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "1G",
+      "rankRaw": "7516",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "2AG",
+      "rankRaw": "6634",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "2BG",
+      "rankRaw": "11136",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "3AG",
+      "rankRaw": "5191",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "3BG",
+      "rankRaw": "4788",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "GM",
+      "rankRaw": "4628",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "GMK",
+      "rankRaw": "9379",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "GMR",
+      "rankRaw": "5784",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "SCG",
+      "rankRaw": "26335",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "STG",
+      "rankRaw": "17943",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "1G",
+      "rankRaw": "7596",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "7224",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "13063",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "4832",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "5030.5",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "GM",
+      "rankRaw": "4625.5",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "10867",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "5867",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "29415",
+      "page": 1
+    },
+    {
+      "collegeCode": "E001",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "STG",
+      "rankRaw": "26057",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "1G",
+      "rankRaw": "4212",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2AG",
+      "rankRaw": "5049",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2BG",
+      "rankRaw": "11658",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3AG",
+      "rankRaw": "4082",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3BG",
+      "rankRaw": "3566",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GM",
+      "rankRaw": "1417",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMK",
+      "rankRaw": "5426",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMR",
+      "rankRaw": "4114",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "SCG",
+      "rankRaw": "25977",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "STG",
+      "rankRaw": "25845",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "1G",
+      "rankRaw": "15750",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "13043",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "13930",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "7189",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "8061",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GM",
+      "rankRaw": "5247",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "22134",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "12537",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "44899",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "STG",
+      "rankRaw": "45191.5",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "1G",
+      "rankRaw": "17235",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "26891",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "25972",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "15479",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "15928",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GM",
+      "rankRaw": "7440",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "50300",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "27046",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "69333",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "STG",
+      "rankRaw": "54954",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "1G",
+      "rankRaw": "31865",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "37219",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "45467",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "28845",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "32952",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "GM",
+      "rankRaw": "25511",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "43006",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "31746",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "55805",
+      "page": 1
+    },
+    {
+      "collegeCode": "E003",
+      "branchName": "CIVIL ENGINEERING",
+      "category": "STG",
+      "rankRaw": "46077",
+      "page": 1
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "1G",
+      "rankRaw": "514",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "1462",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "1720",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "526.5",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "721",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GM",
+      "rankRaw": "234",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "1249",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "705",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "5091",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "STG",
+      "rankRaw": "5593",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "1G",
+      "rankRaw": "2682",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2AG",
+      "rankRaw": "2041",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2BG",
+      "rankRaw": "3937",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3AG",
+      "rankRaw": "1384",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3BG",
+      "rankRaw": "2155",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GM",
+      "rankRaw": "573",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMK",
+      "rankRaw": "3632",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMR",
+      "rankRaw": "2115",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "SCG",
+      "rankRaw": "13568",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "STG",
+      "rankRaw": "12671",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "1G",
+      "rankRaw": "3856",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "5882",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "8388",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "3713",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "3894",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GM",
+      "rankRaw": "1126.75",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "6573",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "4276",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "14486",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "STG",
+      "rankRaw": "18457",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "1G",
+      "rankRaw": "9298",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "13089",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "10241.5",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "7587",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "7540",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GM",
+      "rankRaw": "2900.5",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "14155",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "11969",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "48258",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "STG",
+      "rankRaw": "50016",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "1G",
+      "rankRaw": "1122",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "2AG",
+      "rankRaw": "1389",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "2BG",
+      "rankRaw": "1847",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "3AG",
+      "rankRaw": "1031",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "3BG",
+      "rankRaw": "986",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "GM",
+      "rankRaw": "367",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "GMR",
+      "rankRaw": "1124",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "SCG",
+      "rankRaw": "7543",
+      "page": 2
+    },
+    {
+      "collegeCode": "E005",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING(DATA SCIENCE)",
+      "category": "STG",
+      "rankRaw": "5848",
+      "page": 2
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "1G",
+      "rankRaw": "3437",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "2387",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "2657",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "1713",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "1566",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GM",
+      "rankRaw": "1100",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "3115",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "1941",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "10220",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "COMPUTER SCIENCE AND ENGINEERING",
+      "category": "STG",
+      "rankRaw": "11687",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "1G",
+      "rankRaw": "5520",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2AG",
+      "rankRaw": "5777",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "2BG",
+      "rankRaw": "7737",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3AG",
+      "rankRaw": "3789",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "3BG",
+      "rankRaw": "4235",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GM",
+      "rankRaw": "2567",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMK",
+      "rankRaw": "5505",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "GMR",
+      "rankRaw": "5820",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "SCG",
+      "rankRaw": "19890",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRONICS AND COMMUNICATION ENGG",
+      "category": "STG",
+      "rankRaw": "23279",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "10548",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "10686",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "7444",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "7142",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GM",
+      "rankRaw": "4787",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "9349",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "36743",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ELECTRICAL & ELECTRONICS ENGINEERING",
+      "category": "STG",
+      "rankRaw": "30951",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "1G",
+      "rankRaw": "17062",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "25385",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "24669",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "16054",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "16339",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GM",
+      "rankRaw": "8718",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "23881",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "23993",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "78746",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "MECHANICAL ENGINEERING",
+      "category": "STG",
+      "rankRaw": "61359",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "1G",
+      "rankRaw": "4846",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "2AG",
+      "rankRaw": "4119",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "2BG",
+      "rankRaw": "3270",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "3AG",
+      "rankRaw": "3132",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "3BG",
+      "rankRaw": "3273",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "GM",
+      "rankRaw": "2063",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "GMR",
+      "rankRaw": "3502",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "SCG",
+      "rankRaw": "13337",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "ARTIFICIAL INTELLIGENCE AND DATA SCIENCE",
+      "category": "STG",
+      "rankRaw": "16320",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "1G",
+      "rankRaw": "3478",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "2AG",
+      "rankRaw": "4481",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "2BG",
+      "rankRaw": "3863",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "3AG",
+      "rankRaw": "3597",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "3BG",
+      "rankRaw": "3252",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "GM",
+      "rankRaw": "2473",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "GMK",
+      "rankRaw": "5600",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "GMR",
+      "rankRaw": "3907",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "SCG",
+      "rankRaw": "17905",
+      "page": 3
+    },
+    {
+      "collegeCode": "E006",
+      "branchName": "INFORMATION SCIENCE AND ENGINEERING",
+      "category": "STG",
+      "rankRaw": "22430",
+      "page": 3
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { ArrowRight } from 'lucide-react';
+import { HomeArrow } from './home-arrow';
 import { Card } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
@@ -39,7 +39,7 @@ export function GuidanceToolsSection({ section }: { section: ResolvedSection<Gui
                 {section.ctaLabel && section.ctaUrl ? (
                     <Link href={section.ctaUrl} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-3 text-sm font-bold text-navy-700 hover:bg-navy-50">
                         {section.ctaLabel}
-                        <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                        <HomeArrow className="h-4 w-4 shrink-0" />
                     </Link>
                 ) : null}
             </div>
@@ -78,7 +78,7 @@ export function GuidanceToolsSection({ section }: { section: ResolvedSection<Gui
                                                 </span>
                                             ) : null}
                                         </span>
-                                        <ArrowRight className="h-4 w-4 shrink-0 text-navy-500 transition-colors group-hover:text-orange-700" aria-hidden />
+                                        <HomeArrow className="h-4 w-4 shrink-0 text-navy-500 transition-colors group-hover:text-orange-700" />
                                     </Link>
                                 </li>
                             ))}
@@ -91,7 +91,7 @@ export function GuidanceToolsSection({ section }: { section: ResolvedSection<Gui
                                     className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-50 px-3 text-center text-sm font-bold text-navy-800 transition-colors hover:bg-navy-100"
                                 >
                                     {group.ctaLabel}
-                                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                                    <HomeArrow className="h-4 w-4 shrink-0" />
                                 </Link>
                             </div>
                         ) : null}

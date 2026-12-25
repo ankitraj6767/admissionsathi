@@ -32,6 +32,7 @@ import {
 import { listUserNamesByIds } from '@/db/repositories/user.repository';
 import { findSettingValue } from '@/db/repositories/settings.repository';
 import { env } from '@/lib/env';
+import { officialAssistantGuide } from '@/lib/assistant-official-guides';
 import { logger } from '@/lib/logger';
 import { formatCompactINR, stripHtml, truncate } from '@/lib/utils';
 import { globalSearch, type SearchHit } from '@/services/search.service';
@@ -1653,6 +1654,25 @@ async function prepareAssistant(input: AskInput): Promise<PreparedAssistant> {
                 sources: [],
                 grounded: true,
                 provider: 'conversation-router',
+                model: 'deterministic',
+            },
+        };
+    }
+
+    const officialGuide = officialAssistantGuide(input.question);
+    if (officialGuide) {
+        // These allowlisted public guide links are already reviewed. No model
+        // or fan-out database search is needed for explicit guide navigation.
+        return {
+            sessionId,
+            adapter: mockAdapter,
+            sources: officialGuide.sources,
+            grounded: true,
+            immediate: {
+                sessionId,
+                ...officialGuide,
+                grounded: true,
+                provider: 'source-navigation',
                 model: 'deterministic',
             },
         };

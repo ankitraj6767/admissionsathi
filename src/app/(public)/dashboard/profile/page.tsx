@@ -1,3 +1,5 @@
+import { MailboxVerificationRequest } from '@/components/dashboard/mailbox-verification-request';
+import { mailboxVerificationProviderReady } from '@/services/mailbox-verification.service';
 import { ProfileForms } from '@/components/dashboard/profile-forms';
 import { requireAuthPage } from '@/lib/auth/session';
 import { getProfileScreenData } from '@/services/account.service';
@@ -14,11 +16,15 @@ export default async function ProfilePage() {
         findUserContact(actor.id),
     ]);
 
+    const emailVerified = contact?.email === actor.email && contact.emailVerified instanceof Date && Number.isFinite(contact.emailVerified.getTime());
+
     return (
+        <div className="space-y-4">
+        {!emailVerified ? <MailboxVerificationRequest available={contact?.email === actor.email && mailboxVerificationProviderReady()}/> : null}
         <ProfileForms
             contact={{
                 email: actor.email,
-                emailVerified: contact?.email === actor.email && contact.emailVerified instanceof Date && Number.isFinite(contact.emailVerified.getTime()),
+                emailVerified,
                 phoneVerified: Boolean(profile.phone && contact?.phone === profile.phone && contact.phoneVerified instanceof Date && Number.isFinite(contact.phoneVerified.getTime())),
             }}
             canCloseAccount={!isStaff(actor)}
@@ -35,5 +41,6 @@ export default async function ProfilePage() {
             }}
             preferences={profile.preferences}
         />
+        </div>
     );
 }

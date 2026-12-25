@@ -20,6 +20,7 @@ import { findUserContact } from '@/db/repositories/user.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { absoluteEmailUrl, renderEmailHtml } from '@/emails/layout';
 import { env } from '@/lib/env';
+import { processMailboxVerificationDeliveries } from '@/services/mailbox-verification.service';
 import { processPasswordResetDeliveries } from '@/services/password-recovery.service';
 import { processNewsletterConfirmations } from '@/services/newsletter.service';
 import { logger } from '@/lib/logger';
@@ -408,6 +409,11 @@ export async function dispatchPasswordResetDeliveries(opts: { id?: string; limit
     return processPasswordResetDeliveries((message) => resendAdapter.send(message), opts);
 }
 
+/** Explicitly requested mailbox verification; no generic notification event. */
+export async function dispatchMailboxVerificationDeliveries(opts: { id?: string; limit?: number } = {}) {
+    return processMailboxVerificationDeliveries((message) => resendAdapter.send(message), opts);
+}
+
 type QueueCounts = { processed: number; sent: number; failed: number; cancelled: number };
 
 /** Only already-claimed rows enter this shared delivery path. */
@@ -553,10 +559,13 @@ export async function processNotificationQueue(limit = 25): Promise<QueueCounts>
     let recovery = { processed: 0, sent: 0, failed: 0, cancelled: 0 };
     try { recovery = await dispatchPasswordResetDeliveries({ limit: 10 }); }
     catch { logger.warn('account.recovery_worker_failed'); }
-    return { processed: counts.processed + newsletter.processed + recovery.processed,
-        sent: counts.sent + newsletter.sent + recovery.sent,
-        failed: counts.failed + newsletter.failed + recovery.failed,
-        cancelled: counts.cancelled + newsletter.cancelled + recovery.cancelled };
+    let mailbox = { processed: 0, sent: 0, failed: 0, cancelled: 0 };
+    try { mailbox = await dispatchMailboxVerificationDeliveries({ limit: 10 }); }
+    catch { logger.warn('account.mailbox_worker_failed'); }
+    return { processed: counts.processed + newsletter.processed + recovery.processed + mailbox.processed,
+        sent: counts.sent + newsletter.sent + recovery.sent + mailbox.sent,
+        failed: counts.failed + newsletter.failed + recovery.failed + mailbox.failed,
+        cancelled: counts.cancelled + newsletter.cancelled + recovery.cancelled + mailbox.cancelled };
 }
 
 /* ------------------------------------------------------------------ *

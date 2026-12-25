@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { LEAD_PRIORITIES, LEAD_SOURCES, LEAD_STATUSES } from '@/config/constants';
+import { parseLeadFollowUpInput } from '@/lib/admin/lead-follow-up';
 import { phoneSchema } from './auth.schema';
 
 export const utmSchema = z
@@ -75,7 +76,7 @@ export const adminLeadUpdateSchema = z.object({
     status: z.enum(LEAD_STATUSES).optional(),
     priority: z.enum(LEAD_PRIORITIES).optional(),
     assignedTo: z.string().optional().or(z.literal('')),
-    followUpAt: z.string().optional().or(z.literal('')),
+    followUpAt: z.string().max(40).refine(value => parseLeadFollowUpInput(value).kind !== 'invalid', 'Enter a valid follow-up date and time (IST).').optional(),
     lostReason: z.string().max(400).optional(),
     note: z.string().max(4000).optional(),
     callOutcome: z

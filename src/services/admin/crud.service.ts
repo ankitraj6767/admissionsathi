@@ -552,6 +552,7 @@ export async function updateResourceDoc(
             if (version === null || version >= Number.MAX_SAFE_INTEGER) throw new ConflictError('The account credential version is invalid.');
             payload.emailVerified = null;
             payload.passwordReset = undefined;
+            payload.emailVerification = undefined;
             payload.credentialVersion = version + 1;
         }
         if (phoneChanged) payload.phoneVerified = null;

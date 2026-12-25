@@ -22,6 +22,8 @@ export const OFFICIAL_FEE_DOMAINS: Readonly<Record<string, readonly string[]>> =
     'IR-E-U-0467': ['nitt.edu'], 'IR-M-S-8918': ['iimidr.ac.in'], 'IR-M-U-1006': ['iimbg.ac.in'],
     'IR-P-U-0380': ['niper.ac.in', 'niper.gov.in'], 'IR-P-N-14': ['niperahm.ac.in', 'niper.gov.in'],
     'IR-G-C-45375': ['niftem-t.ac.in'],
+    'IR-P-U-0391': ['bits-pilani.ac.in', 'bitsadmission.com'], 'IR-P-U-0078': ['puchd.ac.in'],
+    'IR-C-C-6415': ['lsr.edu.in'], 'IR-A-U-0627': ['spav.ac.in'], 'IR-L-U-0585': ['nujs.edu'],
     'IR-L-U-0238': ['nls.ac.in'], 'IR-L-U-0111': ['nludelhi.ac.in', 'nationallawuniversitydelhi.in'],
 };
 export function isOfficialFeeEvidenceUrl(value: string, sourceId: string): boolean {

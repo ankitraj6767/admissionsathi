@@ -95,7 +95,7 @@ export async function redeemPasswordReset(row: RecoveryIdentity & { passwordRese
     }, {
         $set: { passwordHash, failedLoginAttempts: 0, lockedUntil: null, emailVerified: row.emailVerified ?? now },
         $inc: { credentialVersion: 1 },
-        $unset: { passwordReset: 1 },
+        $unset: { passwordReset: 1, emailVerification: 1 },
     }).exec();
     return result.modifiedCount === 1;
 }

@@ -29,11 +29,15 @@ const publicChecks = [
     ['/telangana-eapcet-cutoffs', 'Telangana'],
     ['/gujarat-acpc-cutoffs', 'Gujarat'],
     ['/tnea-vocational-cutoffs', 'Vocational'],
+    ['/karnataka-kcet-cutoffs', 'Karnataka'],
+    ['/kerala-keam-cutoffs', 'Kerala'],
+    ['/odisha-ojee-cutoffs', 'Odisha'],
+    ['/verify-email', 'Verify account email', true],
     ['/reset-password', 'password', true],
     ['/newsletter/confirm', 'subscription', true],
     ['/newsletter/unsubscribe', 'unsubscribe', true],
 ];
-const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups'];
+const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness'];
 
 export function parsePublicOrigin(value) {
     const u = new URL(value);

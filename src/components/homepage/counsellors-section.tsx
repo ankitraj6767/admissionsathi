@@ -38,6 +38,7 @@ export function CounsellorsSection({
     return (
         <Card as="section" aria-labelledby="counsellors-heading">
             <SectionHeader
+                headingId="counsellors-heading"
                 title={heading}
                 description={description}
                 ctaLabel={ctaLabel}

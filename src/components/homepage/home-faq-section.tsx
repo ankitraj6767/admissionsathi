@@ -31,6 +31,7 @@ export function HomeFaqSection({
     return (
         <Card as="section" aria-labelledby="home-faq-heading">
             <SectionHeader
+                headingId="home-faq-heading"
                 title={heading}
                 description={description}
                 ctaLabel={ctaLabel}

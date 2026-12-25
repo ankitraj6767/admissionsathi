@@ -43,6 +43,7 @@ export function UpcomingDatesSection({
     return (
         <Card as="section" aria-labelledby="upcoming-dates-heading">
             <SectionHeader
+                headingId="upcoming-dates-heading"
                 title={heading}
                 description={description}
                 ctaLabel={ctaLabel}

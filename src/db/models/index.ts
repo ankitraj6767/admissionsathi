@@ -20,3 +20,5 @@ export * from './content.model';
 export * from './site.model';
 export * from './system.model';
 export * from './newsletter.model';
+
+export * from './review-submission-guard.model';

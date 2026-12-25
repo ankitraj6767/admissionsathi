@@ -1,9 +1,27 @@
 'use client';
 
+import { getImageProps } from 'next/image';
 import { useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DEFAULT_BRANDING, type BrandingConfig } from '@/lib/branding';
 import { cn } from '@/lib/utils';
+
+/** Use the existing Next optimizer for supported hosts at emblem size.
+ * Unsupported CMS hosts still use the prior native-image fallback. */
+export function brandEmblemImage(url: string, width: number): { src: string; srcSet?: string } {
+    const plain = { src: url };
+    try {
+        const hosted = url.startsWith('/') && !url.startsWith('//') || (() => {
+            const parsed = new URL(url);
+            return parsed.protocol === 'https:' && !parsed.username && !parsed.password &&
+                (parsed.hostname === 'res.cloudinary.com' || parsed.hostname === 'images.unsplash.com' ||
+                    parsed.hostname.endsWith('.s3.amazonaws.com'));
+        })();
+        if (!hosted) return plain;
+        const { props } = getImageProps({ src: url, alt: '', width, height: width });
+        return { src: props.src, srcSet: props.srcSet };
+    } catch { return plain; }
+}
 
 /**
  * Shared dynamic site wordmark. The configured asset fills the emblem slot,
@@ -38,6 +56,8 @@ export function BrandLogo({
     const accent = words.length > 1 ? words.pop() : '';
     const primary = words.join(' ') || branding.name;
 
+    const emblemSize = compact ? 44 : 48;
+    const deferred = variant === 'dark' && !compact;
     const content = (
         <span className={cn('inline-flex min-w-0 items-center gap-2.5', compact && 'gap-1.5 sm:gap-2.5', className)}>
             {assetUrl && !usesBundledWordmark && failedAsset !== assetUrl ? (
@@ -45,7 +65,11 @@ export function BrandLogo({
                 // any HTTPS media host allowed by the deployment CSP.
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                    src={assetUrl}
+                    {...brandEmblemImage(assetUrl, emblemSize)}
+                    width={emblemSize}
+                    height={emblemSize}
+                    loading={deferred ? 'lazy' : 'eager'}
+                    fetchPriority={deferred ? 'low' : undefined}
                     alt=""
                     aria-hidden="true"
                     className={cn('h-12 w-12 shrink-0 rounded-full bg-white object-contain', compact && 'h-9 w-9 sm:h-11 sm:w-11')}

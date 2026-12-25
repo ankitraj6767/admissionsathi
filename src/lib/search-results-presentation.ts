@@ -44,7 +44,7 @@ export function publicSearchResultHref(value: unknown): string | null {
         const origin = 'https://search.invalid';
         const url = new URL(safe, origin);
         if (/%(?:25|3f|23)/i.test(url.pathname)) return null;
-        const privatePath = /^\/(?:api|admin|dashboard|account|newsletter|403|auth|login|signup|logout|forgot-password|reset-password|filtered)(?:\/|$)/i;
+        const privatePath = /^\/(?:api|admin|dashboard|account|newsletter|403|auth|login|signup|logout|forgot-password|reset-password|verify-email|filtered)(?:\/|$)/i;
         let decoded = url.pathname;
         // Check canonical paths after repeated decoding, including encoded
         // private prefixes, traversal segments and separators.

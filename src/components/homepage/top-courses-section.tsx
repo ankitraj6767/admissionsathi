@@ -18,19 +18,17 @@ export function TopCoursesSection({
     return (
         <Card as="section" aria-labelledby="top-courses-heading" className="h-full">
             <SectionHeader
+                headingId="top-courses-heading"
                 title={section.heading ?? 'Explore Top Courses'}
                 ctaLabel={section.ctaLabel}
                 ctaUrl={section.ctaUrl}
             />
-            <span id="top-courses-heading" className="sr-only">
-                {section.heading ?? 'Explore Top Courses'}
-            </span>
 
             {categories.length === 0 ? (
                 <EmptyState
                     icon="GraduationCap"
                     title="Course categories are being prepared"
-                    description="Add course categories from the admin dashboard to populate this section."
+                    description="Browse published courses and check back as the catalogue expands."
                 />
             ) : (
                 <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">

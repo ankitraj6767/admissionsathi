@@ -71,6 +71,9 @@ describe('search results view', () => {
         ['Telangana EAPCET','/telangana-eapcet-cutoffs'],
         ['Gujarat ACPC','/gujarat-acpc-cutoffs'],
         ['TNEA vocational','/tnea-vocational-cutoffs'],
+        ['Karnataka KCET','/karnataka-kcet-cutoffs'],
+        ['Kerala KEAM','/kerala-keam-cutoffs'],
+        ['Odisha OJEE','/odisha-ojee-cutoffs'],
     ])('offers exact %s source navigation but does not fabricate a match', (term, href) => {
         render(<SearchResultsView term={term} scope="exam" result={{...empty,term}} examples={examples} />);
         expect(screen.getByRole('status')).toHaveTextContent('No matches found');

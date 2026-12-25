@@ -1,4 +1,5 @@
 import 'server-only';
+import { randomUUID } from 'node:crypto';
 import { Types } from 'mongoose';
 import { LEAD_STATUSES } from '@/config/constants';
 import {
@@ -24,6 +25,9 @@ import {
     incrementCounsellorLoad,
     listCounsellors,
 } from '@/db/repositories/counsellor.repository';
+import { cancelQueuedLeadFollowUpReminders } from '@/db/repositories/lead-follow-up-reminder.repository';
+import { leadFollowUpHasChanged, parseLeadFollowUpInput, recordedLeadFollowUpDate } from '@/lib/admin/lead-follow-up';
+import { logger } from '@/lib/logger';
 import { toPlain } from '@/db/repositories/base.repository';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit, recordRequiredAudit } from '@/services/audit.service';
@@ -154,12 +158,6 @@ export async function getLeadAnalytics(): Promise<LeadAnalytics> {
 
 /* -------------------------------- mutations ------------------------------- */
 
-function parseDate(value?: string): Date | undefined {
-    if (!value) return undefined;
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? undefined : date;
-}
-
 export interface LeadWorkflowResult {
     leadId: string;
     reference: string;
@@ -178,6 +176,9 @@ export async function applyLeadWorkflow(
     input: AdminLeadUpdateInput,
     actor: SessionActor,
 ): Promise<LeadWorkflowResult> {
+    if (!isStaff(actor) || !can(actor, 'lead.update') || (input.assignedTo !== undefined && !can(actor, 'lead.assign'))) throw new AuthorizationError();
+    const followUpInput = parseLeadFollowUpInput(input.followUpAt);
+    if (followUpInput.kind === 'invalid') throw new ConflictError('Enter a valid follow-up date and time (IST).');
     const lead = await getLeadById(input.id);
     if (!lead) throw new NotFoundError('Lead not found.');
 
@@ -274,36 +275,28 @@ export async function applyLeadWorkflow(
         }
     }
 
-    const followUpAt = parseDate(input.followUpAt);
-    if (followUpAt) {
+    const previousFollowUp = recordedLeadFollowUpDate(lead.followUpAt);
+    const followUpChanged = leadFollowUpHasChanged(followUpInput, previousFollowUp);
+    if (followUpChanged && followUpInput.kind === 'set') {
+        const followUpAt = followUpInput.date;
         update.followUpAt = followUpAt;
         activities.push({
             lead: lead._id,
             type: 'follow_up',
-            title: `Follow-up set for ${formatDate(followUpAt, {
-                day: '2-digit',
-                month: 'short',
-                hour: '2-digit',
-                minute: '2-digit',
-            })}`,
+            title: `Follow-up set for ${formatDate(followUpAt, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} IST`,
+            fromValue: previousFollowUp?.toISOString(),
             toValue: followUpAt.toISOString(),
             actorName: actor.name,
             isInternal: true,
         });
         auditNew.followUpAt = followUpAt.toISOString();
-
-        // Reminder is queued, never sent inline — the counsellor should not wait
-        // on a provider round trip to see their update land.
-        await queueNotification({
-            event: 'lead.follow_up_reminder',
-            channel: 'in_app',
-            audience: 'staff',
-            title: `Follow up with ${lead.name}`,
-            body: `${lead.reference} • ${lead.phone}`,
-            actionUrl: `/admin/leads/${lead._id}`,
-            scheduledFor: followUpAt,
-            dedupeKey: `lead-followup-${lead._id}-${followUpAt.toISOString()}`,
+    } else if (followUpChanged && followUpInput.kind === 'clear') {
+        unset.push('followUpAt');
+        activities.push({
+            lead: lead._id, type: 'follow_up', title: 'Follow-up cleared',
+            fromValue: previousFollowUp?.toISOString(), actorName: actor.name, isInternal: true,
         });
+        auditNew.followUpAt = null;
     }
 
     if (input.callOutcome) {
@@ -339,7 +332,35 @@ export async function applyLeadWorkflow(
     }
 
     if (Object.keys(update).length > 0 || unset.length > 0) {
-        await updateLead(input.id, update, unset);
+        const stored = await updateLead(input.id, update, unset);
+        if (!stored) throw new NotFoundError('Lead not found.');
+    }
+    // Queue operations happen only after persistence. Cancellation is best
+    // effort for the old queued staff reminder; already claimed/sent rows
+    // remain history. The database follow-up queue is the authoritative view.
+    if (followUpChanged) {
+        if (previousFollowUp) {
+            try { await cancelQueuedLeadFollowUpReminders(input.id, previousFollowUp); }
+            catch { logger.warn('lead.follow_up_cancel_failed', { leadId: input.id }); }
+        }
+        if (followUpInput.kind === 'set') {
+            const followUpAt = followUpInput.date;
+            const latest = await getLeadById(input.id).catch(() => null);
+            if (recordedLeadFollowUpDate(latest?.followUpAt)?.getTime() === followUpAt.getTime()) {
+                await queueNotification({
+                    event: 'lead.follow_up_reminder',
+                    channel: 'in_app',
+                    audience: 'staff',
+                    title: 'Lead follow-up',
+                    body: 'Review the lead record and current follow-up time before taking action.',
+                    actionUrl: `/admin/leads/${lead._id}`,
+                    payload: { followUpAt: followUpAt.toISOString() },
+                    scheduledFor: followUpAt,
+                    // Re-opening the same instant after a clear is a new intent.
+                    dedupeKey: `lead-followup-${lead._id}-${followUpAt.toISOString()}-${randomUUID()}`,
+                });
+            }
+        }
     }
     for (const activity of activities) {
         await addLeadActivity(activity);
@@ -356,6 +377,7 @@ export async function applyLeadWorkflow(
                 status: lead.status,
                 priority: lead.priority,
                 assignedTo: lead.assignedToName,
+                ...(followUpChanged ? { followUpAt: previousFollowUp?.toISOString() ?? null } : {}),
             },
             newValues: auditNew,
         });

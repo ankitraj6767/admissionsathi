@@ -34,6 +34,7 @@ export function LatestArticlesSection({
     return (
         <Card as="section" aria-labelledby="latest-articles-heading">
             <SectionHeader
+                headingId="latest-articles-heading"
                 title={heading}
                 description={description}
                 ctaLabel={ctaLabel}

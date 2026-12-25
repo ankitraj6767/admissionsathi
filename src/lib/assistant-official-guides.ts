@@ -1,0 +1,47 @@
+/**
+ * Narrow, deterministic navigation for questions explicitly asking for an
+ * official historical cutoff or a published admission route. It is not an
+ * admission predictor and does not invent or reproduce numeric source rows.
+ * All destinations are existing source-backed public guides.
+ */
+type Guide = { label: string; href: string; scope: string; matches: RegExp };
+const HISTORICAL: readonly Guide[] = [
+    { label: 'JoSAA historical ranks', href: '/josaa-cutoffs', scope: 'Official 2026 JoSAA opening and closing rank records; seat type, rank list, round and branch must match.', matches: /\b(?:josaa|jee\s+advanced|jee\s+main)\b/ },
+    { label: 'NEET UG historical counselling sources', href: '/neet-historical-ranks', scope: 'Historical MCC UG records; central and state counselling quotas are not interchangeable.', matches: /\b(?:neet\s+ug|mcc\s+ug)\b/ },
+    { label: 'Maharashtra CAP historical cutoffs', href: '/maharashtra-cap-cutoffs', scope: 'Official 2026 Stage I state merit evidence, not raw CET rank or a current admission promise.', matches: /\b(?:mht\s*cet|maharashtra\s+cap)\b/ },
+    { label: 'WBJEE historical ranks', href: '/wbjee-historical-ranks', scope: 'Official 2026 opening and closing GMR records, with exact category and round scope.', matches: /\bwbjee\b/ },
+    { label: 'Telangana EAPCET historical ranks', href: '/telangana-eapcet-cutoffs', scope: 'Official 2025 first and second phase last-rank evidence for selected Osmania campus programmes and category columns.', matches: /\b(?:telangana\s+eapcet|tg\s+eapcet|ts\s+eamcet|ts\s+eapcet)\b/ },
+    { label: 'Gujarat ACPC historical ranks', href: '/gujarat-acpc-cutoffs', scope: 'Official 2026–27 first-round GUJCET last-admitted ranks; not JEE-Main All India ranks.', matches: /\b(?:gujarat\s+acpc|gujcet)\b/ },
+    { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs', scope: 'Official KEA 2025–26 Session 1 Rest of Karnataka seat-type cutoff ranks for selected college–branch and category records.', matches: /\b(?:karnataka\s+kcet|kcet|kea\s+ugcet)\b/ },
+    { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs', scope: 'Official CEE 2026 second-phase engineering last-rank records with exact category columns.', matches: /\b(?:kerala\s+keam|keam)\b/ },
+    { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs', scope: 'Official 2025 B.Tech opening and closing rank pairs for HS quota; the source does not specify a round or rank-list kind.', matches: /\b(?:odisha\s+ojee|ojee)\b/ },
+    { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs', scope: 'Official 2024 vocational archive with separately reported historical ranks and marks; not the general academic stream.', matches: /\btnea\b.*\bvocational\b|\bvocational\b.*\btnea\b/ },
+];
+const ROUTES: readonly Guide[] = [
+    { label: 'Official MBA admission policies', href: '/mba-admission-policies', scope: 'Selected institution-specific management admission policies and dated criteria, not a guarantee of admission.', matches: /\b(?:mba|iim|cat)\b/ },
+    { label: 'Official law admission policies', href: '/law-admission-policies', scope: 'Selected CLAT and AILET institution-specific routes and documented cycles.', matches: /\b(?:law|clat|ailet)\b/ },
+    { label: 'Medical and dental admission routes', href: '/medical-admission-routes', scope: 'Selected NEET UG/PG/MDS, INI-CET, MCC central and state or institution routes; the programme and quota matter.', matches: /\b(?:neet\s+(?:ug|pg|mds)|ini\s*cet|mbbs|bds)\b/ },
+    { label: 'Teacher education and pharmacy routes', href: '/teacher-pharmacy-admission-routes', scope: 'Selected ITEP, B.Ed., M.Ed., B.Pharm. and Pharm.D. official admission routes with identified cycles.', matches: /\b(?:ncet|itep|b\.?ed|m\.?ed|b\.?pharm|pharm\.?d|pharmacy)\b/ },
+    { label: 'Design, architecture and agriculture routes', href: '/design-agriculture-admission-routes', scope: 'Selected UCEED, NATA, ICAR, design, architecture, agriculture and veterinary pathways with documented authority and cycle.', matches: /\b(?:uceed|nata|icar|b\.?arch|b\.?des|agriculture|veterinary)\b/ },
+];
+
+export function officialAssistantGuide(question: string): { answer: string; sources: { label: string; url: string }[] } | null {
+    const normalized = question.toLowerCase().normalize('NFKC').replace(/[–—_-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!normalized || normalized.length > 600) return null;
+    // Keep individual admission, fees/eligibility and broad recommendation
+    // requests on the existing grounded retrieval workflow.
+    if (/\b(?:my\s+(?:rank|marks|score|percentile|category)|can\s+i\s+get|will\s+i\s+get|what\s+are\s+my\s+chances|which\s+college|best\s+college|fee|fees|eligibility)\b/.test(normalized)) return null;
+    const asksHistorical = /\b(?:historical|archive|previous|past|opening\s+rank|closing\s+rank|last\s+(?:rank|admitted\s+rank)|cut\s*offs?|cutoffs?)\b/.test(normalized);
+    const asksRoute = /\b(?:official\s+(?:admission\s+)?(?:route|routes|policy|policies)|admission\s+(?:route|routes|policy|policies)|counselling\s+authority)\b/.test(normalized);
+    const matching = (asksHistorical ? HISTORICAL : asksRoute ? ROUTES : []).filter(guide => guide.matches.test(normalized)).slice(0, 2);
+    if (!matching.length) return null;
+    const lines = matching.map(guide => `- **[${guide.label}](${guide.href})** — ${guide.scope}`);
+    return {
+        answer: [
+            asksHistorical ? 'Use these reviewed historical source guides to check the exact scope:' : 'These reviewed official route guides cover selected programmes:',
+            ...lines,
+            'They are source references, not current availability, eligibility decisions or a prediction. Check the current issuer notice before applying.',
+        ].join('\n\n'),
+        sources: matching.map(guide => ({ label: guide.label, url: guide.href })),
+    };
+}

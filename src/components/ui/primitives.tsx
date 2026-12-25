@@ -80,6 +80,7 @@ export function Badge({
 
 export function SectionHeader({
     title,
+    headingId,
     description,
     ctaLabel,
     ctaUrl,
@@ -88,6 +89,7 @@ export function SectionHeader({
     compact = false,
 }: {
     title: string;
+    headingId?: string;
     description?: string;
     ctaLabel?: string;
     ctaUrl?: string;
@@ -96,17 +98,17 @@ export function SectionHeader({
     compact?: boolean;
 }) {
     return (
-        <div className={cn('flex items-start justify-between gap-3', compact ? 'mb-3' : 'mb-4', className)}>
+        <div className={cn('flex items-start justify-between gap-3', headingId && 'flex-wrap sm:flex-nowrap', compact ? 'mb-3' : 'mb-4', className)}>
             <div className="min-w-0">
-                <Heading className="section-title truncate text-[15px] md:text-[17px]">{title}</Heading>
+                <Heading id={headingId} className={cn('section-title text-[15px] md:text-[17px]', headingId ? 'break-words [overflow-wrap:anywhere]' : 'truncate')}>{title}</Heading>
                 {description ? (
                     <p className="mt-0.5 line-clamp-2 text-[11.5px] text-ink-soft md:text-xs">{description}</p>
                 ) : null}
             </div>
             {ctaLabel && ctaUrl ? (
-                <Link href={ctaUrl} className="link-more mt-1 shrink-0 whitespace-nowrap">
+                <Link href={ctaUrl} className={cn("link-more mt-1", headingId ? "min-h-11 max-w-full flex-wrap break-words [overflow-wrap:anywhere]" : "shrink-0 whitespace-nowrap")}>
                     {ctaLabel}
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    {headingId ? <span aria-hidden="true" className="inline-flex h-3.5 w-3.5 items-center justify-center text-base leading-none">→</span> : <ArrowRight className="h-3.5 w-3.5" aria-hidden />}
                 </Link>
             ) : null}
         </div>

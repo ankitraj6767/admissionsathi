@@ -2,7 +2,7 @@
 
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
-import { ArrowRight, IndianRupee, MapPin, TrendingUp } from 'lucide-react';
+import { IndianRupee, MapPin, TrendingUp } from 'lucide-react';
 import { Badge, Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
 import { formatCompactINR } from '@/lib/utils';
 import type { FeaturedCollegesConfig } from '@/schemas/homepage.schema';
@@ -47,6 +47,7 @@ export function FeaturedCollegesSection({
     return (
         <Card as="section" aria-labelledby="featured-colleges-heading">
             <SectionHeader
+                headingId="featured-colleges-heading"
                 title={heading}
                 description={description}
                 ctaLabel={ctaLabel}
@@ -77,9 +78,9 @@ export function FeaturedCollegesSection({
                                 )}
 
                                 <div className="min-w-0 flex-1">
-                                    <h3 className="line-clamp-2 text-[13px] font-extrabold leading-snug text-ink">
-                                        <Link href={`/colleges/${college.slug}`} className="hover:text-navy-700">
-                                            {college.name}
+                                    <h3 className="break-words text-[13px] font-extrabold leading-snug text-ink">
+                                        <Link href={`/colleges/${college.slug}`} className="inline-flex min-h-11 items-center hover:text-navy-700 hover:underline focus-visible:outline-2 focus-visible:outline-navy-600">
+                                            {college.name}<span className="sr-only"> — college profile</span>
                                         </Link>
                                     </h3>
                                     <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-soft">
@@ -131,19 +132,12 @@ export function FeaturedCollegesSection({
                                 ) : null}
                             </dl>
 
-                            <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
+                            <div className="mt-auto pt-2.5">
                                 <Link
                                     href={`/colleges/${college.slug}/courses`}
-                                    className="text-[11.5px] font-bold text-navy-600 hover:text-orange"
+                                    className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-600"
                                 >
                                     Courses & fees
-                                </Link>
-                                <Link
-                                    href={`/colleges/${college.slug}`}
-                                    className="inline-flex h-8 items-center gap-1 rounded-[8px] bg-navy px-2.5 text-[11.5px] font-bold text-white hover:bg-navy-800"
-                                >
-                                    View
-                                    <ArrowRight className="h-3 w-3" aria-hidden />
                                 </Link>
                             </div>
                         </article>

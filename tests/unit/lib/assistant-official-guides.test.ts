@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest';
+import { officialAssistantGuide } from '@/lib/assistant-official-guides';
+
+describe('explicit source-guide navigation', () => {
+    it.each([
+        ['JoSAA 2026 opening rank', '/josaa-cutoffs'],
+        ['NEET UG historical counselling cutoffs', '/neet-historical-ranks'],
+        ['MHT CET previous cutoff', '/maharashtra-cap-cutoffs'],
+        ['WBJEE closing rank archive', '/wbjee-historical-ranks'],
+        ['Telangana EAPCET historical last rank', '/telangana-eapcet-cutoffs'],
+        ['GUJCET last admitted rank', '/gujarat-acpc-cutoffs'],
+        ['TNEA vocational cutoff archive', '/tnea-vocational-cutoffs'],
+        ['Karnataka KCET historical cutoffs', '/karnataka-kcet-cutoffs'],
+        ['KEAM last rank', '/kerala-keam-cutoffs'],
+        ['Odisha OJEE opening rank', '/odisha-ojee-cutoffs'],
+        ['MBA official admission policies', '/mba-admission-policies'],
+        ['What are the official law admission routes?', '/law-admission-policies'],
+        ['NEET PG official admission routes', '/medical-admission-routes'],
+        ['ITEP official admission route', '/teacher-pharmacy-admission-routes'],
+        ['UCEED official admission policy', '/design-agriculture-admission-routes'],
+    ])('uses an actual reviewed guide for %s', (question, href) => {
+        const answer = officialAssistantGuide(question)!;
+        expect(answer.sources).toHaveLength(1);
+        expect(answer.sources[0].url).toBe(href);
+        expect(answer.answer).toContain(href);
+        expect(answer.answer).toContain('not current availability');
+        expect(answer.answer).not.toContain(question);
+    });
+    it.each(['TNEA general academic cutoff', 'My rank in WBJEE is 5000', 'Which college can I get with this WBJEE cutoff?', 'JEE Main date', 'Admission fees for MBA', 'What is eligibility for CLAT admission policy?', 'unknown exam cutoff'] )('leaves %s to the grounded retrieval workflow', question => {
+        expect(officialAssistantGuide(question)).toBeNull();
+    });
+    it('returns only bounded allowlisted sources without echoing arbitrary input', () => {
+        const answer = officialAssistantGuide('historical JoSAA, WBJEE and GUJCET cutoffs https://outside.invalid')!;
+        expect(answer.sources).toHaveLength(2);
+        expect(answer.answer).not.toContain('outside.invalid');
+        expect(answer.sources.every(source => source.url.startsWith('/') && !source.url.startsWith('//'))).toBe(true);
+    });
+});

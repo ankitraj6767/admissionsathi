@@ -1,3 +1,5 @@
+import { IntentLink as Link } from '@/components/ui/intent-link';
+import { can } from '@/lib/auth/rbac';
 import type { Metadata } from 'next';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
@@ -10,7 +12,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Integrations' };
 
 export default async function AdminIntegrationsPage() {
-    await requirePermissionPage('integration.manage');
+    const actor = await requirePermissionPage('integration.manage');
 
     const integrations = [
         {
@@ -40,11 +42,10 @@ export default async function AdminIntegrationsPage() {
         {
             name: 'Email',
             provider: env.EMAIL_PROVIDER,
-            configured: env.EMAIL_PROVIDER !== 'console',
-            note:
-                env.EMAIL_PROVIDER === 'console'
-                    ? 'Emails are logged to the server console instead of being delivered.'
-                    : 'Live delivery enabled.',
+            configured: env.EMAIL_PROVIDER === 'resend' && Boolean(env.RESEND_API_KEY?.trim()) && Boolean(env.EMAIL_FROM.trim()),
+            note: env.EMAIL_PROVIDER === 'resend'
+                ? 'Resend is selected; credentials and sender configuration must be set. This screen does not verify acceptance or delivery.'
+                : 'No supported live email adapter selected. Console simulation is not delivery; SMTP is not implemented.',
             envKeys: ['EMAIL_PROVIDER', 'EMAIL_FROM', 'RESEND_API_KEY'],
         },
         {
@@ -109,6 +110,7 @@ export default async function AdminIntegrationsPage() {
                 description="Adapter status for every external provider. Credentials are read from environment variables and are never displayed or stored in the database."
                 icon="Cog"
                 breadcrumbs={[{ label: 'Integrations' }]}
+                actions={can(actor, 'settings.manage') ? <Link href="/admin/integrations/readiness" className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Production readiness</Link> : null}
             />
 
             <ul className="grid gap-3 md:grid-cols-2">

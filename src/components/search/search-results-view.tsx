@@ -126,6 +126,9 @@ const SOURCE_GUIDES = {
     telangana: { label: 'Telangana EAPCET historical cutoffs', href: '/telangana-eapcet-cutoffs' },
     gujarat: { label: 'Gujarat ACPC historical cutoffs', href: '/gujarat-acpc-cutoffs' },
     tnea: { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs' },
+    karnataka: { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs' },
+    kerala: { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs' },
+    odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
 } as const;
 type GuideKey = keyof typeof SOURCE_GUIDES;
 
@@ -148,6 +151,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'telangana eapcet') keys = ['telangana', 'exams', 'counselling'];
         if (exactGuideTopic === 'gujarat acpc') keys = ['gujarat', 'exams', 'counselling'];
         if (exactGuideTopic === 'tnea vocational') keys = ['tnea', 'exams', 'counselling'];
+        if (exactGuideTopic === 'karnataka kcet' || exactGuideTopic === 'kcet') keys = ['karnataka', 'exams', 'counselling'];
+        if (exactGuideTopic === 'kerala keam' || exactGuideTopic === 'keam') keys = ['kerala', 'exams', 'counselling'];
+        if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];
     }
     if ((!scope || scope === 'course') && topic === 'MBA') keys = ['mba', 'notices', 'recognition'];
     return <div className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-left">

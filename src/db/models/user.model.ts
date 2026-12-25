@@ -14,6 +14,9 @@ export interface PasswordRecoveryDoc {
     delivery: 'queued' | 'processing' | 'accepted' | 'failed' | 'cancelled';
 }
 
+/** Identical private storage shape, separate state and HMAC purpose. */
+export type EmailVerificationDoc = PasswordRecoveryDoc;
+
 export interface UserDoc {
     _id: Types.ObjectId;
     name: string;
@@ -25,6 +28,7 @@ export interface UserDoc {
     passwordHash?: string;
     credentialVersion?: number;
     passwordReset?: PasswordRecoveryDoc;
+    emailVerification?: EmailVerificationDoc;
     roles: string[];
     extraPermissions: string[];
     deniedPermissions: string[];
@@ -92,6 +96,7 @@ const userSchema = new Schema<UserDoc>(
         passwordHash: { type: String, select: false },
         credentialVersion: { type: Number, default: 0, min: 0 },
         passwordReset: { type: passwordRecoverySchema, select: false },
+        emailVerification: { type: passwordRecoverySchema, select: false },
         roles: {
             type: [String],
             enum: ROLES,
@@ -149,6 +154,7 @@ userSchema.index({ name: 'text', email: 'text' }, { name: 'user_search' });
 userSchema.index({ createdAt: -1 });
 userSchema.index({ 'passwordReset.tokenHash': 1 }, { unique: true, sparse: true });
 userSchema.index({ 'passwordReset.delivery': 1, 'passwordReset.expiresAt': 1 }, { sparse: true });
+userSchema.index({ 'emailVerification.delivery': 1, 'emailVerification.expiresAt': 1 }, { sparse: true });
 userSchema.index({ phone: 1 }, { sparse: true });
 
 export const User = registerModel<UserDoc, Model<UserDoc>>('User', userSchema);

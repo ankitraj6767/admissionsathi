@@ -20,12 +20,14 @@ const STARTER_QUESTIONS = [
     'How does the admission process work this year?',
     'Which entrance exams should I prepare for?',
     'How does free counselling with Admission Sathi work?',
+    'Show me official Telangana EAPCET historical cutoffs',
+    'What are the official law admission routes?',
 ];
 
 const HOW_IT_WORKS = [
     'Your question is matched against Admission Sathi colleges, courses, exams, articles and FAQs.',
-    'The answer is written only from those pages, and every page used is linked below the answer.',
-    'Anything it cannot ground — such as this year’s cut-offs — is handed to a counsellor instead of guessed.',
+    'When reviewed sources match, the answer links to them. Independent official guides are also available without a live model.',
+    'Historical cutoffs describe earlier rounds, not admission predictions. If relevant facts are missing, the assistant should say so rather than guess.',
 ];
 
 export async function generateMetadata({
@@ -79,6 +81,10 @@ export default async function AiAssistantPage({
                     <Alert tone="warning" title="The assistant is currently switched off" className="mb-4">
                         Our counsellors are still available. <Link href="/book-counselling">Book a free session</Link> and
                         we will answer your questions directly.
+                    </Alert>
+                ) : config.provider === 'mock' ? (
+                    <Alert tone="info" title="Source-linked guidance mode" className="mb-4">
+                        A live external AI model is not configured. You can still explore reviewed admission guides and recorded catalogue information without a model.
                     </Alert>
                 ) : null}
 

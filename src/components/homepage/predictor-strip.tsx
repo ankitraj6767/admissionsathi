@@ -1,7 +1,7 @@
 'use client';
 
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { ArrowRight } from 'lucide-react';
+import { HomeArrow } from './home-arrow';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
 import { replaceLegacyHomepageCopy } from '@/config/homepage-sources';
@@ -48,7 +48,7 @@ export function PredictorStrip({
                             className="mt-3 inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-white/10 px-3 text-[11.5px] font-bold text-white transition-colors hover:bg-white/20"
                         >
                             {section.ctaLabel}
-                            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                            <HomeArrow className="h-3.5 w-3.5" />
                         </Link>
                     ) : null}
                 </div>
@@ -87,7 +87,7 @@ export function PredictorStrip({
                                 </span>
                                 <span className="mt-2 inline-flex items-center gap-1 self-start rounded-[7px] border border-orange-200 bg-orange-50 px-2 py-1 text-[9.5px] font-bold text-orange-700 transition-colors group-hover:bg-orange group-hover:text-white">
                                     {predictor.ctaLabel ?? 'Check Now'}
-                                    <ArrowRight className="h-2.5 w-2.5" aria-hidden />
+                                    <HomeArrow className="h-2.5 w-2.5" />
                                 </span>
                             </Link>
                         </li>
@@ -108,7 +108,7 @@ export function PredictorStrip({
                             </span>
                             <span className="inline-flex items-center gap-1 text-[9.5px] font-bold text-orange-200">
                                 {config.moreCardCtaLabel}
-                                <ArrowRight className="h-2.5 w-2.5" aria-hidden />
+                                <HomeArrow className="h-2.5 w-2.5" />
                             </span>
                         </Link>
                     </li>

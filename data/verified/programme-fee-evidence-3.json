@@ -1,0 +1,727 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Source-only official programme fee evidence, exact previously reviewed programme relations; not a production data import",
+  "notes": [
+    "Amounts preserve source category, cycle, frequency and conditional scope. Historical continuing student schedules are not new intake fees.",
+    "No computed annual/programme totals; some components overlap, and admin recorded evidence takes precedence."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-P-U-0391",
+      "institutionName": "Birla Institute of Technology  & Science -Pilani",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "programmeName": "B.Pharm. (Pharmacy)",
+      "programmeSourceUrl": "https://www.bits-pilani.ac.in/academics/integrated-first-degree/b-pharm-pharmacy/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.bitsadmission.com/FD/FD_fee.html",
+      "sourceSection": "2026-27 First Degree fee schedule, Pilani column",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Admission fee",
+          "amount": 64100,
+          "currency": "INR",
+          "basis": "one_time_at_admission",
+          "applicableCategory": "Regular domestic First Degree B.Pharm. entrants at Pilani in AY 2026-27",
+          "refundable": false,
+          "appliesToYears": [
+            "2026-27"
+          ]
+        },
+        {
+          "feeType": "Semester tuition",
+          "amount": 291500,
+          "currency": "INR",
+          "basis": "per_semester",
+          "applicableCategory": "Regular domestic First Degree B.Pharm. entrants at Pilani in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "First and second semester in stated academic year; later years differ."
+        },
+        {
+          "feeType": "Summer term tuition",
+          "amount": 102000,
+          "currency": "INR",
+          "basis": "per_term",
+          "applicableCategory": "Regular domestic First Degree B.Pharm. entrants at Pilani in AY 2026-27 registering for summer term",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Only when registered; not a compulsory annual summer fee."
+        },
+        {
+          "feeType": "Students’ union fee",
+          "amount": 450,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Regular domestic First Degree B.Pharm. entrants at Pilani in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ]
+        },
+        {
+          "feeType": "Students’ aid fund",
+          "amount": 225,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Regular domestic First Degree B.Pharm. entrants at Pilani in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ]
+        },
+        {
+          "feeType": "Institute caution deposit",
+          "amount": 3000,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "Regular domestic First Degree B.Pharm. entrants at Pilani in AY 2026-27",
+          "refundable": true,
+          "note": "Refund after adjustment of dues on graduation or withdrawal; recurrence not specified in source row."
+        }
+      ],
+      "sourceNotes": [
+        "This is the published regular First Degree fee schedule, not international admission or another campus programme fee.",
+        "Semester tuition increases in future years; hostel, mess and other advances, practice school and optional programmes are separate. No programme total inferred."
+      ],
+      "campus": "Pilani"
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "institutionName": "Panjab University",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "programmeName": "Bachelors in Pharmacy",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "academicCycle": "2025-26",
+      "sourceUrl": "https://pharma.puchd.ac.in/show-courses.php",
+      "sourceSection": "University Institute of Pharmaceutical Sciences — named course, fees row [2025-2026]",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Published programme fee (approximate)",
+          "amount": 26775,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ]
+        },
+        {
+          "feeType": "Published NRI fee — USD component (approximate)",
+          "amount": 6100,
+          "currency": "USD",
+          "basis": "per_academic_year",
+          "applicableCategory": "NRI students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ],
+          "note": "Source states this amount plus a separate INR component; no currency conversion."
+        },
+        {
+          "feeType": "Published NRI fee — INR component (approximate)",
+          "amount": 16205,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "NRI students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ],
+          "note": "Source states an additional USD component."
+        }
+      ],
+      "sourceNotes": [
+        "Department course page expressly labels fees approximate 2025-2026, even where other admission text mentions 2026. Do not use these as current fee quotations.",
+        "No hostel, deposits, tuition decomposition or whole-programme total inferred."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "institutionName": "Panjab University",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "programmeName": "Masters of Pharmacy in Pharmaceutics",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "academicCycle": "2025-26",
+      "sourceUrl": "https://pharma.puchd.ac.in/show-courses.php",
+      "sourceSection": "University Institute of Pharmaceutical Sciences — named course, fees row [2025-2026]",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Published programme fee (approximate)",
+          "amount": 47775,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ]
+        },
+        {
+          "feeType": "Published NRI fee — USD component (approximate)",
+          "amount": 5100,
+          "currency": "USD",
+          "basis": "per_academic_year",
+          "applicableCategory": "NRI students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ],
+          "note": "Source states this amount plus a separate INR component; no currency conversion."
+        },
+        {
+          "feeType": "Published NRI fee — INR component (approximate)",
+          "amount": 22735,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "NRI students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ],
+          "note": "Source states an additional USD component."
+        }
+      ],
+      "sourceNotes": [
+        "Department course page expressly labels fees approximate 2025-2026, even where other admission text mentions 2026. Do not use these as current fee quotations.",
+        "No hostel, deposits, tuition decomposition or whole-programme total inferred."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "institutionName": "Panjab University",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "programmeName": "Masters of Pharmacy in Pharmacology",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "academicCycle": "2025-26",
+      "sourceUrl": "https://pharma.puchd.ac.in/show-courses.php",
+      "sourceSection": "University Institute of Pharmaceutical Sciences — named course, fees row [2025-2026]",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Published programme fee (approximate)",
+          "amount": 47775,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Indian students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ]
+        },
+        {
+          "feeType": "Published NRI fee — USD component (approximate)",
+          "amount": 5100,
+          "currency": "USD",
+          "basis": "per_academic_year",
+          "applicableCategory": "NRI students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ],
+          "note": "Source states this amount plus a separate INR component; no currency conversion."
+        },
+        {
+          "feeType": "Published NRI fee — INR component (approximate)",
+          "amount": 22735,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "NRI students, source AY 2025-26",
+          "provisional": true,
+          "appliesToYears": [
+            "2025-26"
+          ],
+          "note": "Source states an additional USD component."
+        }
+      ],
+      "sourceNotes": [
+        "Department course page expressly labels fees approximate 2025-2026, even where other admission text mentions 2026. Do not use these as current fee quotations.",
+        "No hostel, deposits, tuition decomposition or whole-programme total inferred."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "institutionName": "Lady Shri Ram College For Women",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "Bachelor of Elementary Education (B.El.Ed)",
+      "programmeSourceUrl": "https://lsr.edu.in/admissions/discipline-profiles/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://lsr.edu.in/wp-content/uploads/2026/08/Fee-Notice-2nd-3rd-year-2026-27-English.pdf#page=1",
+      "sourceSection": "August 2026 notice, undergraduate fee details, second and third years",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Published second-year fee",
+          "amount": 21055,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Continuing students promoted to second year in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "appliesToCourseYears": [
+            2
+          ]
+        },
+        {
+          "feeType": "Published third-year fee",
+          "amount": 20455,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Continuing students promoted to third year in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "appliesToCourseYears": [
+            3
+          ]
+        }
+      ],
+      "sourceNotes": [
+        "The notice applies only to promoted continuing students. New-intake and other course-year fees are not inferred.",
+        "Additional foreign-student charges are noted by the issuer; the published selected amounts are not complete all-category costs."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "institutionName": "Lady Shri Ram College For Women",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "programmeName": "B.Com. (Hons.)",
+      "programmeSourceUrl": "https://lsr.edu.in/admissions/courses-offered/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://lsr.edu.in/wp-content/uploads/2026/08/Fee-Notice-2nd-3rd-year-2026-27-English.pdf#page=1",
+      "sourceSection": "August 2026 notice, undergraduate fee details, second and third years",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Published second-year fee",
+          "amount": 23565,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Continuing students promoted to second year in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "appliesToCourseYears": [
+            2
+          ]
+        },
+        {
+          "feeType": "Published third-year fee",
+          "amount": 22955,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Continuing students promoted to third year in AY 2026-27",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "appliesToCourseYears": [
+            3
+          ]
+        }
+      ],
+      "sourceNotes": [
+        "The notice applies only to promoted continuing students. New-intake and other course-year fees are not inferred.",
+        "Additional foreign-student charges are noted by the issuer; the published selected amounts are not complete all-category costs."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "programmeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://spav.ac.in/courseoffered.php",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.spav.ac.in/2026/fees/Complete%20Fee%20Structure.pdf#page=1",
+      "sourceSection": "Annexure I — Annual fee structure UG, first year and second year onward",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 95000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — Unreserved/OBC-NCL/EWS",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 48000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — SC/ST/PWD",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "feeType": "Hostel fee including annual seat rent",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — hostellers",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "excludes": "Mess fee; notified separately.",
+          "includes": "Annual seat rent of INR 10,000."
+        },
+        {
+          "feeType": "Annual seat rent only",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — day scholars",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "note": "Alternative to hostel fee, not additional to the hosteller amount."
+        },
+        {
+          "feeType": "Institute security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — first year only",
+          "appliesToCourseYears": [
+            1
+          ],
+          "note": "Published first-year annual column; refundability not specified."
+        },
+        {
+          "feeType": "Hostel security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — first-year hostellers only",
+          "appliesToCourseYears": [
+            1
+          ],
+          "note": "Published first-year annual column; day scholars do not pay this; refundability not specified."
+        }
+      ],
+      "sourceNotes": [
+        "The signed Annexure I provides annual amounts and explicitly states annual payment, despite showing odd/even semester columns.",
+        "DASA tuition is separately notified; no DASA tuition amount supplied here. No total or later intake fee inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "programmeName": "Bachelor of Planning",
+      "programmeSourceUrl": "https://spav.ac.in/bplanning.php",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.spav.ac.in/2026/fees/Complete%20Fee%20Structure.pdf#page=1",
+      "sourceSection": "Annexure I — Annual fee structure UG, first year and second year onward",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Tuition",
+          "amount": 95000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — Unreserved/OBC-NCL/EWS",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "feeType": "Tuition",
+          "amount": 48000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — SC/ST/PWD",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "feeType": "Hostel fee including annual seat rent",
+          "amount": 30000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — hostellers",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "excludes": "Mess fee; notified separately.",
+          "includes": "Annual seat rent of INR 10,000."
+        },
+        {
+          "feeType": "Annual seat rent only",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — day scholars",
+          "appliesToCourseYears": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "note": "Alternative to hostel fee, not additional to the hosteller amount."
+        },
+        {
+          "feeType": "Institute security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — first year only",
+          "appliesToCourseYears": [
+            1
+          ],
+          "note": "Published first-year annual column; refundability not specified."
+        },
+        {
+          "feeType": "Hostel security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "AY 2026-27 admitted B.Arch./B.Plan students — first-year hostellers only",
+          "appliesToCourseYears": [
+            1
+          ],
+          "note": "Published first-year annual column; day scholars do not pay this; refundability not specified."
+        }
+      ],
+      "sourceNotes": [
+        "The signed Annexure I provides annual amounts and explicitly states annual payment, despite showing odd/even semester columns.",
+        "DASA tuition is separately notified; no DASA tuition amount supplied here. No total or later intake fee inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "institutionName": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "programmeName": "B.A. LL.B. (Hons.)",
+      "programmeSourceUrl": "https://www.nujs.edu/home/academics/undergraduate-programme5-year-b-a-ll-bhons/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nujs.edu/wp-content/uploads/2026/03/BA-BSc-CLAT-Balance-Fee-Payment.pdf#page=1",
+      "sourceSection": "Admission fee notification — stated university fee and balance after counselling/confirmation credit",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "University fee at admission (before credit)",
+          "amount": 151700,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "CLAT 2026 allotted students choosing Freeze option — General and SC/ST/OBC/PWD",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Published university fee before adjustment; not a programme-total or annual fee."
+        },
+        {
+          "feeType": "Balance university fee after credit",
+          "amount": 101700,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "CLAT 2026 allotted students choosing Freeze option — General",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Published balance after registration and confirmation credits. Do not add to the pre-credit fee."
+        },
+        {
+          "feeType": "Balance university fee after credit",
+          "amount": 111700,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "CLAT 2026 allotted students choosing Freeze option — SC/ST/OBC/PWD",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Published balance after registration and confirmation credits. Do not add to the pre-credit fee."
+        }
+      ],
+      "sourceNotes": [
+        "Source only concerns CLAT 2026 counselling Freeze option; payment schedule has passed. Amounts overlap because the balance is remaining after credits.",
+        "No whole-course total, general admission guarantee, refund policy or 2027 fee claim."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "institutionName": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "programmeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://www.nujs.edu/home/academics/post-graduate-programme1-year-ll-m/",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://www.nujs.edu/wp-content/uploads/2026/02/Notification-LLM-feepayment-freeze-2026.pdf#page=1",
+      "sourceSection": "Admission fee notification — stated university fee and balance after counselling/confirmation credit",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "University fee at admission (before credit)",
+          "amount": 130300,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "CLAT 2026 allotted students choosing Freeze option — General and SC/ST/OBC/PWD",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Published university fee before adjustment; not a programme-total or annual fee."
+        },
+        {
+          "feeType": "Balance university fee after credit",
+          "amount": 80300,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "CLAT 2026 allotted students choosing Freeze option — General",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Published balance after registration and confirmation credits. Do not add to the pre-credit fee."
+        },
+        {
+          "feeType": "Balance university fee after credit",
+          "amount": 90300,
+          "currency": "INR",
+          "basis": "admission_payment_component",
+          "applicableCategory": "CLAT 2026 allotted students choosing Freeze option — SC/ST/OBC/PWD",
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "note": "Published balance after registration and confirmation credits. Do not add to the pre-credit fee."
+        }
+      ],
+      "sourceNotes": [
+        "Source only concerns CLAT 2026 counselling Freeze option; payment schedule has passed. Amounts overlap because the balance is remaining after credits.",
+        "No whole-course total, general admission guarantee, refund policy or 2027 fee claim."
+      ],
+      "historical": true
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "programmeName": "Bachelor of Occupational Therapy (BOT)",
+      "programmeSourceUrl": "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4",
+      "sourceSection": "Summer Bulletin 2026, revised 13 May, Group A courses, approximate fee columns",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Approximate admission-year fee",
+          "amount": 38600,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Group A 2026 listed course applicants at CMC Vellore",
+          "appliesToCourseYears": [
+            1
+          ],
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "provisional": true,
+          "excludes": "Separate monthly mess fee published in adjacent column."
+        },
+        {
+          "feeType": "Approximate fee in other years",
+          "amount": 23740,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Group A 2026 listed course applicants at CMC Vellore — other years as reported",
+          "provisional": true,
+          "note": "Source does not specify applicability to internship year."
+        }
+      ],
+      "sourceNotes": [
+        "Summer bulletin labels amounts approximate. Separate monthly mess figure is not converted into annual amount.",
+        "No hostel room availability, admission guarantee, confirmed future fee or internship fee inferred."
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "programmeName": "Bachelor of Physiotherapy (BPT)",
+      "programmeSourceUrl": "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4",
+      "academicCycle": "2026-27",
+      "sourceUrl": "https://admissions.cmcvellore.ac.in/PDFHandler.ashx?ID=1%2FAdminUploads%2FBulletin2#page=4",
+      "sourceSection": "Summer Bulletin 2026, revised 13 May, Group A courses, approximate fee columns",
+      "retrievedOn": "2026-12-26",
+      "fees": [
+        {
+          "feeType": "Approximate admission-year fee",
+          "amount": 35800,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Group A 2026 listed course applicants at CMC Vellore",
+          "appliesToCourseYears": [
+            1
+          ],
+          "appliesToYears": [
+            "2026-27"
+          ],
+          "provisional": true,
+          "excludes": "Separate monthly mess fee published in adjacent column."
+        },
+        {
+          "feeType": "Approximate fee in other years",
+          "amount": 23740,
+          "currency": "INR",
+          "basis": "per_academic_year",
+          "applicableCategory": "Group A 2026 listed course applicants at CMC Vellore — other years as reported",
+          "provisional": true,
+          "note": "Source does not specify applicability to internship year."
+        }
+      ],
+      "sourceNotes": [
+        "Summer bulletin labels amounts approximate. Separate monthly mess figure is not converted into annual amount.",
+        "No hostel room availability, admission guarantee, confirmed future fee or internship fee inferred."
+      ]
+    }
+  ],
+  "blockers": []
+}

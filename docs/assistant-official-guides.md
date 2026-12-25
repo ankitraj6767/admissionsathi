@@ -1,0 +1,3 @@
+# Official guide navigation in the admissions assistant
+
+Explicit historical-cutoff or official route questions can link straight to reviewed public guides. The deterministic response describes only the scope of the published guide, does not predict admission or infer missing ranks, and does not echo user-specific input. The existing enabled switch and moderation precede this path. Questions about personal admission, eligibility, fees or recommendations remain on the existing grounded retrieval path. Ordinary provider and persistence choices are unchanged. No live model or network call is required for the direct guide path.
