@@ -45,7 +45,8 @@ export default async function AdminResourceListPage({
         !filters.q && statusOptions.length ? countByStatus(resource).catch(() => ({})) : Promise.resolve({} as Record<string, number>),
     ]);
 
-    const canCreate = can(actor, resource.permissions.create);
+    const dedicatedReview = resource.model === 'Review';
+    const canCreate = !dedicatedReview && can(actor, resource.permissions.create);
 
     return (
         <>
@@ -56,6 +57,7 @@ export default async function AdminResourceListPage({
                 breadcrumbs={[{ label: resource.label }]}
                 actions={
                     <>
+                    {dedicatedReview ? <span className="text-sm font-semibold text-ink-soft">Open a submitted review to moderate</span> : null}
                     {resource.key === 'counselling' ? <Link href="/admin/follow-ups?family=bookings" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Booking work queue</Link> : null}
                     {canCreate ? (
                         <Link
@@ -100,8 +102,8 @@ export default async function AdminResourceListPage({
                 total={result.total}
                 pageSize={result.pageSize}
                 statusOptions={statusOptions}
-                canUpdate={can(actor, resource.permissions.update)}
-                canDelete={can(actor, resource.permissions.delete)}
+                canUpdate={!dedicatedReview && can(actor, resource.permissions.update)}
+                canDelete={!dedicatedReview && resource.model !== 'CounsellingBooking' && can(actor, resource.permissions.delete)}
             />
         </>
     );

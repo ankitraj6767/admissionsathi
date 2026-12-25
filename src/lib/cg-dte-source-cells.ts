@@ -1,4 +1,4 @@
-export const CG_DTE_SOURCE_CELLS={
+export const CG_DTE_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, number] | undefined>> = {
   "ANJ|Civil Engineering|State Quota|Open|NO|Both": [
     "508",
     "2052",
@@ -509,4 +509,4 @@ export const CG_DTE_SOURCE_CELLS={
     "464",
     7
   ]
-} as const;
+};

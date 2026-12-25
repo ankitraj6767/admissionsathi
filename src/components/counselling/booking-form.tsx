@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } fro
 import { useSearchParams } from 'next/navigation';
 import { pooledSlots } from '@/lib/pooled-slots';
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { PrivateReceiptReference } from '@/components/forms/private-receipt-reference';
 import { useForm, useWatch, type FieldErrors } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CalendarCheck, CheckCircle2 } from 'lucide-react';
@@ -162,7 +163,7 @@ export function BookingForm({
             setSuccess(result.data);
             track({
                 name: ANALYTICS_EVENTS.bookingCreated,
-                properties: { type: values.type ?? 'general', reference: result.data.reference },
+                properties: { type: values.type ?? 'general' },
             });
             return;
         }
@@ -195,9 +196,7 @@ export function BookingForm({
                      IST
                 </p>
                 <p className="mt-2 text-sm text-ink-soft">{requested ? (success.counsellorName ? `Preferred counsellor: ${success.counsellorName}. ` : 'Counsellor assignment is pending. ') + 'Keep your reference. The requested time and session details are subject to confirmation.' : success.counsellorName ? `Counsellor: ${success.counsellorName}.` : 'Keep your reference to check this booking.'}</p>
-                <p className="mt-2 text-[12.5px] text-ink-soft">
-                    Reference <span className="font-bold text-ink">{success.reference}</span>
-                </p>
+                <PrivateReceiptReference reference={success.reference} />
                 {meetingLink ? (
                     <a
                         href={meetingLink}
@@ -211,7 +210,7 @@ export function BookingForm({
                     <Link href="/dashboard/bookings" className="font-semibold text-navy-600 hover:text-orange">
                         your dashboard
                     </Link>
-                    .
+                    . Guest requests are not automatically linked to a later account. For receipt or meeting-detail help, use the <Link href="/contact" className="font-semibold text-navy-600 underline">official contact page</Link> with your reference and the contact details used. Keep your reference private; the reference alone is not verification.
                 </p>
             </div>
         );

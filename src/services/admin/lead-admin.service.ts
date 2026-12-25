@@ -32,6 +32,7 @@ import { toPlain } from '@/db/repositories/base.repository';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit, recordRequiredAudit } from '@/services/audit.service';
 import { ConflictError, NotFoundError } from '@/lib/action-helpers';
+import { INTAKE_REFERENCE_ATTEMPTS, isIntakeDuplicateKey } from '@/lib/intake-reference';
 import { formatDate } from '@/lib/utils';
 import type { LeadActivityDoc, LeadDoc } from '@/db/models/lead.model';
 import { AuthorizationError, can, isStaff, type SessionActor } from '@/lib/auth/rbac';
@@ -453,10 +454,7 @@ export async function createLeadManually(
     actor: SessionActor,
 ): Promise<{ leadId: string; reference: string }> {
     const counsellor = input.assignedTo ? await getCounsellorById(input.assignedTo) : null;
-    const reference = await generateLeadReference();
-
-    const lead = await createLead({
-        reference,
+    const payload: Partial<LeadDoc> = {
         name: input.name,
         phone: input.phone,
         phoneNormalized: normalizePhone(input.phone),
@@ -473,7 +471,18 @@ export async function createLeadManually(
         assignedAt: counsellor ? new Date() : undefined,
         // Staff-entered leads record verbal consent against the actor who took it.
         consent: { given: true, givenAt: new Date(), textVersion: 'staff-verbal' },
-    });
+    };
+    let lead: LeadDoc | undefined;
+    for (let attempt = 0; attempt < INTAKE_REFERENCE_ATTEMPTS; attempt++) {
+        try {
+            lead = await createLead({ ...payload, reference: await generateLeadReference() });
+            break;
+        } catch (error) {
+            if (!isIntakeDuplicateKey(error)) throw error;
+        }
+    }
+    if (!lead) throw new ConflictError('A unique lead reference could not be allocated. Please retry.');
+    const reference = lead.reference;
 
     if (counsellor) await incrementCounsellorLoad(String(counsellor._id), 1);
 

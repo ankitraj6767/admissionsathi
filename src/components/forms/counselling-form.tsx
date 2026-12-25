@@ -13,6 +13,7 @@ import { Icon } from '@/components/ui/icon';
 import { captureUtm, track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { cn } from '@/lib/utils';
+import { PrivateReceiptReference } from '@/components/forms/private-receipt-reference';
 import type { SelectOption } from '@/types/common';
 
 export interface CounsellingFormProps {
@@ -146,7 +147,7 @@ export function CounsellingForm({
             setSuccess({ reference: result.data.reference, counsellorName: result.data.counsellorName });
             track({
                 name: ANALYTICS_EVENTS.counsellingFormSubmit,
-                properties: { source, reference: result.data.reference },
+                properties: { source },
             });
             reset();
             return;
@@ -181,8 +182,9 @@ export function CounsellingForm({
                 <p className={cn('mt-1 text-[13px]', dark ? 'text-white/75' : 'text-ink-soft')}>
                     {success.counsellorName ? `Assigned counsellor: ${success.counsellorName}. ` : ''}Your contact request has been recorded. Keep the reference for follow-up; a session has not been booked yet.
                 </p>
-                <p className={cn('mt-2 text-[12px]', dark ? 'text-white/60' : 'text-ink-soft')}>
-                    Reference: <span className="font-bold">{success.reference}</span>
+                <PrivateReceiptReference reference={success.reference} dark={dark} />
+                <p className={cn('mt-2 text-xs leading-relaxed', dark ? 'text-white/80' : 'text-ink-soft')}>
+                    Keep your reference privately. If you need to follow up or cannot find your receipt, use the <Link href="/contact" className="font-semibold underline">official contact page</Link> and provide the contact details used. A reference alone does not verify identity.
                 </p>
                 <Button
                     variant={dark ? 'outlineWhite' : 'outline'}

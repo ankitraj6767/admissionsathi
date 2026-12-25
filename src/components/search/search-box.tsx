@@ -155,9 +155,13 @@ export function SearchBox({
 
     const goTo = useCallback(
         (hit: SearchHit) => {
+            // A native input update can precede React committing its new
+            // render. Never follow an option from the preceding DOM query.
+            const currentInput = searchTerm(inputRef.current?.value ?? term);
+            if (currentInput !== cleanTerm || suggestions?.term !== cleanTerm || suggestions.typeFilter !== typeFilter) return;
             const href = publicSearchResultHref(hit.url);
             if (!href) return;
-            push(term);
+            push(currentInput);
             track({
                 name: ANALYTICS_EVENTS.searchResultClick,
                 properties: { term: searchAnalyticsTopic(term), type: hit.type },
@@ -166,7 +170,7 @@ export function SearchBox({
             onNavigate?.();
             router.push(href);
         },
-        [onNavigate, push, router, term],
+        [onNavigate, push, router, term, cleanTerm, suggestions, typeFilter],
     );
 
     const submitSearch = useCallback(
@@ -194,9 +198,10 @@ export function SearchBox({
             setActiveIndex((i) => Math.max(i - 1, -1));
         } else if (e.key === 'Enter') {
             e.preventDefault();
-            const hit = open ? flatHits[activeIndex] : undefined;
+            const currentInput = searchTerm(e.currentTarget.value);
+            const hit = open && currentInput === cleanTerm ? flatHits[activeIndex] : undefined;
             if (hit) goTo(hit);
-            else submitSearch(term);
+            else submitSearch(currentInput);
         } else if (e.key === 'Escape' && showPanel) {
             e.preventDefault();
             e.stopPropagation();

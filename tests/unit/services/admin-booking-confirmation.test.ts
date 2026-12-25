@@ -7,7 +7,7 @@ const id='6a647bb04a9a6303e5d22078', owner='6a647bb04a9a6303e5d22079';
 const actor={id,name:'Admin',email:'admin@example.invalid',roles:['super_admin'],permissions:resolvePermissions(['super_admin'])};
 const start=new Date('2090-01-01T05:00:00Z');
 const values={studentName:'Student',phone:'9876500000',type:'general',mode:'Video Call',counsellor:owner,scheduledAt:start,durationMinutes:30,status:'confirmed',meetingLink:'https://meet.google.com/abc-defg-hij'};
-const previous={...values,_id:id,status:'requested',meetingLink:undefined,updatedAt:new Date('2026-12-25')};
+const previous={...values,_id:id,status:'requested',source:'admin_manual',meetingLink:undefined,updatedAt:new Date('2026-12-25')};
 const mocks=vi.hoisted(()=>({create:vi.fn(),read:vi.fn(),update:vi.fn(),bulk:vi.fn(),remove:vi.fn(),ref:vi.fn(),fence:vi.fn(),cancel:vi.fn(),enqueue:vi.fn()}));
 vi.mock('@/db/repositories/admin.repository',async(importOriginal)=>({
     ...(await importOriginal<Record<string,unknown>>()),createAdminDoc:mocks.create,findAdminDocById:mocks.read,setAdminDocValues:mocks.update,bulkSetAdminDocValues:mocks.bulk,deleteAdminDoc:mocks.remove,findAdminFieldValue:mocks.ref,
@@ -53,14 +53,14 @@ describe('actual generic admin booking reservation boundaries',()=>{
         expect(mocks.cancel).toHaveBeenCalledWith(id,undefined,undefined);
         expect(mocks.fence).not.toHaveBeenCalled();
     });
-    it('blocks unsafe bulk booking transitions and conditions deletion on recorded state',async()=>{
+    it('blocks unsafe bulk booking transitions and permanently preserves booking history',async()=>{
         for(const status of ['confirmed','rescheduled','cancelled']){
             await expect(bulkUpdateStatus(ADMIN_RESOURCES.counselling,[id],status,actor)).rejects.toMatchObject({code:'CONFLICT'});
         }
         expect(mocks.bulk).not.toHaveBeenCalled();
-        await deleteResourceDoc(ADMIN_RESOURCES.counselling,id,actor);
-        expect(mocks.remove).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({status:'requested',scheduledAt:start}));
-        expect(mocks.cancel).toHaveBeenCalledWith(id,undefined,undefined);
+        await expect(deleteResourceDoc(ADMIN_RESOURCES.counselling,id,actor)).rejects.toMatchObject({code:'CONFLICT'});
+        expect(mocks.remove).not.toHaveBeenCalled();
+        expect(mocks.cancel).not.toHaveBeenCalled();
     });
     it('returns only the confirmed transaction receipt for the post-commit targeted dispatch',async()=>{
         const ticket={bookingId:id,revision:'a'.repeat(32),status:'confirmed',scheduledAt:start.toISOString(),digest:'b'.repeat(64)};
@@ -84,6 +84,45 @@ describe('actual generic admin booking reservation boundaries',()=>{
         expect(mocks.update).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({reservationRevision:undefined}),expect.objectContaining({guard:expect.objectContaining({reservationRevision:previousRevision})}));
         expect(mocks.cancel).toHaveBeenCalledWith(id,undefined,previousRevision);
         expect(mocks.enqueue).not.toHaveBeenCalled();
+    });
+    it('preserves submitted contact fields but permits legitimate confirmed cancellations', async () => {
+        const revision='a'.repeat(32);
+        mocks.read.mockResolvedValue({...previous,source:'website',status:'confirmed',reservationRevision:revision,email:'student@example.com'});
+        for (const patch of [{email:'other@example.com'},{studentName:'Different'},{phone:''},{courseInterest:'Changed'}]) {
+            await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,patch,actor)).rejects.toMatchObject({code:'CONFLICT'});
+        }
+        expect(mocks.update).not.toHaveBeenCalled();
+        await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{email:'student@example.com',studentName:'Student',status:'cancelled',cancellationReason:'Staff cancellation'},actor);
+        expect(mocks.update).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({status:'cancelled',meetingLink:undefined,reservationRevision:undefined}),expect.objectContaining({guard:expect.objectContaining({status:'confirmed',reservationRevision:revision})}));
+        expect(mocks.update.mock.calls[0][2]).not.toHaveProperty('email');
+        expect(mocks.update.mock.calls[0][2]).not.toHaveProperty('studentName');
+        expect(mocks.cancel).toHaveBeenCalledWith(id,undefined,revision);
+        expect(mocks.enqueue).not.toHaveBeenCalled();
+    });
+    it('rejects fabricated completion, and records only an elapsed reserved appointment outcome', async () => {
+        for (const status of ['completed','no_show']) {
+            await expect(createResourceDoc(ADMIN_RESOURCES.counselling,{...values,status},actor)).rejects.toMatchObject({code:'CONFLICT'});
+            await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status},actor)).rejects.toMatchObject({code:'CONFLICT'});
+            mocks.read.mockResolvedValue({...previous,status:'confirmed'});
+            await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        }
+        expect(mocks.update).not.toHaveBeenCalled();
+        expect(mocks.create).not.toHaveBeenCalled();
+        const past=new Date('2020-01-01T05:00:00Z'), revision='b'.repeat(32);
+        mocks.read.mockResolvedValue({...previous,status:'confirmed',scheduledAt:past,reservationRevision:revision});
+        await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'completed',scheduledAt:new Date('2019-01-01')},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'completed'},actor);
+        expect(mocks.update).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({status:'completed',reservationRevision:undefined}),expect.objectContaining({guard:expect.objectContaining({status:'confirmed',scheduledAt:past,reservationRevision:revision})}));
+        expect(mocks.cancel).toHaveBeenCalledWith(id,undefined,revision);
+        mocks.read.mockResolvedValue({...previous,status:'completed',scheduledAt:past});
+        await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'requested'},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{scheduledAt:start},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{internalNotes:'Historical note'},actor)).resolves.toMatchObject({id});
+    });
+    it('update schema allows omitted student fields while creation requires them', () => {
+        const rest = { ...values, studentName: undefined, phone: undefined };
+        expect(buildResourceSchema(ADMIN_RESOURCES.counselling,'update').safeParse(rest).success).toBe(true);
+        expect(buildResourceSchema(ADMIN_RESOURCES.counselling).safeParse(rest).success).toBe(false);
     });
     it('converts admin IST local inputs at schema boundary rather than server timezone',()=>{
         const parsed=buildResourceSchema(ADMIN_RESOURCES.counselling).parse({...values,scheduledAt:'2090-01-01T10:30'});

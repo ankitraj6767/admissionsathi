@@ -15,7 +15,7 @@ import {
     submitBookingFeedback,
 } from '@/services/counselling.service';
 import { getCurrentActor, requireActor } from '@/lib/auth/session';
-import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
+import { guardPublicIntake } from '@/lib/public-intake-guard';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
 import { can, isStaff } from '@/lib/auth/rbac';
 import type { ActionResult } from '@/types/common';
@@ -36,17 +36,17 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
             return succeed({ reference: 'IGNORED', scheduledAt: new Date().toISOString(), status: 'requested' });
         }
 
-        const limited = await rateLimit({ ...RATE_LIMITS.bookingCreate, identifier: data.phone });
+        const actor = await getCurrentActor();
+        const limited = await guardPublicIntake('booking', data.phone, actor?.id);
         if (!limited.success) {
             return fail('Too many booking attempts. Please try again later.', 'RATE_LIMITED');
         }
 
         const scheduled = new Date(data.scheduledAt);
-        if (Number.isNaN(scheduled.getTime()) || scheduled.getTime() <= Date.now()) {
+        if (!Number.isFinite(scheduled.getTime())) {
             return fail('Choose a slot in the future.', 'VALIDATION', { scheduledAt: ['Pick a valid slot'] });
         }
 
-        const actor = await getCurrentActor();
         const result = await createBookingFromForm({ ...data, userId: actor?.id });
 
         revalidatePath('/dashboard/bookings');
@@ -65,7 +65,7 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
                 scheduledAt: result.scheduledAt.toISOString(),
                 status: result.status,
                 counsellorName: result.counsellorName,
-                meetingLink: result.meetingLink,
+                meetingLink: actor ? result.meetingLink : undefined,
             },
             statusMessages[result.status],
         );

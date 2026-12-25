@@ -294,7 +294,7 @@ export async function findCourseBySlugOrId(
 ): Promise<Pick<CourseDoc, '_id' | 'name'> | null> {
     return findOneLean<CourseDoc>(
         Course,
-        { $or: [{ slug: value }, { _id: value }] } as FilterQuery<CourseDoc>,
+        { ...PUBLISHED, isDeleted: { $ne: true }, $or: [{ slug: value }, ...(/^[a-f0-9]{24}$/i.test(value) ? [{ _id: value }] : [])] } as FilterQuery<CourseDoc>,
         { projection: { name: 1 } },
     );
 }

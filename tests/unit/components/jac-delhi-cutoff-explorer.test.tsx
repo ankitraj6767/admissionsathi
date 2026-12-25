@@ -2,9 +2,14 @@
 import {render,screen,fireEvent,within} from '@testing-library/react';
 import {describe,it,expect} from 'vitest';
 import {JacDelhiCutoffExplorer} from '@/components/predictors/jac-delhi-cutoff-explorer';
-import {jacDelhiData,jacDelhiCollege} from '@/lib/jac-delhi-cutoffs';
+import {jacDelhiData,packJacDelhiRows,publicJacDelhiInstitutions,jacDelhiCollege} from '@/lib/jac-delhi-cutoffs';
 describe('JAC Delhi explorer',()=>{it('filters region/category, preserves priority suffix and links source page',()=>{
-    render(<JacDelhiCutoffExplorer rows={jacDelhiData.records}/>);
+    render(<JacDelhiCutoffExplorer packedRows={packJacDelhiRows(jacDelhiData.records)} institutions={publicJacDelhiInstitutions(jacDelhiData.institutions)}/>);
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 1–25');
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(26);
+    fireEvent.click(screen.getByRole('button',{name:'Next'}));
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 26');
+
     fireEvent.change(screen.getByLabelText('Institution'),{target:{value:'NSUT'}});
     fireEvent.change(screen.getByLabelText('Published branch'),{target:{value:'CSAI'}});
     expect(screen.getByRole('status')).toHaveTextContent('1 matching published cutoff rank');

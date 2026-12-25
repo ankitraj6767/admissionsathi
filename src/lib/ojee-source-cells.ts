@@ -1,4 +1,4 @@
-export const OJEE_SOURCE_CELLS={
+export const OJEE_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, number] | undefined>> = {
   "BPUT|Civil Engineering|EW|Gender Neutral|HS|EW|NO": [
     "857783",
     "1501469",
@@ -509,4 +509,4 @@ export const OJEE_SOURCE_CELLS={
     "417737",
     3
   ]
-} as const;
+};

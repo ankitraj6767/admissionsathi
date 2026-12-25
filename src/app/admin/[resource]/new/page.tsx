@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ResourceFormLoader } from '@/components/admin/resource-form-loader';
 import { getAdminResource } from '@/config/admin-resources';
@@ -27,6 +27,7 @@ export default async function AdminResourceCreatePage({
     if (!resource) notFound();
 
     const actor = await requirePermissionPage(resource.permissions.create);
+    if (resource.model === 'Review') redirect('/admin/reviews');
 
     return (
         <>

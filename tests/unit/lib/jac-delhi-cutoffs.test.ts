@@ -1,6 +1,12 @@
 import {describe,it,expect} from 'vitest';
-import {jacDelhiData,parseJacDelhiCutoffs,filterJacDelhiRows,DEFAULT_JAC_DELHI_FILTERS} from '@/lib/jac-delhi-cutoffs';
+import {jacDelhiData,packJacDelhiRows,unpackJacDelhiRows,publicJacDelhiInstitutions,parseJacDelhiCutoffs,filterJacDelhiRows,DEFAULT_JAC_DELHI_FILTERS} from '@/lib/jac-delhi-cutoffs';
 describe('JAC Delhi official source ranks',()=>{
+    it('round-trips all validated rows with a compact public payload',()=>{
+        const packed=packJacDelhiRows(jacDelhiData.records);
+        expect(unpackJacDelhiRows(packed)).toEqual(jacDelhiData.records);
+        expect(JSON.stringify(packed).length).toBeLessThan(JSON.stringify(jacDelhiData.records).length*0.8);
+        expect(publicJacDelhiInstitutions(jacDelhiData.institutions).every(i=>!('sourceSha256' in i)&&!('tableSha256' in i))).toBe(true);
+    });
     it('preserves 659 cutoff cells, raw suffix and campus labels',()=>{
         expect(jacDelhiData.records).toHaveLength(659);expect(jacDelhiData.records.filter(r=>r.rankRaw.includes('('))).toHaveLength(96);
         const f={...DEFAULT_JAC_DELHI_FILTERS,college:'NSUT' as const,branch:'CSAI'};

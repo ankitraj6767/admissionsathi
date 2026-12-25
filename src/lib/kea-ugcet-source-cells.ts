@@ -1,4 +1,4 @@
-export const KEA_SOURCE_CELLS={
+export const KEA_SOURCE_CELLS:Readonly<Record<string, readonly [string, number] | undefined>> = {
   "E001|COMPUTER SCIENCE AND ENGINEERING|1G": [
     "6560.5",
     1
@@ -863,4 +863,4 @@ export const KEA_SOURCE_CELLS={
     "22430",
     3
   ]
-} as const;
+};

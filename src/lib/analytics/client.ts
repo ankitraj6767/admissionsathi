@@ -2,6 +2,8 @@
 
 import { isSearchAnalyticsEvent, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS, MAX_ANALYTICS_BATCH_EVENTS, type AnalyticsPayload } from './events';
+import { isIntakeAnalyticsEvent, safeIntakeAnalyticsProperties } from '@/lib/intake-analytics-privacy';
+import { safeBrowserIntakeAttribution } from '@/lib/intake-attribution';
 
 /**
  * Client-side analytics adapter.
@@ -55,11 +57,12 @@ function deviceType(): 'mobile' | 'tablet' | 'desktop' {
 
 function privacySafePayload(payload: AnalyticsPayload): AnalyticsPayload {
     if (isSearchAnalyticsEvent(payload.name)) return { name: payload.name, properties: safeSearchAnalyticsProperties(payload.name, payload.properties) };
+    if (isIntakeAnalyticsEvent(payload.name)) return { name: payload.name, properties: safeIntakeAnalyticsProperties(payload.name, payload.properties) };
     return { ...payload, path: safeAnalyticsPath(payload.path) };
 }
 
 function enrich(payload: AnalyticsPayload) {
-    if (isSearchAnalyticsEvent(payload.name)) return privacySafePayload(payload);
+    if (isSearchAnalyticsEvent(payload.name) || isIntakeAnalyticsEvent(payload.name)) return privacySafePayload(payload);
     return {
         ...payload,
         path: safeAnalyticsPath(payload.path ?? window.location.pathname),
@@ -264,26 +267,22 @@ export function trackPageView(path: string): void {
 /** Reads UTM + click ids from the current URL, persisted for the session. */
 export function captureUtm(): Record<string, string> {
     if (typeof window === 'undefined') return {};
-    const stored = window.sessionStorage.getItem('as_utm');
+    let stored: Record<string, string> = {};
+    try {
+        const raw = window.sessionStorage.getItem('as_utm');
+        if (raw) stored = safeBrowserIntakeAttribution(JSON.parse(raw));
+    } catch { /* storage denial or old malformed attribution must not block intake */ }
     const params = new URLSearchParams(window.location.search);
-    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
     const found: Record<string, string> = {};
-    keys.forEach((k) => {
-        const v = params.get(k);
-        if (v) found[k] = v.slice(0, 160);
-    });
-
-    if (Object.keys(found).length > 0) {
-        const merged = { ...(stored ? (JSON.parse(stored) as Record<string, string>) : {}), ...found };
-        merged.landing_page = merged.landing_page ?? window.location.pathname;
-        merged.referrer = merged.referrer ?? (document.referrer || '');
-        window.sessionStorage.setItem('as_utm', JSON.stringify(merged));
-        return merged;
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'gclid', 'fbclid']) {
+        const value = params.get(key);
+        if (value) found[key] = value.slice(0, 160);
     }
-
-    if (stored) return JSON.parse(stored) as Record<string, string>;
-    return {
-        landing_page: window.location.pathname,
-        referrer: document.referrer || '',
-    };
+    const merged = safeBrowserIntakeAttribution({
+        ...stored, ...found,
+        landing_page: stored.landing_page ?? window.location.pathname,
+        referrer: stored.referrer ?? document.referrer,
+    });
+    try { window.sessionStorage.setItem('as_utm', JSON.stringify(merged)); } catch { /* optional */ }
+    return merged;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { CounsellingForm } from '@/components/forms/counselling-form';
 import { truncate } from '@/lib/utils';
+import { publicDestination } from '@/lib/public-settings';
 import { replaceLegacyHomepageCopy, replaceLegacyHomepageFaq } from '@/config/homepage-sources';
 import { HeroSection } from '@/components/homepage/hero-section';
 import { TopCoursesSection } from '@/components/homepage/top-courses-section';
@@ -257,6 +258,12 @@ async function HomeSections({ config, settings, data }: {
         directoryGeo,
         miniColleges,
     ] = await Promise.all([data.catalog, data.feed, data.directory, data.mini]);
+    const showGuidance = guidance.isEnabled && guidance.config.groups.length > 0;
+    const showAi = aiSection.isEnabled && readBool(settings, 'ai.enabled', true);
+    const whatsappGroupUrl = publicDestination(readString(settings, 'whatsapp.groupUrl', ''));
+    const showWhatsapp = whatsappSection.isEnabled && readBool(settings, 'whatsapp.enabled', true) && Boolean(whatsappGroupUrl);
+    const hasLeftTools = topCourses.isEnabled || (predictorSection.isEnabled && predictors.length > 0) || showGuidance;
+    const hasRightTools = compare.isEnabled || trending.isEnabled || showAi || showWhatsapp || loanPromo.isEnabled;
     const reviewedFaqRows = faqRows.map(faq => ({ ...faq, answerHtml: replaceLegacyHomepageFaq(faq.answerHtml) }));
     const faqJsonLd =
         faqSection.isEnabled && faqSection.config.emitStructuredData
@@ -268,18 +275,31 @@ async function HomeSections({ config, settings, data }: {
         <>
             {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
             <div className="shell space-y-5 pb-10 sm:space-y-6 lg:space-y-8">
-                {/* ---------- Courses + comparison ---------- */}
-                {topCourses.isEnabled || compare.isEnabled ? (
-                    <div className="grid gap-5 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)]">
+                {/* Independent stacks avoid stretching a short section to its neighbouring card's height. */}
+                {(hasLeftTools || hasRightTools) ? <div className={hasLeftTools && hasRightTools
+                    ? "grid items-start gap-5 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)]"
+                    : "grid min-w-0 gap-5"}>
+                    {hasLeftTools ? <div className="min-w-0 space-y-5 lg:space-y-6">
                         {topCourses.isEnabled ? (
                             <TopCoursesSection
                                 section={{ heading: topCourses.heading, ctaLabel: topCourses.ctaLabel, ctaUrl: topCourses.ctaUrl }}
-                                categories={categories.map(({ slug, name, subtitle, collegeCount, themeColor, icon }) => ({
-                                    slug, name, subtitle, collegeCount, themeColor, icon,
+                                categories={categories.map(({ slug, name, subtitle, themeColor, icon }) => ({
+                                    slug, name, subtitle, themeColor, icon,
+                                }))}
+                            />
+                        ) : null}
+                        {predictorSection.isEnabled && predictors.length > 0 ? (
+                            <PredictorStrip
+                                section={predictorSection}
+                                predictors={predictors.map(({ slug, name, examShortName, icon, themeColor, ctaLabel }) => ({
+                                    slug, name, examShortName, icon, themeColor, ctaLabel,
                                 }))}
                             />
                         ) : null}
 
+                        {showGuidance ? <GuidanceToolsSection section={guidance} /> : null}
+                    </div> : null}
+                    {hasRightTools ? <div className="min-w-0 space-y-5 lg:space-y-6">
                         {compare.isEnabled ? (
                             <CompareCollegesWidget
                                 heading={compare.heading ?? 'Compare Colleges'}
@@ -292,25 +312,6 @@ async function HomeSections({ config, settings, data }: {
                                 defaultColleges={miniColleges}
                             />
                         ) : null}
-                    </div>
-                ) : null}
-
-                {/* ---------- Predictor band + guidance | trending + AI + WhatsApp ---------- */}
-                <div className="grid gap-5 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)]">
-                    <div className="min-w-0 space-y-5 lg:space-y-6">
-                        {predictorSection.isEnabled && predictors.length > 0 ? (
-                            <PredictorStrip
-                                section={predictorSection}
-                                predictors={predictors.map(({ slug, name, examShortName, icon, themeColor, ctaLabel }) => ({
-                                    slug, name, examShortName, icon, themeColor, ctaLabel,
-                                }))}
-                            />
-                        ) : null}
-
-                        {guidance.isEnabled ? <GuidanceToolsSection section={guidance} /> : null}
-                    </div>
-
-                    <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-1 xl:content-start">
                         {trending.isEnabled ? (
                             <TrendingPanel
                                 section={{ heading: trending.heading, ctaLabel: trending.ctaLabel, ctaUrl: trending.ctaUrl }}
@@ -320,31 +321,29 @@ async function HomeSections({ config, settings, data }: {
                             />
                         ) : null}
 
-                        <div className="space-y-4">
-                            {aiSection.isEnabled && readBool(settings, 'ai.enabled', true) ? (
+                        {showAi || showWhatsapp || loanPromo.isEnabled ? <div className="space-y-4">
+                            {showAi ? (
                                 <AiAssistantPanel
                                     title={readString(settings, 'ai.title', aiSection.heading ?? 'Ask Admission Sathi AI')}
-                                    description={readString(settings, 'ai.greeting', aiSection.description ?? '')}
+                                    description={replaceLegacyHomepageCopy(readString(settings, 'ai.greeting', aiSection.description ?? ''))}
                                     placeholder={readString(settings, 'ai.placeholder', 'Type your question…')}
                                     suggestions={aiSection.config.suggestions}
                                 />
                             ) : null}
 
-                            {whatsappSection.isEnabled && readBool(settings, 'whatsapp.enabled', true) ? (
+                            {showWhatsapp ? (
                                 <WhatsappPanel
                                     title={readString(settings, 'whatsapp.title', whatsappSection.heading ?? '')}
                                     description={readString(settings, 'whatsapp.description', whatsappSection.description ?? '')}
                                     ctaLabel={whatsappSection.ctaLabel ?? 'Join Now'}
-                                    groupUrl={readString(settings, 'whatsapp.groupUrl', '')}
+                                    groupUrl={whatsappGroupUrl}
                                     qrImageUrl={readString(settings, 'whatsapp.qrImageUrl', '')}
                                     campaign={readString(settings, 'whatsapp.campaign', 'homepage_community')}
                                     showQr={whatsappSection.config.showQr}
                                 />
                             ) : null}
 
-                            {/* Closes the dead space this column used to leave under the
-                                WhatsApp panel, where the taller trending feed beside it
-                                ran on. */}
+
                             {loanPromo.isEnabled ? (
                                 <LoanPromoCard
                                     heading={loanPromo.heading ?? 'Loan Calculator'}
@@ -354,9 +353,9 @@ async function HomeSections({ config, settings, data }: {
                                     config={loanPromo.config}
                                 />
                             ) : null}
-                        </div>
-                    </div>
-                </div>
+                        </div> : null}
+                    </div> : null}
+                </div> : null}
 
                 {/* ---------- Discovery: colleges, dates, money ---------- */}
                 {featuredColleges.isEnabled ? (
@@ -374,10 +373,13 @@ async function HomeSections({ config, settings, data }: {
                             logoUrl: row.logo?.url,
                             logoAlt: row.logo?.alt,
                             nirfRank: row.ranking?.nirfOverall,
+                            nirfYear: row.ranking?.year,
                             rating: featuredColleges.config.showRating ? row.rating?.overall : undefined,
                             ratingCount: featuredColleges.config.showRating ? row.rating?.count : undefined,
                             feeMin: featuredColleges.config.showFees ? row.feeRange?.min : undefined,
+                            feeCurrency: featuredColleges.config.showFees ? row.feeRange?.currency : undefined,
                             averagePackage: featuredColleges.config.showPlacement ? row.placement?.averagePackage : undefined,
+                            placementYear: featuredColleges.config.showPlacement ? row.placement?.year : undefined,
                         }))}
                         config={featuredColleges.config}
                     />

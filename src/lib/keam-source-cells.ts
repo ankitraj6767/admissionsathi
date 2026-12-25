@@ -1,4 +1,4 @@
-export const KEAM_SOURCE_CELLS={
+export const KEAM_SOURCE_CELLS:Readonly<Record<string, readonly [string, number] | undefined>> = {
   "KKE|Applied Electronics & Instrumentation|SM": [
     "9347",
     1
@@ -1143,4 +1143,4 @@ export const KEAM_SOURCE_CELLS={
     "1452",
     11
   ]
-} as const;
+};

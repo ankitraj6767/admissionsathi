@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { SearchBox } from '@/components/search/search-box';
 
@@ -52,18 +52,50 @@ it('uses distinct listbox IDs when multiple search inputs are mounted', async ()
 });
 
 it('does not select stale suggestions after a new query is typed', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
-        ok: true, json: async () => ({ groups: [{ type: 'course', label: 'Courses', hits: [{ type: 'course', id: '1', label: 'Law', url: '/courses/law' }] }], total: 1 }),
-    }));
-    render(<SearchBox />);
-    const input = screen.getByRole('combobox');
-    fireEvent.change(input, { target: { value: 'law' } });
-    await screen.findByRole('option', { name: 'Law' });
-    fireEvent.keyDown(input, { key: 'ArrowDown' });
-    expect(input.getAttribute('aria-activedescendant')).toBeTruthy();
-    fireEvent.change(input, { target: { value: 'medicine' } });
-    fireEvent.keyDown(input, { key: 'Enter' });
-    expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q=medicine');
+    vi.useFakeTimers();
+    try {
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+            ok: true, json: async () => ({ groups: [{ type: 'course', label: 'Courses', hits: [{ type: 'course', id: '1', label: 'Law', url: '/courses/law' }] }], total: 1 }),
+        }));
+        render(<SearchBox />);
+        const input = screen.getByRole('combobox');
+        fireEvent.change(input, { target: { value: 'law' } });
+        await act(async () => { await vi.advanceTimersByTimeAsync(261); });
+        expect(screen.getByRole('option', { name: 'Law' })).toBeInTheDocument();
+        fireEvent.keyDown(input, { key: 'ArrowDown' });
+        expect(input.getAttribute('aria-activedescendant')).toBeTruthy();
+        fireEvent.change(input, { target: { value: 'medicine' } });
+        fireEvent.keyDown(input, { key: 'Enter' });
+        expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q=medicine');
+    } finally { vi.useRealTimers(); }
+});
+
+it('ignores a deferred old response after a newer query and uses the actual input at keydown', async () => {
+    vi.useFakeTimers();
+    try {
+        let resolveOld!: (response: unknown)=>void;
+        let resolveNew!: (response: unknown)=>void;
+        const fetch = vi.fn()
+            .mockReturnValueOnce(new Promise(resolve=>{resolveOld=resolve;}))
+            .mockReturnValueOnce(new Promise(resolve=>{resolveNew=resolve;}));
+        vi.stubGlobal('fetch',fetch);
+        render(<SearchBox />);
+        const input = screen.getByRole('combobox') as HTMLInputElement;
+        fireEvent.change(input,{target:{value:'law'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        fireEvent.change(input,{target:{value:'medicine'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        expect(fetch).toHaveBeenCalledTimes(2);
+        await act(async()=>resolveOld({ok:true,json:async()=>({groups:[{type:'course',label:'Courses',hits:[{type:'course',id:'law',label:'Law',url:'/courses/law'}]}],total:1})}));
+        expect(screen.queryByRole('option',{name:'Law'})).toBeNull();
+        await act(async()=>resolveNew({ok:true,json:async()=>({groups:[{type:'course',label:'Courses',hits:[{type:'course',id:'medicine',label:'Medicine',url:'/courses/medicine'}]}],total:1})}));
+        expect(screen.getByRole('option',{name:'Medicine'})).toBeInTheDocument();
+        fireEvent.keyDown(input,{key:'ArrowDown'});
+        // Simulate the native field advancing before its React change render.
+        input.value='nursing';
+        fireEvent.keyDown(input,{key:'Enter'});
+        expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q=nursing');
+    } finally { vi.useRealTimers(); }
 });
 
 it('keeps only validated site-search scope and query rather than forwarding private URL baggage', () => {

@@ -29,7 +29,7 @@ export const reviewFormSchema = z.object({
         valueForMoney: ratingField,
     }),
     consent: z.boolean().refine((v) => v, 'Please confirm the declaration'),
-    website: z.string().max(0).optional().or(z.literal('')),
+    website: z.string().max(200).optional().or(z.literal('')),
 }).superRefine((review, ctx) => {
     if (!review.isAnonymous && (review.authorName?.length ?? 0) < 2) {
         ctx.addIssue({ code: 'custom', path: ['authorName'], message: 'Enter a public display name or choose anonymous' });

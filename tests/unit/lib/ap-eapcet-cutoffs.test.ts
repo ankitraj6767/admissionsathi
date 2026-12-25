@@ -1,6 +1,12 @@
 import {describe,it,expect} from 'vitest';
-import {apEapcetData,parseApEapcetCutoffs,filterApEapcetRows,DEFAULT_AP_EAPCET_FILTERS} from '@/lib/ap-eapcet-cutoffs';
+import {apEapcetData,packApEapcetRows,unpackApEapcetRows,publicApEapcetInstitutions,parseApEapcetCutoffs,filterApEapcetRows,DEFAULT_AP_EAPCET_FILTERS} from '@/lib/ap-eapcet-cutoffs';
 describe('AP EAPCET XLS source evidence',()=>{
+    it('round-trips all validated rows with a compact public payload',()=>{
+        const packed=packApEapcetRows(apEapcetData.records);
+        expect(unpackApEapcetRows(packed)).toEqual(apEapcetData.records);
+        expect(JSON.stringify(packed).length).toBeLessThan(JSON.stringify(apEapcetData.records).length*0.8);
+        expect(publicApEapcetInstitutions(apEapcetData.institutions).every(i=>!('sourceSha256' in i)&&!('tableSha256' in i))).toBe(true);
+    });
     it('preserves 656 numeric cells and exact address/category',()=>{
         expect(apEapcetData.records).toHaveLength(656);expect(apEapcetData.institutions).toHaveLength(8);
         const f={...DEFAULT_AP_EAPCET_FILTERS,college:'AUCE' as const,branch:'CSE' as const};

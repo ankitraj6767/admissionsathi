@@ -1,5 +1,6 @@
 import 'server-only';
 import { connectToDatabase } from '@/db/connect';
+import { mintIntakeReference } from '@/lib/intake-reference';
 import { Notification } from '@/db/models/system.model';
 import { appointmentQueuedNoticeFilter } from '@/lib/counselling/appointment-notice';
 import {
@@ -129,13 +130,7 @@ export async function incrementCounsellorLoad(id: string, delta = 1): Promise<vo
 /* ------------------------------- bookings -------------------------------- */
 
 export async function generateBookingReference(): Promise<string> {
-    await connectToDatabase();
-    const now = new Date();
-    const prefix = `BK${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}`;
-    const count = await CounsellingBooking.countDocuments({
-        createdAt: { $gte: new Date(now.getFullYear(), now.getMonth(), 1) },
-    }).exec();
-    return `${prefix}${String(count + 1).padStart(5, '0')}`;
+    return mintIntakeReference('BK');
 }
 
 export async function createBooking(
@@ -184,15 +179,6 @@ export async function findBookingByIdempotencyKey(
 ): Promise<CounsellingBookingDoc | null> {
     return findOneLean<CounsellingBookingDoc>(CounsellingBooking, {
         idempotencyKey: key,
-    } as FilterQuery<CounsellingBookingDoc>);
-}
-
-/** A booking looked up by the reference printed on the confirmation. */
-export async function findBookingByReference(
-    reference: string,
-): Promise<CounsellingBookingDoc | null> {
-    return findOneLean<CounsellingBookingDoc>(CounsellingBooking, {
-        reference,
     } as FilterQuery<CounsellingBookingDoc>);
 }
 

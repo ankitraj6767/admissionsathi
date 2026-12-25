@@ -39,7 +39,7 @@ test.describe('homepage', () => {
         }
     });
 
-    test('sticky counselling CTA is always pinned to the homepage bottom', async ({ page }) => {
+    test('sticky counselling CTA defers to the callback form and remains pinned when browsing', async ({ page }) => {
         await gotoStable(page, '/');
 
         const stickyCta = page.getByRole('region', { name: /counselling call to action/i });
@@ -53,12 +53,15 @@ test.describe('homepage', () => {
                 .toBeLessThanOrEqual(1);
         };
 
+        const callback = page.locator('[data-home-callback-form]');
+        test.skip(await page.locator('[data-home-sticky-cta]').count() === 0, 'Sticky CTA disabled by CMS');
+        if (await callback.count()) {
+            await callback.scrollIntoViewIfNeeded();
+            await expect(stickyCta).toBeHidden();
+        }
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
         await expect(stickyCta).toBeVisible();
-        await expect(page.getByRole('button', { name: /dismiss counselling banner/i })).toHaveCount(0);
-        await expectPinnedToBottom();
-
-        await page.mouse.wheel(0, 900);
-        await expect(stickyCta).toBeVisible();
+        await expect(stickyCta.getByRole('button',{name:'Show counselling shortcuts'})).toHaveAttribute('aria-expanded','false');
         await expectPinnedToBottom();
 
         const footerLegalLink = page.locator('footer').getByRole('link', { name: 'Sitemap', exact: true });

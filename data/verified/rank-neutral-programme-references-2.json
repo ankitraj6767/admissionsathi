@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Rank-neutral institution-issued academic programme references, not stored catalog records or admissions decisions",
+  "notes": [
+    "Exact campus/source identity and degree/period only; no fee, approval, study mode, intake, eligibility or open status claims.",
+    "Fallback only when exact public institution has a verified zero stored programme relation count, including inactive or archived.",
+    "Historical and undated programme sources are labelled, including separate constituent college teaching locations where explicitly named."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-aiims-jammu",
+      "name": "All India Institute of Medical Sciences Jammu",
+      "city": "Vijaypur",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.aiimsjammu.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "durationLabel": "4.5 academic years followed by 1-year compulsory rotatory internship",
+          "programmeSourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/08/UG-Prospectus.pdf#page=6",
+          "admissionsUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/08/UG-Prospectus.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "2025 institutional MBBS prospectus (historical), Vijaypur",
+          "evidenceNote": "The issuer specifies nine academic semesters and a separate compulsory internship. This is historical duration evidence, not a claim about current recognition or admission availability."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-sindhu-central-university",
+      "name": "Sindhu Central University",
+      "city": "Khaltsi",
+      "state": "Ladakh",
+      "officialWebsite": "https://www.sindhucu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Integrated BS-MS in Astronomy and Astrophysics",
+          "level": "Integrated",
+          "durationLabel": "5 years (3-year BS and 2-year MS structure)",
+          "programmeSourceUrl": "https://www.sindhucu.ac.in/BSMSAA",
+          "admissionsUrl": "https://sindhucu.ac.in/Admissions",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Institution programme page and 21 September 2026 Khaltsi orientation notice",
+          "evidenceNote": "Issuer programme page specifies the five-year structure. The orientation notice identifies the programme in the 2026–27 intake at the operating Khaltsi transit campus, not the proposed permanent campus.",
+          "additionalSourceUrl": "https://www.sindhucu.ac.in/Announcement/23"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "name": "Central University of Jammu",
+      "city": "Bagla",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.cujammu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Integrated B.Sc. (Hons.)–M.Sc. (Environmental Sciences)",
+          "level": "Integrated",
+          "durationLabel": "5 years (2024 programme framework)",
+          "programmeSourceUrl": "https://cujammu.ac.in/static/homepage/admissions/2026_27/UG/Eligibility_TPCodes_UG.pdf#page=1",
+          "admissionsUrl": "https://cujammu.ac.in/static/homepage/admissions/2026_27/UG/Eligibility_TPCodes_UG.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "2026 undergraduate mapping; 2024 historical duration source",
+          "evidenceNote": "The 2026 issuer mapping identifies the integrated degree; the earlier programme table explicitly states five years. Check the later structure and exit pathways separately.",
+          "additionalSourceUrl": "https://www.cujammu.ac.in/static/homepage/admissions/2024/UG_Courses.pdf#page=2"
+        },
+        {
+          "programmeName": "B.Tech. Electronics and Communication Engineering (Avionics)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (2024 programme framework)",
+          "programmeSourceUrl": "https://cujammu.ac.in/static/homepage/admissions/2026_27/btech/ece/admission_2026_flyer3.pdf#page=1",
+          "admissionsUrl": "https://cujammu.ac.in/static/homepage/admissions/2026_27/btech/ece/admission_2026_flyer3.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "2026 departmental admissions flyer; 2024 duration table",
+          "evidenceNote": "The issuer flyer identifies this named specialization and the earlier official table specifies the four-year duration. No seat, current availability or specialization claim beyond the two documents.",
+          "additionalSourceUrl": "https://www.cujammu.ac.in/static/homepage/admissions/2024/UG_Courses.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-islamic-university-science-technology",
+      "name": "Islamic University of Science and Technology",
+      "city": "Awantipora",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://iust.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.Tech. Computer Science & Engineering",
+          "level": "Postgraduate",
+          "durationLabel": "4 semesters",
+          "programmeSourceUrl": "https://iust.ac.in/department-programmes.aspx?deptcode=RLvfilORDuQ+DiHOfyrnDQ%3D%3D",
+          "admissionsUrl": "https://iust.ac.in/Notifications/Admissions/260615211338.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Department programme listing (undated); 2026 admission notice",
+          "evidenceNote": "The issuer CSE department lists four semesters; the 2026 academic-affairs notice identifies the same programme. No availability or applicant-specific eligibility assertion."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "name": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.igntu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A. Tribal Studies",
+          "level": "Postgraduate",
+          "durationLabel": "4 semesters",
+          "programmeSourceUrl": "https://www.igntu.ac.in/course",
+          "admissionsUrl": "https://www.igntu.ac.in/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer main-campus academic list (undated); AY 2026–27 admissions page",
+          "evidenceNote": "The main-campus Amarkantak academic list identifies this postgraduate degree under the four-semester PG group. The Imphal regional campus is a separate listing."
+        },
+        {
+          "programmeName": "M.A. Linguistics",
+          "level": "Postgraduate",
+          "durationLabel": "4 semesters",
+          "programmeSourceUrl": "https://www.igntu.ac.in/course",
+          "admissionsUrl": "https://www.igntu.ac.in/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer main-campus academic list (undated); AY 2026–27 admissions page",
+          "evidenceNote": "The main-campus Amarkantak academic list identifies this postgraduate degree under the four-semester PG group. The Imphal regional campus is a separate listing."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "name": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.dhsgsu.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Fine Arts (B.F.A.)",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=13",
+          "admissionsUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university undergraduate admission brochure, Sagar",
+          "evidenceNote": "The issuer brochure identifies the precise programme and duration. Recognition and applicant eligibility must be independently checked; no current intake availability is asserted."
+        },
+        {
+          "programmeName": "Bachelor of Pharmacy (B.Pharma., Biology/Mathematics groups)",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=13",
+          "admissionsUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university undergraduate admission brochure, Sagar",
+          "evidenceNote": "The issuer brochure identifies the precise programme and duration. Recognition and applicant eligibility must be independently checked; no current intake availability is asserted."
+        },
+        {
+          "programmeName": "B.A. B.Ed. (Integrated, Secondary Stage)",
+          "level": "Integrated",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=11",
+          "admissionsUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university undergraduate admission brochure, Sagar",
+          "evidenceNote": "The issuer brochure identifies the precise programme and duration. Recognition and applicant eligibility must be independently checked; no current intake availability is asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-himachal-pradesh-university",
+      "name": "Himachal Pradesh University",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://www.hpuniv.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A./M.Sc. Geography",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters)",
+          "programmeSourceUrl": "https://www.hpuniv.ac.in/university-detail/department-of-geography/programmes",
+          "admissionsUrl": "https://www.hpuniv.ac.in/upload/press_release/67f8f56889396EHandbookofInformation202526final110420252.pdf#page=9",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Undated Geography department listing; 2025–26 handbook (historical)",
+          "evidenceNote": "Institution department lists the two award variants together. No claim which variant an applicant qualifies for; the historical admissions handbook is separate."
+        },
+        {
+          "programmeName": "M.A. Psychology",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters)",
+          "programmeSourceUrl": "https://hpuniv.ac.in/university-detail/department-of-psychology/programmes",
+          "admissionsUrl": "https://www.hpuniv.ac.in/upload/press_release/67f8f56889396EHandbookofInformation202526final110420252.pdf#page=9",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Undated Psychology department listing; 2025–26 handbook (historical)",
+          "evidenceNote": "Issuer department names the M.A. and provides the duration. Check the later admission cycle independently."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-ranchi-university",
+      "name": "Ranchi University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.ranchiuniversity.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.A. Ho",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters)",
+          "programmeSourceUrl": "https://www.ranchiuniversity.ac.in/index.php/ho",
+          "admissionsUrl": "https://ranchiuniversity.ac.in/ug-pg-admissions",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Undated university department programme listing, Ranchi",
+          "evidenceNote": "Issuer university language department explicitly describes postgraduate teaching and the two-year programme; official institution page links to the Chancellor Portal. No current cycle or application status stated."
+        },
+        {
+          "programmeName": "M.A. Mundari",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters)",
+          "programmeSourceUrl": "https://ranchiuniversity.ac.in/mundari",
+          "admissionsUrl": "https://ranchiuniversity.ac.in/ug-pg-admissions",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Undated university department programme listing, Ranchi",
+          "evidenceNote": "Issuer university language department explicitly describes postgraduate teaching and the two-year programme; official institution page links to the Chancellor Portal. No current cycle or application status stated."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "name": "Mahatma Gandhi Central University",
+      "city": "Motihari",
+      "state": "Bihar",
+      "officialWebsite": "https://mgcub.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor (Honours with Research) in Library and Information Science (B.Lib.I.Sc.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://mgcub.ac.in/pdf/20240819133908b9f0bc3e50.pdf#page=1",
+          "admissionsUrl": "https://mgcub.ac.in/pdf/20240819133908b9f0bc3e50.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2024–25 counselling notice (historical); Mahatma Buddha Parisar, Bankat, Motihari",
+          "evidenceNote": "The issuer notice explicitly identifies the four-year degree and named campus. Later academic structures or integrated pathways may differ."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-patna-university",
+      "name": "Patna University",
+      "city": "Patna",
+      "state": "Bihar",
+      "officialWebsite": "https://pup.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Digital Electronics (Apprenticeship-Embedded Degree Programme)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/01-Jun-2026/NoticeBoard/Notice%20for%20AEDP.pdf#page=1",
+          "admissionsUrl": "https://pup.ac.in/AdmissionPortal2026.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Academic session 2026–30 university notice, 1 June 2026; B.N. College, Patna",
+          "evidenceNote": "The issuer specifies this four-year apprenticeship-embedded degree at B.N. College, Patna. This is a university-issued constituent teaching campus reference, not a claim that classes take place at the institutional headquarters."
+        },
+        {
+          "programmeName": "B.Sc. Healthcare Management (Apprenticeship-Embedded Degree Programme)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/01-Jun-2026/NoticeBoard/Notice%20for%20AEDP.pdf#page=1",
+          "admissionsUrl": "https://pup.ac.in/AdmissionPortal2026.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Academic session 2026–30 university notice, 1 June 2026; Magadh Mahila College, Patna",
+          "evidenceNote": "The issuer specifies this four-year apprenticeship-embedded degree at Magadh Mahila College, Patna. This is a university-issued constituent teaching campus reference, not a claim that classes take place at the institutional headquarters."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-haryana",
+      "name": "Central University of Haryana",
+      "city": "Mahendragarh",
+      "state": "Haryana",
+      "officialWebsite": "https://www.cuh.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. Civil Engineering",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://cuh.ac.in/department.aspx?departmentid=72&subid=2",
+          "admissionsUrl": "https://cucc.cuh.ac.in/admission.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Undated Civil Engineering department listing; 2026–27 admissions directory",
+          "evidenceNote": "Issuer department identifies the four-year civil engineering degree. The institutional admissions directory is a route reference, not confirmation of current civil-engineering intake status."
+        }
+      ]
+    }
+  ]
+}

@@ -56,9 +56,10 @@ export function HeroSection({
                 <div className={cn(
                     'grid items-start gap-4 lg:gap-5',
                     form && 'lg:grid-cols-[minmax(0,1fr)_minmax(280px,0.36fr)]',
+                    form && showQuickActions && 'lg:grid-rows-[auto_1fr]',
                 )}>
                     {/* Keep this surface unclipped so autocomplete results can extend beyond its bounds. */}
-                    <div className="relative min-w-0 rounded-[24px] border border-navy-100 bg-white shadow-raised sm:rounded-[28px]">
+                    <div data-home-hero-card className="relative min-w-0 rounded-[24px] border border-navy-100 bg-white shadow-raised sm:rounded-[28px]">
                         <div className={cn(
                             'grid min-w-0 items-stretch',
                             hasDesktopImage && 'lg:grid-cols-[minmax(0,1fr)_minmax(160px,0.54fr)]',
@@ -137,7 +138,7 @@ export function HeroSection({
                     </div>
 
                     {showQuickActions ? (
-                        <section aria-labelledby="next-step-heading" className={cn('rounded-[22px] border border-line bg-white p-4 shadow-card sm:p-5 lg:p-6', form && 'lg:col-span-2')}>
+                        <section aria-labelledby="next-step-heading" className={cn('rounded-[22px] border border-line bg-white p-4 shadow-card sm:p-5 lg:p-6', form && 'lg:col-start-1 lg:row-start-2')}>
                             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                                 <div className="min-w-0">
                                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-navy-600">Your admission journey</p>
@@ -158,7 +159,7 @@ export function HeroSection({
                                 </Link>
                             </div>
                             {cards.length > 0 ? (
-                                <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+                                <ul className={cn("grid grid-cols-1 gap-2.5 sm:grid-cols-2", !form && "lg:grid-cols-4")}>
                                     {cards.map((card) => (
                                         <li key={card.title} className="min-w-0">
                                             <Link
@@ -186,7 +187,7 @@ export function HeroSection({
                         </section>
                     ) : null}
                     {form ? (
-                        <div className="relative min-w-0 lg:col-start-2 lg:row-start-1">
+                        <div data-home-callback-form className={cn("relative min-w-0 lg:col-start-2 lg:row-start-1", showQuickActions && "lg:row-span-2")}>
                             {formContent}
                         </div>
                     ) : null}

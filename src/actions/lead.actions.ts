@@ -4,7 +4,8 @@ import { requestNewsletterOptInAction } from '@/actions/newsletter.actions';
 import { leadFormSchema } from '@/schemas/lead.schema';
 import { createLeadFromForm } from '@/services/lead.service';
 import { getCurrentActor } from '@/lib/auth/session';
-import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
+import { guardPublicIntake } from '@/lib/public-intake-guard';
+import { safeLeadAttribution } from '@/lib/intake-attribution';
 import { fail, runAction, succeed } from '@/lib/action-helpers';
 import { logger } from '@/lib/logger';
 import type { ActionResult } from '@/types/common';
@@ -36,24 +37,27 @@ export async function submitLeadAction(input: unknown): Promise<ActionResult<Lea
             return fail('Please take a moment to review the form and submit again.', 'VALIDATION');
         }
 
-        const limited = await rateLimit({ ...RATE_LIMITS.leadCreate, identifier: data.phone });
+        if (['admin_manual', 'newsletter', 'predictor_submission'].includes(data.source)) {
+            return fail('This enquiry source is not available through the public form.', 'VALIDATION');
+        }
+        const actor = await getCurrentActor();
+        const limited = await guardPublicIntake('lead', data.phone, actor?.id);
         if (!limited.success) {
             return fail(
-                `Too many requests from this number. Please try again in ${Math.ceil(limited.retryAfterSeconds / 60)} minute(s).`,
+                `Too many enquiry requests. Please try again in ${Math.ceil(limited.retryAfterSeconds / 60)} minute(s).`,
                 'RATE_LIMITED',
             );
         }
 
-        const actor = await getCurrentActor();
-        const result = await createLeadFromForm({ ...data, userId: actor?.id });
+        const result = await createLeadFromForm({ ...data, utm: safeLeadAttribution(data.utm), userId: actor?.id });
 
         return succeed(
             {
                 reference: result.lead.reference,
                 counsellorName: result.assignedCounsellorName,
                 message: result.assignedCounsellorName
-                    ? `Request confirmed. ${result.assignedCounsellorName} will call you shortly.`
-                    : 'Request confirmed. A counsellor will call you shortly.',
+                    ? `Request received. Assigned counsellor: ${result.assignedCounsellorName}. A response time is not guaranteed.`
+                    : 'Request received. A response or appointment is not guaranteed.',
             },
             'Counselling request submitted',
         );

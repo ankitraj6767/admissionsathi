@@ -201,7 +201,7 @@ export async function findExamIdBySlug(slug: string): Promise<string | null> {
 export async function findExamNameBySlug(
     slug: string,
 ): Promise<Pick<ExamDoc, '_id' | 'name'> | null> {
-    return findOneLean<ExamDoc>(Exam, { slug }, { projection: { name: 1 } });
+    return findOneLean<ExamDoc>(Exam, { slug, ...PUBLISHED, isDeleted: { $ne: true } }, { projection: { name: 1 } });
 }
 
 export async function listExamsByIds(ids: string[]): Promise<ExamDoc[]> {

@@ -32,16 +32,28 @@ export function StickyCta({
     const contactPhone = publicPhone(phone);
     const contactWhatsapp = safeAction(whatsappUrl);
     const configuredCta = safeAction(ctaUrl);
-    const [expanded, setExpanded] = useState(true);
+    const [expanded, setExpanded] = useState(false);
+    const [formInView, setFormInView] = useState(false);
+    const [focusWithin, setFocusWithin] = useState(false);
+    const suppressed = formInView && !focusWithin;
     const controlsId = useId();
     const regionRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const form = document.querySelector('[data-home-callback-form]');
+        if (!form || typeof IntersectionObserver === 'undefined') return;
+        const observer = new IntersectionObserver(entries => {
+            setFormInView(entries.some(entry => entry.isIntersecting));
+        });
+        observer.observe(form);
+        return () => observer.disconnect();
+    }, []);
     useEffect(() => {
         const region = regionRef.current;
         if (!region) return;
         const root = document.documentElement;
         const previous = root.style.getPropertyValue('--home-sticky-cta-height');
         const resize = () => {
-            root.style.setProperty('--home-sticky-cta-height', `${Math.ceil(region.getBoundingClientRect().height)}px`);
+            root.style.setProperty('--home-sticky-cta-height', `${suppressed ? 0 : Math.ceil(region.getBoundingClientRect().height)}px`);
         };
         resize();
         const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
@@ -53,10 +65,12 @@ export function StickyCta({
             if (previous) root.style.setProperty('--home-sticky-cta-height', previous);
             else root.style.removeProperty('--home-sticky-cta-height');
         };
-    }, [expanded]);
+    }, [expanded, suppressed]);
 
     return (
-        <div ref={regionRef}
+        <div ref={regionRef} hidden={suppressed}
+            onFocusCapture={() => setFocusWithin(true)}
+            onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false); }}
             className={cn('fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]',
                 expanded ? 'border-t border-navy-900/40 bg-navy-800/98 backdrop-blur' : 'pointer-events-none')}
             role="region" aria-label="Counselling call to action" data-home-sticky-cta data-expanded={expanded}

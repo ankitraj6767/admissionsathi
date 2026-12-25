@@ -32,7 +32,9 @@ export async function submitReviewAction(input: unknown): Promise<ActionResult<{
         }
         const { ipHash } = await clientFingerprint();
 
-        const outcome = await submitReview({ ...data, userId: actor?.id, ipHash });
+        const outcome = await submitReview({ ...data, userId: actor?.id, ipHash }).catch(() => {
+            throw new Error('Review receipt could not be confirmed. Please try again later.');
+        });
 
         if (outcome.status === 'college_not_found') throw new NotFoundError('College not found.');
         if (outcome.status === 'duplicate') {
@@ -44,7 +46,7 @@ export async function submitReviewAction(input: unknown): Promise<ActionResult<{
             action: 'review.submit',
             entity: 'Review',
             entityId: outcome.id,
-            entityLabel: `${outcome.collegeName} — ${data.title}`,
+            entityLabel: outcome.collegeName,
             newValues: { collegeSlug: outcome.collegeSlug, overall: data.ratings.overall },
         });
 

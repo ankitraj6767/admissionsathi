@@ -4,7 +4,6 @@ import {
     createBooking,
     cancelQueuedBookingAppointmentNotices,
     findBookingByIdempotencyKey,
-    findBookingByReference,
     findBookingOwner,
     generateBookingReference,
     getBookingById,
@@ -21,6 +20,8 @@ import { createLeadFromForm } from '@/services/lead.service';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit } from '@/services/audit.service';
 import { logger } from '@/lib/logger';
+import { scopedIntakeRetryKey, isLegacyIntakeRetryKey } from '@/lib/public-intake-guard';
+import { INTAKE_REFERENCE_ATTEMPTS, isIntakeDuplicateKey } from '@/lib/intake-reference';
 import { BOOKING_STATUSES, type BookingStatus } from '@/config/constants';
 import { safeRecordedMeetingLink } from '@/lib/counselling/meeting-link';
 import type { CounsellingBookingDoc } from '@/db/models/counselling.model';
@@ -41,7 +42,13 @@ export interface CreateBookingResult {
 export async function createBookingFromForm(
     input: BookingFormInput & { userId?: string },
 ): Promise<CreateBookingResult> {
-    const existing = await findBookingByIdempotencyKey(input.idempotencyKey);
+    const key = scopedIntakeRetryKey('booking', input.idempotencyKey);
+    const lookup = (candidate: string) => findBookingByIdempotencyKey(candidate).catch(() => {
+        throw new Error('Booking receipt could not be confirmed. Retry the same details.');
+    });
+    const readReplay = async () => await lookup(key)
+        ?? (isLegacyIntakeRetryKey(input.idempotencyKey) ? await lookup(input.idempotencyKey) : null);
+    const existing = await readReplay();
     if (existing) return replayBooking(existing, input);
 
     const scheduledAt = new Date(input.scheduledAt);
@@ -51,7 +58,7 @@ export async function createBookingFromForm(
 
     const candidate = input.counsellorSlug
         ? await getCounsellorBySlug(input.counsellorSlug)
-        : await pickCounsellorForAssignment({ stateId: input.stateId || undefined });
+        : await pickCounsellorForAssignment({ stateId: input.stateId && /^[a-f0-9]{24}$/i.test(input.stateId) ? input.stateId : undefined });
     // This is an assignment preference, not proof of availability or a reservation.
     const counsellor = candidate?.isAcceptingLeads === true && !candidate.isDeleted ? candidate : null;
 
@@ -69,41 +76,44 @@ export async function createBookingFromForm(
         sourceDetail: input.type,
         collegeSlug: input.collegeSlug || undefined,
         examSlug: input.examSlug || undefined,
-        idempotencyKey: `${input.idempotencyKey}-lead`,
+        idempotencyKey: input.idempotencyKey,
         userId: input.userId,
-    }, { notifyStudent: false });
+    }, { notifyStudent: false, scope: 'booking', legacyKey: `${input.idempotencyKey}-lead` });
 
-    const reference = await generateBookingReference();
-    let booking: CounsellingBookingDoc;
-    try {
-        booking = await createBooking({
-            reference,
-            lead: lead._id,
-            user: input.userId as never,
-            counsellor: counsellor?._id,
-            counsellorName: counsellor?.name,
-            type: input.type,
-            mode: input.mode,
-            isPaid: false,
-            paymentStatus: 'not_required',
-            studentName: input.name,
-            phone: input.phone,
-            email: input.email || undefined,
-            courseInterest: input.courseInterest || undefined,
-            scheduledAt,
-            durationMinutes: counsellor?.freeSessionMinutes ?? 30,
-            status: 'requested',
-            source: 'website',
-            idempotencyKey: input.idempotencyKey,
-        });
-    } catch (error) {
-        // Concurrent identical requests can hit the unique idempotency key.
-        // Only recover a matching owner/contact record, and never repeat side effects.
-        if ((error as { code?: number }).code !== 11000) throw error;
-        const winner = await findBookingByIdempotencyKey(input.idempotencyKey);
-        if (!winner) throw error;
-        return replayBooking(winner, input);
+    let booking: CounsellingBookingDoc | undefined;
+    for (let attempt = 0; attempt < INTAKE_REFERENCE_ATTEMPTS; attempt++) {
+        try {
+            booking = await createBooking({
+                reference: await generateBookingReference(),
+                lead: lead._id,
+                user: input.userId as never,
+                counsellor: counsellor?._id,
+                counsellorName: counsellor?.name,
+                type: input.type,
+                mode: input.mode,
+                isPaid: false,
+                paymentStatus: 'not_required',
+                studentName: input.name,
+                phone: input.phone,
+                email: input.email || undefined,
+                courseInterest: input.courseInterest || undefined,
+                scheduledAt,
+                durationMinutes: counsellor?.freeSessionMinutes ?? 30,
+                status: 'requested',
+                source: 'website',
+                idempotencyKey: key,
+            });
+            break;
+        } catch (error) {
+            if (!isIntakeDuplicateKey(error)) throw new Error('Booking receipt could not be confirmed. Retry the same details.');
+            const winner = await readReplay();
+            if (winner) return replayBooking(winner, input);
+            // Unlike an idempotency collision, a reference collision has no
+            // matching row. Retry insert with a fresh reference, same key.
+        }
     }
+    if (!booking) throw new ConflictError('Booking receipt could not be confirmed. Retry the same details.');
+    const reference = booking.reference;
 
     const whenLabel = scheduledAt.toLocaleString('en-IN', {
         dateStyle: 'medium',
@@ -117,7 +127,7 @@ export async function createBookingFromForm(
         title: `Counselling requested for ${whenLabel} IST`,
         detail: counsellor ? `Preferred counsellor: ${counsellor.name} (pending confirmation)` : 'Awaiting counsellor assignment and confirmation',
         isInternal: false,
-    });
+    }).catch(() => logger.warn('booking.timeline_failed'));
 
     const bookingVariables = {
         name: input.name,
@@ -136,7 +146,7 @@ export async function createBookingFromForm(
             to: input.email,
             title: 'Your counselling request was received',
             body: acknowledgement,
-            actionUrl: '/dashboard/bookings',
+            actionUrl: input.userId ? '/dashboard/bookings' : '/contact',
             variables: bookingVariables,
             dedupeKey: `booking-request-email-${booking._id}`,
         });
@@ -156,11 +166,11 @@ export async function createBookingFromForm(
         action: 'booking.create',
         entity: 'CounsellingBooking',
         entityId: String(booking._id),
-        entityLabel: `${reference} — ${input.name}`,
+        entityLabel: reference,
         newValues: { status: 'requested', type: input.type, counsellor: counsellor?.name, scheduledAt: scheduledAt.toISOString() },
     });
 
-    logger.info('booking.created', { reference, counsellor: counsellor?.slug, type: input.type });
+    logger.info('booking.created', { type: input.type });
 
     return replayBooking(booking, input);
 }
@@ -171,7 +181,7 @@ function replayBooking(
 ): CreateBookingResult {
     if ((booking.user ? String(booking.user) : undefined) !== input.userId
         || normalizePhone(booking.phone) !== normalizePhone(input.phone)
-        || (booking.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
+        || (booking.email ?? '').trim().toLowerCase() !== (input.email ?? '').trim().toLowerCase()) {
         throw new ConflictError('Unable to reuse this booking request. Please start a new booking.');
     }
     if (!booking.scheduledAt || !Number.isFinite(booking.scheduledAt.getTime())) {
@@ -185,7 +195,9 @@ function replayBooking(
         scheduledAt: booking.scheduledAt,
         status: booking.status as BookingStatus,
         counsellorName: booking.counsellorName,
-        meetingLink: safeRecordedMeetingLink(booking.status, booking.meetingLink),
+        // A guest's reference or retry key is not mailbox proof. Meeting
+        // credentials remain on the owner dashboard or confirmed contact channel.
+        meetingLink: input.userId ? safeRecordedMeetingLink(booking.status, booking.meetingLink) : undefined,
     };
 }
 
@@ -331,9 +343,4 @@ export async function submitBookingFeedback(input: {
 export async function getBookingsForUser(userId: string) {
     const rows = await listBookingsForUser(userId, 50);
     return toPlain(rows);
-}
-
-export async function getBookingByReference(reference: string) {
-    const booking = await findBookingByReference(reference.toUpperCase());
-    return booking ? toPlain(booking) : null;
 }

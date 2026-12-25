@@ -44,7 +44,8 @@ describe('public counselling forms', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Request free session' }));
         expect(await screen.findByText('Booking request received')).toBeInTheDocument();
         expect(screen.getByText(/Requested time:/i)).toHaveTextContent(/10:00.*IST/i);
-        expect(screen.getByText('REQ123')).toBeInTheDocument();
+        expect(screen.getByLabelText('Your reference')).toHaveValue('REQ123');
+        expect(screen.getByRole('button', { name: 'Copy reference' })).toBeInTheDocument();
         expect(screen.queryByRole('link', { name: /meeting/i })).not.toBeInTheDocument();
         await waitFor(() => expect(screen.getByRole('status')).toHaveFocus());
         expect(mocks.book.mock.calls[0][0].idempotencyKey).toMatch(/^bk_/);

@@ -1,4 +1,4 @@
-export const UGEAC_SOURCE_CELLS={
+export const UGEAC_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, number] | undefined>> = {
   "BAK|CIVIL ENGINEERING|Female|UR|UR": [
     "206",
     "6816",
@@ -734,4 +734,4 @@ export const UGEAC_SOURCE_CELLS={
     "586",
     4
   ]
-} as const;
+};

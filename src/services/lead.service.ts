@@ -22,6 +22,9 @@ import { recordAudit } from '@/services/audit.service';
 import { clientFingerprint } from '@/lib/rate-limit';
 import { ConflictError } from '@/lib/action-helpers';
 import { logger } from '@/lib/logger';
+import { scopedIntakeRetryKey, isLegacyIntakeRetryKey } from '@/lib/public-intake-guard';
+import { INTAKE_REFERENCE_ATTEMPTS, isIntakeDuplicateKey } from '@/lib/intake-reference';
+import { safeLeadAttribution } from '@/lib/intake-attribution';
 import type { LeadFormInput } from '@/schemas/lead.schema';
 import type { LeadDoc } from '@/db/models/lead.model';
 
@@ -63,19 +66,35 @@ function scoreLead(input: {
  */
 export async function createLeadFromForm(
     input: LeadFormInput & { userId?: string; predictionSessionId?: string },
-    options: { notifyStudent?: boolean } = {},
+    options: { notifyStudent?: boolean; scope?: 'booking' | 'loan'; legacyKey?: string } = {},
 ): Promise<CreateLeadResult> {
-    // 1. Idempotency — a resubmitted form returns the original lead.
-    const existing = await findLeadByIdempotencyKey(input.idempotencyKey);
-    if (existing) {
+    // Predictor's independently authorized capture key must remain exact
+    // for its session/lead CAS. All other public retry identifiers are hashed
+    // under the actual intake purpose and never accepted as stored keys.
+    const predictor = input.predictionSessionId !== undefined;
+    if (predictor && (input.source !== 'predictor_submission' || !/^pred1_[a-f0-9]{48}$/.test(input.idempotencyKey))) {
+        throw new ConflictError('Unable to reuse this enquiry request. Please start a new enquiry.');
+    }
+    const key = predictor ? input.idempotencyKey : scopedIntakeRetryKey(`lead:${options.scope ?? 'public'}:${input.source}`, input.idempotencyKey);
+    const legacyKey = options.legacyKey ?? input.idempotencyKey;
+    const lookup = (candidate: string) => findLeadByIdempotencyKey(candidate).catch(() => {
+        throw new Error('Enquiry receipt could not be confirmed. Retry the same details.');
+    });
+    const readReplay = async (): Promise<CreateLeadResult | null> => {
+        const existing = await lookup(key)
+            ?? (!predictor && isLegacyIntakeRetryKey(legacyKey) ? await lookup(legacyKey) : null);
+        if (!existing) return null;
         if ((existing.user ? String(existing.user) : undefined) !== input.userId
             || (existing.predictionSession ? String(existing.predictionSession) : undefined) !== input.predictionSessionId
+            || existing.source !== input.source
             || existing.phoneNormalized !== normalizePhone(input.phone)
-            || (existing.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
+            || (existing.email ?? '').trim().toLowerCase() !== (input.email ?? '').trim().toLowerCase()) {
             throw new ConflictError('Unable to reuse this enquiry request. Please start a new enquiry.');
         }
-        return { lead: existing, isDuplicate: false };
-    }
+        return { lead: existing, isDuplicate: Boolean(existing.isDuplicate), assignedCounsellorName: existing.assignedToName };
+    };
+    const existing = await readReplay();
+    if (existing) return existing;
 
     const settings = await getSettings();
     const { ipHash, userAgent } = await clientFingerprint();
@@ -83,8 +102,8 @@ export async function createLeadFromForm(
 
     // 2. Resolve human-readable denormalised names for the CRM.
     const [state, city, course, college, exam] = await Promise.all([
-        input.stateId ? findStateNameById(input.stateId) : null,
-        input.cityId ? findCityNameById(input.cityId) : null,
+        input.stateId && toObjectId(input.stateId) ? findStateNameById(input.stateId) : null,
+        input.cityId && toObjectId(input.cityId) ? findCityNameById(input.cityId) : null,
         // The course field may carry a slug or an id; an unparsable id casts to a
         // Mongo error, which is not worth failing the whole submission for.
         input.courseInterest
@@ -100,13 +119,11 @@ export async function createLeadFromForm(
     // 4. Counsellor assignment.
     const autoAssign = readBool(settings, 'features.leadAutoAssign', true);
     const counsellor = autoAssign
-        ? await pickCounsellorForAssignment({ stateId: input.stateId || undefined })
+        ? await pickCounsellorForAssignment({ stateId: state?._id ? String(state._id) : undefined })
         : null;
 
-    const reference = await generateLeadReference();
-
-    const lead = await createLead({
-        reference,
+    const utm = safeLeadAttribution(input.utm);
+    const payload: Partial<LeadDoc> = {
         user: toObjectId(input.userId),
         predictionSession: toObjectId(input.predictionSessionId),
         name: input.name,
@@ -127,8 +144,8 @@ export async function createLeadFromForm(
         preferredTimeLabel: input.preferredTime || undefined,
         source: input.source,
         sourceDetail: input.sourceDetail,
-        campaign: input.utm?.campaign,
-        utm: input.utm,
+        campaign: utm?.campaign,
+        utm,
         assignedTo: counsellor?._id,
         assignedToName: counsellor?.name,
         assignedAt: counsellor ? new Date() : undefined,
@@ -149,12 +166,28 @@ export async function createLeadFromForm(
         },
         duplicateOf: duplicate?._id,
         isDuplicate: Boolean(duplicate),
-        idempotencyKey: input.idempotencyKey,
+        idempotencyKey: key,
         userAgent: userAgent.slice(0, 400),
-    });
+    };
+    let lead: LeadDoc | undefined;
+    for (let attempt = 0; attempt < INTAKE_REFERENCE_ATTEMPTS; attempt++) {
+        try {
+            lead = await createLead({ ...payload, reference: await generateLeadReference() });
+            break;
+        } catch (error) {
+            if (!isIntakeDuplicateKey(error)) throw new Error('Enquiry receipt could not be confirmed. Retry the same details.');
+            const winner = await readReplay();
+            if (winner) return winner;
+            // A different first-write can collide on the random short
+            // reference. Retry insertion with the same bound key only.
+        }
+    }
+    if (!lead) throw new ConflictError('Enquiry receipt could not be confirmed. Retry the same details.');
+    const reference = lead.reference;
 
     if (counsellor) {
-        await incrementCounsellorLoad(String(counsellor._id), 1);
+        try { await incrementCounsellorLoad(String(counsellor._id), 1); }
+        catch { logger.warn('lead.assignment_counter_failed'); }
     }
 
     await addLeadActivity({
@@ -163,7 +196,7 @@ export async function createLeadFromForm(
         title: `Lead captured from ${input.source.replace(/_/g, ' ')}`,
         detail: input.message,
         isInternal: true,
-    });
+    }).catch(() => logger.warn('lead.timeline_failed'));
 
     if (counsellor) {
         await addLeadActivity({
@@ -172,7 +205,7 @@ export async function createLeadFromForm(
             title: `Assigned to ${counsellor.name}`,
             toValue: counsellor.name,
             isInternal: true,
-        });
+        }).catch(() => logger.warn('lead.assignment_timeline_failed'));
     }
 
     // 5. Acknowledgements (queued, never blocking the response).
@@ -193,7 +226,7 @@ export async function createLeadFromForm(
             channel: 'email',
             to: input.email,
             title: 'We received your counselling request',
-            body: `Hi ${input.name}, thanks for reaching out to Admission Sathi. Your reference number is ${reference}. ${counsellor ? `${counsellor.name} will contact you shortly.` : 'A counsellor will contact you shortly.'
+            body: `Hi ${input.name}, thanks for reaching out to Admission Sathi. Your reference number is ${reference}. ${counsellor ? `Assigned counsellor: ${counsellor.name}. Response timing may vary.` : 'Our team has received your request. Response timing may vary.'
                 } Need help sooner? Call ${supportPhone}.`,
             actionUrl: '/counselling',
             variables: ackVariables,
@@ -206,7 +239,7 @@ export async function createLeadFromForm(
         channel: 'whatsapp',
         to: input.phone,
         title: 'Admission Sathi',
-        body: `Hi ${input.name}, your free counselling request (${reference}) is confirmed. Our counsellor will call you soon. — Admission Sathi`,
+        body: `Hi ${input.name}, your free counselling request (${reference}) was received. This is not a confirmed session; response timing may vary. — Admission Sathi`,
         variables: ackVariables,
         dedupeKey: `lead-ack-wa-${lead._id}`,
     });
@@ -225,13 +258,11 @@ export async function createLeadFromForm(
         action: 'lead.create',
         entity: 'Lead',
         entityId: String(lead._id),
-        entityLabel: `${reference} — ${input.name}`,
+        entityLabel: reference,
         newValues: { source: input.source, assignedTo: counsellor?.name, isDuplicate: Boolean(duplicate) },
     });
 
     logger.info('lead.created', {
-        leadId: String(lead._id),
-        reference,
         source: input.source,
         duplicate: Boolean(duplicate),
     });

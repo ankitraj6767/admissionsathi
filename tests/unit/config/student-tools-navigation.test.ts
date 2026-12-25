@@ -3,6 +3,7 @@ import { publicFooterColumns } from '@/components/layout/navigation-presentation
 import { FALLBACK_MENUS } from '@/config/navigation-fallback';
 import { studentToolNavigation, studentToolUrlPattern, STUDENT_TOOL_LINKS } from '@/config/student-tools-navigation';
 import type { NavNode } from '@/types/navigation';
+import { HISTORICAL_RANK_GUIDES } from '@/config/historical-rank-guides';
 
 const paths = STUDENT_TOOL_LINKS.map(tool => tool.url as string);
 function legacy(nodes: NavNode[]): NavNode[] {
@@ -12,11 +13,14 @@ function allLinks(nodes: NavNode[]): string[] {
     return nodes.flatMap(node => [node.url, ...allLinks(node.children)]);
 }
 
+const historicalPaths = new Set(HISTORICAL_RANK_GUIDES.map(guide => guide.href));
+
 describe('student-tool navigation bootstrapping', () => {
-    it.each(['header', 'footer'] as const)('adds all student tools to old %s navigation without mutating the CMS menu', (area) => {
+    it.each(['header', 'footer'] as const)('adds appropriate student tools to old %s navigation without mutating the CMS menu', (area) => {
         const old = legacy(FALLBACK_MENUS[area]);
         const next = studentToolNavigation(old, area);
-        expect(allLinks(next).filter(path => paths.includes(path)).sort()).toEqual([...paths].sort());
+        const expected = area === 'footer' ? paths.filter(path => !historicalPaths.has(path)) : paths;
+        expect(allLinks(next).filter(path => paths.includes(path)).sort()).toEqual([...expected].sort());
         expect(allLinks(old).filter(path => paths.includes(path))).toEqual([]);
         expect(next.map(node => node.id)).toEqual(old.map(node => node.id));
     });
@@ -66,7 +70,11 @@ describe('all canonical tool routes respect CMS decisions', () => {
         expect(allLinks(next)).not.toContain('/institution-admission-notices');
         expect(allLinks(next)).not.toContain(target);
         expect(next.flatMap((node) => node.children).find((node) => node.id === configured.id)).toEqual(configured);
-        expect(allLinks(next)).toContain('/maharashtra-cap-cutoffs');
+        if (area === 'header') expect(allLinks(next)).toContain('/maharashtra-cap-cutoffs');
+        else {
+            expect(allLinks(next)).not.toContain('/maharashtra-cap-cutoffs');
+            expect(allLinks(next)).toContain('/historical-admission-ranks');
+        }
     });
 
     it('keeps nested public footer destinations and omits private or unsafe branches', () => {
@@ -77,5 +85,26 @@ describe('all canonical tool routes respect CMS decisions', () => {
         const permission: NavNode = { ...visible, id: 'permission', requiredPermission: 'users:read', url: '/sensitive' };
         const columns = publicFooterColumns([{ ...menu, children: [nested, privateNode, permission] }]);
         expect(columns[0].children).toEqual([{ id: 'visible', label: visible.label, url: visible.url }]);
+    });
+});
+
+describe('compact source hub footer', () => {
+    it('keeps individual source shortcuts when the hub is intentionally disabled', () => {
+        const old = legacy(FALLBACK_MENUS.footer);
+        const next = studentToolNavigation(old, 'footer', ['/historical-admission-ranks']);
+        expect(allLinks(next)).not.toContain('/historical-admission-ranks');
+        expect(allLinks(next)).toContain('/maharashtra-cap-cutoffs');
+        expect(allLinks(next)).toContain('/ap-eapcet-cutoffs');
+    });
+    it('does not remove an explicitly configured individual guide when the hub exists', () => {
+        const old = legacy(FALLBACK_MENUS.footer);
+        const parent = old.find(node=>node.url==='/predictors')!;
+        const custom:NavNode = {...parent.children[0],id:'kept-manual-guide',label:'Our custom cutoff guide',url:'/josaa-cutoffs',children:[]};
+        const input=old.map(node=>node===parent?{...node,children:[...node.children,custom]}:node);
+        const next=studentToolNavigation(input,'footer',['/josaa-cutoffs']);
+        expect(allLinks(next)).toContain('/historical-admission-ranks');
+        expect(allLinks(next)).toContain('/josaa-cutoffs');
+        expect(next.flatMap(node=>node.children).find(node=>node.id===custom.id)).toEqual(custom);
+        expect(allLinks(next)).not.toContain('/wbjee-historical-ranks');
     });
 });

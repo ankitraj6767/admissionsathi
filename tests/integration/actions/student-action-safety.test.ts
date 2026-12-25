@@ -13,6 +13,7 @@ vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-forwarded
 vi.mock('next/cache', () => ({ revalidatePath: () => undefined, revalidateTag: () => undefined, updateTag: () => undefined, unstable_cache: <T>(fn: T) => fn }));
 import { cancelBookingAction, rescheduleBookingAction, submitBookingFeedbackAction, createBookingAction } from '@/actions/counselling.actions';
 import { submitLeadAction } from '@/actions/lead.actions';
+import { scopedIntakeRetryKey } from '@/lib/public-intake-guard';
 import { Counsellor, CounsellingBooking } from '@/db/models/counselling.model';
 import { Lead } from '@/db/models/lead.model';
 import { User } from '@/db/models/user.model';
@@ -101,7 +102,7 @@ describe('account export ownership', () => {
         session.actor = owner;
         const input = { name: 'Student', phone: '9876543242', email: owner.email, consent: true, source: 'homepage_counselling_form', idempotencyKey: 'owner-lead-key' };
         expect(await submitLeadAction(input)).toMatchObject({ ok: true });
-        expect(String((await Lead.findOne({ idempotencyKey: input.idempotencyKey }).lean())?.user)).toBe(owner.id);
+        expect(String((await Lead.findOne({ idempotencyKey: scopedIntakeRetryKey('lead:public:homepage_counselling_form', input.idempotencyKey) }).lean())?.user)).toBe(owner.id);
         session.actor = actor();
         expect(await submitLeadAction(input)).toMatchObject({ ok: false, code: 'CONFLICT' });
     });

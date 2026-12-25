@@ -1,4 +1,4 @@
-export const NIFT_UG_SOURCE_CELLS={
+export const NIFT_UG_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, string, string, string, string, string] | undefined>> = {
   "1164": [
     "Round 3",
     "NIFT Panchkula",
@@ -2222,4 +2222,4 @@ export const NIFT_UG_SOURCE_CELLS={
     "1089.0",
     "1391.0"
   ]
-} as const;
+};

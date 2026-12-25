@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { matchReviewedRankNeutralProgrammeInstitutionCohort2 } from './rank-neutral-programme-references-cohort2';
 import manifest from '../../data/verified/rank-neutral-programme-references-1.json';
 import first from '../../data/verified/official-institution-identities-1.json';
 import second from '../../data/verified/official-institution-identities-2.json';
@@ -72,5 +73,5 @@ export function matchReviewedRankNeutralProgrammeInstitution(c:College):RankNeut
     if(!c._id||c.status!=='published'||c.isDeleted!==false||typeof c.dataSourceNote!=='string')return null;
     const matches=reviewed.filter(r=>c.name===r.institutionName&&c.cityName===r.city&&c.stateName===r.state&&sameWebsite(c.contact?.website,r.officialWebsite)
         &&c.dataSourceNote==='Official institution identity ('+r.sourceId+'): '+r.governmentSource+'. Campus: '+r.locationSource+'. Rank and other metrics not verified.');
-    return matches.length===1?matches[0]!:null;
+    return matches.length===1?matches[0]!:matches.length===0?matchReviewedRankNeutralProgrammeInstitutionCohort2(c):null;
 }

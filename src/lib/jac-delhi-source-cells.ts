@@ -1,4 +1,4 @@
-export const JAC_DELHI_SOURCE_CELLS={
+export const JAC_DELHI_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, string, null|string, string, string] | undefined>> = {
   "NSUT|1|1|2": [
     "Delhi Region",
     "CSAI",
@@ -5271,7 +5271,7 @@ export const JAC_DELHI_SOURCE_CELLS={
     "STGNO",
     "204117"
   ]
-} as const;
+};
 export const JAC_DELHI_SOURCE_IDENTITIES={
   "NSUT": [
     "Netaji Subhas University of Technology",

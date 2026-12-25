@@ -3,6 +3,8 @@ import first from '../../../data/verified/programmes-1.json';
 import second from '../../../data/verified/programmes-2.json';
 import third from '../../../data/verified/programmes-3.json';
 import rankNeutral from '../../../data/verified/rank-neutral-programme-references-1.json';
+import rankNeutralSecond from '../../../data/verified/rank-neutral-programme-references-2.json';
+import { validateRankNeutralProgrammeReferencesCohort2 } from '@/lib/rank-neutral-programme-references-cohort2';
 import { validateRankNeutralProgrammeReferences, matchReviewedRankNeutralProgrammeInstitution } from '@/lib/rank-neutral-programme-references';
 import underserved from '../../../data/verified/underserved-ug-programme-references-1.json';
 import mapping2 from '../../../data/verified/programmes-2-mapping.json';
@@ -68,7 +70,7 @@ function loadSources(): { programmes: ManifestProgramme[]; fees: ProgrammeFeeSch
     try {
         const validated = validateProgrammeReferences([first, second, third]);
         const sourceOnly = validateUnderservedProgrammeReferences(underserved);
-        const neutral = validateRankNeutralProgrammeReferences(rankNeutral);
+        const neutral = [...validateRankNeutralProgrammeReferences(rankNeutral), ...validateRankNeutralProgrammeReferencesCohort2(rankNeutralSecond)];
         const raw = [first, second, third];
         const programmes: ManifestProgramme[] = validated.flatMap(i => {
             const index = raw.findIndex(batch => batch.institutions.some(row => row.sourceId === i.sourceId));

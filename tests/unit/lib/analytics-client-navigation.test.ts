@@ -90,6 +90,19 @@ describe('first-party client batching', () => {
         expect(JSON.stringify(gtag.mock.calls)).not.toContain('private-secret');
     });
 
+    it('strips public intake reference and identities before first-party and configured provider transport', async () => {
+        vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party,ga');
+        const { track, flushFirstParty } = await import('@/lib/analytics/client');
+        track({ name: 'booking_created', path: '/book-counselling?PRIVATE_TOKEN', entityId: 'PRIVATE_ID', properties: { type: 'college', reference: 'PRIVATE_REF' } });
+        track({ name: 'counselling_form_submit', properties: { source: 'homepage_counselling_form', reference: 'PRIVATE_LEAD', phone: '9876543210' } });
+        flushFirstParty();
+        const raw = await (beacon.mock.calls[0]?.[1] as Blob).text();
+        expect(JSON.parse(raw).events).toEqual([{ name: 'booking_created', properties: { type: 'college' } }, { name: 'counselling_form_submit', properties: { source: 'homepage_counselling_form' } }]);
+        expect(raw).not.toContain('PRIVATE');
+        expect(JSON.stringify(gtag.mock.calls)).not.toContain('PRIVATE');
+        expect(JSON.stringify(gtag.mock.calls)).not.toContain('9876543210');
+    });
+
     it('batches interactions and views across client-side navigations', async () => {
         const { trackPageView, trackContentView, track } = await import('@/lib/analytics/client');
         trackContentView(content);

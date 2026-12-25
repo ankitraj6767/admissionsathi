@@ -90,7 +90,7 @@ export async function updateResourceAction(
         const actor = await requirePermission(resource.permissions.update);
         ensureAdminStaff(actor);
 
-        const parsed = buildResourceSchema(resource).safeParse(values);
+        const parsed = buildResourceSchema(resource, 'update').safeParse(values);
         if (!parsed.success) {
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }

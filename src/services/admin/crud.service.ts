@@ -34,7 +34,7 @@ import { authorizeReferenceChanges, referenceReadPermission } from '@/lib/admin/
 import { adminDetailProjection, adminDetailViewSnapshot, adminListProjection, adminListViewRow } from '@/lib/admin/view-data';
 import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/lib/admin/list-controls';
 import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
-import { BOOKING_SLOT_FIELDS, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
+import { BOOKING_STUDENT_FIELDS, BOOKING_SLOT_FIELDS, validateBookingHistoryMutation, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
 import { cancelLegacyAdminBookingNotices, newAdminBookingReference, withConfirmedBookingReservation } from '@/db/repositories/booking-reservation.repository';
 import { enqueueReservedAppointmentNotices } from '@/db/repositories/appointment-notice.repository';
 import { newReservationRevision, type AppointmentDispatchTicket } from '@/lib/counselling/appointment-notice';
@@ -263,14 +263,16 @@ function fieldSchema(field: AdminField): z.ZodTypeAny {
 }
 
 /** Builds a Zod schema from the resource field configuration. */
-export function buildResourceSchema(resource: AdminResource) {
+export function buildResourceSchema(resource: AdminResource, mode: 'create' | 'update' = 'create') {
     const shape: Record<string, z.ZodTypeAny> = {};
     resource.fields
         .filter((field) => !field.readOnly)
         .forEach((field) => {
             shape[field.name] = resource.model === 'Redirect' && field.name === 'destination'
                 ? z.string().trim().min(1).max(2000).refine((value) => safeInternalPath(value) !== null, 'Use a same-site destination path beginning with one slash.')
-                : fieldSchema(field);
+                : resource.model === 'CounsellingBooking' && mode === 'update' && (BOOKING_STUDENT_FIELDS as readonly string[]).includes(field.name)
+                    ? fieldSchema(field).optional()
+                    : fieldSchema(field);
         });
     const schema = z.object(shape);
     if (resource.model !== 'Redirect') return schema;
@@ -402,6 +404,14 @@ export async function getReferenceOptions(
 
 /* ------------------------------- mutations ------------------------------- */
 
+/** Reviews are submitted user content. The dedicated moderation workflow
+ * holds the review/college lease, validates approval, records moderator/time
+ * and recomputes ratings. Generic CRUD must never bypass it. */
+function requireGenericMutationWorkflow(resource: AdminResource): void {
+    if (resource.model === 'Review') throw new ConflictError('Use the dedicated review moderation workflow. Submitted review content cannot be created, rewritten, deleted or restored through the generic editor.');
+}
+
+
 /**
  * Security-sensitive records are updated conditionally against the authorization
  * snapshot. A simultaneous publisher or role-manager change cannot make an
@@ -417,7 +427,7 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
     // field guards also cover a concurrent write within the same millisecond.
     const fields = resource.model === 'User'
         ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', 'credentialVersion']
-        : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', 'reservationRevision', 'user', 'lead', 'source', 'idempotencyKey', 'studentName', 'email', 'phone', ...BOOKING_SLOT_FIELDS]
+        : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', 'reservationRevision', 'user', 'lead', 'source', 'idempotencyKey', 'studentName', 'email', 'phone', 'courseInterest', ...BOOKING_SLOT_FIELDS]
         : resource.model === 'Redirect' ? ['updatedAt', 'status', 'source', 'destination', 'isRegex']
         : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model)];
     return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
@@ -504,6 +514,7 @@ export async function createResourceDoc(
     values: Record<string, unknown>,
     actor: SessionActor,
 ): Promise<{ id: string; label: string; appointmentDispatch?: AppointmentDispatchTicket }> {
+    requireGenericMutationWorkflow(resource);
     const model = modelFor(resource);
 
     const payload = toUpdatePayload(resource, values);
@@ -511,6 +522,7 @@ export async function createResourceDoc(
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
     validateSourceClaimMutation(resource.model, null, payload);
     validateActiveRedirect(resource, null, payload);
+    if (resource.model === 'CounsellingBooking') validateBookingHistoryMutation(null, payload);
     const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(null, payload) : null;
     if (resource.model === 'CounsellingBooking') {
         prepareBookingPatch(null, payload, reservation);
@@ -551,6 +563,7 @@ export async function updateResourceDoc(
     values: Record<string, unknown>,
     actor: SessionActor,
 ): Promise<{ id: string; label: string; previous: Record<string, unknown>; appointmentDispatch?: AppointmentDispatchTicket }> {
+    requireGenericMutationWorkflow(resource);
     const model = modelFor(resource);
 
     const existing = await findAdminDocById(model, id);
@@ -575,6 +588,7 @@ export async function updateResourceDoc(
         if (phoneChanged) payload.phoneVerified = null;
     }
 
+    if (resource.model === 'CounsellingBooking') validateBookingHistoryMutation(existing, payload);
     const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(existing, payload) : null;
     const previousRevision = typeof existing.reservationRevision === 'string' ? existing.reservationRevision : undefined;
     let invalidateNotices = false;
@@ -637,6 +651,8 @@ export async function deleteResourceDoc(
     id: string,
     actor: SessionActor,
 ): Promise<{ id: string; label: string; softDeleted: boolean }> {
+    requireGenericMutationWorkflow(resource);
+    if (resource.model === 'CounsellingBooking') throw new ConflictError('Booking history cannot be deleted. Record cancellation or the actual session outcome instead.');
     const model = modelFor(resource);
 
     const existing = await findAdminDocById(model, id);
@@ -664,12 +680,7 @@ export async function deleteResourceDoc(
         return { id, label, softDeleted: true };
     }
 
-    if (resource.model === 'CounsellingBooking') {
-        if (!(await deleteAdminDoc(model, id, mutationGuard(resource, existing)))) throw new StaleDataError();
-        await cancelLegacyAdminBookingNotices(id, undefined, typeof existing.reservationRevision === 'string' ? existing.reservationRevision : undefined).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
-    } else {
-        await deleteAdminDoc(model, id);
-    }
+    await deleteAdminDoc(model, id);
     return { id, label, softDeleted: false };
 }
 
@@ -678,6 +689,7 @@ export async function restoreResourceDoc(
     id: string,
     actor: SessionActor,
 ): Promise<{ id: string }> {
+    requireGenericMutationWorkflow(resource);
     if (!resource.softDelete) throw new ConflictError('This resource does not support restoration.');
     const model = modelFor(resource);
     const existing = await findAdminDocById(model, id, true);
@@ -697,6 +709,7 @@ export async function bulkUpdateStatus(
     status: string,
     actor: SessionActor,
 ): Promise<number> {
+    requireGenericMutationWorkflow(resource);
     ensureAdminStaff(actor);
     validateBulkAdminStatus(resource, status);
     if (resource.model === 'CounsellingBooking') {

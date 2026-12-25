@@ -138,6 +138,9 @@ const SOURCE_GUIDES = {
     himachal: { label: 'Himachal HPCET historical cutoff values', href: '/himachal-hpcet-cutoffs' },
     delhi: { label: 'JAC Delhi historical ranks', href: '/jac-delhi-cutoffs' },
     nift: { label: 'NIFT UG historical ranks', href: '/nift-ug-historical-ranks' },
+    uceed: { label: 'UCEED B.Des historical ranks', href: '/uceed-bdes-historical-ranks' },
+    ccmt: { label: 'CCMT GATE historical scores', href: '/ccmt-gate-historical-scores' },
+    ccmn: { label: 'CCMN JAM historical results', href: '/ccmn-jam-historical-results' },
     historical: { label: 'All historical rank source guides', href: '/historical-admission-ranks' },
 } as const;
 type GuideKey = keyof typeof SOURCE_GUIDES;
@@ -173,6 +176,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'himachal hpcet' || exactGuideTopic === 'hpcet') keys = ['himachal', 'exams', 'historical'];
         if (exactGuideTopic === 'jac delhi') keys = ['delhi', 'exams', 'historical'];
         if (exactGuideTopic === 'nift ug') keys = ['nift', 'exams', 'historical'];
+        if (exactGuideTopic === 'uceed' || exactGuideTopic === 'uceed b.des') keys = ['uceed', 'exams', 'historical'];
+        if (exactGuideTopic === 'ccmt' || exactGuideTopic === 'ccmt gate') keys = ['ccmt', 'exams', 'historical'];
+        if (exactGuideTopic === 'ccmn' || exactGuideTopic === 'ccmn jam') keys = ['ccmn', 'exams', 'historical'];
     }
     if ((!scope || scope === 'course') && topic === 'MBA') keys = ['mba', 'notices', 'recognition'];
     return <div className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-left">

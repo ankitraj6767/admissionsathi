@@ -19,7 +19,7 @@ export const bookingFormSchema = z.object({
     message: z.string().max(1000).optional().or(z.literal('')),
     consent: z.boolean().refine((v) => v, 'Please accept the consent to continue'),
     idempotencyKey: z.string().min(8).max(64),
-    website: z.string().max(0).optional().or(z.literal('')),
+    website: z.string().max(200).optional().or(z.literal('')),
 });
 
 export type BookingFormInput = z.infer<typeof bookingFormSchema>;

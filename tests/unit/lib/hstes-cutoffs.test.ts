@@ -1,6 +1,12 @@
 import {describe,it,expect} from 'vitest';
-import {hstesData,parseHstesCutoffs,filterHstesRows,DEFAULT_HSTES_FILTERS} from '@/lib/hstes-cutoffs';
+import {hstesData,packHstesRows,unpackHstesRows,publicHstesInstitutions,parseHstesCutoffs,filterHstesRows,DEFAULT_HSTES_FILTERS} from '@/lib/hstes-cutoffs';
 describe('HSTES source rank pairs',()=>{
+    it('round-trips all validated rows with a compact public payload',()=>{
+        const packed=packHstesRows(hstesData.records);
+        expect(unpackHstesRows(packed)).toEqual(hstesData.records);
+        expect(JSON.stringify(packed).length).toBeLessThan(JSON.stringify(hstesData.records).length*0.8);
+        expect(publicHstesInstitutions(hstesData.institutions).every(i=>!('sourceSha256' in i)&&!('tableSha256' in i))).toBe(true);
+    });
     it('preserves 1055 pairs and exact Co No, source decimals and category',()=>{
         expect(hstesData.records).toHaveLength(1055);expect(hstesData.institutions).toHaveLength(4);
         const f={...DEFAULT_HSTES_FILTERS,college:'6' as const,branch:'Computer Engg.'};

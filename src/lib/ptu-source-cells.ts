@@ -1,4 +1,4 @@
-export const PTU_SOURCE_CELLS={
+export const PTU_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, string, string, string, string] | undefined>> = {
   "6:11": [
     "college-1",
     "B.Tech. (Computer Engineering) - TFW",
@@ -1703,7 +1703,7 @@ export const PTU_SOURCE_CELLS={
     "463",
     "12"
   ]
-} as const;
+};
 export const PTU_SOURCE_IDENTITIES={
   "college-1": [
     "IKGPTU",

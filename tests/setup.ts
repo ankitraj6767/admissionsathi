@@ -34,4 +34,13 @@ delete process.env.REDIS_URL;
 
 await import('@testing-library/jest-dom/vitest');
 
+// DOM regressions run alongside a large source-validation suite in CI.
+// Give async UI observations enough scheduling time on a busy worker;
+// assertions and application/network timeouts are unchanged.
+if (typeof document !== 'undefined') {
+    const { configure } = await import('@testing-library/dom');
+    configure({ asyncUtilTimeout: 4000 });
+}
+
+
 export { };

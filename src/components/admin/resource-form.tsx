@@ -227,6 +227,11 @@ export function ResourceForm({
     const renderField = (field: AdminField) => {
         const fieldError = readFieldError(errors as Record<string, unknown>, field.name);
         const id = `field-${field.name.replace(/\./g, '-')}`;
+        if (field.readOnly) {
+            const value = readPath(initialValues, field.name);
+            return <Field key={field.name} label={field.label} hint={field.help}><p className="rounded-lg border border-line bg-page px-3 py-2 text-sm text-ink">{typeof value === 'string' && value ? value : 'Not recorded'}</p></Field>;
+        }
+
 
         if (field.type === 'boolean') {
             return (

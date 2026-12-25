@@ -1,4 +1,4 @@
-export const MP_DTE_SOURCE_CELLS={
+export const MP_DTE_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, string, null, string, string, string, string, string, number, number] | undefined>> = {
   "552": [
     "DAVV",
     "N",
@@ -1338,4 +1338,4 @@ export const MP_DTE_SOURCE_CELLS={
     1,
     54
   ]
-} as const;
+};

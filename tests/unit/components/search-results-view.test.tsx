@@ -83,6 +83,9 @@ describe('search results view', () => {
         ['Himachal HPCET','/himachal-hpcet-cutoffs'],
         ['JAC Delhi','/jac-delhi-cutoffs'],
         ['NIFT UG','/nift-ug-historical-ranks'],
+        ['UCEED','/uceed-bdes-historical-ranks'],
+        ['CCMT GATE','/ccmt-gate-historical-scores'],
+        ['CCMN JAM','/ccmn-jam-historical-results'],
     ])('offers exact %s source navigation but does not fabricate a match', (term, href) => {
         render(<SearchResultsView term={term} scope="exam" result={{...empty,term}} examples={examples} />);
         expect(screen.getByRole('status')).toHaveTextContent('No matches found');

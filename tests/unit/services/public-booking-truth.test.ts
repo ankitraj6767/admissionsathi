@@ -5,11 +5,11 @@ import type { BookingFormInput } from '@/schemas/counselling.schema';
 
 const mocks = vi.hoisted(() => ({
     find: vi.fn(), create: vi.fn(), lead: vi.fn(), activity: vi.fn(), notify: vi.fn(),
-    audit: vi.fn(), cancelNotices: vi.fn(), pick: vi.fn(), counsellor: vi.fn(), getById: vi.fn(), update: vi.fn(),
+    audit: vi.fn(), cancelNotices: vi.fn(), pick: vi.fn(), counsellor: vi.fn(), getById: vi.fn(), update: vi.fn(), reference: vi.fn(),
 }));
 vi.mock('@/db/repositories/counsellor.repository', () => ({
     findBookingByIdempotencyKey: mocks.find, createBooking: mocks.create, cancelQueuedBookingAppointmentNotices: mocks.cancelNotices,
-    generateBookingReference: async () => 'BK-001', pickCounsellorForAssignment: mocks.pick,
+    generateBookingReference: mocks.reference, pickCounsellorForAssignment: mocks.pick,
     getCounsellorBySlug: mocks.counsellor, getBookingById: mocks.getById, updateUpcomingBooking: mocks.update,
 }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (v: unknown) => v }));
@@ -35,9 +35,11 @@ const stored = (extra: Record<string, unknown> = {}) => ({
 beforeEach(() => {
     vi.resetAllMocks();
     mocks.find.mockResolvedValue(null); mocks.pick.mockResolvedValue(null);
+    mocks.reference.mockResolvedValue('BK-001');
     mocks.lead.mockResolvedValue({ lead: { _id: 'lead-1' } });
     mocks.create.mockImplementation(async data => ({ _id: 'booking-1', ...data }));
     mocks.update.mockResolvedValue(stored());
+    mocks.activity.mockResolvedValue(undefined);
     mocks.cancelNotices.mockResolvedValue(undefined);
 });
 
@@ -49,7 +51,7 @@ describe('counselling request truth', () => {
         expect(result.meetingLink).toBeUndefined();
         expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({ status: 'requested', scheduledAt: new Date(input.scheduledAt) }));
         expect(mocks.create.mock.calls[0]![0]).not.toHaveProperty('meetingLink');
-        expect(mocks.lead).toHaveBeenCalledWith(expect.objectContaining({ source: 'counselling_page' }), { notifyStudent: false });
+        expect(mocks.lead).toHaveBeenCalledWith(expect.objectContaining({ source: 'counselling_page' }), { notifyStudent: false, scope: 'booking', legacyKey: input.idempotencyKey + '-lead' });
         expect(mocks.notify.mock.calls.map(([v]) => [v.event, v.channel])).toEqual([['booking.requested', 'email'], ['booking.requested', 'whatsapp']]);
         for (const [v] of mocks.notify.mock.calls) {
             expect(v.body).toContain('not a confirmed appointment');
@@ -76,7 +78,10 @@ describe('counselling request truth', () => {
         mocks.find.mockResolvedValue(stored({ status: 'confirmed', meetingLink: 'https://meet.example.org/admission-sathi' }));
         expect(await createBookingFromForm(form())).toMatchObject({ status: 'confirmed', meetingLink: undefined });
         mocks.find.mockResolvedValue(stored({ status: 'confirmed', meetingLink: 'https://meet.google.com/abc-defg-hij' }));
-        expect(await createBookingFromForm(form())).toMatchObject({ status: 'confirmed', meetingLink: 'https://meet.google.com/abc-defg-hij' });
+        expect(await createBookingFromForm(form())).toMatchObject({ status: 'confirmed', meetingLink: undefined });
+        const owner = '507f1f77bcf86cd799439011';
+        mocks.find.mockResolvedValue(stored({ user: owner, status: 'confirmed', meetingLink: 'https://meet.google.com/abc-defg-hij' }));
+        expect(await createBookingFromForm(form({ userId: owner }))).toMatchObject({ status: 'confirmed', meetingLink: 'https://meet.google.com/abc-defg-hij' });
         mocks.find.mockResolvedValue(stored({ status: 'cancelled', meetingLink: 'https://meet.google.com/abc-defg-hij' }));
         expect(await createBookingFromForm(form())).toMatchObject({ status: 'cancelled', meetingLink: undefined });
         expect(mocks.create).not.toHaveBeenCalled();
@@ -92,11 +97,24 @@ describe('counselling request truth', () => {
         expect(mocks.create).not.toHaveBeenCalled();
     });
     it('handles concurrent duplicate keys without repeating the winning booking notifications', async () => {
-        mocks.find.mockResolvedValueOnce(null).mockResolvedValueOnce(stored());
+        mocks.find.mockResolvedValueOnce(null).mockResolvedValueOnce(null).mockResolvedValueOnce(stored());
         mocks.create.mockRejectedValue({ code: 11000 });
         expect(await createBookingFromForm(form())).toMatchObject({ reference: 'BK-001', status: 'requested' });
+        expect(mocks.create).toHaveBeenCalledTimes(1);
         expect(mocks.notify).not.toHaveBeenCalled();
         expect(mocks.activity).not.toHaveBeenCalled();
+    });
+    it('retries a unique reference collision under the same hashed booking key and sends only the persisted reference', async () => {
+        mocks.reference.mockResolvedValueOnce('BK-OLD').mockResolvedValueOnce('BK-NEW');
+        mocks.create.mockRejectedValueOnce({ code: 11000 });
+        const result = await createBookingFromForm(form());
+        expect(result.reference).toBe('BK-NEW');
+        expect(mocks.create).toHaveBeenCalledTimes(2);
+        expect(mocks.create.mock.calls[0][0].idempotencyKey).toMatch(/^int1_[a-f0-9]{56}$/);
+        expect(mocks.create.mock.calls[1][0].idempotencyKey).toBe(mocks.create.mock.calls[0][0].idempotencyKey);
+        expect(mocks.lead).toHaveBeenCalledTimes(1);
+        expect(JSON.stringify(mocks.notify.mock.calls)).toContain('BK-NEW');
+        expect(JSON.stringify(mocks.notify.mock.calls)).not.toContain('BK-OLD');
     });
     it('rejects invalid or past preferred time before CRM activity', async () => {
         for (const scheduledAt of ['not-a-date', '2020-01-01T00:00:00Z']) {

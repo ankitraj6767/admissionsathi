@@ -60,7 +60,7 @@ export const contactFormSchema = z.object({
         .max(4000, 'Please keep your message under 4000 characters'),
     consent: z.boolean().refine((v) => v === true, 'Please accept the consent to continue'),
     /** Honeypot — bots fill this, humans never see it. */
-    website: z.string().max(0).optional().or(z.literal('')),
+    website: z.string().max(200).optional().or(z.literal('')),
     /** Milliseconds between form mount and submit; sub-second submits are bots. */
     elapsedMs: z.number().min(0).optional(),
 });

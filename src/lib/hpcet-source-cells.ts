@@ -1,4 +1,4 @@
-export const HPCET_SOURCE_CELLS={
+export const HPCET_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, string, null|string, string, number] | undefined>> = {
   "1:3": [
     "institution-1",
     "CE",
@@ -2175,7 +2175,7 @@ export const HPCET_SOURCE_CELLS={
     "212",
     1
   ]
-} as const;
+};
 export const HPCET_SOURCE_IDENTITIES={
   "institution-1": "Atal Bihari Vajpayee Government Institute of Engineering & Technology, Pragti Nagar, Distt. Shimla (HP)",
   "institution-2": "Government Hydro Engineering College, Bandla, Distt. Bilaspur (HP)",

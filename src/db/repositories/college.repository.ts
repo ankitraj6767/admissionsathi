@@ -427,7 +427,7 @@ export async function incrementCollegeViewCount(id: string): Promise<void> {
 export async function findCollegeNameBySlug(
     slug: string,
 ): Promise<Pick<CollegeDoc, '_id' | 'name'> | null> {
-    return findOneLean<CollegeDoc>(College, { slug }, { projection: { name: 1 } });
+    return findOneLean<CollegeDoc>(College, { slug, ...PUBLISHED }, { projection: { name: 1 } });
 }
 
 /* ----------------------------- college courses --------------------------- */

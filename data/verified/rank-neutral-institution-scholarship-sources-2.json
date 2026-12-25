@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Institution-issued reference routes only; not scholarship catalogue records, awards, eligibility or current availability",
+  "rows": [
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "institutionName": "Central University of Jammu",
+      "sourceKind": "Institution scholarship and fellowship reference",
+      "cycleLabel": "Institution directory; mixed years, current cycle not established",
+      "sourceUrl": "https://www.cujammu.ac.in/en/scholarship-fellowship/",
+      "reviewNote": "University directory links general scholarship and fellowship material and a non-NET fellowship reference alongside an older 2016–17 notice. It is a starting-point directory, not a list of confirmed active awards."
+    },
+    {
+      "sourceId": "issuer-aiims-jammu",
+      "institutionName": "All India Institute of Medical Sciences Jammu",
+      "sourceKind": "Undergraduate research scholarship reference",
+      "cycleLabel": "AY 2026–27 research proposal call, notification index",
+      "sourceUrl": "https://www.aiimsjammu.edu.in/notifications/",
+      "reviewNote": "The institute notification index identifies a 2026–27 call for research proposals including the AIIMS Undergraduate Research Advancement Scholarship (AURAS). This is a research-specific funding reference, not routine tuition assistance or a confirmed current application window."
+    },
+    {
+      "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+      "institutionName": "Baba Ghulam Shah Badshah University",
+      "sourceKind": "Post-matric scholarship for students with disabilities",
+      "cycleLabel": "Historical AY 2025–26; dean of students notice 11 September 2025",
+      "sourceUrl": "https://www.bgsbu.ac.in/file/%206019.pdf#page=1",
+      "reviewNote": "The official notice concerns the external Department of Empowerment of Persons with Disabilities scheme for university UG, PG and diploma students in that historical cycle. Recheck the current scheme issuer, eligibility, verification and application period separately."
+    },
+    {
+      "sourceId": "issuer-islamic-university-science-technology",
+      "institutionName": "Islamic University of Science and Technology",
+      "sourceKind": "Student Aid Fund (SAF) case-specific assistance",
+      "cycleLabel": "AY 2026–27; student aid notice September 2026",
+      "sourceUrl": "https://www.iust.ac.in/Notifications/General/260914143932.pdf#page=1",
+      "reviewNote": "The issuer notice describes aid for currently enrolled undergraduate and postgraduate students facing financial hardship, with case-specific committee assessment and a focus on students not covered by other scholarship schemes. It does not guarantee an award or establish that applications remain open."
+    },
+    {
+      "sourceId": "issuer-sindhu-central-university",
+      "institutionName": "Sindhu Central University",
+      "sourceKind": "Programme-specific financial support reference",
+      "cycleLabel": "Institution scholarship page; academic cycle not stated",
+      "sourceUrl": "https://sindhucu.ac.in/Scholarship",
+      "reviewNote": "The official scholarship page separates postgraduate M.Tech and M.A./M.Sc support descriptions and expressly qualifies them as programme-specific. Confirm current funding rules, programme coverage and award conditions with the institution; no amount or entitlement is inferred."
+    },
+    {
+      "sourceId": "issuer-university-ladakh",
+      "institutionName": "University of Ladakh",
+      "sourceKind": "University Students Aid Fund policy reference",
+      "cycleLabel": "University statute section 12.5; publication period not clear",
+      "sourceUrl": "https://dcs.uol.ac.in/Uploads/UniversityAct3.pdf#page=252",
+      "reviewNote": "The issuer-hosted statutory text describes an institutional student aid fund, committee oversight and applications via the Dean of Students Welfare and departments. This is a policy reference only, not verification that a current call or award is available."
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "institutionName": "Mahatma Gandhi Central University",
+      "sourceKind": "Historical external scholarship routes",
+      "cycleLabel": "Historical 2019 scholarship directory",
+      "sourceUrl": "https://www.mgcub.ac.in/index.php/student/scholarship-schemes",
+      "reviewNote": "The university directory preserves 2019 references to external AICTE and national scholarship programmes. Older dates and scheme names are not current guidance; verify the relevant administering agency and current academic-year rules independently."
+    },
+    {
+      "sourceId": "issuer-ranchi-university",
+      "institutionName": "Ranchi University",
+      "sourceKind": "Historical tuition reimbursement clarification",
+      "cycleLabel": "Historical 2019 fee-structure clarification",
+      "sourceUrl": "https://www.ranchiuniversity.ac.in/assets/students_portal/fee_structure/Notification%20for%20fees.pdf#page=1",
+      "reviewNote": "The university clarification following its June 2019 fee notice describes different tuition payment and reimbursement handling for specified student categories and university departments or constituent colleges. Do not treat this historical policy as a present fee waiver, reimbursement guarantee or fee quote."
+    },
+    {
+      "sourceId": "issuer-himachal-pradesh-university",
+      "institutionName": "Himachal Pradesh University",
+      "sourceKind": "Dean Student Welfare scholarship categories",
+      "cycleLabel": "Undated institutional welfare page",
+      "sourceUrl": "https://www.hpuniv.ac.in/university-detail/dean-student-welfare/scholarships",
+      "reviewNote": "The institution welfare page describes a Students Aid Fund and separate cultural and sports-related scholarship categories. The page does not establish a current application cycle, award availability or individual eligibility."
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "sourceKind": "Scholarship and existing fellowship claim notices",
+      "cycleLabel": "September–October 2026 notices, AY 2026–27 references",
+      "sourceUrl": "https://igntu.ac.in/page/scholarship",
+      "reviewNote": "The issuer scholarship directory includes notices for national and state scholarship applications and a separate October 2026 claim/continuation process for fellowship recipients. A claim notice is not a new fellowship offer. Confirm the applicable scheme and cycle separately."
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "sourceKind": "Institution scholarship section and external schemes",
+      "cycleLabel": "Institution scholarship directory; mixed historical material, current cycles not stated",
+      "sourceUrl": "https://dhsgsu.edu.in/index.php/en/academics/scholarships",
+      "reviewNote": "The scholarship section lists external national and state scheme references. It does not establish that every historical name or scheme is current, nor that the institution awards each grant itself. Confirm current administering-agency rules."
+    },
+    {
+      "sourceId": "issuer-central-university-haryana",
+      "institutionName": "Central University of Haryana",
+      "sourceKind": "Institution verification of external scholarships",
+      "cycleLabel": "AY 2026–27; university notice 10 September 2026",
+      "sourceUrl": "https://www.cuh.ac.in/admin/uploads/files/Scholarship-Notification.pdf#page=1",
+      "reviewNote": "The official notice describes document verification through the university Registration and Scholarship Section for students who already applied for state, central or other external scholarships. This is a verification step, not a new award/application or a guarantee of approval."
+    }
+  ]
+}

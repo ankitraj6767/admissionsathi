@@ -20,12 +20,12 @@ export function UtilityBarView({ message, showApp, androidUrl, iosUrl, email, ph
     const contact = publicPhone(phone);
 
     return (
-        <div className="border-b border-line bg-navy-50/45">
+        <div className="border-b border-line bg-navy-50">
             <div className="header-shell flex min-h-8 flex-wrap items-center justify-center gap-x-4 gap-y-1 py-1.5 text-xs text-ink-soft md:justify-between">
                 {message ? (
-                    <p className="flex min-w-0 items-center gap-1.5 text-center font-medium leading-snug text-navy-900 md:text-left">
+                    <p className="flex min-w-0 max-w-full items-center gap-1.5 text-center font-medium leading-snug text-navy-900 md:text-left">
                         <Compass className="h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />
-                        <span className="min-w-0 break-words">{message}</span>
+                        <span className="min-w-0 break-words [overflow-wrap:anywhere]">{message}</span>
                     </p>
                 ) : null}
                 <LiveClock className="hidden items-center justify-center gap-1.5 whitespace-nowrap xl:flex" />

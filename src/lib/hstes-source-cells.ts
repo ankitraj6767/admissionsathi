@@ -1,4 +1,4 @@
-export const HSTES_SOURCE_CELLS={
+export const HSTES_SOURCE_CELLS:Readonly<Record<string, readonly [string, null|string, string, string, string, string, string] | undefined>> = {
   "6|1|AIC": [
     "Civil Engg.",
     "Civil Engg.",
@@ -9494,7 +9494,7 @@ export const HSTES_SOURCE_CELLS={
     "EWS Min",
     "EWS Max"
   ]
-} as const;
+};
 export const HSTES_SOURCE_IDENTITIES={
   "6": [
     "J.C. Bose University of Science and Technology, YMCA, Faridabad",

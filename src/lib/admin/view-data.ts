@@ -68,7 +68,7 @@ export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
 }
 function detailMetadata(resource: AdminResource): string[] {
     return [
-        '_id', resource.titleField, 'status', 'isDeleted', 'updatedAt', ...(resource.slugField ? [resource.slugField] : []),
+        '_id', resource.titleField, 'status', 'isDeleted', 'updatedAt', ...(resource.model === 'CounsellingBooking' ? ['source'] : []), ...(resource.slugField ? [resource.slugField] : []),
         ...resource.fields.filter(field => field.type === 'reference').map(field => field.name + 'Name'),
     ];
 }

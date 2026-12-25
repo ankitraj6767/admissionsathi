@@ -4,6 +4,7 @@ import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { createAnalyticsEvent, createAnalyticsEvents, createSearchQueries } from '@/db/repositories/system.repository';
 import { isSearchAnalyticsEvent, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties, searchAnalyticsTopic } from '@/lib/search-privacy';
 import { logger } from '@/lib/logger';
+import { isIntakeAnalyticsEvent, safeIntakeAnalyticsProperties } from '@/lib/intake-analytics-privacy';
 
 export interface RecordEventInput {
     name: string;
@@ -24,6 +25,7 @@ function analyticsRow(input: RecordEventInput): Record<string, unknown> {
     if (isSearchAnalyticsEvent(input.name)) {
         return { name: input.name, properties: safeSearchAnalyticsProperties(input.name, input.properties) };
     }
+    if (isIntakeAnalyticsEvent(input.name)) return { name: input.name, properties: safeIntakeAnalyticsProperties(input.name, input.properties) };
     return {
         name: input.name,
         path: safeAnalyticsPath(input.path),
@@ -65,11 +67,8 @@ export async function recordAutocompleteQueries(events: readonly RecordEventInpu
 export async function recordAnalyticsEvent(input: RecordEventInput): Promise<void> {
     try {
         await createAnalyticsEvent(analyticsRow(input));
-    } catch (error) {
-        logger.warn('analytics.record_failed', {
-            name: input.name,
-            error: error instanceof Error ? error.message : String(error),
-        });
+    } catch {
+        logger.warn('analytics.record_failed');
     }
 }
 
@@ -77,11 +76,9 @@ export async function recordAnalyticsEvent(input: RecordEventInput): Promise<voi
 export async function recordAnalyticsEvents(inputs: readonly RecordEventInput[]): Promise<void> {
     try {
         await createAnalyticsEvents(inputs.map(analyticsRow));
-    } catch (error) {
+    } catch {
         // Some rows may already have been inserted when an unordered write fails.
-        logger.warn('analytics.batch_record_failed', {
-            error: error instanceof Error ? error.message : String(error),
-        });
+        logger.warn('analytics.batch_record_failed');
     }
 }
 

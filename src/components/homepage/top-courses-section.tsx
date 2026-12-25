@@ -1,9 +1,7 @@
-'use client';
-
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Card, EmptyState, SectionHeader, toneStyles } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
-import { cn, formatCompactCount } from '@/lib/utils';
+import { cn } from '@/lib/utils';
 import type { CourseCategoryDoc } from '@/db/models/course.model';
 import type { ResolvedSection } from '@/services/homepage.service';
 
@@ -13,10 +11,10 @@ export function TopCoursesSection({
     categories,
 }: {
     section: Pick<ResolvedSection, 'heading' | 'ctaLabel' | 'ctaUrl'>;
-    categories: Pick<CourseCategoryDoc, 'slug' | 'name' | 'subtitle' | 'collegeCount' | 'themeColor' | 'icon'>[];
+    categories: Pick<CourseCategoryDoc, 'slug' | 'name' | 'subtitle' | 'themeColor' | 'icon'>[];
 }) {
     return (
-        <Card as="section" aria-labelledby="top-courses-heading" className="h-full">
+        <Card as="section" aria-labelledby="top-courses-heading" className="min-w-0">
             <SectionHeader
                 headingId="top-courses-heading"
                 title={section.heading ?? 'Explore Top Courses'}
@@ -48,10 +46,8 @@ export function TopCoursesSection({
                                 </span>
                                 <span className="text-[12px] font-bold leading-tight text-ink">{category.name}</span>
                                 <span className="text-[9.5px] leading-tight text-ink-soft">
-                                    {category.subtitle ??
-                                        (category.collegeCount
-                                            ? `${formatCompactCount(category.collegeCount)} colleges`
-                                            : 'Explore courses')}
+                                    {category.subtitle && !/^\s*[\d,.]+\s*[KkMm]?\s*\+?\s*colleges?\s*$/i.test(category.subtitle)
+                                        ? category.subtitle : 'Explore courses'}
                                 </span>
                             </Link>
                         </li>

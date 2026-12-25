@@ -1,13 +1,16 @@
 import evidence from '../../data/verified/campus-facilities-evidence.json';
 import rankNeutral from '../../data/verified/rank-neutral-campus-facilities-1.json';
+import rankNeutral2 from '../../data/verified/rank-neutral-campus-facilities-2.json';
 import identities1 from '../../data/verified/official-institution-identities-1.json';
 import identities2 from '../../data/verified/official-institution-identities-2.json';
+import identities3 from '../../data/verified/official-institution-identities-3.json';
 
 export type CampusFacilityItem = typeof evidence.institutions[number]['items'][number];
 type RankedCampusFacilityEvidence = typeof evidence.institutions[number];
 export type RankNeutralCampusFacilityEvidence = typeof rankNeutral.institutions[number];
 export type CampusFacilityEvidence = RankedCampusFacilityEvidence | RankNeutralCampusFacilityEvidence;
 const rankNeutralCatalogue = [...identities1.institutions, ...identities2.institutions];
+const allRankNeutralCatalogue = [...rankNeutralCatalogue, ...identities3.institutions];
 const permittedKinds = new Set(['library', 'residence', 'sports', 'health', 'accessibility', 'support', 'learning']);
 
 function institutionSource(raw: string, base: string): boolean {
@@ -20,12 +23,13 @@ function institutionSource(raw: string, base: string): boolean {
 
 /** Keep the ranked evidence contract intact; rank-neutral data must have an exact
  * reviewed government identity and issuer-source descriptions, never a rank. */
-export function validateRankNeutralCampusFacilities(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
-    if (JSON.stringify(input) !== JSON.stringify(rankNeutral)) throw new Error('Unreviewed campus evidence snapshot');
+function validateRankNeutralSnapshot(input: unknown, snapshot: typeof rankNeutral,
+    catalogue: typeof rankNeutralCatalogue, expectedInstitutions: number, expectedItems: number, priorIds: ReadonlySet<string> = new Set()): readonly RankNeutralCampusFacilityEvidence[] {
+    if (JSON.stringify(input) !== JSON.stringify(snapshot)) throw new Error('Unreviewed campus evidence snapshot');
     const seen = new Set<string>();
-    for (const row of rankNeutral.institutions) {
-        const ids = rankNeutralCatalogue.filter(i => i.sourceId === row.sourceId);
-        if (ids.length !== 1 || seen.has(row.sourceId)) throw new Error('Duplicate or missing identity');
+    for (const row of snapshot.institutions) {
+        const ids = catalogue.filter(i => i.sourceId === row.sourceId);
+        if (ids.length !== 1 || seen.has(row.sourceId) || priorIds.has(row.sourceId)) throw new Error('Duplicate or missing identity');
         const id = ids[0]!;
         if (row.institutionName !== id.name || row.city !== id.city || row.state !== id.state
             || row.officialWebsite !== id.website || !row.campusScope.trim()
@@ -35,23 +39,31 @@ export function validateRankNeutralCampusFacilities(input: unknown): readonly Ra
         for (const item of row.items) {
             const key = item.kind + ':' + item.title;
             if (!permittedKinds.has(item.kind) || items.has(key) || !item.title.trim() || !item.detail.trim()
-                || item.reviewedOn !== rankNeutral.reviewedOn || !institutionSource(item.sourceUrl, id.website))
+                || item.reviewedOn !== snapshot.reviewedOn || !institutionSource(item.sourceUrl, id.website))
                 throw new Error('Unreviewed facility source');
             items.add(key);
         }
     }
-    if (seen.size !== 15 || rankNeutral.institutions.flatMap(i => i.items).length !== 44)
+    if (seen.size !== expectedInstitutions || snapshot.institutions.flatMap(i => i.items).length !== expectedItems)
         throw new Error('Incomplete campus evidence');
-    return rankNeutral.institutions;
+    return snapshot.institutions;
+}
+export function validateRankNeutralCampusFacilities(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
+    return validateRankNeutralSnapshot(input, rankNeutral, rankNeutralCatalogue, 15, 44);
+}
+export function validateRankNeutralCampusFacilitiesCohort2(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
+    return validateRankNeutralSnapshot(input, rankNeutral2, identities3.institutions, 12, 24, new Set(rankNeutral.institutions.map(r=>r.sourceId)));
 }
 let reviewedRankNeutral: readonly RankNeutralCampusFacilityEvidence[] = [];
+let reviewedRankNeutral2: readonly RankNeutralCampusFacilityEvidence[] = [];
 try { reviewedRankNeutral = validateRankNeutralCampusFacilities(rankNeutral); } catch { /* fail closed */ }
+try { reviewedRankNeutral2 = validateRankNeutralCampusFacilitiesCohort2(rankNeutral2); } catch { /* fail closed */ }
 
 function getRankNeutralCampusFacility(college: CollegeIdentity): RankNeutralCampusFacilityEvidence | null {
-    const matches = reviewedRankNeutral.filter(row => {
+    const matches = [...reviewedRankNeutral, ...reviewedRankNeutral2].filter(row => {
         if (college.name !== row.institutionName || college.cityName !== row.city || college.stateName !== row.state
             || !sameWebsite(college.contact?.website, row.officialWebsite)) return false;
-        const ids = rankNeutralCatalogue.filter(i => i.sourceId === row.sourceId);
+        const ids = allRankNeutralCatalogue.filter(i => i.sourceId === row.sourceId);
         return ids.length === 1 && college.dataSourceNote === 'Official institution identity (' + row.sourceId + '): '
             + ids[0]!.governmentSource + '. Campus: ' + ids[0]!.locationSource + '. Rank and other metrics not verified.';
     });

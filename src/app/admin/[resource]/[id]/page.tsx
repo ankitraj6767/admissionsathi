@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ResourceFormLoader } from '@/components/admin/resource-form-loader';
+import { ReviewModerationPanel } from '@/components/admin/review-moderation-panel';
 import { AdminResourceReadonly } from '@/components/admin/admin-resource-readonly';
 import { Badge } from '@/components/ui/primitives';
 import { getAdminResource } from '@/config/admin-resources';
@@ -42,6 +43,7 @@ export default async function AdminResourceEditPage({
     const title = String(doc[resource.titleField] ?? id);
     const publicUrl = publicationPublicRoute(resource, doc);
     const editable = can(actor, resource.permissions.update);
+    const dedicatedReview = resource.model === 'Review';
 
     return (
         <>
@@ -58,6 +60,7 @@ export default async function AdminResourceEditPage({
                 breadcrumbs={[{ label: resource.label, href: `/admin/${resource.key}` }, { label: title }]}
                 actions={
                     <>
+                        {dedicatedReview && doc.moderationStatus ? <Badge tone="navy" size="lg">{String(doc.moderationStatus).replace(/_/g, ' ')}</Badge> : null}
                         {doc.status ? <Badge tone="navy" size="lg">{String(doc.status).replace(/_/g, ' ')}</Badge> : null}
                         {doc.isDeleted ? <Badge tone="red" size="lg">Archived</Badge> : null}
                     </>
@@ -65,14 +68,18 @@ export default async function AdminResourceEditPage({
             />
 
             {supportsPublicationReview(resource.key) ? <PublicationPreflightPanel report={reviewPublication(resource, actor, doc)} editable={editable} /> : null}
-            {editable ? <ResourceFormLoader
+            {dedicatedReview ? <>
+                <AdminResourceReadonly resource={{ ...resource, fields: resource.fields.filter(field => field.group !== 'Moderation') }} doc={doc} notice="Submitted review content, author choices and ratings are read-only. Use the moderation decision below." hideFooter />
+                {editable ? <ReviewModerationPanel id={id} status={typeof doc.moderationStatus === 'string' ? doc.moderationStatus : undefined}
+                    note={typeof doc.moderationNote === 'string' ? doc.moderationNote : undefined} featured={doc.isFeatured === true} /> : null}
+            </> : editable ? <ResourceFormLoader
                 actor={actor}
                 resource={resource}
                 mode="edit"
                 docId={id}
                 initialValues={doc}
                 publicUrl={publicUrl}
-                canDelete={can(actor, resource.permissions.delete)}
+                canDelete={resource.model !== 'CounsellingBooking' && can(actor, resource.permissions.delete)}
             /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} />}
         </>
     );

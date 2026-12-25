@@ -22,14 +22,14 @@ function describeValue(field: AdminField, value: unknown, doc: Record<string, un
 }
 
 /** Read access does not load editable reference-pickers or expose save controls. */
-export function AdminResourceReadonly({ resource, doc, publicUrl, lockedReferenceFields = [] }: { resource: AdminResource; doc: Record<string, unknown>; publicUrl?: string; lockedReferenceFields?: string[] }) {
+export function AdminResourceReadonly({ resource, doc, publicUrl, lockedReferenceFields = [], notice = 'You have read-only access to this record.', hideFooter = false }: { resource: AdminResource; doc: Record<string, unknown>; publicUrl?: string; lockedReferenceFields?: string[]; notice?: string; hideFooter?: boolean }) {
     const groups = new Map<string, AdminField[]>();
     for (const field of resource.fields) {
         const group = field.group ?? 'Details';
         groups.set(group, [...(groups.get(group) ?? []), field]);
     }
     return <div className="space-y-4">
-        <div className="flex items-center gap-2 rounded-xl border border-line bg-page p-3 text-sm text-ink-soft"><Icon name="Lock" className="h-4 w-4" /> <span>You have read-only access to this record.</span></div>
+        <div className="flex items-center gap-2 rounded-xl border border-line bg-page p-3 text-sm text-ink-soft"><Icon name="Lock" className="h-4 w-4" /> <span>{notice}</span></div>
         {[...groups.entries()].map(([group, fields]) => <section key={group} className="rounded-panel border border-line bg-white p-4 shadow-card">
             <h2 className="mb-3 text-sm font-extrabold text-navy-800">{group}</h2>
             <dl className="grid gap-3 sm:grid-cols-2">
@@ -39,8 +39,8 @@ export function AdminResourceReadonly({ resource, doc, publicUrl, lockedReferenc
                 </div>)}
             </dl>
         </section>)}
-        <div className="flex flex-wrap gap-2"><Link href={'/admin/' + resource.key} className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Back to list</Link>
+        {!hideFooter ? <div className="flex flex-wrap gap-2"><Link href={'/admin/' + resource.key} className="inline-flex min-h-10 items-center rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Back to list</Link>
             {publicUrl ? <Link href={publicUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">{supportsPublicationReview(resource.key) ? 'View public route' : 'View live'} <Icon name="ExternalLink" className="h-4 w-4" /></Link> : null}
-        </div>
+        </div> : null}
     </div>;
 }

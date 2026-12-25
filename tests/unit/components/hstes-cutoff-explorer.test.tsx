@@ -2,9 +2,14 @@
 import {render,screen,fireEvent,within} from '@testing-library/react';
 import {describe,it,expect} from 'vitest';
 import {HstesCutoffExplorer} from '@/components/predictors/hstes-cutoff-explorer';
-import {hstesData,HSTES_SOURCE} from '@/lib/hstes-cutoffs';
+import {hstesData,packHstesRows,publicHstesInstitutions,HSTES_SOURCE} from '@/lib/hstes-cutoffs';
 describe('HSTES explorer',()=>{it('filters Co No, exact category, source page',()=>{
-    render(<HstesCutoffExplorer rows={hstesData.records}/>);
+    render(<HstesCutoffExplorer packedRows={packHstesRows(hstesData.records)} institutions={publicHstesInstitutions(hstesData.institutions)}/>);
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 1–25');
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(26);
+    fireEvent.click(screen.getByRole('button',{name:'Next'}));
+    expect(screen.getByRole('status')).toHaveTextContent('Showing 26');
+
     fireEvent.change(screen.getByLabelText('Institution'),{target:{value:'6'}});
     fireEvent.change(screen.getByLabelText('Published branch'),{target:{value:'Computer Engg.'}});
     expect(screen.getByRole('status')).toHaveTextContent('1 matching published rank pair');

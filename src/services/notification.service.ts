@@ -263,7 +263,6 @@ export async function queueNotification(input: QueueInput): Promise<void> {
         if (!duplicate) {
             logger.error('notification.queue_failed', {
                 event: input.event,
-                error: error instanceof Error ? error.message : String(error),
             });
         }
     }

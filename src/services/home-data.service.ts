@@ -69,8 +69,8 @@ interface FeaturedCollegesArgs {
 
 const HOME_COLLEGE_FIELDS = {
     name: 1, slug: 1, cityName: 1, stateName: 1, ownership: 1,
-    'logo.url': 1, 'logo.alt': 1, 'ranking.nirfOverall': 1,
-    'rating.overall': 1, 'rating.count': 1, 'feeRange.min': 1, 'placement.averagePackage': 1,
+    'logo.url': 1, 'logo.alt': 1, 'ranking.nirfOverall': 1, 'ranking.year': 1,
+    'rating.overall': 1, 'rating.count': 1, 'feeRange.min': 1, 'feeRange.currency': 1, 'placement.averagePackage': 1, 'placement.year': 1,
 } as const;
 
 const loadFeaturedColleges = async (args: FeaturedCollegesArgs): Promise<CollegeDoc[]> => {
@@ -222,7 +222,7 @@ const loadCatalog = cached(
         options.counsellors ? getHomeCounsellors(options.counsellors) : [],
         options.faqs ? getHomeFaqs(options.faqs) : [],
     ] as const),
-    ['home-catalog-v2-public-cards'],
+    ['home-catalog-v3-recorded-money'],
     {
         tags: [CACHE_TAGS.homepage, CACHE_TAGS.courseCategories, CACHE_TAGS.predictors,
             CACHE_TAGS.colleges, CACHE_TAGS.scholarships, CACHE_TAGS.counsellors, CACHE_TAGS.faqs],

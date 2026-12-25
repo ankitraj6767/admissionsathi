@@ -6,8 +6,10 @@ test('counselling sticky controls fit a 320px phone and compact without losing f
     await gotoStable(page, '/');
     const bar = page.getByRole('region', { name: 'Counselling call to action' });
     // This is an editor-controlled section. Disabled environments do not expose it.
-    test.skip(!await bar.isVisible(), 'Counselling sticky CTA disabled on this deployment');
+    test.skip(await page.locator('[data-home-sticky-cta]').count() === 0, 'Counselling sticky CTA disabled on this deployment');
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await expect(bar).toBeVisible();
+    await bar.getByRole('button', { name: 'Show counselling shortcuts' }).click();
     const toggle = bar.getByRole('button', { name: 'Compact counselling shortcuts' });
     await expect(toggle).toBeVisible();
     await expectNoHorizontalOverflow(page, 'homepage sticky CTA at 320px');

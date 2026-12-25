@@ -4,8 +4,15 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
 import { IndianRupee, MapPin, TrendingUp } from 'lucide-react';
 import { Badge, Card, RatingStars, SectionHeader } from '@/components/ui/primitives';
-import { formatCompactINR } from '@/lib/utils';
+import { validPublicReviewRating } from '@/lib/review-privacy';
 import type { FeaturedCollegesConfig } from '@/schemas/homepage.schema';
+
+function recordedMoney(value?: number, currency?: string): string {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return 'Not recorded';
+    if (!currency || !/^[A-Z]{3}$/.test(currency)) return 'Currency not recorded';
+    try { return new Intl.NumberFormat('en-IN', {style: 'currency', currency, maximumFractionDigits: 2}).format(value); }
+    catch { return 'Currency not recorded'; }
+}
 
 /**
  * Featured colleges grid.
@@ -35,10 +42,13 @@ export function FeaturedCollegesSection({
         logoUrl?: string;
         logoAlt?: string;
         nirfRank?: number;
+        nirfYear?: number;
         rating?: number;
         ratingCount?: number;
         feeMin?: number;
+        feeCurrency?: string;
         averagePackage?: number;
+        placementYear?: number;
     }[];
     config: FeaturedCollegesConfig;
 }) {
@@ -98,22 +108,22 @@ export function FeaturedCollegesSection({
                                     {college.ownership}
                                 </Badge>
                                 {college.nirfRank ? (
-                                    <Badge tone="orange">NIRF #{college.nirfRank}</Badge>
+                                    <Badge tone="orange">NIRF overall #{college.nirfRank}{college.nirfYear ? ` · ${college.nirfYear}` : ' · year not recorded'}</Badge>
                                 ) : null}
-                                {config.showRating && college.rating ? (
+                                {config.showRating && validPublicReviewRating(college.rating) && (college.ratingCount ?? 0) > 0 ? (
                                     <RatingStars value={college.rating} size="sm" count={college.ratingCount} />
                                 ) : null}
                             </div>
 
-                            <dl className="mt-2.5 grid grid-cols-2 gap-2 border-t border-line pt-2.5 text-[11px]">
+                            {config.showFees || config.showPlacement ? <dl className="mt-2.5 grid grid-cols-2 gap-2 border-t border-line pt-2.5 text-xs">
                                 {config.showFees ? (
                                     <div>
                                         <dt className="flex items-center gap-1 text-ink-soft">
                                             <IndianRupee className="h-3 w-3" aria-hidden />
-                                            Annual fee
+                                            Recorded fee (from)
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-ink">
-                                            {college.feeMin ? `${formatCompactINR(college.feeMin)}+` : '—'}
+                                            <Link href={`/colleges/${college.slug}/fees`} className="break-words underline decoration-line underline-offset-2 hover:decoration-navy-700">{recordedMoney(college.feeMin, college.feeCurrency)}<span className="sr-only"> — fee information</span></Link>
                                         </dd>
                                     </div>
                                 ) : null}
@@ -121,16 +131,15 @@ export function FeaturedCollegesSection({
                                     <div>
                                         <dt className="flex items-center gap-1 text-ink-soft">
                                             <TrendingUp className="h-3 w-3" aria-hidden />
-                                            Avg package
+                                            Recorded avg package
                                         </dt>
-                                        <dd className="mt-0.5 font-bold text-green">
-                                            {college.averagePackage
-                                                ? formatCompactINR(college.averagePackage)
-                                                : '—'}
+                                        <dd className="mt-0.5 font-bold text-ink">
+                                            <Link href={`/colleges/${college.slug}/placements`} className="break-words underline decoration-line underline-offset-2 hover:decoration-navy-700">{recordedMoney(college.averagePackage, 'INR')}<span className="sr-only"> — placement information</span></Link>
+                                            {typeof college.averagePackage === 'number' && Number.isFinite(college.averagePackage) && college.averagePackage >= 0 ? <span className="block text-[10px] font-normal text-ink-soft">{college.placementYear ?? 'Year not recorded'}</span> : null}
                                         </dd>
                                     </div>
                                 ) : null}
-                            </dl>
+                            </dl> : null}
 
                             <div className="mt-auto pt-2.5">
                                 <Link

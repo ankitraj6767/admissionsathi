@@ -287,7 +287,7 @@ export function CompareCollegesWidget({
     const landingLabel = activeSlugs.length >= 2 ? ctaLabel?.trim() || 'View comparison' : ctaLabel?.trim() && !/^view comparison$/i.test(ctaLabel.trim()) ? ctaLabel : 'Open compare page';
 
     return (
-        <Card as="section" aria-labelledby={headingId} className="h-full min-w-0">
+        <Card as="section" aria-labelledby={headingId} className="min-w-0">
             <div className="mb-3 flex min-w-0 flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
                     <h2 id={headingId} className="section-title break-words text-[15px] md:text-[17px]">{heading}</h2>

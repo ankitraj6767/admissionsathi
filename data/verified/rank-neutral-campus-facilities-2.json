@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "notes": [
+    "Issuer campus descriptions only, reviewed 26 December 2026. No verified current access, capacity, allotment, amenities beyond the source, charges, operation or service hours.",
+    "Campus-scope labels distinguish historical reports, undated department pages, university administrative site versus named academic campus, and operating transit campus."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "institutionName": "Central University of Jammu",
+      "city": "Bagla",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.cujammu.ac.in/",
+      "campusScope": "Bagla, Rahya-Suchani institutional campus; hostel page includes off-campus hired accommodation and dated intake guidance",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library",
+          "detail": "The university campus overview identifies a library among its academic infrastructure.",
+          "sourceUrl": "https://www.cujammu.ac.in/about/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Learning and research laboratories",
+          "detail": "The institutional Bagla campus overview describes laboratory infrastructure supporting teaching and research.",
+          "sourceUrl": "https://www.cujammu.ac.in/about/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Hostel guidance and allotment policy",
+          "detail": "The issuer hostel page describes limited accommodation in hired buildings near the institution and publishes allotment instructions. The page explicitly warns that meeting criteria does not ensure placement; availability is not inferred.",
+          "sourceUrl": "https://www.cujammu.ac.in/en/hostels/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-jammu",
+      "institutionName": "All India Institute of Medical Sciences Jammu",
+      "city": "Vijaypur",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.aiimsjammu.edu.in/",
+      "campusScope": "Vijaypur main campus, annual report FY 2023–24 (historical programme and housing descriptions)",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Undergraduate residential buildings",
+          "detail": "The 2023–24 annual report describes undergraduate residential arrangements within the Vijaypur main campus. The historical report does not establish current room access or allotment.",
+          "sourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/10/04th-ANNUAL-REPORT-2023-24-English-Version_compressed.pdf#page=83",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Student mentor programme",
+          "detail": "The 2023–24 report describes an assigned faculty mentor system for academic, residential and extracurricular student matters.",
+          "sourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/10/04th-ANNUAL-REPORT-2023-24-English-Version_compressed.pdf#page=83",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+      "institutionName": "Baba Ghulam Shah Badshah University",
+      "city": "Rajouri",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://www.bgsbu.ac.in/",
+      "campusScope": "Rajouri institutional campus; issuer overview and older Information Technology Engineering department page",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The issuer campus overview describes print and digital learning materials in its Central Library.",
+          "sourceUrl": "https://www.bgsbu.ac.in/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Department computing laboratories",
+          "detail": "The older Information Technology Engineering department page describes computing laboratories for Windows and Linux environments. This describes that department, not university-wide equipment or access.",
+          "sourceUrl": "https://old.bgsbu.ac.in/btechdit/facility.aspx",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-islamic-university-science-technology",
+      "institutionName": "Islamic University of Science and Technology",
+      "city": "Awantipora",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://iust.ac.in/",
+      "campusScope": "Awantipora campus; issuer Provost document specifically describes the Chenab Boys Hostel, institutional source undated",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Chenab Boys Hostel facilities",
+          "detail": "The Provost office document describes this named residence with a reading room, browsing centre and recreation facilities. No generalization to other hostels or present allotment is made.",
+          "sourceUrl": "https://www.iust.ac.in/departmentcontent/OPBH/documents/638689167531440619.pdf#page=1",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Campus health centre reference",
+          "detail": "The same issuer document lists a campus health centre among the named hostel’s supporting facilities. It does not establish clinical availability, service hours or coverage.",
+          "sourceUrl": "https://www.iust.ac.in/departmentcontent/OPBH/documents/638689167531440619.pdf#page=1",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-sindhu-central-university",
+      "institutionName": "Sindhu Central University",
+      "city": "Khaltsi",
+      "state": "Ladakh",
+      "officialWebsite": "https://www.sindhucu.ac.in/",
+      "campusScope": "Khaltsi operating transit campus; orientation of 21 September 2026, AY 2026–27; not proposed permanent campus",
+      "items": [
+        {
+          "kind": "support",
+          "title": "Student academic orientation resources",
+          "detail": "The issuer orientation notice records that students were introduced to digital learning platforms including the National Digital Library and SWAYAM, and academic support networks. This is an orientation resource description, not proof of permanent physical facilities or individual access.",
+          "sourceUrl": "https://www.sindhucu.ac.in/Announcement/23",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "institutionName": "Mahatma Gandhi Central University",
+      "city": "Motihari",
+      "state": "Bihar",
+      "officialWebsite": "https://mgcub.ac.in/",
+      "campusScope": "Motihari institutional academic sites; Central Library at Mahatma Buddha Parisar, Bankat; other resources described by institutional overview, exact lab building unspecified",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library at Bankat",
+          "detail": "The issuer library page lists the library address at Mahatma Buddha Parisar, Bankat, Motihari and describes reading and research resources.",
+          "sourceUrl": "https://www.mgcub.ac.in/student/library",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Computer and departmental laboratories",
+          "detail": "The facilities overview describes the student computer laboratory and separate research laboratories associated with several science departments. No specific shared-building location or access is inferred.",
+          "sourceUrl": "https://www.mgcub.ac.in/facilities",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-patna-university",
+      "institutionName": "Patna University",
+      "city": "Patna",
+      "state": "Bihar",
+      "officialWebsite": "https://pup.ac.in/",
+      "campusScope": "Patna University central library building, Ashok Rajpath institutional site, undated library description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library and reading spaces",
+          "detail": "The university library page describes separate reading spaces, periodical cabinets, reference services and collections of dissertations and theses. The page contains historical development information; current collection access is not assumed.",
+          "sourceUrl": "https://www.pup.ac.in/PatnaUniversityLibrary.aspx",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-lalit-narayan-mithila-university",
+      "institutionName": "Lalit Narayan Mithila University",
+      "city": "Darbhanga",
+      "state": "Bihar",
+      "officialWebsite": "https://lnmu.ac.in/",
+      "campusScope": "Darbhanga university campus, Central Library institutional page (undated)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library and reading hall",
+          "detail": "The university library description identifies its own building on campus, a reading hall for students and research scholars, and general print learning materials.",
+          "sourceUrl": "https://www.lnmu.ac.in/central-library",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-ranchi-university",
+      "institutionName": "Ranchi University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.ranchiuniversity.ac.in/",
+      "campusScope": "Morabadi academic campus, distinct from the Shahid Chowk institutional administrative address; issuer 2024 self-study supporting document (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Morabadi central library",
+          "detail": "The university self-study supporting document describes the Central Library building at Morabadi and electronic information resources for teaching and study.",
+          "sourceUrl": "https://ranchiuniversity.ac.in/phocadownload/IQAC/ssr2024/4.2.1%20Docs.pdf#page=1",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Library-linked study and computing resources",
+          "detail": "The same historical document describes study rooms and computing resources supporting academic work. No current equipment count, subscription or access is claimed.",
+          "sourceUrl": "https://ranchiuniversity.ac.in/phocadownload/IQAC/ssr2024/4.2.1%20Docs.pdf#page=1",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-himachal-pradesh-university",
+      "institutionName": "Himachal Pradesh University",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://www.hpuniv.ac.in/",
+      "campusScope": "Summer Hill, Shimla: specific academic department pages, not all university buildings",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Department of Education teaching infrastructure",
+          "detail": "The issuer Department of Education page lists language/ICT, science, social science and psychology laboratories, smart classrooms and a seminar hall. This describes that department, not every course.",
+          "sourceUrl": "https://www.hpuniv.ac.in/university-detail/department-of-education/facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "library",
+          "title": "Department of Public Administration library",
+          "detail": "The issuer departmental page identifies both the main university library and a separate department collection.",
+          "sourceUrl": "https://www.hpuniv.ac.in/university-detail/department-of-public-administration/library-0",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.dhsgsu.edu.in/",
+      "campusScope": "Sagar university campus, issuer undergraduate prospectus AY 2026–27",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library remote access reference",
+          "detail": "The 2026–27 undergraduate prospectus describes the Central Library’s remote-access provision. Access terms are not inferred.",
+          "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=25",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Teaching and science laboratory infrastructure",
+          "detail": "The same prospectus describes smart classrooms and science laboratories among campus academic facilities.",
+          "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=25",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student residences",
+          "detail": "The 2026–27 prospectus identifies student hostels on campus; residence placement is a separate allotment process and not guaranteed by the description.",
+          "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=25",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "accessibility",
+          "title": "Published accessibility resources",
+          "detail": "The 2026–27 prospectus describes ramps in teaching and administrative buildings and a learning resource centre with assistive technology. It does not establish step-free accessibility of every route or suitability for individual needs.",
+          "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=25",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-haryana",
+      "institutionName": "Central University of Haryana",
+      "city": "Mahendragarh",
+      "state": "Haryana",
+      "officialWebsite": "https://www.cuh.ac.in/",
+      "campusScope": "Jant-Pali, Mahendragarh permanent campus library, issuer facilities page undated",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library services",
+          "detail": "The library services page describes its automated lending system, reading spaces and online catalogue. No current access or subscription commitment is inferred.",
+          "sourceUrl": "https://library.cuh.ac.in/home/libraries/facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "accessibility",
+          "title": "Library accessibility infrastructure",
+          "detail": "The same page describes elevators and disability-friendly infrastructure within the library specifically, not across the entire campus.",
+          "sourceUrl": "https://library.cuh.ac.in/home/libraries/facilities",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

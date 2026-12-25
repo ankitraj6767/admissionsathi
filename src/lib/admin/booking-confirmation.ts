@@ -49,6 +49,42 @@ export function validMeetingUrl(value: unknown): string | undefined {
     return parsed.href;
 }
 
+export const BOOKING_STUDENT_FIELDS = ['studentName', 'phone', 'email', 'courseInterest'] as const;
+
+export function bookingStudentFieldsLocked(previous: Values): boolean {
+    // Unknown/legacy origins are not proof this record was entered manually.
+    return previous.source !== 'admin_manual';
+}
+
+/** Keep original student submissions and actual recorded session outcomes intact. */
+export function validateBookingHistoryMutation(previous: Values | null, patch: Values, now = new Date()): void {
+    if (previous && bookingStudentFieldsLocked(previous)) {
+        for (const field of BOOKING_STUDENT_FIELDS) {
+            if (changed(field, previous, patch)) throw new ConflictError('Student-submitted contact and course details are read-only.');
+            delete patch[field]; // Never rewrite an unchanged submitted value.
+        }
+    }
+    const nextStatus = patch.status ?? previous?.status ?? 'requested';
+    const outcome = (status: unknown) => status === 'completed' || status === 'no_show';
+    const slotChanged = BOOKING_SLOT_FIELDS.some(field => changed(field, previous, patch));
+    if (previous && outcome(previous.status)) {
+        if (nextStatus !== previous.status || slotChanged) throw new ConflictError('A recorded session outcome cannot be reopened or rewritten. Create a new booking for another session.');
+        return;
+    }
+    if (!outcome(nextStatus)) return;
+    if (!previous || !isReservingBookingStatus(previous.status) || slotChanged) {
+        throw new ConflictError('Only a previously confirmed or rescheduled appointment can receive a session outcome. Preserve its original slot.');
+    }
+    const start = dateValue(previous.scheduledAt);
+    const duration = previous.durationMinutes;
+    const counsellor = String(previous.counsellor ?? '');
+    if (!start || typeof duration !== 'number' || !Number.isInteger(duration)
+        || duration < 5 || duration > MAX_BOOKING_DURATION || !/^[0-9a-f]{24}$/i.test(counsellor)
+        || start.getTime() + duration * 60_000 > now.getTime()) {
+        throw new ConflictError('Record the outcome only after the confirmed session has ended.');
+    }
+}
+
 /**
  * Only new reservations or materially changed reserved slots need a new fence.
  * An unchanged historical record (even a legacy incomplete one) is editable

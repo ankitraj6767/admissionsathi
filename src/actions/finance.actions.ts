@@ -5,7 +5,8 @@ import { calculateEmi, type EmiResult } from '@/lib/finance/emi';
 import { saveLoanCalculation } from '@/services/finance.service';
 import { createLeadFromForm } from '@/services/lead.service';
 import { getCurrentActor } from '@/lib/auth/session';
-import { runAction, succeed } from '@/lib/action-helpers';
+import { fail, runAction, succeed } from '@/lib/action-helpers';
+import { guardPublicIntake } from '@/lib/public-intake-guard';
 import type { ActionResult } from '@/types/common';
 
 const calculatorSchema = z.object({
@@ -71,6 +72,8 @@ export async function submitLoanEnquiryAction(
     return runAction({ action: 'loan.enquiry' }, async () => {
         const data = loanEnquirySchema.parse(input);
         const actor = await getCurrentActor();
+        const limited = await guardPublicIntake('loan', data.phone, actor?.id);
+        if (!limited.success) return fail('Too many loan enquiries. Please try again later.', 'RATE_LIMITED');
 
         const { lead } = await createLeadFromForm({
             name: data.name,
@@ -88,8 +91,8 @@ export async function submitLoanEnquiryAction(
             sourceDetail: data.providerSlug,
             idempotencyKey: data.idempotencyKey,
             userId: actor?.id,
-        });
+        }, { scope: 'loan' });
 
-        return succeed({ reference: lead.reference }, 'Enquiry received. A finance counsellor will call you.');
+        return succeed({ reference: lead.reference }, 'Enquiry received. Response timing is not guaranteed.');
     });
 }

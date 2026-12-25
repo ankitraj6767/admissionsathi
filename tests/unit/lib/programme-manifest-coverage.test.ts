@@ -22,13 +22,13 @@ const relation: ProgrammeRelation = { _id: relationId, college: collegeId, cours
     provenance: { sourceId: source.sourceId, programmeSourceUrl: source.programme.programmeSourceUrl, admissionsUrl: source.programme.admissionsUrl, retrievedOn: source.programme.retrievedOn } };
 const snapshot = { colleges: [college], courses: [course], categories: [category], relations: [relation] };
 describe('programme and fee manifest coverage', () => {
-    it('validates exactly the 97 importer-reviewed and 33 source-reference rows plus 55 fee schedules', () => {
-        expect(PROGRAMME_MANIFESTS?.programmes).toHaveLength(130);
+    it('validates exactly the 97 importer-reviewed and 51 source-reference rows plus 55 fee schedules', () => {
+        expect(PROGRAMME_MANIFESTS?.programmes).toHaveLength(148);
         expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'underserved')).toHaveLength(15);
-        expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'rank-neutral')).toHaveLength(18);
+        expect(PROGRAMME_MANIFESTS?.programmes.filter(p => p.cohort === 'rank-neutral')).toHaveLength(36);
         expect(PROGRAMME_MANIFESTS?.fees).toHaveLength(55);
         expect(PROGRAMME_MANIFESTS?.programmes.filter(row => ['1', '2', '3'].includes(row.cohort) && !row.mapping).map(row => row.programme.programmeName)).toEqual(['B.S. in Physics']);
-        expect(new Set(PROGRAMME_MANIFESTS?.programmes.map(programmeManifestKey)).size).toBe(130);
+        expect(new Set(PROGRAMME_MANIFESTS?.programmes.map(programmeManifestKey)).size).toBe(148);
     });
     it('matches exact active stored canonical course, relationship and issuer provenance', () => {
         expect(classifyProgramme(source, snapshot)).toMatchObject({ state: 'stored_exact', relationId, collegeId });

@@ -30,4 +30,20 @@ test.describe('homepage admission journey', () => {
         }
         await expectNoHorizontalOverflow(page, 'student journey @360px');
     });
+    test('desktop journey starts just below search card instead of waiting for the taller callback', async ({ page }) => {
+        await page.setViewportSize({ width: 1348, height: 926 });
+        await gotoStable(page, '/');
+        const hero = page.locator('[data-home-hero-card]');
+        const journey = page.locator('section[aria-labelledby="next-step-heading"]');
+        const callback = page.locator('[data-home-callback-form]');
+        test.skip(await callback.count() === 0 || await journey.count() === 0, 'Optional form or journey disabled via CMS');
+        const [heroBox, journeyBox, callbackBox] = await Promise.all([hero.boundingBox(), journey.boundingBox(), callback.boundingBox()]);
+        expect(heroBox).not.toBeNull();
+        expect(journeyBox).not.toBeNull();
+        expect(callbackBox).not.toBeNull();
+        expect(journeyBox!.x).toBeCloseTo(heroBox!.x, 0);
+        expect(journeyBox!.y - (heroBox!.y + heroBox!.height)).toBeLessThanOrEqual(28);
+        expect(callbackBox!.x).toBeGreaterThanOrEqual(heroBox!.x + heroBox!.width);
+        await expectNoHorizontalOverflow(page, 'desktop journey @1348px');
+    });
 });

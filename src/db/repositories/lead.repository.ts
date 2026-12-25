@@ -3,6 +3,7 @@ import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { Lead, LeadActivity, type LeadActivityDoc, type LeadDoc } from '@/db/models/lead.model';
 import { escapeRegex } from '@/lib/utils';
+import { mintIntakeReference } from '@/lib/intake-reference';
 import { findLean, findOneLean, paginate } from './base.repository';
 import type { Paginated } from '@/types/common';
 
@@ -12,13 +13,7 @@ export function normalizePhone(phone: string): string {
 }
 
 export async function generateLeadReference(): Promise<string> {
-    await connectToDatabase();
-    const now = new Date();
-    const prefix = `AS${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, '0')}`;
-    const count = await Lead.countDocuments({
-        createdAt: { $gte: new Date(now.getFullYear(), now.getMonth(), 1) },
-    }).exec();
-    return `${prefix}${String(count + 1).padStart(5, '0')}`;
+    return mintIntakeReference('AS');
 }
 
 export async function findLeadByIdempotencyKey(key: string): Promise<LeadDoc | null> {

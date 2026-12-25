@@ -1,3 +1,4 @@
+import { BOOKING_STUDENT_FIELDS, bookingStudentFieldsLocked } from '@/lib/admin/booking-confirmation';
 import { ResourceForm } from './resource-form';
 import { lockedReferenceFields } from '@/lib/admin/reference-access';
 import type { SessionActor } from '@/lib/auth/rbac';
@@ -27,6 +28,9 @@ export async function ResourceFormLoader({
   canDelete: boolean;
 }) {
   const locked = lockedReferenceFields(actor, resource);
+  const fields = resource.model === 'CounsellingBooking' && mode === 'edit' && bookingStudentFieldsLocked(initialValues)
+    ? resource.fields.map(field => (BOOKING_STUDENT_FIELDS as readonly string[]).includes(field.name) ? { ...field, readOnly: true, required: false, help: 'Original student submission. Recorded contact details cannot be rewritten here.' } : field)
+    : resource.fields;
   const referenceFields = resource.fields.filter((field) => field.type === 'reference' && field.refModel && !locked.includes(field.name));
   // Restrict the snapshot before crossing the client boundary; not simply
   // hiding a control whose ID is still in the React Server Component payload.
@@ -45,7 +49,7 @@ export async function ResourceFormLoader({
         key: resource.key,
         label: resource.label,
         labelSingular: resource.labelSingular,
-        fields: resource.fields,
+        fields,
         titleField: resource.titleField,
         slugField: resource.slugField,
       }}

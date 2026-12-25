@@ -3,7 +3,8 @@
 import { createContactSubmission } from '@/db/repositories/contact.repository';
 import { contactFormSchema, contactSubjectLabel } from '@/schemas/contact.schema';
 import { getCurrentActor } from '@/lib/auth/session';
-import { RATE_LIMITS, clientFingerprint, rateLimit } from '@/lib/rate-limit';
+import { clientFingerprint } from '@/lib/rate-limit';
+import { guardPublicIntake } from '@/lib/public-intake-guard';
 import { fail, runAction, succeed } from '@/lib/action-helpers';
 import { logger } from '@/lib/logger';
 import { recordAudit } from '@/services/audit.service';
@@ -29,19 +30,16 @@ export async function submitContactAction(input: unknown): Promise<ActionResult<
             return fail('Please take a moment to review the form and submit again.', 'VALIDATION');
         }
 
-        const limited = await rateLimit({ ...RATE_LIMITS.contactForm, identifier: data.email });
+        const actor = await getCurrentActor();
+        const limited = await guardPublicIntake('contact', data.email, actor?.id);
         if (!limited.success) {
             return fail(
-                `Too many messages from this email. Please try again in ${Math.ceil(limited.retryAfterSeconds / 60)} minute(s).`,
+                `Too many contact messages. Please try again in ${Math.ceil(limited.retryAfterSeconds / 60)} minute(s).`,
                 'RATE_LIMITED',
             );
         }
 
-        const [settings, actor, fingerprint] = await Promise.all([
-            getSettings(),
-            getCurrentActor(),
-            clientFingerprint(),
-        ]);
+        const [settings, fingerprint] = await Promise.all([getSettings(), clientFingerprint()]);
 
         const subjectLabel = contactSubjectLabel(data.subject);
 
@@ -52,7 +50,7 @@ export async function submitContactAction(input: unknown): Promise<ActionResult<
             subject: subjectLabel,
             message: data.message,
             handled: false,
-        });
+        }).catch(() => { throw new Error('Contact receipt could not be confirmed. Retry the same details.'); });
 
         const supportPhone = readString(settings, 'contact.phone', '');
 
@@ -62,7 +60,7 @@ export async function submitContactAction(input: unknown): Promise<ActionResult<
             channel: 'email',
             to: data.email,
             title: 'We received your message',
-            body: `Hi ${data.name}, thanks for writing to Admission Sathi about "${subjectLabel}". Our team replies within one working day.${supportPhone ? ` Need help sooner? Call ${supportPhone}.` : ''}`,
+            body: `Hi ${data.name}, thanks for writing to Admission Sathi about "${subjectLabel}". Your message was recorded; response timing may vary.${supportPhone ? ` Need help sooner? Call ${supportPhone}.` : ''}`,
             actionUrl: '/contact',
             dedupeKey: `contact-ack-${id}`,
         });
@@ -82,10 +80,10 @@ export async function submitContactAction(input: unknown): Promise<ActionResult<
             action: 'contact.create',
             entity: 'ContactSubmission',
             entityId: id,
-            entityLabel: `${subjectLabel} — ${data.name}`,
+            entityLabel: subjectLabel,
             newValues: { subject: subjectLabel, hasPhone: Boolean(data.phone), ipHash: fingerprint.ipHash },
         });
 
-        return succeed({ id }, 'Message sent. Our team will reply within one working day.');
+        return succeed({ id }, 'Message received. Response timing is not guaranteed.');
     });
 }

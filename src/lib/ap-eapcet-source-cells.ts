@@ -1,4 +1,4 @@
-export const AP_EAPCET_SOURCE_CELLS={
+export const AP_EAPCET_SOURCE_CELLS:Readonly<Record<string, readonly [string, string, string, string, string, number] | undefined>> = {
   "M68": [
     "JNTK",
     "CIV",
@@ -5247,4 +5247,4 @@ export const AP_EAPCET_SOURCE_CELLS={
     "116914",
     1152
   ]
-} as const;
+};
