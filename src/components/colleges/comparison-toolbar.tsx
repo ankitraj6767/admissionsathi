@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useId, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2, Plus, Printer, Search, Share2, Trash2, X } from 'lucide-react';
+import { Loader2, Printer, Search, Share2, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useComparison } from '@/hooks/use-comparison';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { saveComparisonAction } from '@/actions/comparison.actions';
+import { normalizeComparisonSlugs } from '@/lib/college-comparison';
 
 interface SuggestHit {
     id: string;
@@ -15,175 +16,226 @@ interface SuggestHit {
     url: string;
 }
 
-/** Add / remove colleges, share the comparison and print it. */
-export function ComparisonToolbar({ initialSlugs }: { initialSlugs: string[] }) {
+function hitSlug(hit: SuggestHit): string | null {
+    if (!hit || typeof hit.url !== 'string') return null;
+    const match = hit.url.match(/^\/colleges\/([a-z0-9][a-z0-9-]{0,139})\/?$/);
+    return match?.[1] ?? null;
+}
+
+/** The rendered URL selection is authoritative. A saved tray can be resumed explicitly. */
+export function ComparisonToolbar({
+    initialSlugs,
+    names = {},
+    canRestore = true,
+}: {
+    initialSlugs: string[];
+    names?: Record<string, string>;
+    canRestore?: boolean;
+}) {
     const router = useRouter();
-    const { slugs, add, remove, clear, max } = useComparison(4);
+    const { slugs: savedSlugs, ready, replace, max } = useComparison(4);
+    const slugs = initialSlugs;
     const [term, setTerm] = useState('');
     const [hits, setHits] = useState<SuggestHit[]>([]);
     const [searching, setSearching] = useState(false);
+    const [searchError, setSearchError] = useState(false);
+    const [resultsFor, setResultsFor] = useState('');
     const [shareUrl, setShareUrl] = useState<string | null>(null);
     const [notice, setNotice] = useState<string | null>(null);
+    const [sharing, setSharing] = useState(false);
     const [pending, startTransition] = useTransition();
+    const searchInputId = useId();
+    const resultListId = useId();
+    const shareInputId = useId();
     const debounced = useDebouncedValue(term, 260);
-
-    // Keep the URL and the stored tray in sync.
-    useEffect(() => {
-        if (initialSlugs.length > 0) {
-            initialSlugs.forEach((slug) => add(slug));
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    const busy = pending || sharing;
+    const selectionKey = initialSlugs.join(',');
+    const trayDiffers = ready && slugs.length > 0 && selectionKey !== savedSlugs.join(',');
+    const restore = canRestore && ready && !slugs.length && savedSlugs.length > 0;
 
     useEffect(() => {
-        if (debounced.trim().length < 2) {
-            setHits([]);
-            return;
-        }
-        setSearching(true);
-        const controller = new AbortController();
-        fetch(`/api/search/suggest?q=${encodeURIComponent(debounced.trim())}&types=college`, {
-            signal: controller.signal,
-        })
-            .then((res) => res.json())
-            .then((data: { groups?: { hits: SuggestHit[] }[] }) => setHits(data.groups?.[0]?.hits ?? []))
-            .catch(() => undefined)
-            .finally(() => setSearching(false));
-        return () => controller.abort();
-    }, [debounced]);
-
-    const applySelection = (next: string[]) => {
-        const query = next.length ? `?colleges=${next.join(',')}` : '';
-        startTransition(() => router.push(`/compare-colleges${query}`, { scroll: false }));
-    };
-
-    const onAdd = (hit: SuggestHit) => {
-        const slug = hit.url.split('/').pop() ?? '';
-        const result = add(slug);
-        if (!result.ok) {
-            setNotice(result.error);
-            return;
-        }
+        setShareUrl(null);
         setNotice(null);
         setTerm('');
         setHits([]);
-        applySelection([...slugs.filter((s) => s !== slug), slug]);
-    };
+    }, [selectionKey]); // The URL changes on back/forward as well as button navigation.
 
-    const onRemove = (slug: string) => {
-        remove(slug);
-        applySelection(slugs.filter((s) => s !== slug));
-    };
-
-    const onShare = async () => {
-        const response = await saveComparisonAction({ slugs });
-        if (response.ok) {
-            const url = `${window.location.origin}/compare-colleges?share=${response.data.shareId}`;
-            setShareUrl(url);
-            try {
-                await navigator.clipboard.writeText(url);
-                setNotice('Share link copied to clipboard.');
-            } catch {
-                setNotice('Share link ready below.');
-            }
-        } else {
-            setNotice(response.error);
+    useEffect(() => {
+        const value = debounced.trim();
+        if (value.length < 2) {
+            setHits([]);
+            setSearching(false);
+            setSearchError(false);
+            setResultsFor('');
+            return;
         }
-    };
+        setSearching(true);
+        setSearchError(false);
+        let active = true;
+        const controller = new AbortController();
+        fetch(`/api/search/suggest?q=${encodeURIComponent(value)}&types=college`, { signal: controller.signal })
+            .then((response) => {
+                if (!response.ok) throw new Error('Search unavailable');
+                return response.json();
+            })
+            .then((data: { groups?: { hits: SuggestHit[] }[] }) => {
+                if (active) {
+                    setHits((data.groups?.[0]?.hits ?? []).filter((hit) => hitSlug(hit) !== null));
+                    setResultsFor(value);
+                }
+            })
+            .catch(() => { if (active) { setHits([]); setSearchError(true); setResultsFor(value); } })
+            .finally(() => { if (active) setSearching(false); });
+        return () => {
+            active = false;
+            controller.abort();
+        };
+    }, [debounced]);
+
+    function applySelection(next: string[]) {
+        const valid = normalizeComparisonSlugs(next, max);
+        replace(valid);
+        setShareUrl(null);
+        setNotice(null);
+        setTerm('');
+        setHits([]);
+        const query = valid.length ? `?colleges=${valid.map(encodeURIComponent).join(',')}` : '';
+        startTransition(() => router.push(`/compare-colleges${query}`, { scroll: false }));
+    }
+
+    function onAdd(hit: SuggestHit) {
+        const slug = hitSlug(hit);
+        if (!slug || slugs.includes(slug) || slugs.length >= max) return;
+        applySelection([...slugs, slug]);
+    }
+
+    async function onShare() {
+        if (busy || slugs.length < 2) return;
+        setSharing(true);
+        setNotice(null);
+        try {
+            const response = await saveComparisonAction({ slugs });
+            if (response.ok) {
+                const url = `${window.location.origin}/compare-colleges?share=${response.data.shareId}`;
+                setShareUrl(url);
+                try {
+                    await navigator.clipboard.writeText(url);
+                    setNotice('Share link copied to clipboard.');
+                } catch {
+                    setNotice('Share link ready below.');
+                }
+            } else setNotice(response.error);
+        } catch {
+            setNotice('Could not create a share link. Please try again.');
+        } finally {
+            setSharing(false);
+        }
+    }
+
+    const currentSearch = term.trim().length >= 2 && term.trim() === debounced.trim() && resultsFor === term.trim();
+    const availableHits = currentSearch ? hits.filter((hit) => !slugs.includes(hitSlug(hit) ?? '')) : [];
 
     return (
-        <div className="rounded-panel border border-line bg-white p-3.5 shadow-card">
-            <div className="flex flex-wrap items-center gap-2">
-                {slugs.map((slug) => (
-                    <span
-                        key={slug}
-                        className="inline-flex items-center gap-1.5 rounded-pill border border-line bg-muted/60 px-2.5 py-1 text-[11.5px] font-semibold text-ink"
-                    >
-                        {slug.replace(/-/g, ' ')}
-                        <button
-                            type="button"
-                            onClick={() => onRemove(slug)}
-                            aria-label={`Remove ${slug} from comparison`}
-                            className="text-ink-soft hover:text-red-alert"
-                        >
-                            <X className="h-3 w-3" aria-hidden />
-                        </button>
-                    </span>
-                ))}
-
-                {slugs.length < max ? (
-                    <div className="relative">
-                        <span className="relative inline-flex items-center">
-                            <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-ink-soft" aria-hidden />
-                            <input
-                                value={term}
-                                onChange={(e) => setTerm(e.target.value)}
-                                placeholder="Add a college…"
-                                aria-label="Add a college to the comparison"
-                                className="h-9 w-[210px] rounded-[9px] border border-line pl-8 pr-8 text-[12.5px] outline-none focus:border-navy-300"
-                            />
-                            {searching ? (
-                                <Loader2 className="absolute right-2.5 h-3.5 w-3.5 animate-spin text-ink-soft" aria-hidden />
-                            ) : (
-                                <Plus className="absolute right-2.5 h-3.5 w-3.5 text-ink-soft" aria-hidden />
-                            )}
-                        </span>
-
-                        {hits.length > 0 ? (
-                            <ul className="absolute left-0 top-[calc(100%+4px)] z-30 w-[280px] rounded-panel border border-line bg-white p-1.5 shadow-pop">
-                                {hits.map((hit) => (
-                                    <li key={hit.id}>
-                                        <button
-                                            type="button"
-                                            onClick={() => onAdd(hit)}
-                                            className="w-full rounded-[8px] px-2 py-1.5 text-left hover:bg-muted"
-                                        >
-                                            <span className="block truncate text-[12px] font-semibold text-ink">{hit.label}</span>
-                                            {hit.sublabel ? (
-                                                <span className="block truncate text-[10.5px] text-ink-soft">{hit.sublabel}</span>
-                                            ) : null}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : null}
-                    </div>
-                ) : null}
-
-                <span className="ml-auto flex flex-wrap items-center gap-2">
-                    {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-hidden /> : null}
-                    <Button variant="outline" size="sm" onClick={() => window.print()}>
-                        <Printer className="h-3.5 w-3.5" aria-hidden />
-                        Print / PDF
-                    </Button>
-                    <Button variant="soft" size="sm" onClick={onShare} disabled={slugs.length < 2}>
-                        <Share2 className="h-3.5 w-3.5" aria-hidden />
-                        Share
-                    </Button>
-                    {slugs.length > 0 ? (
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => {
-                                clear();
-                                applySelection([]);
-                            }}
-                        >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden />
-                            Clear
-                        </Button>
-                    ) : null}
-                </span>
+        <section aria-label="Choose colleges to compare" aria-busy={busy} className="min-w-0 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <h2 className="text-lg font-extrabold text-navy-800">Your comparison shortlist</h2>
+                    <p className="mt-1 text-sm text-ink-soft">Select up to four colleges to review them side by side.</p>
+                </div>
+                <span className="rounded-full bg-navy-50 px-3 py-1 text-sm font-bold text-navy-700">{slugs.length}/{max} selected</span>
             </div>
+            {restore && (
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-100 bg-navy-50 p-3">
+                    <p className="text-sm text-navy-800">You have {savedSlugs.length} college{savedSlugs.length === 1 ? '' : 's'} in your saved comparison tray.</p>
+                    <Button type="button" variant="outlineNavy" size="md" disabled={busy} onClick={() => applySelection(savedSlugs)}>Resume comparison</Button>
+                </div>
+            )}
+            {trayDiffers && (
+                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-muted p-3">
+                    <p className="min-w-0 flex-1 text-xs text-ink-soft">This page’s shortlist differs from the one stored in your browser.</p>
+                    <Button type="button" variant="outline" size="md" disabled={busy} onClick={() => { replace(slugs); setNotice('Comparison saved to your browser tray.'); }}>
+                        Save selection to tray
+                    </Button>
+                </div>
+            )}
+            {slugs.length > 0 && (
+                <ul aria-label="Selected colleges" className="mt-4 flex min-w-0 flex-wrap gap-2">
+                    {slugs.map((slug) => {
+                        const name = names[slug] ?? slug.replace(/-/g, ' ');
+                        return (
+                            <li key={slug} className="flex min-h-11 max-w-full items-center gap-1 rounded-xl border border-line bg-muted/60 pl-3 text-sm font-semibold text-ink">
+                                <span className="min-w-0 break-words py-2">{name}</span>
+                                <button type="button" disabled={busy} onClick={() => applySelection(slugs.filter((entry) => entry !== slug))}
+                                    aria-label={`Remove ${name} from comparison`}
+                                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-soft hover:bg-white hover:text-red-alert disabled:opacity-50">
+                                    <X className="h-4 w-4" aria-hidden />
+                                </button>
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
 
-            {notice ? (
-                <p role="status" className="mt-2 text-[11.5px] font-semibold text-ink-soft">
-                    {notice}
-                </p>
-            ) : null}
-            {shareUrl ? (
-                <p className="mt-1 break-all text-[11px] text-navy-600">{shareUrl}</p>
-            ) : null}
-        </div>
+            <div className="mt-4 flex min-w-0 flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+                {slugs.length < max ? (
+                    <div className="w-full min-w-0 lg:max-w-md">
+                        <label htmlFor={searchInputId} className="mb-1.5 block text-sm font-bold text-ink">Find a college</label>
+                        <div className="relative">
+                            <Search className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-ink-soft" aria-hidden />
+                            <input id={searchInputId} type="search" value={term} disabled={busy} maxLength={100}
+                                onChange={(event) => setTerm(event.target.value)}
+                                onKeyDown={(event) => { if (event.key === 'Escape') { setTerm(''); setHits([]); } }}
+                                aria-controls={resultListId} placeholder="Type at least 2 characters"
+                                className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-white pl-10 pr-3 text-sm text-ink placeholder:text-ink-soft disabled:opacity-50" />
+                        </div>
+                        <div id={resultListId} aria-label="College search results">
+                            {term.trim().length >= 2 && (
+                                !currentSearch || searching ? (
+                                    <p role="status" className="mt-2 flex items-center gap-2 text-xs text-ink-soft"><Loader2 className="h-3 w-3 animate-spin" aria-hidden /> Searching…</p>
+                                ) : searchError ? (
+                                    <p role="status" className="mt-2 text-xs text-red-alert">College search is temporarily unavailable. Try another search or try again later.</p>
+                                ) : availableHits.length === 0 ? (
+                                    <p role="status" className="mt-2 text-xs text-ink-soft">No additional colleges matched. Try another name or location.</p>
+                                ) : (
+                                    <ul className="mt-2 max-h-64 overflow-y-auto rounded-xl border border-line bg-white p-1 shadow-card">
+                                        {availableHits.map((hit) => (
+                                            <li key={hit.id}>
+                                                <button type="button" disabled={busy} onClick={() => onAdd(hit)}
+                                                    className="min-h-11 w-full rounded-lg px-3 py-2 text-left hover:bg-muted disabled:opacity-50">
+                                                    <span className="block break-words text-sm font-semibold text-ink">{hit.label}</span>
+                                                    {hit.sublabel && <span className="block break-words text-xs text-ink-soft">{hit.sublabel}</span>}
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )
+                            )}
+                        </div>
+                    </div>
+                ) : <p className="text-sm font-semibold text-ink-soft">Shortlist full. Remove a college to add another.</p>}
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    {pending && <span role="status" className="flex items-center gap-1 text-xs text-ink-soft"><Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Updating…</span>}
+                    <Button type="button" variant="outline" size="md" disabled={busy || !slugs.length} onClick={() => window.print()}>
+                        <Printer className="h-4 w-4" aria-hidden /> Print
+                    </Button>
+                    <Button type="button" variant="soft" size="md" onClick={onShare} disabled={busy || slugs.length < 2}>
+                        <Share2 className="h-4 w-4" aria-hidden /> {sharing ? 'Creating…' : 'Share'}
+                    </Button>
+                    {slugs.length > 0 && (
+                        <Button type="button" variant="ghost" size="md" disabled={busy} onClick={() => applySelection([])}>
+                            <Trash2 className="h-4 w-4" aria-hidden /> Clear
+                        </Button>
+                    )}
+                </div>
+            </div>
+            {notice && <p role="status" className="mt-3 rounded-lg bg-muted px-3 py-2 text-sm text-ink">{notice}</p>}
+            {shareUrl && (
+                <div className="mt-2 min-w-0">
+                    <label htmlFor={shareInputId} className="mb-1 block text-xs font-semibold text-ink-soft">Comparison share URL</label>
+                    <input id={shareInputId} readOnly value={shareUrl} onFocus={(event) => event.target.select()}
+                        className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 text-sm text-navy-700" />
+                </div>
+            )}
+        </section>
     );
 }

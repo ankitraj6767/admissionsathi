@@ -64,6 +64,7 @@ export function PageHeader({
     actions,
     tone = 'navy',
     children,
+    variant = 'banner',
 }: {
     title: string;
     description?: string;
@@ -72,9 +73,30 @@ export function PageHeader({
     actions?: React.ReactNode;
     tone?: 'navy' | 'light';
     children?: React.ReactNode;
+    /** Discovery pages keep the search and results near the top of the viewport. */
+    variant?: 'banner' | 'directory';
 }) {
     const dark = tone === 'navy';
     const bannerVisual = resolvePageBannerVisual({ title, description, eyebrow, breadcrumbs });
+
+    if (variant === 'directory') {
+        return (
+            <section className="relative z-20 border-b border-navy-100 bg-linear-to-br from-white via-navy-50/70 to-orange-50/40">
+                <div className="shell py-5 sm:py-7 lg:py-9">
+                    {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} className="mb-3" /> : null}
+                    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                        <div className="min-w-0">
+                            {eyebrow ? <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-navy-600">{eyebrow}</p> : null}
+                            <h1 className="max-w-4xl break-words font-display text-2xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-3xl lg:text-4xl">{title}</h1>
+                            {description ? <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft sm:text-base">{description}</p> : null}
+                        </div>
+                        {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
+                    </div>
+                    {children ? <div className="relative z-30 mt-5">{children}</div> : null}
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section

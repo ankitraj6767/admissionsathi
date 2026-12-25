@@ -27,7 +27,8 @@ test.describe('compare colleges', () => {
     });
 
     test('preselected slugs in the URL do not break the page', async ({ page }) => {
-        await gotoStable(page, '/compare-colleges?slugs=not-a-real-college,another-fake-college');
+        const response = await gotoStable(page, '/compare-colleges?colleges=not-a-real-college&colleges=not-a-real-college,another-fake-college');
+        expect(response?.status() ?? 200).toBeLessThan(400);
 
         await expect(page.locator('main')).toBeVisible();
         const body = (await page.locator('main').innerText()).toLowerCase();

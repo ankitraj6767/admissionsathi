@@ -64,13 +64,14 @@ export default async function CoursesPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Course discovery"
                 title="Find the right course"
-                description="Compare courses on eligibility, duration, fees, entrance exams, specialisations and career outcomes — then jump straight to the colleges that offer them."
+                description="Compare courses on eligibility, duration, fees, entrance exams, specialisations and career outcomes — then explore colleges that offer them. Confirm current eligibility and fees before applying."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Courses' }]}
             >
                 <div className="max-w-2xl">
-                    <SearchBox placeholder="Search courses, e.g. B.Tech, MBBS, MBA…" types={['course']} size="md" />
+                    <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/courses" directoryParams={{ ...params }} ariaLabel="Search courses" placeholder="Search courses, e.g. B.Tech, MBBS, MBA…" types={['course']} size="md" />
                 </div>
             </PageHeader>
 
@@ -84,19 +85,19 @@ export default async function CoursesPage({
                                 className="flex h-full flex-col items-center gap-1.5 rounded-[12px] border border-line bg-white px-2 py-3 text-center transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card"
                             >
                                 <IconTile icon={category.icon} tone={category.themeColor} size="sm" />
-                                <span className="text-[11.5px] font-bold leading-tight text-ink">{category.name}</span>
-                                <span className="text-[9.5px] text-ink-soft">{category.courseCount} courses</span>
+                                <span className="text-xs font-bold leading-snug text-ink">{category.name}</span>
+                                <span className="text-xs text-ink-soft">{category.courseCount} courses</span>
                             </Link>
                         </li>
                     ))}
                 </ul>
 
                 <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={filterGroups} basePath="/courses" className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={filterGroups.map((group) => ({ ...group, type: group.key === 'level' ? 'radio' : group.type }))} basePath="/courses" className="sticky top-24 self-start" /></Suspense>
 
                     <div>
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-[13px] text-ink-soft">
+                        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
+                            <p className="text-sm text-ink-soft">
                                 <span className="font-bold text-ink">{result.total}</span> courses found
                             </p>
                             <Suspense><SortSelect options={COURSE_SORTS} basePath="/courses" defaultValue="default" /></Suspense>
@@ -110,7 +111,7 @@ export default async function CoursesPage({
                                 action={
                                     <Link
                                         href="/courses"
-                                        className="inline-flex h-10 items-center rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white"
+                                        className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white"
                                     >
                                         Reset filters
                                     </Link>

@@ -36,3 +36,22 @@ it('skips an unchanged sheet and still applies desktop filters immediately', () 
     fireEvent.click(screen.getByLabelText('Full time'));
     expect(router.push).toHaveBeenCalledExactlyOnceWith('/colleges?q=engineering&mode=full', { scroll: false });
 });
+
+it('discards staged filters when dismissed rather than navigating', () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    const sheet = within(screen.getByRole('dialog'));
+    fireEvent.change(sheet.getByLabelText('City'), { target: { value: 'delhi' } });
+    fireEvent.click(sheet.getByRole('button', { name: 'Close filters' }));
+    expect(router.push).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('allows removing one draft selection before applying the remaining filters', () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }));
+    const sheet = within(screen.getByRole('dialog'));
+    fireEvent.change(sheet.getByLabelText('City'), { target: { value: 'delhi' } });
+    fireEvent.click(sheet.getByLabelText('Full time'));
+    fireEvent.click(sheet.getByRole('button', { name: 'Remove City: Delhi' }));
+    fireEvent.click(sheet.getByText('Show results'));
+    expect(router.push).toHaveBeenCalledExactlyOnceWith('/colleges?q=engineering&mode=full', { scroll: false });
+});

@@ -42,7 +42,7 @@ export default async function SearchPage({
     searchParams: Promise<{ q?: string }>;
 }) {
     const { q } = await searchParams;
-    const term = (q ?? '').trim();
+    const term = typeof q === 'string' ? q.trim().slice(0, 80) : '';
 
     const [result, trending] = await Promise.all([
         term.length >= 2 ? globalSearch(term, { limitPerGroup: 8 }) : Promise.resolve(null),
@@ -63,21 +63,34 @@ export default async function SearchPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Search"
                 title={term ? `Results for “${term}”` : 'Search Admission Sathi'}
                 description={
                     result
-                        ? `${result.total} matches across colleges, courses, exams, predictors, scholarships and articles.`
+                        ? `Showing ${result.total} suggested matches across the platform. Browse a directory to see more and filter by your needs.`
                         : 'Search across colleges, courses, exams, predictors, scholarships, articles, cities and states.'
                 }
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Search' }]}
             >
                 <div className="max-w-2xl">
-                    <SearchBox placeholder="Search anything — colleges, courses, exams…" size="lg" />
+                    <SearchBox key={term} initialQuery={term} searchPath="/search" directoryParams={{ q: term }} placeholder="Search anything — colleges, courses, exams…" size="lg" />
                 </div>
             </PageHeader>
 
-            <div className="shell space-y-4 py-6">
+            <div className="shell space-y-5 py-6">
+                <nav aria-label="Search directories" className="rounded-panel border border-line bg-white p-4 shadow-card">
+                    <p className="mb-3 text-sm font-bold text-navy-900">Browse a directory for more filters</p>
+                    <div className="flex flex-wrap gap-2">
+                        {[
+                            ['Colleges', '/colleges'], ['Courses', '/courses'], ['Exams', '/exams'],
+                            ['Scholarships', '/scholarships'], ['Articles', '/articles'],
+                        ].map(([label, href]) => (
+                            <Link key={href} href={term.length >= 2 ? `${href}?q=${encodeURIComponent(term)}` : href!} className="chip min-h-11 text-sm">{label}</Link>
+                        ))}
+                        <Link href="/predictors" className="chip min-h-11 text-sm">Predictors</Link>
+                    </div>
+                </nav>
                 {!term ? (
                     <SectionCard title="Trending searches" icon="Flame">
                         {trending.length === 0 ? (
@@ -92,11 +105,13 @@ export default async function SearchPage({
                             </div>
                         )}
                     </SectionCard>
+                ) : term.length < 2 ? (
+                    <EmptyState icon="Search" title="Enter at least two characters" description="Try the full name of a course, college or exam, or explore the directories above." />
                 ) : result && result.total === 0 ? (
                     <EmptyState
                         icon="Search"
                         title={`No matches for “${term}”`}
-                        description="Check the spelling, try a shorter keyword, or browse the modules directly."
+                        description="No published matches appeared. Try another spelling, a shorter keyword, or browse the directories directly."
                         action={
                             <div className="flex flex-wrap justify-center gap-2">
                                 <Link href="/colleges" className="chip">
@@ -112,10 +127,11 @@ export default async function SearchPage({
                         }
                     />
                 ) : (
-                    result?.groups.map((group) => (
+                    result?.groups.map((group, index) => (
                         <SectionCard
                             key={`${group.type}-${group.label}`}
                             title={group.label}
+                            id={`search-group-${index}`}
                             icon={TYPE_ICONS[group.type] ?? 'Search'}
                             description={`${group.hits.length} result${group.hits.length === 1 ? '' : 's'}`}
                         >
@@ -124,17 +140,17 @@ export default async function SearchPage({
                                     <li key={`${hit.type}-${hit.id}`}>
                                         <Link
                                             href={hit.url}
-                                            className="flex items-start gap-3 rounded-[10px] border border-line px-3 py-2.5 transition-colors hover:border-navy-200 hover:bg-muted/50"
+                                            className="flex min-h-16 items-start gap-3 rounded-xl border border-line px-3 py-3 transition-colors hover:border-navy-200 hover:bg-muted/50"
                                         >
                                             <IconTile icon={TYPE_ICONS[hit.type] ?? 'Search'} tone="navy" size="sm" />
-                                            <span className="min-w-0">
-                                                <span className="block truncate text-[12.5px] font-bold text-ink">{hit.label}</span>
+                                            <span className="min-w-0 flex-1">
+                                                <span className="block break-words text-sm font-bold text-ink">{hit.label}</span>
                                                 {hit.sublabel ? (
-                                                    <span className="block truncate text-[11px] text-ink-soft">{hit.sublabel}</span>
+                                                    <span className="block break-words text-xs text-ink-soft">{hit.sublabel}</span>
                                                 ) : null}
                                             </span>
                                             {hit.meta ? (
-                                                <span className="ml-auto shrink-0 text-[11px] font-semibold text-ink-soft">
+                                                <span className="ml-auto max-w-[30%] break-words text-right text-xs font-semibold text-ink-soft">
                                                     {hit.meta}
                                                 </span>
                                             ) : null}

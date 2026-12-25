@@ -59,13 +59,13 @@ export function Pagination({
         );
     }
 
-    const from = (page - 1) * pageSize + 1;
+    const from = Math.min(total, (page - 1) * pageSize + 1);
     const to = Math.min(total, page * pageSize);
 
     return (
         <nav
             aria-label="Pagination"
-            className={cn('flex flex-col items-center gap-3 sm:flex-row sm:justify-between', className)}
+            className={cn('flex min-w-0 flex-col items-center gap-3 rounded-panel border border-line bg-white p-3 sm:flex-row sm:flex-wrap sm:justify-between sm:p-4', className)}
         >
             {showTotal ? (
                 <p className="text-[12px] text-ink-soft">
@@ -75,19 +75,19 @@ export function Pagination({
                 </p>
             ) : null}
 
-            <ul className="flex items-center gap-1">
+            <ul className="flex min-w-0 flex-wrap items-center justify-center gap-1.5">
                 <li>
                     {page > 1 ? (
                         <Link
                             href={pageHref(basePath, params, page - 1)}
                             rel="prev"
                             aria-label="Previous page"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-line bg-white text-ink hover:border-navy-200"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-[9px] border border-line bg-white text-ink hover:border-navy-200"
                         >
                             <ChevronLeft className="h-4 w-4" aria-hidden />
                         </Link>
                     ) : (
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-line bg-muted text-ink-soft/50">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-[9px] border border-line bg-muted text-ink-soft/50">
                             <ChevronLeft className="h-4 w-4" aria-hidden />
                         </span>
                     )}
@@ -95,7 +95,7 @@ export function Pagination({
 
                 {pageWindow(page, totalPages).map((item, index) =>
                     item === 'gap' ? (
-                        <li key={`gap-${index}`} className="px-1 text-[12px] text-ink-soft">
+                        <li key={`gap-${index}`} className="px-1 text-sm text-ink-soft">
                             …
                         </li>
                     ) : (
@@ -103,8 +103,9 @@ export function Pagination({
                             <Link
                                 href={pageHref(basePath, params, item)}
                                 aria-current={item === page ? 'page' : undefined}
+                                aria-label={`Page ${item}`}
                                 className={cn(
-                                    'inline-flex h-9 min-w-9 items-center justify-center rounded-[9px] border px-2 text-[12.5px] font-semibold',
+                                    'inline-flex h-11 min-w-11 items-center justify-center rounded-[9px] border px-2 text-[12.5px] font-semibold',
                                     item === page
                                         ? 'border-navy bg-navy text-white'
                                         : 'border-line bg-white text-ink hover:border-navy-200',
@@ -122,12 +123,12 @@ export function Pagination({
                             href={pageHref(basePath, params, page + 1)}
                             rel="next"
                             aria-label="Next page"
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-line bg-white text-ink hover:border-navy-200"
+                            className="inline-flex h-11 w-11 items-center justify-center rounded-[9px] border border-line bg-white text-ink hover:border-navy-200"
                         >
                             <ChevronRight className="h-4 w-4" aria-hidden />
                         </Link>
                     ) : (
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-line bg-muted text-ink-soft/50">
+                        <span className="inline-flex h-11 w-11 items-center justify-center rounded-[9px] border border-line bg-muted text-ink-soft/50">
                             <ChevronRight className="h-4 w-4" aria-hidden />
                         </span>
                     )}

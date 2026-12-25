@@ -33,7 +33,7 @@ const FILTERS = [
     {
         key: 'provider',
         label: 'Provider type',
-        type: 'checkbox' as const,
+        type: 'radio' as const,
         options: ['Government', 'Private', 'Institute', 'NGO', 'International'].map((v) => ({
             label: v,
             value: v,
@@ -130,24 +130,25 @@ export default async function ScholarshipsPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Finance"
                 title="Scholarships"
-                description="Every scholarship listed with its eligibility, benefit and deadline — so you apply before the window closes, not after."
+                description="Explore published scholarships, eligibility, benefits and deadlines. Confirm application status and terms with the official provider."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Scholarships' }]}
             >
                 <div className="max-w-2xl">
-                    <SearchBox placeholder="Search scholarships by name or provider…" types={['scholarship']} size="md" />
+                    <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/scholarships" directoryParams={{ ...params }} ariaLabel="Search scholarships" placeholder="Search scholarships by name or provider…" types={['scholarship']} size="md" />
                 </div>
             </PageHeader>
 
             <div className="shell py-6">
                 <OfficialScholarshipOpportunities />
                 <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={FILTERS} basePath="/scholarships" className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={FILTERS} basePath="/scholarships" contextFilters={[{ key: 'course', label: 'Course' }]} className="sticky top-24 self-start" /></Suspense>
 
                     <div>
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-[13px] text-ink-soft">
+                        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
+                            <p className="text-sm text-ink-soft">
                                 <span className="font-bold text-ink">{result.total}</span> scholarships
                             </p>
                             <Suspense><SortSelect
@@ -162,7 +163,7 @@ export default async function ScholarshipsPage({
                         </div>
 
                         {result.items.length === 0 ? (
-                            <EmptyState icon="Award" title="No scholarships match these filters" />
+                            <EmptyState icon="Award" title="No scholarships match these filters" description="Try another provider or level, or broaden your keyword search. Check the official scholarship portals for current opportunities." action={<Link href="/scholarships" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Reset filters</Link>} />
                         ) : (
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {result.items.map((scholarship) => {

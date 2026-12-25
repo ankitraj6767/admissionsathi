@@ -22,15 +22,15 @@ const rowsSchema = z.object({
     website: url,
     ownership: z.enum(['Government','Private','Government-Aided','Deemed','Autonomous','Public-Private']),
     ownershipSource: url,
-    category: z.enum(['Engineering','Medical','Management','University']),
-    categorySlug: z.enum(['engineering','management','medical']).nullable(),
+    category: z.enum(['Engineering','Medical','Management','University','Law','Pharmacy','Dental','Architecture and Planning','Agriculture and Allied Sectors','College']),
+    categorySlug: z.enum(['engineering','management','medical','law','pharmacy','dental','architecture','agriculture']).nullable(),
     rankingYear: z.literal(2025),
     rankingSource: url,
   }).strict()).min(1).max(1000),
 }).strict().superRefine((data, ctx) => {
   const seen = new Set();
   for (const [i, row] of data.institutions.entries()) {
-    if (row.rankingSource !== 'https://www.nirfindia.org/Rankings/2025/' + row.category + 'Ranking.html')
+    if (row.rankingSource !== 'https://www.nirfindia.org/Rankings/2025/' + ({'Architecture and Planning':'Architecture','Agriculture and Allied Sectors':'Agriculture'}[row.category] ?? row.category) + 'Ranking.html')
       ctx.addIssue({ code:'custom', path:['institutions',i,'rankingSource'], message:'Ranking source must match official category and year.' });
     if (seen.has(row.sourceId)) ctx.addIssue({ code:'custom', path:['institutions',i,'sourceId'], message:'Duplicate NIRF ID.' });
     seen.add(row.sourceId);
@@ -41,8 +41,10 @@ const slugify = value => value.toLowerCase().normalize('NFKD').replace(/[\u0300-
 const stateMeta = {
   Chandigarh: { code:'CH', region:'North', isUnionTerritory:true },
   Puducherry:{ code:'PY', region:'South', isUnionTerritory:true },
+  'Jammu and Kashmir':{ code:'JK', region:'North', isUnionTerritory:true },
 };
-const affected = ['colleges','rankings','states','cities'];
+const affected = ['colleges','rankings','states','cities','coursecategories'];
+const categoryMeta={dental:'Dental',architecture:'Architecture and Planning',agriculture:'Agriculture and Allied Sectors'};
 const apply = process.argv.includes('--apply');
 const file = process.argv.find(arg=>arg.startsWith('--file='))?.slice(7) ?? 'data/verified/nirf-2025-cohort.json';
 const backupArg = process.argv.find(arg=>arg.startsWith('--backup-dir='))?.slice(13);
@@ -73,8 +75,8 @@ try {
   await client.connect();
   const db=client.db(dbName);
   const docs=Object.fromEntries(await Promise.all(affected.map(async name=>[name,await db.collection(name).find({}).toArray()])));
-  const categories=await db.collection('coursecategories').find({status:'active'}).toArray();
-  const planned={states:[],cities:[],colleges:[],rankings:[]};
+  const categories=docs.coursecategories.filter(row=>row.status==='active');
+  const planned={states:[],cities:[],coursecategories:[],colleges:[],rankings:[]};
   const skipped=[];
   const now=new Date();
   for(const row of data.institutions) {
@@ -96,8 +98,13 @@ try {
       city={_id:new ObjectId(),name:row.city,slug:citySlug,state:state._id,stateName:state.name,...(row.city==='Delhi'?{isMetro:true}:{}),collegeCount:0,isFeatured:false,displayOrder:0,status:'active',createdAt:now,updatedAt:now};
       planned.cities.push(city);
     }
-    const category=categories.find(c=>c.slug===row.categorySlug);
-    const sourceNote='Identity and website reviewed; NIRF '+row.rankingYear+' '+row.category+' rank #'+row.rank+' ('+row.sourceId+'), '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Fees, placements, courses and current admissions are not independently verified.';
+    let category=[...categories,...planned.coursecategories].find(c=>c.slug===row.categorySlug);
+    if(!category && row.categorySlug && categoryMeta[row.categorySlug]) {
+      if(docs.coursecategories.some(c=>c.slug===row.categorySlug || c.name===categoryMeta[row.categorySlug])) throw new Error('Category conflict: '+row.categorySlug);
+      category={_id:new ObjectId(),slug:row.categorySlug,name:categoryMeta[row.categorySlug],icon:'GraduationCap',themeColor:'navy',collegeCount:0,courseCount:0,isFeatured:true,displayOrder:0,status:'active',createdAt:now,updatedAt:now};
+      planned.coursecategories.push(category);
+    }
+    const sourceNote='Identity and ownership reviewed; NIRF '+row.rankingYear+' '+row.category+' #'+row.rank+' ('+row.sourceId+'): '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Other profile metrics not verified.';
     if(sourceNote.length>400) throw new Error('Source note too long for '+row.name);
     const college={_id:new ObjectId(),name:row.name,slug,aliases:[],slugHistory:[],description:'Source-linked institution profile. NIRF '+row.rankingYear+' '+row.category+' rank #'+row.rank+'. Visit the official website for current programme and admission details.',gallery:[],state:state._id,stateName:state.name,city:city._id,cityName:city.name,ownership:row.ownership,approvals:[],accreditation:[],categories:category?[category._id]:[],courses:[],examsAccepted:[],studyModes:[],feeRange:{currency:'INR'},ranking:{nirfCategory:row.rank,nirfCategoryName:row.category,year:row.rankingYear},rating:{overall:0,placement:0,faculty:0,infrastructure:0,campusLife:0,valueForMoney:0,count:0},placement:{topRecruiters:[]},facilities:[],contact:{website:row.website},faqs:[],highlights:[],isFeatured:row.rank<=3,isTrending:false,isVerified:false,isSponsored:false,displayOrder:row.rank,viewCount:0,compareCount:0,savedCount:0,leadCount:0,status:'published',publishedAt:now,isDeleted:false,dataSourceNote:sourceNote,createdAt:now,updatedAt:now};
     planned.colleges.push(college);

@@ -8,6 +8,7 @@ import { listFeaturedExams } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { RESOURCE_TYPES, type ResourceType } from '@/config/constants';
 import { formatDate } from '@/lib/utils';
+import { directoryHref } from '@/lib/directory-query';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 /**
@@ -108,16 +109,18 @@ export async function ResourceListing({
     eyebrow = 'Resources',
     searchParams,
 }: ResourceListingProps) {
-    const activeType = type ?? (searchParams.type as ResourceType | undefined);
+    const requestedType = searchParams.type as ResourceType | undefined;
+    const activeType = type ?? (requestedType && RESOURCE_TYPES.includes(requestedType) ? requestedType : undefined);
+    const keyword = typeof searchParams.q === 'string' ? searchParams.q.trim().slice(0, 80) : '';
 
     const page = Number(searchParams.page) || 1;
     const year = Number(searchParams.year) || undefined;
-    const useFirstPage = page === 1 && !searchParams.q && !year && (!activeType || RESOURCE_TYPES.includes(activeType));
+    const useFirstPage = page === 1 && !keyword && !year && (!activeType || RESOURCE_TYPES.includes(activeType));
 
     const [result, exams] = await Promise.all([
         useFirstPage
             ? getFirstPage(activeType || null)
-            : listResources({ q: searchParams.q, type: activeType, year, page, pageSize: 15 }),
+            : listResources({ q: keyword || undefined, type: activeType, year, page, pageSize: 15 }),
         type ? getExamChips() : [],
     ]);
 
@@ -130,38 +133,49 @@ export async function ResourceListing({
                         { label: title, href: basePath },
                     ]),
                     buildItemListJsonLd(
-                        result.items.map((r) => ({ name: r.title, url: `${basePath}/${r.slug}` })),
+                        result.items.map((r) => ({ name: r.title, url: `${RESOURCE_TYPE_META[r.type as ResourceType]?.path ?? '/resources'}/${r.slug}` })),
                         title,
                     ),
                 ]}
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow={eyebrow}
                 title={title}
                 description={description}
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: title }]}
-            />
+            >
+                <form action={basePath} method="get" className="flex max-w-2xl flex-wrap items-center gap-2 rounded-xl border border-line bg-white p-2 shadow-card">
+                    {!type && activeType ? <input type="hidden" name="type" value={activeType} /> : null}
+                    {year ? <input type="hidden" name="year" value={year} /> : null}
+                    <label htmlFor="resource-query" className="sr-only">Search resources</label>
+                    <input id="resource-query" name="q" type="search" defaultValue={keyword} maxLength={80} placeholder="Search by topic or exam" className="min-h-11 min-w-[150px] flex-1 rounded-lg border border-line px-3 text-sm text-ink" />
+                    <button type="submit" className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Search</button>
+                    {keyword ? <Link href={directoryHref(basePath, { ...searchParams }, { q: undefined })} className="inline-flex min-h-11 items-center px-3 text-sm font-bold text-navy-700 underline">Clear search</Link> : null}
+                </form>
+            </PageHeader>
 
             <div className="shell py-6">
+                <p className="mb-4 text-sm text-ink-soft"><span className="font-semibold text-ink">{result.total}</span> published resources{keyword ? ` for “${keyword}”` : ""}</p>
                 {!type ? (
                     <div className="mb-5 flex flex-wrap gap-1.5">
-                        <Chip href="/resources" active={!activeType}>
+                        <Chip href={directoryHref("/resources", { ...searchParams }, { type: undefined })} active={!activeType}>
                             All resources
                         </Chip>
                         {RESOURCE_TYPES.filter((t) => t !== 'article' && t !== 'news').map((t) => (
-                            <Chip key={t} href={`/resources?type=${t}`} active={activeType === t}>
+                            <Chip key={t} href={directoryHref("/resources", { ...searchParams }, { type: t })} active={activeType === t}>
                                 {RESOURCE_TYPE_META[t].plural}
                             </Chip>
                         ))}
                     </div>
                 ) : (
                     <div className="mb-5 flex flex-wrap gap-1.5">
-                        <Chip href={basePath} active={!searchParams.exam}>
+                        <Chip href={directoryHref(basePath, { ...searchParams }, { q: undefined })} active={!keyword}>
                             All exams
                         </Chip>
                         {exams.map((exam) => (
-                            <Chip key={exam.id} href={`${basePath}?q=${encodeURIComponent(exam.shortName)}`}>
+                            <Chip key={exam.id} href={directoryHref(basePath, { ...searchParams }, { q: exam.shortName })} active={keyword.toLowerCase() === exam.shortName.toLowerCase()}>
                                 {exam.shortName}
                             </Chip>
                         ))}
@@ -171,8 +185,9 @@ export async function ResourceListing({
                 {result.items.length === 0 ? (
                     <EmptyState
                         icon={type ? RESOURCE_TYPE_META[type].icon : 'FileStack'}
-                        title="Nothing published here yet"
-                        description="Our content team adds resources through the admin dashboard as each exam cycle progresses."
+                        title={keyword ? "No resources match your search" : "No resources published here yet"}
+                        description="Try a shorter keyword, browse another resource type, or check again when the source publishes new material."
+                        action={<Link href={type ? basePath : "/resources"} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Browse resources</Link>}
                     />
                 ) : (
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -184,12 +199,12 @@ export async function ResourceListing({
                                         <div className="flex items-start gap-3">
                                             <IconTile icon={meta?.icon ?? 'FileText'} tone="navy" />
                                             <div className="min-w-0">
-                                                <h2 className="text-[13.5px] font-extrabold leading-snug text-ink">
+                                                <h2 className="text-base font-extrabold leading-snug text-ink">
                                                     <Link href={`${meta?.path ?? '/resources'}/${resource.slug}`} className="hover:text-navy-700">
                                                         {resource.title}
                                                     </Link>
                                                 </h2>
-                                                <p className="mt-0.5 text-[11px] text-ink-soft">
+                                                <p className="mt-1 text-xs text-ink-soft">
                                                     {meta?.label}
                                                     {resource.relatedExamName ? ` • ${resource.relatedExamName}` : ''}
                                                     {resource.year ? ` • ${resource.year}` : ''}
@@ -198,7 +213,7 @@ export async function ResourceListing({
                                         </div>
 
                                         {resource.description ? (
-                                            <p className="mt-2 line-clamp-2 text-[12px] text-ink-soft">{resource.description}</p>
+                                            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-soft">{resource.description}</p>
                                         ) : null}
 
                                         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -216,7 +231,7 @@ export async function ResourceListing({
                                             <span>{formatDate(resource.publishedAt)}</span>
                                             <Link
                                                 href={`${meta?.path ?? '/resources'}/${resource.slug}`}
-                                                className="font-bold text-navy-600 hover:text-orange"
+                                                className="inline-flex min-h-11 items-center font-bold text-navy-700 hover:underline"
                                             >
                                                 Open →
                                             </Link>

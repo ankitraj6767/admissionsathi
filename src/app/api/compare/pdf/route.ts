@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { siteConfig } from '@/config/site';
+import { normalizeComparisonSlugs } from '@/lib/college-comparison';
 import { renderTablePdf, type PdfTableSection } from '@/lib/pdf/table-pdf';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
@@ -22,17 +22,6 @@ import {
  * inject fabricated fees or rankings into a document that carries our branding.
  */
 export const dynamic = 'force-dynamic';
-
-const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]{0,139}$/;
-
-function parseSlugs(raw: string | null): string[] {
-    if (!raw) return [];
-    return raw
-        .split(',')
-        .map((slug) => slug.trim().toLowerCase())
-        .filter((slug) => SLUG_PATTERN.test(slug))
-        .slice(0, siteConfig.compare.maxColleges);
-}
 
 /** Turns the flat comparison matrix into one PDF section per attribute group. */
 function toSections(rows: Awaited<ReturnType<typeof buildComparison>>['rows']): PdfTableSection[] {
@@ -61,12 +50,12 @@ export async function GET(request: NextRequest) {
     }
 
     try {
-        let slugs = parseSlugs(url.searchParams.get('slugs'));
+        let slugs = normalizeComparisonSlugs(url.searchParams.getAll('slugs'), siteConfig.compare.maxColleges);
 
         const shareId = url.searchParams.get('share');
         if (slugs.length === 0 && shareId) {
-            const saved = await getComparisonByShareId(shareId.slice(0, 32));
-            slugs = parseSlugs((saved?.collegeSlugs ?? []).join(','));
+            const saved = await getComparisonByShareId(shareId);
+            slugs = normalizeComparisonSlugs(saved?.collegeSlugs, siteConfig.compare.maxColleges);
         }
 
         if (slugs.length === 0) {
@@ -89,8 +78,7 @@ export async function GET(request: NextRequest) {
             sections: toSections(comparison.rows),
             footerNote: `${siteConfig.name} — ${siteConfig.tagline} · ${siteConfig.url}`,
             disclaimer:
-                'Figures are compiled from public sources and change every admission season. Verify fees, seats, cut-offs and placement data with the institute or the official counselling authority before acting on this comparison. ' +
-                DEMO_DATA_NOTICE,
+                'Not reported means no suitable recorded value, not zero. Source notes and reporting years are shown as recorded, not independent verification. Demonstration figures are hidden. Verify fees, dates and placements with the institute or official authority.',
         });
 
         const fileName = `admission-sathi-comparison-${comparison.colleges

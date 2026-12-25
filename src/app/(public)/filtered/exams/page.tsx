@@ -67,30 +67,31 @@ export default async function ExamsPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Exam tracker"
                 title="Entrance exams"
-                description="Registration windows, exam dates, eligibility, pattern, syllabus, cut-off trends and counselling — for every major entrance exam."
+                description="Registration windows, exam dates, eligibility, pattern, syllabus, cut-off trends and counselling — for published exams. Always confirm dates on the exam authority’s website."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Exams' }]}
             >
                 <div className="max-w-2xl">
-                    <SearchBox placeholder="Search exams, e.g. JEE Main, NEET, CAT…" types={['exam']} size="md" />
+                    <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/exams" directoryParams={{ ...params }} ariaLabel="Search exams" placeholder="Search exams, e.g. JEE Main, NEET, CAT…" types={['exam']} size="md" />
                 </div>
             </PageHeader>
 
             <div className="shell py-6">
                 <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={filterGroups} basePath="/exams" className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={filterGroups.map((group) => ({ ...group, type: group.key === 'level' ? 'radio' : group.type }))} basePath="/exams" contextFilters={[{ key: 'year', label: 'Exam year' }]} className="sticky top-24 self-start" /></Suspense>
 
                     <div>
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-[13px] text-ink-soft">
+                        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
+                            <p className="text-sm text-ink-soft">
                                 <span className="font-bold text-ink">{result.total}</span> exams tracked
                             </p>
                             <Suspense><SortSelect options={EXAM_SORTS} basePath="/exams" defaultValue="default" /></Suspense>
                         </div>
 
                         {result.items.length === 0 ? (
-                            <EmptyState icon="FileText" title="No exams match these filters" />
+                            <EmptyState icon="FileText" title="No exams match these filters" description="Try a different keyword or remove a filter. An empty result does not mean that an exam is unavailable." action={<Link href="/exams" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Reset filters</Link>} />
                         ) : (
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {result.items.map((exam) => {

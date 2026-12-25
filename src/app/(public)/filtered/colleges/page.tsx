@@ -38,7 +38,7 @@ export async function generateMetadata({
                 ? `Colleges in India — Page ${page}`
                 : 'Colleges in India — Fees, Ranking, Placements & Admission',
         description:
-            'Browse verified college listings across India. Filter by course, state, city, ownership, fees, accreditation, ranking and placement record, then compare shortlists side by side.',
+            'Browse published college listings across India. Filter by course, state, city, ownership, fees, accreditation, ranking and placement record, then compare shortlists side by side.',
         path: '/colleges',
         noIndex: Boolean(params.q),
     });
@@ -67,9 +67,12 @@ export default async function CollegesPage({
         facetsPromise,
     ]);
     const directoryOnly = Boolean(lawColleges || managementExam);
-    const shownFilterGroups = directoryOnly ? filterGroups.map((group) => ({
-        ...group, options: group.options?.map((option) => ({ ...option, count: undefined })),
-    })) : filterGroups;
+    // Category is one slug in resolveCollegeFilters; a comma-separated selection never matches.
+    const shownFilterGroups = filterGroups.map((group) => ({
+        ...group,
+        type: group.key === 'category' ? 'radio' as const : group.type,
+        options: directoryOnly ? group.options?.map((option) => ({ ...option, count: undefined })) : group.options,
+    }));
     const cards = result.items.map(toCollegeCard);
 
     return (
@@ -88,9 +91,10 @@ export default async function CollegesPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="College discovery"
                 title="Find the right college"
-                description="Compare colleges across India on fees, ranking, accreditation, placements and student reviews. Every listing links to detailed courses, cut-offs and admission information."
+                description="Compare colleges across India on fees, ranking, accreditation, placements and student reviews. Explore the available course, cutoff and admission information for each published listing."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Colleges' },
@@ -98,6 +102,11 @@ export default async function CollegesPage({
             >
                 <div className="max-w-2xl">
                     <SearchBox
+                        key={params.q ?? ''}
+                        initialQuery={params.q ?? ''}
+                        searchPath="/colleges"
+                        directoryParams={{ ...params }}
+                        ariaLabel="Search colleges"
                         placeholder="Search colleges by name, city or state…"
                         types={['college', 'city', 'state']}
                         size="md"
@@ -106,11 +115,12 @@ export default async function CollegesPage({
             </PageHeader>
 
             <div className="shell py-6">
+                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3 text-sm leading-relaxed text-navy-800">Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college.</p>
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}
                 <div className="mb-4 flex flex-wrap gap-1.5">
                     {facets.categories.slice(0, 8).map((category) => (
-                        <Chip key={category.value} href={`/colleges?category=${category.value}`}>
+                        <Chip key={category.value} href={`/colleges?category=${encodeURIComponent(category.value)}`}>
                             {category.label}
                             {!directoryOnly ? <span className="text-ink-soft">{category.count}</span> : null}
                         </Chip>
@@ -118,11 +128,11 @@ export default async function CollegesPage({
                 </div>
 
                 <div className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
-                    <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" className="sticky top-24 self-start" /></Suspense>
+                    <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }]} className="sticky top-24 self-start" /></Suspense>
 
                     <div>
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                            {directoryOnly ? <p className="text-[13px] text-ink-soft">Directory links</p> : (
+                        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
+                            {directoryOnly ? <p className="text-sm text-ink-soft">Directory links</p> : (
                                 <p className="text-[13px] text-ink-soft">
                                     <span className="font-bold text-ink">{result.total}</span> colleges found
                                 </p>
@@ -139,7 +149,7 @@ export default async function CollegesPage({
                                     action={
                                         <Link
                                             href="/colleges"
-                                            className="inline-flex h-10 items-center rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white"
+                                            className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white"
                                         >
                                             Reset filters
                                         </Link>

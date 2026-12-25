@@ -3,6 +3,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
 import { SearchBox } from '@/components/search/search-box';
+import { directoryHref } from '@/lib/directory-query';
 import { Badge, Chip, EmptyState } from '@/components/ui/primitives';
 import { searchArticles } from '@/services/editorial.service';
 import { formatDate } from '@/lib/utils';
@@ -71,25 +72,26 @@ export default async function ArticlesPage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Resources"
                 title="Articles & guides"
-                description="Practical, jargon-free guidance written by counsellors who work on admissions every season."
+                description="Explore practical guidance on courses, exams, college decisions and admissions."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Articles' }]}
             >
                 <div className="max-w-2xl">
-                    <SearchBox placeholder="Search articles…" types={['article']} size="md" />
+                    <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/articles" directoryParams={{ ...params }} ariaLabel="Search articles" placeholder="Search articles…" types={['article']} size="md" />
                 </div>
             </PageHeader>
 
             <div className="shell py-6">
                 <div className="mb-5 flex flex-wrap gap-1.5">
-                    <Chip href="/articles" active={!params.category}>
+                    <Chip href={directoryHref('/articles', { ...params }, { category: undefined })} active={!params.category}>
                         All
                     </Chip>
                     {CATEGORIES.map((category) => (
                         <Chip
                             key={category}
-                            href={`/articles?category=${encodeURIComponent(category)}`}
+                            href={directoryHref('/articles', { ...params }, { category })}
                             active={params.category === category}
                         >
                             {category}
@@ -98,7 +100,7 @@ export default async function ArticlesPage({
                 </div>
 
                 {result.items.length === 0 ? (
-                    <EmptyState icon="Newspaper" title="No articles found" description="Try another category or keyword." />
+                    <EmptyState icon="Newspaper" title="No articles found" description="Try another category or keyword." action={<Link href="/articles" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Browse all articles</Link>} />
                 ) : (
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {result.items.map((article) => (

@@ -1,9 +1,11 @@
 'use client';
 
-import { useCallback, useState, useTransition } from 'react';
+import { useId, useOptimistic, useState, useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Filter, Loader2, X } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { ChevronDown, Filter, Loader2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { directoryHref } from '@/lib/directory-query';
 import { cn } from '@/lib/utils';
 
 export interface FilterOption {
@@ -24,240 +26,288 @@ export interface FilterGroup {
     collapsed?: boolean;
 }
 
+interface ContextFilter { key: string; label: string }
+
+function selections(params: URLSearchParams, key: string): string[] {
+    return (params.get(key) ?? '').split(',').filter(Boolean);
+}
+
 /**
- * URL-driven filter panel.
- * Desktop applies immediately. Mobile commits all edits in one navigation
- * when the sheet closes, keeping the result URL shareable.
+ * Shareable URL-driven filters. Desktop selections apply directly; the
+ * accessible mobile dialog stages edits until Show results is pressed.
  */
 export function FilterPanel({
     groups,
     basePath,
     className,
     title = 'Filters',
+    contextFilters = [],
 }: {
     groups: FilterGroup[];
     basePath: string;
     className?: string;
     title?: string;
+    /** URL filters that may be set by a contextual landing page, e.g. course. */
+    contextFilters?: ContextFilter[];
 }) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [pending, startTransition] = useTransition();
     const query = searchParams?.toString() ?? '';
-    // Keep edits local while the sheet covers the results. An external URL
-    // change (including Back) invalidates a draft from the previous page.
+    const [optimisticQuery, setOptimisticQuery] = useOptimistic(query);
+    const committed = new URLSearchParams(optimisticQuery);
+    const controlId = useId();
     const [sheet, setSheet] = useState<{ source: string; params: URLSearchParams } | null>(null);
+    // A Back/Forward or outside navigation invalidates any draft permanently.
+    if (sheet && sheet.source !== query) setSheet(null);
     const draft = sheet?.source === query ? sheet.params : null;
     const mobileOpen = draft !== null;
+    const currentParams = draft ?? committed;
+    const definitions: (FilterGroup | ContextFilter)[] = [...groups, ...contextFilters];
+    const hasCounts = groups.some((group) => group.options?.some((option) => option.count !== undefined));
+    const chips = definitions.flatMap((group) => selections(currentParams, group.key).map((value) => {
+        const optionLabel = 'options' in group
+            ? group.options?.find((option) => option.value === value)?.label
+            : undefined;
+        const display = optionLabel ?? (('unit' in group && group.unit) ? value + group.unit : value.replace(/-/g, ' '));
+        return { key: group.key, value, label: group.label + ': ' + display };
+    }));
+    const activeCount = chips.length;
 
-    const current = useCallback(
-        (key: string): string[] => {
-            const value = (draft ?? searchParams)?.get(key);
-            return value ? value.split(',').filter(Boolean) : [];
-        },
-        [draft, searchParams],
-    );
-
-    const apply = (params: URLSearchParams) => {
-        if (params.toString() === query) return;
+    function apply(params: URLSearchParams) {
+        if (params.toString() === optimisticQuery) return;
         params.delete('page');
-        const qs = params.toString();
-        startTransition(() => router.push(qs ? `${basePath}?${qs}` : basePath, { scroll: false }));
+        startTransition(() => {
+            setOptimisticQuery(params.toString());
+            router.push(directoryHref(basePath, params), { scroll: false });
+        });
+    }
+
+    const closeSheet = () => setSheet(null);
+    const showResults = () => {
+        if (draft) apply(new URLSearchParams(draft));
+        closeSheet();
     };
 
-    const closeSheet = () => {
-        setSheet(null);
-        if (draft) apply(draft);
-    };
-
-    const pushParams = (mutate: (params: URLSearchParams) => void) => {
-        const params = new URLSearchParams(draft ?? query);
+    function pushParams(mutate: (params: URLSearchParams) => void) {
+        const params = new URLSearchParams(currentParams);
         mutate(params);
         if (draft) setSheet({ source: query, params });
         else apply(params);
-    };
+    }
 
-    const toggleValue = (key: string, value: string, multiple: boolean) => {
-        pushParams((params) => {
-            if (!multiple) {
-                if (params.get(key) === value) params.delete(key);
-                else params.set(key, value);
-                return;
-            }
-            const values = new Set(current(key));
-            if (values.has(value)) values.delete(value);
-            else values.add(value);
-            if (values.size === 0) params.delete(key);
-            else params.set(key, Array.from(values).join(','));
-        });
-    };
+    const setSingle = (key: string, value: string) => pushParams((params) => {
+        if (!value) params.delete(key);
+        else params.set(key, value);
+    });
+    const toggleValue = (key: string, value: string, multiple: boolean) => pushParams((params) => {
+        if (!multiple) {
+            params.set(key, value);
+            return;
+        }
+        const values = new Set(selections(params, key));
+        if (values.has(value)) values.delete(value);
+        else values.add(value);
+        if (values.size) params.set(key, Array.from(values).join(','));
+        else params.delete(key);
+    });
+    const removeChip = (key: string, value: string) => pushParams((params) => {
+        const remaining = selections(params, key).filter((item) => item !== value);
+        if (remaining.length) params.set(key, remaining.join(','));
+        else params.delete(key);
+    });
+    const clearAll = () => pushParams((params) => definitions.forEach((group) => params.delete(group.key)));
 
-    const setSingle = (key: string, value: string) => {
-        pushParams((params) => {
-            if (!value) params.delete(key);
-            else params.set(key, value);
-        });
-    };
-
-    const activeCount = groups.reduce((sum, group) => sum + current(group.key).length, 0);
-
-    const clearAll = () => {
-        pushParams((params) => {
-            groups.forEach((group) => params.delete(group.key));
-        });
-    };
-
-    const body = (
-        <div className="space-y-4">
-            {groups.map((group) => {
-                const selected = current(group.key);
-                return (
-                    <fieldset key={group.key} className="border-t border-line pt-3 first:border-t-0 first:pt-0">
-                        <legend className="mb-2 text-[11.5px] font-bold uppercase tracking-wide text-ink-soft">
-                            {group.label}
-                        </legend>
-
-                        {group.type === 'range' ? (
-                            <div className="space-y-2">
-                                <input
-                                    type="range"
-                                    min={group.min ?? 0}
-                                    max={group.max ?? 100}
-                                    step={group.step ?? 1}
-                                    defaultValue={selected[0] ?? group.max ?? 100}
-                                    aria-label={group.label}
-                                    onChange={(e) => setSingle(group.key, e.target.value)}
-                                    className="w-full accent-orange"
-                                />
-                                <p className="text-[11.5px] text-ink-soft">
-                                    Up to{' '}
-                                    <span className="font-semibold text-ink">
-                                        {selected[0] ?? group.max}
-                                        {group.unit ?? ''}
-                                    </span>
-                                </p>
-                            </div>
-                        ) : group.type === 'select' ? (
-                            <select
-                                value={selected[0] ?? ''}
-                                onChange={(e) => setSingle(group.key, e.target.value)}
-                                aria-label={group.label}
-                                className="h-10 w-full rounded-[9px] border border-line bg-white px-2.5 text-[12.5px] outline-none focus:border-navy-300"
+    function activeChips() {
+        if (chips.length === 0) return null;
+        return (
+            <div className="mb-4 rounded-xl bg-navy-50/60 p-3">
+                <p className="mb-2 text-xs font-bold text-navy-800">Applied filters</p>
+                <ul className="flex flex-wrap gap-1.5" aria-label="Applied filters">
+                    {chips.map((chip) => (
+                        <li key={chip.key + ':' + chip.value} className="max-w-full min-w-0">
+                            <button
+                                type="button"
+                                onClick={() => removeChip(chip.key, chip.value)}
+                                aria-label={'Remove ' + chip.label}
+                                className="flex min-h-9 max-w-full items-center gap-1.5 rounded-xl border border-navy-200 bg-white px-2.5 text-left text-xs font-semibold text-navy-800 transition-colors hover:bg-navy-100"
                             >
-                                <option value="">Any</option>
-                                {group.options?.map((option) => (
-                                    <option key={option.value} value={option.value}>
-                                        {option.label}
-                                        {option.count !== undefined ? ` (${option.count})` : ''}
-                                    </option>
-                                ))}
-                            </select>
-                        ) : (
-                            <ul className="max-h-56 space-y-1 overflow-y-auto pr-1">
-                                {group.options?.map((option) => {
-                                    const checked = selected.includes(option.value);
-                                    return (
-                                        <li key={option.value}>
-                                            <label className="flex min-h-[32px] cursor-pointer items-center gap-2 text-[12.5px] text-ink">
-                                                <input
-                                                    type={group.type === 'radio' ? 'radio' : 'checkbox'}
-                                                    name={group.key}
-                                                    checked={checked}
-                                                    onChange={() => toggleValue(group.key, option.value, group.type === 'checkbox')}
-                                                    className="h-3.5 w-3.5 accent-orange"
-                                                />
-                                                <span className="flex-1 truncate">{option.label}</span>
-                                                {option.count !== undefined ? (
-                                                    <span className="text-[11px] text-ink-soft">{option.count}</span>
-                                                ) : null}
-                                            </label>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        )}
-                    </fieldset>
-                );
-            })}
-        </div>
-    );
+                                <span className="min-w-0 break-words">{chip.label}</span>
+                                <X className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        );
+    }
+
+    function body(scope: 'desktop' | 'mobile') {
+        return (
+            <div className="space-y-1">
+                {groups.map((group) => {
+                    const selected = selections(currentParams, group.key);
+                    const optionValues = new Set(group.options?.map((option) => option.value));
+                    // Deep-linked facet values may be outside the capped display list.
+                    const options = [
+                        ...selected.filter((value) => !optionValues.has(value)).map((value) => ({ label: value.replace(/-/g, ' '), value, count: undefined })),
+                        ...(group.options ?? []),
+                    ];
+                    return (
+                        <details
+                            key={group.key}
+                            open={!group.collapsed || selected.length > 0}
+                            className="group border-t border-line py-2 first:border-t-0 first:pt-0"
+                        >
+                            <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-navy-900 marker:hidden">
+                                <span>{group.label}</span>
+                                <span className="flex shrink-0 items-center gap-2">
+                                    {selected.length ? <span className="rounded-full bg-navy-50 px-2 py-0.5 text-xs text-navy-700">{selected.length}</span> : null}
+                                    <ChevronDown className="h-4 w-4 text-ink-soft transition-transform group-open:rotate-180" aria-hidden />
+                                </span>
+                            </summary>
+
+                            <fieldset className="min-w-0 pt-1">
+                                <legend className="sr-only">{group.label}</legend>
+                                {group.type === 'range' ? (
+                                    <div className="space-y-2 pb-2">
+                                        <input
+                                            type="range"
+                                            min={group.min ?? 0}
+                                            max={group.max ?? 100}
+                                            step={group.step ?? 1}
+                                            value={selected[0] ?? group.max ?? 100}
+                                            aria-label={group.label}
+                                            onChange={(e) => setSingle(group.key, e.target.value)}
+                                            className="min-h-11 w-full accent-navy"
+                                        />
+                                        <p className="text-xs text-ink-soft">
+                                            Up to <span className="font-semibold text-ink">{selected[0] ?? group.max}{group.unit ?? ''}</span>
+                                        </p>
+                                    </div>
+                                ) : group.type === 'select' ? (
+                                    <select
+                                        value={selected[0] ?? ''}
+                                        onChange={(e) => setSingle(group.key, e.target.value)}
+                                        aria-label={group.label}
+                                        className="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm text-ink focus:border-navy-300"
+                                    >
+                                        <option value="">Any</option>
+                                        {options.map((option) => (
+                                            <option key={option.value} value={option.value}>
+                                                {option.label}
+                                                {option.count !== undefined ? ` (${option.count})` : ''}
+                                            </option>
+                                        ))}
+                                    </select>
+                                ) : (
+                                    <ul className="max-h-64 space-y-1 overflow-y-auto pr-1">
+                                        {group.type === 'radio' ? (
+                                            <li>
+                                                <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 text-sm text-ink hover:bg-muted">
+                                                    <input type="radio" name={controlId + scope + group.key} checked={selected.length === 0} onChange={() => setSingle(group.key, '')} className="h-4 w-4 shrink-0 accent-navy" />
+                                                    <span>Any</span>
+                                                </label>
+                                            </li>
+                                        ) : null}
+                                        {options.map((option) => {
+                                            const checked = selected.includes(option.value);
+                                            return (
+                                                <li key={option.value}>
+                                                    <label className={cn('flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-sm text-ink hover:bg-muted', checked && 'bg-navy-50/70 font-semibold text-navy-900')}>
+                                                        <input
+                                                            type={group.type === 'radio' ? 'radio' : 'checkbox'}
+                                                            name={controlId + scope + group.key}
+                                                            checked={checked}
+                                                            onChange={() => toggleValue(group.key, option.value, group.type === 'checkbox')}
+                                                            className="h-4 w-4 shrink-0 accent-navy"
+                                                        />
+                                                        <span className="min-w-0 flex-1 break-words leading-snug">{option.label}</span>
+                                                        {option.count !== undefined ? (
+                                                            <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-ink-soft">{option.count}</span>
+                                                        ) : null}
+                                                    </label>
+                                                </li>
+                                            );
+                                        })}
+                                        {options.length === 0 && <li className="px-2 py-2 text-xs text-ink-soft">No options available</li>}
+                                    </ul>
+                                )}
+                            </fieldset>
+                        </details>
+                    );
+                })}
+            </div>
+        );
+    }
 
     return (
         <>
-            {/* Mobile trigger */}
-            <div className="mb-3 flex items-center justify-between lg:hidden">
-                <Button variant="outline" size="sm" onClick={() => setSheet({ source: query, params: new URLSearchParams(query) })}>
-                    <Filter className="h-4 w-4" aria-hidden />
-                    {title}
-                    {activeCount > 0 ? (
-                        <span className="ml-1 rounded-pill bg-orange px-1.5 text-[10px] font-bold text-white">
-                            {activeCount}
-                        </span>
-                    ) : null}
-                </Button>
-                {activeCount > 0 ? (
-                    <button type="button" onClick={clearAll} className="text-[12px] font-semibold text-orange">
-                        Clear all
-                    </button>
-                ) : null}
-            </div>
-
-            {/* Desktop panel */}
-            <aside
-                className={cn(
-                    'hidden rounded-panel border border-line bg-white p-4 shadow-card lg:block',
-                    className,
-                )}
-                aria-label={title}
+            <Dialog.Root
+                open={mobileOpen}
+                onOpenChange={(open) => open ? setSheet({ source: query, params: new URLSearchParams(committed) }) : closeSheet()}
             >
-                <div className="mb-3 flex items-center justify-between">
-                    <h2 className="flex items-center gap-1.5 text-[13.5px] font-extrabold text-navy-800">
-                        <Filter className="h-4 w-4 text-navy-600" aria-hidden />
-                        {title}
-                        {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin text-ink-soft" aria-hidden /> : null}
+                <div className="min-w-0 lg:hidden">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                        <Dialog.Trigger asChild>
+                            <Button type="button" variant="outlineNavy" size="md">
+                                <Filter className="h-4 w-4" aria-hidden />{title}
+                                {activeCount > 0 ? <span className="rounded-full bg-navy px-2 py-0.5 text-xs font-bold text-white">{activeCount}</span> : null}
+                            </Button>
+                        </Dialog.Trigger>
+                        {activeCount > 0 ? (
+                            <button type="button" onClick={clearAll} className="min-h-11 px-2 text-sm font-bold text-navy-700 hover:underline">Clear all</button>
+                        ) : null}
+                    </div>
+                    {!mobileOpen && activeChips()}
+                </div>
+
+                <Dialog.Portal>
+                    <Dialog.Overlay className="fixed inset-0 z-[100] bg-navy-900/60 backdrop-blur-sm" />
+                    <Dialog.Content className="fixed inset-x-0 bottom-0 z-[101] flex max-h-[90dvh] min-w-0 flex-col rounded-t-[24px] bg-white shadow-raised outline-none lg:inset-x-auto lg:left-1/2 lg:w-[min(480px,95vw)] lg:-translate-x-1/2">
+                        <header className="flex items-center justify-between gap-3 border-b border-line p-4">
+                            <div className="min-w-0">
+                                <Dialog.Title className="text-lg font-extrabold text-navy-900">{title}</Dialog.Title>
+                                <Dialog.Description className="text-xs text-ink-soft">Choose options, then show results. Closing discards changes.</Dialog.Description>
+                            </div>
+                            <Dialog.Close asChild>
+                                <button type="button" aria-label="Close filters" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line hover:bg-muted">
+                                    <X className="h-5 w-5" aria-hidden />
+                                </button>
+                            </Dialog.Close>
+                        </header>
+
+                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
+                            {hasCounts && <p className="mb-3 text-xs text-ink-soft">Option counts refer to the published directory.</p>}
+                            {activeChips()}
+                            {body('mobile')}
+                        </div>
+                        <div className="grid grid-cols-2 gap-2 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                            <Button type="button" variant="outline" full onClick={clearAll}>Clear all</Button>
+                            <Button type="button" variant="navy" full onClick={showResults}>Show results</Button>
+                        </div>
+                    </Dialog.Content>
+                </Dialog.Portal>
+            </Dialog.Root>
+
+            <aside
+                className={cn('hidden min-w-0 rounded-panel border border-line bg-white p-4 shadow-card lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:overscroll-contain', className)}
+                aria-label={title}
+                aria-busy={pending || undefined}
+            >
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
+                    <h2 className="flex items-center gap-2 text-base font-extrabold text-navy-900">
+                        <Filter className="h-4 w-4 text-navy-600" aria-hidden />{title}
+                        {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-hidden /> : null}
                     </h2>
                     {activeCount > 0 ? (
-                        <button type="button" onClick={clearAll} className="text-[11.5px] font-semibold text-orange">
-                            Clear ({activeCount})
-                        </button>
+                        <button type="button" onClick={clearAll} className="min-h-9 text-xs font-bold text-navy-700 hover:underline">Clear ({activeCount})</button>
                     ) : null}
+                    <p className="w-full text-xs text-ink-soft">Narrow your results with the options below.{hasCounts ? ' Counts refer to the published directory.' : ''}</p>
                 </div>
-                {body}
+                {!mobileOpen && activeChips()}
+                {body('desktop')}
             </aside>
-
-            {/* Mobile sheet */}
-            {mobileOpen ? (
-                <div className="fixed inset-0 z-[75] lg:hidden" role="dialog" aria-modal="true" aria-label={title}>
-                    <button
-                        type="button"
-                        aria-label="Close filters"
-                        onClick={closeSheet}
-                        className="absolute inset-0 bg-navy-900/45"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-[slideUp_.22s_var(--ease-premium)] overflow-y-auto rounded-t-panel bg-white p-4">
-                        <div className="mb-3 flex items-center justify-between">
-                            <h2 className="text-[15px] font-extrabold text-navy-800">{title}</h2>
-                            <button
-                                type="button"
-                                onClick={closeSheet}
-                                aria-label="Close filters"
-                                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line"
-                            >
-                                <X className="h-4 w-4" aria-hidden />
-                            </button>
-                        </div>
-                        {body}
-                        <div className="sticky bottom-0 mt-4 flex gap-2 border-t border-line bg-white pt-3">
-                            <Button variant="outline" full onClick={clearAll}>
-                                Clear all
-                            </Button>
-                            <Button variant="primary" full onClick={closeSheet}>
-                                Show results
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            ) : null}
         </>
     );
 }
