@@ -25,19 +25,15 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         name: 'Hero, search & counselling form',
         isEnabled: true,
         displayOrder: 1,
-        heading: 'Your Dream College',
-        subheading: 'is a Step Away!',
-        description: 'Explore courses, colleges, exams and get expert guidance — all in one place.',
+        heading: 'Find your future',
+        subheading: 'with confidence.',
+        description: 'Discover courses and colleges, compare your options, and plan the next step in your admission journey.',
         config: {
-            eyebrow: 'WELCOME TO ADMISSION SATHI',
-            highlightText: 'Step Away!',
-            headingBeforeHighlight: 'Your Dream College is a',
-            trustStats: [
-                { label: 'Top Colleges', value: '1000+', icon: 'Building2', tone: 'navy' },
-                { label: 'Courses', value: '50+', icon: 'BookOpen', tone: 'blue' },
-                { label: 'Students Guided', value: '20K+', icon: 'Users', tone: 'purple' },
-                { label: 'Success Rate', value: '95%', icon: 'CircleCheck', tone: 'green' },
-            ],
+            eyebrow: 'YOUR ADMISSION JOURNEY',
+            highlightText: 'with confidence.',
+            headingBeforeHighlight: 'Find your future',
+            // Source-attributed figures can be supplied in the editor; no demo counts.
+            trustStats: [],
             searchTitle: 'What do you want to study?',
             searchPlaceholder: 'Search Course, College, Exam or Keyword…',
             popularSearchesLabel: 'Popular Searches:',
@@ -77,6 +73,10 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         name: 'Hero quick action cards',
         isEnabled: true,
         displayOrder: 2,
+        heading: 'Choose your next step',
+        description: 'Explore at your own pace, from choosing a course to building a shortlist and planning your application.',
+        ctaLabel: 'Plan my applications',
+        ctaUrl: '/admission-planner',
         config: {
             cards: [
                 { title: 'Find Courses', subtitle: 'Explore all courses', icon: 'GraduationCap', url: '/courses', tone: 'blue' },
@@ -229,10 +229,8 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         config: {
             icon: 'Calculator',
             tone: 'teal',
-            highlights: [
-                { label: 'Rates from', value: '8.5%' },
-                { label: 'Collateral-free up to', value: '₹ 7.5 L' },
-            ],
+            // Do not publish financial terms without a dated source.
+            highlights: [],
         },
     },
     {
@@ -292,7 +290,7 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         isEnabled: true,
         displayOrder: 14,
         heading: 'What Students Say About Their Colleges',
-        description: 'Moderated reviews from students who actually studied there.',
+        description: 'Read student perspectives to inform your own research. Check each review’s verification label.',
         ctaLabel: 'Read All Reviews',
         ctaUrl: '/college-reviews',
         config: { limit: 3, minRating: 4, showAggregate: true },
@@ -326,24 +324,24 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         isEnabled: true,
         displayOrder: 17,
         heading: 'Why Students Choose Admission Sathi',
-        description: 'No commission-driven shortlists. No hidden fees. Just verified information and guidance.',
+        description: 'Compare options, ask questions and make decisions using the information available to you.',
         config: {
             items: [
                 {
-                    title: 'Free, unbiased counselling',
-                    description: 'Our counsellors are salaried, not commissioned, so a shortlist is built around you.',
-                    icon: 'HeartHandshake',
+                    title: 'Personal guidance',
+                    description: 'Request a counselling session to talk through your interests and admission options.',
+                    icon: 'Headphones',
                     tone: 'green',
                 },
                 {
                     title: 'Data you can check',
-                    description: 'Every fee, cut-off and placement figure names its source and the year it applies to.',
+                    description: 'Use published sources where available and check important details with the institution before applying.',
                     icon: 'ShieldCheck',
                     tone: 'navy',
                 },
                 {
                     title: 'Predictions, not promises',
-                    description: 'Predictors show a probability band from historical cut-offs, never a guaranteed seat.',
+                    description: 'Use historical cut-offs as a guide; they cannot guarantee a seat or an admission outcome.',
                     icon: 'Target',
                     tone: 'purple',
                 },
@@ -439,13 +437,8 @@ export const HOMEPAGE_SECTION_DRAFTS: HomepageSectionDraft[] = [
         isEnabled: true,
         displayOrder: 21,
         config: {
-            stats: [
-                { label: 'Colleges Across India', value: '1000+', icon: 'Building2', tone: 'navy' },
-                { label: 'Courses Available', value: '50+', icon: 'BookOpen', tone: 'blue' },
-                { label: 'Students Counselled', value: '1 Lakh+', icon: 'Users', tone: 'purple' },
-                { label: 'Success Rate', value: '95%', icon: 'TrendingUp', tone: 'green' },
-                { label: 'Expert Support', value: '24/7', icon: 'Headphones', tone: 'orange' },
-            ],
+            // Leave empty until the admin adds sourced platform metrics.
+            stats: [],
             animateCounters: true,
         },
     },

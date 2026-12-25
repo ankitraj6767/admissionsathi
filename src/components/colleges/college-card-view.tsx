@@ -49,9 +49,11 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                     </div>
 
                     <div className="flex flex-col items-end gap-1">
-                        <RatingStars value={college.rating} count={college.ratingCount} />
+                        {college.ratingCount > 0 ? <RatingStars value={college.rating} count={college.ratingCount} /> : <span className="text-xs text-ink-soft">No published reviews</span>}
                         {college.nirfRank ? (
-                            <Badge tone="navy">NIRF #{college.nirfRank}</Badge>
+                            <Badge tone="navy">NIRF Overall #{college.nirfRank}{college.nirfYear ? " | " + college.nirfYear : ""}</Badge>
+                        ) : college.nirfCategoryRank && college.nirfCategoryName ? (
+                            <Badge tone="navy">NIRF {college.nirfCategoryName} #{college.nirfCategoryRank}{college.nirfYear ? " | " + college.nirfYear : ""}</Badge>
                         ) : null}
                     </div>
                 </div>
@@ -74,13 +76,13 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                     <div>
                         <dt className="text-[10px] uppercase tracking-wide text-ink-soft">Annual fee (from)</dt>
                         <dd className="text-[13px] font-bold text-ink">
-                            {college.feeMin ? `${formatCompactINR(college.feeMin)}` : '—'}
+                            {college.feeMin != null ? `${formatCompactINR(college.feeMin)}` : '—'}
                         </dd>
                     </div>
                     <div>
                         <dt className="text-[10px] uppercase tracking-wide text-ink-soft">Avg. package</dt>
                         <dd className="flex items-center gap-1 text-[13px] font-bold text-ink">
-                            {college.averagePackage ? formatCompactINR(college.averagePackage) : '—'}
+                            {college.averagePackage != null ? formatCompactINR(college.averagePackage) : '—'}
                             {college.averagePackage ? (
                                 <TrendingUp className="h-3 w-3 text-green" aria-hidden />
                             ) : null}
@@ -89,7 +91,7 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                     <div>
                         <dt className="text-[10px] uppercase tracking-wide text-ink-soft">Placement</dt>
                         <dd className="text-[13px] font-bold text-ink">
-                            {college.placementPercentage ? `${college.placementPercentage}%` : '—'}
+                            {college.placementPercentage != null ? `${college.placementPercentage}%` : '—'}
                         </dd>
                     </div>
                 </dl>
@@ -97,7 +99,7 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                     <Link
                         href={`/colleges/${college.slug}`}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-navy px-3.5 text-[12px] font-bold text-white hover:bg-navy-800"
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-[9px] bg-navy px-3.5 text-[12px] font-bold text-white hover:bg-navy-800"
                     >
                         <GraduationCap className="h-3.5 w-3.5" aria-hidden />
                         View details

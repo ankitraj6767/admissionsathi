@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
@@ -31,19 +31,46 @@ export function MobileNav({
     const [openForPath, setOpenForPath] = useState<string | null>(null);
     const [expanded, setExpanded] = useState<string | null>(null);
     const pathname = usePathname();
+    const triggerRef = useRef<HTMLButtonElement>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
+    // The portal mounts after the parent effect. Focus when its actual DOM node arrives.
+    const attachDialog = useCallback((node: HTMLDivElement | null) => {
+        dialogRef.current = node;
+        if (node) node.querySelector<HTMLElement>('[data-drawer-close]')?.focus();
+    }, []);
     const open = openForPath === pathname;
 
     useEffect(() => {
         if (!open) return;
         const previous = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
+        const trigger = triggerRef.current;
         const onKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setOpenForPath(null);
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                setOpenForPath(null);
+                return;
+            }
+            if (e.key !== 'Tab' || !dialogRef.current) return;
+            const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+            )).filter((element) => element.getClientRects().length > 0);
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (!first || !last) return;
+            if (e.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+                e.preventDefault();
+                first.focus();
+            }
         };
         document.addEventListener('keydown', onKey);
         return () => {
             document.body.style.overflow = previous;
             document.removeEventListener('keydown', onKey);
+            if (trigger?.getClientRects().length) trigger.focus();
         };
     }, [open]);
 
@@ -51,8 +78,10 @@ export function MobileNav({
         <>
             <button
                 type="button"
+                ref={triggerRef}
                 onClick={() => setOpenForPath(pathname)}
                 aria-label="Open menu"
+                aria-controls={open ? "mobile-site-menu" : undefined}
                 aria-expanded={open}
                 className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line bg-white text-navy-700 xl:hidden"
             >
@@ -71,11 +100,14 @@ export function MobileNav({
                     <div className="fixed inset-0 z-[70] xl:hidden">
                         <button
                             type="button"
-                            aria-label="Close menu"
+                            aria-label="Close menu overlay"
+                            tabIndex={-1}
                             onClick={() => setOpenForPath(null)}
                             className="absolute inset-0 bg-navy-900/45 backdrop-blur-[2px]"
                         />
                         <div
+                            ref={attachDialog}
+                            id="mobile-site-menu"
                             role="dialog"
                             aria-modal="true"
                             aria-label="Site menu"
@@ -87,7 +119,8 @@ export function MobileNav({
                                     type="button"
                                     onClick={() => setOpenForPath(null)}
                                     aria-label="Close menu"
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-line text-ink"
+                                    data-drawer-close
+                                    className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink"
                                 >
                                     <X className="h-5 w-5" aria-hidden />
                                 </button>
@@ -123,6 +156,7 @@ export function MobileNav({
                                                                     <li key={child.id}>
                                                                         <Link
                                                                             href={child.url}
+                                                                            aria-current={pathname === child.url ? "page" : undefined}
                                                                             className="flex min-h-[44px] items-center gap-2 rounded-[10px] px-3 text-[13px] font-medium text-ink-soft hover:bg-muted hover:text-navy-700"
                                                                         >
                                                                             {child.icon ? (
@@ -146,6 +180,7 @@ export function MobileNav({
                                                 ) : (
                                                     <Link
                                                         href={item.url}
+                                                        aria-current={pathname === item.url ? "page" : undefined}
                                                         className="flex min-h-[46px] items-center rounded-[10px] px-3 text-[14px] font-semibold text-ink hover:bg-muted"
                                                     >
                                                         {item.label}

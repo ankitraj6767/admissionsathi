@@ -6,6 +6,7 @@ import {
     getPredictionSessionSummary,
     linkLeadToPredictionSession,
     runPrediction,
+    PredictorDatasetUnavailableError,
     type PredictionResult,
 } from '@/services/predictor.service';
 import { createLeadFromForm } from '@/services/lead.service';
@@ -27,7 +28,13 @@ export async function runPredictorAction(input: unknown): Promise<ActionResult<P
             );
         }
 
-        const result = await runPrediction(data);
+        let result: PredictionResult | null;
+        try {
+            result = await runPrediction(data);
+        } catch (error) {
+            if (error instanceof PredictorDatasetUnavailableError) return fail(error.message, 'CONFLICT');
+            throw error;
+        }
         if (!result) throw new NotFoundError('Predictor not found or not published.');
 
         const actor = await getCurrentActor();

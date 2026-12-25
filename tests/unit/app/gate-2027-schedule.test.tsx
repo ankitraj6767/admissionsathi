@@ -61,17 +61,23 @@ describe('verified GATE 2027 schedule', () => {
         expect(renderToStaticMarkup(await dates(slug))).toContain('Unverified demonstration exam date');
     });
 
-    it.each([directory, engineeringCategory])('shows all exam days on the correct directory card only', async (load) => {
-        const items = [exam('gate', 2027), exam('gate', 2028), exam('jee-main', 2027)];
-        vi.mocked(searchExams).mockResolvedValue({ items, total: 3, page: 1, pageSize: 12, totalPages: 1 } as unknown as Awaited<ReturnType<typeof searchExams>>);
+    it.each([directory, engineeringCategory])('shows GATE days, independent JEE Main dates and unchanged fallback cards', async (load) => {
+        const items = [exam('gate', 2027), exam('gate', 2028), exam('jee-main', 2027), exam('other-engineering', 2027)];
+        vi.mocked(searchExams).mockResolvedValue({ items, total: 4, page: 1, pageSize: 12, totalPages: 1 } as unknown as Awaited<ReturnType<typeof searchExams>>);
         const html = renderToStaticMarkup(await load());
         const cards = [...html.matchAll(/<article[^>]*>(.*?)<\/article>/g)].map((match) => match[1]);
-        expect(cards).toHaveLength(3);
+        expect(cards).toHaveLength(4);
         expect(cards[0]).toContain('Registration closed');
         for (const day of examDays) expect(cards[0]).toContain(day);
         expect(cards[0]).not.toMatch(/25 Apr 2026|13 Jun 2026|dateTime="2026-11-30"/);
-        for (const card of cards.slice(1)) {
+        // JEE Main has its own sourced 2027 override, not the unsourced fixture dates.
+        expect(cards[2]).toContain('dateTime="2026-11-26T23:50:00+05:30"');
+        expect(cards[2]).toContain('dateTime="2026-11-29T23:50:00+05:30"');
+        expect(cards[2]).toContain('January 20–24 and January 28, 2027');
+        expect(cards[2]).not.toMatch(/25 Apr 2026|13 Jun 2026|2027-02-|Registration closed/);
+        for (const card of [cards[1], cards[3]]) {
             expect(card).toMatch(/25 Apr 2026|25 April 2026/);
+            expect(card).toMatch(/13 Jun 2026|13 June 2026/);
             expect(card).not.toMatch(/2027-02-|Registration closed/);
         }
     });

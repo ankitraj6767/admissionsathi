@@ -36,7 +36,7 @@ export default async function CollegeFacilitiesPage({
                 <KeyValueGrid
                     columns={3}
                     items={[
-                        { label: 'Hostel', value: college.hostelAvailable ? 'Available' : 'Not available' },
+                        { label: 'Hostel', value: college.hostelAvailable === true ? 'Available' : 'Not verified' },
                         { label: 'Hostel fee (from)', value: formatCompactINR(college.hostelFeeRange?.min) },
                         { label: 'Hostel fee (up to)', value: formatCompactINR(college.hostelFeeRange?.max) },
                     ]}

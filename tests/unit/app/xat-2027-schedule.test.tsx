@@ -76,17 +76,23 @@ describe('verified XAT 2027 schedule', () => {
         expect(renderToStaticMarkup(await dates(slug))).toContain('Unverified demonstration exam date');
     });
 
-    it.each([directory, managementCategory])('changes only the current XAT card', async (load) => {
-        const items = [exam('xat', 2027), exam('xat', 2028), exam('mat', 2027)];
-        vi.mocked(searchExams).mockResolvedValue({ items, total: 3, page: 1, pageSize: 12, totalPages: 1 } as unknown as Awaited<ReturnType<typeof searchExams>>);
+    it.each([directory, managementCategory])('keeps XAT dates separate from unverified MAT dates and unrelated fallbacks', async (load) => {
+        const items = [exam('xat', 2027), exam('xat', 2028), exam('mat', 2027), exam('other-management', 2027)];
+        vi.mocked(searchExams).mockResolvedValue({ items, total: 4, page: 1, pageSize: 12, totalPages: 1 } as unknown as Awaited<ReturnType<typeof searchExams>>);
         const html = renderToStaticMarkup(await load());
         const cards = [...html.matchAll(/<article[^>]*>(.*?)<\/article>/g)].map((match) => match[1]);
-        expect(cards).toHaveLength(3);
+        expect(cards).toHaveLength(4);
         expect(cards[0]).toContain('dateTime="2026-12-06"');
         expect(cards[0]).toContain('dateTime="2027-01-03T14:00:00+05:30"');
         expect(cards[0]).not.toMatch(/25 Apr 2026|13 Jun 2026/);
-        for (const card of cards.slice(1)) {
+        // AIMA's published schedule is for December 2026, not the 2027 cycle.
+        // Both date fields on the MAT 2027 card must withhold unsourced values.
+        expect(cards[2]).toMatch(/Registration ends<\/dt><dd[^>]*>Not verified<\/dd>/);
+        expect(cards[2]).toMatch(/Exam date<\/dt><dd[^>]*>Not verified<\/dd>/);
+        expect(cards[2]).not.toMatch(/25 Apr 2026|13 Jun 2026|2026-12-06|2027-01-03|2026-12-(14|20|21|27)/);
+        for (const card of [cards[1], cards[3]]) {
             expect(card).toMatch(/25 Apr 2026|25 April 2026/);
+            expect(card).toMatch(/13 Jun 2026|13 June 2026/);
             expect(card).not.toMatch(/2026-12-06|2027-01-03/);
         }
     });

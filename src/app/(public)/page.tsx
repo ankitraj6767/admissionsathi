@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { truncate } from '@/lib/utils';
+import { replaceLegacyHomepageCopy } from '@/config/homepage-sources';
 import { HeroSection } from '@/components/homepage/hero-section';
 import { TopCoursesSection } from '@/components/homepage/top-courses-section';
 import { CompareCollegesWidget } from '@/components/homepage/compare-colleges-widget';
@@ -186,10 +187,10 @@ export default async function HomePage() {
                 />
             ) : null}
 
-            <div className="shell space-y-4 pb-8">
+            <div className="shell space-y-5 pb-10 sm:space-y-6 lg:space-y-8">
                 {/* ---------- Courses + comparison ---------- */}
                 {topCourses.isEnabled || compare.isEnabled ? (
-                    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.52fr)]">
+                    <div className="grid gap-5 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)]">
                         {topCourses.isEnabled ? (
                             <TopCoursesSection
                                 section={{ heading: topCourses.heading, ctaLabel: topCourses.ctaLabel, ctaUrl: topCourses.ctaUrl }}
@@ -214,8 +215,8 @@ export default async function HomePage() {
                 ) : null}
 
                 {/* ---------- Predictor band + guidance | trending + AI + WhatsApp ---------- */}
-                <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,0.52fr)]">
-                    <div className="space-y-4">
+                <div className="grid gap-5 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)]">
+                    <div className="min-w-0 space-y-5 lg:space-y-6">
                         {predictorSection.isEnabled && predictors.length > 0 ? (
                             <PredictorStrip
                                 section={predictorSection}
@@ -228,7 +229,7 @@ export default async function HomePage() {
                         {guidance.isEnabled ? <GuidanceToolsSection section={guidance} /> : null}
                     </div>
 
-                    <div className="grid gap-4 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+                    <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-1 xl:content-start">
                         {trending.isEnabled ? (
                             <TrendingPanel
                                 section={{ heading: trending.heading, ctaLabel: trending.ctaLabel, ctaUrl: trending.ctaUrl }}
@@ -326,12 +327,12 @@ export default async function HomePage() {
                 {reviewSection.isEnabled ? (
                     <StudentReviewsSection
                         heading={reviewSection.heading ?? 'Student reviews'}
-                        description={reviewSection.description}
+                        description={replaceLegacyHomepageCopy(reviewSection.description)}
                         ctaLabel={reviewSection.ctaLabel}
                         ctaUrl={reviewSection.ctaUrl}
                         reviews={reviewData.reviews.map((review) => ({
                             title: review.title,
-                            author: review.isAnonymous ? 'Verified student' : (review.authorName ?? 'Student'),
+                            author: review.isAnonymous ? 'Anonymous student' : (review.authorName ?? 'Student'),
                             reviewText: truncate(review.reviewText, 220),
                             overall: review.ratings?.overall ?? 0,
                             verificationStatus: review.verificationStatus,

@@ -162,9 +162,16 @@ export const getPredictorOptions = cached(
             rounds: rounds.filter(Boolean).sort((a, b) => a - b),
         };
     },
-    ['predictor-options'],
+    ['predictor-options-without-demo-v1'],
     { tags: [CACHE_TAGS.predictors], revalidate: CACHE_TTL.long },
 );
+
+export class PredictorDatasetUnavailableError extends Error {
+    constructor() {
+        super('Verified historical cut-offs are not available for this predictor yet. Check the official counselling authority for previous closing ranks.');
+        this.name = 'PredictorDatasetUnavailableError';
+    }
+}
 
 /**
  * Runs a prediction.
@@ -175,6 +182,9 @@ export async function runPrediction(input: PredictorRunInput): Promise<Predictio
     if (!predictor) return null;
 
     const dataset = await getActiveDataset(String(predictor._id));
+    // No matches and no trustworthy dataset are different outcomes. Never
+    // create a prediction/lead session from a known demonstration dataset.
+    if (!dataset) throw new PredictorDatasetUnavailableError();
 
     const candidates = await findCutoffCandidates({
         predictorId: String(predictor._id),

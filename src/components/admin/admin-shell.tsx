@@ -72,7 +72,7 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                         ) : null}
                         <ul className="space-y-0.5">
                             {group.items.map((item) => {
-                                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+                                const active = pathname === item.href || (item.href !== '/admin' && pathname.startsWith(`${item.href}/`));
                                 const badge = item.badgeKey ? badges[item.badgeKey] : 0;
 
                                 return (
@@ -156,9 +156,10 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                             <Menu className="h-4 w-4" aria-hidden />
                         </button>
 
+                        {canSee('analytics.view') ? (
                         <form action="/admin/search" className="hidden max-w-sm flex-1 md:block">
                             <label htmlFor="admin-search" className="sr-only">
-                                Search admin
+                                Test student search
                             </label>
                             <div className="relative">
                                 <Icon
@@ -168,11 +169,12 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                                 <input
                                     id="admin-search"
                                     name="q"
-                                    placeholder="Search colleges, leads, articles…"
+                                    placeholder="Test a student search…"
                                     className="h-9 w-full rounded-[9px] border border-line bg-page pl-9 pr-3 text-[12.5px] outline-none focus:border-navy-300"
                                 />
                             </div>
                         </form>
+                        ) : null}
 
                         <div className="ml-auto flex items-center gap-2">
                             <Link
@@ -193,18 +195,15 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                                 View site
                             </Link>
 
-                            <Link
-                                href="/admin/notifications"
-                                className="relative inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-line text-ink-soft hover:text-navy-700"
-                                aria-label="Notifications"
-                            >
-                                <Icon name="BellRing" className="h-4 w-4" />
-                                {badges.newLeads > 0 ? (
-                                    <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-orange px-1 text-[9px] font-bold text-white">
-                                        {badges.newLeads}
-                                    </span>
-                                ) : null}
-                            </Link>
+                            {canSee('notification.manage') ? (
+                                <Link
+                                    href="/admin/notifications"
+                                    className="inline-flex h-9 w-9 items-center justify-center rounded-[9px] border border-line text-ink-soft hover:text-navy-700"
+                                    aria-label="Notifications"
+                                >
+                                    <Icon name="BellRing" className="h-4 w-4" />
+                                </Link>
+                            ) : null}
 
                             <div className="flex items-center gap-2 rounded-[9px] border border-line px-2 py-1">
                                 <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-navy text-[10.5px] font-bold text-white">

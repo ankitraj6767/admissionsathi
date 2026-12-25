@@ -12,6 +12,7 @@ import {
 } from '@/db/models/predictor.model';
 import { College, type CollegeDoc } from '@/db/models/college.model';
 import { connectToDatabase } from '@/db/connect';
+import { DEMO_CUTOFF_DATASET_FINGERPRINT } from '@/config/demo-catalog';
 import {
     distinctLean,
     findLean,
@@ -93,6 +94,7 @@ export async function getActiveDataset(predictorId: string): Promise<PredictorDa
     return findOneLean<PredictorDatasetDoc>(PredictorDataset, {
         predictor: predictorId,
         state: 'published',
+        $nor: [DEMO_CUTOFF_DATASET_FINGERPRINT],
     });
 }
 
@@ -117,10 +119,12 @@ export interface CutoffQuery {
  * Bounded by `limit` and always filtered to the published dataset.
  */
 export async function findCutoffCandidates(query: CutoffQuery): Promise<CutoffDoc[]> {
-    await connectToDatabase();
+    const dataset = await getActiveDataset(query.predictorId);
+    if (!dataset) return [];
 
     const filter: FilterQuery<CutoffDoc> = {
         predictor: query.predictorId,
+        dataset: dataset._id,
         isPublished: true,
     };
 
@@ -151,9 +155,13 @@ export async function listCutoffsForCollege(
     collegeSlug: string,
     limit = 200,
 ): Promise<CutoffDoc[]> {
+    const datasets = await distinctLean<PredictorDatasetDoc, unknown>(PredictorDataset, '_id', {
+        state: 'published', $nor: [DEMO_CUTOFF_DATASET_FINGERPRINT],
+    });
+    if (!datasets.length) return [];
     return findLean<CutoffDoc>(
         Cutoff,
-        { collegeSlug, isPublished: true },
+        { collegeSlug, isPublished: true, dataset: { $in: datasets } },
         {
             sort: { year: -1, round: 1, closingRank: 1 },
             limit,
@@ -220,7 +228,9 @@ export interface CutoffOptionValues {
  * for. Only published rows, so a staged dataset never leaks into the form.
  */
 export async function listCutoffOptionValues(predictorId: string): Promise<CutoffOptionValues> {
-    const scope = { predictor: predictorId, isPublished: true } as FilterQuery<CutoffDoc>;
+    const dataset = await getActiveDataset(predictorId);
+    if (!dataset) return { branches: [], states: [], collegeTypes: [], rounds: [] };
+    const scope = { predictor: predictorId, dataset: dataset._id, isPublished: true } as FilterQuery<CutoffDoc>;
     const [branches, states, collegeTypes, rounds] = await Promise.all([
         distinctLean<CutoffDoc, string>(Cutoff, 'branchName', scope),
         distinctLean<CutoffDoc, string>(Cutoff, 'stateName', scope),

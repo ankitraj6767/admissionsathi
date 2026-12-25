@@ -46,6 +46,7 @@ export default async function CollegeOverviewPage({
                         ]}
                     />
                     <RichText html={college.overviewHtml} />
+                    {college.dataSourceNote ? <DataNotice className="mt-4" note={college.dataSourceNote} /> : null}
                 </SectionCard>
 
                 <SectionCard
@@ -149,7 +150,7 @@ export default async function CollegeOverviewPage({
                             <tbody>
                                 {rankings.map((row) => (
                                     <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
-                                        <td className="py-2.5 pr-3 text-ink">{row.publisher}</td>
+                                        <td className="py-2.5 pr-3 text-ink">{safeWebUrl(row.sourceUrl) ? <SafeLink href={row.sourceUrl} className="font-semibold text-navy-700 underline underline-offset-2">{row.publisher}</SafeLink> : row.publisher}</td>
                                         <td className="py-2.5 pr-3 text-ink-soft">{row.categoryName}</td>
                                         <td className="py-2.5 pr-3 text-ink-soft">{row.year}</td>
                                         <td className="py-2.5 font-bold text-ink">#{row.rank}</td>
@@ -238,7 +239,7 @@ export default async function CollegeOverviewPage({
                         items={[
                             { label: 'Annual fee (from)', value: formatCompactINR(college.feeRange?.min) },
                             { label: 'Annual fee (up to)', value: formatCompactINR(college.feeRange?.max) },
-                            { label: 'Hostel', value: college.hostelAvailable ? 'Available' : 'Not available' },
+                            { label: 'Hostel', value: college.hostelAvailable === true ? 'Available' : 'Not verified' },
                             {
                                 label: 'Hostel fee',
                                 value: college.hostelFeeRange?.min ? formatCompactINR(college.hostelFeeRange.min) : '—',

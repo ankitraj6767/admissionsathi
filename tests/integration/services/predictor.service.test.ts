@@ -13,6 +13,7 @@ import {
     runPrediction,
 } from '@/services/predictor.service';
 import { predictorRunSchema } from '@/schemas/predictor.schema';
+import { DEMO_DATA_NOTICE } from '@/config/constants';
 
 const ACTOR_ID = String(new Types.ObjectId());
 
@@ -87,6 +88,14 @@ function runInput(overrides: Record<string, unknown> = {}) {
 describe('runPrediction', () => {
     it('returns null for an unknown predictor slug', async () => {
         expect(await runPrediction(runInput({ predictorSlug: 'no-such-predictor' }))).toBeNull();
+    });
+
+    it('refuses demo cutoff datasets without creating a misleading prediction session', async () => {
+        const predictor = await seedPredictor();
+        const dataset = await seedDataset(predictor._id, { sourceNote: DEMO_DATA_NOTICE, sourceFileName: 'jee-main-2025-demo.csv' });
+        await seedCutoff(predictor._id, dataset._id);
+        await expect(runPrediction(runInput())).rejects.toThrow('Verified historical cut-offs are not available');
+        expect(await PredictionSession.countDocuments()).toBe(0);
     });
 
     it('reads only published cut-off rows', async () => {

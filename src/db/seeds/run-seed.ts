@@ -2,6 +2,7 @@
 import '@/db/load-script-env';
 import { connectToDatabase, disconnectFromDatabase } from '@/db/connect';
 import '@/db/models';
+import { env } from '@/lib/env';
 import {
     log,
     resetDatabase,
@@ -35,7 +36,7 @@ import { STATE_SEEDS } from './data/geo.data';
  * Development seed script.
  *
  * Usage:
- *   npm run db:seed          # upsert (safe to re-run)
+ *   npm run db:seed          # demonstration seed (destructive)
  *   npm run db:seed:fresh    # clear all collections first
  *
  * Every record inserted here is demonstration data. Fees, cut-offs, rankings,
@@ -43,6 +44,10 @@ import { STATE_SEEDS } from './data/geo.data';
  * with verified information before production use.
  */
 async function main() {
+    if (process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production'
+        || env.MONGODB_DB_NAME.toLowerCase() === 'admissionssathi') {
+        throw new Error('Demonstration seeds are disabled in production. Use a dedicated non-production database.');
+    }
     const fresh = process.argv.includes('--fresh');
     const started = Date.now();
 
@@ -93,9 +98,8 @@ async function main() {
 
     console.log(`\n✅  Seed complete in ${((Date.now() - started) / 1000).toFixed(1)}s\n`);
     console.log('   Admin login:   ', process.env.SEED_SUPER_ADMIN_EMAIL ?? 'admin@admissionsathi.org');
-    console.log('   Admin password:', process.env.SEED_SUPER_ADMIN_PASSWORD ?? 'Admin@12345');
     console.log('   Student login: ', process.env.SEED_STUDENT_EMAIL ?? 'student@admissionsathi.org');
-    console.log('   Staff logins:  content@ / colleges@ / exams@ / predictors@ / leads@ / finance@ / support@ / analyst@admissionsathi.org (password: Staff@12345)');
+    console.log('   Staff logins:  content@ / colleges@ / exams@ / predictors@ / leads@ / finance@ / support@ / analyst@admissionsathi.org (development accounts only)');
     console.log('\n   ⚠️  All seeded records are demonstration data. Replace before production use.\n');
 
     await disconnectFromDatabase();

@@ -80,6 +80,25 @@ test.describe('mobile navigation drawer', () => {
         await expect(panel).toBeHidden();
     });
 
+    test('moves keyboard focus into the drawer and restores it on Escape', async ({ page }) => {
+        const trigger = page.getByRole('button', { name: 'Open menu' });
+        const dialog = page.getByRole('dialog', { name: 'Site menu' });
+        await trigger.click();
+        await expect(dialog.getByRole('button', { name: 'Close menu', exact: true })).toBeFocused();
+
+        // Shift+Tab from the first focusable link must stay in the dialog.
+        const focusables = dialog.locator('a[href], button:not([disabled])');
+        await focusables.first().focus();
+        await page.keyboard.press('Shift+Tab');
+        await expect(focusables.last()).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(focusables.first()).toBeFocused();
+
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await expect(trigger).toBeFocused();
+    });
+
     test('does not introduce horizontal overflow while open', async ({ page }) => {
         await page.getByRole('button', { name: 'Open menu' }).click();
         await expect(page.getByRole('dialog', { name: 'Site menu' })).toBeVisible();

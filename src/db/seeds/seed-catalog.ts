@@ -496,7 +496,8 @@ export async function seedColleges(
                     ],
                     isFeatured: seed.featured ?? false,
                     isTrending: seed.trending ?? Boolean(seed.featured),
-                    isVerified: true,
+                    // Demonstration institutions must never carry a verified badge.
+                    isVerified: false,
                     // Non-zero counters so "most viewed" style sorting and the
                     // social-proof counts on cards have something to show.
                     viewCount: 1200 + (seedHash % 8800),

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { requireStaffPage } from '@/lib/auth/session';
+import { can } from '@/lib/auth/rbac';
 import { getAdminBadgeCounts } from '@/services/admin/dashboard.service';
 import { getSettings } from '@/services/settings.service';
 import { resolveBranding } from '@/lib/branding';
@@ -24,7 +25,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
     const actor = await requireStaffPage();
 
-    const [badges, settings] = await Promise.all([getAdminBadgeCounts(), getSettings()]);
+    const [badges, settings] = await Promise.all([
+        getAdminBadgeCounts({
+            leads: can(actor, 'lead.read'),
+            reviews: can(actor, 'review.moderate'),
+            articles: can(actor, 'article.read'),
+        }),
+        getSettings(),
+    ]);
 
     return (
         <AdminShell

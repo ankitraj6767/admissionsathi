@@ -1,0 +1,59 @@
+{
+  "source": {
+    "publisher": "MoE / National Institutional Ranking Framework (NIRF)",
+    "url": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+    "retrievedOn": "2026-12-25",
+    "rankingYear": 2025,
+    "category": "Engineering"
+  },
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "name": "Indian Institute of Technology Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "rank": 1,
+      "score": 88.72
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "name": "Indian Institute of Technology Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "rank": 2,
+      "score": 85.74
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "name": "Indian Institute of Technology Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "rank": 3,
+      "score": 83.65
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "name": "Indian Institute of Technology Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "rank": 4,
+      "score": 81.82
+    },
+    {
+      "sourceId": "IR-E-U-0573",
+      "name": "Indian Institute of Technology Kharagpur",
+      "city": "Kharagpur",
+      "state": "West Bengal",
+      "rank": 5,
+      "score": 78.69
+    },
+    {
+      "sourceId": "IR-E-U-0560",
+      "name": "Indian Institute of Technology Roorkee",
+      "city": "Roorkee",
+      "state": "Uttarakhand",
+      "rank": 6,
+      "score": 75.44
+    }
+  ]
+}

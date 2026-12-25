@@ -6,6 +6,13 @@ const tone = z.enum(THEME_COLORS);
 const url = z.string().min(1).max(400);
 const label = z.string().min(1).max(120);
 
+// Legacy rows without evidence remain valid for editors, but are not shown as
+// public statistics until both source fields have been supplied.
+const sourceFields = {
+    sourceUrl: z.string().url().max(500).refine((value) => value.startsWith('https://'), 'Use an HTTPS source URL.').optional(),
+    asOf: z.iso.date().optional(),
+};
+
 const imageRefSchema = z.object({
     url: z.string().min(1).max(500),
     alt: z.string().max(300).optional(),
@@ -15,6 +22,7 @@ const imageRefSchema = z.object({
 const statSchema = z.object({
     label: z.string().min(1).max(60),
     value: z.string().min(1).max(20),
+    ...sourceFields,
     icon: z.string().max(40).optional(),
     tone: tone.optional(),
 });
@@ -127,7 +135,7 @@ export const loanPromoConfigSchema = z.object({
     icon: z.string().max(40).default('Calculator'),
     tone: tone.default('teal'),
     /** Two or three short proof points, e.g. "From 8.5% p.a." */
-    highlights: z.array(z.object({ label: z.string().max(40), value: z.string().max(24) })).max(3).default([]),
+    highlights: z.array(z.object({ label: z.string().max(40), value: z.string().max(24), ...sourceFields })).max(3).default([]),
 });
 
 /** featured_colleges */

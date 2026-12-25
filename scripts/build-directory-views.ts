@@ -2,6 +2,7 @@ import '@/db/load-script-env';
 import { writeFileSync } from 'node:fs';
 import { COURSE_LEVELS, OWNERSHIP_TYPES } from '@/config/constants';
 import type { Directory, DirectoryView } from '@/config/directory-views';
+import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 
 // Only the deployment's own public links are eligible. Never read searches,
 // analytics, draft records, or user profiles to generate the routing table.
@@ -21,7 +22,7 @@ async function collect(): Promise<DirectoryView[]> {
         const published = { status: 'published', isDeleted: { $ne: true } };
         const active = { ...published, status: 'active' };
         const [colleges, courses, exams, states, cities, categories, articles] = await Promise.all([
-            College.find(published).select('state city categories courses examsAccepted').lean(),
+            College.find({ ...published, ...PUBLIC_COLLEGE_FILTER }).select('state city categories courses examsAccepted').lean(),
             Course.find(published).select('slug name shortName').lean(),
             Exam.find(published).select('slug').lean(),
             State.find(active).select('slug isFeatured').sort({ displayOrder: 1, name: 1 }).lean(),

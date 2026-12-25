@@ -84,7 +84,9 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                                     </span>
                                 ) : null}
                                 {college.ranking?.nirfOverall ? (
-                                    <Badge tone="orange">NIRF #{college.ranking.nirfOverall}</Badge>
+                                    <Badge tone="orange">NIRF Overall #{college.ranking.nirfOverall}{college.ranking.year ? " | " + college.ranking.year : ""}</Badge>
+                                ) : college.ranking?.nirfCategory && college.ranking.nirfCategoryName ? (
+                                    <Badge tone="orange">NIRF {college.ranking.nirfCategoryName} #{college.ranking.nirfCategory}{college.ranking.year ? " | " + college.ranking.year : ""}</Badge>
                                 ) : null}
                                 {college.accreditation?.slice(0, 2).map((item) => (
                                     <span
@@ -111,12 +113,12 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                         <dl className="grid grid-cols-2 gap-x-5 gap-y-2">
                             <div>
                                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#536779]">Fee (from)</dt>
-                                <dd className="text-[14px] font-extrabold">{formatCompactINR(college.feeRange?.min)}</dd>
+                                <dd className="text-[14px] font-extrabold">{college.feeRange?.min != null ? formatCompactINR(college.feeRange.min) : "Not verified"}</dd>
                             </div>
                             <div>
                                     <dt className="text-[10px] font-semibold uppercase tracking-wide text-[#536779]">Avg. package</dt>
                                 <dd className="text-[14px] font-extrabold">
-                                    {formatCompactINR(college.placement?.averagePackage)}
+                                    {college.placement?.averagePackage != null ? formatCompactINR(college.placement.averagePackage) : "Not verified"}
                                 </dd>
                             </div>
                         </dl>

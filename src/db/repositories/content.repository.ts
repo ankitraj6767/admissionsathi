@@ -1,6 +1,7 @@
 import 'server-only';
 import { Types, type FilterQuery } from 'mongoose';
 import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
+import { DEMO_RESOURCE_FINGERPRINTS } from '@/config/demo-catalog';
 import { demoReviewExclusions } from '@/config/demo-reviews';
 import { NEWS_SEED_FINGERPRINTS } from '@/config/demo-news';
 import {
@@ -267,7 +268,7 @@ export async function listNewsSitemapSlugs(limit: number): Promise<SlugRow[]> {
 // A single negated conjunction excludes only the precise seeded CAT 2026 row.
 // Apply it in the existing query so counts, pagination and limits stay correct.
 function publicResourceFilter(): FilterQuery<ResourceDoc> {
-    return { ...PUBLISHED, $nor: [{ ...CAT_2026_SAMPLE_PAPER }] };
+    return { ...PUBLISHED, $nor: [{ ...CAT_2026_SAMPLE_PAPER }, ...DEMO_RESOURCE_FINGERPRINTS] };
 }
 
 // The detail sidebar only needs links. Keep the original top-six ordering

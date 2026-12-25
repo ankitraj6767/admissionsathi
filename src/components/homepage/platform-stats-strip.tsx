@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/ui/icon';
+import { hasHomepageSource, type HomepageSource } from '@/config/homepage-sources';
+import { HomepageSourceAttribution } from './source-attribution';
 import { cn } from '@/lib/utils';
 
-interface Stat {
+interface Stat extends HomepageSource {
     label: string;
     value: string;
     icon?: string;
@@ -23,7 +25,8 @@ const tone: Record<string, string> = {
 
 /** Splits "1 Lakh+" into numeric and suffix parts so only the number animates. */
 function parseValue(value: string) {
-    const match = value.match(/^([\d.]+)(.*)$/);
+    // Keep comma-grouped amounts and complex labels exact, instead of animating only their prefix.
+    const match = value.includes(',') ? null : value.match(/^(\d+(?:\.\d+)?)(.*)$/);
     if (!match) return { number: null, suffix: value };
     return { number: Number(match[1]), suffix: match[2] ?? '' };
 }
@@ -34,7 +37,7 @@ function useInView<T extends HTMLElement>() {
 
     useEffect(() => {
         const node = ref.current;
-        if (!node || inView) return;
+        if (!node || inView || typeof IntersectionObserver === 'undefined') return;
         const observer = new IntersectionObserver(
             (entries) => {
                 if (entries.some((e) => e.isIntersecting)) {
@@ -94,15 +97,16 @@ export function PlatformStatsStrip({
     stats: Stat[];
     animateCounters: boolean;
 }) {
-    const { ref, inView } = useInView<HTMLDivElement>();
-    if (stats.length === 0) return null;
+    const { ref, inView } = useInView<HTMLElement>();
+    const sourcedStats = stats.filter(hasHomepageSource);
+    if (sourcedStats.length === 0) return null;
 
     return (
         <section aria-label="Platform statistics" ref={ref}>
             <div className="rounded-panel border border-line bg-white px-3 py-4 shadow-card">
-                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                    {stats.map((stat) => (
-                        <li key={stat.label} className="flex items-center justify-center gap-2.5">
+                <ul className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+                    {sourcedStats.map((stat) => (
+                        <li key={stat.label} className="flex min-w-0 items-start gap-3 rounded-xl bg-muted/60 p-3">
                             <span
                                 className={cn(
                                     'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px]',
@@ -111,11 +115,13 @@ export function PlatformStatsStrip({
                             >
                                 <Icon name={stat.icon} className="h-[18px] w-[18px]" />
                             </span>
-                            <span>
-                                <span className="block text-[15px] font-extrabold leading-none text-navy-800">
+                            <span className="min-w-0">
+                                <span className="block break-words text-base font-extrabold leading-tight text-navy-800" aria-hidden>
                                     <Counter value={stat.value} animate={animateCounters && inView} />
                                 </span>
-                                <span className="mt-1 block text-[10.5px] font-medium text-ink-soft">{stat.label}</span>
+                                <span className="sr-only">{stat.value}</span>
+                                <span className="mt-1 block text-xs font-medium text-ink-soft">{stat.label}</span>
+                                <HomepageSourceAttribution sourceUrl={stat.sourceUrl} asOf={stat.asOf} />
                             </span>
                         </li>
                     ))}

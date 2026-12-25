@@ -1,15 +1,10 @@
 'use client';
 
-import { Card, IconTile, SectionHeader } from '@/components/ui/primitives';
+import { Card, IconTile } from '@/components/ui/primitives';
+import { replaceLegacyHomepageCopy } from '@/config/homepage-sources';
 import type { WhyChooseUsConfig } from '@/schemas/homepage.schema';
 
-/**
- * Differentiators band.
- *
- * Deliberately concrete rather than superlative — "salaried, not commissioned" and
- * "every figure names its source" are checkable claims, which is the only kind
- * worth printing next to a free-counselling offer.
- */
+/** Concrete ways to use the platform, with editorially controlled copy. */
 export function WhyChooseUsSection({
     heading,
     description,
@@ -22,15 +17,21 @@ export function WhyChooseUsSection({
     if (config.items.length === 0) return null;
 
     return (
-        <Card as="section" aria-labelledby="why-choose-us-heading">
-            <SectionHeader title={heading} description={description} compact />
+        <Card as="section" aria-labelledby="why-choose-us-heading" className="p-5 sm:p-6">
+            <div className="mb-5">
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-navy-600">Make an informed choice</p>
+                <h2 id="why-choose-us-heading" className="mt-1 text-xl font-extrabold text-navy-900 sm:text-2xl">{heading}</h2>
+                {description ? (
+                    <p className="mt-2 text-sm text-ink-soft">{replaceLegacyHomepageCopy(description)}</p>
+                ) : null}
+            </div>
 
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {config.items.map((item) => (
-                    <li key={item.title} className="rounded-[12px] border border-line bg-muted/40 p-3.5">
+                    <li key={item.title} className="rounded-2xl border border-line bg-muted/40 p-4">
                         <IconTile icon={item.icon} tone={item.tone ?? 'navy'} />
-                        <h3 className="mt-2.5 text-[13px] font-extrabold leading-snug text-ink">{item.title}</h3>
-                        <p className="mt-1 text-[11.5px] leading-relaxed text-ink-soft">{item.description}</p>
+                        <h3 className="mt-3 text-base font-extrabold leading-snug text-ink">{replaceLegacyHomepageCopy(item.title)}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{replaceLegacyHomepageCopy(item.description)}</p>
                     </li>
                 ))}
             </ul>

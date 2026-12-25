@@ -16,6 +16,9 @@ export interface CollegeCardData {
     rating: number;
     ratingCount: number;
     nirfRank?: number;
+    nirfCategoryRank?: number;
+    nirfCategoryName?: string;
+    nirfYear?: number;
     averagePackage?: number;
     placementPercentage?: number;
     isFeatured?: boolean;
@@ -39,6 +42,9 @@ export function toCollegeCard(college: CollegeDoc): CollegeCardData {
         rating: college.rating?.overall ?? 0,
         ratingCount: college.rating?.count ?? 0,
         nirfRank: college.ranking?.nirfOverall,
+        nirfCategoryRank: college.ranking?.nirfCategory,
+        nirfCategoryName: college.ranking?.nirfCategoryName,
+        nirfYear: college.ranking?.year,
         averagePackage: college.placement?.averagePackage,
         placementPercentage: college.placement?.placementPercentage,
         isFeatured: college.isFeatured,

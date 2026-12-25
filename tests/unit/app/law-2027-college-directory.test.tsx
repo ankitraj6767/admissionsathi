@@ -4,6 +4,7 @@ import Overview from '@/app/(public)/exams/[slug]/page';
 import CollegeByExam, { generateMetadata as collegeExamMetadata } from '@/app/(public)/filtered/colleges/exam/[slug]/page';
 import Colleges from '@/app/(public)/filtered/colleges/page';
 import { buildCollegeFilter } from '@/db/repositories/college.repository';
+import { DEMO_COLLEGE_FINGERPRINT } from '@/config/demo-catalog';
 import { getExamBySlug } from '@/db/repositories/exam.repository';
 import { getExamDetail } from '@/services/exam.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
@@ -111,8 +112,8 @@ describe('exact 2027 law college surfaces', () => {
     it('matches complete pairs on the scoped query before pagination without changing other filters', () => {
         const query = buildCollegeFilter({ examId: 'synthetic-exam', excludeLaw2027Demo: true, stateId: 'state' });
         expect(query).toEqual({ status: 'published', examsAccepted: 'synthetic-exam', state: 'state',
-            $nor: demo.map(({ slug, name }) => ({ slug, name })) });
-        expect(buildCollegeFilter({ examId: 'other' }).$nor).toBeUndefined();
-        expect(buildCollegeFilter({ excludeLaw2027Demo: true }).$nor).toBeUndefined();
+            $nor: [DEMO_COLLEGE_FINGERPRINT, ...demo.map(({ slug, name }) => ({ slug, name }))] });
+        expect(buildCollegeFilter({ examId: 'other' }).$nor).toEqual([DEMO_COLLEGE_FINGERPRINT]);
+        expect(buildCollegeFilter({ excludeLaw2027Demo: true }).$nor).toEqual([DEMO_COLLEGE_FINGERPRINT]);
     });
 });

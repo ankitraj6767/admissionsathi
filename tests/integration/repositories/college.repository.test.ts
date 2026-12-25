@@ -6,6 +6,8 @@ import { College } from '@/db/models/college.model';
 import { State, City } from '@/db/models/geo.model';
 import { Exam } from '@/db/models/exam.model';
 import { CourseCategory } from '@/db/models/course.model';
+import { DEMO_DATA_NOTICE } from '@/config/constants';
+import { PUBLIC_COLLEGE_FILTER, DEMO_COLLEGE_SLUGS } from '@/config/demo-catalog';
 import {
     adjustCollegeSavedCount,
     buildCollegeFilter,
@@ -38,7 +40,7 @@ async function seedCollege(overrides: Record<string, unknown> = {}) {
 
 describe('buildCollegeFilter', () => {
     it('always constrains the query to published colleges', () => {
-        expect(buildCollegeFilter({})).toEqual({ status: 'published' });
+        expect(buildCollegeFilter({})).toEqual(PUBLIC_COLLEGE_FILTER);
     });
 
     it('searches name, short name, city, state and aliases for a free-text term', () => {
@@ -69,7 +71,7 @@ describe('buildCollegeFilter', () => {
                 examId: 'exam-1',
             }),
         ).toEqual({
-            status: 'published',
+            ...PUBLIC_COLLEGE_FILTER,
             state: 'state-1',
             city: 'city-1',
             courses: 'course-1',
@@ -130,11 +132,29 @@ describe('buildCollegeFilter', () => {
     it('leaves falsy facets out of the filter entirely', () => {
         const filter = buildCollegeFilter({ ownership: [], hostel: false, featured: false, q: '' });
 
-        expect(Object.keys(filter)).toEqual(['status']);
+        expect(filter).toEqual(PUBLIC_COLLEGE_FILTER);
     });
 });
 
 describe('listColleges', () => {
+    it('keeps known synthetic institutions in admin data but out of every public read', async () => {
+        const slug = DEMO_COLLEGE_SLUGS[0]!;
+        await seedCollege({ name: 'Northfield Institute of Technology', slug, dataSourceNote: DEMO_DATA_NOTICE, isVerified: true });
+        await seedCollege();
+        expect((await listColleges({})).items.map((row) => row.slug)).toEqual(['iit-bombay']);
+        expect(await getCollegeBySlug(slug)).toBeNull();
+        expect(await getCollegesBySlugs([slug])).toEqual([]);
+        expect(await collegeAutocomplete('Northfield')).toEqual([]);
+        expect(await countPublishedColleges()).toBe(1);
+        expect(await College.countDocuments({ slug })).toBe(1);
+    });
+
+    it('does not suppress a legacy slug when an editor replaced its source data', async () => {
+        const slug = DEMO_COLLEGE_SLUGS[0]!;
+        await seedCollege({ slug, name: 'Reviewed replacement', dataSourceNote: 'Confirmed by editor against official source.' });
+        expect((await getCollegeBySlug(slug))?.name).toBe('Reviewed replacement');
+    });
+
     it('returns only published colleges', async () => {
         await seedCollege();
         await seedCollege({ name: 'Draft College', slug: 'draft-college', status: 'draft' });

@@ -15,6 +15,7 @@ import { connectToDatabase } from '@/db/connect';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
 import { escapeRegex } from '@/lib/utils';
+import { DEMO_COLLEGE_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     aggregateLean,
     countDocs,
@@ -27,11 +28,11 @@ import {
 } from './base.repository';
 import type { Paginated } from '@/types/common';
 
-const PUBLISHED = { status: 'published' as const };
+const PUBLISHED = PUBLIC_COLLEGE_FILTER;
 
 /** Published, indexable and not soft-deleted — what the sitemap may advertise. */
 const SITEMAP_FILTER = {
-    status: 'published',
+    ...PUBLISHED,
     isDeleted: { $ne: true },
     'seo.noIndex': { $ne: true },
 } as const;
@@ -55,6 +56,7 @@ export const COLLEGE_CARD_PROJECTION = {
     'ranking.nirfOverall': 1,
     'ranking.nirfCategory': 1,
     'ranking.nirfCategoryName': 1,
+    'ranking.year': 1,
     'placement.averagePackage': 1,
     'placement.highestPackage': 1,
     'placement.placementPercentage': 1,
@@ -121,10 +123,10 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
     if (filters.examId) {
         filter.examsAccepted = filters.examId;
         if (filters.excludeLaw2027Demo) {
-            filter.$nor = law2027DemoColleges.map(({ slug, name }) => ({ slug, name }));
+            filter.$nor = [...(filter.$nor ?? []), ...law2027DemoColleges.map(({ slug, name }) => ({ slug, name }))];
         }
         if (filters.excludeManagementDemo) {
-            filter.$nor = managementDemoColleges(filters.excludeManagementDemo).map(({ slug, name }) => ({ slug, name }));
+            filter.$nor = [...(filter.$nor ?? []), ...managementDemoColleges(filters.excludeManagementDemo).map(({ slug, name }) => ({ slug, name }))];
         }
     }
     if (filters.ownership?.length) filter.ownership = { $in: filters.ownership };
@@ -178,7 +180,7 @@ export async function getCollegeBySlug(
 ): Promise<CollegeDoc | null> {
     return findOneLean<CollegeDoc>(
         College,
-        { slug, status: 'published' },
+        { slug, ...PUBLISHED },
         {
             populate: populateReferences ? [
                 { path: 'examsAccepted', model: Exam, select: 'name shortName slug' },
@@ -189,14 +191,14 @@ export async function getCollegeBySlug(
 }
 
 export async function getCollegeBySlugHistory(slug: string): Promise<CollegeDoc | null> {
-    return findOneLean<CollegeDoc>(College, { 'slugHistory.slug': slug, status: 'published' });
+    return findOneLean<CollegeDoc>(College, { 'slugHistory.slug': slug, ...PUBLISHED });
 }
 
 export async function getCollegesBySlugs(slugs: string[], projection?: ProjectionType<CollegeDoc>): Promise<CollegeDoc[]> {
     if (slugs.length === 0) return [];
     return findLean<CollegeDoc>(
         College,
-        { slug: { $in: slugs.slice(0, 4) }, status: 'published' },
+        { slug: { $in: slugs.slice(0, 4) }, ...PUBLISHED },
         { limit: 4, sort: { name: 1 }, projection },
     );
 }
@@ -252,7 +254,7 @@ export async function collegeAutocomplete(term: string, limit = 6): Promise<Coll
 }
 
 export async function countPublishedColleges(filter: FilterQuery<CollegeDoc> = {}): Promise<number> {
-    return countDocs(College, { ...PUBLISHED, ...filter });
+    return countDocs(College, { ...filter, ...PUBLISHED, $nor: [...PUBLISHED.$nor, ...(filter.$nor ?? [])] });
 }
 
 /**
@@ -311,7 +313,7 @@ function optionsBranch(
 export async function loadCollegeFacets(): Promise<CollegeFacets> {
     type Group = { [K in keyof CollegeFacets]: { _id: K; options: CollegeFacets[K] } }[keyof CollegeFacets];
     const groups = await aggregateLean<Group>(College, [
-        { $match: { status: 'published', isDeleted: { $ne: true } } },
+        { $match: { ...PUBLISHED, isDeleted: { $ne: true } } },
         { $group: { _id: '$ownership', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
         { $group: { _id: 'ownership', options: { $push: { label: '$_id', value: '$_id', count: '$count' } } } },
@@ -334,7 +336,7 @@ export async function listCollegeIdsBySlugs(slugs: string[]): Promise<unknown[]>
     if (slugs.length === 0) return [];
     const rows = await findLean<CollegeDoc>(
         College,
-        { slug: { $in: slugs } },
+        { slug: { $in: slugs }, ...PUBLISHED },
         { projection: { _id: 1 }, limit: slugs.length, sort: { name: 1 } },
     );
     return rows.map((row) => row._id);
@@ -397,15 +399,21 @@ export async function countActiveCollegeCourses(collegeId: unknown): Promise<num
  * The sitemap uses it so `/colleges/course/[slug]` is only published for courses
  * that will render a non-empty page.
  */
+async function demoCollegeIds(): Promise<unknown[]> {
+    return distinctLean<CollegeDoc, unknown>(College, '_id', DEMO_COLLEGE_FINGERPRINT);
+}
+
 export async function distinctOfferedCourseIds(): Promise<unknown[]> {
-    return distinctLean<CollegeCourseDoc, unknown>(CollegeCourse, 'course', { status: 'active' });
+    return distinctLean<CollegeCourseDoc, unknown>(CollegeCourse, 'course', {
+        status: 'active', college: { $nin: await demoCollegeIds() },
+    });
 }
 
 /** Fee examples shown on course pages. They have no pagination controls. */
 export async function listCourseCollegeFeeOptions(
     courseId: string,
 ): Promise<CollegeCourseDoc[]> {
-    return findLean<CollegeCourseDoc>(CollegeCourse, { course: courseId, status: 'active' }, {
+    return findLean<CollegeCourseDoc>(CollegeCourse, { course: courseId, status: 'active', college: { $nin: await demoCollegeIds() } }, {
         sort: { annualFee: 1 },
         limit: 10,
         projection: { collegeName: 1, collegeSlug: 1, durationLabel: 1, studyMode: 1, totalSeats: 1, annualFee: 1, totalFee: 1 },
@@ -417,7 +425,7 @@ export async function listCourseCollegeFeeOptions(
 export async function listCollegeRankings(collegeId: string): Promise<RankingDoc[]> {
     return findLean<RankingDoc>(
         Ranking,
-        { college: collegeId, status: 'active' },
+        { college: collegeId, status: 'active', publisher: { $ne: 'NIRF (demonstration data)' } },
         { sort: { year: -1, rank: 1 }, limit: 20, projection: { publisher: 1, categoryName: 1, year: 1, rank: 1 } },
     );
 }

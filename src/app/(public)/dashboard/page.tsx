@@ -31,6 +31,16 @@ export default async function DashboardOverviewPage() {
 
     return (
         <div className="space-y-4">
+            <section className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-navy-100 bg-navy-50 p-4 sm:p-5">
+                <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-wider text-navy-600">Free student tool</p>
+                    <h2 className="mt-1 text-lg font-extrabold text-navy-800">Make your admissions action plan</h2>
+                    <p className="mt-1 text-sm text-ink-soft">Track personal target dates, application statuses and checklists for your shortlisted colleges. Saved in this browser.</p>
+                </div>
+                <Link href="/admission-planner" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-navy-700 px-4 text-sm font-bold text-white hover:bg-navy-900">
+                    Open admission planner <span className="ml-2" aria-hidden="true">→</span>
+                </Link>
+            </section>
             <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {stats.map((stat) => (
                     <li key={stat.label}>

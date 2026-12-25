@@ -51,16 +51,16 @@ async function safeCount(label: string, run: () => Promise<number>): Promise<num
  * lossless here.
  */
 export const getAdminBadgeCounts = cached(
-    async (): Promise<AdminBadgeCounts> => {
+    async (access: { leads: boolean; reviews: boolean; articles: boolean }): Promise<AdminBadgeCounts> => {
         const [newLeads, pendingReviews, draftContent] = await Promise.all([
-            safeCount('leads.new', () => countLeads({ status: 'new' })),
-            safeCount('reviews.pending', () => countPendingReviews()),
-            safeCount('articles.draft', () => countDraftArticles()),
+            access.leads ? safeCount('leads.new', () => countLeads({ status: 'new', isDeleted: { $ne: true } })) : 0,
+            access.reviews ? safeCount('reviews.pending', () => countPendingReviews()) : 0,
+            access.articles ? safeCount('articles.draft', () => countDraftArticles()) : 0,
         ]);
 
         return { newLeads, pendingReviews, draftContent };
     },
-    ['admin-badge-counts'],
+    ['admin-badge-counts-permission-scoped-v1'],
     { tags: [CACHE_TAGS.adminCounts], revalidate: CACHE_TTL.short },
 );
 
