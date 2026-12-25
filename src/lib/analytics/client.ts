@@ -3,6 +3,7 @@
 import { isSearchAnalyticsEvent, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS, MAX_ANALYTICS_BATCH_EVENTS, type AnalyticsPayload } from './events';
 import { isIntakeAnalyticsEvent, safeIntakeAnalyticsProperties } from '@/lib/intake-analytics-privacy';
+import { isShortlistAnalyticsEvent, safeShortlistAnalyticsProperties } from '@/lib/shortlist-analytics-privacy';
 import { safeBrowserIntakeAttribution } from '@/lib/intake-attribution';
 
 /**
@@ -58,11 +59,12 @@ function deviceType(): 'mobile' | 'tablet' | 'desktop' {
 function privacySafePayload(payload: AnalyticsPayload): AnalyticsPayload {
     if (isSearchAnalyticsEvent(payload.name)) return { name: payload.name, properties: safeSearchAnalyticsProperties(payload.name, payload.properties) };
     if (isIntakeAnalyticsEvent(payload.name)) return { name: payload.name, properties: safeIntakeAnalyticsProperties(payload.name, payload.properties) };
+    if (isShortlistAnalyticsEvent(payload.name)) return { name: payload.name, properties: safeShortlistAnalyticsProperties(payload.name, payload.properties) };
     return { ...payload, path: safeAnalyticsPath(payload.path) };
 }
 
 function enrich(payload: AnalyticsPayload) {
-    if (isSearchAnalyticsEvent(payload.name) || isIntakeAnalyticsEvent(payload.name)) return privacySafePayload(payload);
+    if (isSearchAnalyticsEvent(payload.name) || isIntakeAnalyticsEvent(payload.name) || isShortlistAnalyticsEvent(payload.name)) return privacySafePayload(payload);
     return {
         ...payload,
         path: safeAnalyticsPath(payload.path ?? window.location.pathname),

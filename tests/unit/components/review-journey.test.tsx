@@ -36,7 +36,7 @@ describe('public review experience', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Submit review' }));
         const receipt = await screen.findByRole('status');
         await waitFor(() => expect(receipt).toHaveFocus());
-        expect(receipt).toHaveTextContent('Your review is not published yet');
+        expect(receipt).toHaveTextContent('New reviews are not published automatically');
         expect(mocks.submit).toHaveBeenCalledWith(expect.objectContaining({ isAnonymous: true, passingYear: undefined }));
     });
 });

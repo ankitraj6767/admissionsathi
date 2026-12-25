@@ -12,35 +12,40 @@ import { recordAudit } from '@/services/audit.service';
 import { CACHE_TAGS } from '@/lib/cache';
 import type { ActionResult } from '@/types/common';
 
-/** Public review submission. Always lands in moderation. */
+const GUEST_REVIEW_RECEIPT = 'Submission processed. If eligible and new, it will be held for moderation. Duplicate submissions do not create another review. Publication is not guaranteed.';
+
+/** Public review submission. Guests may submit without login, but an
+ * unverified claimed email never establishes account ownership. */
 export async function submitReviewAction(input: unknown): Promise<ActionResult<{ id: string }>> {
     return runAction({ action: 'review.submit' }, async () => {
         const data = reviewFormSchema.parse(input);
-        if (data.website) return succeed({ id: 'ignored' }, 'Thanks! Your review is under moderation.');
+        if (data.website) return succeed({ id: 'received' }, GUEST_REVIEW_RECEIPT);
 
         const deviceLimit = await rateLimit({ key: 'review:create:device', limit: 12, windowSeconds: 3600 });
         if (!deviceLimit.success) return fail('Too many review requests. Try again later.', 'RATE_LIMITED');
-        const limited = await rateLimit({ ...RATE_LIMITS.reviewCreate, identifier: reviewRateIdentity('email', data.email) });
-        if (!limited.success) {
-            return fail('You have submitted several reviews recently. Try again later.', 'RATE_LIMITED');
-        }
-
         const actor = await getCurrentActor();
-        if (actor) {
-            const accountLimit = await rateLimit({ key: 'review:create:account', limit: 6, windowSeconds: 3600, identifier: reviewRateIdentity('account', actor.id) });
-            if (!accountLimit.success) return fail('Too many review requests. Try again later.', 'RATE_LIMITED');
+        if (actor && data.email !== actor.email.trim().toLowerCase()) {
+            return fail('Use the email on your signed-in account, or sign out to submit as a guest.', 'VALIDATION');
         }
+        // A guest-supplied email cannot exhaust the signed account's quota.
+        // The signed limit retains the previous stricter three/hour ceiling.
+        const limited = actor
+            ? await rateLimit({ key: 'review:create:account', limit: RATE_LIMITS.reviewCreate.limit,
+                windowSeconds: RATE_LIMITS.reviewCreate.windowSeconds, identifier: reviewRateIdentity('account', actor.id) })
+            : await rateLimit({ ...RATE_LIMITS.reviewCreate, identifier: reviewRateIdentity('email', data.email) });
+        if (!limited.success) return fail('Too many review requests. Try again later.', 'RATE_LIMITED');
         const { ipHash } = await clientFingerprint();
 
-        const outcome = await submitReview({ ...data, userId: actor?.id, ipHash }).catch(() => {
+        const outcome = await submitReview({ ...data, email: actor?.email.trim().toLowerCase() ?? data.email,
+            userId: actor?.id, ipHash }).catch(() => {
             throw new Error('Review receipt could not be confirmed. Please try again later.');
         });
 
         if (outcome.status === 'college_not_found') throw new NotFoundError('College not found.');
         if (outcome.status === 'duplicate') {
-            return fail('You have already reviewed this college in the last 30 days.', 'DUPLICATE');
+            if (!actor) return succeed({ id: 'received' }, GUEST_REVIEW_RECEIPT);
+            return fail('A review from this account already exists for this college in the last 30 days. No new review was created.', 'DUPLICATE');
         }
-
         await recordAudit({
             actor,
             action: 'review.submit',
@@ -51,10 +56,8 @@ export async function submitReviewAction(input: unknown): Promise<ActionResult<{
         });
 
         revalidatePath(`/colleges/${outcome.collegeSlug}/reviews`);
-        return succeed(
-            { id: outcome.id },
-            'Review received for moderation. Publication is not guaranteed.',
-        );
+        return actor ? succeed({ id: outcome.id }, 'Review received for moderation. Publication is not guaranteed.')
+            : succeed({ id: 'received' }, GUEST_REVIEW_RECEIPT);
     });
 }
 

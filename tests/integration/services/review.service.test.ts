@@ -152,6 +152,18 @@ describe('submitReview', () => {
         expect(await submitReview({ ...reviewInput(String(college._id), { email: 'another@example.com' }), userId })).toEqual({ status: 'duplicate' });
     });
 
+    it('guest email claim cannot prevent account owner review or probe an account review via guest scope', async () => {
+        const college = await seedCollege();
+        const userId = String(new Types.ObjectId());
+        const guest = await submitReview(reviewInput(String(college._id)));
+        expect(guest.status).toBe('created');
+        const signed = await submitReview({ ...reviewInput(String(college._id)), userId });
+        expect(signed.status).toBe('created');
+        expect(await submitReview({ ...reviewInput(String(college._id)), userId })).toEqual({ status: 'duplicate' });
+        expect(await submitReview(reviewInput(String(college._id)))).toEqual({ status: 'duplicate' });
+        expect(await Review.countDocuments({})).toBe(2);
+    });
+
     it('admits only one of simultaneous guest submissions with the same contact', async () => {
         const college = await seedCollege();
         const attempts = await Promise.all([submitReview(reviewInput(String(college._id))), submitReview(reviewInput(String(college._id)))]);
@@ -250,6 +262,10 @@ describe('moderateReview', () => {
         const keep = await seedReview(college._id, { ratings: { ...RATINGS, overall: 4 }, isFeatured: true });
         const malformed = await seedReview(college._id, { email: 'broken@example.com' });
         await Review.collection.updateOne({ _id: malformed._id }, { $set: { 'ratings.overall': 999 } });
+        const arrayRating = await seedReview(college._id, { email: 'array@example.com' });
+        await Review.collection.updateOne({ _id: arrayRating._id }, { $set: { 'ratings.overall': [4, 5] } });
+        expect(await aggregateApprovedReviews()).toMatchObject({ total: 1, average: 4 });
+        expect((await listApprovedReviews()).total).toBe(1);
         await recomputeCollegeRating(String(college._id));
         expect((await College.findById(college._id).lean())?.rating).toMatchObject({ overall: 4, count: 1 });
         await moderateReview({ id: String(keep._id), moderationStatus: 'hidden', moderatorId: MODERATOR_ID, isFeatured: true });

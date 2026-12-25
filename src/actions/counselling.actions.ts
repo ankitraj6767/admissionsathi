@@ -15,6 +15,7 @@ import {
     submitBookingFeedback,
 } from '@/services/counselling.service';
 import { getCurrentActor, requireActor } from '@/lib/auth/session';
+import { parseExplicitBookingTime } from '@/lib/counselling/student-booking-time';
 import { guardPublicIntake } from '@/lib/public-intake-guard';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
 import { can, isStaff } from '@/lib/auth/rbac';
@@ -42,7 +43,7 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
             return fail('Too many booking attempts. Please try again later.', 'RATE_LIMITED');
         }
 
-        const scheduled = new Date(data.scheduledAt);
+        const scheduled = parseExplicitBookingTime(data.scheduledAt);
         if (!Number.isFinite(scheduled.getTime())) {
             return fail('Choose a slot in the future.', 'VALIDATION', { scheduledAt: ['Pick a valid slot'] });
         }
@@ -84,7 +85,7 @@ export async function rescheduleBookingAction(input: unknown): Promise<ActionRes
         if (booking.userId !== actor.id && !staff) throw new NotFoundError('Booking not found.');
         const ownerId = staff ? undefined : actor.id;
 
-        const scheduled = new Date(data.scheduledAt);
+        const scheduled = parseExplicitBookingTime(data.scheduledAt);
         if (!Number.isFinite(scheduled.getTime()) || scheduled.getTime() <= Date.now()) {
             return fail('Choose a slot in the future.', 'VALIDATION', { scheduledAt: ['Pick a valid slot'] });
         }

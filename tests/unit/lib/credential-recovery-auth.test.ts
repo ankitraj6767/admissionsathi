@@ -58,9 +58,20 @@ describe('credential versions and live Auth.js revocation', () => {
         mocks.update.mockResolvedValueOnce({ matchedCount: 0 });
         expect(await credentials.authorize({ email, password: 'Password1' })).toBeNull();
         expect(mocks.update).toHaveBeenCalledWith(expect.objectContaining({
-            _id: id, email, passwordHash: 'old-hash', status: 'active', $and: expect.arrayContaining([{ credentialVersion: 2 }]),
+            _id: id, email, passwordHash: 'old-hash', status: 'active', selfClosedAt: null, $expr: expect.any(Object), $and: expect.arrayContaining([{ credentialVersion: 2 }]),
         }), expect.anything());
         expect(await credentials.authorize({ email, password: 'Password1' })).toMatchObject({ id, credentialVersion: 2 });
+    });
+    it.each([{ selfClosedAt: new Date() }, { email: `deleted-${id}@deleted.invalid` }])('denies recreated credential and live session on a closed historical row %#', async (closure) => {
+        const closed = { ...row, ...closure, passwordHash: 'old-hash', emailVerified: new Date() };
+        mocks.exec.mockResolvedValue(closed);
+        mocks.live.mockResolvedValue(closed);
+        expect(await credentials.authorize({ email: closed.email, password: 'Password1' })).toBeNull();
+        expect(await jwt({ uid: id, credentialVersion: 2 })).toBeNull();
+        expect(await signInGoogle({ email: closed.email }, { email: closed.email, email_verified: true })).toBe(false);
+        expect(mocks.verify).not.toHaveBeenCalled();
+        expect(mocks.update).not.toHaveBeenCalled();
+        expect(mocks.create).not.toHaveBeenCalled();
     });
     it('uses an atomic failed-attempt increment/lock under the exact credential guard', async () => {
         mocks.verify.mockResolvedValue(false);

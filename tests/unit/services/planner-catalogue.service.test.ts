@@ -37,7 +37,8 @@ describe('planner public catalogue service', () => {
         });
         expect(mocks.colleges).toHaveBeenCalledWith(['demo-college', 'published', 'missing'], expect.objectContaining({ name: 1, slug: 1 }));
         const pipeline = mocks.aggregate.mock.calls[0][1];
-        expect(pipeline).toContainEqual({ $match: { 'canonical.status': 'published', 'canonical.isDeleted': { $ne: true } } });
+        expect(pipeline).toContainEqual({ $match: { 'canonical.0': { $exists: true } } });
+        expect(pipeline).toContainEqual({ $lookup: expect.objectContaining({ pipeline: [{ $match: { status: 'published', isDeleted: { $ne: true } } }, { $project: { _id: 1 } }, { $limit: 1 }] }) });
         expect(pipeline[0].$match).toMatchObject({ college: { $in: ['public-id'] }, status: 'active' });
     });
 

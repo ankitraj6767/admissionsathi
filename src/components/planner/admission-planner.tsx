@@ -3,6 +3,8 @@
 import { Suspense, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PlannerCatalogueImportFromLocation, type PlannerAddResult } from '@/components/planner/planner-catalogue-import';
+import { PlannerBackupPanel } from '@/components/planner/planner-backup-panel';
+import { mergePlannerBackup, type PlannerBackupMerge } from '@/lib/planner-backup';
 import { createPlannerLocalStore } from '@/lib/planner-local-store';
 import { calendarEligiblePlans, downloadPlannerCalendar } from '@/lib/planner-calendar';
 import {
@@ -274,6 +276,22 @@ export function AdmissionPlanner() {
         setError('');
     }
 
+    function restoreBackup(incoming: PlanItem[]): PlannerBackupMerge {
+        // Read and merge against the latest storage snapshot only after the
+        // student explicitly confirms. No overwrite of concurrent edits.
+        let outcome = mergePlannerBackup(store.refresh(), incoming);
+        if (!outcome.ok || outcome.added === 0) return outcome;
+        const mutation = store.mutate(latest => {
+            outcome = mergePlannerBackup(latest, incoming);
+            if (!outcome.ok) return outcome;
+            if (outcome.added === 0) return { ok: false, error: 'The missing plans were already added. No plans changed.' };
+            return outcome;
+        });
+        if (!mutation.ok) return mutation;
+        setFilter('all'); setQuery('');
+        return outcome;
+    }
+
     function onExportCalendar() {
         const latest = store.refresh();
         if (calendarEligiblePlans(latest).length === 0) { setCalendarNotice('No active plans have a personal target date now.'); return; }
@@ -326,6 +344,8 @@ export function AdmissionPlanner() {
                     onClick={onExportCalendar}>Download calendar (.ics)</button>
                 <p role="status" className={calendarNotice ? 'mt-3 w-full text-sm font-semibold text-navy-700' : 'sr-only'}>{calendarNotice}</p>
             </section>
+
+            <PlannerBackupPanel items={items} storageAvailable={storageAvailable} getLatest={store.refresh} onRestore={restoreBackup} />
 
             <div id="catalogue-import" className="scroll-mt-24">
                 <Suspense fallback={<p role="status" className="rounded-xl bg-white p-4 text-sm text-ink-soft">Loading catalogue import options…</p>}>

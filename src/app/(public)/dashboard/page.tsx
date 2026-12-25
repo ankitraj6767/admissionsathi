@@ -1,6 +1,8 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge, IconTile } from '@/components/ui/primitives';
+import { DashboardReadUnavailable } from '@/components/dashboard/dashboard-read-unavailable';
+import { readDashboardSection } from '@/lib/dashboard-read-health';
 import { DashboardEmpty, DashboardTools } from '@/components/dashboard/dashboard-ui';
 import { requireAuthPage } from '@/lib/auth/session';
 import { listSavedItems } from '@/services/saved.service';
@@ -12,12 +14,16 @@ import { bookingDateLabel, bookingStatus, dashboardAmount, dashboardRate, dashbo
 
 export default async function DashboardOverviewPage() {
     const actor = await requireAuthPage();
-    const [saved, bookings, predictions, loans] = await Promise.all([
-        listSavedItems(actor.id, { limit: 6 }),
-        getBookingsForUser(actor.id),
-        listUserPredictionSessions(actor.id, 5),
-        listUserLoanCalculations(actor.id, 5),
+    const [savedRead, bookingRead, predictionRead, loanRead] = await Promise.all([
+        readDashboardSection(() => listSavedItems(actor.id, { limit: 6 })),
+        readDashboardSection(() => getBookingsForUser(actor.id)),
+        readDashboardSection(() => listUserPredictionSessions(actor.id, 5)),
+        readDashboardSection(() => listUserLoanCalculations(actor.id, 5)),
     ]);
+    const saved = savedRead ?? [];
+    const bookings = bookingRead ?? [];
+    const predictions = predictionRead ?? [];
+    const loans = loanRead ?? [];
 
     // The authenticated dashboard is request-dynamic; take one server-time snapshot.
     // eslint-disable-next-line react-hooks/purity
@@ -25,10 +31,10 @@ export default async function DashboardOverviewPage() {
     const { upcoming, unscheduled } = groupDashboardBookings(bookings, now);
     // These are capped recent lists, not account totals. Display only what was fetched.
     const activity = [
-        { label: 'Saved items', value: saved.length, cap: 6, icon: 'Bookmark', href: '/dashboard/saved' },
-        { label: 'Bookings', value: bookings.length, cap: 50, icon: 'CalendarCheck', href: '/dashboard/bookings' },
-        { label: 'Predictor runs', value: predictions.length, cap: 5, icon: 'Target', href: '/dashboard/predictions' },
-        { label: 'Loan calculations', value: loans.length, cap: 5, icon: 'Calculator', href: '/dashboard/loans' },
+        { label: 'Saved items', value: savedRead?.length, cap: 6, icon: 'Bookmark', href: '/dashboard/saved' },
+        { label: 'Bookings', value: bookingRead?.length, cap: 50, icon: 'CalendarCheck', href: '/dashboard/bookings' },
+        { label: 'Predictor runs', value: predictionRead?.length, cap: 5, icon: 'Target', href: '/dashboard/predictions' },
+        { label: 'Loan calculations', value: loanRead?.length, cap: 5, icon: 'Calculator', href: '/dashboard/loans' },
     ];
 
     return (
@@ -38,7 +44,7 @@ export default async function DashboardOverviewPage() {
 
             <SectionCard title="Upcoming counselling" icon="CalendarCheck" description="Nearest future sessions from your recent account bookings." actions={<Link href="/dashboard/bookings" className="link-more">All bookings →</Link>}>
                 {unscheduled.length > 0 ? <p className="mb-3 rounded-xl border border-orange-100 bg-orange-50 p-3 text-sm leading-relaxed text-orange-700">{unscheduled.length} active booking {unscheduled.length === 1 ? 'record has' : 'records have'} no scheduled time recorded. Check your bookings for details.</p> : null}
-                {upcoming.length === 0 ? (
+                {bookingRead === null ? <DashboardReadUnavailable title="Could not load your bookings" /> : upcoming.length === 0 ? (
                     <DashboardEmpty icon="CalendarCheck" title="No upcoming scheduled sessions in this list" description="Book free counselling when you need help reviewing your shortlist, application steps or next decisions." actions={[{ label: 'Book free counselling', href: '/book-counselling' }, { label: 'My bookings', href: '/dashboard/bookings' }]} />
                 ) : (
                     <ul className="space-y-2">
@@ -71,8 +77,13 @@ export default async function DashboardOverviewPage() {
                                 <IconTile icon={stat.icon} tone="navy" size="sm" />
                                 <span className="break-words text-sm font-bold leading-snug text-navy-900">{stat.label}</span>
                                 <span className="flex flex-wrap items-baseline gap-1.5">
-                                    <span className="text-lg font-extrabold text-navy-900 tabular-nums">{stat.value}</span>
-                                    <span className="text-xs text-ink-soft">shown · up to {stat.cap}</span>
+                                    {stat.value === undefined ? <>
+                                        <span className="text-sm font-extrabold text-navy-900">Unavailable</span>
+                                        <span className="text-xs text-ink-soft">Count not confirmed</span>
+                                    </> : <>
+                                        <span className="text-lg font-extrabold text-navy-900 tabular-nums">{stat.value}</span>
+                                        <span className="text-xs text-ink-soft">shown · up to {stat.cap}</span>
+                                    </>}
                                 </span>
                             </Link>
                         </li>
@@ -82,7 +93,7 @@ export default async function DashboardOverviewPage() {
 
             <div className="grid min-w-0 gap-4 xl:grid-cols-2">
                 <SectionCard title="Recently saved" icon="Bookmark" actions={<Link href="/dashboard/saved" className="link-more">View saved →</Link>}>
-                    {saved.length === 0 ? (
+                    {savedRead === null ? <DashboardReadUnavailable title="Could not load saved items" /> : saved.length === 0 ? (
                         <DashboardEmpty icon="Bookmark" title="Nothing saved yet" description="Save college profiles to create a shortlist you can return to from this account." actions={[{ label: 'Browse colleges', href: '/colleges' }, { label: 'Find matches', href: '/college-match' }]} />
                     ) : (
                         <ul className="space-y-2">
@@ -96,7 +107,7 @@ export default async function DashboardOverviewPage() {
                                                 <Badge tone="neutral">{savedTypeMeta(item.entityType).label}</Badge>
                                             </Link>
                                         ) : (
-                                            <div className="p-3 text-sm text-ink"><p className="break-words font-semibold">{item.entityName}</p><p className="mt-1 text-xs text-ink-soft">Saved link unavailable</p></div>
+                                            <div className="p-3 text-sm text-ink"><p className="break-words font-semibold">{item.entityName}</p><p className="mt-1 text-xs text-ink-soft">{item.availability === 'unconfirmed' ? 'Saved link temporarily unconfirmed' : 'Saved item no longer available in the public catalogue'}</p></div>
                                         )}
                                     </li>
                                 );
@@ -106,7 +117,7 @@ export default async function DashboardOverviewPage() {
                 </SectionCard>
 
                 <SectionCard title="Latest predictor runs" icon="Target" actions={<Link href="/dashboard/predictions" className="link-more">History →</Link>}>
-                    {predictions.length === 0 ? (
+                    {predictionRead === null ? <DashboardReadUnavailable title="Could not load predictor history" /> : predictions.length === 0 ? (
                         <DashboardEmpty icon="Target" title="No predictor runs yet" description="Explore past cutoff-based estimates where data is available, and confirm the current official admission rules." actions={[{ label: 'Open predictors', href: '/predictors' }, { label: 'Compare priorities', href: '/college-decision' }]} />
                     ) : (
                         <ul className="space-y-2">
@@ -122,7 +133,7 @@ export default async function DashboardOverviewPage() {
             </div>
 
             <SectionCard title="Recent loan calculations" icon="Calculator" description="Saved estimates, not current lender offers." actions={<Link href="/dashboard/loans" className="link-more">All scenarios →</Link>}>
-                {loans.length === 0 ? <DashboardEmpty icon="Calculator" title="No saved loan calculations" description="Review education costs and save an EMI scenario if you want to compare your own estimates." actions={[{ label: 'Open calculator', href: '/education-loans/calculator' }, { label: 'Explore scholarships', href: '/scholarships' }]} /> : (
+                {loanRead === null ? <DashboardReadUnavailable title="Could not load loan calculations" /> : loans.length === 0 ? <DashboardEmpty icon="Calculator" title="No saved loan calculations" description="Review education costs and save an EMI scenario if you want to compare your own estimates." actions={[{ label: 'Open calculator', href: '/education-loans/calculator' }, { label: 'Explore scholarships', href: '/scholarships' }]} /> : (
                     <ul className="space-y-2">
                         {loans.map((loan) => (
                             <li key={String(loan._id)} className="flex min-w-0 flex-wrap items-start justify-between gap-2 rounded-xl border border-line p-3 text-sm">

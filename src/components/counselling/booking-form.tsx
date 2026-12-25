@@ -31,6 +31,7 @@ export interface BookingFormProps {
     counsellorSlug?: string;
     counsellorName?: string;
     sessionMinutes?: number;
+    sessionModes?: string[];
     defaultType?: BookingFormValues['type'];
     collegeSlug?: string;
     examSlug?: string;
@@ -65,7 +66,7 @@ export function ReferredBookingForm(props: PublicProps) {
 export function PublicBookingForm({ slots, ...props }: PublicProps) {
     const pooled = useSyncExternalStore(subscribe, readSlots, noBuildSlots);
     const options = slots ?? pooled;
-    if (!options) return <div role="status">Loading available times…</div>;
+    if (!options) return <div role="status">Loading preferred request times…</div>;
     return <BookingForm {...props} slots={options} />;
 }
 
@@ -78,11 +79,16 @@ export function BookingForm({
     counsellorSlug,
     counsellorName,
     sessionMinutes,
+    sessionModes,
     defaultType = 'general',
     collegeSlug,
     examSlug,
     courseSlug,
 }: BookingFormProps) {
+    const modeOptions = ([
+        { label: 'Video call', value: 'Video Call' },
+        { label: 'Phone call', value: 'Phone Call' },
+    ] as const).filter(option => !counsellorSlug || !sessionModes?.length || sessionModes.includes(option.value));
     const id = useId();
     const successRef = useRef<HTMLDivElement>(null);
     const errorRef = useRef<HTMLParagraphElement>(null);
@@ -114,7 +120,7 @@ export function BookingForm({
         defaultValues: {
             counsellorSlug: counsellorSlug ?? '',
             type: defaultType,
-            mode: 'Video Call',
+            mode: modeOptions[0]?.value ?? 'Video Call',
             name: '',
             phone: '',
             email: '',
@@ -146,6 +152,11 @@ export function BookingForm({
 
     const onSubmit = async (values: BookingFormValues) => {
         setServerError(null);
+        if (!modeOptions.some(option => option.value === values.mode)) {
+            setError('mode', { message: 'Choose an offered session mode.' });
+            setFocus('mode');
+            return;
+        }
         if (!slots.some((slot) => slot.iso === values.scheduledAt) || Date.parse(values.scheduledAt) <= Date.now()) {
             setError('scheduledAt', { message: 'Choose a future time from the current list.' });
             slotRef.current?.focus();
@@ -261,7 +272,7 @@ export function BookingForm({
                 <legend className="mb-2 text-[12px] font-bold uppercase tracking-wide text-ink-soft">
                     2. Choose a preferred time (IST) *
                 </legend>
-                <p id={fieldId('slot-hint')} className="mb-2 text-xs leading-relaxed text-ink-soft">{counsellorSlug ? 'Times listed from this counsellor’s calendar, subject to change.' : 'These are suggested request times, not live counsellor availability.'} All times are India Standard Time (UTC+5:30).</p>
+                <p id={fieldId('slot-hint')} className="mb-2 text-xs leading-relaxed text-ink-soft">{counsellorSlug ? 'These preferred times are based on the counsellor’s configured hours and recorded reservations, subject to change. The request does not reserve a slot.' : 'These are suggested request times, not live counsellor availability.'} All times are India Standard Time (UTC+5:30).</p>
                 {grouped.length === 0 ? (
                     <p className="rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[12px] text-orange-700">
                         No requestable times are listed right now. Choose another counsellor or contact the team to ask about availability.
@@ -325,10 +336,9 @@ export function BookingForm({
                 <Field label="Mode" htmlFor={fieldId('mode')} error={errors.mode?.message}>
                     <Select
                         id={fieldId('mode')}
-                        options={[
-                            { label: 'Video call', value: 'Video Call' },
-                            { label: 'Phone call', value: 'Phone Call' },
-                        ]}
+                        options={modeOptions}
+                        disabled={modeOptions.length === 0}
+                        placeholder={modeOptions.length === 0 ? 'No supported session mode listed' : undefined}
                         aria-describedby={errors.mode ? errId('mode') : undefined} {...register('mode')}
                     />
                 </Field>
@@ -375,7 +385,7 @@ export function BookingForm({
                 </p>
             ) : null}
 
-            <Button type="submit" variant="primary" size="lg" full className="mt-4" disabled={isSubmitting || grouped.length === 0} loading={isSubmitting} loadingText="Submitting…">
+            <Button type="submit" variant="primary" size="lg" full className="mt-4" disabled={isSubmitting || grouped.length === 0 || modeOptions.length === 0} loading={isSubmitting} loadingText="Submitting…">
                 Request free session
                 <CalendarCheck className="h-4 w-4" aria-hidden />
             </Button>

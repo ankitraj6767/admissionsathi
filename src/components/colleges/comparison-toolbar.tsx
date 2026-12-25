@@ -32,7 +32,7 @@ export function ComparisonToolbar({
     canRestore?: boolean;
 }) {
     const router = useRouter();
-    const { slugs: savedSlugs, ready, replace, max } = useComparison(4);
+    const { slugs: savedSlugs, ready, storageAvailable, replace, max } = useComparison(4);
     const slugs = initialSlugs;
     const [term, setTerm] = useState('');
     const [hits, setHits] = useState<SuggestHit[]>([]);
@@ -128,10 +128,11 @@ export function ComparisonToolbar({
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-lg font-extrabold text-navy-800">Your comparison shortlist</h2>
-                    <p className="mt-1 text-sm text-ink-soft">Select up to four colleges to review them side by side.</p>
+                    <p className="mt-1 text-sm text-ink-soft">Select up to four colleges to review them side by side. This comparison tray belongs to this browser profile, not your account.</p>
                 </div>
                 <span className="rounded-full bg-navy-50 px-3 py-1 text-sm font-bold text-navy-700">{slugs.length}/{max} selected</span>
             </div>
+            {storageAvailable === false && <p role="status" className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-xs text-orange-700">Browser storage is unavailable or unreadable. New comparison changes stay in this session only; reload may discard them.</p>}
             {restore && (
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-100 bg-navy-50 p-3">
                     <p className="text-sm text-navy-800">You have {savedSlugs.length} college{savedSlugs.length === 1 ? '' : 's'} in your saved comparison tray.</p>
@@ -141,7 +142,7 @@ export function ComparisonToolbar({
             {trayDiffers && (
                 <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-muted p-3">
                     <p className="min-w-0 flex-1 text-xs text-ink-soft">This page’s shortlist differs from the one stored in your browser.</p>
-                    <Button type="button" variant="outline" size="md" disabled={busy} onClick={() => { replace(slugs); setNotice('Comparison saved to your browser tray.'); }}>
+                    <Button type="button" variant="outline" size="md" disabled={busy} onClick={() => { replace(slugs); setNotice(storageAvailable === false ? 'Comparison kept for this session.' : 'Comparison saved to your browser tray.'); }}>
                         Save selection to tray
                     </Button>
                 </div>

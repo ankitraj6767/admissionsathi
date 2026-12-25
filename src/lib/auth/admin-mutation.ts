@@ -3,6 +3,7 @@ import type { AdminResource } from '@/config/admin-resources';
 import { PERMISSIONS, ROLES, type Permission } from '@/config/permissions';
 import { ConflictError } from '@/lib/action-helpers';
 import { changesLoginEmail } from './owner-safety';
+import { isClosedAccountTombstone } from './closed-account';
 import { AuthorizationError, can, isStaff, resolvePermissions, type SessionActor } from './rbac';
 
 type Values = Record<string, unknown>;
@@ -80,6 +81,10 @@ export function authorizeAdminMutation(
     }
 
     if (resource.model !== 'User') return;
+    if (!can(actor, 'users.manage')) throw new AuthorizationError('Managing accounts requires users.manage.');
+    if (previous && isClosedAccountTombstone(previous)) {
+        throw new AuthorizationError('A self-closed account cannot be restored, reassigned or edited. Keep its historical owner ID anonymised.');
+    }
 
     if (Object.hasOwn(values, 'email') && (typeof values.email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))) {
         throw new ConflictError('Enter a valid account email address.');
@@ -106,19 +111,34 @@ export function authorizeAdminMutation(
     if (accessChanged && !ordinaryCreation && !managesRoles) {
         throw new AuthorizationError('Changing user roles, grants or denials requires roles.manage.');
     }
-    // Do not let a delegated role manager grant privileges they themselves lack.
+    // Do not let an actor grant privileges they themselves lack, including
+    // explicit denials on an otherwise powerful Super Admin.
     if (accessChanged && nextEffective.some((permission) => !oldEffective.includes(permission) && !can(actor, permission))) {
         throw new AuthorizationError('Cannot grant a permission you do not hold.');
     }
-    const privilegedAccount = oldRoles.some((role) => role !== 'student') || oldEffective.length > 0;
-    if (privilegedAccount && !managesRoles) {
-        const emailChanged = typeof values.email === 'string'
-            && values.email.trim().toLowerCase() !== String(previous?.email ?? '').trim().toLowerCase();
-        const phoneChanged = Object.hasOwn(values, 'phone')
-            && String(values.phone ?? '').trim() !== String(previous?.phone ?? '').trim();
-        if (emailChanged || phoneChanged) {
-            throw new AuthorizationError('Changing the login identity of a staff or privileged account requires roles.manage.');
-        }
+    const privilegedAccount = [...oldRoles, ...nextRoles].some((role) => role !== 'student')
+        || oldEffective.length > 0 || nextEffective.length > 0;
+    const statusChanged = previous !== null && Object.hasOwn(values, 'status') && values.status !== previous.status;
+    const activityChanged = previous !== null && (
+        statusChanged || operation === 'delete' || (operation === 'restore' && previous.isDeleted === true)
+    );
+    const identityChanged = previous !== null && (
+        changesLoginEmail(previous, values) || (Object.hasOwn(values, 'phone')
+            && String(values.phone ?? '').trim() !== String(previous.phone ?? '').trim())
+    );
+    // Deactivating, restoring or reassigning a staff account changes access
+    // as substantially as editing its role list. Unchanged form fields are
+    // not access operations.
+    const privilegedChange = privilegedAccount && (activityChanged || identityChanged);
+    if (privilegedChange && !managesRoles) {
+        throw new AuthorizationError('Changing staff account access state or login identity requires roles.manage.');
+    }
+    // Match the delegated role-matrix boundary: a manager cannot manipulate
+    // an account whose previous OR resulting effective access exceeds their
+    // own. This includes downgrades and restoration, not only added grants.
+    if (!superAdmin && (privilegedChange || (accessChanged && !ordinaryCreation))
+        && [...oldEffective, ...nextEffective].some(permission => !can(actor, permission))) {
+        throw new AuthorizationError('Cannot change account access beyond your own permission scope.');
     }
 
     if (previous && String(previous._id) === actor.id && (

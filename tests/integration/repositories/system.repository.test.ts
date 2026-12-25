@@ -17,6 +17,7 @@ import {
     countUnreadNotifications,
     markNotificationSent,
     markNotificationsRead,
+    markNotificationReadForUser,
 } from '@/db/repositories/system.repository';
 
 const OWNER = String(new Types.ObjectId());
@@ -326,12 +327,16 @@ describe('notification queue — outcomes', () => {
 
 describe('public notification visibility', () => {
     it('only exposes and counts sent, owner-scoped in-app notifications', async () => {
-        const sent = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent', audience: 'user' });
+        const sent = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent', audience: 'user', payload: { to: 'private@example.test' }, dedupeKey: 'private-key', providerReceiptId: 'private-receipt' });
         await seedNotification({ user: OWNER, channel: 'in_app', state: 'queued' });
         await seedNotification({ user: OWNER, channel: 'in_app', state: 'cancelled' });
         await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent', audience: 'staff' });
         await seedNotification({ user: ATTACKER, channel: 'in_app', state: 'sent' });
-        expect((await listNotificationsForUser(OWNER)).map(row => String(row._id))).toEqual([String(sent._id)]);
+        const rows = await listNotificationsForUser(OWNER);
+        expect(rows.map(row => String(row._id))).toEqual([String(sent._id)]);
+        for (const privateField of ['user', 'payload', 'dedupeKey', 'providerReceiptId', 'lastError']) {
+            expect(rows[0]).not.toHaveProperty(privateField);
+        }
         expect(await countUnreadNotifications(OWNER)).toBe(1);
         expect(await markNotificationsRead(OWNER)).toBe(1);
     });
@@ -372,6 +377,25 @@ describe('markNotificationsRead', () => {
 
         expect(await markNotificationsRead(OWNER, [String(first._id)])).toBe(1);
         expect((await Notification.findById(second._id).lean())?.readAt).toBeUndefined();
+    });
+
+    it('does not mark any rows for an explicit empty selection', async () => {
+        const row = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent' });
+        expect(await markNotificationsRead(OWNER, [])).toBe(0);
+        expect((await Notification.findById(row._id).lean())?.readAt).toBeUndefined();
+    });
+
+    it('counts explicit legacy null as unread and preserves the first read on repeat', async () => {
+        const row = await seedNotification({ user: OWNER, channel: 'in_app', state: 'sent', readAt: null });
+        expect(await countUnreadNotifications(OWNER)).toBe(1);
+        await markNotificationReadForUser(ATTACKER, String(row._id));
+        expect((await Notification.findById(row._id).lean())?.readAt).toBeNull();
+        await markNotificationReadForUser(OWNER, String(row._id));
+        const first = (await Notification.findById(row._id).lean())?.readAt;
+        expect(first).toBeInstanceOf(Date);
+        await Promise.all([markNotificationReadForUser(OWNER, String(row._id)), markNotificationReadForUser(OWNER, String(row._id))]);
+        expect((await Notification.findById(row._id).lean())?.readAt).toEqual(first);
+        expect(await countUnreadNotifications(OWNER)).toBe(0);
     });
 
     it('skips rows that were already read', async () => {

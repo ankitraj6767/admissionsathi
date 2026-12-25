@@ -5,6 +5,7 @@ import { createAnalyticsEvent, createAnalyticsEvents, createSearchQueries } from
 import { isSearchAnalyticsEvent, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties, searchAnalyticsTopic } from '@/lib/search-privacy';
 import { logger } from '@/lib/logger';
 import { isIntakeAnalyticsEvent, safeIntakeAnalyticsProperties } from '@/lib/intake-analytics-privacy';
+import { isShortlistAnalyticsEvent, safeShortlistAnalyticsProperties } from '@/lib/shortlist-analytics-privacy';
 
 export interface RecordEventInput {
     name: string;
@@ -26,6 +27,7 @@ function analyticsRow(input: RecordEventInput): Record<string, unknown> {
         return { name: input.name, properties: safeSearchAnalyticsProperties(input.name, input.properties) };
     }
     if (isIntakeAnalyticsEvent(input.name)) return { name: input.name, properties: safeIntakeAnalyticsProperties(input.name, input.properties) };
+    if (isShortlistAnalyticsEvent(input.name)) return { name: input.name, properties: safeShortlistAnalyticsProperties(input.name, input.properties) };
     return {
         name: input.name,
         path: safeAnalyticsPath(input.path),

@@ -5,7 +5,7 @@ import type { BookingFormInput } from '@/schemas/counselling.schema';
 
 const mocks = vi.hoisted(() => ({
     find: vi.fn(), create: vi.fn(), lead: vi.fn(), activity: vi.fn(), notify: vi.fn(),
-    audit: vi.fn(), cancelNotices: vi.fn(), pick: vi.fn(), counsellor: vi.fn(), getById: vi.fn(), update: vi.fn(), reference: vi.fn(),
+    audit: vi.fn(), slots: vi.fn(), cancelNotices: vi.fn(), pick: vi.fn(), counsellor: vi.fn(), getById: vi.fn(), update: vi.fn(), reference: vi.fn(),
 }));
 vi.mock('@/db/repositories/counsellor.repository', () => ({
     findBookingByIdempotencyKey: mocks.find, createBooking: mocks.create, cancelQueuedBookingAppointmentNotices: mocks.cancelNotices,
@@ -17,6 +17,7 @@ vi.mock('@/db/repositories/lead.repository', () => ({
     normalizePhone: (s: string) => s.replace(/\D/g, '').slice(-10), addLeadActivity: mocks.activity,
 }));
 vi.mock('@/services/lead.service', () => ({ createLeadFromForm: mocks.lead }));
+vi.mock('@/services/counselling-public.service', () => ({ getAvailableSlots: mocks.slots }));
 vi.mock('@/services/notification.service', () => ({ queueNotification: mocks.notify }));
 vi.mock('@/services/audit.service', () => ({ recordAudit: mocks.audit }));
 vi.mock('@/lib/logger', () => ({ logger: { info: vi.fn() } }));
@@ -61,16 +62,36 @@ describe('counselling request truth', () => {
         expect(mocks.activity).toHaveBeenCalledWith(expect.objectContaining({ title: expect.stringContaining('Counselling requested') }));
     });
     it('never treats a staff meeting template and counsellor preference as availability', async () => {
-        mocks.counsellor.mockResolvedValue({ _id: 'c1', name: 'Counsellor', isAcceptingLeads: true, freeSessionMinutes: 45, meetingLinkTemplate: 'https://meet.google.com/example' });
-        const result = await createBookingFromForm(form({ counsellorSlug: 'c1', email: '' }));
+        mocks.counsellor.mockResolvedValue({ _id: 'c1', name: 'Counsellor', status: 'active', isAcceptingLeads: true, freeSessionMinutes: 45, meetingLinkTemplate: 'https://meet.google.com/example' });
+        const input = form({ counsellorSlug: 'c1', email: '' });
+        mocks.slots.mockResolvedValue([{ iso: input.scheduledAt }]);
+        const result = await createBookingFromForm(input);
         expect(result).toMatchObject({ status: 'requested', counsellorName: 'Counsellor' });
         expect(result.meetingLink).toBeUndefined();
         expect(mocks.notify.mock.calls.map(([v]) => v.channel)).toEqual(['whatsapp']);
     });
-    it('does not assign a named counsellor who does not accept leads', async () => {
-        mocks.counsellor.mockResolvedValue({ _id: 'c1', name: 'Unavailable', isAcceptingLeads: false });
-        const result = await createBookingFromForm(form({ counsellorSlug: 'c1' }));
-        expect(result.counsellorName).toBeUndefined();
+    it('never silently discards a named preference for stale or deleted profiles', async () => {
+        const input = form({ counsellorSlug: 'c1' });
+        for (const profile of [null, { status: 'active', isAcceptingLeads: false }, { status: 'active', isAcceptingLeads: true, isDeleted: true }, { status: 'archived', isAcceptingLeads: true }]) {
+            mocks.counsellor.mockResolvedValueOnce(profile);
+            await expect(createBookingFromForm(input)).rejects.toThrow(/preferred counsellor is no longer available/i);
+        }
+        expect(mocks.lead).not.toHaveBeenCalled();
+        expect(mocks.create).not.toHaveBeenCalled();
+        expect(mocks.notify).not.toHaveBeenCalled();
+    });
+    it('checks current named preference time and mode before writing and preserves exact old replay', async () => {
+        const input = form({ counsellorSlug: 'c1' });
+        mocks.counsellor.mockResolvedValue({ _id: 'c1', status: 'active', isAcceptingLeads: true, sessionModes: ['Phone Call'] });
+        await expect(createBookingFromForm(input)).rejects.toThrow(/does not offer/i);
+        mocks.counsellor.mockResolvedValue({ _id: 'c1', status: 'active', isAcceptingLeads: true });
+        mocks.slots.mockResolvedValue([]);
+        await expect(createBookingFromForm(input)).rejects.toThrow(/preferred time is no longer listed/i);
+        expect(mocks.lead).not.toHaveBeenCalled();
+        expect(mocks.create).not.toHaveBeenCalled();
+        mocks.find.mockResolvedValue(stored({ counsellorName: 'Previous confirmed preference' }));
+        expect(await createBookingFromForm(input)).toMatchObject({ reference: 'BK-001' });
+        expect(mocks.notify).not.toHaveBeenCalled();
     });
     it('replays same owner and contact without writes or notifications, hiding pending or placeholder links', async () => {
         mocks.find.mockResolvedValue(stored({ meetingLink: 'https://meet.example.org/admission-sathi' }));
@@ -117,7 +138,7 @@ describe('counselling request truth', () => {
         expect(JSON.stringify(mocks.notify.mock.calls)).not.toContain('BK-OLD');
     });
     it('rejects invalid or past preferred time before CRM activity', async () => {
-        for (const scheduledAt of ['not-a-date', '2020-01-01T00:00:00Z']) {
+        for (const scheduledAt of ['not-a-date', '2020-01-01T00:00:00Z', '2099-02-30T10:00:00Z', '2099-01-01T10:00', '2099-01-01']) {
             await expect(createBookingFromForm(form({ scheduledAt }))).rejects.toThrow(/future/i);
         }
         expect(mocks.lead).not.toHaveBeenCalled();

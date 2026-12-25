@@ -2,23 +2,31 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { createHmac } from 'node:crypto';
+import { env } from '@/lib/env';
 import { removeSavedItem, toggleSavedItem } from '@/services/saved.service';
 import { getCurrentActor } from '@/lib/auth/session';
-import { fail, runAction, succeed } from '@/lib/action-helpers';
+import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
+import { rateLimit } from '@/lib/rate-limit';
+import { SAVED_ENTITY_TYPES, isSavedObjectId, isSavedPublicSlug } from '@/lib/saved-catalogue';
+import { logger } from '@/lib/logger';
 import type { ActionResult } from '@/types/common';
 
+const savedMutationIdentity = (userId: string) => createHmac('sha256', env.AUTH_SECRET).update(JSON.stringify(['saved-mutation-v1', userId])).digest('hex');
+
 const savedItemSchema = z.object({
-    entityType: z.enum(['college', 'course', 'exam', 'article', 'scholarship', 'comparison', 'resource']),
-    entityId: z.string().min(1),
-    entityName: z.string().min(1).max(240),
-    entitySlug: z.string().min(1).max(160),
+    entityType: z.enum(SAVED_ENTITY_TYPES),
+    entityId: z.string().refine(isSavedObjectId, 'Invalid catalogue item.'),
+    entityName: z.string().max(240).optional(),
+    entitySlug: z.string().max(160),
+    desiredSaved: z.boolean().optional(),
     note: z.string().max(600).optional(),
 });
 
-/** Toggles a saved item for the signed-in user. */
+/** Explicit desired state. Older callers without it ensure saved rather than silently removing a row. */
 export async function toggleSavedItemAction(
     input: unknown,
-): Promise<ActionResult<{ saved: boolean }>> {
+): Promise<ActionResult<{ saved: boolean; changed?: boolean }>> {
     return runAction({ action: 'saved.toggle' }, async () => {
         const actor = await getCurrentActor();
         if (!actor) {
@@ -27,12 +35,21 @@ export async function toggleSavedItemAction(
 
         const data = savedItemSchema.parse(input);
 
-        const { saved } = await toggleSavedItem({ userId: actor.id, ...data });
+        const desiredSaved = data.desiredSaved ?? true;
+        if (desiredSaved && !isSavedPublicSlug(data.entitySlug)) return fail('Invalid catalogue item.', 'VALIDATION');
+        if (!(await rateLimit({ key: 'saved:mutation', limit: 60, windowSeconds: 60, identifier: savedMutationIdentity(actor.id) })).success) {
+            return fail('Too many saved-item requests. Please try again shortly.', 'RATE_LIMITED');
+        }
+        let result: { saved: boolean; changed?: boolean };
+        try { result = await toggleSavedItem({ userId: actor.id, ...data, desiredSaved }); }
+        catch (error) {
+            if (error instanceof NotFoundError) return fail('Saved item or catalogue entry unavailable.', 'NOT_FOUND');
+            logger.warn('saved.mutation_failed');
+            return fail('Could not confirm your saved items. Try again.', 'INTERNAL');
+        }
 
         revalidatePath('/dashboard/saved');
-        return saved
-            ? succeed({ saved: true }, 'Saved to your dashboard.')
-            : succeed({ saved: false }, 'Removed from your saved items.');
+        return succeed(result, result.saved ? 'Saved to your dashboard.' : 'Not in your saved items.');
     });
 }
 
@@ -41,8 +58,16 @@ export async function removeSavedItemAction(id: string): Promise<ActionResult<{ 
         const actor = await getCurrentActor();
         if (!actor) return fail('Please sign in to continue.', 'UNAUTHENTICATED');
 
-        // Owner-scoped inside the service so a stolen id cannot delete another user's row.
-        await removeSavedItem(actor.id, id);
+        if (!isSavedObjectId(id)) return fail('Saved item unavailable.', 'NOT_FOUND');
+        if (!(await rateLimit({ key: 'saved:mutation', limit: 60, windowSeconds: 60, identifier: savedMutationIdentity(actor.id) })).success) {
+            return fail('Too many saved-item requests. Please try again shortly.', 'RATE_LIMITED');
+        }
+        try {
+            if (!await removeSavedItem(actor.id, id)) return fail('Saved item unavailable.', 'NOT_FOUND');
+        } catch {
+            logger.warn('saved.remove_failed');
+            return fail('Could not remove this item. Try again.', 'INTERNAL');
+        }
         revalidatePath('/dashboard/saved');
         return succeed({ id }, 'Removed.');
     });

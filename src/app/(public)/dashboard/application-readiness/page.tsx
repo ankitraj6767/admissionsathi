@@ -3,6 +3,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Badge } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { DashboardEmpty, DashboardIntro } from '@/components/dashboard/dashboard-ui';
+import { DashboardReadUnavailable } from '@/components/dashboard/dashboard-read-unavailable';
 import { ReadinessNoticeCalendarExport } from '@/components/dashboard/readiness-notice-calendar-export';
 import { ReadinessNoteEditor } from '@/components/dashboard/readiness-note-editor';
 import { requireAuthPage } from '@/lib/auth/session';
@@ -111,7 +112,7 @@ export default async function ApplicationReadinessPage({ searchParams }: { searc
     return (
         <div className="min-w-0 space-y-4">
             <DashboardIntro title="Application readiness" description="Review your account shortlist against current catalogue records and exact issuer notices. Add private next steps to keep your research organised across devices." actions={[{ label: 'Your saved items', href: '/dashboard/saved' }, { label: 'Official notices', href: '/institution-admission-notices' }, { label: 'Personal planner', href: '/admission-planner' }]}/>
-            {data.status === 'unavailable' ? <DashboardEmpty icon="CalendarDays" title="Your saved college board is temporarily unavailable" description="Your saved records have not been cleared. Reload when the connection is available." actions={[{ label: 'Try again', href: '/dashboard/application-readiness' }, { label: 'Official notices', href: '/institution-admission-notices' }]}/>
+            {data.status === 'unavailable' ? <DashboardReadUnavailable title="Your saved college board is temporarily unavailable" />
             : data.items.length === 0 ? <DashboardEmpty icon="Bookmark" title={page === 1 ? 'Start by saving a college' : 'No saved colleges on this page'} description={page === 1 ? 'Save a published college to your signed-in shortlist. Reviewed issuer notices appear here only when the exact institution matches.' : 'Saved entries may have changed. Return to the first page.'} actions={[{ label: page === 1 ? 'Explore colleges' : 'First page', href: page === 1 ? '/colleges' : '/dashboard/application-readiness' }, { label: 'Your saved items', href: '/dashboard/saved' }]}/>
             : <>
                 <section aria-label="Review summary" className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
@@ -127,7 +128,7 @@ export default async function ApplicationReadinessPage({ searchParams }: { searc
                 <nav aria-label="Saved college board pages" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white p-3">
                     {page > 1 ? <Link className={navLinkClass} href={`/dashboard/application-readiness?page=${page - 1}`}>Previous</Link> : <span className="text-xs text-ink-soft">First page</span>}
                     <span className="text-sm font-semibold text-ink">Page {page}</span>
-                    {data.hasNext && page < READINESS_MAX_PAGE ? <Link className={navLinkClass} href={`/dashboard/application-readiness?page=${page + 1}`}>Next</Link> : <span className="text-xs text-ink-soft">End of board</span>}
+                    {data.hasNext && page < READINESS_MAX_PAGE ? <Link className={navLinkClass} href={`/dashboard/application-readiness?page=${page + 1}`}>Next</Link> : <span className="text-xs text-ink-soft">{data.hasNext ? "Page limit reached; more saved records may exist" : "End of board"}</span>}
                 </nav>
             </>}
         </div>

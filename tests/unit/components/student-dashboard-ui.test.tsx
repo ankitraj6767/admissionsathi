@@ -11,6 +11,7 @@ import NotificationsPage from '@/app/(public)/dashboard/notifications/page';
 import { BookingActions } from '@/components/dashboard/booking-actions';
 import { SavedItemRemoveButton } from '@/components/dashboard/saved-item-remove';
 import { DashboardLoadingPanel } from '@/components/dashboard/dashboard-loading-panel';
+import { markReadFailure } from '@/lib/db-read-context';
 import { bookingDateLabel, dashboardInternalLink, dashboardWebLink, formatLoanTenure, groupDashboardBookings, predictionInputFacts } from '@/lib/dashboard-presentation';
 
 const mocks = vi.hoisted(() => ({
@@ -108,6 +109,7 @@ describe('student dashboard presentation', () => {
         expect(screen.getByRole('link', { name: /Saved items.*1 shown · up to 6/ })).toBeInTheDocument();
         const tools = within(screen.getByRole('region', { name: 'Turn your shortlist into an action plan' }));
         expect(tools.getByRole('link', { name: 'Open admission planner' })).toHaveAttribute('href', '/admission-planner');
+        expect(tools.getByRole('link', { name: 'Review saved applications' })).toHaveAttribute('href', '/dashboard/application-readiness');
         expect(tools.getByRole('link', { name: /Find colleges/ })).toHaveAttribute('href', '/college-match');
         expect(tools.getByRole('link', { name: /Check dates/ })).toHaveAttribute('href', '/admission-calendar');
         expect(tools.getByRole('link', { name: /Compare priorities/ })).toHaveAttribute('href', '/college-decision');
@@ -115,6 +117,34 @@ describe('student dashboard presentation', () => {
         expect(screen.getByText('Reference BOOK-A')).toBeInTheDocument();
         expect(screen.queryByText(/EXCLUDED-NO-SHOW/)).not.toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'No predictor runs yet' })).toBeInTheDocument();
+    });
+
+    it('keeps healthy overview sections and never labels failed reads zero or empty', async () => {
+        mocks.listSaved.mockResolvedValueOnce([savedFixture]);
+        mocks.bookings.mockImplementationOnce(async () => { markReadFailure(); return []; });
+        mocks.predictions.mockRejectedValueOnce(new Error('private error details'));
+        render(await DashboardOverviewPage());
+        expect(screen.getByRole('link', { name: /Saved items.*1 shown/ })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Bookings.*Unavailable.*Count not confirmed/ })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: /Predictor runs.*Unavailable.*Count not confirmed/ })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Could not load your bookings' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Could not load predictor history' })).toBeInTheDocument();
+        expect(screen.queryByText('No upcoming scheduled sessions in this list')).not.toBeInTheDocument();
+        expect(screen.queryByText('No predictor runs yet')).not.toBeInTheDocument();
+        expect(screen.queryByText('private error details')).not.toBeInTheDocument();
+        expect(screen.getByText('Fixture college')).toBeInTheDocument();
+        mocks.refresh.mockClear();
+        fireEvent.click(screen.getAllByRole('button', { name: 'Retry loading' })[0]);
+        expect(mocks.refresh).toHaveBeenCalledOnce();
+    });
+
+    it('saved page distinguishes failed reads from an empty private shortlist', async () => {
+        mocks.grouped.mockImplementationOnce(async () => { markReadFailure(); return {}; });
+        render(await SavedItemsPage());
+        expect(screen.getByRole('heading', { name: 'Could not load your saved items' })).toBeInTheDocument();
+        expect(screen.queryByText('You have not saved anything yet')).not.toBeInTheDocument();
+        expect(screen.queryByText(/0 recent items shown/)).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Retry loading' })).toBeInTheDocument();
     });
 
     it('saved page reports only recent displayed records and labels removal by item', async () => {
@@ -187,6 +217,14 @@ describe('student dashboard presentation', () => {
         expect(screen.getByRole('link', { name: 'Open related page →' })).toHaveAttribute('href', '/dashboard/bookings');
         expect(screen.getAllByText('Unread')).toHaveLength(2);
         expect(container.innerHTML).not.toContain('javascript:');
+    });
+
+    it('does not imply an empty inbox when a database read fails', async () => {
+        mocks.notifications.mockImplementationOnce(async () => { markReadFailure(); return []; });
+        render(await NotificationsPage());
+        expect(screen.getByRole('status')).toHaveTextContent('Could not load notifications');
+        expect(screen.queryByText('No notifications yet')).not.toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Retry inbox' })).toHaveAttribute('href', '/dashboard/notifications');
     });
 
     it('failed saved-item removal is announced and does not refresh as if successful', async () => {

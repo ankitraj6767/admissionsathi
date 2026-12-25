@@ -36,7 +36,7 @@ describe('live server authorization', () => {
         await expect(requirePermission('article.read')).rejects.toMatchObject({ code: 'FORBIDDEN' });
         await expect(requirePermission('article.publish')).resolves.toMatchObject({ id });
     });
-    it.each([null, { ...active, status: 'suspended' }, { ...active, status: 'pending' }, { ...active, isDeleted: true }, { ...active, _id: otherId }])('rejects revoked/missing/mismatched identity %#', async (row) => {
+    it.each([null, { ...active, status: 'suspended' }, { ...active, status: 'pending' }, { ...active, isDeleted: true }, { ...active, selfClosedAt: new Date() }, { ...active, email: `deleted-${id}@deleted.invalid` }, { ...active, _id: otherId }])('rejects revoked/missing/mismatched identity %#', async (row) => {
         mocks.user.mockResolvedValue(row);
         await expect(requirePermission('article.read')).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
         expect(mocks.roles).not.toHaveBeenCalled();

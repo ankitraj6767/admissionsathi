@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-const mocked = vi.hoisted(() => ({ actor: vi.fn(), data: vi.fn() }));
+const mocked = vi.hoisted(() => ({ actor: vi.fn(), data: vi.fn(), refresh: vi.fn() }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: mocked.refresh }) }));
 vi.mock('@/lib/auth/session', () => ({ requireAuthPage: mocked.actor }));
 vi.mock('@/services/application-readiness.service', () => ({ getApplicationReadiness: mocked.data }));
 vi.mock('@/components/dashboard/readiness-note-editor', () => ({ ReadinessNoteEditor: () => <div>Private editor</div> }));
@@ -42,5 +43,8 @@ describe('application readiness board', () => {
         render(await ApplicationReadinessPage({ searchParams: Promise.resolve({}) }));
         expect(screen.getByText('Your saved college board is temporarily unavailable')).toBeInTheDocument();
         expect(screen.queryByText('Start by saving a college')).not.toBeInTheDocument();
+        mocked.refresh.mockClear();
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Retry loading' })); });
+        expect(mocked.refresh).toHaveBeenCalledOnce();
     });
 });

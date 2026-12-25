@@ -55,7 +55,11 @@ export function DashboardTools() {
                 <p className="text-xs font-bold uppercase tracking-[0.13em] text-orange-200">YOUR PERSONAL WORKSPACE</p>
                 <h2 id="student-tools-heading" className="mt-2 max-w-xl break-words font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">Turn your shortlist into an action plan</h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-navy-50">Track target dates, application checklists and your own progress. Planner entries remain in this browser, separate from the saved items in your account.</p>
-                <Link href="/admission-planner" className="mt-4 inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-navy-900 hover:bg-navy-50">Open admission planner <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                <div className="mt-4 flex flex-wrap gap-2">
+                <Link href="/admission-planner" className="inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 rounded-xl bg-white px-4 py-2 text-sm font-bold text-navy-900 hover:bg-navy-50">Open admission planner <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                <Link href="/dashboard/application-readiness" className="inline-flex min-h-11 max-w-full flex-wrap items-center gap-2 rounded-xl border border-white/40 px-4 py-2 text-sm font-bold text-white hover:bg-white/10">Review saved applications <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                </div>
+                <p className="mt-2 text-xs text-navy-50">Application readiness uses your signed-in saved colleges and issuer notices; personal planner entries stay in this browser.</p>
             </div>
             <ul className="grid min-w-0 grid-cols-2 gap-2 xl:grid-cols-4">
                 {TOOLS.map((tool) => (

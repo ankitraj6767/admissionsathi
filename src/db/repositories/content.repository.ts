@@ -20,6 +20,7 @@ import { connectToDatabase } from '@/db/connect';
 import { College, type CollegeDoc } from '@/db/models/college.model';
 import { publicReviewView, type PublicReview } from '@/lib/review-privacy';
 import { escapeRegex } from '@/lib/utils';
+import { articlePublishedFilter, editorialPublishedFilter } from '@/lib/editorial-publication-window';
 import {
     aggregateLean,
     countDocs,
@@ -66,7 +67,7 @@ interface ArticleFilters {
 }
 
 function articleFilter(filters: ArticleFilters): FilterQuery<ArticleDoc> {
-    const filter: FilterQuery<ArticleDoc> = { ...PUBLISHED };
+    const filter: FilterQuery<ArticleDoc> = { ...articlePublishedFilter() };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
         filter.$or = [{ title: rx }, { excerpt: rx }, { tags: rx }];
@@ -94,7 +95,7 @@ export async function listArticles(filters: ArticleFilters): Promise<Paginated<A
 }
 
 export async function getArticleBySlug(slug: string): Promise<ArticleDoc | null> {
-    return findOneLean<ArticleDoc>(Article, { slug, status: 'published' });
+    return findOneLean<ArticleDoc>(Article, { slug, ...articlePublishedFilter() });
 }
 
 export async function listRelatedArticles(
@@ -104,7 +105,7 @@ export async function listRelatedArticles(
     return findLean<ArticleDoc>(
         Article,
         {
-            ...PUBLISHED,
+            ...articlePublishedFilter(),
             _id: { $ne: article._id },
             $or: [{ category: article.category }, { tags: { $in: article.tags ?? [] } }],
         },
@@ -119,7 +120,7 @@ export async function listArticlesForEntity(
 ): Promise<ArticleDoc[]> {
     return findLean<ArticleDoc>(
         Article,
-        { ...PUBLISHED, [field]: entityId },
+        { ...articlePublishedFilter(), [field]: entityId },
         { sort: { publishedAt: -1 }, limit, projection: ARTICLE_CARD_PROJECTION },
     );
 }
@@ -128,13 +129,13 @@ export async function articleAutocomplete(term: string, limit = 4): Promise<Arti
     const rx = new RegExp(escapeRegex(term), 'i');
     return findLean<ArticleDoc>(
         Article,
-        { ...PUBLISHED, $or: [{ title: rx }, { tags: rx }] },
+        { ...articlePublishedFilter(), $or: [{ title: rx }, { tags: rx }] },
         { sort: { publishedAt: -1 }, limit, projection: { title: 1, slug: 1, category: 1 } },
     );
 }
 
 export async function countPublishedArticles(): Promise<number> {
-    return countDocs(Article, PUBLISHED);
+    return countDocs(Article, articlePublishedFilter());
 }
 
 /** Best-effort page-view counter. */
@@ -146,7 +147,7 @@ export async function incrementArticleViewCount(id: string): Promise<void> {
 
 /** Indexable article slugs for the sitemap, most recently updated first. */
 export async function listArticleSitemapSlugs(limit: number): Promise<SlugRow[]> {
-    return listSlugRows<ArticleDoc>(Article, SITEMAP_FILTER as FilterQuery<ArticleDoc>, { limit });
+    return listSlugRows<ArticleDoc>(Article, { ...SITEMAP_FILTER, ...articlePublishedFilter() } as FilterQuery<ArticleDoc>, { limit });
 }
 
 /**
@@ -163,8 +164,7 @@ export async function searchArticlePassages(
     return findLean<ArticleDoc>(
         Article,
         {
-            status: 'published',
-            isDeleted: false,
+            ...articlePublishedFilter(),
             $or: [{ title: rx }, { excerpt: rx }, { tags: rx }],
         },
         {
@@ -186,10 +186,9 @@ export async function listTrendingUpdates(options: {
 }): Promise<NewsPostDoc[]> {
     const now = new Date();
     const filter: FilterQuery<NewsPostDoc> = {
-        ...PUBLISHED,
+        ...editorialPublishedFilter('publishDate', now, false),
         ...EXCLUDE_DEMO_NEWS,
         showInTrending: true,
-        publishDate: { $lte: now },
         $or: [{ expiryDate: { $gte: now } }, { expiryDate: null }, { expiryDate: { $exists: false } }],
     };
     if (options.categories?.length) filter.category = { $in: options.categories };
@@ -218,7 +217,7 @@ export async function listNews(filters: {
     page?: number;
     pageSize?: number;
 }): Promise<Paginated<NewsPostDoc>> {
-    const filter: FilterQuery<NewsPostDoc> = { ...PUBLISHED, ...EXCLUDE_DEMO_NEWS };
+    const filter: FilterQuery<NewsPostDoc> = { ...editorialPublishedFilter('publishDate'), ...EXCLUDE_DEMO_NEWS };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
         filter.$or = [{ title: rx }, { summary: rx }];
@@ -234,7 +233,7 @@ export async function listNews(filters: {
 }
 
 export async function getNewsBySlug(slug: string): Promise<NewsPostDoc | null> {
-    return findOneLean<NewsPostDoc>(NewsPost, { slug, ...PUBLISHED, ...EXCLUDE_DEMO_NEWS });
+    return findOneLean<NewsPostDoc>(NewsPost, { slug, ...editorialPublishedFilter('publishDate'), ...EXCLUDE_DEMO_NEWS });
 }
 
 /** Published news snippets matching the assistant's retrieval keywords. */
@@ -247,9 +246,8 @@ export async function searchNewsPassages(
     return findLean<NewsPostDoc>(
         NewsPost,
         {
-            ...PUBLISHED,
+            ...editorialPublishedFilter('publishDate'),
             ...EXCLUDE_DEMO_NEWS,
-            isDeleted: false,
             $or: [{ title: rx }, { summary: rx }, { contentHtml: rx }],
         },
         {
@@ -262,7 +260,7 @@ export async function searchNewsPassages(
 
 /** Indexable news slugs for the sitemap, most recently updated first. */
 export async function listNewsSitemapSlugs(limit: number): Promise<SlugRow[]> {
-    return listSlugRows<NewsPostDoc>(NewsPost, { ...SITEMAP_FILTER, ...EXCLUDE_DEMO_NEWS }, { limit });
+    return listSlugRows<NewsPostDoc>(NewsPost, { ...SITEMAP_FILTER, ...editorialPublishedFilter('publishDate'), ...EXCLUDE_DEMO_NEWS }, { limit });
 }
 
 /* -------------------------------- resources ------------------------------ */
@@ -436,6 +434,9 @@ function publicApprovedReviewFilter(minRating = 1): FilterQuery<ReviewDoc> {
         isDeleted: { $ne: true },
         $nor: demoReviewExclusions(),
         'ratings.overall': { $type: 'number', $gte: Math.max(1, minRating), $lte: 5 },
+        // Query $type can match an array containing a number; expression
+        // $isNumber admits only a scalar and protects $round/$avg aggregates.
+        $expr: { $isNumber: '$ratings.overall' },
     };
 }
 
@@ -475,30 +476,46 @@ export const REVIEW_CARD_PROJECTION = {
     reviewText: 1,
     pros: 1,
     cons: 1,
-    ratings: 1,
+    'ratings.overall': 1,
+    'ratings.placement': 1,
+    'ratings.faculty': 1,
+    'ratings.infrastructure': 1,
+    'ratings.campusLife': 1,
+    'ratings.valueForMoney': 1,
     isFeatured: 1,
     createdAt: 1,
 } as const;
 
+async function publicReviewCollegeIdentity(collegeId: string) {
+    if (!/^[a-f0-9]{24}$/i.test(collegeId)) return null;
+    return findOneLean<CollegeDoc>(College, { _id: collegeId, status: 'published', isDeleted: { $ne: true } },
+        { projection: { _id: 1, name: 1, slug: 1 } });
+}
+
 export async function listCollegeReviewPreviews(collegeId: string): Promise<PublicReview[]> {
+    const identity = await publicReviewCollegeIdentity(collegeId);
+    if (!identity) return [];
     const rows = await findLean<ReviewDoc>(Review, { ...publicApprovedReviewFilter(), college: collegeId }, {
         sort: { createdAt: -1 }, limit: 3, projection: REVIEW_CARD_PROJECTION,
     });
-    return rows.map(publicReviewView);
+    return rows.map(row => publicReviewView({ ...row, collegeName: identity.name, collegeSlug: identity.slug }));
 }
 
 export async function listCollegeReviews(
     collegeId: string,
     args: { page?: number; pageSize?: number; sort?: string } = {},
 ): Promise<Paginated<PublicReview>> {
+    const page = boundedReviewLimit(args.page, 1, 1000);
+    const pageSize = boundedReviewLimit(args.pageSize, 10, 100);
+    const identity = await publicReviewCollegeIdentity(collegeId);
+    if (!identity) return { items: [], page, pageSize, total: 0, totalPages: 1, hasNext: false, hasPrev: page > 1 };
     const result = await paginate<ReviewDoc>(Review, {
         filter: { ...publicApprovedReviewFilter(), college: collegeId },
-        page: args.page,
-        pageSize: args.pageSize ?? 10,
-        sort: args.sort === 'rating-high' ? { 'ratings.overall': -1, createdAt: -1 } : { createdAt: -1 },
+        page, pageSize,
+        sort: args.sort === 'rating-high' ? { 'ratings.overall': -1, createdAt: -1, _id: -1 } : { createdAt: -1, _id: -1 },
         projection: REVIEW_CARD_PROJECTION,
     });
-    return { ...result, items: result.items.map(publicReviewView) };
+    return { ...result, items: result.items.map(row => publicReviewView({ ...row, collegeName: identity.name, collegeSlug: identity.slug })) };
 }
 
 export async function listRecentApprovedReviews(limit = 6): Promise<PublicReview[]> {
@@ -610,10 +627,11 @@ export async function findRecentReviewByIdentity(
     collegeId: string, email: string, since: Date, userId?: string,
 ): Promise<Pick<ReviewDoc, '_id'> | null> {
     await connectToDatabase();
-    const identities = [{ email }, ...(userId ? [{ user: userId }] : [])];
+    // Signed submissions belong to their live account. Unverified guest email
+    // claims are scoped to guest rows only and cannot block/probe an account.
+    const identity = userId ? { user: userId } : { user: null, email: email.trim().toLowerCase() };
     return Review.findOne({
-        college: collegeId, isDeleted: { $ne: true }, createdAt: { $gte: since },
-        $or: identities,
+        college: collegeId, isDeleted: { $ne: true }, createdAt: { $gte: since }, ...identity,
     }).select('_id').lean<Pick<ReviewDoc, '_id'>>().exec();
 }
 

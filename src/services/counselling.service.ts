@@ -23,6 +23,8 @@ import { logger } from '@/lib/logger';
 import { scopedIntakeRetryKey, isLegacyIntakeRetryKey } from '@/lib/public-intake-guard';
 import { INTAKE_REFERENCE_ATTEMPTS, isIntakeDuplicateKey } from '@/lib/intake-reference';
 import { BOOKING_STATUSES, type BookingStatus } from '@/config/constants';
+import { getAvailableSlots } from '@/services/counselling-public.service';
+import { parseExplicitBookingTime } from '@/lib/counselling/student-booking-time';
 import { safeRecordedMeetingLink } from '@/lib/counselling/meeting-link';
 import type { CounsellingBookingDoc } from '@/db/models/counselling.model';
 import type { BookingFormInput } from '@/schemas/counselling.schema';
@@ -51,7 +53,7 @@ export async function createBookingFromForm(
     const existing = await readReplay();
     if (existing) return replayBooking(existing, input);
 
-    const scheduledAt = new Date(input.scheduledAt);
+    const scheduledAt = parseExplicitBookingTime(input.scheduledAt);
     if (!Number.isFinite(scheduledAt.getTime()) || scheduledAt.getTime() <= Date.now()) {
         throw new ConflictError('Choose a preferred time in the future.');
     }
@@ -60,7 +62,19 @@ export async function createBookingFromForm(
         ? await getCounsellorBySlug(input.counsellorSlug)
         : await pickCounsellorForAssignment({ stateId: input.stateId && /^[a-f0-9]{24}$/i.test(input.stateId) ? input.stateId : undefined });
     // This is an assignment preference, not proof of availability or a reservation.
-    const counsellor = candidate?.isAcceptingLeads === true && !candidate.isDeleted ? candidate : null;
+    const counsellor = candidate?.status === 'active' && candidate.isAcceptingLeads === true && !candidate.isDeleted ? candidate : null;
+    if (input.counsellorSlug) {
+        if (!counsellor) throw new ConflictError('This preferred counsellor is no longer available. Refresh the list or choose a general request.');
+        if (Array.isArray(counsellor.sessionModes) && counsellor.sessionModes.length && !counsellor.sessionModes.includes(input.mode)) {
+            throw new ConflictError('That counsellor does not offer the selected session mode.');
+        }
+        // Recheck the current configured preference list before any CRM write.
+        // This is not an atomic reservation; confirmation remains staff-only.
+        const current = await getAvailableSlots(counsellor);
+        if (!current.some(slot => slot.iso === scheduledAt.toISOString())) {
+            throw new ConflictError('This preferred time is no longer listed. Refresh the counsellor calendar or choose a general request.');
+        }
+    }
 
     const { lead } = await createLeadFromForm({
         name: input.name,

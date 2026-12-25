@@ -103,6 +103,18 @@ describe('first-party client batching', () => {
         expect(JSON.stringify(gtag.mock.calls)).not.toContain('9876543210');
     });
 
+    it('strips exact shortlist selections before first-party and optional provider transport', async () => {
+        vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party,ga');
+        const { track, flushFirstParty } = await import('@/lib/analytics/client');
+        track({ name: 'college_compare', path: '/compare-colleges?colleges=PRIVATE_SELECTION', properties: { slug: 'PRIVATE_SELECTION', count: 2 } });
+        track({ name: 'college_save', entityId: 'PRIVATE_ID', properties: { slug: 'PRIVATE_SELECTION', note: 'PRIVATE_NOTE' } });
+        flushFirstParty();
+        const raw = await (beacon.mock.calls[0]?.[1] as Blob).text();
+        expect(JSON.parse(raw).events).toEqual([{ name: 'college_compare', properties: { count: 2 } }, { name: 'college_save', properties: { type: 'college' } }]);
+        expect(raw).not.toContain('PRIVATE');
+        expect(JSON.stringify(gtag.mock.calls)).not.toContain('PRIVATE');
+    });
+
     it('batches interactions and views across client-side navigations', async () => {
         const { trackPageView, trackContentView, track } = await import('@/lib/analytics/client');
         trackContentView(content);

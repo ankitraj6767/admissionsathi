@@ -79,14 +79,14 @@ function toFlatPayload(
     fields: AdminField[],
     values: Record<string, unknown>,
     locked: readonly string[] = [],
-    originalReferences?: Record<string, unknown>,
+    originalValues?: Record<string, unknown>,
 ): Record<string, unknown> {
     const payload: Record<string, unknown> = {};
     fields
         .filter((field) => !field.readOnly && !locked.includes(field.name))
         .forEach((field) => {
             const value = readFormValue(values, field.name);
-            if (field.type === 'reference' && originalReferences && String(value ?? '') === String(originalReferences[field.name] ?? '')) return;
+            if ((field.type === 'reference' || (field.type === 'datetime' && ['publishedAt','publishDate','scheduledFor'].includes(field.name))) && originalValues && String(value ?? '') === String(originalValues[field.name] ?? '')) return;
             payload[field.name] = value;
         });
     return payload;

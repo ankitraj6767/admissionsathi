@@ -3,6 +3,7 @@ import type { AdminResource } from '@/config/admin-resources';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { siteConfig } from '@/config/site';
 import { buildResourceSchema } from '@/services/admin/crud.service';
+import { editorialPublicationDateField, editorialPublicationFinding } from '@/lib/admin/editorial-publication-date';
 import { authorizeAdminMutation } from '@/lib/auth/admin-mutation';
 import { can, type SessionActor } from '@/lib/auth/rbac';
 import { safeWebUrl, safeInternalPath } from '@/lib/url';
@@ -94,6 +95,16 @@ export function reviewPublication(resource: AdminResource, actor: SessionActor, 
         for (const [start, end] of [['registrationStart', 'registrationEnd'], ['examDateFrom', 'examDateTo']]) {
             if (present(flat[start]) && present(flat[end]) && new Date(String(flat[start])).getTime() > new Date(String(flat[end])).getTime()) add('review', 'End date precedes the start date.', end);
         }
+    }
+    const dateField = editorialPublicationDateField(resource.model);
+    if (dateField) {
+        const finding = editorialPublicationFinding(resource.model, flat[dateField]);
+        if (finding) add('review', finding, dateField);
+        if(resource.model==='Article' && present(flat.scheduledFor)) {
+            const scheduleFinding=editorialPublicationFinding('Article',flat.scheduledFor);
+            if(scheduleFinding) add('review',scheduleFinding,'scheduledFor');
+        }
+        if (flat.status === 'scheduled') add('info', 'Scheduled status is not a live publication. Explicitly publish when due and rebuild where required.', 'status');
     }
     if (resource.key === 'news') {
         if (present(flat.internalUrl) && (typeof flat.internalUrl !== 'string' || !publicNewsInternalPath(flat.internalUrl, siteConfig.url))) add('review', 'Internal destination is not a safe same-site route.', 'internalUrl');

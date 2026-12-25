@@ -46,7 +46,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
     if (!data) notFound();
 
     const { lead, activities, counsellors } = data;
-    const auditTrail = can(actor, 'audit.view') ? await getEntityAuditTrail('Lead', id, 10) : [];
+    const auditTrail = can(actor, 'audit.view') ? await getEntityAuditTrail('Lead', id, actor, 10) : [];
 
     return (
         <>
@@ -184,17 +184,17 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
                     </SectionCard>
 
                     {auditTrail.length > 0 ? (
-                        <SectionCard title="Audit trail" icon="Eye" description="Who changed what, from the system audit log.">
+                        <SectionCard title="Audit trail" icon="Eye" description="Recorded operations; private historical values are not displayed.">
                             <ul className="divide-y divide-line text-[12px]">
                                 {auditTrail.map((entry) => (
                                     <li key={String(entry._id)} className="flex items-center justify-between gap-2 py-2">
                                         <span className="min-w-0">
                                             <span className="font-semibold text-ink">{entry.action}</span>
                                             <span className="block truncate text-ink-soft">
-                                                {entry.actorName ?? 'System'}
+                                                {entry.actorRoles.length ? 'Actor roles: ' + entry.actorRoles.join(', ') : 'Actor identity not shown'}
                                             </span>
                                         </span>
-                                        <span className="shrink-0 text-ink-soft">{formatRelativeTime(entry.createdAt)}</span>
+                                        <span className="shrink-0 text-ink-soft">{entry.createdAt ? formatRelativeTime(entry.createdAt) : 'Time not recorded'}</span>
                                     </li>
                                 ))}
                             </ul>

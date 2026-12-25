@@ -42,7 +42,8 @@ export default async function AdminResourceEditPage({
 
     const title = String(doc[resource.titleField] ?? id);
     const publicUrl = publicationPublicRoute(resource, doc);
-    const editable = can(actor, resource.permissions.update);
+    const closedAccount = resource.model === 'User' && doc.closedAccount === true;
+    const editable = !closedAccount && can(actor, resource.permissions.update);
     const dedicatedReview = resource.model === 'Review';
 
     return (
@@ -62,7 +63,7 @@ export default async function AdminResourceEditPage({
                     <>
                         {dedicatedReview && doc.moderationStatus ? <Badge tone="navy" size="lg">{String(doc.moderationStatus).replace(/_/g, ' ')}</Badge> : null}
                         {doc.status ? <Badge tone="navy" size="lg">{String(doc.status).replace(/_/g, ' ')}</Badge> : null}
-                        {doc.isDeleted ? <Badge tone="red" size="lg">Archived</Badge> : null}
+                        {closedAccount ? <Badge tone="red" size="lg">Self-closed</Badge> : doc.isDeleted ? <Badge tone="red" size="lg">Archived</Badge> : null}
                     </>
                 }
             />
@@ -80,7 +81,7 @@ export default async function AdminResourceEditPage({
                 initialValues={doc}
                 publicUrl={publicUrl}
                 canDelete={resource.model !== 'CounsellingBooking' && can(actor, resource.permissions.delete)}
-            /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} />}
+            /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} notice={closedAccount ? 'Closed by the account owner. This historical reference cannot be restored or reassigned.' : undefined} />}
         </>
     );
 }

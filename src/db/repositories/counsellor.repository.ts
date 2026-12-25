@@ -36,6 +36,7 @@ export async function listCounsellors(options?: {
         Counsellor,
         {
             status: 'active',
+            isDeleted: { $ne: true },
             ...(options?.featuredOnly ? { isFeatured: true } : {}),
             ...(options?.acceptingOnly ? { isAcceptingLeads: true } : {}),
         },
@@ -46,13 +47,13 @@ export async function listCounsellors(options?: {
 export function listSelectedCounsellors(slugs: string[]): Promise<CounsellorDoc[]> {
     return findLean<CounsellorDoc>(
         Counsellor,
-        { slug: { $in: slugs }, status: 'active' },
+        { slug: { $in: slugs }, status: 'active', isDeleted: { $ne: true } },
         { sort: {}, limit: slugs.length },
     );
 }
 
 export async function getCounsellorBySlug(slug: string): Promise<CounsellorDoc | null> {
-    return findOneLean<CounsellorDoc>(Counsellor, { slug, status: 'active' });
+    return findOneLean<CounsellorDoc>(Counsellor, { slug, status: 'active', isDeleted: { $ne: true } });
 }
 
 export async function countCounsellors(filter: FilterQuery<CounsellorDoc> = {}): Promise<number> {
@@ -88,7 +89,7 @@ export async function listCounsellorsForState(
 ): Promise<CounsellorDoc[]> {
     const scoped = await findLean<CounsellorDoc>(
         Counsellor,
-        { status: 'active', focusStates: stateId } as FilterQuery<CounsellorDoc>,
+        { status: 'active', isDeleted: { $ne: true }, focusStates: stateId } as FilterQuery<CounsellorDoc>,
         { sort: { displayOrder: 1, 'rating.average': -1 }, limit },
     );
     if (scoped.length > 0) return scoped;
@@ -104,6 +105,7 @@ export async function pickCounsellorForAssignment(hint?: {
     if (hint?.categoryId || hint?.stateId) {
         const preferred = await Counsellor.findOne({
             status: 'active',
+            isDeleted: { $ne: true },
             isAcceptingLeads: true,
             $or: [
                 ...(hint.categoryId ? [{ focusCategories: hint.categoryId }] : []),
@@ -116,7 +118,7 @@ export async function pickCounsellorForAssignment(hint?: {
         if (preferred) return preferred;
     }
 
-    return Counsellor.findOne({ status: 'active', isAcceptingLeads: true })
+    return Counsellor.findOne({ status: 'active', isDeleted: { $ne: true }, isAcceptingLeads: true })
         .sort({ activeLeadCount: 1 })
         .lean<CounsellorDoc>()
         .exec();
@@ -292,17 +294,23 @@ export async function addCounsellorRating(counsellorId: string, rating: number):
 }
 
 /** Slots already taken for a counsellor in a half-open date range. */
-export async function bookedSlotsInRange(counsellorId: string, start: Date, end: Date): Promise<Date[]> {
+export async function bookedSlotsInRange(counsellorId: string, start: Date, end: Date): Promise<{ scheduledAt: Date; durationMinutes: number }[]> {
     await connectToDatabase();
 
+    // Only actual reserved statuses block preferred request times. Include a
+    // possible preceding-day overlap (admin reservation duration max 240 min).
+    // No student or meeting/contact fields leave this read.
     const rows = await CounsellingBooking.find({
         counsellor: counsellorId,
-        scheduledAt: { $gte: start, $lt: end },
-        status: { $in: ['requested', 'confirmed', 'rescheduled'] },
+        scheduledAt: { $gte: new Date(start.getTime() - 240 * 60_000), $lt: end },
+        status: { $in: ['confirmed', 'rescheduled'] },
     })
-        .select('scheduledAt')
-        .lean<{ scheduledAt: Date }[]>()
+        .select({ _id: 0, scheduledAt: 1, durationMinutes: 1 })
+        .sort({ scheduledAt: 1 })
+        .limit(1601)
+        .maxTimeMS(4000)
+        .lean<{ scheduledAt: Date; durationMinutes: number }[]>()
         .exec();
-
-    return rows.map((r) => r.scheduledAt);
+    if (rows.length > 1600) throw new Error('Counsellor reservation read exceeded its bound.');
+    return rows;
 }

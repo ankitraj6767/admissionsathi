@@ -51,6 +51,14 @@ describe('public counselling forms', () => {
         expect(mocks.book.mock.calls[0][0].idempotencyKey).toMatch(/^bk_/);
     });
 
+    it('only offers the named counsellor’s supported student modes', async () => {
+        render(<BookingForm {...bookingProps} counsellorSlug="named" counsellorName="Named counsellor" sessionModes={['Phone Call']} />);
+        const mode = screen.getByLabelText('Mode');
+        expect(mode).toHaveValue('Phone Call');
+        expect(screen.queryByRole('option', { name: 'Video call' })).not.toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Phone call' })).toBeInTheDocument();
+    });
+
     it('links out instead of promising a booking without named calendar hours', () => {
         render(<BookingForm {...bookingProps} slots={[]} counsellorSlug="counsellor" counsellorName="Counsellor" />);
         expect(screen.getByRole('button', {name: 'Request free session'})).toBeDisabled();

@@ -62,6 +62,8 @@ export interface UserDoc {
         marketingOptIn: boolean;
         dataProcessing: boolean;
     };
+    /** Set only by irreversible self-service anonymisation, never an admin archive. */
+    selfClosedAt?: Date;
     isDeleted: boolean;
     deletedAt?: Date | null;
     createdAt: Date;
@@ -89,6 +91,7 @@ const userSchema = new Schema<UserDoc>(
             unique: true,
             match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
         },
+        selfClosedAt: { type: Date },
         emailVerified: { type: Date, default: null },
         phone: { type: String, trim: true, match: /^[0-9+\-\s]{6,20}$/ },
         phoneVerified: { type: Date, default: null },

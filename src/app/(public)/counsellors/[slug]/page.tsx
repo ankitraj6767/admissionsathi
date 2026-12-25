@@ -143,6 +143,7 @@ export default async function CounsellorProfilePage({
                             counsellorSlug={counsellor.slug}
                             counsellorName={counsellor.name}
                             sessionMinutes={counsellor.freeSessionMinutes}
+                            sessionModes={counsellor.sessionModes}
                         />
                     </div>
                 </div>

@@ -2,13 +2,15 @@ import 'server-only';
 import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { User, type UserDoc, type EmailVerificationDoc } from '@/db/models/user.model';
+import { isClosedAccountTombstone } from '@/lib/auth/closed-account';
+import { notSelfClosedAccountFilter } from '@/lib/auth/closed-account-query';
 import { credentialVersion, matchesCredentialVersion } from '@/lib/auth/credential-version';
 import { prepareMailboxVerification, MAILBOX_VERIFICATION_RETRY_MS } from '@/lib/auth/mailbox-verification-proof';
 
 /** Only active, unverified local-password accounts can request/consume
  * a proof. Existing OAuth/provider-verified accounts need no new claim. */
 const activeUnverified: FilterQuery<UserDoc> = {
-    status: 'active', isDeleted: { $ne: true },
+    status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter(),
     passwordHash: { $type: 'string', $ne: '' },
     emailVerified: null,
 };
@@ -16,11 +18,11 @@ const versionGuard = (version: number): FilterQuery<UserDoc> => version === 0
     ? { $or: [{ credentialVersion: 0 }, { credentialVersion: { $exists: false } }] }
     : { credentialVersion: version };
 
-type MailboxIdentity = Pick<UserDoc, '_id' | 'email' | 'credentialVersion' | 'emailVerification'>;
+type MailboxIdentity = Pick<UserDoc, '_id' | 'email' | 'selfClosedAt' | 'credentialVersion' | 'emailVerification'>;
 type MailboxClaim = Pick<MailboxIdentity, '_id'> & { generation: string };
 
 function currentMailbox(row: MailboxIdentity | null): row is MailboxIdentity & { emailVerification: EmailVerificationDoc } {
-    return Boolean(row && row.emailVerification && row.emailVerification.emailAtRequest === row.email
+    return Boolean(row && !isClosedAccountTombstone({ _id: row._id, email: row.email, selfClosedAt: row.selfClosedAt }) && row.emailVerification && row.emailVerification.emailAtRequest === row.email
         && matchesCredentialVersion(row.credentialVersion, row.emailVerification.credentialVersion));
 }
 
@@ -29,8 +31,8 @@ function currentMailbox(row: MailboxIdentity | null): row is MailboxIdentity & {
 export async function reserveMailboxVerification(ownerId: string, ownerEmail: string, secret: string, now = new Date()): Promise<string | null> {
     await connectToDatabase();
     const user = await User.findOne({ ...activeUnverified, _id: ownerId, email: ownerEmail })
-        .select('_id email credentialVersion').lean<MailboxIdentity>().exec();
-    if (!user) return null;
+        .select('_id email selfClosedAt credentialVersion').lean<MailboxIdentity>().exec();
+    if (!user || isClosedAccountTombstone({ _id: user._id, email: user.email, selfClosedAt: user.selfClosedAt })) return null;
     const version = credentialVersion(user.credentialVersion);
     if (version === null) return null;
     const pending = prepareMailboxVerification(secret, String(user._id), user.email, version, now);
@@ -64,7 +66,7 @@ export async function findClaimedMailboxVerification(claim: MailboxClaim, now = 
     const row = await User.findOne({
         ...activeUnverified, _id: claim._id, 'emailVerification.generation': claim.generation,
         'emailVerification.delivery': 'processing', 'emailVerification.expiresAt': { $gt: now },
-    }).select('_id email credentialVersion +emailVerification').lean<MailboxIdentity>().exec();
+    }).select('_id email selfClosedAt credentialVersion +emailVerification').lean<MailboxIdentity>().exec();
     return currentMailbox(row) ? row : null;
 }
 
@@ -85,7 +87,7 @@ export async function redeemMailboxVerification(ownerId: string, ownerEmail: str
     const row = await User.findOne({
         ...activeUnverified, _id: ownerId, email: ownerEmail,
         'emailVerification.tokenHash': hash, 'emailVerification.expiresAt': { $gt: now },
-    }).select('_id email credentialVersion +emailVerification').lean<MailboxIdentity>().exec();
+    }).select('_id email selfClosedAt credentialVersion +emailVerification').lean<MailboxIdentity>().exec();
     if (!currentMailbox(row)) return false;
     const version = credentialVersion(row.credentialVersion);
     if (version === null) return false;

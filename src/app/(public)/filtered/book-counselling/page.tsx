@@ -76,6 +76,7 @@ export default async function BookCounsellingPage({
                             counsellorSlug={counsellor?.slug}
                             counsellorName={counsellor?.name}
                             sessionMinutes={counsellor?.freeSessionMinutes}
+                            sessionModes={counsellor?.sessionModes}
                         />
                     </Suspense>}
 

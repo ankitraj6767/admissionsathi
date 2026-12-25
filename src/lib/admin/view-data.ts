@@ -1,4 +1,5 @@
 import type { AdminField, AdminResource } from '@/config/admin-resources';
+import { isClosedAccountTombstone } from '@/lib/auth/closed-account';
 
 type Doc = Record<string, unknown>;
 type Projection = Record<string, 1>;
@@ -51,7 +52,7 @@ function editorValue(field: AdminField, value: unknown): unknown {
 /** Positive projection only: list columns, title and id. Not search/sort-only
  * fields, hidden detail fields or whole documents. */
 export function adminListProjection(resource: AdminResource): Projection {
-    return pathsProjection(['_id', resource.titleField, ...resource.columns.map(column => column.name)]);
+    return pathsProjection(['_id', resource.titleField, ...resource.columns.map(column => column.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : [])]);
 }
 export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
     const result: Doc = {};
@@ -64,6 +65,7 @@ export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
         if (scalar(value)) set(result, column.name, value);
         else if (column.type === 'badge' && Array.isArray(value)) set(result, column.name, value.filter(scalar));
     }
+    if (resource.model === 'User' && isClosedAccountTombstone(plain)) result.closedAccount = true;
     return result;
 }
 function detailMetadata(resource: AdminResource): string[] {
@@ -75,7 +77,7 @@ function detailMetadata(resource: AdminResource): string[] {
 /** Detail header and declared editor fields only. Mutation authorization reads
  * continue to use their independent server-only snapshots. */
 export function adminDetailProjection(resource: AdminResource): Projection {
-    return pathsProjection([...detailMetadata(resource), ...resource.fields.map(field => field.name)]);
+    return pathsProjection([...detailMetadata(resource), ...resource.fields.map(field => field.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : [])]);
 }
 
 export function adminFormViewSnapshot(resource: AdminResource, plain: Doc): Doc {
@@ -89,5 +91,6 @@ export function adminDetailViewSnapshot(resource: AdminResource, plain: Doc): Do
         const value = read(plain, path);
         if (scalar(value)) set(result, path, value);
     }
+    if (resource.model === 'User' && isClosedAccountTombstone(plain)) result.closedAccount = true;
     return result;
 }

@@ -23,7 +23,7 @@ import {
     type SearchSynonymDoc,
     type WhatsAppTemplateDoc,
 } from '@/db/models/system.model';
-import { aggregateLean, countDocs, distinctLean, findLean, findOneLean, paginate } from './base.repository';
+import { aggregateLean, countDocs, findLean, findOneLean, paginate } from './base.repository';
 import type { Paginated } from '@/types/common';
 import { aiConversationFilter, type AiConversationAccess } from '@/lib/ai-session-access';
 import { activeComparisonShareFilter, comparisonShareRevocationFilter, type ComparisonShareLookup } from '@/lib/comparison-share-access';
@@ -40,7 +40,7 @@ export async function listSavedItemsForUser(
             user: userId,
             ...(options.entityType ? { entityType: options.entityType } : {}),
         } as FilterQuery<SavedItemDoc>,
-        { sort: { createdAt: -1 }, limit: options.limit ?? 100 },
+        { sort: { createdAt: -1, _id: -1 }, limit: Math.max(1, Math.min(500, Number.isFinite(options.limit) ? Math.floor(options.limit!) : 100)) },
     );
 }
 
@@ -71,6 +71,37 @@ export async function createSavedItem(input: {
     await connectToDatabase();
     const created = await SavedItem.create(input);
     return String(created._id);
+}
+
+/** Idempotent insert-only save; never overwrites a user's existing note or
+ * historical record. A duplicate first-write race is success only if the
+ * exact owner/type/id row exists. */
+export async function ensureSavedItem(input: {
+    user: string; entityType: string; entityId: string; entityName: string; entitySlug: string; note?: string;
+}): Promise<{ inserted: boolean }> {
+    await connectToDatabase();
+    const filter = { user: input.user, entityType: input.entityType, entityId: input.entityId };
+    for (let attempt = 0; attempt < 2; attempt++) {
+        const now = new Date();
+        try {
+            const result = await SavedItem.updateOne(filter, { $setOnInsert: { ...input, createdAt: now, updatedAt: now } },
+                { upsert: true, runValidators: true, timestamps: false }).exec();
+            if (!result.acknowledged || (!result.matchedCount && !result.upsertedCount)) throw new Error('Saved item write unconfirmed.');
+            return { inserted: result.upsertedCount === 1 };
+        } catch (error) {
+            if (!error || typeof error !== 'object' || !('code' in error) || error.code !== 11000) throw error;
+            if (await SavedItem.exists(filter)) return { inserted: false };
+        }
+    }
+    throw new Error('Saved item write unconfirmed.');
+}
+
+/** Actual deleted row, owner scoped and positively projected, for counter
+ * adjustment only when a removal really occurred. */
+export async function takeOwnedSavedItem(userId: string, id: string): Promise<{ entityType: string; entityId: SavedItemDoc['entityId'] } | null> {
+    await connectToDatabase();
+    return SavedItem.findOneAndDelete({ _id: id, user: userId }, { projection: { _id: 0, entityType: 1, entityId: 1 } })
+        .lean<{ entityType: string; entityId: SavedItemDoc['entityId'] }>().exec();
 }
 
 /** Deletes one saved row, scoped to its owner so a stolen id cannot delete another user's data. */
@@ -139,11 +170,12 @@ export async function revokePublicComparisonShare(input: { token: string; userId
 export async function listComparisonsForUser(
     userId: string,
     limit = 20,
-): Promise<ComparisonDoc[]> {
+): Promise<Pick<ComparisonDoc, '_id' | 'title' | 'collegeSlugs' | 'createdAt' | 'updatedAt'>[]> {
     return findLean<ComparisonDoc>(
         Comparison,
         { user: userId } as FilterQuery<ComparisonDoc>,
-        { sort: { createdAt: -1 }, limit },
+        { sort: { createdAt: -1, _id: -1 }, limit: Math.max(1, Math.min(100, Number.isFinite(limit) ? Math.floor(limit) : 20)),
+            projection: { _id: 1, title: 1, collegeSlugs: 1, createdAt: 1, updatedAt: 1 } },
     );
 }
 
@@ -164,14 +196,23 @@ export async function notificationStateCounts(): Promise<{ _id: string; count: n
     ]);
 }
 
+/** The student inbox does not need queued destinations, payloads, dedupe
+ * keys, provider receipts, or internal failure/debug information. */
+export type UserInboxNotification = Pick<NotificationDoc, '_id' | 'title' | 'body' | 'actionUrl' | 'readAt' | 'createdAt'>;
+
 export async function listNotificationsForUser(
     userId: string,
     limit = 30,
-): Promise<NotificationDoc[]> {
+): Promise<UserInboxNotification[]> {
+    const boundedLimit = Number.isFinite(limit) ? Math.max(1, Math.min(100, Math.floor(limit))) : 30;
     return findLean<NotificationDoc>(
         Notification,
         { user: userId, audience: 'user', channel: 'in_app', state: 'sent' } as FilterQuery<NotificationDoc>,
-        { sort: { createdAt: -1 }, limit },
+        {
+            sort: { createdAt: -1, _id: -1 },
+            limit: boundedLimit,
+            projection: { _id: 1, title: 1, body: 1, actionUrl: 1, readAt: 1, createdAt: 1 },
+        },
     );
 }
 
@@ -181,11 +222,14 @@ export async function countUnreadNotifications(userId: string): Promise<number> 
         audience: 'user',
         channel: 'in_app',
         state: 'sent',
-        readAt: { $exists: false },
+        readAt: null,
     } as FilterQuery<NotificationDoc>);
 }
 
 export async function markNotificationsRead(userId: string, ids?: string[]): Promise<number> {
+    // Explicit empty selection means no rows, not every unread row. Undefined
+    // remains the intentional internal mark-all operation.
+    if (ids?.length === 0) return 0;
     await connectToDatabase();
     const result = await Notification.updateMany(
         {
@@ -193,8 +237,8 @@ export async function markNotificationsRead(userId: string, ids?: string[]): Pro
             audience: 'user',
             channel: 'in_app',
             state: 'sent',
-            readAt: { $exists: false },
-            ...(ids && ids.length > 0 ? { _id: { $in: ids } } : {}),
+            readAt: null,
+            ...(ids !== undefined ? { _id: { $in: ids } } : {}),
         },
         { $set: { readAt: new Date() } },
     ).exec();
@@ -290,7 +334,9 @@ export async function markNotificationReadForUser(
 ): Promise<void> {
     await connectToDatabase();
     await Notification.updateOne(
-        { _id: notificationId, user: userId, audience: 'user', channel: 'in_app', state: 'sent' },
+        // Null matches legacy explicit null and missing readAt; atomic filter
+        // preserves the first read timestamp under duplicate or racing requests.
+        { _id: notificationId, user: userId, audience: 'user', channel: 'in_app', state: 'sent', readAt: null },
         { $set: { readAt: new Date() } },
     ).exec();
 }
@@ -312,29 +358,39 @@ export async function createAuditLog(input: Record<string, unknown>): Promise<vo
     await AuditLog.create(input);
 }
 
+/** Staff audit reads never retrieve unscoped labels, user agents or raw mixed
+ * payloads. Caller supplies a fixed positive Mongo projection from the policy. */
 export async function paginateAuditLogs(args: {
     filter: FilterQuery<AuditLogDoc>;
     page: number;
     pageSize: number;
-}): Promise<Paginated<AuditLogDoc>> {
-    return paginate<AuditLogDoc>(AuditLog, { ...args, sort: { createdAt: -1 } });
-}
-
-export async function auditEntityNames(): Promise<string[]> {
-    const rows = await distinctLean<AuditLogDoc, string>(AuditLog, 'entity');
-    return [...rows].sort();
+    projection: PipelineStage.Project['$project'];
+}): Promise<Paginated<Record<string, unknown>>> {
+    await connectToDatabase();
+    const page = Math.max(1, Math.min(10_000, Math.floor(args.page) || 1));
+    const pageSize = Math.max(1, Math.min(30, Math.floor(args.pageSize) || 30));
+    const [items,total] = await Promise.all([
+        AuditLog.aggregate<Record<string,unknown>>([
+            { $match: args.filter }, { $sort: { createdAt: -1, _id: -1 } },
+            { $skip: (page-1)*pageSize }, { $limit: pageSize }, { $project: args.projection },
+        ]).option({maxTimeMS: 8_000}).exec(),
+        AuditLog.countDocuments(args.filter).maxTimeMS(8_000).exec(),
+    ]);
+    const totalPages=Math.max(1,Math.ceil(total/pageSize));
+    return {items,total,page,pageSize,totalPages,hasNext:page<totalPages,hasPrev:page>1};
 }
 
 export async function listAuditLogsForEntity(
     entity: string,
     entityId: string,
-    limit = 20,
-): Promise<AuditLogDoc[]> {
-    return findLean<AuditLogDoc>(
-        AuditLog,
-        { entity, entityId } as FilterQuery<AuditLogDoc>,
-        { sort: { createdAt: -1 }, limit },
-    );
+    limit: number,
+    projection: PipelineStage.Project['$project'],
+): Promise<Record<string, unknown>[]> {
+    await connectToDatabase();
+    return AuditLog.aggregate<Record<string,unknown>>([
+        { $match: { entity, entityId } }, { $sort: { createdAt: -1, _id: -1 } },
+        { $limit: Math.max(1,Math.min(30,Math.floor(limit)||20)) }, { $project: projection },
+    ]).option({maxTimeMS: 8_000}).exec();
 }
 
 /* ----------------------------- analytics events --------------------------- */

@@ -1,4 +1,5 @@
 import 'server-only';
+import { bookingDuration, reservationIntervals, validRequestWindow } from '@/lib/counselling/student-booking-time';
 import { pooledSlots } from '@/lib/pooled-slots';
 import { cache } from 'react';
 import type { CounsellorDoc } from '@/db/models/counselling.model';
@@ -27,7 +28,7 @@ export interface SlotOption {
     dayLabel: string;
 }
 
-type Availability = Pick<NonNullable<CounsellorDoc['availability']>[number], 'weekday' | 'startTime' | 'isActive'>;
+type Availability = Pick<NonNullable<CounsellorDoc['availability']>[number], 'weekday' | 'startTime' | 'endTime' | 'isActive'>;
 
 let slotTime: Intl.DateTimeFormat | undefined;
 let slotDay: Intl.DateTimeFormat | undefined;
@@ -35,7 +36,7 @@ let slotDay: Intl.DateTimeFormat | undefined;
 const indiaOffset = 330 * 60_000;
 const dayMs = 86_400_000;
 
-function formatSlots(firstDay: number, days: number, availability: Availability[], taken: ReadonlySet<number>): SlotOption[] {
+function formatSlots(firstDay: number, days: number, availability: Availability[], duration: number, taken: readonly { start: number; end: number }[], maxDaily: number | undefined): SlotOption[] {
     slotTime ??= new Intl.DateTimeFormat('en-IN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
     slotDay ??= new Intl.DateTimeFormat('en-IN', { weekday: 'short', day: '2-digit', month: 'short', timeZone: 'Asia/Kolkata' });
     const slots: SlotOption[] = [];
@@ -43,11 +44,13 @@ function formatSlots(firstDay: number, days: number, availability: Availability[
     for (let offset = 0; offset < days; offset += 1) {
         const wallDay = (firstDay + offset) * dayMs;
         const weekday = new Date(wallDay).getUTCDay();
+        const dayStart = wallDay - indiaOffset;
+        if (maxDaily !== undefined && taken.filter(row => row.start >= dayStart && row.start < dayStart + dayMs).length >= maxDaily) continue;
         for (const slot of availability) {
-            if (!slot.isActive || slot.weekday !== weekday || !/^([01]\d|2[0-3]):[0-5]\d$/.test(slot.startTime)) continue;
+            if (slot.weekday !== weekday || !validRequestWindow(slot, duration)) continue;
             const [hour, minute] = slot.startTime.split(':').map(Number);
             const timestamp = wallDay - indiaOffset + (hour * 60 + minute) * 60_000;
-            if (taken.has(timestamp) || seen.has(timestamp)) continue;
+            if (seen.has(timestamp) || taken.some(row => row.start < timestamp + duration * 60_000 && row.end > timestamp)) continue;
             seen.add(timestamp);
             const time = new Date(timestamp);
             slots.push({ iso: time.toISOString(), label: slotTime.format(time), dayLabel: slotDay.format(time) });
@@ -57,17 +60,28 @@ function formatSlots(firstDay: number, days: number, availability: Availability[
 }
 
 export async function getAvailableSlots(
-    counsellor: (Pick<CounsellorDoc, '_id' | 'availability'> & Partial<Pick<CounsellorDoc, 'isAcceptingLeads'>>) | null,
+    counsellor: (Pick<CounsellorDoc, '_id' | 'availability'> & Partial<Pick<CounsellorDoc, 'isAcceptingLeads' | 'isDeleted' | 'status' | 'freeSessionMinutes' | 'maxDailyBookings'>>) | null,
     days = 7,
 ): Promise<SlotOption[]> {
     if (!Number.isFinite(days) || days < 1) return [];
     days = Math.min(30, Math.floor(days));
     if (!counsellor) return pooledSlots(days);
     // An empty/inactive named calendar is unknown availability, never a generic fallback.
-    if (counsellor.isAcceptingLeads === false || !counsellor.availability?.some((slot) => slot.isActive)) return [];
+    if (counsellor.isDeleted === true || (counsellor.status && counsellor.status !== 'active') || counsellor.isAcceptingLeads === false
+        || !counsellor.availability?.some((slot) => slot.isActive === true)) return [];
+    const duration = bookingDuration(counsellor.freeSessionMinutes);
+    if (duration === null) return [];
     const firstDay = Math.floor((Date.now() + indiaOffset) / dayMs) + 1;
     const start = new Date(firstDay * dayMs - indiaOffset);
     const end = new Date(start.getTime() + days * dayMs);
-    const taken = await bookedSlotsInRange(String(counsellor._id), start, end);
-    return formatSlots(firstDay, days, counsellor.availability, new Set(taken.map((date) => date.getTime())));
+    try {
+        const taken = reservationIntervals(await bookedSlotsInRange(String(counsellor._id), start, end));
+        if (!taken) return []; // An incomplete reserved interval cannot prove a free selection.
+        const maxDaily = typeof counsellor.maxDailyBookings === 'number' && Number.isInteger(counsellor.maxDailyBookings)
+            && counsellor.maxDailyBookings > 0 ? counsellor.maxDailyBookings : undefined;
+        return formatSlots(firstDay, days, counsellor.availability, duration, taken, maxDaily);
+    } catch {
+        // Never advertise a named calendar when the reservation read failed.
+        return [];
+    }
 }

@@ -1,0 +1,7 @@
+# Closed account authentication defense
+
+Apply after the administrative/self-service closure boundary introducing `User.selfClosedAt` and the exact legacy fingerprint helper. Credentials authorization, verified Google linking, live session revocation and privileged actor resolution reject explicit self-closure or the exact old synthetic email generated for that same owner ID. Ordinary legacy accounts without a marker, admin-suspended or archived accounts, and unrelated addresses remain subject to the existing status/credential rules.
+
+Password reset and mailbox verification use the same exact identity exception on reservation, pending claim, delivery re-read and proof redemption predicates. Atomic confirmation writes recheck closure along with the existing credential/generation binding. This does not modify token lifetimes, provider selection, queue timing, consent, proof semantics or historical records, nor add external calls. Indexed lookup keys remain unchanged; the extra predicate is evaluated over eligible candidates.
+
+The Mongo-side predicate checks a missing/null marker and compares the lowercased stored email to a synthetic address computed from the same row's ID. It does not block an entire email domain. No new index or migration is required. Defense does not identify previously reactivated markerless aliases already replaced with an unrelated email, and cannot reverse a message accepted by a provider before closure.

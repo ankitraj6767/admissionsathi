@@ -16,7 +16,7 @@ describe('public counselling availability', () => {
         vi.useFakeTimers();
         vi.setSystemTime(new Date('2026-12-11T08:30:00Z'));
         const bookedAt = new Date('2026-12-12T04:30:00Z');
-        vi.mocked(bookedSlotsInRange).mockResolvedValue([bookedAt]);
+        vi.mocked(bookedSlotsInRange).mockResolvedValue([{ scheduledAt: bookedAt, durationMinutes: 30 }]);
         const counsellor = {
             _id: new Types.ObjectId(),
             availability: [
@@ -66,4 +66,38 @@ it('does not invent named availability when the calendar has no active hours or 
     expect(await getAvailableSlots({ _id, availability: [{ weekday: 6, startTime: '10:00', endTime: '10:30', isActive: false }] })).toEqual([]);
     expect(await getAvailableSlots({ _id, isAcceptingLeads: false, availability: [{ weekday: 6, startTime: '10:00', endTime: '10:30', isActive: true }] })).toEqual([]);
     expect(bookedSlotsInRange).not.toHaveBeenCalled();
+});
+
+it('excludes partial overlaps, windows too short, busy days, but keeps exact touching boundaries', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-11T08:30:00Z'));
+    // Saturday: recorded reservation from 10:15 to 10:45 IST.
+    vi.mocked(bookedSlotsInRange).mockResolvedValue([{ scheduledAt: new Date('2026-12-12T04:45:00Z'), durationMinutes: 30 }]);
+    const counsellor = {
+        _id: new Types.ObjectId(), status: 'active' as const, isAcceptingLeads: true, freeSessionMinutes: 30,
+        availability: [
+            { weekday: 6, startTime: '09:45', endTime: '10:15', isActive: true },
+            { weekday: 6, startTime: '10:00', endTime: '11:00', isActive: true },
+            { weekday: 6, startTime: '10:45', endTime: '11:30', isActive: true },
+            { weekday: 6, startTime: '12:00', endTime: '12:15', isActive: true },
+        ],
+    };
+    expect((await getAvailableSlots(counsellor)).map(slot => slot.iso)).toEqual([
+        '2026-12-12T04:15:00.000Z', '2026-12-12T05:15:00.000Z',
+    ]);
+    expect(await getAvailableSlots({ ...counsellor, maxDailyBookings: 1 })).toEqual([]);
+});
+
+it('fails closed with stale/deleted profiles, invalid duration or reservation read failure', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-11T08:30:00Z'));
+    const profile = { _id: new Types.ObjectId(), availability: [{ weekday: 6, startTime: '10:00', endTime: '11:00', isActive: true }] };
+    expect(await getAvailableSlots({ ...profile, isDeleted: true })).toEqual([]);
+    expect(await getAvailableSlots({ ...profile, status: 'archived' })).toEqual([]);
+    expect(await getAvailableSlots({ ...profile, freeSessionMinutes: 1000 })).toEqual([]);
+    expect(bookedSlotsInRange).not.toHaveBeenCalled();
+    vi.mocked(bookedSlotsInRange).mockRejectedValueOnce(new Error('private DB error'));
+    expect(await getAvailableSlots(profile)).toEqual([]);
+    vi.mocked(bookedSlotsInRange).mockResolvedValueOnce([{ scheduledAt: new Date('2026-12-12T04:30:00Z'), durationMinutes: NaN }]);
+    expect(await getAvailableSlots(profile)).toEqual([]);
 });

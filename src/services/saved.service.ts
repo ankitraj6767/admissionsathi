@@ -1,9 +1,9 @@
 import 'server-only';
 import {
     countSavedItemsForUser,
-    createSavedItem,
+    ensureSavedItem,
     deleteAllSavedItemsForUser,
-    deleteSavedItem,
+    takeOwnedSavedItem,
     deleteSavedItemByEntity,
     findSavedItem,
     listSavedItemsForUser,
@@ -11,16 +11,10 @@ import {
 import { adjustCollegeSavedCount } from '@/db/repositories/college.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 
-/** Public URL prefix per saved entity type. */
-const ENTITY_PATHS: Record<string, string> = {
-    college: '/colleges',
-    course: '/courses',
-    exam: '/exams',
-    article: '/articles',
-    scholarship: '/scholarships',
-    resource: '/resources',
-    comparison: '/compare-colleges',
-};
+import { resolveSavedCatalogue } from '@/db/repositories/saved-catalogue.repository';
+import { isSavedEntityType, isSavedObjectId, isSavedPublicSlug, safeSavedLabel, savedCatalogueHref, savedEntityKey } from '@/lib/saved-catalogue';
+import { NotFoundError } from '@/lib/action-helpers';
+import { logger } from '@/lib/logger';
 
 export interface SavedItemView {
     id: string;
@@ -30,26 +24,38 @@ export interface SavedItemView {
     entitySlug: string;
     href: string;
     createdAt: string;
+    availability: 'available' | 'unavailable' | 'unconfirmed';
+    partiallyUnavailable?: boolean;
 }
 
 export function savedItemHref(entityType: string, entitySlug: string): string {
-    return `${ENTITY_PATHS[entityType] ?? ''}/${entitySlug}`;
+    return savedCatalogueHref(entityType, entitySlug);
 }
 
 export async function listSavedItems(
     userId: string,
     options: { limit?: number; entityType?: string } = {},
 ): Promise<SavedItemView[]> {
+    if (!isSavedObjectId(userId)) return [];
     const rows = toPlain(await listSavedItemsForUser(userId, options));
-    return rows.map((row) => ({
-        id: String(row._id),
-        entityType: row.entityType,
-        entityId: String(row.entityId),
-        entityName: row.entityName,
-        entitySlug: row.entitySlug,
-        href: savedItemHref(row.entityType, row.entitySlug),
-        createdAt: new Date(row.createdAt).toISOString(),
-    }));
+    const refs = rows.map(row => ({ entityType: row.entityType, entityId: String(row.entityId) }));
+    let canonical: Awaited<ReturnType<typeof resolveSavedCatalogue>> | null = null;
+    try { canonical = await resolveSavedCatalogue(userId, refs); }
+    catch { logger.warn('saved.catalogue_read_failed'); }
+    return rows.map(row => {
+        const id = String(row.entityId);
+        const type = isSavedEntityType(row.entityType) ? row.entityType : 'other';
+        const identity = canonical?.get(savedEntityKey(type, id));
+        const createdAt = new Date(row.createdAt);
+        return {
+            id: String(row._id), entityType: type, entityId: isSavedObjectId(id) ? id : '',
+            entityName: identity?.name ?? (safeSavedLabel(row.entityName) || 'Saved item'),
+            entitySlug: identity?.slug ?? '', href: identity?.href ?? '',
+            createdAt: Number.isFinite(createdAt.getTime()) ? createdAt.toISOString() : '',
+            availability: identity ? 'available' : canonical ? 'unavailable' : 'unconfirmed',
+            partiallyUnavailable: identity?.partiallyUnavailable,
+        };
+    });
 }
 
 /** Saved items grouped by entity type, preserving recency order inside each group. */
@@ -65,69 +71,82 @@ export async function listSavedItemsGrouped(
 }
 
 export async function countSavedItems(userId: string): Promise<number> {
-    return countSavedItemsForUser(userId);
+    return isSavedObjectId(userId) ? countSavedItemsForUser(userId) : 0;
 }
 
 export interface ToggleSavedInput {
     userId: string;
     entityType: string;
     entityId: string;
-    entityName: string;
+    /** Legacy client label is ignored; the current catalogue is authoritative. */
+    entityName?: string;
     entitySlug: string;
     note?: string;
+    desiredSaved?: boolean;
 }
 
-/**
- * Adds or removes a shortlist entry and keeps the denormalised college counter
- * in step. Returns the resulting state so the UI can flip its label.
- */
-export async function toggleSavedItem(input: ToggleSavedInput): Promise<{ saved: boolean }> {
-    const existing = await findSavedItem(input.userId, input.entityType, input.entityId);
+/** Counter is a best-effort denormalized metric; change it only after a
+ * confirmed row insertion/deletion and never make a durable save appear failed
+ * because an ancillary metric could not be updated. */
+async function adjustSavedMetric(type: string, id: string, delta: 1 | -1) {
+    if (type !== 'college' || !isSavedObjectId(id)) return;
+    try { await adjustCollegeSavedCount(id, delta); }
+    catch { logger.warn('saved.metric_failed'); }
+}
 
-    if (existing) {
-        await deleteSavedItemByEntity(input.userId, input.entityType, input.entityId);
-        if (input.entityType === 'college') {
-            await adjustCollegeSavedCount(input.entityId, -1);
-        }
-        return { saved: false };
+/** Desired state is idempotent under duplicate requests. Legacy internal
+ * toggle callers retain sequential semantics, but the public action defaults
+ * an unspecified desired state to ensure-saved, not accidental removal. */
+export async function toggleSavedItem(input: ToggleSavedInput): Promise<{ saved: boolean; changed?: boolean }> {
+    if (!isSavedObjectId(input.userId) || !isSavedObjectId(input.entityId) || !isSavedEntityType(input.entityType)) {
+        throw new NotFoundError('Saved item or catalogue entry unavailable.');
     }
-
-    await createSavedItem({
-        user: input.userId,
-        entityType: input.entityType,
-        entityId: input.entityId,
-        entityName: input.entityName,
-        entitySlug: input.entitySlug,
-        note: input.note,
+    const entityId = input.entityId.toLowerCase();
+    const desired = input.desiredSaved ?? !await findSavedItem(input.userId, input.entityType, entityId);
+    const outcome = (saved: boolean, changed: boolean) => input.desiredSaved === undefined ? { saved } : { saved, changed };
+    if (!desired) {
+        // An owner can remove their own stale row even if the institution is no
+        // longer published. Never infer deletion from a pre-read.
+        const removed = await deleteSavedItemByEntity(input.userId, input.entityType, entityId);
+        if (removed) await adjustSavedMetric(input.entityType, entityId, -1);
+        return outcome(false, removed);
+    }
+    if (!isSavedPublicSlug(input.entitySlug)) throw new NotFoundError('Saved item or catalogue entry unavailable.');
+    const canonical = await resolveSavedCatalogue(input.userId, [{ entityType: input.entityType, entityId }]);
+    const identity = canonical.get(savedEntityKey(input.entityType, entityId));
+    if (!identity || input.entitySlug !== identity.slug) throw new NotFoundError('Saved item or catalogue entry unavailable.');
+    const { inserted } = await ensureSavedItem({
+        user: input.userId, entityType: identity.entityType, entityId: identity.entityId,
+        entityName: identity.name, entitySlug: identity.slug, note: input.note,
     });
-
-    if (input.entityType === 'college') {
-        await adjustCollegeSavedCount(input.entityId, 1);
-    }
-
-    return { saved: true };
+    if (inserted) await adjustSavedMetric(identity.entityType, identity.entityId, 1);
+    return outcome(true, inserted);
 }
 
 export async function removeSavedItem(userId: string, id: string): Promise<boolean> {
-    return deleteSavedItem(userId, id);
+    if (!isSavedObjectId(userId) || !isSavedObjectId(id)) return false;
+    const removed = await takeOwnedSavedItem(userId, id);
+    if (!removed) return false;
+    await adjustSavedMetric(removed.entityType, String(removed.entityId), -1);
+    return true;
 }
 
-/**
- * Removes every shortlist entry for a user (account closure).
- *
- * The denormalised `College.savedCount` counters are decremented first, so
- * closing an account cannot leave colleges permanently over-reporting how many
- * students shortlisted them.
- */
+/** Existing explicit account-closure purge. Delete exact owner rows before
+ * decrementing their contributions, in bounded batches; do not touch another
+ * account. This is never invoked when merely reading a stale saved item. */
 export async function purgeSavedItems(userId: string): Promise<number> {
-    const collegeRows = await listSavedItemsForUser(userId, {
-        entityType: 'college',
-        limit: 500,
-    });
-
-    await Promise.all(
-        collegeRows.map((row) => adjustCollegeSavedCount(String(row.entityId), -1)),
-    );
-
-    return deleteAllSavedItemsForUser(userId);
+    if (!isSavedObjectId(userId)) return 0;
+    let removed = 0;
+    for (;;) {
+        const rows = await listSavedItemsForUser(userId, { entityType: 'college', limit: 500 });
+        if (!rows.length) break;
+        let changed = 0;
+        for (let index = 0; index < rows.length; index += 20) {
+            const results = await Promise.all(rows.slice(index, index + 20).map(row => removeSavedItem(userId, String(row._id))));
+            changed += results.filter(Boolean).length;
+        }
+        removed += changed;
+        if (changed === 0) break;
+    }
+    return removed + await deleteAllSavedItemsForUser(userId);
 }

@@ -9,6 +9,7 @@ vi.mock('@/lib/auth/session', () => ({
     getCurrentActor: async () => session.actor,
 }));
 
+vi.mock('next/headers', () => ({ headers: async () => new Headers({ 'x-forwarded-for': '203.0.113.17' }) }));
 vi.mock('next/cache', () => ({
     revalidatePath: () => undefined,
     revalidateTag: () => undefined,
@@ -78,14 +79,15 @@ describe('toggleSavedItemAction', () => {
         expect((await College.findById(college._id).lean())?.savedCount).toBe(1);
     });
 
-    it('removes the item when called a second time', async () => {
+    it('legacy request without desired state ensures saved; an explicit false removes it', async () => {
         session.actor = STUDENT;
         const college = await seedCollege();
 
         await toggleSavedItemAction(toggleInput(String(college._id)));
-        const result = await toggleSavedItemAction(toggleInput(String(college._id)));
+        expect(await toggleSavedItemAction(toggleInput(String(college._id)))).toMatchObject({ ok: true, data: { saved: true, changed: false } });
+        const result = await toggleSavedItemAction({ ...toggleInput(String(college._id)), desiredSaved: false });
 
-        expect(result).toMatchObject({ ok: true, data: { saved: false } });
+        expect(result).toMatchObject({ ok: true, data: { saved: false, changed: true } });
         expect(await SavedItem.countDocuments({})).toBe(0);
     });
 
@@ -143,7 +145,7 @@ describe('removeSavedItemAction', () => {
         const row = await SavedItem.findOne({}).lean();
 
         session.actor = { ...STUDENT, id: String(new Types.ObjectId()) };
-        await removeSavedItemAction(String(row?._id));
+        expect(await removeSavedItemAction(String(row?._id))).toMatchObject({ ok: false, code: 'NOT_FOUND' });
 
         expect(await SavedItem.countDocuments({ _id: row?._id })).toBe(1);
     });

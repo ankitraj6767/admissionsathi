@@ -9,7 +9,7 @@ describe('generic admin views narrow DB reads and returned payloads', () => {
     it('queries only visible list projection and strips hidden unexpected repository fields again', async () => {
         mocks.list.mockResolvedValue({ items: [{ _id: id, name: 'Fixture', email: 'user@example.invalid', passwordHash: 'secret', profile: { dateOfBirth: 'private' }, phone: 'private-phone' }], total: 1, page: 1, pageSize: 20, totalPages: 1, hasNext: false, hasPrev: false });
         const result = await listResourceDocs(ADMIN_RESOURCES.users, { q: 'fixture', sort: 'name', order: 'asc' });
-        expect(mocks.list).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ projection: { _id: 1, name: 1, email: 1, roles: 1, status: 1, lastLoginAt: 1, createdAt: 1 }, sort: { name: 1, _id: 1 } }));
+        expect(mocks.list).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ projection: { _id: 1, name: 1, email: 1, roles: 1, status: 1, lastLoginAt: 1, createdAt: 1, selfClosedAt: 1 }, sort: { name: 1, _id: 1 } }));
         expect(result.items).toEqual([{ _id: id, name: 'Fixture', email: 'user@example.invalid' }]);
         expect(mocks.write).not.toHaveBeenCalled();
     });

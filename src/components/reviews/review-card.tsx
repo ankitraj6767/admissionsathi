@@ -82,10 +82,10 @@ export function ReviewCard({ review, full = false }: { review: PublicReview; ful
                 {!review.isAnonymous && review.courseName ? (
                     <span className="inline-flex items-center gap-1">
                         <GraduationCap className="h-3 w-3" aria-hidden />
-                        {review.courseName}
+                        {review.courseName} (self-reported)
                     </span>
                 ) : null}
-                {!review.isAnonymous && review.passingYear ? <span>• Batch of {review.passingYear}</span> : null}
+                {!review.isAnonymous && review.passingYear ? <span>• Self-reported batch of {review.passingYear}</span> : null}
                 <span>• {formatDate(review.createdAt)}</span>
             </div>
             {!full ? <Link href={`/colleges/${review.collegeSlug}/reviews`} className="mt-3 inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline underline-offset-4">Read college reviews <span className="sr-only">for {review.collegeName}</span></Link> : null}

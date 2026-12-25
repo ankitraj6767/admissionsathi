@@ -4,15 +4,15 @@ import { ReviewSubmissionGuard } from '@/db/models/review-submission-guard.model
 import { reviewIdentityKeys } from '@/lib/review-guard-key';
 
 describe('atomic review guard on real MongoDB', () => {
-    it('serializes concurrent guest and account submissions on a shared email key', async () => {
+    it('isolates guest email and signed account lease scopes while serializing each independently', async () => {
         const guest = reviewIdentityKeys('college', 'student@example.com');
         const signed = reviewIdentityKeys('college', 'student@example.com', 'user');
         const leases = await Promise.all([acquireReviewGuard(guest), acquireReviewGuard(signed)]);
-        const wins = leases.filter(Boolean);
-        expect(wins).toHaveLength(1);
-        expect(await ReviewSubmissionGuard.countDocuments()).toBe(wins[0]!.keys.length);
-        await extendReviewGuard(wins[0]!, new Date(Date.now() + 30 * 86_400_000));
+        expect(leases.every(Boolean)).toBe(true);
+        expect(await ReviewSubmissionGuard.countDocuments()).toBe(2);
+        await extendReviewGuard(leases[0]!, new Date(Date.now() + 30 * 86_400_000));
         expect(await acquireReviewGuard(guest)).toBeNull();
+        expect(await acquireReviewGuard(signed)).toBeNull();
     });
     it('reclaims expired lease regardless of TTL cleanup and stale release cannot delete the current owner', async () => {
         const keys = reviewIdentityKeys('college', 'student@example.com');

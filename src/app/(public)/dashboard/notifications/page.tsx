@@ -7,12 +7,27 @@ import { listUserNotifications } from '@/services/notification.service';
 import { toPlain } from '@/db/repositories/base.repository';
 import { formatDate } from '@/lib/utils';
 import { dashboardInternalLink, dashboardWebLink } from '@/lib/dashboard-presentation';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { MarkNotificationRead } from '@/components/dashboard/mark-notification-read';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 
 export default async function NotificationsPage({ searchParams }: { searchParams?: Promise<{ view?: string | string[] }> } = {}) {
     const actor = await requireAuthPage();
-    const [rows, query] = await Promise.all([listUserNotifications(actor.id, 40), searchParams]);
+    const [rows, query] = await Promise.all([
+        withHealthyReads(() => listUserNotifications(actor.id, 40)).catch(error => {
+            if (error instanceof UncacheableRead) return null;
+            throw error;
+        }),
+        searchParams,
+    ]);
+    if (rows === null) return (
+        <div className="min-w-0 space-y-4">
+            <DashboardIntro title="Notifications" description="Your account inbox is temporarily unavailable. No alert counts can be confirmed right now." />
+            <div role="status">
+                <DashboardEmpty icon="BellRing" title="Could not load notifications" description="Please try again shortly. This does not mean your account has no alerts." actions={[{ label: 'Retry inbox', href: '/dashboard/notifications' }, { label: 'My bookings', href: '/dashboard/bookings' }]} />
+            </div>
+        </div>
+    );
     const notifications = toPlain(rows);
     const unread = notifications.filter((notification) => !notification.readAt);
     const unreadOnly = query?.view === 'unread';

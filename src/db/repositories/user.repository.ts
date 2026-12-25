@@ -160,6 +160,7 @@ export async function registerSuccessfulLogin(id: string): Promise<void> {
  */
 export async function anonymiseUser(id: string): Promise<void> {
     await connectToDatabase();
+    const closedAt = new Date();
     const result = await User.updateOne(
         {
             _id: id, status: 'active', isDeleted: { $ne: true },
@@ -176,7 +177,8 @@ export async function anonymiseUser(id: string): Promise<void> {
                 extraPermissions: [],
                 deniedPermissions: [],
                 isDeleted: true,
-                deletedAt: new Date(),
+                deletedAt: closedAt,
+                selfClosedAt: closedAt,
             },
             $unset: { phone: '', image: '', passwordHash: '', passwordReset: '', emailVerification: '', emailVerified: '', phoneVerified: '', profile: '', counsellorProfile: '' },
         },

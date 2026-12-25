@@ -5,7 +5,7 @@ import { phoneSchema } from './auth.schema';
 export const bookingFormSchema = z.object({
     counsellorSlug: z.string().max(140).optional().or(z.literal('')),
     type: z.enum(['career', 'college', 'course', 'loan', 'general']).default('general'),
-    mode: z.string().max(40).default('Video Call'),
+    mode: z.enum(['Video Call', 'Phone Call']).default('Video Call'),
     name: z.string().trim().min(2, 'Enter your full name').max(120),
     phone: phoneSchema,
     email: z.string().trim().toLowerCase().email('Enter a valid email').optional().or(z.literal('')),
@@ -15,7 +15,7 @@ export const bookingFormSchema = z.object({
     collegeSlug: z.string().max(140).optional().or(z.literal('')),
     examSlug: z.string().max(140).optional().or(z.literal('')),
     /** ISO date-time string from the slot picker. */
-    scheduledAt: z.string().min(8, 'Choose a slot'),
+    scheduledAt: z.string().min(8, 'Choose a slot').max(40),
     message: z.string().max(1000).optional().or(z.literal('')),
     consent: z.boolean().refine((v) => v, 'Please accept the consent to continue'),
     idempotencyKey: z.string().min(8).max(64),
@@ -27,7 +27,7 @@ export type BookingFormValues = z.input<typeof bookingFormSchema>;
 
 export const rescheduleBookingSchema = z.object({
     bookingId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid booking ID'),
-    scheduledAt: z.string().min(8),
+    scheduledAt: z.string().min(8).max(40),
     reason: z.string().max(400).optional(),
 });
 

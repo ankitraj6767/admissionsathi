@@ -98,6 +98,7 @@ export function PlannerCatalogueImport({
             // cookies, planner names, progress, personal dates or notes.
             const response = await fetch(`/api/admission-planner/catalogue?${query.toString()}`, {
                 credentials: 'omit',
+                referrerPolicy: 'no-referrer',
                 cache: 'no-store',
                 signal: controller.signal,
             });

@@ -22,7 +22,8 @@ export function CollegeCardActions({
     className?: string;
 }) {
     const { has, toggle, slugs } = useComparison(4);
-    const [saved, setSaved] = useState<boolean | null>(null);
+    const [savedState, setSavedState] = useState<{ id: string; saved: boolean } | null>(null);
+    const saved = savedState?.id === id ? savedState.saved : null;
     const [notice, setNotice] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
 
@@ -35,20 +36,18 @@ export function CollegeCardActions({
 
     const onSave = () => {
         startTransition(async () => {
-            const result = await toggleSavedItemAction({
-                entityType: 'college',
-                entityId: id,
-                entityName: name,
-                entitySlug: slug,
-            });
-            if (result.ok) {
-                setSaved(result.data.saved);
-                setNotice(result.data.saved ? 'Saved to your dashboard' : 'Removed from saved');
-                if (result.data.saved) {
-                    track({ name: ANALYTICS_EVENTS.collegeSave, properties: { slug } });
-                }
-            } else {
-                setNotice(result.error);
+            const desiredSaved = saved !== true;
+            try {
+                const result = await toggleSavedItemAction({
+                    entityType: 'college', entityId: id, entityName: name, entitySlug: slug, desiredSaved,
+                });
+                if (result.ok) {
+                    setSavedState({ id, saved: result.data.saved });
+                    setNotice(result.data.saved ? 'Saved to your dashboard' : 'Removed from saved');
+                    if (result.data.saved && result.data.changed) track({ name: ANALYTICS_EVENTS.collegeSave, properties: { type: 'college' } });
+                } else setNotice(result.error);
+            } catch {
+                setNotice('Could not confirm saved status. Try again.');
             }
         });
     };
@@ -75,6 +74,7 @@ export function CollegeCardActions({
                 onClick={onSave}
                 disabled={pending}
                 aria-pressed={saved ?? false}
+                aria-label={saved ? 'Remove from saved items' : 'Save college to your account'}
                 className={cn(
                     'inline-flex h-9 items-center gap-1.5 rounded-[9px] border px-3 text-[12px] font-bold transition-colors disabled:opacity-60',
                     saved ? 'border-green/40 bg-green-50 text-green' : 'border-line bg-white text-ink hover:border-navy-200',

@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getAuditLogScreenData, getEntityAuditTrail, recordAudit, recordRequiredAudit } from '@/services/audit.service';
 
-const mock = vi.hoisted(() => ({ create: vi.fn(), list: vi.fn(), paginate: vi.fn(), entities: vi.fn(), fingerprint: vi.fn() }));
+const mock = vi.hoisted(() => ({ create: vi.fn(), list: vi.fn(), paginate: vi.fn(), fingerprint: vi.fn() }));
 vi.mock('@/db/repositories/system.repository', () => ({
     createAuditLog: mock.create, listAuditLogsForEntity: mock.list,
-    paginateAuditLogs: mock.paginate, auditEntityNames: mock.entities,
+    paginateAuditLogs: mock.paginate,
 }));
 vi.mock('@/lib/rate-limit', () => ({ clientFingerprint: mock.fingerprint }));
 const input = { action: 'lead.export', entity: 'Lead', newValues: { nested: { 'api_key': 'private-token' }, count: 1 } };
@@ -26,12 +26,13 @@ describe('audit persistence and legacy reads', () => {
         await expect(recordAudit(input)).resolves.toBeUndefined();
     });
     it('redacts legacy secrets on both audit views without rewriting records', async () => {
-        const log = { _id: 'test', action: 'legacy', newValues: { nested: { secret: 'private-old' } } };
+        const id='507f1f77bcf86cd799439011';
+        const actor={id,roles:['admin'],permissions:['audit.view','lead.read'],name:'Staff',email:'staff@example.invalid'};
+        const log = { _id: id, entityId:id, entity:'Lead', action: 'lead.update', newValues: { nested: { secret: 'private-old' } } };
         mock.list.mockResolvedValue([log]);
         mock.paginate.mockResolvedValue({ items: [log], page: 1, pageSize: 30, totalPages: 1, total: 1, hasPrev: false, hasNext: false });
-        mock.entities.mockResolvedValue(['Lead']);
-        expect(JSON.stringify(await getEntityAuditTrail('Lead', 'test'))).not.toContain('private-old');
-        expect(JSON.stringify(await getAuditLogScreenData({}))).not.toContain('private-old');
+        expect(JSON.stringify(await getEntityAuditTrail('Lead', id, actor))).not.toContain('private-old');
+        expect(JSON.stringify(await getAuditLogScreenData({}, actor))).not.toContain('private-old');
         expect(log.newValues.nested.secret).toBe('private-old');
         expect(mock.create).not.toHaveBeenCalled();
     });

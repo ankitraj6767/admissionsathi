@@ -413,6 +413,17 @@ describe('adjustCollegeSavedCount', () => {
         expect((await College.findById(id).lean())?.savedCount).toBe(0);
     });
 
+    it('does not drive the counter below zero and does not add a published shortlist contribution to an archived record', async () => {
+        const college = await seedCollege();
+        const id = String(college._id);
+        await adjustCollegeSavedCount(id, -1);
+        await adjustCollegeSavedCount(id, -1);
+        expect((await College.findById(id).lean())?.savedCount).toBe(0);
+        await College.updateOne({ _id: college._id }, { $set: { status: 'archived' } });
+        await adjustCollegeSavedCount(id, 1);
+        expect((await College.findById(id).lean())?.savedCount).toBe(0);
+    });
+
     it('leaves other colleges untouched', async () => {
         const target = await seedCollege();
         const other = await seedCollege({ name: 'Other', slug: 'other-college' });

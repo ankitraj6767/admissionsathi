@@ -36,7 +36,7 @@ export const reviewFormSchema = z.object({
     }
     const publicFields = ['title', 'reviewText', 'pros', 'cons', ...(!review.isAnonymous ? ['authorName', 'courseName'] as const : [])] as const;
     for (const field of publicFields) {
-        if (containsReviewContact(review[field])) ctx.addIssue({ code: 'custom', path: [field], message: 'Remove personal email addresses and mobile numbers from public text' });
+        if (containsReviewContact(review[field])) ctx.addIssue({ code: 'custom', path: [field], message: 'Remove personal contact details, contact links and personal IDs from public text' });
     }
 });
 

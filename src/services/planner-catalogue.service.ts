@@ -63,9 +63,9 @@ export async function loadPlannerCatalogue(rawSlugs: unknown): Promise<PlannerCa
 
     const groups = await aggregateLean<ProgrammeGroup>(CollegeCourse, [
         { $match: { college: { $in: eligible.map((college) => college._id) }, status: 'active', 'provenance.sourceId': { $type: 'string' } } },
-        { $lookup: { from: Course.collection.name, localField: 'course', foreignField: '_id', as: 'canonical' } },
-        { $unwind: '$canonical' },
-        { $match: { 'canonical.status': 'published', 'canonical.isDeleted': { $ne: true } } },
+        { $lookup: { from: Course.collection.name, localField: 'course', foreignField: '_id', as: 'canonical',
+            pipeline: [{ $match: { status: 'published', isDeleted: { $ne: true } } }, { $project: { _id: 1 } }, { $limit: 1 }] } },
+        { $match: { 'canonical.0': { $exists: true } } },
         { $sort: { courseName: 1, _id: 1 } },
         {
             $group: {

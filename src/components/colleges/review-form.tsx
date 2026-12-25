@@ -86,7 +86,7 @@ export function ReviewForm({
                     <CheckCircle2 className="h-4 w-4" aria-hidden />
                     {done}
                 </p>
-                <p className="mt-2 text-sm text-ink-soft">Your review is not published yet.</p>
+                <p className="mt-2 text-sm text-ink-soft">New reviews are not published automatically. Duplicate submissions do not create another review.</p>
             </div>
         );
     }
@@ -160,14 +160,14 @@ export function ReviewForm({
                 {!anonymous ? <Field label="Public display name (a nickname is fine)" htmlFor="review-name" required error={errors.authorName?.message}>
                     <Input id="review-name" aria-describedby={errors.authorName ? "review-name-error" : undefined} invalid={Boolean(errors.authorName)} {...register('authorName')} />
                 </Field> : null}
-                <Field label="Email (not published)" htmlFor="review-email" required error={errors.email?.message}>
-                    <Input autoComplete="email" id="review-email" aria-describedby={errors.email ? "review-email-error" : undefined} type="email" invalid={Boolean(errors.email)} {...register('email')} />
+                <Field label="Email (not published)" hint="If you are signed in, use the email on your account. This does not verify student status." htmlFor="review-email" required error={errors.email?.message}>
+                    <Input autoComplete="email" id="review-email" aria-describedby={errors.email ? "review-email-error" : "review-email-hint"} type="email" invalid={Boolean(errors.email)} {...register('email')} />
                 </Field>
                 {!anonymous ? <>
-                <Field label="Course studied (public, optional)" htmlFor="review-course" error={errors.courseName?.message}>
+                <Field label="Course studied (self-reported, public, optional)" htmlFor="review-course" error={errors.courseName?.message}>
                     <Input id="review-course" invalid={Boolean(errors.courseName)} aria-describedby={errors.courseName ? "review-course-error" : undefined} placeholder="e.g. B.Tech CSE" {...register('courseName')} />
                 </Field>
-                <Field label="Passing year (public, optional)" htmlFor="review-year" error={errors.passingYear?.message}>
+                <Field label="Passing year (self-reported, public, optional)" htmlFor="review-year" error={errors.passingYear?.message}>
                     <Input id="review-year" invalid={Boolean(errors.passingYear)} aria-describedby={errors.passingYear ? "review-year-error" : undefined} type="number" inputMode="numeric" placeholder="e.g. 2024" {...register('passingYear')} />
                 </Field></> : null}
             </div>

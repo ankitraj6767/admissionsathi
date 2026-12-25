@@ -201,7 +201,7 @@ export function CompareCollegesWidget({
         if (!ready || !missingRequest) return;
         const abort = new AbortController();
         const params = new URLSearchParams({ slugs: missingRequest });
-        fetch(`/api/colleges/mini?${params}`, { signal: abort.signal })
+        fetch(`/api/colleges/mini?${params}`, { signal: abort.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
             .then(async response => {
                 if (!response.ok) throw Error('College details unavailable');
                 const body = await response.json() as { colleges?: unknown; unavailable?: boolean };

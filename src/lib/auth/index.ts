@@ -1,3 +1,5 @@
+import { isClosedAccountTombstone } from './closed-account';
+import { notSelfClosedAccountFilter } from './closed-account-query';
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import Google from 'next-auth/providers/google';
@@ -87,12 +89,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 const { email, password } = parsed.data;
                 await connectToDatabase();
 
-                const user = await User.findOne({ email: email.toLowerCase(), status: 'active', isDeleted: { $ne: true } })
+                const user = await User.findOne({ email: email.toLowerCase(), status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter() })
                     .select('+passwordHash')
                     .exec();
 
                 if (!user || !user.passwordHash) return null;
-                if (user.status !== 'active' || user.isDeleted === true) return null;
+                if (user.status !== 'active' || user.isDeleted === true || isClosedAccountTombstone({ _id: user._id, email: user.email, selfClosedAt: user.selfClosedAt })) return null;
                 const version = credentialVersion(user.credentialVersion);
                 if (version === null) return null;
 
@@ -107,7 +109,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 // concurrent reset, contact change or lock must not mint a fresh JWT.
                 const guard = {
                     _id: user._id, email: user.email, passwordHash: user.passwordHash,
-                    status: 'active', isDeleted: { $ne: true },
+                    status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter(),
                     $and: [
                         version === 0 ? { $or: [{ credentialVersion: 0 }, { credentialVersion: { $exists: false } }] } : { credentialVersion: version },
                         { $or: [{ lockedUntil: null }, { lockedUntil: { $lte: new Date() } }] },
@@ -150,7 +152,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             try {
                 const current = await readLiveAccessUser(id);
                 const valid = current && String(current._id) === id && current.status === 'active'
-                    && current.isDeleted !== true && matchesCredentialVersion(current.credentialVersion, token.credentialVersion);
+                    && current.isDeleted !== true && !isClosedAccountTombstone({ _id: current._id, email: current.email, selfClosedAt: current.selfClosedAt }) && matchesCredentialVersion(current.credentialVersion, token.credentialVersion);
                 if (valid) return token;
                 // A newly attempted sign-in should fail explicitly instead of
                 // reporting success after Auth.js silently cleans its cookie.
@@ -190,11 +192,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
                 return true;
             }
 
-            if (existing.status !== 'active' || existing.isDeleted === true || !canLinkVerifiedGoogleMailbox(existing)) return false;
+            if (existing.status !== 'active' || existing.isDeleted === true || isClosedAccountTombstone({ _id: existing._id, email: existing.email, selfClosedAt: existing.selfClosedAt }) || !canLinkVerifiedGoogleMailbox(existing)) return false;
             const existingVersion = credentialVersion(existing.credentialVersion);
             if (existingVersion === null) return false;
             const login = await User.updateOne({
-                _id: existing._id, email: existing.email, status: 'active', isDeleted: { $ne: true },
+                _id: existing._id, email: existing.email, status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter(),
                 ...(existingVersion === 0 ? { $or: [{ credentialVersion: 0 }, { credentialVersion: { $exists: false } }] } : { credentialVersion: existingVersion }),
             }, { $set: { lastLoginAt: new Date(), ...(existing.emailVerified ? {} : { emailVerified: new Date() }) } });
             if (login.matchedCount !== 1) return false;

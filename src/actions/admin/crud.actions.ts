@@ -17,6 +17,7 @@ import { ensureAdminStaff, prepareAdminMutationValues } from '@/lib/auth/admin-m
 import { recordAudit } from '@/services/audit.service';
 import { referenceReadPermission, preserveOmittedReferenceFields } from '@/lib/admin/reference-access';
 import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
+import { preserveOmittedEditorialDates } from '@/lib/admin/editorial-publication-date';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
@@ -95,7 +96,7 @@ export async function updateResourceAction(
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update')));
+        const data = preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'))));
         const { label, previous, appointmentDispatch } = await updateResourceDoc(resource, id, data, actor);
         scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 

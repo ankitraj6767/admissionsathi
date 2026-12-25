@@ -30,7 +30,7 @@ describe('self-service closure safety', () => {
         expect(mocks.update).toHaveBeenCalledWith({
             _id: id, status: 'active', isDeleted: { $ne: true },
             roles: { $nin: expect.arrayContaining(['super_admin', 'admin', 'content_editor']) },
-        }, expect.objectContaining({ $unset: expect.objectContaining({ passwordHash: '', phone: '', image: '' }) }));
+        }, expect.objectContaining({ $set: expect.objectContaining({ selfClosedAt: expect.any(Date), deletedAt: expect.any(Date), isDeleted: true }), $unset: expect.objectContaining({ passwordHash: '', phone: '', image: '', passwordReset: '', emailVerification: '' }) }));
         mocks.exec.mockResolvedValueOnce({ matchedCount: 0 });
         await expect(anonymiseUser(id)).rejects.toMatchObject({ code: 'FORBIDDEN' });
     });

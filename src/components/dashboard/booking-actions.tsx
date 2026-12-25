@@ -6,6 +6,7 @@ import { CalendarClock, Star, X } from 'lucide-react';
 import { cancelBookingAction, rescheduleBookingAction, submitBookingFeedbackAction } from '@/actions/counselling.actions';
 import { Button } from '@/components/ui/button';
 import { Input, Textarea } from '@/components/ui/field';
+import { parseStudentIstTime } from '@/lib/counselling/student-booking-time';
 import { cn } from '@/lib/utils';
 
 type Mode = 'none' | 'reschedule' | 'cancel' | 'review';
@@ -63,7 +64,7 @@ export function BookingActions({ bookingId, canModify, canReview }: {
             {mode === 'reschedule' ? (
                 <form className="w-full min-w-0 space-y-2 rounded-xl border border-line bg-muted/35 p-3" onSubmit={(event) => {
                     event.preventDefault();
-                    const time = Date.parse(value);
+                    const time = parseStudentIstTime(value).getTime();
                     if (!Number.isFinite(time) || time <= Date.now()) {
                         setMessage({ text: 'Choose a valid future date and time.', error: true });
                         return;
@@ -71,7 +72,7 @@ export function BookingActions({ bookingId, canModify, canReview }: {
                     run(() => rescheduleBookingAction({ bookingId, scheduledAt: new Date(time).toISOString() }));
                 }}>
                     <label htmlFor={`resched-${bookingId}`} className="block text-sm font-bold text-navy-900">Preferred new date and time</label>
-                    <p className="text-xs leading-relaxed text-ink-soft">Choose the time in your device’s local time zone. Booking times on this page use IST. Changing the time returns the booking to requested status until the team confirms availability.</p>
+                    <p className="text-xs leading-relaxed text-ink-soft">Enter India Standard Time (IST, UTC+5:30), regardless of your device’s time zone. Changing the time returns the booking to requested status until the team confirms availability.</p>
                     <Input id={`resched-${bookingId}`} type="datetime-local" value={value} onChange={event => setValue(event.target.value)} required disabled={pending} className="max-w-full sm:max-w-[300px]" />
                     <div className="flex flex-wrap gap-2">
                         <Button type="submit" size="md" variant="navy" loading={pending}>Send time request</Button>

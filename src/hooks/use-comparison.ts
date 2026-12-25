@@ -14,20 +14,22 @@ function read(): string[] {
     if (storageFailed) return inMemory;
     try {
         const raw = window.localStorage.getItem(KEY);
-        inMemory = raw ? normalizeComparisonSlugs(JSON.parse(raw)) : [];
+        const parsed: unknown = raw === null ? [] : JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('Unknown comparison storage.');
+        inMemory = normalizeComparisonSlugs(parsed);
         return inMemory;
     } catch {
+        // Corrupt or blocked storage is not overwritten by a later edit.
+        storageFailed = true;
         return inMemory;
     }
 }
 
 function write(slugs: string[]) {
     inMemory = slugs;
-    try {
-        window.localStorage.setItem(KEY, JSON.stringify(slugs));
-        storageFailed = false;
-    } catch {
-        storageFailed = true;
+    if (!storageFailed) {
+        try { window.localStorage.setItem(KEY, JSON.stringify(slugs)); }
+        catch { storageFailed = true; }
     }
     // Keep other mounted trays current even if browser storage is unavailable.
     window.dispatchEvent(new CustomEvent(EVENT, { detail: slugs }));
@@ -37,17 +39,23 @@ function write(slugs: string[]) {
 export function useComparison(maxColleges: number = COMPARISON_MAX) {
     const [slugs, setSlugs] = useState<string[]>([]);
     const [ready, setReady] = useState(false);
+    const [storageAvailable, setStorageAvailable] = useState(true);
 
     useEffect(() => {
         setSlugs(read());
+        setStorageAvailable(!storageFailed);
         setReady(true);
         const onLocalChange = (e: Event) => {
             setSlugs(normalizeComparisonSlugs((e as CustomEvent<string[]>).detail));
+            setStorageAvailable(!storageFailed);
         };
         const onStorage = (event: StorageEvent) => {
             if (event.key === KEY || event.key === null) {
-                storageFailed = false;
+                // Preserve volatile edits; another tab must not erase them
+                // after browser storage has failed in this session.
+                if (storageFailed) return;
                 setSlugs(read());
+                setStorageAvailable(!storageFailed);
             }
         };
         window.addEventListener(EVENT, onLocalChange);
@@ -63,8 +71,8 @@ export function useComparison(maxColleges: number = COMPARISON_MAX) {
         const next = normalizeComparisonSlugs(selection, maxColleges);
         write(next);
         setSlugs(next);
-        next.filter((slug) => !current.includes(slug)).forEach((slug) =>
-            track({ name: ANALYTICS_EVENTS.collegeCompare, properties: { slug, count: next.length } }));
+        next.filter((slug) => !current.includes(slug)).forEach(() =>
+            track({ name: ANALYTICS_EVENTS.collegeCompare, properties: { count: next.length } }));
     }, [maxColleges]);
 
     const add = useCallback(
@@ -98,7 +106,7 @@ export function useComparison(maxColleges: number = COMPARISON_MAX) {
 
     const has = useCallback((slug: string) => slugs.includes(slug), [slugs]);
 
-    return { slugs, ready, add, remove, toggle, clear, has, replace, max: maxColleges };
+    return { slugs, ready, storageAvailable, add, remove, toggle, clear, has, replace, max: maxColleges };
 }
 
 export const COMPARE_STORAGE_KEY = KEY;

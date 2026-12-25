@@ -25,6 +25,7 @@ import {
     type SlugRow,
 } from './base.repository';
 import type { Paginated } from '@/types/common';
+import { editorialPublishedFilter } from '@/lib/editorial-publication-window';
 import { studentToolUrlPattern } from '@/config/student-tools-navigation';
 
 /** Published, indexable and not soft-deleted — what the sitemap may advertise. */
@@ -334,7 +335,7 @@ export async function findStaticPageBySlug(
     return findOneLean<StaticPageDoc>(
         StaticPage,
         {
-            ...(includeDrafts ? {} : { status: 'published' }),
+            ...(includeDrafts ? {} : editorialPublishedFilter('publishedAt')),
             $or: [{ slug }, { 'slugHistory.slug': slug }],
         } as FilterQuery<StaticPageDoc>,
         { projection: STATIC_PAGE_VIEW_PROJECTION },
@@ -348,7 +349,7 @@ export async function findStaticPageBySlug(
 export async function listPublishedStaticPages(limit = 200): Promise<StaticPageDoc[]> {
     return findLean<StaticPageDoc>(
         StaticPage,
-        { status: 'published' },
+        editorialPublishedFilter('publishedAt'),
         {
             sort: { group: 1, displayOrder: 1, title: 1 },
             limit,
@@ -359,7 +360,7 @@ export async function listPublishedStaticPages(limit = 200): Promise<StaticPageD
 
 /** Indexable static page slugs for the sitemap. */
 export async function listStaticPageSitemapSlugs(limit: number): Promise<SlugRow[]> {
-    return listSlugRows<StaticPageDoc>(StaticPage, SITEMAP_FILTER as FilterQuery<StaticPageDoc>, {
+    return listSlugRows<StaticPageDoc>(StaticPage, { ...SITEMAP_FILTER, ...editorialPublishedFilter('publishedAt') } as FilterQuery<StaticPageDoc>, {
         limit,
     });
 }

@@ -1,17 +1,14 @@
 import 'server-only';
 import {
-    auditEntityNames,
     createAuditLog,
     listAuditLogsForEntity,
     paginateAuditLogs,
 } from '@/db/repositories/system.repository';
-import { toPlain } from '@/db/repositories/base.repository';
 import { clientFingerprint } from '@/lib/rate-limit';
-import { escapeRegex } from '@/lib/utils';
 import { logger, newRequestId } from '@/lib/logger';
 import { sanitizeAuditPayload } from '@/lib/audit-redaction';
-import type { AuditLogDoc } from '@/db/models/system.model';
-import type { SessionActor } from '@/lib/auth/rbac';
+import { AuthorizationError, type SessionActor } from '@/lib/auth/rbac';
+import { auditFamilyNames, auditObjectId, auditReadFilter, auditReadProjection, auditViewRow, canReadAuditFamily, requireAuditActor, type AuditViewRow } from '@/lib/admin/audit-view';
 import type { Paginated } from '@/types/common';
 
 export interface AuditInput {
@@ -70,54 +67,24 @@ export async function recordRequiredAudit(input: AuditInput): Promise<void> {
     }
 }
 
-function safeAuditLog(log: AuditLogDoc): AuditLogDoc {
-    return {
-        ...log,
-        previousValues: sanitizeAuditPayload(log.previousValues),
-        newValues: sanitizeAuditPayload(log.newValues),
-    };
-}
-
 /* --------------------------------- reading -------------------------------- */
 
-export interface AuditLogQuery {
-    q?: string;
-    entity?: string;
-    outcome?: string;
-    page?: string;
+export interface AuditLogQuery { q?: string; entity?: string; outcome?: string; page?: string; }
+export interface AuditLogScreenData { result: Paginated<AuditViewRow>; entities: string[]; }
+
+/** Known event metadata remains auditable across families; actual record
+ * data needs that entity's existing read permission instead of audit.view alone. */
+export async function getAuditLogScreenData(query: AuditLogQuery, actor: SessionActor): Promise<AuditLogScreenData> {
+    requireAuditActor(actor);
+    const result=await paginateAuditLogs({filter:auditReadFilter(query),page:Number(query.page)||1,pageSize:30,projection:auditReadProjection(actor)});
+    return {result:{...result,items:result.items.flatMap(row=>{const visible=auditViewRow(actor,row);return visible?[visible]:[];})},entities:auditFamilyNames()};
 }
 
-export interface AuditLogScreenData {
-    result: Paginated<AuditLogDoc>;
-    entities: string[];
-}
-
-/** Filtered, paginated audit trail plus the entity list for the filter dropdown. */
-export async function getAuditLogScreenData(
-    query: AuditLogQuery,
-): Promise<AuditLogScreenData> {
-    const filter: Record<string, unknown> = {};
-
-    if (query.q) {
-        const rx = new RegExp(escapeRegex(query.q), 'i');
-        filter.$or = [{ action: rx }, { entityLabel: rx }, { actorName: rx }];
-    }
-    if (query.entity) filter.entity = query.entity;
-    if (query.outcome) filter.outcome = query.outcome;
-
-    const [result, entities] = await Promise.all([
-        paginateAuditLogs({ filter, page: Number(query.page) || 1, pageSize: 30 }),
-        auditEntityNames(),
-    ]);
-
-    return { result: toPlain({ ...result, items: result.items.map(safeAuditLog) }), entities };
-}
-
-/** Change history for a single record, shown on admin edit screens. */
-export async function getEntityAuditTrail(
-    entity: string,
-    entityId: string,
-    limit = 20,
-): Promise<AuditLogDoc[]> {
-    return toPlain((await listAuditLogsForEntity(entity, entityId, limit)).map(safeAuditLog));
+/** Direct record history requires the same entity-read permission and audit.view.
+ * Never allow a private-ID route to become a cross-family audit lookup. */
+export async function getEntityAuditTrail(entity: string, entityId: string, actor: SessionActor, limit = 20): Promise<AuditViewRow[]> {
+    requireAuditActor(actor);
+    if (!canReadAuditFamily(actor,entity) || !auditObjectId(entityId)) throw new AuthorizationError();
+    const rows=await listAuditLogsForEntity(entity,entityId,Math.max(1,Math.min(30,Math.floor(limit)||20)),auditReadProjection(actor));
+    return rows.flatMap(row=>{const visible=auditViewRow(actor,row);return visible&&visible.entity===entity&&visible.entityId===entityId?[visible]:[];});
 }

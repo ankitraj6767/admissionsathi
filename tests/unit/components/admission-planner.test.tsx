@@ -2,6 +2,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { AdmissionPlanner } from '@/components/planner/admission-planner';
+import { encodePlannerBackup } from '@/lib/planner-backup';
 import { createPlan, decodePlans, encodePlans, PLANNER_STORAGE_KEY } from '@/lib/admission-planner';
 
 beforeEach(() => window.localStorage.removeItem(PLANNER_STORAGE_KEY));
@@ -92,5 +93,28 @@ describe('planner cross-tab reliability', () => {
         expect(screen.getByRole('alert')).toHaveTextContent('already on your plan');
         expect(screen.getByLabelText('College or university')).toHaveValue('Same college');
         expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([duplicate]);
+    });
+});
+
+describe('portable planner backup integration', () => {
+    it('previews without writing and merges missing plans into the latest browser records', async () => {
+        const existing = createPlan({ college: 'Current college', programme: 'MBA', targetDate: '' }, 'existing');
+        const added = { ...createPlan({ college: 'Imported college', programme: 'B.Tech', targetDate: '2030-01-01' }, 'imported'), status: 'applied' as const, completed: ['submit' as const] };
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([existing]));
+        render(<AdmissionPlanner />);
+        await screen.findByRole('article', { name: 'Current college' });
+        const file = new File([encodePlannerBackup([{ ...existing, status: 'closed' }, added])], 'backup.json', { type: 'application/json' });
+        fireEvent.change(screen.getByLabelText('Choose planner backup file'), { target: { files: [file] } });
+        const confirm = await screen.findByRole('button', { name: 'Restore missing plans' });
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([existing]);
+        // Another tab advances the existing plan and adds another before confirm.
+        const latest = { ...existing, status: 'offered' as const, completed: ['research' as const] };
+        const other = createPlan({ college: 'Other tab', programme: '', targetDate: '' }, 'other');
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([latest, other]));
+        fireEvent.click(confirm);
+        expect(await screen.findByRole('article', { name: 'Imported college' })).toBeInTheDocument();
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([latest, other, added]);
+        expect(within(screen.getByRole('article', { name: 'Current college' })).getByLabelText('Application status')).toHaveValue('offered');
+        expect(within(screen.getByRole('article', { name: 'Imported college' })).getByLabelText('Application status')).toHaveValue('applied');
     });
 });

@@ -569,7 +569,11 @@ export async function listRecentlyUpdatedColleges(limit = 5): Promise<CollegeDoc
 /** Keeps the denormalised shortlist counter in step with SavedItem rows. */
 export async function adjustCollegeSavedCount(collegeId: string, delta: 1 | -1): Promise<void> {
     await connectToDatabase();
-    await College.updateOne({ _id: collegeId }, { $inc: { savedCount: delta } }).exec();
+    // Count only confirmed saved-row mutations. Clamp malformed or negative
+    // legacy counters opportunistically on that mutation, not a migration.
+    const base = { $max: [0, { $cond: [{ $isNumber: '$savedCount' }, '$savedCount', 0] }] };
+    await College.updateOne({ _id: collegeId, ...(delta === 1 ? { ...PUBLISHED, isDeleted: { $ne: true } } : {}) },
+        [{ $set: { savedCount: { $max: [0, { $add: [base, delta] }] } } }], { timestamps: false }).exec();
 }
 
 /**
