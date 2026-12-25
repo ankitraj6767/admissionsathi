@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-25",
+  "purpose": "Second staged verified institution programme and official admissions cohort; not an automatic production import.",
+  "notes": [
+    "Exact NIRF identifiers, institution names, city/state, and officialWebsite values preserve the previous verified cohort for exact database matching. Jamia Hamdard's institution formally moved to jamiahamdard.ac.in; its row retains historic imported officialWebsite solely for matching, with official migration evidence attached.",
+    "Programme and admission links refer to official institutions, programme lists, syllabi and admissions notices. No statement that applications are currently open, no fees, seats, cutoffs, placement, deadlines, eligibility scores, or inferred study modes.",
+    "Four semester, eight semester and ten semester durations are corroborated by institutional year statements. Unknown mode is absent; BITS M.Pharm brochure explicitly states on-campus but not full-time and thus mode is not inferred.",
+    "Five-year law undergraduate degrees are integrated and shall map to the canonical Integrated Course level, consistent with batch 1; keep the institutional title exactly."
+  ],
+  "institutions": [
+    {
+      "sourceId": "IR-P-U-0107",
+      "name": "Jamia Hamdard",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://www.jamiahamdard.edu/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Pharmacy (B. Pharm.)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+          "admissionsUrl": "https://www.jamiahamdard.ac.in/admissions-2026540",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://jamiahamdard.edu/uploaded_files/prospectus.pdf#page=15",
+            "https://www.jamiahamdard.ac.in/uploads/files/Notification_regarding_official_website_of_Jamia_Hamdard.pdf#page=1",
+            "https://ums.jamiahamdard.ac.in/"
+          ],
+          "evidenceNote": "University's current programme list specifies eight semesters; prior institutional prospectus corroborates four years. Official domain moved from jamiahamdard.edu to jamiahamdard.ac.in in January 2025."
+        },
+        {
+          "programmeName": "M. Pharm. (Pharmaceutics)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+          "admissionsUrl": "https://www.jamiahamdard.ac.in/admissions-2026540",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://jamiahamdard.edu/uploaded_files/prospectus.pdf#page=15",
+            "https://www.jamiahamdard.ac.in/uploads/files/Notification_regarding_official_website_of_Jamia_Hamdard.pdf#page=1",
+            "https://ums.jamiahamdard.ac.in/"
+          ],
+          "evidenceNote": "Current programme list specifies four postgraduate semesters; institutional prospectus establishes two years."
+        },
+        {
+          "programmeName": "M. Pharm. (Pharmacology)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+          "admissionsUrl": "https://www.jamiahamdard.ac.in/admissions-2026540",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://jamiahamdard.edu/uploaded_files/prospectus.pdf#page=15",
+            "https://www.jamiahamdard.ac.in/uploads/files/Notification_regarding_official_website_of_Jamia_Hamdard.pdf#page=1",
+            "https://ums.jamiahamdard.ac.in/"
+          ],
+          "evidenceNote": "Current programme list specifies four postgraduate semesters; institutional prospectus establishes two years."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0391",
+      "name": "Birla Institute of Technology  & Science -Pilani",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "officialWebsite": "https://www.bits-pilani.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Pharm. (Pharmacy)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.bits-pilani.ac.in/academics/integrated-first-degree/b-pharm-pharmacy/",
+          "admissionsUrl": "https://admissions.bits-pilani.ac.in/FD/FD.html",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "BITSAT (standard first-degree admission route)",
+          "additionalEvidenceUrls": [
+            "https://www.bits-pilani.ac.in/pilani/pharmacy/courses/",
+            "https://admissions.bits-pilani.ac.in/FD/FD_brochure.html"
+          ]
+        },
+        {
+          "programmeName": "M.Pharm. with specialization in Pharmaceutics",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://admissions.bits-pilani.ac.in/HD/downloads/HD_Brochure_2026_27.pdf?639334934837473247=#page=5",
+          "admissionsUrl": "https://admissions.bits-pilani.ac.in/HD/hd.html",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "BITS HD test or valid GPAT score (Pilani campus; consult official admissions information)",
+          "additionalEvidenceUrls": [
+            "https://www.bits-pilani.ac.in/academics/higher-degree/m-pharm-pharmaceutics/"
+          ],
+          "evidenceNote": "2026-27 institutional brochure explicitly lists Pilani campus and a normal four-semester on-campus degree."
+        },
+        {
+          "programmeName": "M.Pharm. with specialization in Pharmacology",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://admissions.bits-pilani.ac.in/HD/downloads/HD_Brochure_2026_27.pdf?639334934837473247=#page=5",
+          "admissionsUrl": "https://admissions.bits-pilani.ac.in/HD/hd.html",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "BITS HD test or valid GPAT score (Pilani campus; consult official admissions information)",
+          "evidenceNote": "2026-27 institutional brochure explicitly lists Pilani campus and a normal four-semester on-campus degree."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "name": "Panjab University",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "officialWebsite": "https://www.puchd.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelors in Pharmacy",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+          "admissionsUrl": "https://www.admissions.puchd.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "P.U. CET (UG) as specified for 2026; consult current official notices",
+          "additionalEvidenceUrls": [
+            "https://www.admissions.puchd.ac.in/includes/documents/2026/hbi-2026-faculty-of-pharmacy.pdf#page=1"
+          ]
+        },
+        {
+          "programmeName": "Masters of Pharmacy in Pharmaceutics",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+          "admissionsUrl": "https://www.admissions.puchd.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "GPAT and qualifying B.Pharm merit (as described by UIPS)",
+          "additionalEvidenceUrls": [
+            "https://www.admissions.puchd.ac.in/includes/documents/2026/hbi-2026-faculty-of-pharmacy.pdf#page=1"
+          ]
+        },
+        {
+          "programmeName": "Masters of Pharmacy in Pharmacology",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+          "admissionsUrl": "https://www.admissions.puchd.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "GPAT and qualifying B.Pharm merit (as described by UIPS)",
+          "additionalEvidenceUrls": [
+            "https://www.admissions.puchd.ac.in/includes/documents/2026/hbi-2026-faculty-of-pharmacy.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "name": "Maulana Azad Institute of Dental Sciences",
+      "city": "Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://maids.delhi.gov.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Dental Surgery (BDS)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years including 1-year internship",
+          "programmeSourceUrl": "https://maids.delhi.gov.in/maids/bds-course",
+          "admissionsUrl": "https://maids.delhi.gov.in/notifications?page=1",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://maids.delhi.gov.in/maids/admission-procedure"
+          ]
+        },
+        {
+          "programmeName": "Master of Dental Surgery (MDS)",
+          "level": "Postgraduate",
+          "durationMonths": 36,
+          "durationLabel": "3 years",
+          "programmeSourceUrl": "https://maids.delhi.gov.in/maids/mds-course",
+          "admissionsUrl": "https://maids.delhi.gov.in/notifications?page=1",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://maids.delhi.gov.in/sites/default/files/maids/marquee-files/documents_mds-freeze.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-I-1110",
+      "name": "Dr. D. Y. Patil Vidyapeeth",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "officialWebsite": "https://dpu.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Dental Surgery (BDS)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years including 1-year internship",
+          "programmeSourceUrl": "https://dental.dpu.edu.in/bachelor-of-dental-surgery.aspx",
+          "admissionsUrl": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NEET UG",
+          "additionalEvidenceUrls": [
+            "https://www.dpu.edu.in/undergraduate-dentistry.aspx"
+          ]
+        },
+        {
+          "programmeName": "Master of Dental Surgery (MDS)",
+          "level": "Postgraduate",
+          "durationMonths": 36,
+          "durationLabel": "3 years",
+          "programmeSourceUrl": "https://dental.dpu.edu.in/master-of-dental-surgery.aspx",
+          "admissionsUrl": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NEET MDS",
+          "additionalEvidenceUrls": [
+            "https://www.dpu.edu.in/postgraduate-dentistry.aspx"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0116",
+      "name": "School of Planning and Architecture New Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://spa.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Architecture (B.Arch.)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.spa.ac.in/admissionsunder-graduate-programs/bachelor-of-architecture",
+          "admissionsUrl": "https://www.spa.ac.in/en/admissions/ug-admission-2024-25",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time",
+          "admissionRoute": "JEE Main (architecture) and JoSAA allocation for the standard domestic route",
+          "additionalEvidenceUrls": [
+            "https://spa.ac.in/sites/default/files/2026-08/Application_Form_JoSAA_2026_27.pdf#page=1"
+          ],
+          "evidenceNote": "Official 2026-27 UG page confirms the JoSAA route; the path retains an older year in its URL. Ten semesters include practical training."
+        },
+        {
+          "programmeName": "Bachelor of Planning (B.Plan.)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://spa.ac.in/en/admissionsunder-graduate-programs/bachelor-of-planning",
+          "admissionsUrl": "https://www.spa.ac.in/en/admissions/ug-admission-2024-25",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Main (planning) and JoSAA allocation for the standard domestic route",
+          "additionalEvidenceUrls": [
+            "https://spa.ac.in/sites/default/files/2026-08/Application_Form_JoSAA_2026_27.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "name": "Centre for Environmental Planning and Technology University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://cept.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Architecture",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-architecture",
+          "admissionsUrl": "https://cept.ac.in/programs/bachelors-in-architecture/admissions",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://cept.ac.in/programs/bachelors-in-architecture/faq"
+          ],
+          "evidenceNote": "Current programme structure lists five years and ten semesters; refer to admissions page for admission pathways."
+        },
+        {
+          "programmeName": "Bachelor of Urban Design",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-urban-design",
+          "admissionsUrl": "https://cept.ac.in/programs/bachelors-in-urban-design/admissions",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NATA or JEE Main Paper 2 (Architecture/Planning), as specified by CEPT",
+          "additionalEvidenceUrls": [
+            "https://cept.ac.in/programs/bachelors-in-urban-design/faq"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0381",
+      "name": "Punjab Agricultural University",
+      "city": "Ludhiana",
+      "state": "Punjab",
+      "officialWebsite": "https://pau.edu/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&dataE=&intID=12347",
+          "admissionsUrl": "https://pau.edu/index.php?_page=admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://pau.edu/content/registrar/ssra_2024.pdf#page=12"
+          ],
+          "evidenceNote": "The April 2026 admissions announcement separately identifies the four-year PAU programme, distinct from named off-campus alternatives."
+        },
+        {
+          "programmeName": "B.Tech. Agricultural Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&dataE=&intID=12347",
+          "admissionsUrl": "https://pau.edu/index.php?_page=admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://pau.edu/content/registrar/ssra_2024.pdf#page=12"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. Food Technology",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&dataE=&intID=12347",
+          "admissionsUrl": "https://pau.edu/index.php?_page=admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://pau.edu/content/registrar/ssra_2024.pdf#page=12"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0485",
+      "name": "Tamil Nadu Agricultural University",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.agritech.tnau.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+          "admissionsUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://agritech.tnau.ac.in/about_us/abt_us_undergraduate%20program%20of%20TNAU.html"
+          ],
+          "evidenceNote": "2026-27 notice confirms exact current title; university catalogue specifies four years and lists Agricultural College and Research Institute, Coimbatore."
+        },
+        {
+          "programmeName": "B.Tech. (Biotechnology)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+          "admissionsUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://agritech.tnau.ac.in/about_us/abt_us_undergraduate%20program%20of%20TNAU.html"
+          ],
+          "evidenceNote": "2026-27 notice lists programme; university catalogue specifies four years and Coimbatore campus."
+        },
+        {
+          "programmeName": "B.Tech. (Bioinformatics)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+          "admissionsUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://agritech.tnau.ac.in/about_us/abt_us_undergraduate%20program%20of%20TNAU.html"
+          ],
+          "evidenceNote": "2026-27 notice lists programme; university catalogue specifies four years and Coimbatore campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0171",
+      "name": "ICAR - National Dairy Research Institute",
+      "city": "Karnal",
+      "state": "Haryana",
+      "officialWebsite": "https://www.ndri.res.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. (Dairy Technology)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ndri.res.in/b-tech-programme-dairy-technology-biotechnology-food-technology",
+          "admissionsUrl": "https://ndri.res.in/admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf#page=37"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. (Biotechnology)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ndri.res.in/b-tech-programme-dairy-technology-biotechnology-food-technology",
+          "admissionsUrl": "https://ndri.res.in/admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf#page=37"
+          ]
+        },
+        {
+          "programmeName": "B.Tech. (Food Technology)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ndri.res.in/b-tech-programme-dairy-technology-biotechnology-food-technology",
+          "admissionsUrl": "https://ndri.res.in/admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf#page=37"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "name": "Nalsar University of Law",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://nalsar.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A., LL.B. (Hons.)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5-year integrated programme",
+          "programmeSourceUrl": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/",
+          "admissionsUrl": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "CLAT",
+          "additionalEvidenceUrls": [
+            "https://nalsar.ac.in/images/2026/BA-LLB-Hons/2-CLAT-2026-NALSAR-Information-Brochure.pdf#page=11"
+          ]
+        },
+        {
+          "programmeName": "LL.M. (Master of Laws)",
+          "level": "Postgraduate",
+          "durationMonths": 12,
+          "durationLabel": "1 year",
+          "programmeSourceUrl": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/",
+          "admissionsUrl": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "CLAT",
+          "additionalEvidenceUrls": [
+            "https://nalsar.ac.in/sites/default/files/Annexure%20-%20XVI%20Final%202021%20LLM%20Regulations-02112021%20%282%29.pdf#page=1"
+          ]
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "name": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "officialWebsite": "https://www.nujs.edu/",
+      "programmes": [
+        {
+          "programmeName": "B.A. LL.B. (Hons.)",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5-year integrated programme",
+          "programmeSourceUrl": "https://www.nujs.edu/home/academics/undergraduate-programme5-year-b-a-ll-bhons/",
+          "admissionsUrl": "https://www.nujs.edu/home/admissions/undergraduate-programme5-year-b-a-ll-b-hons/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "CLAT",
+          "additionalEvidenceUrls": [
+            "https://www.nujs.edu/home/admissions/admission-2026/"
+          ]
+        },
+        {
+          "programmeName": "LL.M. (Master of Laws)",
+          "level": "Postgraduate",
+          "durationMonths": 12,
+          "durationLabel": "1 year",
+          "programmeSourceUrl": "https://www.nujs.edu/home/academics/post-graduate-programme1-year-ll-m/",
+          "admissionsUrl": "https://www.nujs.edu/home/admissions/post-graduate-programme1-year-ll-m/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "CLAT",
+          "additionalEvidenceUrls": [
+            "https://www.nujs.edu/home/admissions/admission-2026/"
+          ]
+        }
+      ]
+    }
+  ]
+}

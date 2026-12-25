@@ -21,7 +21,7 @@ export default async function GuidesPage({
             basePath="/guides"
             eyebrow="How-to"
             title="Guides"
-            description="Practical, step-by-step walkthroughs of the admission process — written by counsellors who run it every season."
+            description="Published walkthroughs of admission steps and documents. Confirm current instructions with the institution or exam issuer."
             searchParams={params}
         />
     );

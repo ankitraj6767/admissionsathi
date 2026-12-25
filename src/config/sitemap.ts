@@ -61,6 +61,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/josaa-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/admission-calendar', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/education-funding', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/college-decision', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/college-reviews', priority: 0.6, changeFrequency: 'daily' },
     { path: '/counselling', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/career-counselling', priority: 0.7, changeFrequency: 'monthly' },

@@ -3,9 +3,9 @@ import { ResourceListing } from '@/components/resources/resource-listing';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Free Mock Tests — Full-Length Entrance Exam Practice',
+    title: 'Mock Tests — Entrance Exam Practice',
     description:
-        'Attempt full-length mock tests matching the latest exam pattern for engineering, medical, management and law entrance exams.',
+        'Explore published practice tests for entrance exams. Confirm test duration, access terms and the current official examination pattern.',
     path: '/mock-tests',
 });
 
@@ -21,7 +21,7 @@ export default async function MockTestsPage({
             basePath="/mock-tests"
             eyebrow="Exam preparation"
             title="Mock tests"
-            description="Timed, full-length tests that mirror the current exam pattern. Review every mistake in an error log."
+            description="Browse published practice tests; check their duration, question count and access terms, and compare with the official exam pattern."
             searchParams={params}
         />
     );

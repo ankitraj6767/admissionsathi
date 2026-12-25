@@ -3,9 +3,9 @@ import { ResourceListing } from '@/components/resources/resource-listing';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Previous Year Question Papers — Free PDF Downloads',
+    title: 'Previous Year Question Papers — Exam Preparation Resources',
     description:
-        'Download previous-year question papers with answer keys for JEE Main, NEET, CUET, CAT, CLAT and other entrance exams.',
+        'Browse published previous-year question papers and check file access, answer-key availability and exam year.',
     path: '/previous-year-papers',
 });
 
@@ -21,7 +21,7 @@ export default async function PreviousYearPapersPage({
             basePath="/previous-year-papers"
             eyebrow="Exam preparation"
             title="Previous year papers"
-            description="Past papers with answer keys. Solve them under timed conditions — it is the single highest-return prep activity."
+            description="Find published past papers by topic, exam and year. Check answer-key and download availability for each record."
             searchParams={params}
         />
     );

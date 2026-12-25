@@ -42,6 +42,8 @@ const stateMeta = {
   Chandigarh: { code:'CH', region:'North', isUnionTerritory:true },
   Puducherry:{ code:'PY', region:'South', isUnionTerritory:true },
   'Jammu and Kashmir':{ code:'JK', region:'North', isUnionTerritory:true },
+  // Official India directory code HP; Survey of India locates the state in the North.
+  'Himachal Pradesh':{ code:'HP', region:'North', isUnionTerritory:false },
 };
 const affected = ['colleges','rankings','states','cities','coursecategories'];
 const categoryMeta={dental:'Dental',architecture:'Architecture and Planning',agriculture:'Agriculture and Allied Sectors'};
@@ -49,9 +51,18 @@ const apply = process.argv.includes('--apply');
 const file = process.argv.find(arg=>arg.startsWith('--file='))?.slice(7) ?? 'data/verified/nirf-2025-cohort.json';
 const backupArg = process.argv.find(arg=>arg.startsWith('--backup-dir='))?.slice(13);
 const dbName = process.argv.find(arg=>arg.startsWith('--database='))?.slice(11);
+const data = rowsSchema.parse(JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,'')));
+if (process.argv.includes('--validate-only')) {
+  if (apply) throw new Error('--validate-only cannot be combined with --apply.');
+  for (const row of data.institutions) {
+    const sourceNote='Identity and ownership reviewed; NIRF '+row.rankingYear+' '+row.category+' #'+row.rank+' ('+row.sourceId+'): '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Other profile metrics not verified.';
+    if(sourceNote.length>400) throw new Error('Source note too long for '+row.name);
+  }
+  console.log(JSON.stringify({mode:'validate-only',rows:data.institutions.length,schemaValid:true,databaseConnected:false},null,2));
+  process.exit(0);
+}
 if (!dbName || !process.env.MONGODB_URI) throw new Error('Explicit --database and temporary MONGODB_URI required.');
 if (apply && !backupArg) throw new Error('--apply requires --backup-dir outside repository.');
-const data = rowsSchema.parse(JSON.parse(readFileSync(file,'utf8').replace(/^\uFEFF/,'')));
 const client = new MongoClient(process.env.MONGODB_URI,{serverSelectionTimeoutMS:20000});
 function backup(dbDocs) {
   const folder = resolve(backupArg);

@@ -1,3 +1,5 @@
+import { VerifiedExamApplicationEvidence } from '@/components/exams/verified-exam-application-evidence';
+import { verifiedExamApplicationEvidence } from '@/config/exam-application-evidence-2027';
 import { isNimcet2027Demo, nimcet2027PendingCopy, nimcetOfficialPortal } from '@/config/nimcet-2027-demo';
 import { Nimcet2027Pending } from '@/components/exams/nimcet-2027-pending';
 import type { Metadata } from 'next';
@@ -111,6 +113,15 @@ export default async function ExamSectionPage({
         cutoff: exam.cutoffHtml,
         counselling: exam.counsellingHtml,
     };
+
+    // Special cycle components already deliberately withhold stale catalogue content.
+    // Exam guide fields have no per-field source verification metadata; do not
+    // re-enable arbitrary stored HTML on these routes. Supplement only distinct
+    // issuer-backed checklists that are not already presented by the override.
+    const supplementApplication = section === 'application' && (Boolean(verifiedSchedule) || xatSchedule);
+    const verifiedGuide = engineeringSchedule && section === 'application'
+        ? null // The existing engineering schedule already reports registration status.
+        : verifiedExamApplicationEvidence(exam.slug, exam.examYear, section, supplementApplication ? undefined : htmlBySection[section]);
 
     return (
         <>
@@ -255,7 +266,8 @@ export default async function ExamSectionPage({
                     <SectionCard title="XAT 2027 exam pattern" icon="ClipboardList"><Xat2027Pattern /></SectionCard>
                 ) : null}
 
-                {!nimcetDemoSection && !(xatSchedule && ['eligibility', 'pattern'].includes(section)) && Object.hasOwn(htmlBySection, section) && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
+                {verifiedGuide && !nimcetDemoSection ? <VerifiedExamApplicationEvidence evidence={verifiedGuide} /> : null}
+                {!nimcetDemoSection && !verifiedGuide && !(xatSchedule && ['eligibility', 'pattern'].includes(section)) && Object.hasOwn(htmlBySection, section) && !catScheduleSection && !pendingScheduleSection && !jeeScheduleSection && !iniScheduleSection && !lawAdmitCard && !((xatSchedule || engineeringSchedule) && section === 'application') ? (
                     <SectionCard title={meta.title} icon="FileText">
                         <GuideContent html={htmlBySection[section]} missing="This information is not recorded for the cycle. Check the conducting body’s current official bulletin for requirements and instructions." />
                     </SectionCard>

@@ -16,6 +16,7 @@ import {
 import { requirePermission } from '@/lib/auth/session';
 import { ensureAdminStaff, isAllowedReferenceLabel, prepareAdminMutationValues } from '@/lib/auth/admin-mutation';
 import { recordAudit } from '@/services/audit.service';
+import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
@@ -99,7 +100,7 @@ export async function updateResourceAction(
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = prepareAdminMutationValues(resource, values, parsed.data, 'update');
+        const data = preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'));
         const { label, previous } = await updateResourceDoc(resource, id, data, actor);
 
         const changedKeys = Object.keys(data).filter(

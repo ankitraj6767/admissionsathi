@@ -3,9 +3,9 @@ import { ResourceListing } from '@/components/resources/resource-listing';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Admission Webinars — Live & Recorded Expert Sessions',
+    title: 'Admission Webinars — Published Sessions & Recordings',
     description:
-        'Join live webinars on counselling strategy, course selection, exam preparation and education loans, or watch the recordings.',
+        'Explore published webinars on course selection, exams, counselling and education finance. Check the scheduled time and recording availability.',
     path: '/webinars',
 });
 
@@ -19,9 +19,9 @@ export default async function WebinarsPage({
         <ResourceListing
             type="webinar"
             basePath="/webinars"
-            eyebrow="Live sessions"
+            eyebrow="Sessions and recordings"
             title="Webinars"
-            description="Expert sessions on counselling, course selection and finance — attend live or catch the recording."
+            description="Browse published sessions on counselling, course selection and finance. Confirm dates and recording availability."
             searchParams={params}
         />
     );

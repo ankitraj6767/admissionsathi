@@ -1,18 +1,20 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { Compass, GraduationCap, Building2, FileText } from 'lucide-react';
+import { Compass, GraduationCap, Building2, FileText, CalendarCheck, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const SUGGESTIONS = [
     { href: '/colleges', label: 'Browse colleges', icon: Building2 },
     { href: '/courses', label: 'Explore courses', icon: GraduationCap },
     { href: '/exams', label: 'Entrance exams', icon: FileText },
-    { href: '/predictors', label: 'College predictors', icon: Compass },
+    { href: '/college-match', label: 'Find college matches', icon: Compass },
+    { href: '/admission-planner', label: 'Plan applications', icon: CalendarCheck },
+    { href: '/resources', label: 'Study resources', icon: BookOpen },
 ];
 
 export function NotFoundContent() {
     return (
-        <div className="shell flex min-h-[55vh] flex-col items-center justify-center py-16 text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-ink-soft">Error 404</p>
+        <div className="shell flex min-h-[55vh] flex-col items-center justify-center py-10 text-center sm:py-16">
+            <p className="rounded-pill bg-navy-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-navy-700">Error 404</p>
             <h1 className="mt-2 text-3xl font-extrabold text-ink sm:text-4xl">
                 We could not find that page
             </h1>
@@ -30,12 +32,12 @@ export function NotFoundContent() {
                 </Button>
             </div>
 
-            <ul className="mt-10 grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
+            <ul className="mt-6 grid w-full max-w-3xl grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
                 {SUGGESTIONS.map(({ href, label, icon: Icon }) => (
                     <li key={href}>
                         <Link
                             href={href}
-                            className="flex h-full min-h-[44px] flex-col items-center gap-2 rounded-[14px] border border-line bg-white p-4 text-xs font-semibold text-ink transition-colors hover:border-navy-200 hover:bg-navy-50/50"
+                            className="flex h-full min-w-0 min-h-[84px] flex-col items-center justify-center gap-2 rounded-2xl border border-line bg-white p-3 text-sm font-semibold text-navy-900 shadow-xs transition-colors hover:border-navy-200 hover:bg-navy-50/50"
                         >
                             <Icon className="h-5 w-5 text-navy-600" aria-hidden="true" />
                             {label}

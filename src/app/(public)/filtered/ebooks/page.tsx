@@ -3,7 +3,7 @@ import { ResourceListing } from '@/components/resources/resource-listing';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Free E-Books — Admission & Exam Preparation Guides',
+    title: 'E-Books — Admission & Exam Preparation Guides',
     description:
         'Downloadable e-books on entrance exam preparation, counselling processes, course selection and education finance.',
     path: '/ebooks',
@@ -21,7 +21,7 @@ export default async function EbooksPage({
             basePath="/ebooks"
             eyebrow="Downloads"
             title="E-books"
-            description="Compact, practical guides you can download and read offline."
+            description="Browse published e-books and check download availability and access terms."
             searchParams={params}
         />
     );

@@ -2,13 +2,16 @@ import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { Pagination } from '@/components/shared/pagination';
-import { Badge, Chip, EmptyState, IconTile } from '@/components/ui/primitives';
+import { Badge, IconTile } from '@/components/ui/primitives';
 import { listResources } from '@/db/repositories/content.repository';
 import { listFeaturedExams } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { RESOURCE_TYPES, type ResourceType } from '@/config/constants';
 import { formatDate } from '@/lib/utils';
 import { directoryHref } from '@/lib/directory-query';
+import { DiscoveryCategoryNav } from '@/components/shared/discovery-category-nav';
+import { DiscoverySearchForm } from '@/components/shared/discovery-search-form';
+import { DirectoryEmpty, DirectoryResultsBar } from '@/components/shared/discovery-listing';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 /**
@@ -25,7 +28,7 @@ export const RESOURCE_TYPE_META: Record<
     { label: string; plural: string; icon: string; path: string; listingPath?: string; description: string }
 > = {
     article: { label: 'Article', plural: 'Articles', icon: 'Newspaper', path: '/articles', description: 'Editorial guidance' },
-    news: { label: 'Update', plural: 'News', icon: 'Megaphone', path: '/news', description: 'Live admission updates' },
+    news: { label: 'Update', plural: 'News', icon: 'Megaphone', path: '/news', description: 'Published admission notices' },
     guide: { label: 'Guide', plural: 'Guides', icon: 'BookMarked', path: '/guides', description: 'Step-by-step guides' },
     previous_year_paper: {
         label: 'Question paper',
@@ -117,12 +120,15 @@ export async function ResourceListing({
     const year = Number(searchParams.year) || undefined;
     const useFirstPage = page === 1 && !keyword && !year && (!activeType || RESOURCE_TYPES.includes(activeType));
 
+    const filtered = Boolean(keyword || year || (!type && activeType));
     const [result, exams] = await Promise.all([
         useFirstPage
             ? getFirstPage(activeType || null)
             : listResources({ q: keyword || undefined, type: activeType, year, page, pageSize: 15 }),
         type ? getExamChips() : [],
     ]);
+
+    const outOfRange = result.page > 1 && result.total > 0;
 
     return (
         <>
@@ -146,48 +152,44 @@ export async function ResourceListing({
                 description={description}
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: title }]}
             >
-                <form action={basePath} method="get" className="flex max-w-2xl flex-wrap items-center gap-2 rounded-xl border border-line bg-white p-2 shadow-card">
-                    {!type && activeType ? <input type="hidden" name="type" value={activeType} /> : null}
-                    {year ? <input type="hidden" name="year" value={year} /> : null}
-                    <label htmlFor="resource-query" className="sr-only">Search resources</label>
-                    <input id="resource-query" name="q" type="search" defaultValue={keyword} maxLength={80} placeholder="Search by topic or exam" className="min-h-11 min-w-[150px] flex-1 rounded-lg border border-line px-3 text-sm text-ink" />
-                    <button type="submit" className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Search</button>
-                    {keyword ? <Link href={directoryHref(basePath, { ...searchParams }, { q: undefined })} className="inline-flex min-h-11 items-center px-3 text-sm font-bold text-navy-700 underline">Clear search</Link> : null}
-                </form>
+                <DiscoverySearchForm action={basePath} query={keyword} label="Search resources" placeholder="Topic, title or exam" hidden={{ type: !type ? activeType : undefined }} year={year && Number.isInteger(year) && year >= 1900 && year <= 2100 ? String(year) : ''} />
             </PageHeader>
 
             <div className="shell py-6">
-                <p className="mb-4 text-sm text-ink-soft"><span className="font-semibold text-ink">{result.total}</span> published resources{keyword ? ` for “${keyword}”` : ""}</p>
+                {!type && !filtered && page === 1 ? (
+                    <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {[
+                            { label: 'Past papers', detail: 'Find published exam papers', href: '/previous-year-papers', icon: 'FileStack' },
+                            { label: 'Mock tests', detail: 'Explore practice tests', href: '/mock-tests', icon: 'ClipboardList' },
+                            { label: 'Admission guides', detail: 'Read application material', href: '/guides', icon: 'BookMarked' },
+                            { label: 'Admission calendar', detail: 'Check source-linked dates', href: '/admission-calendar', icon: 'CalendarDays' },
+                        ].map((item) => (
+                            <Link key={item.href} href={item.href} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-line bg-white p-3 shadow-xs transition-colors hover:border-navy-200 hover:bg-navy-50/60">
+                                <IconTile icon={item.icon} tone="navy" size="sm" />
+                                <span className="break-words text-sm font-bold text-navy-900">{item.label}</span>
+                                <span className="break-words text-xs leading-relaxed text-ink-soft">{item.detail}</span>
+                            </Link>
+                        ))}
+                    </div>
+                ) : null}
                 {!type ? (
-                    <div className="mb-5 flex flex-wrap gap-1.5">
-                        <Chip href={directoryHref("/resources", { ...searchParams }, { type: undefined })} active={!activeType}>
-                            All resources
-                        </Chip>
-                        {RESOURCE_TYPES.filter((t) => t !== 'article' && t !== 'news').map((t) => (
-                            <Chip key={t} href={directoryHref("/resources", { ...searchParams }, { type: t })} active={activeType === t}>
-                                {RESOURCE_TYPE_META[t].plural}
-                            </Chip>
-                        ))}
-                    </div>
-                ) : (
-                    <div className="mb-5 flex flex-wrap gap-1.5">
-                        <Chip href={directoryHref(basePath, { ...searchParams }, { q: undefined })} active={!keyword}>
-                            All exams
-                        </Chip>
-                        {exams.map((exam) => (
-                            <Chip key={exam.id} href={directoryHref(basePath, { ...searchParams }, { q: exam.shortName })} active={keyword.toLowerCase() === exam.shortName.toLowerCase()}>
-                                {exam.shortName}
-                            </Chip>
-                        ))}
-                    </div>
-                )}
-
+                    <DiscoveryCategoryNav label="Resource types" items={[
+                        { label: 'All resources', href: directoryHref(basePath, { ...searchParams }, { type: undefined }), active: !activeType },
+                        ...RESOURCE_TYPES.filter((t) => t !== 'article' && t !== 'news').map(t => ({ label: RESOURCE_TYPE_META[t].plural, href: directoryHref(basePath, { ...searchParams }, { type: t }), active: activeType === t })),
+                    ]} />
+                ) : exams.length > 0 ? (
+                    <DiscoveryCategoryNav label="Search by exam" items={[
+                        { label: 'All topics', href: directoryHref(basePath, { ...searchParams }, { q: undefined }), active: !keyword },
+                        ...exams.map(exam => ({ label: exam.shortName, href: directoryHref(basePath, { ...searchParams }, { q: exam.shortName }), active: keyword.toLowerCase() === exam.shortName.toLowerCase() })),
+                    ]} />
+                ) : null}
+                <DirectoryResultsBar total={result.total} singular="resource" plural="resources" keyword={keyword} context={[activeType ? RESOURCE_TYPE_META[activeType]?.plural : undefined, year ? `Year: ${year}` : undefined].filter(Boolean).join(' · ') || undefined} clearHref={filtered ? basePath : undefined} />
                 {result.items.length === 0 ? (
-                    <EmptyState
+                    <DirectoryEmpty
                         icon={type ? RESOURCE_TYPE_META[type].icon : 'FileStack'}
-                        title={keyword ? "No resources match your search" : "No resources published here yet"}
-                        description="Try a shorter keyword, browse another resource type, or check again when the source publishes new material."
-                        action={<Link href={type ? basePath : "/resources"} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Browse resources</Link>}
+                        title={result.total > 0 ? 'No resources on this page' : filtered ? 'No resources match these selections' : 'No resources published here yet'}
+                        description={outOfRange ? 'Return to the first page to view matching records.' : filtered ? 'Try another topic or year, or reset the filters. The catalogue may not contain every available resource.' : 'The catalogue has no published records in this section. Check your exam’s official portal for current preparation material, or explore another resource type.'}
+                        actions={outOfRange ? [{ label: 'First page', href: directoryHref(basePath, { ...searchParams }) }] : filtered ? [{ label: 'Reset filters', href: basePath }, ...(basePath !== '/resources' ? [{ label: 'All resources', href: '/resources' }] : [{ label: 'Browse exams', href: '/exams' }])] : [{ label: basePath !== '/resources' ? 'All resources' : 'Browse exams', href: basePath !== '/resources' ? '/resources' : '/exams' }, { label: 'Read articles', href: '/articles' }]}
                     />
                 ) : (
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -195,17 +197,17 @@ export async function ResourceListing({
                             const meta = RESOURCE_TYPE_META[resource.type as ResourceType];
                             return (
                                 <li key={String(resource._id)}>
-                                    <article className="flex h-full flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised">
+                                    <article className="group flex h-full min-w-0 flex-col rounded-[20px] border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200 sm:p-5">
                                         <div className="flex items-start gap-3">
                                             <IconTile icon={meta?.icon ?? 'FileText'} tone="navy" />
                                             <div className="min-w-0">
-                                                <h2 className="text-base font-extrabold leading-snug text-ink">
+                                                <h2 className="break-words text-base font-extrabold leading-snug text-navy-900">
                                                     <Link href={`${meta?.path ?? '/resources'}/${resource.slug}`} className="hover:text-navy-700">
                                                         {resource.title}
                                                     </Link>
                                                 </h2>
                                                 <p className="mt-1 text-xs text-ink-soft">
-                                                    {meta?.label}
+                                                    {meta?.label ?? 'Resource'}
                                                     {resource.relatedExamName ? ` • ${resource.relatedExamName}` : ''}
                                                     {resource.year ? ` • ${resource.year}` : ''}
                                                 </p>
@@ -216,9 +218,9 @@ export async function ResourceListing({
                                             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-soft">{resource.description}</p>
                                         ) : null}
 
-                                        <div className="mt-2.5 flex flex-wrap gap-1.5">
-                                            {resource.isFree ? <Badge tone="green">Free</Badge> : <Badge tone="orange">Paid</Badge>}
-                                            {resource.requiresLogin ? <Badge tone="neutral">Login required</Badge> : null}
+                                        <div className="mb-3 mt-3 flex flex-wrap gap-1.5">
+                                            {resource.isFree === true ? <Badge tone="green">Free</Badge> : resource.isFree === false ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
+                                            {resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
                                             {resource.durationMinutes ? (
                                                 <Badge tone="neutral">{resource.durationMinutes} min</Badge>
                                             ) : null}
@@ -227,13 +229,14 @@ export async function ResourceListing({
                                             ) : null}
                                         </div>
 
-                                        <div className="mt-auto flex items-center justify-between gap-2 pt-3 text-[11px] text-ink-soft">
-                                            <span>{formatDate(resource.publishedAt)}</span>
+                                        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-soft">
+                                            <span>{resource.publishedAt ? `Published ${formatDate(resource.publishedAt)}` : 'Publication date not recorded'}</span>
                                             <Link
                                                 href={`${meta?.path ?? '/resources'}/${resource.slug}`}
-                                                className="inline-flex min-h-11 items-center font-bold text-navy-700 hover:underline"
+                                                className="inline-flex min-h-11 items-center rounded-xl bg-navy-50 px-3 font-bold text-navy-700 hover:bg-navy-100"
+                                                aria-label={`View resource: ${resource.title}`}
                                             >
-                                                Open →
+                                                View resource →
                                             </Link>
                                         </div>
                                     </article>

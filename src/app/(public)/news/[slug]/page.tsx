@@ -9,6 +9,11 @@ import { getNewsBySlug, listTrendingUpdates } from '@/db/repositories/content.re
 import { toPlain } from '@/db/repositories/base.repository';
 import { TRENDING_CATEGORY_LABELS, type TrendingCategory } from '@/config/constants';
 import { formatDate } from '@/lib/utils';
+import { SafeLink } from '@/components/shared/safe-link';
+import { displayHost } from '@/lib/url';
+import { publicNewsSource, publicNewsInternalPath } from '@/lib/news-destination';
+import { siteConfig } from '@/config/site';
+import { isBlankHtml } from '@/lib/html/policy';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -38,6 +43,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
     if (!post) notFound();
 
     const others = toPlain(await listTrendingUpdates({ limit: 8 }));
+    const relatedPath = publicNewsInternalPath(post.internalUrl, siteConfig.url);
+    const source = publicNewsSource(post.externalUrl) ?? (relatedPath ? null : publicNewsSource(post.internalUrl));
 
     return (
         <>
@@ -60,6 +67,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow={TRENDING_CATEGORY_LABELS[post.category as TrendingCategory] ?? post.category}
                 title={post.title}
                 description={post.summary}
@@ -68,32 +76,29 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                     { label: 'News', href: '/news' },
                     { label: post.title },
                 ]}
+                actions={<SafeLink href={source} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800">Open linked source</SafeLink>}
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-                    <div className="space-y-4">
+                <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_300px]">
+                    <div className="min-w-0 space-y-4">
                         <div className="rounded-panel border border-line bg-white p-4 shadow-card md:p-6">
                             <p className="mb-3 flex flex-wrap items-center gap-2 border-b border-line pb-3 text-[11.5px] text-ink-soft">
                                 <Badge tone="navy">
                                     {TRENDING_CATEGORY_LABELS[post.category as TrendingCategory] ?? post.category}
                                 </Badge>
                                 <span>Published {formatDate(post.publishDate)}</span>
-                                {post.expiryDate ? <span>• Valid till {formatDate(post.expiryDate)}</span> : null}
+                                {post.expiryDate ? <span>Listed notice end: {formatDate(post.expiryDate)}</span> : null}
                             </p>
 
-                            <RichText html={post.contentHtml} />
+                            <div className="mb-4 rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-sm leading-relaxed text-ink-soft">
+                                <p className="font-bold text-navy-900">{source ? `Linked source: ${displayHost(source)}` : 'External source not recorded'}</p>
+                                <p className="mt-1 text-xs">Confirm current status, dates and instructions with the issuing organisation before applying or paying.</p>
+                                <SafeLink href={source} className="mt-2 min-h-10 text-xs font-bold text-navy-700 underline underline-offset-2">Open linked source</SafeLink>
+                            </div>
+                            {!isBlankHtml(post.contentHtml) || /<(?:img|video|table)\b/i.test(post.contentHtml ?? '') ? <RichText html={post.contentHtml} className="break-words" /> : <p className="text-sm leading-relaxed text-ink-soft">{post.summary || 'The full notice text is not recorded. Check the linked source or the issuing organisation for details.'}</p>}
+                            {relatedPath && relatedPath !== `/news/${post.slug}` ? <Link href={relatedPath} className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-navy-700 hover:bg-navy-50">View related page →</Link> : null}
 
-                            {post.externalUrl ? (
-                                <a
-                                    href={post.externalUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer nofollow"
-                                    className="mt-4 inline-flex h-10 items-center rounded-[10px] bg-navy px-4 text-[12.5px] font-bold text-white hover:bg-navy-800"
-                                >
-                                    Open official notification
-                                </a>
-                            ) : null}
                         </div>
 
                         <CtaBanner
@@ -113,7 +118,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                                     .map((item) => (
                                         <li key={String(item._id)}>
                                             <Link href={`/news/${item.slug}`} className="group block">
-                                                <span className="block text-[12.5px] font-semibold text-ink group-hover:text-navy-700">
+                                                <span className="block break-words text-sm font-semibold text-ink group-hover:text-navy-700">
                                                     {item.title}
                                                 </span>
                                                 <span className="mt-0.5 block text-[10.5px] text-ink-soft">

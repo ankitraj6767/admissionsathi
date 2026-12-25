@@ -35,6 +35,9 @@ export interface ScholarshipDoc {
     applicationStart?: Date;
     applicationDeadline?: Date;
     applicationUrl?: string;
+    sourceUrl?: string;
+    sourceRetrievedAt?: Date;
+    sourceNote?: string;
     targetLevels: string[];
     targetCourses: Types.ObjectId[];
     targetCategories: string[];
@@ -80,6 +83,9 @@ const scholarshipSchema = new Schema<ScholarshipDoc>(
         applicationStart: Date,
         applicationDeadline: { type: Date, index: true },
         applicationUrl: { type: String, trim: true },
+        sourceUrl: { type: String, trim: true, maxlength: 2000 },
+        sourceRetrievedAt: Date,
+        sourceNote: { type: String, trim: true, maxlength: 600 },
         targetLevels: { type: [String], default: [] },
         targetCourses: [{ type: Schema.Types.ObjectId, ref: 'Course' }],
         targetCategories: { type: [String], default: [] },

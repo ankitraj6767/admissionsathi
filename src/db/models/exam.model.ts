@@ -171,6 +171,9 @@ export interface ExamDateDoc {
     examShortName: string;
     examYear: number;
     event: string;
+    sourceUrl?: string;
+    sourceRetrievedAt?: Date;
+    sourceNote?: string;
     description?: string;
     startDate?: Date;
     endDate?: Date;
@@ -189,6 +192,9 @@ const examDateSchema = new Schema<ExamDateDoc>(
         examShortName: { type: String, required: true, trim: true },
         examYear: { type: Number, required: true, min: 2000, max: 2100 },
         event: { type: String, required: true, trim: true, maxlength: 200 },
+        sourceUrl: { type: String, trim: true, maxlength: 2000 },
+        sourceRetrievedAt: Date,
+        sourceNote: { type: String, trim: true, maxlength: 600 },
         description: { type: String, trim: true, maxlength: 600 },
         startDate: { type: Date, index: true },
         endDate: Date,

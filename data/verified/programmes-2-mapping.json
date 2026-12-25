@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reviewed, non-executing programme identity and Course-category mapping for second verified cohort.",
+  "sourceFile": "data/verified/programmes-2.json",
+  "officialDomainAllowlist": {
+    "IR-P-U-0107": [
+      "jamiahamdard.edu",
+      "jamiahamdard.ac.in"
+    ],
+    "IR-P-U-0391": [
+      "bits-pilani.ac.in"
+    ],
+    "IR-P-U-0078": [
+      "puchd.ac.in"
+    ],
+    "IR-N-C-28507": [
+      "maids.delhi.gov.in"
+    ],
+    "IR-N-I-1110": [
+      "dpu.edu.in"
+    ],
+    "IR-A-U-0116": [
+      "spa.ac.in"
+    ],
+    "IR-A-U-0127": [
+      "cept.ac.in"
+    ],
+    "IR-G-U-0381": [
+      "pau.edu"
+    ],
+    "IR-G-U-0485": [
+      "tnau.ac.in"
+    ],
+    "IR-G-U-0171": [
+      "ndri.res.in"
+    ],
+    "IR-L-N-18": [
+      "nalsar.ac.in"
+    ],
+    "IR-L-U-0585": [
+      "nujs.edu"
+    ]
+  },
+  "nirfCategoryBySourcePrefix": {
+    "P": "Pharmacy",
+    "N": "Dental",
+    "A": "Architecture",
+    "G": "Agriculture",
+    "L": "Law"
+  },
+  "websiteMigrationReview": {
+    "sourceId": "IR-P-U-0107",
+    "existingImportedWebsite": "https://www.jamiahamdard.edu/",
+    "currentOfficialWebsite": "https://www.jamiahamdard.ac.in/",
+    "officialNoticeUrl": "https://www.jamiahamdard.ac.in/uploads/files/Notification_regarding_official_website_of_Jamia_Hamdard.pdf#page=1",
+    "policy": "Match unchanged old imported website or exact reviewed new website; never overwrite edited website automatically. Admin may separately apply verified migration."
+  },
+  "categoryReviewNotes": [
+    "Pharmacy/Law use existing canonical b-pharma, ba-llb, llm if exact published identity and metadata match. The seed generic M.Pharm course m-pharma has broad specializations; do not incorrectly merge two programme relations. Use distinct verified specialization-specific Course identities or, after explicit importer support, active exact Specialization references under the generic course. Never create duplicate course identity.",
+    "Dental BDS is a pre-existing canonical Course under legacy medical category in repository seed. Preserve the existing published exact BDS reference, if present and level/duration match; institution category remains Dental. If no BDS Course exists, only after checking no canonical name/slug conflict may a missing exact BDS be created under active dental category. A different active canonical category is a manual blocker, not an automatic duplicate or reclassification.",
+    "MDS, architecture/planning and agriculture-specific Course identities are proposed only under the verified existing active category slug; never create a new category based on a course title. B.Tech Biotechnology, Bioinformatics, Dairy and Food Technology here are linked to agriculture/allied institution programmes; if exact Course already exists in another category, preserve it and require reviewed category reconciliation rather than duplicating canonical name.",
+    "B.A. LL.B. programme title is integrated even though it is an undergraduate entry programme; canonical Course level Integrated matches first cohort.",
+    "Only SPA Bachelor of Architecture has explicit full-time source mode; remaining rows leave mode unknown. BITS M.Pharm has explicit on-campus format but full-time status was not stated; do not infer Full Time. Existing course mode must match if source specifies it; no invented study mode on relation.",
+    "Retain all 30 source-linked programme facts; do not infer current opening status, fees, admission eligibility, rank metrics or seat counts."
+  ],
+  "programmeMappings": [
+    {
+      "sourceId": "IR-P-U-0107",
+      "exactInstitutionName": "Jamia Hamdard",
+      "exactProgrammeName": "Bachelor of Pharmacy (B. Pharm.)",
+      "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+      "canonicalCourseSlug": "b-pharma",
+      "canonicalCourseName": "Bachelor of Pharmacy (B.Pharm)",
+      "categorySlug": "pharmacy",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "exactInstitutionName": "Jamia Hamdard",
+      "exactProgrammeName": "M. Pharm. (Pharmaceutics)",
+      "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+      "canonicalCourseSlug": "m-pharm-pharmaceutics",
+      "canonicalCourseName": "Master of Pharmacy (Pharmaceutics)",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "exactInstitutionName": "Jamia Hamdard",
+      "exactProgrammeName": "M. Pharm. (Pharmacology)",
+      "programmeSourceUrl": "https://www.jamiahamdard.ac.in/programme_sper",
+      "canonicalCourseSlug": "m-pharm-pharmacology",
+      "canonicalCourseName": "Master of Pharmacy (Pharmacology)",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0391",
+      "exactInstitutionName": "Birla Institute of Technology  & Science -Pilani",
+      "exactProgrammeName": "B.Pharm. (Pharmacy)",
+      "programmeSourceUrl": "https://www.bits-pilani.ac.in/academics/integrated-first-degree/b-pharm-pharmacy/",
+      "canonicalCourseSlug": "b-pharma",
+      "canonicalCourseName": "Bachelor of Pharmacy (B.Pharm)",
+      "categorySlug": "pharmacy",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-P-U-0391",
+      "exactInstitutionName": "Birla Institute of Technology  & Science -Pilani",
+      "exactProgrammeName": "M.Pharm. with specialization in Pharmaceutics",
+      "programmeSourceUrl": "https://admissions.bits-pilani.ac.in/HD/downloads/HD_Brochure_2026_27.pdf?639334934837473247=#page=5",
+      "canonicalCourseSlug": "m-pharm-pharmaceutics",
+      "canonicalCourseName": "Master of Pharmacy (Pharmaceutics)",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0391",
+      "exactInstitutionName": "Birla Institute of Technology  & Science -Pilani",
+      "exactProgrammeName": "M.Pharm. with specialization in Pharmacology",
+      "programmeSourceUrl": "https://admissions.bits-pilani.ac.in/HD/downloads/HD_Brochure_2026_27.pdf?639334934837473247=#page=5",
+      "canonicalCourseSlug": "m-pharm-pharmacology",
+      "canonicalCourseName": "Master of Pharmacy (Pharmacology)",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "exactInstitutionName": "Panjab University",
+      "exactProgrammeName": "Bachelors in Pharmacy",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "canonicalCourseSlug": "b-pharma",
+      "canonicalCourseName": "Bachelor of Pharmacy (B.Pharm)",
+      "categorySlug": "pharmacy",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "exactInstitutionName": "Panjab University",
+      "exactProgrammeName": "Masters of Pharmacy in Pharmaceutics",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "canonicalCourseSlug": "m-pharm-pharmaceutics",
+      "canonicalCourseName": "Master of Pharmacy (Pharmaceutics)",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "exactInstitutionName": "Panjab University",
+      "exactProgrammeName": "Masters of Pharmacy in Pharmacology",
+      "programmeSourceUrl": "https://uips.puchd.ac.in/show-courses.php",
+      "canonicalCourseSlug": "m-pharm-pharmacology",
+      "canonicalCourseName": "Master of Pharmacy (Pharmacology)",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "exactInstitutionName": "Maulana Azad Institute of Dental Sciences",
+      "exactProgrammeName": "Bachelor of Dental Surgery (BDS)",
+      "programmeSourceUrl": "https://maids.delhi.gov.in/maids/bds-course",
+      "canonicalCourseSlug": "bds",
+      "canonicalCourseName": "Bachelor of Dental Surgery (BDS)",
+      "categorySlug": "medical",
+      "strategy": "reuse-existing-exact-bds",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "exactInstitutionName": "Maulana Azad Institute of Dental Sciences",
+      "exactProgrammeName": "Master of Dental Surgery (MDS)",
+      "programmeSourceUrl": "https://maids.delhi.gov.in/maids/mds-course",
+      "canonicalCourseSlug": "mds",
+      "canonicalCourseName": "Master of Dental Surgery (MDS)",
+      "categorySlug": "dental",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 36
+    },
+    {
+      "sourceId": "IR-N-I-1110",
+      "exactInstitutionName": "Dr. D. Y. Patil Vidyapeeth",
+      "exactProgrammeName": "Bachelor of Dental Surgery (BDS)",
+      "programmeSourceUrl": "https://dental.dpu.edu.in/bachelor-of-dental-surgery.aspx",
+      "canonicalCourseSlug": "bds",
+      "canonicalCourseName": "Bachelor of Dental Surgery (BDS)",
+      "categorySlug": "medical",
+      "strategy": "reuse-existing-exact-bds",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-N-I-1110",
+      "exactInstitutionName": "Dr. D. Y. Patil Vidyapeeth",
+      "exactProgrammeName": "Master of Dental Surgery (MDS)",
+      "programmeSourceUrl": "https://dental.dpu.edu.in/master-of-dental-surgery.aspx",
+      "canonicalCourseSlug": "mds",
+      "canonicalCourseName": "Master of Dental Surgery (MDS)",
+      "categorySlug": "dental",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 36
+    },
+    {
+      "sourceId": "IR-A-U-0116",
+      "exactInstitutionName": "School of Planning and Architecture New Delhi",
+      "exactProgrammeName": "Bachelor of Architecture (B.Arch.)",
+      "programmeSourceUrl": "https://www.spa.ac.in/admissionsunder-graduate-programs/bachelor-of-architecture",
+      "canonicalCourseSlug": "b-arch",
+      "canonicalCourseName": "Bachelor of Architecture (B.Arch.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 60,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-A-U-0116",
+      "exactInstitutionName": "School of Planning and Architecture New Delhi",
+      "exactProgrammeName": "Bachelor of Planning (B.Plan.)",
+      "programmeSourceUrl": "https://spa.ac.in/en/admissionsunder-graduate-programs/bachelor-of-planning",
+      "canonicalCourseSlug": "b-plan",
+      "canonicalCourseName": "Bachelor of Planning (B.Plan.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "exactInstitutionName": "Centre for Environmental Planning and Technology University",
+      "exactProgrammeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-architecture",
+      "canonicalCourseSlug": "b-arch",
+      "canonicalCourseName": "Bachelor of Architecture (B.Arch.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "exactInstitutionName": "Centre for Environmental Planning and Technology University",
+      "exactProgrammeName": "Bachelor of Urban Design",
+      "programmeSourceUrl": "https://cept.ac.in/programs/bachelors-in-urban-design",
+      "canonicalCourseSlug": "b-urban-design",
+      "canonicalCourseName": "Bachelor of Urban Design",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-G-U-0381",
+      "exactInstitutionName": "Punjab Agricultural University",
+      "exactProgrammeName": "B.Sc. (Hons.) Agriculture",
+      "programmeSourceUrl": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&dataE=&intID=12347",
+      "canonicalCourseSlug": "b-sc-hons-agriculture",
+      "canonicalCourseName": "B.Sc. (Hons.) Agriculture",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0381",
+      "exactInstitutionName": "Punjab Agricultural University",
+      "exactProgrammeName": "B.Tech. Agricultural Engineering",
+      "programmeSourceUrl": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&dataE=&intID=12347",
+      "canonicalCourseSlug": "b-tech-agricultural-engineering",
+      "canonicalCourseName": "B.Tech. (Agricultural Engineering)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0381",
+      "exactInstitutionName": "Punjab Agricultural University",
+      "exactProgrammeName": "B.Tech. Food Technology",
+      "programmeSourceUrl": "https://pau.edu/index.php?DO=viewEventDetail&_act=manageEvent&dataE=&intID=12347",
+      "canonicalCourseSlug": "b-tech-food-technology",
+      "canonicalCourseName": "B.Tech. (Food Technology)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0485",
+      "exactInstitutionName": "Tamil Nadu Agricultural University",
+      "exactProgrammeName": "B.Sc. (Hons.) Agriculture",
+      "programmeSourceUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+      "canonicalCourseSlug": "b-sc-hons-agriculture",
+      "canonicalCourseName": "B.Sc. (Hons.) Agriculture",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0485",
+      "exactInstitutionName": "Tamil Nadu Agricultural University",
+      "exactProgrammeName": "B.Tech. (Biotechnology)",
+      "programmeSourceUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+      "canonicalCourseSlug": "b-tech-biotechnology",
+      "canonicalCourseName": "B.Tech. (Biotechnology)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0485",
+      "exactInstitutionName": "Tamil Nadu Agricultural University",
+      "exactProgrammeName": "B.Tech. (Bioinformatics)",
+      "programmeSourceUrl": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf#page=2",
+      "canonicalCourseSlug": "b-tech-bioinformatics",
+      "canonicalCourseName": "B.Tech. (Bioinformatics)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0171",
+      "exactInstitutionName": "ICAR - National Dairy Research Institute",
+      "exactProgrammeName": "B.Tech. (Dairy Technology)",
+      "programmeSourceUrl": "https://ndri.res.in/b-tech-programme-dairy-technology-biotechnology-food-technology",
+      "canonicalCourseSlug": "b-tech-dairy-technology",
+      "canonicalCourseName": "B.Tech. (Dairy Technology)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0171",
+      "exactInstitutionName": "ICAR - National Dairy Research Institute",
+      "exactProgrammeName": "B.Tech. (Biotechnology)",
+      "programmeSourceUrl": "https://ndri.res.in/b-tech-programme-dairy-technology-biotechnology-food-technology",
+      "canonicalCourseSlug": "b-tech-biotechnology",
+      "canonicalCourseName": "B.Tech. (Biotechnology)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0171",
+      "exactInstitutionName": "ICAR - National Dairy Research Institute",
+      "exactProgrammeName": "B.Tech. (Food Technology)",
+      "programmeSourceUrl": "https://ndri.res.in/b-tech-programme-dairy-technology-biotechnology-food-technology",
+      "canonicalCourseSlug": "b-tech-food-technology",
+      "canonicalCourseName": "B.Tech. (Food Technology)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "exactInstitutionName": "Nalsar University of Law",
+      "exactProgrammeName": "B.A., LL.B. (Hons.)",
+      "programmeSourceUrl": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/",
+      "canonicalCourseSlug": "ba-llb",
+      "canonicalCourseName": "BA LLB (Hons)",
+      "categorySlug": "law",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Integrated",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "exactInstitutionName": "Nalsar University of Law",
+      "exactProgrammeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/",
+      "canonicalCourseSlug": "llm",
+      "canonicalCourseName": "LLM",
+      "categorySlug": "law",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Postgraduate",
+      "durationMonths": 12
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "exactInstitutionName": "The West Bengal National University of Juridical Sciences",
+      "exactProgrammeName": "B.A. LL.B. (Hons.)",
+      "programmeSourceUrl": "https://www.nujs.edu/home/academics/undergraduate-programme5-year-b-a-ll-bhons/",
+      "canonicalCourseSlug": "ba-llb",
+      "canonicalCourseName": "BA LLB (Hons)",
+      "categorySlug": "law",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Integrated",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "exactInstitutionName": "The West Bengal National University of Juridical Sciences",
+      "exactProgrammeName": "LL.M. (Master of Laws)",
+      "programmeSourceUrl": "https://www.nujs.edu/home/academics/post-graduate-programme1-year-ll-m/",
+      "canonicalCourseSlug": "llm",
+      "canonicalCourseName": "LLM",
+      "categorySlug": "law",
+      "strategy": "reuse-or-create-if-verified",
+      "level": "Postgraduate",
+      "durationMonths": 12
+    }
+  ],
+  "blockers": [
+    {
+      "sourceId": "IR-G-U-0485",
+      "programmeName": "B.Tech. (Agricultural Engineering)",
+      "reason": "TNAU university-wide 2026 notice lists degree but campus catalogue associates this programme with Kumulur/Trichy, not the imported Coimbatore identity; defer to precise campus-level confirmation."
+    },
+    {
+      "sourceId": "IR-G-U-0171",
+      "programmeName": "Master of Dairying / M.Tech. programmes",
+      "reason": "Official generic master programme durations vary according to prior degree; do not infer a single duration or campus. Staged only clearly four-year B.Tech programmes."
+    },
+    {
+      "sourceId": "IR-P-U-0107",
+      "programmeName": "Admission cycle information",
+      "reason": "Official 2026-27 portal linked, but application/counselling status varies and does not justify marking open. No admission open/closed flag staged."
+    }
+  ],
+  "safeImportPolicy": [
+    "Accept both exact known NIRF note delimiters '(id): ' and '(id), ' tied to official NIRF 2025 category ranking URL; NIRF's category filename for architecture is ArchitectureRanking.html and agriculture is AgricultureRanking.html.",
+    "Require exact published college identity with source ID, city/state and verified official website; tolerate Jamia's precisely documented migration only via reviewed identity alias, never fuzzy domain matching.",
+    "Existing Course name/slug/category/status/duration/level and observed mode checked before relation insert, preserve all prior admin-edited records. Use distinct programme relation exactly named as institution states; append College.courses in same atomic transaction, no fabricated metrics.",
+    "Default dry-run against reviewed snapshot, explicit apply/review digest, EJSON verified private backup, transaction, post-commit verification. Extend first importer allowlist and mapping data with explicit entries, not broad heuristics. No live database activity by preparer."
+  ]
+}

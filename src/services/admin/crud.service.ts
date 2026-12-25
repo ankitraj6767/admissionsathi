@@ -25,6 +25,7 @@ import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } fro
 import { resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
 import { readLiveRolePermissions } from '@/db/repositories/live-access.repository';
 import { knownRoleKeys, resolveLiveAccess } from '@/lib/auth/live-permissions';
+import { hasSourceClaimPolicy, isSourceClaimField, sourceClaimGuardFields, validateSourceClaimMutation } from '@/lib/admin/source-claims';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import type { Paginated } from '@/types/common';
@@ -116,7 +117,16 @@ function fieldSchema(field: AdminField): z.ZodTypeAny {
         case 'date':
         case 'datetime':
             return z.preprocess(
-                (v) => (v === '' || v === null || v === undefined ? undefined : new Date(String(v))),
+                (v) => {
+                    if (v === '' || v === null || v === undefined) return undefined;
+                    if (v instanceof Date) return v;
+                    const text = String(v);
+                    const date = new Date(text);
+                    // JS Date otherwise silently rolls 31 February into March.
+                    if (field.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(text) &&
+                        (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== text)) return new Date(NaN);
+                    return date;
+                },
                 z.date().optional(),
             );
         case 'reference':
@@ -271,6 +281,14 @@ function toUpdatePayload(
         .forEach((field) => {
             const raw = values[field.name];
 
+            if (isSourceClaimField(resource.model, field.name)) {
+                if (!Object.hasOwn(values, field.name)) return;
+                if (raw === undefined || raw === '') {
+                    payload[field.name] = undefined;
+                    return;
+                }
+            }
+
             if (CLEARABLE_TO_UNDEFINED.has(field.type) && raw === undefined) {
                 payload[field.name] = undefined;
                 return;
@@ -360,7 +378,7 @@ export async function getReferenceOptions(
  * ordinary editor's previously authorised write affect newly protected content.
  */
 function needsMutationGuard(resource: AdminResource): boolean {
-    return ['College', 'Article', 'User'].includes(resource.model);
+    return ['College', 'Article', 'User'].includes(resource.model) || hasSourceClaimPolicy(resource.model);
 }
 
 function mutationGuard(resource: AdminResource, existing: Record<string, unknown>): FilterQuery<Record<string, unknown>> | undefined {
@@ -369,7 +387,7 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
     // field guards also cover a concurrent write within the same millisecond.
     const fields = resource.model === 'User'
         ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted']
-        : ['updatedAt', 'status', 'isVerified', 'isDeleted'];
+        : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model)];
     return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
 }
 
@@ -449,6 +467,7 @@ export async function createResourceDoc(
 
     const payload = toUpdatePayload(resource, values);
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
+    validateSourceClaimMutation(resource.model, null, payload);
 
     // auto slug when the resource has one and the field is empty
     if (resource.slugField && !payload[resource.slugField]) {
@@ -484,6 +503,7 @@ export async function updateResourceDoc(
 
     const payload = toUpdatePayload(resource, values);
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
+    validateSourceClaimMutation(resource.model, existing, payload);
     await applyDenormalisation(resource, payload);
 
     // Slug history is included in the same authorised/guarded write.
@@ -547,6 +567,7 @@ export async function restoreResourceDoc(
     const existing = await findAdminDocById(model, id, true);
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
     authorizeAdminMutation(actor, resource, existing, {}, 'restore', await mutationPermissionResolver(resource, [existing]));
+    validateSourceClaimMutation(resource.model, existing, {}, { restore: true });
     const matched = await setAdminDocValues(model, id, {
         isDeleted: false, deletedAt: null, deletedBy: null, updatedBy: actor.id,
     }, { guard: mutationGuard(resource, existing) });
@@ -571,10 +592,13 @@ export async function bulkUpdateStatus(
     // authorization snapshot has not changed. No protected target is partially
     // mutated when any selected record fails authorization.
     const unique = [...new Set(ids)];
-    const existing = await findAdminMutationDocs(model, unique);
+    const existing = await findAdminMutationDocs(model, unique, sourceClaimGuardFields(resource.model));
     if (existing.length !== unique.length) throw new NotFoundError('One or more selected records no longer exist.');
     const resolveEffective = await mutationPermissionResolver(resource, existing);
-    for (const record of existing) authorizeAdminMutation(actor, resource, record, { status }, 'update', resolveEffective);
+    for (const record of existing) {
+        authorizeAdminMutation(actor, resource, record, { status }, 'update', resolveEffective);
+        validateSourceClaimMutation(resource.model, record, { status });
+    }
     const guard = {
         $or: existing.map((record) => ({ _id: record._id, ...mutationGuard(resource, record) })),
     };

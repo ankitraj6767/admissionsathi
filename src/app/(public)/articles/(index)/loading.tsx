@@ -8,5 +8,5 @@ import { ListPageSkeleton } from '@/components/shared/list-page-skeleton';
  * route and turn its `notFound()` into a soft 200.
  */
 export default function ArticlesLoading() {
-    return <ListPageSkeleton />;
+    return <ListPageSkeleton withFilters={false} layout="tiles-3" label="articles" />;
 }

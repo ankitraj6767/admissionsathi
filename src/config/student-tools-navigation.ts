@@ -6,6 +6,7 @@ export const STUDENT_TOOL_LINKS = [
     { url: '/josaa-cutoffs', label: 'JoSAA historical cutoffs', icon: 'BarChart3', description: 'Explore official 2026 opening and closing ranks', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/admission-calendar', label: 'Admission calendar', icon: 'CalendarDays', description: 'Official exam and scholarship dates', headerParent: '/exams', footerParent: '/exams' },
     { url: '/education-funding', label: 'Official funding resources', icon: 'Landmark', description: 'Scholarships, education loan portals and financial literacy', headerParent: '/education-loans', footerParent: '/education-loans' },
+    { url: '/college-decision', label: 'College choice worksheet', icon: 'ClipboardList', description: 'Compare colleges using your own criteria', headerParent: '/colleges', footerParent: '/predictors' },
 ] as const;
 
 const normalizedPath = (url: string) => url.split(/[?#]/, 1)[0].replace(/\/$/, '');

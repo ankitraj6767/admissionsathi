@@ -404,6 +404,8 @@ export interface RankingDoc {
     rank: number;
     score?: number;
     sourceUrl?: string;
+    sourceRetrievedAt?: Date;
+    sourceNote?: string;
     status: 'active' | 'inactive' | 'archived';
     createdAt: Date;
     updatedAt: Date;
@@ -419,6 +421,8 @@ const rankingSchema = new Schema<RankingDoc>(
         rank: { type: Number, required: true, min: 1 },
         score: { type: Number, min: 0 },
         sourceUrl: { type: String, trim: true },
+        sourceRetrievedAt: Date,
+        sourceNote: { type: String, trim: true, maxlength: 600 },
         status: statusField,
     },
     baseSchemaOptions,

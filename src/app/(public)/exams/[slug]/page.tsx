@@ -1,3 +1,5 @@
+import { VerifiedExamApplicationEvidence } from '@/components/exams/verified-exam-application-evidence';
+import { verifiedExamApplicationEvidence } from '@/config/exam-application-evidence-2027';
 import { isNimcet2027Demo, isNimcetDemoCollegeLink, nimcet2027PendingCopy, nimcetOfficialPortal } from '@/config/nimcet-2027-demo';
 import { law2027CollegeExam, isLaw2027DemoCollegeLink } from '@/config/law-2027-colleges';
 import { Law2027CollegeLinks } from '@/components/exams/law-2027-college-links';
@@ -87,6 +89,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     const engineeringSchedule = engineering2027Schedule(exam.slug, exam.examYear);
     const conductingBody = verifiedSchedule?.organizer ?? iniSchedule?.organizer ?? (nimcetDemo ? null : exam.conductingBody);
     const officialWebsite = nimcetDemo ? nimcetOfficialPortal : catSchedule ? cat2027.portal : xatSchedule ? xat2027.portal : gateSchedule ? gate2027Portal : (lawSchedule?.portal ?? verifiedSchedule?.portal ?? engineeringSchedule?.portal ?? iniSchedule?.keyDates ?? pendingSchedule?.updates ?? exam.officialWebsite);
+    const eligibilityEvidence = verifiedExamApplicationEvidence(exam.slug, exam.examYear, 'eligibility', exam.eligibilityHtml);
     const calendar = selectExamCalendar(dates, exam.examYear);
     const hasSourcedDates = calendar.some(examDateSource);
     const hasSpecialSchedule = Boolean(nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule);
@@ -192,9 +195,11 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         </SectionCard>
 
                         {!nimcetDemo ? <>
-                        <SectionCard title="Eligibility" icon="ShieldCheck">
-                            {xatSchedule ? <Xat2027Eligibility /> : <GuideContent html={exam.eligibilityHtml} missing="Eligibility is not recorded here. Confirm your qualifications, age, subjects and category in the issuer’s current bulletin." />}
-                        </SectionCard>
+                        {eligibilityEvidence ? <VerifiedExamApplicationEvidence evidence={eligibilityEvidence} /> : (
+                            <SectionCard title="Eligibility" icon="ShieldCheck">
+                                {xatSchedule ? <Xat2027Eligibility /> : <GuideContent html={exam.eligibilityHtml} missing="Eligibility is not recorded here. Confirm your qualifications, age, subjects and category in the issuer’s current bulletin." />}
+                            </SectionCard>
+                        )}
 
                         {xatSchedule ? (
                             <SectionCard title="Applying to XLRI through XAT" icon="IndianRupee"><Xat2027ProgrammeSelection /></SectionCard>

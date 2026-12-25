@@ -122,8 +122,8 @@ export function FilterPanel({
         if (chips.length === 0) return null;
         return (
             <div className="mb-4 rounded-xl bg-navy-50/60 p-3">
-                <p className="mb-2 text-xs font-bold text-navy-800">Applied filters</p>
-                <ul className="flex flex-wrap gap-1.5" aria-label="Applied filters">
+                <p className="mb-2 text-xs font-bold text-navy-800">{draft ? 'Selected filters' : 'Applied filters'}</p>
+                <ul className="flex flex-wrap gap-1.5" aria-label={draft ? "Selected filters" : "Applied filters"}>
                     {chips.map((chip) => (
                         <li key={chip.key + ':' + chip.value} className="max-w-full min-w-0">
                             <button
@@ -230,7 +230,7 @@ export function FilterPanel({
                                                 </li>
                                             );
                                         })}
-                                        {options.length === 0 && <li className="px-2 py-2 text-xs text-ink-soft">No options available</li>}
+                                        {options.length === 0 && <li className="px-2 py-2 text-xs text-ink-soft">No options recorded for this group.</li>}
                                     </ul>
                                 )}
                             </fieldset>
@@ -243,21 +243,23 @@ export function FilterPanel({
 
     return (
         <>
+            {pending ? <span role="status" className="sr-only">Updating filtered results</span> : null}
             <Dialog.Root
                 open={mobileOpen}
                 onOpenChange={(open) => open ? setSheet({ source: query, params: new URLSearchParams(committed) }) : closeSheet()}
             >
                 <div className="min-w-0 lg:hidden">
-                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-xs">
                         <Dialog.Trigger asChild>
                             <Button type="button" variant="outlineNavy" size="md">
-                                <Filter className="h-4 w-4" aria-hidden />{title}
+                                {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Filter className="h-4 w-4" aria-hidden />}{title}
                                 {activeCount > 0 ? <span className="rounded-full bg-navy px-2 py-0.5 text-xs font-bold text-white">{activeCount}</span> : null}
                             </Button>
                         </Dialog.Trigger>
                         {activeCount > 0 ? (
                             <button type="button" onClick={clearAll} className="min-h-11 px-2 text-sm font-bold text-navy-700 hover:underline">Clear all</button>
                         ) : null}
+                        {pending ? <span className="text-xs text-ink-soft" aria-hidden="true">Updating…</span> : null}
                     </div>
                     {!mobileOpen && activeChips()}
                 </div>
@@ -268,7 +270,7 @@ export function FilterPanel({
                         <header className="flex items-center justify-between gap-3 border-b border-line p-4">
                             <div className="min-w-0">
                                 <Dialog.Title className="text-lg font-extrabold text-navy-900">{title}</Dialog.Title>
-                                <Dialog.Description className="text-xs text-ink-soft">Choose options, then show results. Closing discards changes.</Dialog.Description>
+                                <Dialog.Description className="text-xs text-ink-soft">Choose options, then tap Show results. Closing discards unsubmitted changes.</Dialog.Description>
                             </div>
                             <Dialog.Close asChild>
                                 <button type="button" aria-label="Close filters" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line hover:bg-muted">
@@ -280,7 +282,7 @@ export function FilterPanel({
                         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
                             {hasCounts && <p className="mb-3 text-xs text-ink-soft">Option counts refer to the published directory.</p>}
                             {activeChips()}
-                            {body('mobile')}
+                            {groups.length === 0 ? <p className="rounded-xl bg-muted p-3 text-sm text-ink-soft">No additional filters are available. Try another search or remove an existing selection.</p> : body('mobile')}
                         </div>
                         <div className="grid grid-cols-2 gap-2 border-t border-line bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                             <Button type="button" variant="outline" full onClick={clearAll}>Clear all</Button>
@@ -306,7 +308,7 @@ export function FilterPanel({
                     <p className="w-full text-xs text-ink-soft">Narrow your results with the options below.{hasCounts ? ' Counts refer to the published directory.' : ''}</p>
                 </div>
                 {!mobileOpen && activeChips()}
-                {body('desktop')}
+                {groups.length === 0 ? <p className="rounded-xl bg-muted p-3 text-sm text-ink-soft">No additional filters are available. Try another search.</p> : body('desktop')}
             </aside>
         </>
     );

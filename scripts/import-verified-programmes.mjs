@@ -21,6 +21,11 @@ const officialDomains = {
   'IR-D-N-15':['aiims.edu','aiimsexams.ac.in'],'IR-D-C-45654':['cmch-vellore.edu','cmcvellore.ac.in'],
   'IR-L-U-0238':'nls.ac.in','IR-L-U-0111':['nludelhi.ac.in','nationallawuniversitydelhi.in'],
 };
+// Cohort 2 reviewed institutional source manifest and explicit per-programme mappings.
+// Read only repository-owned evidence; --file cannot replace this allowlist.
+const cohort2Mapping=JSON.parse(readFileSync(new URL('../data/verified/programmes-2-mapping.json',import.meta.url),'utf8'));
+const cohort2Manifest=JSON.parse(readFileSync(new URL('../data/verified/programmes-2.json',import.meta.url),'utf8'));
+Object.assign(officialDomains,cohort2Mapping.officialDomainAllowlist);
 const governmentDomains=['josaa.nic.in','jeeadv.ac.in','mcc.nic.in','consortiumofnlus.ac.in'];
 const httpsUrl=z.string().url().refine(s=>{
   const u=new URL(s); return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;
@@ -42,6 +47,14 @@ const schema=z.object({
   }).strict()).min(1).max(100),
 }).strict();
 
+const approvedCohort2=schema.parse(cohort2Manifest);
+const exactCohort2Institution=sourceId=>approvedCohort2.institutions.find(i=>i.sourceId===sourceId);
+const exactCohort2Mapping=(institution,p)=>cohort2Mapping.programmeMappings.find(m=>m.sourceId===institution.sourceId
+  &&m.exactInstitutionName===institution.name&&m.exactProgrammeName===p.programmeName
+  &&m.programmeSourceUrl===p.programmeSourceUrl&&m.durationMonths===p.durationMonths
+  &&m.normalizedStudyMode===(p.studyMode?'Full Time':undefined)
+  &&(m.level===p.level||(m.level==='Integrated'&&p.level==='Undergraduate')));
+
 export function validateData(input) {
   const data=schema.parse(input);
   const ids=new Set();
@@ -49,10 +62,20 @@ export function validateData(input) {
     const d=officialDomains[institution.sourceId];
     if (!d || !validHost(institution.officialWebsite,d) || ids.has(institution.sourceId)) throw new Error('Unrecognized or duplicate institution identity: '+institution.sourceId);
     ids.add(institution.sourceId);
+    const approved=exactCohort2Institution(institution.sourceId);
+    if(approved&&(institution.name!==approved.name||institution.city!==approved.city||institution.state!==approved.state
+      ||institution.officialWebsite!==approved.officialWebsite||data.retrievedOn!==approvedCohort2.retrievedOn)){
+      throw new Error('Cohort 2 exact reviewed institution identity mismatch: '+institution.sourceId);
+    }
     const names=new Set();
     for(const p of institution.programmes){
       if(names.has(norm(p.programmeName))) throw new Error('Duplicate programme for '+institution.sourceId);
       names.add(norm(p.programmeName));
+      if(approved){
+        const reviewed=approved.programmes.find(r=>r.programmeName===p.programmeName);
+        if(!reviewed||JSON.stringify(reviewed)!==JSON.stringify(p)||!exactCohort2Mapping(institution,p))
+          throw new Error('Cohort 2 exact reviewed programme/evidence/mapping mismatch: '+institution.sourceId+' '+p.programmeName);
+      }
       if(p.retrievedOn!==data.retrievedOn || p.retrievedOn>new Date().toISOString().slice(0,10)) throw new Error('Invalid evidence date');
       if(!validHost(p.programmeSourceUrl,d)) throw new Error('Programme evidence not on verified institutional domain');
       for(const u of [p.admissionsUrl,...(p.additionalEvidenceUrls??[])]) {
@@ -83,12 +106,17 @@ const mappings=[
   [['B.A., LL.B. (Hons.)','B.A.LL.B.(Hons.)'],'ba-llb','BA LLB (Hons)','law','Integrated'],
   [['LL.M. (Master of Laws)','LL.M. (One Year)'],'llm','LLM','law'],
 ];
-function mappingFor(p){
+function mappingFor(institution,p){
+  if(exactCohort2Institution(institution.sourceId)){
+    const row=exactCohort2Mapping(institution,p);
+    return row?{slug:row.canonicalCourseSlug,name:row.canonicalCourseName,categorySlug:row.categorySlug,
+      level:row.level,strategy:row.strategy,exact:true}:null;
+  }
   const m=mappings.find(row=>row[0].some(n=>norm(n)===norm(p.programmeName)));
   if(!m) return null;
   return {slug:m[1],name:m[2],categorySlug:m[3],level:m[4]??p.level};
 }
-const nirfCategoryBySourcePrefix={E:'Engineering',D:'Medical',M:'Management',L:'Law'};
+const nirfCategoryBySourcePrefix={E:'Engineering',D:'Medical',M:'Management',L:'Law',...cohort2Mapping.nirfCategoryBySourcePrefix};
 export function hasNirfEvidence(note, sourceId){
   const category=nirfCategoryBySourcePrefix[sourceId.split('-')[1]];
   if(!category||!officialDomains[sourceId]||typeof note!=='string')return false;
@@ -103,7 +131,18 @@ export function hasNirfEvidence(note, sourceId){
   });
 }
 
-const sameWebsite=(a,b)=>{try {const x=new URL(a),y=new URL(b);return x.hostname.replace(/^www\./,'')===y.hostname.replace(/^www\./,'')&&x.pathname.replace(/\/$/,'')===y.pathname.replace(/\/$/,'')&&!x.username&&!x.password;}catch{return false;}};
+const sameWebsite=(a,b)=>{try {
+  const x=new URL(a),y=new URL(b);
+  return [x,y].every(u=>u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&!u.hash)
+    &&x.hostname.replace(/^www\./,'')===y.hostname.replace(/^www\./,'')
+    &&x.pathname.replace(/\/$/,'')===y.pathname.replace(/\/$/,'')&&x.search===y.search;
+}catch{return false;}};
+function matchesInstitutionWebsite(website,institution){
+  if(sameWebsite(website,institution.officialWebsite))return true;
+  const alias=cohort2Mapping.websiteMigrationReview;
+  return institution.sourceId===alias.sourceId&&institution.officialWebsite===alias.existingImportedWebsite
+    &&sameWebsite(website,alias.currentOfficialWebsite);
+}
 const affected=['colleges','courses','collegecourses','coursecategories'];
 const createDatePlaceholder=new Date(0);
 function assertModel(Model,doc){const err=new Model(doc).validateSync();if(err)throw new Error('Model validation failed: '+err.message);}
@@ -111,21 +150,31 @@ function assertModel(Model,doc){const err=new Model(doc).validateSync();if(err)t
 export function makePlan(input,docs) {
   const data=validateData(input), courses=[], relations=[], links=[], skipped=[];
   for(const i of data.institutions){
-    const matches=docs.colleges.filter(c=>c.name===i.name&&c.cityName===i.city&&c.stateName===i.state&&sameWebsite(c.contact?.website,i.officialWebsite)&&c.status==='published'&&c.isDeleted===false&&hasNirfEvidence(c.dataSourceNote,i.sourceId));
+    const matches=docs.colleges.filter(c=>c.name===i.name&&c.cityName===i.city&&c.stateName===i.state&&matchesInstitutionWebsite(c.contact?.website,i)&&c.status==='published'&&c.isDeleted===false&&hasNirfEvidence(c.dataSourceNote,i.sourceId));
     const c=matches.length===1?matches[0]:null;
     for(const p of i.programmes){
       const block=reason=>skipped.push({sourceId:i.sourceId,college:i.name,programme:p.programmeName,reason});
       if(!c){block('Exact published NIRF-backed college identity not unique or unavailable');continue;}
-      const m=mappingFor(p);
+      const m=mappingFor(i,p);
       if(!m){block('No reviewed course/category mapping; do not invent a category');continue;}
-      const cats=docs.coursecategories.filter(x=>x.slug===m.categorySlug&&x.status==='active');
-      if(cats.length!==1){block('Verified course category missing/ambiguous');continue;}
-      const cat=cats[0];
       const mode=p.studyMode?'Full Time':undefined;
       const options=[...docs.courses,...courses].filter(x=>x.slug===m.slug||norm(x.name)===norm(m.name));
       if(options.length>1){block('Ambiguous Course identity');continue;}
       let course=options[0];
-      if(course && (norm(course.name)!==norm(m.name)||course.slug!==m.slug||course.status!=='published'||course.isDeleted!==false||!sameId(course.category,cat._id)||course.level!==m.level||course.durationMonths!==p.durationMonths||(mode&&!course.studyModes?.includes(mode)))){
+      let categorySlug=m.categorySlug;
+      if(m.strategy==='reuse-existing-exact-bds'){
+        // Reuse only exact BDS in a unique approved legacy medical or dental category.
+        // If completely absent, create in active dental, never manufacture a legacy medical identity.
+        if(course){
+          const categoryMatches=docs.coursecategories.filter(x=>sameId(x._id,course.category)&&x.status==='active'&&['medical','dental'].includes(x.slug));
+          if(categoryMatches.length!==1){block('Existing BDS category conflicts; preserved');continue;}
+          categorySlug=categoryMatches[0].slug;
+        }else categorySlug='dental';
+      }
+      const cats=docs.coursecategories.filter(x=>x.slug===categorySlug&&x.status==='active');
+      if(cats.length!==1){block('Verified course category missing/ambiguous');continue;}
+      const cat=cats[0];
+      if(course && ((m.exact?course.name!==m.name:norm(course.name)!==norm(m.name))||course.slug!==m.slug||course.status!=='published'||course.isDeleted!==false||!sameId(course.category,cat._id)||(m.exact&&course.categoryName!==cat.name)||course.level!==m.level||course.durationMonths!==p.durationMonths||(mode&&!course.studyModes?.includes(mode)))){
         block('Existing Course identity, publication, category, level, duration or verified mode conflicts; preserved');continue;
       }
       if(!course){
@@ -159,7 +208,7 @@ export function digestPlan(data,docs,plan,database){
     coursecategories:docs.coursecategories.map(row=>pick(row,['_id','name','slug','status'])),
     collegecourses:docs.collegecourses.map(row=>pick(row,['_id','college','collegeName','collegeSlug','course','courseName','specialization','specializationName','level','durationMonths','durationLabel','studyMode','status','provenance'])),
   };
-  return hash(encode({source:data,snapshot,plan,database,version:2}));
+  return hash(encode({source:data,snapshot,plan,database,version:3,cohort2Mapping:hash(JSON.stringify(cohort2Mapping)),cohort2Manifest:hash(JSON.stringify(cohort2Manifest))}));
 }
 export function backupSnapshot(folder,database,docs,digest) {
   const root=realpathSync(process.cwd()), proposed=relative(root,resolve(folder));
@@ -192,23 +241,14 @@ async function assertUniqueIndexes(db){
     if(!indexes.some(i=>i.unique&&!i.sparse&&!i.partialFilterExpression&&JSON.stringify(Object.keys(i.key))===JSON.stringify(keys)))throw new Error('Required unique index missing/a different condition: '+name+' '+keys.join(','));
   }
 }
-async function main(){
-  const args=process.argv.slice(2), get=key=>args.find(x=>x.startsWith('--'+key+'='))?.slice(key.length+3);
-  if(args.some(a=>!/^--(?:file|database|expect-digest|backup-dir)=/.test(a)&&a!=='--apply'))throw new Error('Unknown flag');
-  const apply=args.includes('--apply'), database=get('database'), expected=get('expect-digest'), folder=get('backup-dir');
-  if(!database||!/^[A-Za-z0-9_-]+$/.test(database)||!process.env.MONGODB_URI)throw new Error('Explicit --database and temporary MONGODB_URI required');
+export async function runProgrammeImportTransaction({db,session,data,database,apply=false,expected,folder}){
   if(apply&&(!expected||!(/^[a-f0-9]{64}$/.test(expected))||!folder))throw new Error('--apply requires --expect-digest and --backup-dir outside repository');
-  const data=validateData(JSON.parse(readFileSync(get('file')??'data/verified/programmes-1.json','utf8').replace(/^\uFEFF/,'') ));
-  const client=new MongoClient(process.env.MONGODB_URI,{serverSelectionTimeoutMS:15000});
   try{
-    await client.connect();
-    const db=client.db(database), session=client.startSession();
-    try{
       if(apply)await assertUniqueIndexes(db);
       session.startTransaction({readConcern:{level:'snapshot'},writeConcern:{w:'majority'},readPreference:'primary'});
       const docs=await readSnapshot(db,session), plan=makePlan(data,docs), digest=digestPlan(data,docs,plan,database);
       const summary={database,mode:apply?'apply':'dry-run',digest,newCourses:plan.courses.map(x=>({name:x.name,slug:x.slug})),newRelations:plan.relations.map(x=>({college:x.collegeName,programme:x.courseName,mode:x.studyMode??'unknown',durationMonths:x.durationMonths})),collegeCourseLinks:plan.links.length,skipped:plan.skipped};
-      if(!apply){await session.abortTransaction(); console.log(JSON.stringify(summary,null,2));return;}
+      if(!apply){await session.abortTransaction(); return summary;}
       if(digest!==expected)throw new Error('Snapshot/source/plan changed; rerun dry-run and review the new digest');
       if(!plan.relations.length)throw new Error('No new relations; nothing written');
       const backup=backupSnapshot(resolve(folder),database,docs,digest), now=new Date();
@@ -224,7 +264,23 @@ async function main(){
         if(rows.length&&await db.collection(collection).countDocuments({_id:{$in:rows.map(r=>r._id)}})!==rows.length)throw new Error('Post-commit verification failed: '+collection);
       }
       for(const link of plan.links) if(!await db.collection('colleges').findOne({_id:link.college,courses:link.course},{projection:{_id:1}}))throw new Error('Post-commit association verification failed');
-      console.log(JSON.stringify({...summary,verifiedInserted:true,backup},null,2));
+      return {...summary,verifiedInserted:true,backup};
+  }catch(err){if(session.inTransaction())await session.abortTransaction();throw err;}
+}
+async function main(){
+  const args=process.argv.slice(2), get=key=>args.find(x=>x.startsWith('--'+key+'='))?.slice(key.length+3);
+  if(args.some(a=>!/^--(?:file|database|expect-digest|backup-dir)=/.test(a)&&a!=='--apply'))throw new Error('Unknown flag');
+  const apply=args.includes('--apply'), database=get('database'), expected=get('expect-digest'), folder=get('backup-dir');
+  if(!database||!/^[A-Za-z0-9_-]+$/.test(database)||!process.env.MONGODB_URI)throw new Error('Explicit --database and temporary MONGODB_URI required');
+  if(apply&&(!expected||!(/^[a-f0-9]{64}$/.test(expected))||!folder))throw new Error('--apply requires --expect-digest and --backup-dir outside repository');
+  const data=validateData(JSON.parse(readFileSync(get('file')??'data/verified/programmes-1.json','utf8').replace(/^\uFEFF/,'') ));
+  const client=new MongoClient(process.env.MONGODB_URI,{serverSelectionTimeoutMS:15000});
+  try{
+    await client.connect();
+    const db=client.db(database), session=client.startSession();
+    try{
+      const summary=await runProgrammeImportTransaction({db,session,data,database,apply,expected,folder});
+      console.log(JSON.stringify(summary,null,2));
     }catch(err){if(session.inTransaction())await session.abortTransaction(); throw err;}finally{await session.endSession();}
   }finally{await client.close();}
 }

@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { buildDecisionCsv, decisionCsvCell } from '@/lib/college-decision-export';
+import { createDecisionCandidate, emptyDecisionWorksheet } from '@/lib/college-decision';
+describe('private decision CSV', () => {
+    it('neutralises formula prefixes and escapes quotes', () => {
+        for (const value of ['=1+1', ' @SUM(A1)', '\t+123', '-1']) expect(decisionCsvCell(value)).toContain("'");
+        expect(decisionCsvCell('A "quoted" name')).toBe('"A ""quoted"" name"');
+    });
+    it('keeps notes for inactive criteria and does not invent a score', () => {
+        const state = emptyDecisionWorksheet();
+        const candidate = createDecisionCandidate('A College', 'a');
+        candidate.notes.career = 'Research later';
+        state.weights.programme = 3;
+        state.candidates.push(candidate);
+        const output = buildDecisionCsv(state);
+        expect(output).toContain('Research later');
+        expect(output).toContain('A College');
+        expect(output.trim().split(/\r?\n/)).toHaveLength(7);
+    });
+});
