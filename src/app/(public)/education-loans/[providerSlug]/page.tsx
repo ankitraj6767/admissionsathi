@@ -1,5 +1,5 @@
 import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
-import { loanProviderIdentityEvidence, hasRecordedLoanTerms } from '@/lib/finance/loan-provider-evidence';
+import { loanProviderIdentityEvidence, hasRecordedLoanTerms, recordedLoanInformationUrl } from '@/lib/finance/loan-provider-evidence';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
@@ -15,7 +15,8 @@ import {
 import { SafeLink } from '@/components/shared/safe-link';
 import { ExternalLink } from 'lucide-react';
 import { getLoanProvider } from '@/services/finance.service';
-import { displayHost, safeWebUrl } from '@/lib/url';
+import { readLoanDetail } from '@/lib/finance/loan-catalogue-read';
+import { displayHost } from '@/lib/url';
 import { isDemoLoanProvider, isDemoLoanProduct, recordedLoanRange, recordedLoanMoney, recordedLoanDuration, recordedLoanRate, recordedLoanPositiveFlag, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
@@ -26,15 +27,17 @@ export async function generateMetadata({
     params: Promise<{ providerSlug: string }>;
 }): Promise<Metadata> {
     const { providerSlug } = await params;
-    const detail = await getLoanProvider(providerSlug);
+    const {detail,available} = await readLoanDetail(()=>getLoanProvider(providerSlug));
     if (!detail || isDemoLoanProvider(detail.provider)) {
-        return buildMetadata({ title: 'Lender not found', path: `/education-loans/${providerSlug}`, noIndex: true });
+        return buildMetadata({ title: available ? 'Lender not found' : 'Lender temporarily unavailable', path: `/education-loans/${providerSlug}`, noIndex: true });
     }
     const { provider } = detail;
     return buildMetadata({
         title: provider.seo?.title ?? `${provider.name} Education loan — Recorded lender profile`,
         description: provider.seo?.description ?? provider.summary,
         path: `/education-loans/${provider.slug}`,
+        noIndex: provider.seo?.noIndex,
+        noFollow: provider.seo?.noFollow,
     });
 }
 
@@ -44,12 +47,13 @@ export default async function LoanProviderPage({
     params: Promise<{ providerSlug: string }>;
 }) {
     const { providerSlug } = await params;
-    const detail = await getLoanProvider(providerSlug);
+    const {detail,available} = await readLoanDetail(()=>getLoanProvider(providerSlug));
+    if (!detail && !available) return <><PageHeader title="Lender profile temporarily unavailable" description="We could not load the recorded profile. That does not indicate lender availability." /><div className="shell py-6"><Link href="/education-loans" className="font-bold underline">Back to lender catalogue</Link><p className="mt-3"><Link href="/education-funding" className="font-bold underline">Official funding resources</Link></p></div></>;
     if (!detail || isDemoLoanProvider(detail.provider)) notFound();
 
     const { provider } = detail;
     const products = detail.products.filter(product => !isDemoLoanProduct(product));
-    const applyHref = safeWebUrl(provider.applyUrl);
+    const applyHref = recordedLoanInformationUrl(provider.applyUrl);
     const identityEvidence = loanProviderIdentityEvidence(provider);
 
     return (
@@ -92,8 +96,9 @@ export default async function LoanProviderPage({
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <div className="space-y-4">
+                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+                    <div className="min-w-0 space-y-4">
+                        {!available ? <DataNotice note="Some recorded profile information is temporarily unavailable. The available fields do not establish current terms or approval."/> : null}
                         {identityEvidence ? (
                             <SectionCard title="Source and lender identity" icon="ShieldCheck">
                                 <LoanProviderIdentitySource evidence={identityEvidence} />
@@ -101,23 +106,25 @@ export default async function LoanProviderPage({
                         ) : null}
                         <SectionCard title="Recorded loan terms (unverified)" icon="Landmark">
                             {hasRecordedLoanTerms(provider) ? <KeyValueGrid
-                                columns={4}
+                                columns={2}
                                 items={[
                                     {
-                                        label: 'Interest rate',
+                                        label: 'Recorded interest (%) · period not recorded',
                                         value: recordedLoanRange(provider.interestRateMin, provider.interestRateMax),
                                     },
-                                    { label: 'Maximum sanction', value: recordedLoanMoney(provider.maxLoanAmount) },
+                                    { label: 'Recorded maximum amount (INR)', value: recordedLoanMoney(provider.maxLoanAmount) },
                                     {
-                                        label: 'Collateral-free up to',
+                                        label: 'Recorded collateral-free limit (INR)',
                                         value: recordedLoanMoney(provider.maxLoanAmountWithoutCollateral),
                                     },
+                                    { label: 'Recorded security threshold (INR)', value: recordedLoanMoney(provider.collateralRequiredAbove) },
                                     { label: 'Moratorium', value: recordedLoanDuration(provider.moratoriumMonths, 'months') },
                                     { label: 'Maximum tenure', value: recordedLoanDuration(provider.maxTenureYears, 'years') },
                                     {
                                         label: 'Processing fee',
                                         value: recordedLoanRate(provider.processingFeePercent),
                                     },
+                                    { label: 'Recorded fee note', value: provider.processingFeeNote?.trim() || 'Not recorded' },
                                     { label: 'Processing time', value: provider.processingTimeDays?.trim() || 'Not recorded' },
                                     { label: 'Study abroad', value: recordedLoanPositiveFlag(provider.coversAbroad) },
                                 ]}
@@ -136,40 +143,22 @@ export default async function LoanProviderPage({
                             {provider.eligibilityHtml ? <RichText html={provider.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Eligibility is not recorded. The financing institution decides its own requirements.</p>}
                         </SectionCard>
 
-                        {products.length > 0 ? (
-                            <SectionCard title="Recorded loan products (unverified)" icon="Wallet">
-                                <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-[12.5px]">
-                                        <thead>
-                                            <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                                <th className="py-2 pr-3">Product</th>
-                                                <th className="py-2 pr-3">Purpose</th>
-                                                <th className="py-2 pr-3">Rate</th>
-                                                <th className="py-2 pr-3">Amount</th>
-                                                <th className="py-2">Collateral-free</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            {products.map((product) => (
-                                                <tr key={String(product._id)} className="border-b border-line/70 last:border-0">
-                                                    <td className="py-2.5 pr-3 font-semibold text-ink">{product.name}</td>
-                                                    <td className="py-2.5 pr-3 text-ink-soft">{product.purpose}</td>
-                                                    <td className="py-2.5 pr-3 text-ink">
-                                                        {recordedLoanRange(product.interestRateMin, product.interestRateMax)}
-                                                    </td>
-                                                    <td className="py-2.5 pr-3 text-ink-soft">
-                                                        {recordedLoanRange(product.minAmount, product.maxAmount, 'money')}
-                                                    </td>
-                                                    <td className="py-2.5">
-                                                        {recordedLoanPositiveFlag(product.collateralFree)}
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </SectionCard>
-                        ) : null}
+                        {products.length > 0 ? <SectionCard title="Recorded loan products (unverified)" icon="Wallet">
+                            <p className="mb-3 text-sm text-ink-soft">These are recorded product fields, not offers or approvals. Rate periods are not recorded.</p>
+                            <ul className="space-y-3">{products.map(product=><li key={String(product._id)} className="min-w-0 break-words rounded-xl border border-line p-3">
+                                <h3 className="text-base font-bold text-ink">{product.name}</h3>
+                                <p className="mt-1 text-sm text-ink-soft">{product.purpose}</p>
+                                <KeyValueGrid className="mt-3" columns={2} items={[
+                                    {label:'Recorded interest (%) · period not recorded',value:recordedLoanRange(product.interestRateMin,product.interestRateMax)},
+                                    {label:'Recorded loan amount (INR)',value:recordedLoanRange(product.minAmount,product.maxAmount,'money')},
+                                    {label:'Recorded maximum tenure',value:recordedLoanDuration(product.tenureYearsMax,'years')},
+                                    {label:'Recorded moratorium',value:recordedLoanDuration(product.moratoriumMonths,'months')},
+                                    {label:'Recorded processing fee',value:recordedLoanRate(product.processingFeePercent)},
+                                    {label:'Collateral-free',value:recordedLoanPositiveFlag(product.collateralFree)},
+                                ]}/>
+                                {product.featuresHtml ? <div className="mt-3"><RichText html={product.featuresHtml}/></div> : null}
+                            </li>)}</ul>
+                        </SectionCard> : <SectionCard title="Loan products" icon="Wallet"><p className="text-sm text-ink-soft">{available ? 'No active non-demonstration products recorded. Confirm the lender’s current written information.' : 'Product records currently unavailable.'}</p></SectionCard>}
 
                         {provider.faqs?.length ? (
                             <SectionCard title="Recorded profile FAQs (verify terms)" icon="CircleHelp">
@@ -192,7 +181,7 @@ export default async function LoanProviderPage({
                                 <SafeLink
                                     href={applyHref}
                                     showIcon={false}
-                                    className="mt-2.5 h-10 rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white hover:bg-navy-800"
+                                    className="mt-2.5 min-h-11 rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white hover:bg-navy-800"
                                     data-analytics="loan_apply_click"
                                 >
                                     Open recorded lender link
@@ -200,12 +189,12 @@ export default async function LoanProviderPage({
                                     <span className="sr-only">(opens in a new tab)</span>
                                 </SafeLink>
                             </SectionCard>
-                        ) : null}
+                        ) : <SectionCard title="Recorded application link" icon="ExternalLink"><p className="text-sm text-ink-soft">No safe public application link recorded. Confirm information using the lender’s official source.</p></SectionCard>}
 
                         <CtaBanner
                             title={`Applying to ${provider.name}?`}
                             description="Review the lender’s official criteria and required documents before submitting."
-                            ctaLabel="Get free help"
+                            ctaLabel="Request funding guidance"
                             ctaUrl="/book-counselling?type=loan"
                         />
                     </div>
@@ -239,7 +228,7 @@ export default async function LoanProviderPage({
                                 </li>
                                 <li>
                                     <Link href="/scholarships" className="font-semibold text-navy-600 hover:text-orange">
-                                        Reduce the loan with a scholarship →
+                                        Explore scholarship references →
                                     </Link>
                                 </li>
                             </ul>

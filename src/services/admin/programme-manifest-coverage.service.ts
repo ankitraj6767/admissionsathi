@@ -24,7 +24,7 @@ const wrongArray = (path: string) => ({ $not: [{ $in: [{ $type: path }, ['array'
 const array = (path: string) => ({ $cond: [{ $isArray: path }, path, []] });
 const validIds = (rows: { _id: unknown }[]) => rows.map(r => String(r._id)).filter(value => /^[a-f0-9]{24}$/i.test(value)).map(value => new Types.ObjectId(value));
 const capped = (rows: { oversized?: boolean }[], bound: number) => rows.length > bound || rows.some(row => row.oversized);
-const collegeFields = { name: 512, slug: 256, cityName: 512, stateName: 512, status: 32, dataSourceNote: 2000 };
+const collegeFields = { name: 512, slug: 256, cityName: 512, stateName: 512, status: 32, ownership: 32, dataSourceNote: 2000 };
 const courseFields = { name: 512, slug: 256, categoryName: 256, status: 32, level: 80 };
 const relationFields = { collegeName: 512, collegeSlug: 256, courseName: 512, specializationName: 512, status: 32, level: 80, durationLabel: 256, studyMode: 80 };
 const provenanceFields = { 'provenance.sourceId': 128, 'provenance.programmeSourceUrl': 2000, 'provenance.admissionsUrl': 2000, 'provenance.retrievedOn': 32 };

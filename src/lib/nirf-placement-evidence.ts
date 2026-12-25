@@ -1,3 +1,4 @@
+import { getNongovernmentPlacementFallback, type NongovernmentPlacementEvidence } from './nongovernment-placement-evidence';
 import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
 import supplemental from '../../data/verified/nirf-2025-placement-evidence-cohort2.json';
 import cohort3 from '../../data/verified/nirf-2025-placement-evidence-cohort3.json';
@@ -5,7 +6,8 @@ import cohort4 from '../../data/verified/nirf-2025-placement-evidence-cohort4.js
 
 export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number] | typeof cohort4.institutions[number];
 const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions, ...cohort4.institutions];
-export type NirfPlacementCohort = NirfPlacementEvidence['cohorts'][number];
+export type PlacementDisplayEvidence = NirfPlacementEvidence | NongovernmentPlacementEvidence;
+export type NirfPlacementCohort = PlacementDisplayEvidence['cohorts'][number];
 
 type PlacementFields = {
     highestPackage?: number | null;
@@ -21,6 +23,7 @@ type CollegeIdentity = {
     name: string;
     cityName?: string | null;
     stateName?: string | null;
+    ownership?: string | null;
     status?: string;
     isDeleted?: boolean;
     contact?: { website?: string | null } | null;
@@ -53,7 +56,7 @@ function sameWebsite(a?: string | null, b?: string | null): boolean {
 }
 
 /** Fail closed: don't join by slug, substring, ranking alone or a name alias. */
-export function getNirfPlacementFallback(college: CollegeIdentity): NirfPlacementEvidence | null {
+export function getNirfPlacementFallback(college: CollegeIdentity): PlacementDisplayEvidence | null {
     if (hasPublishedPlacementData(college.placement) || college.status !== 'published' || college.isDeleted !== false) return null;
     const candidates = reviewedInstitutions.filter((institution) => {
         if (college.name !== institution.institutionName || college.cityName !== institution.city
@@ -67,7 +70,7 @@ export function getNirfPlacementFallback(college: CollegeIdentity): NirfPlacemen
             return index >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(profileNote.slice(index + marker.length));
         });
     });
-    return candidates.length === 1 ? candidates[0] : null;
+    return candidates.length === 1 ? candidates[0] : candidates.length === 0 ? getNongovernmentPlacementFallback(college) : null;
 }
 
 export const placementEvidenceReviewedOn = evidence.retrievedOn;

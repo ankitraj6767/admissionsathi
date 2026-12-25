@@ -1,4 +1,5 @@
 import 'server-only';
+import { publicScholarshipFilter, sourceOnlyScholarshipIdentities } from '@/lib/scholarship-catalogue';
 import { homeScholarshipEligibilityFilter } from '@/config/home-scholarships';
 import type { FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
@@ -59,8 +60,7 @@ export async function listProductsForProvider(
 /* --------------------------- loan calculations --------------------------- */
 
 export interface LoanCalculationInput {
-    user?: string;
-    anonymousId?: string;
+    user: string;
     courseFee?: number;
     loanAmount: number;
     interestRate: number;
@@ -70,7 +70,6 @@ export interface LoanCalculationInput {
     emi: number;
     totalInterest: number;
     totalRepayment: number;
-    provider?: string;
 }
 
 export async function createLoanCalculation(input: LoanCalculationInput): Promise<string> {
@@ -79,14 +78,21 @@ export async function createLoanCalculation(input: LoanCalculationInput): Promis
     return String(created._id);
 }
 
+export type OwnerLoanCalculation = Pick<LoanCalculationDoc, '_id' | 'courseFee' | 'loanAmount' | 'interestRate' | 'tenureMonths' | 'moratoriumMonths' | 'processingFeePercent' | 'emi' | 'totalInterest' | 'totalRepayment' | 'createdAt'>;
+
 export async function listLoanCalculationsForUser(
     userId: string,
     limit = 20,
-): Promise<LoanCalculationDoc[]> {
+): Promise<OwnerLoanCalculation[]> {
+    if (!/^[a-f0-9]{24}$/i.test(userId)) throw new Error('Account loan calculations are unavailable.');
+    const bounded = Number.isFinite(limit) ? Math.max(1, Math.min(100, Math.floor(limit))) : 20;
     return findLean<LoanCalculationDoc>(
         LoanCalculation,
         { user: userId } as FilterQuery<LoanCalculationDoc>,
-        { sort: { createdAt: -1 }, limit },
+        { sort: { createdAt: -1, _id: -1 }, limit: bounded,
+            projection: { _id: 1, courseFee: 1, loanAmount: 1, interestRate: 1, tenureMonths: 1, moratoriumMonths: 1,
+                processingFeePercent: 1, emi: 1, totalInterest: 1, totalRepayment: 1, createdAt: 1 },
+        },
     );
 }
 
@@ -110,7 +116,7 @@ export function listSelectedScholarships(slugs: string[]): Promise<ScholarshipDo
 }
 
 export async function getScholarshipBySlug(slug: string): Promise<ScholarshipDoc | null> {
-    return findOneLean<ScholarshipDoc>(Scholarship, { slug, status: 'published' });
+    return findOneLean<ScholarshipDoc>(Scholarship, { slug, ...publicScholarshipFilter() });
 }
 
 /** Name/provider prefix match for the global search box. */
@@ -121,7 +127,7 @@ export async function scholarshipAutocomplete(
     const rx = new RegExp(escapeRegex(term), 'i');
     return findLean<ScholarshipDoc>(
         Scholarship,
-        { status: 'published', $or: [{ name: rx }, { provider: rx }] },
+        { ...publicScholarshipFilter(), $or: [{ name: rx }, { provider: rx }] },
         {
             limit,
             sort: { isFeatured: -1 },
@@ -134,7 +140,7 @@ export async function scholarshipAutocomplete(
 export async function listScholarshipSitemapSlugs(limit: number): Promise<SlugRow[]> {
     return listSlugRows<ScholarshipDoc>(
         Scholarship,
-        SITEMAP_FILTER as FilterQuery<ScholarshipDoc>,
+        { ...SITEMAP_FILTER, ...publicScholarshipFilter() } as FilterQuery<ScholarshipDoc>,
         { limit },
     );
 }
@@ -156,7 +162,7 @@ export async function listRelatedScholarships(
     return findLean<ScholarshipDoc>(
         Scholarship,
         {
-            status: 'published',
+            ...publicScholarshipFilter(),
             _id: { $ne: excludeId },
             providerType,
         } as FilterQuery<ScholarshipDoc>,
@@ -168,7 +174,7 @@ export async function listRelatedScholarships(
 export async function listPublishedScholarships(limit = 8): Promise<ScholarshipDoc[]> {
     return findLean<ScholarshipDoc>(
         Scholarship,
-        { status: 'published' },
+        publicScholarshipFilter(),
         { limit, sort: { isFeatured: -1, applicationDeadline: 1 } },
     );
 }
@@ -197,7 +203,7 @@ export async function listScholarshipsForCourse(
 ): Promise<ScholarshipDoc[]> {
     return findLean<ScholarshipDoc>(
         Scholarship,
-        { status: 'published', targetCourses: courseId } as FilterQuery<ScholarshipDoc>,
+        { ...publicScholarshipFilter(), $and: [{$nor:sourceOnlyScholarshipIdentities}], targetCourses: courseId } as FilterQuery<ScholarshipDoc>,
         { limit, sort: { isFeatured: -1, applicationDeadline: 1 } },
     );
 }
@@ -210,7 +216,7 @@ export async function listScholarshipsForState(
     return findLean<ScholarshipDoc>(
         Scholarship,
         {
-            status: 'published',
+            ...publicScholarshipFilter(),
             $or: [{ targetStates: stateId }, { targetStates: { $size: 0 } }],
         } as FilterQuery<ScholarshipDoc>,
         { limit, sort: { isFeatured: -1, applicationDeadline: 1 } },
@@ -225,12 +231,12 @@ export async function listScholarshipsForState(
  */
 export async function distinctScholarshipCourseIds(): Promise<unknown[]> {
     return distinctLean<ScholarshipDoc, unknown>(Scholarship, 'targetCourses', {
-        status: 'published',
+        ...publicScholarshipFilter(), $and: [{$nor:sourceOnlyScholarshipIdentities}],
     } as FilterQuery<ScholarshipDoc>);
 }
 
 /** Resolves a course slug to its id — used when filtering scholarships by course. */
 export async function findCourseIdBySlug(slug: string): Promise<unknown | null> {
-    const course = await findOneLean<CourseDoc>(Course, { slug }, { projection: { _id: 1 } });
+    const course = await findOneLean<CourseDoc>(Course, { slug, status: 'published', isDeleted: { $ne: true } }, { projection: { _id: 1 } });
     return course?._id ?? null;
 }

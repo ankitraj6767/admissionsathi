@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Private and deemed issuer programme fee component references only, not stored programme relations, all-in fee totals or current availability",
+  "rows": [
+    {
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "institutionName": "Gopal Narayan Singh University",
+      "city": "Jamuhar",
+      "state": "Bihar",
+      "ownership": "Private",
+      "programmeName": "Bachelor of Physiotherapy (BPT)",
+      "programmeSourceUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=12",
+      "academicCycle": "AY 2026–27 bulletin",
+      "sourceScope": "Jamuhar, BPT, fee table row 38 on PDF page 23; four academic years excluding internship",
+      "sourceUrl": "https://gnsu.ac.in/Docs/GNSU-Information-Buletin-2026-27.pdf#page=23",
+      "sourceNotes": [
+        "The issuer labels these annual figures as year fees; internship charges are not quantified in this table. Separate admission, miscellaneous, registration and examination charges appear; this is not a total.",
+        "The caution-money line does not say when it is payable or refundable."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Academic year fee",
+          "amount": 108000,
+          "currency": "INR",
+          "period": "Year 1 (annual; internship excluded)",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Academic year fee",
+          "amount": 113400,
+          "currency": "INR",
+          "period": "Year 2 (annual; internship excluded)",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Academic year fee",
+          "amount": 119000,
+          "currency": "INR",
+          "period": "Year 3 (annual; internship excluded)",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Academic year fee",
+          "amount": 125000,
+          "currency": "INR",
+          "period": "Year 4 (annual; internship excluded)",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Admission fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "Admission; frequency not stated in table",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Caution money",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "Frequency not stated in table",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "institutionName": "Gopal Narayan Singh University",
+      "city": "Jamuhar",
+      "state": "Bihar",
+      "ownership": "Private",
+      "programmeName": "Basic B.Sc. Nursing",
+      "programmeSourceUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=8",
+      "academicCycle": "AY 2026–27 bulletin",
+      "sourceScope": "Jamuhar, Basic B.Sc. Nursing, fee table row 32, PDF page 23",
+      "sourceUrl": "https://gnsu.ac.in/Docs/GNSU-Information-Buletin-2026-27.pdf#page=23",
+      "sourceNotes": [
+        "The fee row specifies each academic year covers two semesters. Other listed components are separate; no total or refund assumption.",
+        "Do not interpret the caution-money label as a verified refund entitlement."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Academic year fee",
+          "amount": 182000,
+          "currency": "INR",
+          "period": "Year 1; two semesters",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Academic year fee",
+          "amount": 191000,
+          "currency": "INR",
+          "period": "Year 2; two semesters",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Academic year fee",
+          "amount": 200000,
+          "currency": "INR",
+          "period": "Year 3; two semesters",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Academic year fee",
+          "amount": 210000,
+          "currency": "INR",
+          "period": "Year 4; two semesters",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Admission fee",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "Admission; frequency not stated in table",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        },
+        {
+          "label": "Caution money",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "Frequency not stated in table",
+          "category": "2026–27 bulletin programme row; fee category not separately stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-azim-premji-university-bengaluru",
+      "institutionName": "Azim Premji University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Private",
+      "programmeName": "M.Sc. Climate Change and Sustainability",
+      "programmeSourceUrl": "https://azimpremjiuniversity.edu.in/programmes/msc-in-climate-change-and-sustainability",
+      "academicCycle": "2027 incoming batch, tentative",
+      "sourceScope": "Bengaluru MSc; prospective 2027–28 and 2028–29 tuition; one-year and two-year paths distinguished",
+      "sourceUrl": "https://azimpremjiuniversity.edu.in/postgraduate/fees",
+      "sourceNotes": [
+        "The source explicitly says the 2027 incoming batch schedule is tentative. For the one-year MSc (Coursework) path noted by the issuer, only first-year tuition applies.",
+        "Tuition is payable at semester beginnings; no instalment amount inferred. Accommodation, fieldwork and other expenses are excluded here."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 280900,
+          "currency": "INR",
+          "period": "2027–28 academic year; first year",
+          "category": "2027 Bengaluru incoming batch; no aid deduction assumed",
+          "provisional": true
+        },
+        {
+          "label": "Tuition",
+          "amount": 289800,
+          "currency": "INR",
+          "period": "2028–29 academic year; second year of two-year route only",
+          "category": "2027 Bengaluru incoming batch; no aid deduction assumed",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-baddi-university",
+      "institutionName": "Baddi University of Emerging Sciences and Technology",
+      "city": "Baddi",
+      "state": "Himachal Pradesh",
+      "ownership": "Private",
+      "programmeName": "Bachelor of Medical Laboratory Science (BMLS)",
+      "programmeSourceUrl": "https://new.baddiuniv.ac.in/fee-structure/",
+      "academicCycle": "Session 2026–27",
+      "sourceScope": "Baddi School of Medical Sciences, Bachelor of Medical Laboratory Science fee table",
+      "sourceUrl": "https://new.baddiuniv.ac.in/fee-structure/",
+      "sourceNotes": [
+        "Only semester components are transcribed. The page also gives an annual tuition headline and a semester total; they are not recomputed or combined.",
+        "Refund status is not specified by this table; check the issuer terms."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 27563,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        },
+        {
+          "label": "HP-PERC fund",
+          "amount": 276,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        },
+        {
+          "label": "ERP charge",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        },
+        {
+          "label": "PDP/technical training",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        },
+        {
+          "label": "Industrial visits/hospital training",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        },
+        {
+          "label": "Examination charge",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026–27 programme schedule; fee category not separately stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+      "institutionName": "Vignan's Foundation for Science, Technology and Research",
+      "city": "Vadlamudi",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "programmeName": "Bachelor of Pharmacy (B.Pharm)",
+      "programmeSourceUrl": "https://vignan.ac.in/newvignan/subprogram.php?subprogram=bpharmacy&type=ug",
+      "academicCycle": "AY 2027–28",
+      "sourceScope": "Vadlamudi B.Pharmacy row of the 2027–28 official fee leaflet, separate Categories A and B",
+      "sourceUrl": "https://vignan.ac.in/assets/pdf/V-SAT%20Fee%20Leaflet%20-%202027.pdf#page=1",
+      "sourceNotes": [
+        "The leaflet groups B.Pharmacy with B.Sc. (Hons) Agriculture in this row and distinguishes Categories A and B. They are alternative fee categories, never additive.",
+        "Listed admission fees are non-refundable in the first year. The leaflet defines category conditions; no personal admission eligibility or scholarship is assumed."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 20000,
+          "currency": "INR",
+          "period": "First year admission",
+          "category": "Category A (issuer fee-table category; verify applicability)",
+          "refundable": false
+        },
+        {
+          "label": "Tuition",
+          "amount": 200000,
+          "currency": "INR",
+          "period": "Per year as published for AY 2027–28",
+          "category": "Category A (issuer fee-table category; verify applicability)"
+        },
+        {
+          "label": "Admission fee",
+          "amount": 20000,
+          "currency": "INR",
+          "period": "First year admission",
+          "category": "Category B (issuer fee-table category; verify applicability)",
+          "refundable": false
+        },
+        {
+          "label": "Tuition",
+          "amount": 300000,
+          "currency": "INR",
+          "period": "Per year as published for AY 2027–28",
+          "category": "Category B (issuer fee-table category; verify applicability)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-usha-martin-university",
+      "institutionName": "Usha Martin University",
+      "city": "Angara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "programmeName": "B.Sc. (Hons.) Agriculture",
+      "programmeSourceUrl": "https://www.umu.ac.in/undergraduate-programmes/bsc-hons-in-agriculture/",
+      "academicCycle": "2026-labelled schedule",
+      "sourceScope": "Angara, B.Sc. Agriculture Hons row of the explicitly Fee 2026-labelled table only",
+      "sourceUrl": "https://www.umu.ac.in/fee-schedule/",
+      "sourceNotes": [
+        "The issuer page also includes a different unlabelled fee table later on the same page. These selected components are from the explicitly 2026-labelled table only; confirm correct cohort and course before payment.",
+        "The semester fee is labelled half-yearly, not necessarily all tuition or the all-in programme charge. Refundable caution money is as labelled; no total inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 11000,
+          "currency": "INR",
+          "period": "One time",
+          "category": "2026-labelled programme table, category not separately stated"
+        },
+        {
+          "label": "Semester fee",
+          "amount": 60000,
+          "currency": "INR",
+          "period": "Half-yearly",
+          "category": "2026-labelled programme table, category not separately stated"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "2026-labelled programme table, category not separately stated"
+        },
+        {
+          "label": "Training and development fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "One time",
+          "category": "2026-labelled programme table, category not separately stated"
+        },
+        {
+          "label": "Caution money",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "Caution deposit; cadence not stated",
+          "category": "2026-labelled programme table, category not separately stated",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "institutionName": "Martin Luther Christian University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "programmeName": "Bachelor of Social Work (BSW)",
+      "programmeSourceUrl": "https://www.mlcuniv.in/bachelor-of-social-work/",
+      "academicCycle": "AY 2026–27 admitted cohort",
+      "sourceScope": "Shillong undergraduate BSW column, PDF page 1 and notes on page 2",
+      "sourceUrl": "https://www.mlcuniv.in/wp-content/uploads/2026/05/UG-Fee-Structure-For-students-admitted-in-2026.pdf#page=1",
+      "sourceNotes": [
+        "Each year is shown separately, and the fourth-year line applies only to students continuing beyond the documented three-year exit. The issuer warns of annual fee revision.",
+        "The caution deposit is marked refundable only upon completion. Other one-time and programme charges are separately listed; no annual total inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 80540,
+          "currency": "INR",
+          "period": "Year 1 tuition component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Tuition",
+          "amount": 88590,
+          "currency": "INR",
+          "period": "Year 2 tuition component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Tuition",
+          "amount": 97450,
+          "currency": "INR",
+          "period": "Year 3 tuition component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Tuition",
+          "amount": 175410,
+          "currency": "INR",
+          "period": "Year 4 tuition component (if continuing)",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Development fee",
+          "amount": 20000,
+          "currency": "INR",
+          "period": "Year 1 development component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "One time",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists",
+          "refundable": true,
+          "notes": "Issuer note: refund only on completion of the course."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "institutionName": "Martin Luther Christian University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "programmeName": "Bachelor of Arts in Music (BA Music)",
+      "programmeSourceUrl": "https://www.mlcuniv.in/wp-content/uploads/2026/05/MLCU-Prospectus-2026-16-May.pdf#page=11",
+      "academicCycle": "AY 2026–27 admitted cohort",
+      "sourceScope": "Shillong undergraduate BA Music column, PDF page 1 and notes on page 2",
+      "sourceUrl": "https://www.mlcuniv.in/wp-content/uploads/2026/05/UG-Fee-Structure-For-students-admitted-in-2026.pdf#page=1",
+      "sourceNotes": [
+        "The BA Music row has a different fourth-year tuition amount from BSW. The fourth-year line applies only if continuing beyond the documented three-year exit. The source warns of annual fee revision.",
+        "The caution deposit is marked refundable only upon completion of the course. Additional fees and charges are separate; no total inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 80540,
+          "currency": "INR",
+          "period": "Year 1 tuition component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Tuition",
+          "amount": 88590,
+          "currency": "INR",
+          "period": "Year 2 tuition component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Tuition",
+          "amount": 97450,
+          "currency": "INR",
+          "period": "Year 3 tuition component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Tuition",
+          "amount": 126690,
+          "currency": "INR",
+          "period": "Year 4 tuition component (if continuing)",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Development fee",
+          "amount": 20000,
+          "currency": "INR",
+          "period": "Year 1 development component",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "One time",
+          "category": "AY 2026–27 students admitted under published UG schedule; separate international fee schedule exists",
+          "refundable": true,
+          "notes": "Issuer note: refund only on completion of the course."
+        }
+      ]
+    }
+  ]
+}

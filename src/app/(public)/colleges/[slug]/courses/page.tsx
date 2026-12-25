@@ -11,6 +11,8 @@ import { GuideFacts, recordedGuideAmount } from '@/components/shared/guide-conte
 import { collegeProgrammeAnchor, safeRecordedProgrammeSource } from '@/components/courses/course-college-option';
 import { plannerCatalogueHref } from '@/lib/planner-catalogue';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
+import { NongovernmentRegulatedProgrammeEvidence } from '@/components/colleges/nongovernment-regulated-programme-evidence';
+import { getNongovernmentRegulatedProgrammeEvidence } from '@/lib/nongovernment-regulated-programme-evidence';
 import { ProgrammeRecognitionEvidence } from '@/components/colleges/programme-recognition-evidence';
 import { getProgrammeRecognitionEvidence } from '@/lib/programme-recognition-evidence';
 import { OfficialProgrammeReferences } from '@/components/colleges/official-programme-references';
@@ -42,6 +44,7 @@ export default async function CollegeCoursesPage({
     const scheduleCounts = new Map(courses.map((course) => [String(course._id), resolveProgrammeFeeSchedules(college, course).schedules.length]));
     const recognition = getProgrammeRecognitionEvidence(college, courses);
     const programmeReferences = await resolveProgrammeReferences(college, courses, (id) => checkCollegeProgrammeRelations(id));
+    const regulatedProgrammeSources = getNongovernmentRegulatedProgrammeEvidence(college,courses,programmeReferences);
     const curriculumSources = getProgrammeCurriculumSources(college, courses, programmeReferences);
 
     return (
@@ -54,6 +57,7 @@ export default async function CollegeCoursesPage({
                         ...(courses.length ? [{ label: 'Programme records', href: '#programme-records' }] : []),
                         ...(programmeReferences.length ? [{ label: 'Official programme references', href: '#programme-references' }] : []),
                         ...(curriculumSources.length ? [{ label: 'Curriculum sources', href: '#programme-curriculum' }] : []),
+                        ...(regulatedProgrammeSources.length ? [{ label: 'Regulator & admission policy', href: '#regulated-programme-policy' }] : []),
                         ...(recognition.length ? [{ label: 'Recognition evidence', href: '#programme-recognition' }] : []),
                         { label: 'Fee schedules', href: `/colleges/${college.slug}/fees` },
                         { label: 'Admissions', href: `/colleges/${college.slug}/admissions` },
@@ -130,6 +134,7 @@ export default async function CollegeCoursesPage({
 
             {programmeReferences.length > 0 && <div id="programme-references" className="scroll-mt-28"><OfficialProgrammeReferences programmes={programmeReferences} /></div>}
             {curriculumSources.length > 0 && <div id="programme-curriculum" className="scroll-mt-28"><ProgrammeCurriculumSources rows={curriculumSources} sourceOnly={courses.length === 0} /></div>}
+            {regulatedProgrammeSources.length > 0 && <div id="regulated-programme-policy" className="scroll-mt-28"><NongovernmentRegulatedProgrammeEvidence rows={regulatedProgrammeSources} /></div>}
             {recognition.length > 0 && <div id="programme-recognition" className="scroll-mt-28"><ProgrammeRecognitionEvidence rows={recognition} /></div>}
 
             {courses.length > 0 ? <SectionCard title="Explore related courses" icon="BookOpen" description="Search the wider course directory for comparable programmes. These searches are not institution-specific admissions pages.">

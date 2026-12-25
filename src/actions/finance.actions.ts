@@ -6,6 +6,8 @@ import { saveLoanCalculation } from '@/services/finance.service';
 import { createLeadFromForm } from '@/services/lead.service';
 import { getCurrentActor } from '@/lib/auth/session';
 import { fail, runAction, succeed } from '@/lib/action-helpers';
+import { rateLimit } from '@/lib/rate-limit';
+import { logger } from '@/lib/logger';
 import { guardPublicIntake } from '@/lib/public-intake-guard';
 import type { ActionResult } from '@/types/common';
 
@@ -16,16 +18,24 @@ const calculatorSchema = z.object({
     tenureMonths: z.coerce.number().int().min(6).max(360),
     moratoriumMonths: z.coerce.number().int().min(0).max(120).default(0),
     processingFeePercent: z.coerce.number().min(0).max(10).default(0),
-    anonymousId: z.string().max(80).optional(),
-    providerId: z.string().optional(),
 });
 
-/** Runs the EMI maths on the server and stores the calculation for history. */
+/** Explicit preflight sends no financial inputs. Public calculator remains
+ * entirely local for guests; a live owner is rechecked on the actual save. */
+export async function canSaveLoanCalculationAction(): Promise<boolean> {
+    try { return Boolean(await getCurrentActor()); } catch { return false; }
+}
+
+/** Recompute and persist only an explicitly signed-in owner's estimate. */
 export async function calculateLoanAction(
     input: unknown,
 ): Promise<ActionResult<{ result: EmiResult; calculationId?: string }>> {
     return runAction({ action: 'loan.calculate' }, async () => {
+        const actor = await getCurrentActor();
+        if (!actor) return fail('Sign in to save a calculation to your account.', 'UNAUTHENTICATED');
         const data = calculatorSchema.parse(input);
+        const limited = await rateLimit({ key: 'loan:calculation:save', identifier: actor.id, limit: 30, windowSeconds: 60 });
+        if (!limited.success) return fail('Too many save requests. Try again shortly.', 'RATE_LIMITED');
 
         const result = calculateEmi({
             loanAmount: data.loanAmount,
@@ -35,10 +45,8 @@ export async function calculateLoanAction(
             processingFeePercent: data.processingFeePercent,
         });
 
-        const actor = await getCurrentActor();
         const calculationId = await saveLoanCalculation({
-            userId: actor?.id,
-            anonymousId: data.anonymousId,
+            userId: actor.id,
             courseFee: data.courseFee,
             loanAmount: data.loanAmount,
             interestRate: data.interestRate,
@@ -46,9 +54,11 @@ export async function calculateLoanAction(
             moratoriumMonths: data.moratoriumMonths,
             processingFeePercent: data.processingFeePercent,
             result,
-            providerId: data.providerId,
         }).catch(() => undefined);
-
+        if (!calculationId) {
+            logger.warn('loan.calculation_save_failed');
+            return fail('Calculation could not be saved. Your local estimate is still available.', 'INTERNAL');
+        }
         return succeed({ result, calculationId });
     });
 }

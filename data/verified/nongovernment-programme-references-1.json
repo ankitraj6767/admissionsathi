@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Private/deemed rank-neutral institution-issued academic programme references, not stored catalog records or admissions decisions",
+  "notes": [
+    "Exact institution type, campus/source identity, degree and period only; no fee, approval, study mode, intake, eligibility or current admissions claims.",
+    "Fallback only when exact public institution has a verified zero stored programme relation count, including inactive or archived.",
+    "Historical or undated programme sources are labelled and constituent campus scope retained."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "name": "Gopal Narayan Singh University",
+      "city": "Jamuhar",
+      "state": "Bihar",
+      "ownership": "Private",
+      "officialWebsite": "https://gnsu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Physiotherapy (BPT)",
+          "level": "Undergraduate",
+          "durationLabel": "5 years (4 academic years + 1-year internship)",
+          "programmeSourceUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=12",
+          "admissionsUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university information bulletin, Jamuhar campus",
+          "evidenceNote": "The issuer bulletin explicitly identifies the BPT degree and separate internship period. No professional approval or present intake eligibility is inferred.",
+          "additionalSourceUrl": "https://gnsu.ac.in/programs/graduate/Bachelor-of-Physiotherapy"
+        },
+        {
+          "programmeName": "Basic B.Sc. Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=8",
+          "admissionsUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 university information bulletin, Jamuhar campus",
+          "evidenceNote": "The issuer bulletin identifies the Basic B.Sc. Nursing pathway and eight-semester duration; no recognition, seats or current availability asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-kk-university",
+      "name": "K.K. University",
+      "city": "Biharsharif",
+      "state": "Bihar",
+      "ownership": "Private",
+      "officialWebsite": "https://www.kkuniversity.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Science in Physics (with Honors)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (honours pathway; separate three-year degree pathway listed)",
+          "programmeSourceUrl": "https://www.kkuniversity.ac.in/nep",
+          "admissionsUrl": "https://www.kkuniversity.ac.in/nep",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer NEP academic programme list, cycle not stated; Biharsharif campus",
+          "evidenceNote": "The institutional programme list expressly distinguishes a four-year honours degree and separate three-year programme in this subject; check the later academic framework and entry/exit arrangements."
+        },
+        {
+          "programmeName": "Bachelor of Arts in Geography (with Honors)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (honours pathway; separate three-year degree pathway listed)",
+          "programmeSourceUrl": "https://www.kkuniversity.ac.in/nep",
+          "admissionsUrl": "https://www.kkuniversity.ac.in/nep",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer NEP academic programme list, cycle not stated; Biharsharif campus",
+          "evidenceNote": "The institutional programme list expressly distinguishes a four-year honours degree and separate three-year programme in this subject; check the later academic framework and entry/exit arrangements."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-usha-martin-university",
+      "name": "Usha Martin University",
+      "city": "Angara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.umu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.umu.ac.in/undergraduate-programmes/bsc-hons-in-agriculture/",
+          "admissionsUrl": "https://www.umu.ac.in/undergraduate-programmes/bsc-hons-in-agriculture/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer undergraduate programme page; year not stated, Angara institutional profile",
+          "evidenceNote": "The issuer identifies the agriculture degree and four-year duration. No study mode, affiliation or current intake availability inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-sarala-birla-university",
+      "name": "Sarala Birla University",
+      "city": "Ara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.sbu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A. (Honours/Honours with Research) English",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters), with documented intermediate exits",
+          "programmeSourceUrl": "https://sbu.ac.in/media/pdf/course-structure/B%20A%20English%20Hons.%20Syllabus%202026-2030%20july%2015.pdf#page=5",
+          "admissionsUrl": "https://sbu.ac.in/media/pdf/course-structure/B%20A%20English%20Hons.%20Syllabus%202026-2030%20july%2015.pdf",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Session 2026–30 academic syllabus; Ara, Jharkhand institutional identity",
+          "evidenceNote": "The 2026–30 syllabus specifies the four-year honours structure and intermediate exits. This curriculum evidence does not establish a current admissions window."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "name": "Martin Luther Christian University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "officialWebsite": "https://www.mlcuniv.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Social Work (BSW)",
+          "level": "Undergraduate",
+          "durationLabel": "3 years (6 semesters) or 4 years (additional 2 semesters)",
+          "programmeSourceUrl": "https://www.mlcuniv.in/bachelor-of-social-work/",
+          "admissionsUrl": "https://www.mlcuniv.in/bachelor-of-social-work/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Institution programme page includes 2026 academic information, Shillong",
+          "evidenceNote": "The issuer programme page explicitly describes both degree pathways; the additional year has a separate experiential/research structure. No guarantee of a specific individual pathway."
+        },
+        {
+          "programmeName": "Bachelor of Arts in Music (BA Music)",
+          "level": "Undergraduate",
+          "durationLabel": "3 years or 4 years (honours/honours with research)",
+          "programmeSourceUrl": "https://www.mlcuniv.in/wp-content/uploads/2026/05/MLCU-Prospectus-2026-16-May.pdf#page=11",
+          "admissionsUrl": "https://www.mlcuniv.in/bachelor-of-arts-in-music/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "2026 institutional prospectus and programme page, Shillong",
+          "evidenceNote": "The issuer 2026 programme table distinguishes the three-year and four-year honours options. No claim about performance auditions, selection or current availability."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-university-science-technology-meghalaya",
+      "name": "University of Science and Technology Meghalaya",
+      "city": "Baridua",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "officialWebsite": "https://www.ustm.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. Food, Nutrition and Dietetics",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (as per NEP syllabus)",
+          "programmeSourceUrl": "https://www.ustm.ac.in/academic/departments/department-of-food-and-nutritional-sciences",
+          "admissionsUrl": "https://www.ustm.ac.in/academic/departments/department-of-food-and-nutritional-sciences",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer Food and Nutritional Sciences department page, cycle not stated; Baridua campus",
+          "evidenceNote": "Issuer department lists the degree duration under its NEP syllabus. No clinical accreditation, availability or qualification determination."
+        },
+        {
+          "programmeName": "Master of Social Work (MSW)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://ustm.ac.in/wp-content/uploads/2023/07/USTM-Prospectus-2023-24.pdf#page=34",
+          "admissionsUrl": "https://ustm.ac.in/wp-content/uploads/2023/07/USTM-Prospectus-2023-24.pdf#page=34",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2023–24 institutional prospectus (historical), Baridua campus",
+          "evidenceNote": "The earlier institution prospectus programme panel states two years for MSW; verify later admission and curriculum rules independently."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-assam-royal-global-university",
+      "name": "The Assam Royal Global University",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Private",
+      "officialWebsite": "https://rgu.ac/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Interior Design (BID)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.rgu.ac/programs",
+          "admissionsUrl": "https://www.rgu.ac/programs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Official university programme listing; year not stated, Guwahati campus",
+          "evidenceNote": "The institution lists the four-year programme explicitly in its Royal School of Design. No current intake or eligibility claimed."
+        },
+        {
+          "programmeName": "Bachelor of Design (Communication Design) (B.Des. CD)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.rgu.ac/programs",
+          "admissionsUrl": "https://www.rgu.ac/programs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Official university programme listing; year not stated, Guwahati campus",
+          "evidenceNote": "The institution lists the four-year programme explicitly in its Royal School of Design. No current intake or eligibility claimed."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-st-joseph-university-nagaland",
+      "name": "St. Joseph University",
+      "city": "Chumoukedima",
+      "state": "Nagaland",
+      "ownership": "Private",
+      "officialWebsite": "https://stjosephuniv.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Social Work (BSW)",
+          "level": "Undergraduate",
+          "durationLabel": "3–4 years (institution curriculum specifies separate four-year option)",
+          "programmeSourceUrl": "https://stjosephuniv.edu.in/dswk/swk_cure.php",
+          "admissionsUrl": "https://stjosephuniv.edu.in/ug_reg.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer Social Work curriculum and UG regulations, cycle not stated; Nagaland campus",
+          "evidenceNote": "The named departmental degree is described as three to four years with an intermediate award/exit structure. Not the similarly named Bengaluru institution; check current curriculum separately."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-sikkim-manipal-university",
+      "name": "Sikkim Manipal University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "ownership": "Private",
+      "officialWebsite": "https://www.smu.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Honours) Medical Biotechnology",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.smu.edu.in/smims/img/documents/BSc-Hons-2025-2026-syllabus-outline.pdf#page=2",
+          "admissionsUrl": "https://www.smu.edu.in/smims/program-ug-biotechnology.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "2025–26 model curriculum; Sikkim Manipal Institute of Medical Sciences (SMIMS), Tadong",
+          "evidenceNote": "The issuer curriculum identifies the four-year honours framework and the named constituent medical campus. This is Tadong, not the separate Majitar technical campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-azim-premji-university-bengaluru",
+      "name": "Azim Premji University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Private",
+      "officialWebsite": "https://azimpremjiuniversity.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "M.Sc. Climate Change and Sustainability",
+          "level": "Postgraduate",
+          "durationLabel": "1 year or 2 years (issuer provides different programme pathways)",
+          "programmeSourceUrl": "https://azimpremjiuniversity.edu.in/programmes/msc-in-climate-change-and-sustainability",
+          "admissionsUrl": "https://azimpremjiuniversity.edu.in/programmes/msc-in-climate-change-and-sustainability",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer programme page identifies Bengaluru campus and planned July 2027 batch",
+          "evidenceNote": "The programme page explicitly lists one-year and two-year durations and Bengaluru campus. Different pathways have distinct conditions that must be checked with the issuer; no determination of current admissions or personal eligibility."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-krea-university",
+      "name": "Krea University",
+      "city": "Sri City",
+      "state": "Andhra Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://krea.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Arts (Honours)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (three-year degree exit option described)",
+          "programmeSourceUrl": "https://krea.edu.in/wp-content/uploads/2026/10/Krea-Annual-Report-2026.pdf#page=10",
+          "admissionsUrl": "https://krea.edu.in/sias/undergraduate-programmes/ba-bsc/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Institution annual report 2026 and School of Interwoven Arts and Sciences programme page, Sri City",
+          "evidenceNote": "The issuer report identifies the four-year honours award and a three-year degree exit option. This is a degree-level reference, not a claim that a major or specialisation is available."
+        },
+        {
+          "programmeName": "Bachelor of Science (Honours)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (three-year degree exit option described)",
+          "programmeSourceUrl": "https://krea.edu.in/wp-content/uploads/2026/10/Krea-Annual-Report-2026.pdf#page=10",
+          "admissionsUrl": "https://krea.edu.in/sias/undergraduate-programmes/ba-bsc/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Institution annual report 2026 and School of Interwoven Arts and Sciences programme page, Sri City",
+          "evidenceNote": "The issuer report identifies the four-year honours award and a three-year degree exit option. This is a degree-level reference, not a claim that a major or specialisation is available."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+      "name": "Vignan's Foundation for Science, Technology and Research",
+      "city": "Vadlamudi",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.vignan.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://vignan.ac.in/newvignan/subprogram.php?subprogram=bpharmacy&type=ug",
+          "admissionsUrl": "https://vignan.ac.in/newvignan/subprogram.php?subprogram=bpharmacy&type=ug",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Issuer academic programme listing, year not stated; Vadlamudi campus identity",
+          "evidenceNote": "The issuer academic listing names B.Pharm and four years and identifies the Vadlamudi institutional address. No present programme recognition or professional registration inference."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-baddi-university",
+      "name": "Baddi University of Emerging Sciences and Technology",
+      "city": "Baddi",
+      "state": "Himachal Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://www.baddiuniv.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Medical Laboratory Science (BMLS)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://new.baddiuniv.ac.in/fee-structure/",
+          "admissionsUrl": "https://www.baddiuniv.ac.in/eligibility-and-seats/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2026–27 institutional academic schedule, Baddi campus",
+          "evidenceNote": "The 2026–27 issuer schedule explicitly identifies the four-year BMLS programme. Monetary values and seat figures are excluded; no current fee or admission status inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-koneru-lakshmaiah-education-foundation",
+      "name": "Koneru Lakshmaiah Education Foundation",
+      "city": "Vaddeswaram",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.kluniversity.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Business Administration and Bachelor of Laws (BBA-LLB)",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.kluniversity.in/law/pdf/Handbook.pdf#page=1",
+          "admissionsUrl": "https://www.kluniversity.in/pdfs/website/Counselling-Schedule-2024.pdf#page=6",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AY 2023–24 College of Law handbook and 2024 counselling schedule (historical)",
+          "evidenceNote": "The issuer handbook and historical counselling schedule identify the five-year combined degree. The College of Law source separately confirms the Vaddeswaram campus; no current legal-education approval or admission claim.",
+          "additionalSourceUrl": "https://www.kluniversity.in/law/pdf/4th-KL-National-Moot.pdf#page=31"
+        }
+      ]
+    }
+  ]
+}

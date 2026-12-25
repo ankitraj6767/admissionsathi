@@ -1,7 +1,8 @@
 import 'server-only';
 import type { CollegeDoc } from '@/db/models/college.model';
 import {
-    countActiveCollegeCourses,
+    countComparisonProgrammes,
+    listComparisonRankEvidence,
     getCollegesBySlugs,
     incrementCollegeCompareCounts,
 } from '@/db/repositories/college.repository';
@@ -10,6 +11,11 @@ import {
     readPublicComparisonShare,
     revokePublicComparisonShare,
 } from '@/db/repositories/system.repository';
+import { aggregateComparisonReviewRatings } from '@/db/repositories/content.repository';
+import { withHealthyReads, UncacheableRead } from '@/lib/db-read-context';
+import { exactComparisonRanking, type RankedComparisonScope } from '@/lib/comparison-rank-evidence';
+import { getNirfPlacementFallback, hasPublishedPlacementData } from '@/lib/nirf-placement-evidence';
+import { collegeProfileImage } from '@/lib/media/college-gallery-source';
 import { toPlain } from '@/db/repositories/base.repository';
 import { lookupComparisonShare, mintComparisonShare, publicComparisonShareSlugs, validComparisonShareSelection } from '@/lib/comparison-share-access';
 import { rateLimit } from '@/lib/rate-limit';
@@ -17,7 +23,6 @@ import { logger } from '@/lib/logger';
 import {
     comparisonSourceStatus,
     normalizeComparisonSlugs,
-    rankingScope,
     readableComparisonText,
     reportedComparisonNumber,
     reportedStudentRating,
@@ -41,6 +46,8 @@ export interface ComparisonPayload {
     }[];
     rows: ComparisonRow[];
     shareUrl?: string;
+    availability?: 'available' | 'partial' | 'unavailable';
+    catalogueAvailable?: boolean;
 }
 
 const text = readableComparisonText;
@@ -48,7 +55,7 @@ const number = reportedComparisonNumber;
 
 function sourceLabel(status: ComparisonSourceStatus): string {
     if (status === 'demonstration') return 'Demonstration record — institutional figures hidden';
-    if (status === 'source-recorded') return 'Source recorded by Admission Sathi';
+    if (status === 'source-recorded') return 'Profile source recorded; metrics need separate evidence';
     return 'Source not confirmed';
 }
 
@@ -65,108 +72,126 @@ function realText(college: CollegeDoc, value?: string): string | null {
 }
 
 function realYear(college: CollegeDoc, value?: number): number | null {
-    return isDemonstration(college) ? null : reportedYear(value);
+    const year=reportedYear(value);
+    return isDemonstration(college)||year===null||year>new Date().getUTCFullYear()?null:year;
 }
 
 function rank(college: CollegeDoc, value?: number): number | null {
     return typeof value === 'number' && Number.isInteger(value) && value > 0 ? realNumber(college, value) : null;
 }
 
+function feeCurrency(college: CollegeDoc): string | null {
+    if(number(college.feeRange?.min)===null&&number(college.feeRange?.max)===null)return null;
+    return !isDemonstration(college)&&typeof college.feeRange?.currency==='string'&&/^[A-Z]{3}$/.test(college.feeRange.currency) ? college.feeRange.currency : null;
+}
+function hasFeeConflict(college:CollegeDoc):boolean {
+    const low=number(college.feeRange?.min),high=number(college.feeRange?.max);
+    return low!==null&&high!==null&&low>high;
+}
 function annualFee(college: CollegeDoc, value?: number): number | null {
-    // Legacy records use the default INR currency. Don't relabel explicit foreign currency as rupees.
-    return college.feeRange?.currency && college.feeRange.currency !== 'INR' ? null : realNumber(college, value);
+    // Do not convert explicit foreign currency or infer INR for missing currency.
+    return feeCurrency(college)!=='INR'||hasFeeConflict(college) ? null : realNumber(college,value);
+}
+function feeContext(college:CollegeDoc):string|null {
+    if(isDemonstration(college)||number(college.feeRange?.min)===null&&number(college.feeRange?.max)===null)return null;
+    const currency=feeCurrency(college);
+    if(!currency)return 'Currency not recorded; amounts withheld';
+    if(currency!=='INR')return 'Non-INR amount withheld from INR comparison';
+    if(hasFeeConflict(college))return 'Conflicting recorded fee bounds; see fee schedules';
+    return 'Listed annual catalogue amounts; confirm programme fee schedule';
+}
+async function comparisonRead<T>(load:()=>Promise<T>):Promise<{value:T;available:boolean}> {
+    try{return {value:await withHealthyReads(load),available:true};}
+    catch(error){if(!(error instanceof UncacheableRead))throw error;return {value:error.getFallback() as T,available:false};}
+}
+function rankScopeRequest(college:CollegeDoc,category:string|undefined,value:number|undefined):RankedComparisonScope|null {
+    const year=realYear(college,college.ranking?.year),categoryName=realText(college,category),rankValue=rank(college,value);
+    return year===null||!categoryName||rankValue===null?null:{collegeId:String(college._id),collegeName:college.name,year,categoryName,rank:rankValue};
 }
 
-/** Builds the full comparison matrix for up to four published colleges. */
+/** Builds the recorded comparison for up to four published institutions, with
+ * independent bounded read-health and no raw free-form source notes in payload. */
 export async function buildComparison(slugs: string[]): Promise<ComparisonPayload> {
-    const limited = normalizeComparisonSlugs(slugs);
-    if (limited.length === 0) return { colleges: [], rows: [] };
-    const colleges = await getCollegesBySlugs(limited);
+    const limited=normalizeComparisonSlugs(slugs);
+    if(!limited.length)return {colleges:[],rows:[],availability:'available',catalogueAvailable:true};
+    const catalogue=await comparisonRead(()=>getCollegesBySlugs(limited,{
+        name:1,shortName:1,slug:1,logo:1,cityName:1,stateName:1,isVerified:1,dataSourceNote:1,status:1,isDeleted:1,
+        'contact.website':1,ownership:1,establishedYear:1,affiliatedTo:1,approvals:1,accreditation:1,ranking:1,feeRange:1,hostelFeeRange:1,
+        placement:1,facultyStudentRatio:1,totalStudents:1,campusSizeAcres:1,hostelAvailable:1,facilities:1,
+    }));
+    const ordered=limited.map(slug=>catalogue.value.find(c=>c.slug===slug)).filter((c):c is CollegeDoc=>Boolean(c));
+    if(!ordered.length)return {colleges:[],rows:[],availability:catalogue.available?'available':'unavailable',catalogueAvailable:catalogue.available};
 
-    // Preserve URL order, with no duplicate columns and no unavailable institutions.
-    const ordered = limited
-        .map((slug) => colleges.find((c) => c.slug === slug))
-        .filter((c): c is CollegeDoc => Boolean(c));
-
-    if (ordered.length === 0) return { colleges: [], rows: [] };
-
-    const courseCounts = await Promise.all(
-        ordered.map((college) => countActiveCollegeCourses(college._id)),
-    );
-    const statuses = ordered.map((college) => comparisonSourceStatus(college.isVerified, college.dataSourceNote));
-    const rows: ComparisonRow[] = [
-        { group: 'Data coverage', label: 'Source status', values: statuses.map(sourceLabel) },
-        { group: 'Data coverage', label: 'Source note', values: ordered.map((c) => text(c.dataSourceNote)) },
-        {
-            group: 'Basics',
-            label: 'Location',
-            values: ordered.map((c) => text([c.cityName, c.stateName].filter(Boolean).join(', '))),
-        },
-        { group: 'Basics', label: 'Ownership', values: ordered.map((c) => realText(c, c.ownership)) },
-        { group: 'Basics', label: 'Established', values: ordered.map((c) => realYear(c, c.establishedYear)) },
-        { group: 'Basics', label: 'Affiliation', values: ordered.map((c) => realText(c, c.affiliatedTo)) },
-        { group: 'Basics', label: 'Approvals', values: ordered.map((c) => realText(c, c.approvals?.join(', '))) },
-        { group: 'Basics', label: 'Accreditation', values: ordered.map((c) => realText(c, c.accreditation?.join(', '))) },
-        {
-            group: 'Ranking & rating',
-            label: 'NIRF overall rank',
-            values: ordered.map((c) => rank(c, c.ranking?.nirfOverall)),
-            higherIsBetter: false,
-            comparisonKeys: ordered.map((c, index) => rankingScope(statuses[index], c.ranking?.year, 'Overall')),
-        },
-        {
-            group: 'Ranking & rating',
-            label: 'NIRF category rank',
-            values: ordered.map((c) => rank(c, c.ranking?.nirfCategory)),
-            higherIsBetter: false,
-            comparisonKeys: ordered.map((c, index) => rankingScope(statuses[index], c.ranking?.year, c.ranking?.nirfCategoryName)),
-        },
-        { group: 'Ranking & rating', label: 'NIRF category', values: ordered.map((c) => realText(c, c.ranking?.nirfCategoryName)) },
-        { group: 'Ranking & rating', label: 'Ranking year', values: ordered.map((c) => realYear(c, c.ranking?.year)) },
-        {
-            group: 'Ranking & rating',
-            label: 'Student rating',
-            values: ordered.map((c) => isDemonstration(c) ? null : reportedStudentRating(c.rating?.overall, c.rating?.count)),
-        },
-        { group: 'Ranking & rating', label: 'Reviews recorded', values: ordered.map((c) => realNumber(c, c.rating?.count)) },
-        { group: 'Fees', label: 'Listed annual fee (from)', values: ordered.map((c) => annualFee(c, c.feeRange?.min)) },
-        { group: 'Fees', label: 'Listed annual fee (up to)', values: ordered.map((c) => annualFee(c, c.feeRange?.max)) },
-        { group: 'Fees', label: 'Hostel fee (from)', values: ordered.map((c) => realNumber(c, c.hostelFeeRange?.min)) },
-        { group: 'Placements', label: 'Highest package', values: ordered.map((c) => realNumber(c, c.placement?.highestPackage)) },
-        { group: 'Placements', label: 'Average package', values: ordered.map((c) => realNumber(c, c.placement?.averagePackage)) },
-        { group: 'Placements', label: 'Median package', values: ordered.map((c) => realNumber(c, c.placement?.medianPackage)) },
-        {
-            group: 'Placements',
-            label: 'Placement rate (%)',
-            values: ordered.map((c) => typeof c.placement?.placementPercentage === 'number' && c.placement.placementPercentage <= 100
-                ? realNumber(c, c.placement.placementPercentage) : null),
-        },
-        { group: 'Placements', label: 'Placement reporting year', values: ordered.map((c) => realYear(c, c.placement?.year)) },
-        { group: 'Placements', label: 'Top recruiters', values: ordered.map((c) => realText(c, c.placement?.topRecruiters?.slice(0, 4).join(', '))) },
-        { group: 'Academics', label: 'Programmes listed', values: ordered.map((c, index) => realNumber(c, courseCounts[index])) },
-        { group: 'Academics', label: 'Faculty–student ratio', values: ordered.map((c) => realText(c, c.facultyStudentRatio)) },
-        { group: 'Academics', label: 'Total students', values: ordered.map((c) => realNumber(c, c.totalStudents)) },
-        { group: 'Campus', label: 'Campus size (acres)', values: ordered.map((c) => realNumber(c, c.campusSizeAcres)) },
-        {
-            group: 'Campus',
-            label: 'Hostel',
-            // false is the schema default and does not distinguish "not reported" from an explicit no.
-            values: ordered.map((c) => c.hostelAvailable && !isDemonstration(c) ? 'Available' : null),
-        },
-        { group: 'Campus', label: 'Facilities', values: ordered.map((c) => realText(c, c.facilities?.slice(0, 5).join(', '))) },
+    const ids=ordered.map(c=>String(c._id));
+    const overallRequests=ordered.map(c=>rankScopeRequest(c,'Overall',c.ranking?.nirfOverall));
+    const categoryRequests=ordered.map(c=>rankScopeRequest(c,c.ranking?.nirfCategoryName,c.ranking?.nirfCategory));
+    const requests=[...overallRequests,...categoryRequests].filter((request):request is RankedComparisonScope=>Boolean(request));
+    const [counts,reviews,rankings]=await Promise.all([
+        comparisonRead(()=>countComparisonProgrammes(ids)),
+        comparisonRead(()=>aggregateComparisonReviewRatings(ids)),
+        comparisonRead(()=>listComparisonRankEvidence(requests)),
+    ]);
+    // A saturated bounded ranking result may conceal duplicate/conflicting rows.
+    const rankRows=rankings.available&&rankings.value.length<33?rankings.value:[];
+    const sourceRows=(requests:(RankedComparisonScope|null)[])=>requests.map(request=>request?exactComparisonRanking(request,rankRows):null);
+    const overallSources=sourceRows(overallRequests),categorySources=sourceRows(categoryRequests);
+    const reviewMap=new Map(reviews.value.map(row=>[String(row._id),row]));
+    const countMap=new Map(counts.value.map(row=>[String(row._id),row.count]));
+    const statuses=ordered.map(college=>comparisonSourceStatus(college.isVerified,college.dataSourceNote));
+    const rows:ComparisonRow[]=[
+        {group:'Data coverage',label:'Source status',values:statuses.map(sourceLabel)},
+        {group:'Data coverage',label:'Fee scalar context',values:ordered.map(feeContext)},
+        {group:'Data coverage',label:'Placement evidence scope',values:ordered.map(c=>{
+            if(isDemonstration(c))return null;
+            if(hasPublishedPlacementData(c.placement))return 'Catalogue placement fields; cohort not stated';
+            const evidence=getNirfPlacementFallback(c);
+            return evidence ? ('submissionInstituteId' in evidence ? 'Historical institution-issued NIRF submission; see placements tab' : 'Historical NIRF cohort evidence in placements tab') : null;
+        })},
+        {group:'Basics',label:'Location',values:ordered.map(c=>text([c.cityName,c.stateName].filter(Boolean).join(', ')))},
+        {group:'Basics',label:'Ownership',values:ordered.map(c=>realText(c,c.ownership))},
+        {group:'Basics',label:'Established',values:ordered.map(c=>realYear(c,c.establishedYear))},
+        {group:'Basics',label:'Affiliation',values:ordered.map(c=>realText(c,c.affiliatedTo))},
+        {group:'Basics',label:'Approvals',values:ordered.map(c=>realText(c,c.approvals?.join(', ')))},
+        {group:'Basics',label:'Accreditation',values:ordered.map(c=>realText(c,c.accreditation?.join(', ')))},
+        {group:'Ranking & rating',label:'NIRF overall rank',values:ordered.map(c=>rank(c,c.ranking?.nirfOverall)),higherIsBetter:false,
+            comparisonKeys:overallSources.map(source=>source?.key??null),sourceUrls:overallSources.map(source=>source?.url??null),
+            description:'Only exact active NIRF edition/category source records support like-for-like rank highlighting.'},
+        {group:'Ranking & rating',label:'NIRF category rank',values:ordered.map(c=>rank(c,c.ranking?.nirfCategory)),higherIsBetter:false,
+            comparisonKeys:categorySources.map(source=>source?.key??null),sourceUrls:categorySources.map(source=>source?.url??null),
+            description:'Different ranking categories or years are not interchangeable.'},
+        {group:'Ranking & rating',label:'NIRF category',values:ordered.map(c=>realText(c,c.ranking?.nirfCategoryName))},
+        {group:'Ranking & rating',label:'Ranking year',values:ordered.map(c=>realYear(c,c.ranking?.year))},
+        {group:'Ranking & rating',label:'Student rating',values:ordered.map(c=>{
+            if(isDemonstration(c)||!reviews.available)return null;
+            const row=reviewMap.get(String(c._id));const rating=reportedStudentRating(row?.average,row?.count);
+            return rating===null?null:Number(rating.toFixed(2));
+        }),description:'Published moderated submissions only; student status is not independently verified.'},
+        {group:'Ranking & rating',label:'Reviews recorded',values:ordered.map(c=>isDemonstration(c)||!reviews.available?null:reviewMap.get(String(c._id))?.count??0),
+            description:'Count of approved non-demonstration reviews. A healthy zero means no published submissions.'},
+        {group:'Fees',label:'Listed annual fee (from)',values:ordered.map(c=>annualFee(c,c.feeRange?.min)),description:'INR only; listed annual catalogue value, not an exact programme fee or total cost.'},
+        {group:'Fees',label:'Listed annual fee (up to)',values:ordered.map(c=>annualFee(c,c.feeRange?.max)),description:'INR only; listed annual catalogue value, confirm programme and period.'},
+        {group:'Fees',label:'Recorded fee currency',values:ordered.map(feeCurrency),description:'Non-INR or missing-currency amounts are not compared as INR.'},
+        {group:'Fees',label:'Hostel fee (from)',values:ordered.map(c=>realNumber(c,c.hostelFeeRange?.min)),description:'Recorded INR figure; period, room type and availability not stated here.'},
+        {group:'Placements',label:'Highest package',values:ordered.map(c=>realNumber(c,c.placement?.highestPackage)),description:'Catalogue figure, not necessarily the same reporting year, cohort or salary period.'},
+        {group:'Placements',label:'Average package',values:ordered.map(c=>realNumber(c,c.placement?.averagePackage)),description:'Catalogue figure, not necessarily the same reporting year, cohort or salary period.'},
+        {group:'Placements',label:'Median package',values:ordered.map(c=>realNumber(c,c.placement?.medianPackage)),description:'Catalogue figure. Historical source-specific cohorts, where available, are on the placements tab.'},
+        {group:'Placements',label:'Placement rate (%)',values:ordered.map(c=>typeof c.placement?.placementPercentage==='number'&&c.placement.placementPercentage<=100?realNumber(c,c.placement.placementPercentage):null),description:'Recorded rate; denominator and cohort must be verified.'},
+        {group:'Placements',label:'Placement reporting year',values:ordered.map(c=>realYear(c,c.placement?.year))},
+        {group:'Placements',label:'Top recruiters',values:ordered.map(c=>realText(c,c.placement?.topRecruiters?.slice(0,4).join(', ')))},
+        {group:'Academics',label:'Programmes listed',values:ordered.map(c=>isDemonstration(c)||!counts.available?null:countMap.get(String(c._id))??0),
+            description:'Active catalogue programme relations, not every course offered. Zero is a catalogue gap; check official programme references.'},
+        {group:'Academics',label:'Faculty–student ratio',values:ordered.map(c=>realText(c,c.facultyStudentRatio))},
+        {group:'Academics',label:'Total students',values:ordered.map(c=>realNumber(c,c.totalStudents))},
+        {group:'Campus',label:'Campus size (acres)',values:ordered.map(c=>realNumber(c,c.campusSizeAcres))},
+        {group:'Campus',label:'Hostel',values:ordered.map(c=>c.hostelAvailable&&!isDemonstration(c)?'Recorded: yes':null),description:'Recorded facility flag, not confirmed room availability.'},
+        {group:'Campus',label:'Facilities',values:ordered.map(c=>realText(c,c.facilities?.slice(0,5).join(', ')))},
     ];
-
     return {
-        colleges: ordered.map((college, index) => ({
-            id: String(college._id),
-            name: college.name,
-            shortName: college.shortName,
-            slug: college.slug,
-            logoUrl: college.logo?.url,
-            location: [college.cityName, college.stateName].filter(Boolean).join(', '),
-            sourceStatus: statuses[index],
-        })),
-        rows: toPlain(rows),
+        colleges:ordered.map((college,index)=>({id:college.slug,name:college.name,shortName:college.shortName,slug:college.slug,
+            logoUrl:collegeProfileImage(college,'logo')??undefined,location:[college.cityName,college.stateName].filter(Boolean).join(', '),sourceStatus:statuses[index]})),
+        rows:toPlain(rows),
+        availability:catalogue.available&&counts.available&&reviews.available&&rankings.available?'available':'partial',
+        catalogueAvailable:catalogue.available,
     };
 }
 

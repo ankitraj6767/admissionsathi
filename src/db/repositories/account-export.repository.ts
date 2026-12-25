@@ -8,6 +8,7 @@ import { CounsellingBooking } from '@/db/models/counselling.model';
 import { PredictionSession } from '@/db/models/predictor.model';
 import { Review } from '@/db/models/content.model';
 import { ACCOUNT_EXPORT_LIMITS, ACCOUNT_EXPORT_PREDICTION_ROWS, ACCOUNT_EXPORT_PROFILE_REFS } from '@/lib/account-export-limits';
+import { notSelfClosedAccountFilter } from '@/lib/auth/closed-account-query';
 import { credentialVersion } from '@/lib/auth/credential-version';
 
 export type ExportRecord = Record<string, unknown>;
@@ -81,7 +82,7 @@ export async function readOwnerAccountExport(userId: string) {
     if (!/^[0-9a-f]{24}$/i.test(userId)) throw new Error('Account unavailable for export.');
     await connectToDatabase();
     const owner = new Types.ObjectId(userId);
-    const account = await User.findOne({ _id: owner, status: 'active', isDeleted: { $ne: true } }, {
+    const account = await User.findOne({ _id: owner, status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter() }, {
         name: 1, email: 1, phone: 1, emailVerified: 1, phoneVerified: 1, status: 1, roles: 1,
         'profile.city': 1, 'profile.state': 1, 'profile.currentQualification': 1, 'profile.passingYear': 1,
         'profile.gender': 1, 'profile.dateOfBirth': 1, 'profile.category': 1,
@@ -123,7 +124,7 @@ export async function readOwnerAccountExport(userId: string) {
     // A close/reset/admin mailbox change during the read invalidates delivery
     // of this account snapshot. No data is logged on a stale/failing check.
     const stillCurrent = await User.exists({
-        _id: owner, status: 'active', isDeleted: { $ne: true }, email: account.email,
+        _id: owner, status: 'active', isDeleted: { $ne: true }, ...notSelfClosedAccountFilter(), email: account.email,
         ...(version === 0 ? { $or: [{ credentialVersion: 0 }, { credentialVersion: { $exists: false } }] } : { credentialVersion: version }),
     }).maxTimeMS(4_000).exec();
     if (!stillCurrent) throw new Error('Account changed during export; refresh and try again.');

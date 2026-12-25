@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Official source-only selected fee component references; not stored relation records, scalar fee amounts or totals",
+  "rows": [
+    {
+      "sourceId": "issuer-aiims-jammu",
+      "institutionName": "All India Institute of Medical Sciences Jammu",
+      "city": "Vijaypur",
+      "state": "Jammu and Kashmir",
+      "programmeName": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "programmeSourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/08/UG-Prospectus.pdf#page=6",
+      "academicCycle": "2025 MBBS prospectus (historical)",
+      "sourceScope": "Academic and other fee table, Vijaypur; joining payment only",
+      "sourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2025/08/UG-Prospectus.pdf#page=15",
+      "sourceNotes": [
+        "The historical MBBS prospectus specifies payment after medical fitness and states fees may be revised. The individual academic-component recurrence is not stated in this table; do not interpret tuition as annual or full-course.",
+        "Hostel, mess and electricity amounts are excluded. Refundability of the academic caution money is not specified on this cited page."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 25,
+          "currency": "INR",
+          "period": "After medical fitness at joining; recurring cadence not separately stated",
+          "category": "2025 MBBS prospectus; academic dues after medical fitness"
+        },
+        {
+          "label": "Caution money",
+          "amount": 100,
+          "currency": "INR",
+          "period": "After medical fitness at joining; recurring cadence not separately stated",
+          "category": "2025 MBBS prospectus; academic dues after medical fitness",
+          "notes": "Refundability not specified in cited academic row."
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1350,
+          "currency": "INR",
+          "period": "After medical fitness at joining; recurring cadence not separately stated",
+          "category": "2025 MBBS prospectus; academic dues after medical fitness"
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 90,
+          "currency": "INR",
+          "period": "After medical fitness at joining; recurring cadence not separately stated",
+          "category": "2025 MBBS prospectus; academic dues after medical fitness"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "institutionName": "Central University of Jammu",
+      "city": "Bagla",
+      "state": "Jammu and Kashmir",
+      "programmeName": "B.Tech. Electronics and Communication Engineering (Avionics)",
+      "programmeSourceUrl": "https://cujammu.ac.in/static/homepage/admissions/2026_27/btech/ece/admission_2026_flyer3.pdf#page=1",
+      "academicCycle": "AY 2026–27 fresh admission batch",
+      "sourceScope": "Shared B.Tech year-wise component table; Avionics explicitly listed",
+      "sourceUrl": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf#page=45",
+      "sourceNotes": [
+        "The source labels the amounts by programme year and separately specifies semester instalments. These are selected published year-column components, not isolated semester amounts or a whole-course total.",
+        "Admission/registration and tuition are combined in the issuer table; no split is inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission/registration and tuition (combined)",
+          "amount": 105000,
+          "currency": "INR",
+          "period": "Each programme year I–IV, as listed in year-wise table",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 1900,
+          "currency": "INR",
+          "period": "Each programme year I–IV, as listed",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)"
+        },
+        {
+          "label": "Other fees (published bundle)",
+          "amount": 19970,
+          "currency": "INR",
+          "period": "Programme year I",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)",
+          "notes": "Issuer bundle includes campus development, student welfare, library, primary health care, convocation and ICT among other listed uses."
+        },
+        {
+          "label": "Other fees (published bundle)",
+          "amount": 17400,
+          "currency": "INR",
+          "period": "Each programme year II–IV",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)"
+        },
+        {
+          "label": "Student insurance",
+          "amount": 130,
+          "currency": "INR",
+          "period": "Each programme year I–IV",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)"
+        },
+        {
+          "label": "Mark-sheet fee",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Programme year I",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)"
+        },
+        {
+          "label": "Alumni membership fee",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Programme year I",
+          "category": "Fresh B.Tech 2026–27 batch; shared schedule explicitly lists ECE (Avionics)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jammu",
+      "institutionName": "Central University of Jammu",
+      "city": "Bagla",
+      "state": "Jammu and Kashmir",
+      "programmeName": "Integrated B.Sc. (Hons.)–M.Sc. (Environmental Sciences)",
+      "programmeSourceUrl": "https://cujammu.ac.in/static/homepage/admissions/2026_27/UG/Eligibility_TPCodes_UG.pdf#page=1",
+      "academicCycle": "AY 2026–27 fresh admission batch",
+      "sourceScope": "Shared integrated B.Sc.–M.Sc. year-wise component table; applicable department includes Environmental Sciences",
+      "sourceUrl": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf#page=57",
+      "sourceNotes": [
+        "The source labels amounts by programme year and provides a separate semester instalment schedule. Selected fee components are not isolated semester instalments or a derived degree total.",
+        "Admission/registration and tuition are a combined source row; no split is inferred. Self-financing seat surcharge is outside this reference."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission/registration and tuition (combined)",
+          "amount": 8000,
+          "currency": "INR",
+          "period": "Programme year I",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        },
+        {
+          "label": "Admission/registration and tuition (combined)",
+          "amount": 7000,
+          "currency": "INR",
+          "period": "Each programme year II–V",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 1900,
+          "currency": "INR",
+          "period": "Each programme year I–V",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        },
+        {
+          "label": "Other fees (published bundle)",
+          "amount": 11900,
+          "currency": "INR",
+          "period": "Programme year I",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        },
+        {
+          "label": "Other fees (published bundle)",
+          "amount": 9900,
+          "currency": "INR",
+          "period": "Each programme year II–V",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        },
+        {
+          "label": "Student insurance",
+          "amount": 130,
+          "currency": "INR",
+          "period": "Each programme year I–V",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        },
+        {
+          "label": "Mark-sheet fee",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Programme year I",
+          "category": "Fresh integrated B.Sc.–M.Sc. 2026–27 batch; Environmental Sciences included"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "programmeName": "Bachelor of Fine Arts (B.F.A.)",
+      "programmeSourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=13",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "Undergraduate prospectus fee table (page 23, visually reviewed); selected components only",
+      "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=23",
+      "sourceNotes": [
+        "University UG brochure fee table updated by Fee Committee minutes dated 19 February 2026. The table includes separate first/onward-semester columns and one-time refundable caution money. Component recurrence is not separately specified; no whole-course total inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 900,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 Bachelor of Fine Arts row; no category split in cited row"
+        },
+        {
+          "label": "Library fee",
+          "amount": 250,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 Bachelor of Fine Arts row; no category split in cited row"
+        },
+        {
+          "label": "Professional course/lab fee",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 Bachelor of Fine Arts row; no category split in cited row"
+        },
+        {
+          "label": "Caution money",
+          "amount": 250,
+          "currency": "INR",
+          "period": "One-time, listed in first-semester fee table",
+          "category": "AY 2026–27 Bachelor of Fine Arts row; no category split in cited row",
+          "refundable": true
+        },
+        {
+          "label": "Examination fee",
+          "amount": 700,
+          "currency": "INR",
+          "period": "Collected with examination form",
+          "category": "AY 2026–27 Bachelor of Fine Arts row; no category split in cited row"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "programmeName": "Bachelor of Pharmacy (B.Pharma., Biology/Mathematics groups)",
+      "programmeSourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=13",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "Undergraduate prospectus fee table (page 23, visually reviewed); selected components only",
+      "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=23",
+      "sourceNotes": [
+        "University UG brochure fee table updated by Fee Committee minutes dated 19 February 2026. The table includes separate first/onward-semester columns and one-time refundable caution money. Component recurrence is not separately specified; no whole-course total inferred.",
+        "The B.Pharm professional/lab cell is a compound amount expression; it is deliberately excluded rather than split or totalled."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 900,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 B.Pharm. row (biology/mathematics programme groups); no category split in cited row"
+        },
+        {
+          "label": "Library fee",
+          "amount": 250,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 B.Pharm. row (biology/mathematics programme groups); no category split in cited row"
+        },
+        {
+          "label": "Caution money",
+          "amount": 250,
+          "currency": "INR",
+          "period": "One-time, listed in first-semester fee table",
+          "category": "AY 2026–27 B.Pharm. row (biology/mathematics programme groups); no category split in cited row",
+          "refundable": true
+        },
+        {
+          "label": "Examination fee",
+          "amount": 700,
+          "currency": "INR",
+          "period": "Collected with examination form",
+          "category": "AY 2026–27 B.Pharm. row (biology/mathematics programme groups); no category split in cited row"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "programmeName": "B.A. B.Ed. (Integrated, Secondary Stage)",
+      "programmeSourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=11",
+      "academicCycle": "AY 2026–27",
+      "sourceScope": "Undergraduate prospectus fee table (page 23, visually reviewed); selected components only",
+      "sourceUrl": "https://www.dhsgsu.edu.in/images/admission_cell/Admission_session_2026-27/Undergraduation/Admission-Brochure-UG-2026-27.pdf#page=23",
+      "sourceNotes": [
+        "University UG brochure fee table updated by Fee Committee minutes dated 19 February 2026. The table includes separate first/onward-semester columns and one-time refundable caution money. Component recurrence is not separately specified; no whole-course total inferred.",
+        "The table has a specifically labelled B.A. B.Ed. (ITEP) row; it does not split middle and secondary stages. The reviewed secondary-stage integrated programme is referenced under this shared ITEP row."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 900,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 B.A. B.Ed. (ITEP) row, integrated programme; no category split in cited row"
+        },
+        {
+          "label": "Library fee",
+          "amount": 250,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 B.A. B.Ed. (ITEP) row, integrated programme; no category split in cited row"
+        },
+        {
+          "label": "Professional course/lab fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "Component in issuer semester fee table; individual cadence not separately stated",
+          "category": "AY 2026–27 B.A. B.Ed. (ITEP) row, integrated programme; no category split in cited row"
+        },
+        {
+          "label": "Caution money",
+          "amount": 250,
+          "currency": "INR",
+          "period": "One-time, listed in first-semester fee table",
+          "category": "AY 2026–27 B.A. B.Ed. (ITEP) row, integrated programme; no category split in cited row",
+          "refundable": true
+        },
+        {
+          "label": "Examination fee",
+          "amount": 700,
+          "currency": "INR",
+          "period": "Collected with examination form",
+          "category": "AY 2026–27 B.A. B.Ed. (ITEP) row, integrated programme; no category split in cited row"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "programmeName": "M.A. Tribal Studies",
+      "programmeSourceUrl": "https://www.igntu.ac.in/course",
+      "academicCycle": "Revised fee notification 30 July 2025",
+      "sourceScope": "Historical revised university M.A./M.S.W./MJMC group semester I and II–IV table",
+      "sourceUrl": "https://igntu.ac.in/download/admissionFeeStructure2025.pdf#page=1",
+      "sourceNotes": [
+        "The university notice dated 30 July 2025 gives separate semester I and per-semester II–IV columns for the shared postgraduate group. No later updated schedule independently verified. No department-specific or annual total inferred.",
+        "Library caution money is not described as refundable in the cited table. Hostel fee structure is outside this reference."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "Semester I; each semester II–IV also listed at the same amount",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Tribal Studies"
+        },
+        {
+          "label": "Sports fee",
+          "amount": 300,
+          "currency": "INR",
+          "period": "Semester I",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Tribal Studies"
+        },
+        {
+          "label": "Sports fee",
+          "amount": 150,
+          "currency": "INR",
+          "period": "Each semester II–IV",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Tribal Studies"
+        },
+        {
+          "label": "Library fee",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Semester I; each semester II–IV also listed at the same amount",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Tribal Studies"
+        },
+        {
+          "label": "Enrollment fee",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Semester I",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Tribal Studies"
+        },
+        {
+          "label": "Library caution money",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Semester I",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Tribal Studies",
+          "notes": "Refundability not indicated in cited table."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "programmeName": "M.A. Linguistics",
+      "programmeSourceUrl": "https://www.igntu.ac.in/course",
+      "academicCycle": "Revised fee notification 30 July 2025",
+      "sourceScope": "Historical revised university M.A./M.S.W./MJMC group semester I and II–IV table",
+      "sourceUrl": "https://igntu.ac.in/download/admissionFeeStructure2025.pdf#page=1",
+      "sourceNotes": [
+        "The university notice dated 30 July 2025 gives separate semester I and per-semester II–IV columns for the shared postgraduate group. No later updated schedule independently verified. No department-specific or annual total inferred.",
+        "Library caution money is not described as refundable in the cited table. Hostel fee structure is outside this reference."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "Semester I; each semester II–IV also listed at the same amount",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Linguistics"
+        },
+        {
+          "label": "Sports fee",
+          "amount": 300,
+          "currency": "INR",
+          "period": "Semester I",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Linguistics"
+        },
+        {
+          "label": "Sports fee",
+          "amount": 150,
+          "currency": "INR",
+          "period": "Each semester II–IV",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Linguistics"
+        },
+        {
+          "label": "Library fee",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Semester I; each semester II–IV also listed at the same amount",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Linguistics"
+        },
+        {
+          "label": "Enrollment fee",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Semester I",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Linguistics"
+        },
+        {
+          "label": "Library caution money",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Semester I",
+          "category": "Published M.A./M.S.W./MJMC combined programme group; Amarkantak M.A. Linguistics",
+          "notes": "Refundability not indicated in cited table."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "institutionName": "Mahatma Gandhi Central University",
+      "city": "Motihari",
+      "state": "Bihar",
+      "programmeName": "Bachelor (Honours with Research) in Library and Information Science (B.Lib.I.Sc.)",
+      "programmeSourceUrl": "https://mgcub.ac.in/pdf/20240819133908b9f0bc3e50.pdf#page=1",
+      "academicCycle": "AY 2024–25 (historical)",
+      "sourceScope": "Open counselling notice dated 9 September 2024 for Bankat campus; admission fee by seat type",
+      "sourceUrl": "https://www.mgcub.ac.in/storage/content_files/202409091308136729b368c4.pdf#page=1",
+      "sourceNotes": [
+        "The notice states different admission fee amounts for paid and other seat types in the historical counselling round; no tuition/component breakdown, recurrence or current intake/availability inferred. Do not combine these alternative amounts."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Admission fee (non-paid seat amount as shown)",
+          "amount": 9718,
+          "currency": "INR",
+          "period": "At the stated September 2024 counselling admission",
+          "category": "2024–25 non-paid seat amount; category-specific eligibility not established"
+        },
+        {
+          "label": "Admission fee (paid seat amount as shown)",
+          "amount": 19718,
+          "currency": "INR",
+          "period": "At the stated September 2024 counselling admission",
+          "category": "2024–25 paid seat amount; category-specific eligibility not established"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-patna-university",
+      "institutionName": "Patna University",
+      "city": "Patna",
+      "state": "Bihar",
+      "programmeName": "B.Sc. Digital Electronics (Apprenticeship-Embedded Degree Programme)",
+      "programmeSourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/01-Jun-2026/NoticeBoard/Notice%20for%20AEDP.pdf#page=1",
+      "academicCycle": "Session 2026–30; application notice 1 June 2026",
+      "sourceScope": "University AEDP admission notice for B.N. College, Patna; application fee only, not tuition",
+      "sourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/01-Jun-2026/NoticeBoard/Notice%20for%20AEDP.pdf#page=1",
+      "sourceNotes": [
+        "The 1 June 2026 scanned issuer notice identifies the named constituent teaching campus and four-year AEDP programme, and states an application charge for the two listed programmes. No recurring academic fee or total published in this notice; current application status is not inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Application fee",
+          "amount": 1100,
+          "currency": "INR",
+          "period": "At application under the 1 June 2026 notice",
+          "category": "2026–30 AEDP notice for B.N. College, Patna; no category split specified"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-patna-university",
+      "institutionName": "Patna University",
+      "city": "Patna",
+      "state": "Bihar",
+      "programmeName": "B.Sc. Healthcare Management (Apprenticeship-Embedded Degree Programme)",
+      "programmeSourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/01-Jun-2026/NoticeBoard/Notice%20for%20AEDP.pdf#page=1",
+      "academicCycle": "Session 2026–30; application notice 1 June 2026",
+      "sourceScope": "University AEDP admission notice for Magadh Mahila College, Patna; application fee only, not tuition",
+      "sourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/01-Jun-2026/NoticeBoard/Notice%20for%20AEDP.pdf#page=1",
+      "sourceNotes": [
+        "The 1 June 2026 scanned issuer notice identifies the named constituent teaching campus and four-year AEDP programme, and states an application charge for the two listed programmes. No recurring academic fee or total published in this notice; current application status is not inferred."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Application fee",
+          "amount": 1100,
+          "currency": "INR",
+          "period": "At application under the 1 June 2026 notice",
+          "category": "2026–30 AEDP notice for Magadh Mahila College, Patna; no category split specified"
+        }
+      ]
+    }
+  ]
+}

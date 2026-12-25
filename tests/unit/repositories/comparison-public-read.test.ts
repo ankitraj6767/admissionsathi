@@ -1,0 +1,21 @@
+import { expect,it,vi } from 'vitest';
+import { Types } from 'mongoose';
+const mocks=vi.hoisted(()=>({aggregate:vi.fn().mockResolvedValue([]),find:vi.fn().mockResolvedValue([])}));
+vi.mock('@/db/repositories/base.repository',async(original)=>({...await original<typeof import('@/db/repositories/base.repository')>(),aggregateLean:mocks.aggregate,findLean:mocks.find}));
+import { countComparisonProgrammes,listComparisonRankEvidence } from '@/db/repositories/college.repository';
+import { aggregateComparisonReviewRatings } from '@/db/repositories/content.repository';
+it('batches bounded selected public review/programme ids and reads exact NIRF records including conflicts',async()=>{
+    const ids=Array.from({length:5},()=>new Types.ObjectId().toString());
+    await countComparisonProgrammes(ids);
+    await aggregateComparisonReviewRatings(ids);
+    await listComparisonRankEvidence(ids.map(collegeId=>({collegeId,year:2025,categoryName:'Engineering'})));
+    const counts=mocks.aggregate.mock.calls[0][1];
+    expect(counts[0].$match).toEqual({college:{$in:ids.slice(0,4).map(id=>new Types.ObjectId(id))},status:'active'});
+    expect(counts[1]).toEqual({$group:{_id:'$college',count:{$sum:1}}});
+    const reviews=mocks.aggregate.mock.calls[1][1];
+    expect(reviews[0].$match).toMatchObject({college:{$in:ids.slice(0,4).map(id=>new Types.ObjectId(id))},moderationStatus:'approved',isDeleted:{$ne:true},$nor:expect.any(Array),'ratings.overall':{$type:'number',$gte:1,$lte:5}});
+    expect(reviews.at(-1)).toEqual({$group:{_id:'$college',count:{$sum:1},average:{$avg:'$ratings.overall'}}});
+    expect(mocks.find.mock.calls[0][1]).toMatchObject({publisher:'NIRF',status:'active',$or:expect.arrayContaining([{college:new Types.ObjectId(ids[0]),year:2025,categoryName:'Engineering'}])});
+    expect(mocks.find.mock.calls[0][2]).toMatchObject({limit:33,projection:{sourceUrl:1,rank:1}});
+    expect(mocks.find.mock.calls[0][2].projection).not.toHaveProperty('sourceNote');
+});

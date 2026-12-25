@@ -10,6 +10,7 @@ import { getHostelCostEvidence } from '@/lib/hostel-cost-evidence';
 import { SafeLink } from '@/components/shared/safe-link';
 import { safeWebUrl } from '@/lib/url';
 import { resolveRankNeutralFeeReferences, rankNeutralFeeReviewedOn } from '@/lib/rank-neutral-programme-fee-references';
+import { resolveNongovernmentFeeReferences, nongovernmentFeeReviewedOn } from '@/lib/nongovernment-programme-fee-references';
 import { RankNeutralProgrammeFeeReferences } from '@/components/colleges/rank-neutral-programme-fee-references';
 
 export default async function CollegeFeesPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,7 +21,9 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     const { college } = detail;
     const hostelReferences = getHostelCostEvidence(college);
     const courses = await getCollegeDetailCourses(String(college._id));
-    const feeReferences = await resolveRankNeutralFeeReferences(college,courses,id=>checkCollegeProgrammeRelations(id));
+    const governmentFeeReferences = await resolveRankNeutralFeeReferences(college,courses,id=>checkCollegeProgrammeRelations(id));
+    const nongovernmentFeeReferences = governmentFeeReferences.length === 0 ? await resolveNongovernmentFeeReferences(college,courses,id=>checkCollegeProgrammeRelations(id)) : [];
+    const feeReferences = [...governmentFeeReferences,...nongovernmentFeeReferences];
     const hostelMin = college.hostelFeeRange?.min;
     const hostelMax = college.hostelFeeRange?.max;
     const programmes = courses.map((course) => ({ id: String(course._id), name: course.courseName, ...resolveProgrammeFeeSchedules(college, course) }));
@@ -33,7 +36,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
                 {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
             </SectionCard> : null}
 
-            <RankNeutralProgrammeFeeReferences rows={feeReferences} reviewedOn={rankNeutralFeeReviewedOn}/>
+            <RankNeutralProgrammeFeeReferences rows={feeReferences} reviewedOn={nongovernmentFeeReferences.length ? nongovernmentFeeReviewedOn : rankNeutralFeeReviewedOn}/>
 
             <HostelCostEvidence rows={hostelReferences} />
 

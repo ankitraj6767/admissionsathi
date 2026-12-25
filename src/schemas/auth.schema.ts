@@ -61,12 +61,15 @@ export const resetPasswordSchema = z
 export const updateProfileSchema = z.object({
     name: z.string().trim().min(2).max(120),
     phone: phoneSchema.optional().or(z.literal('')),
-    stateId: z.string().optional(),
-    cityId: z.string().optional(),
-    currentQualification: z.string().max(120).optional(),
-    passingYear: z.coerce.number().int().min(1980).max(2100).optional(),
-    gender: z.string().max(30).optional(),
-    category: z.string().max(30).optional(),
+    // Omitted fields preserve recorded values. Empty strings (or null year)
+    // are explicit privacy-preserving clears, not accidental undefined sets.
+    stateId: z.string().regex(/^(?:[a-f0-9]{24})?$/i, 'Select a valid state').optional(),
+    cityId: z.string().regex(/^(?:[a-f0-9]{24})?$/i, 'Select a valid city').optional(),
+    currentQualification: z.string().trim().max(120).optional(),
+    passingYear: z.union([z.number().int().min(1980).max(2100), z.string().regex(/^\d{4}$/).transform(Number).pipe(z.number().int().min(1980).max(2100)), z.null()]).optional(),
+    gender: z.string().trim().max(30).optional(),
+    category: z.string().trim().max(30).optional(),
+    profileRevision: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 });
 
 export const notificationPreferencesSchema = z.object({

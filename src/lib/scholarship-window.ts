@@ -10,7 +10,8 @@ export function scholarshipWindowStatus(opening:Date|string|null|undefined,deadl
     // may be represented as midnight UTC or midnight IST. Treat either as a date,
     // not a claimed cutoff time; a non-midnight explicit instant stays exact.
     const isDate=(t:number)=>t%DAY===0||(t+IST)%DAY===0;
+    if(start!==null && (isDate(start)||isDate(close) ? indiaDay(start)>indiaDay(close) : start>close))return 'unknown';
     if(isDate(close)?indiaDay(now.getTime())>indiaDay(close):now.getTime()>close)return 'closed';
     if(start!==null&&(isDate(start)?indiaDay(now.getTime())<indiaDay(start):now.getTime()<start))return 'upcoming';
-    return 'within';
+    return start===null ? 'unknown' : 'within';
 }

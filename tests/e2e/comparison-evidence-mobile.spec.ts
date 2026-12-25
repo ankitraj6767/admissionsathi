@@ -1,0 +1,23 @@
+import { expect,test } from '@playwright/test';
+import { expectNoHorizontalOverflow,gotoStable } from './helpers';
+test('320px selected comparison uses one adaptive table and preserves explicit reordered public slugs',async({page})=>{
+    await page.setViewportSize({width:320,height:780});
+    await gotoStable(page,'/compare-colleges');
+    const links=await page.locator('a[href^="/compare-colleges?colleges="]').evaluateAll(nodes=>nodes.map(n=>new URL(n.getAttribute('href')!,location.origin).searchParams.get('colleges')).filter(Boolean));
+    const slugs=[...new Set(links)].filter((v):v is string=>typeof v==='string').slice(0,4);
+    test.skip(slugs.length<2,'Fewer than two public suggestions in this deployment');
+    await gotoStable(page,'/compare-colleges?colleges='+slugs.map(encodeURIComponent).join(','));
+    const matrix=page.locator('#college-comparison-report');
+    await expect(matrix).toBeVisible();
+    await expect(matrix.getByRole('table')).toHaveCount(1);
+    await expectNoHorizontalOverflow(page,'selected comparison @320px');
+    await page.getByRole('link',{name:'Jump to metrics'}).click();
+    await expect(page.getByLabel('Topic',{exact:true})).toBeVisible();
+    await page.getByRole('checkbox',{name:'Only fields reported for all'}).check();
+    await page.getByRole('button',{name:'Reset view'}).click();
+    await page.getByRole('link',{name:'Edit shortlist'}).click();
+    const later=page.getByRole('button',{name:/Move .+ later/}).first();
+    await expect(later).toBeEnabled();
+    await later.click();
+    await expect.poll(()=>new URL(page.url()).searchParams.get('colleges')).toBe([slugs[1],slugs[0],...slugs.slice(2)].join(','));
+});

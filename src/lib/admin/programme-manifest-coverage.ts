@@ -4,6 +4,8 @@ import second from '../../../data/verified/programmes-2.json';
 import third from '../../../data/verified/programmes-3.json';
 import rankNeutral from '../../../data/verified/rank-neutral-programme-references-1.json';
 import rankNeutralSecond from '../../../data/verified/rank-neutral-programme-references-2.json';
+import nongovernment from '../../../data/verified/nongovernment-programme-references-1.json';
+import { validateNongovernmentProgrammeReferences, matchReviewedNongovernmentProgrammeInstitution } from '@/lib/nongovernment-programme-references';
 import { validateRankNeutralProgrammeReferencesCohort2 } from '@/lib/rank-neutral-programme-references-cohort2';
 import { validateRankNeutralProgrammeReferences, matchReviewedRankNeutralProgrammeInstitution } from '@/lib/rank-neutral-programme-references';
 import underserved from '../../../data/verified/underserved-ug-programme-references-1.json';
@@ -55,7 +57,7 @@ const firstMapping = [
     [['LL.M. (Master of Laws)', 'LL.M. (One Year)'], 'llm', 'LLM', 'law'],
 ] as const;
 function mappingFor(cohort: string, sourceId: string, institution: string, p: SeedProgramme): Mapping | undefined {
-    if (cohort === 'underserved' || cohort === 'rank-neutral') return undefined;
+    if (cohort === 'underserved' || cohort === 'rank-neutral' || cohort === 'nongovernment') return undefined;
     if (cohort === '1') {
         const m = firstMapping.find(row => row[0].some(name => norm(name) === norm(p.programmeName)));
         return m ? { slug: m[1], name: m[2], category: m[3], level: m[4] ?? p.level, exact: false } : undefined;
@@ -71,6 +73,7 @@ function loadSources(): { programmes: ManifestProgramme[]; fees: ProgrammeFeeSch
         const validated = validateProgrammeReferences([first, second, third]);
         const sourceOnly = validateUnderservedProgrammeReferences(underserved);
         const neutral = [...validateRankNeutralProgrammeReferences(rankNeutral), ...validateRankNeutralProgrammeReferencesCohort2(rankNeutralSecond)];
+        const privateReferences = validateNongovernmentProgrammeReferences(nongovernment);
         const raw = [first, second, third];
         const programmes: ManifestProgramme[] = validated.flatMap(i => {
             const index = raw.findIndex(batch => batch.institutions.some(row => row.sourceId === i.sourceId));
@@ -85,6 +88,7 @@ function loadSources(): { programmes: ManifestProgramme[]; fees: ProgrammeFeeSch
         });
         programmes.push(...sourceOnly.flatMap(i => i.programmes.map(programme => ({ cohort: 'underserved', sourceId: i.sourceId, institutionName: i.institutionName, city: i.city, state: i.state, officialWebsite: i.officialWebsite, programme }))));
         programmes.push(...neutral.flatMap(i => i.programmes.map(programme => ({ cohort: 'rank-neutral', sourceId: i.sourceId, institutionName: i.institutionName, city: i.city, state: i.state, officialWebsite: i.officialWebsite, programme }))));
+        programmes.push(...privateReferences.flatMap(i => i.programmes.map(programme => ({ cohort: 'nongovernment', sourceId: i.sourceId, institutionName: i.institutionName, city: i.city, state: i.state, officialWebsite: i.officialWebsite, programme }))));
         const validatedFee = [fee1, fee2].flatMap(input => {
             const batch = programmeFeeDatasetSchema.parse(input);
             if (batch.rows.some(row => row.retrievedOn !== batch.retrievedOn || !isOfficialFeeEvidenceUrl(row.sourceUrl, row.sourceId) || !isOfficialFeeEvidenceUrl(row.programmeSourceUrl, row.sourceId))) throw new Error('Invalid source fee schedule');
@@ -125,7 +129,7 @@ export function classifyProgramme(source: ManifestProgramme, snapshot: Snapshot)
     const expectedId = expectedImportId('college:' + source.sourceId);
     const expectedSlug = slugify(source.institutionName + ' ' + source.city);
     const candidates = snapshot.colleges.filter(c => (c.name === source.institutionName && c.cityName === source.city) || c.slug === expectedSlug || id(c._id) === expectedId || c.dataSourceNote?.includes('(' + source.sourceId + ')'));
-    const exact = candidates.filter(c => (matchReviewedProgrammeInstitution(c) ?? matchReviewedUnderservedProgrammeInstitution(c) ?? matchReviewedRankNeutralProgrammeInstitution(c))?.sourceId === source.sourceId);
+    const exact = candidates.filter(c => (matchReviewedProgrammeInstitution(c) ?? matchReviewedUnderservedProgrammeInstitution(c) ?? matchReviewedRankNeutralProgrammeInstitution(c) ?? matchReviewedNongovernmentProgrammeInstitution(c))?.sourceId === source.sourceId);
     if (exact.length !== 1 || candidates.length !== 1) return result(source, candidates.length ? 'conflict' : 'missing', candidates.length ? 'Existing identity signals do not resolve to one exact published issuer-backed institution.' : 'No exact reviewed institution identity found.');
     const college = exact[0], collegeId = id(college._id);
     if (!collegeId) return result(source, 'conflict', 'Stored institution identifier is invalid.');

@@ -1,14 +1,16 @@
-import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+import { ScholarshipDirectory } from '@/components/scholarships/scholarship-directory';
+import { SearchBox } from '@/components/search/search-box';
+import { normalizeScholarshipQuery } from '@/lib/scholarship-directory-query';
+import { withHealthyReads, UncacheableRead } from '@/lib/db-read-context';
+import { listStates } from '@/db/repositories/geo.repository';
 import { PageHeader } from '@/components/shared/page-header';
-import { Pagination } from '@/components/shared/pagination';
-import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState } from '@/components/ui/primitives';
+import { CtaBanner } from '@/components/shared/content-blocks';
 import { readCourseBySlug } from '@/services/course.service';
 import { searchScholarships, type ScholarshipSearchParams } from '@/services/finance.service';
-import { formatCompactINR, formatDate } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
@@ -24,7 +26,7 @@ export async function generateMetadata({
     }
     return buildMetadata({
         title: `${course.name} Scholarships — Eligibility, Amount & Deadlines`,
-        description: `Scholarships open to ${course.name} students, with eligibility, benefit amount and application deadlines.`,
+        description: `Published catalogue scholarships explicitly listing ${course.name}; verify eligibility, benefit and deadlines with the provider.`,
         path: `/scholarships/course/${course.slug}`,
     });
 }
@@ -40,7 +42,13 @@ export default async function ScholarshipsByCoursePage({
     const course = await readCourseBySlug(slug);
     if (!course) notFound();
 
-    const result = await searchScholarships({ ...query, course: course.slug }, String(course._id));
+    const input = {...query,course:course.slug};
+    const {params:normalized} = normalizeScholarshipQuery(query);
+    const canonical = {...normalized,course:undefined};
+    const [result,states] = await Promise.all([
+        withHealthyReads(()=>searchScholarships(input,String(course._id))).catch(error=>{if(error instanceof UncacheableRead)return null;throw error;}),
+        withHealthyReads(()=>listStates({limit:40})).catch(error=>{if(error instanceof UncacheableRead)return null;throw error;}),
+    ]);
     const basePath = `/scholarships/course/${course.slug}`;
 
     return (
@@ -53,16 +61,17 @@ export default async function ScholarshipsByCoursePage({
                         { label: `${course.shortName ?? course.name} scholarships`, href: basePath },
                     ]),
                     buildItemListJsonLd(
-                        result.items.map((s) => ({ name: s.name, url: `/scholarships/${s.slug}` })),
+                        (result?.items ?? []).map((s) => ({ name: s.name, url: `/scholarships/${s.slug}` })),
                         `${course.name} scholarships`,
                     ),
                 ]}
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow={course.categoryName}
                 title={`${course.shortName ?? course.name} scholarships`}
-                description={`${result.total} scholarships list ${course.name} among their eligible programmes. Check the deadline first — most close before admission rounds end.`}
+                description="Catalogue entries explicitly linking this course. Other programmes may offer funding too; verify eligibility and the current application cycle with the provider."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Scholarships', href: '/scholarships' },
@@ -77,92 +86,22 @@ export default async function ScholarshipsByCoursePage({
                             {course.shortName ?? course.name} fees
                         </Link>
                         <Link
-                            href="/education-loans"
+                            href="/scholarship-finder"
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                         >
-                            Education loans
+                            Official source finder
                         </Link>
                     </>
                 }
-            />
+            >
+                <Suspense><SearchBox key={canonical.q??''} initialQuery={canonical.q??''} searchPath={basePath} directoryParams={canonical} ariaLabel="Search course scholarships" placeholder="Search by scholarship name or provider…" types={['scholarship']} size="md" /></Suspense>
+            </PageHeader>
 
             <div className="shell space-y-4 py-6">
-                <SectionCard title={`${result.total} scholarships for ${course.shortName ?? course.name}`} icon="Award">
-                    {result.items.length === 0 ? (
-                        <EmptyState
-                            icon="Award"
-                            title="No course-specific scholarships listed yet"
-                            description="Browse all scholarships — many are open across programmes rather than tied to one course."
-                            action={
-                                <Link
-                                    href="/scholarships"
-                                    className="inline-flex h-10 items-center rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white"
-                                >
-                                    All scholarships
-                                </Link>
-                            }
-                        />
-                    ) : (
-                        <ul className="grid gap-3 sm:grid-cols-2">
-                            {result.items.map((scholarship) => {
-                                    const verified = verifiedAicteDemoScholarship(scholarship);
-                                    return (
-                                        <li key={String(scholarship._id)}>
-                                            <article className="flex h-full flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised">
-                                                <div className="flex items-start justify-between gap-2">
-                                                    <div className="min-w-0">
-                                                        <h2 className="text-[13.5px] font-extrabold leading-snug text-ink">
-                                                            <Link href={`/scholarships/${scholarship.slug}`} className="hover:text-navy-700">
-                                                                {verified?.title ?? scholarship.name}
-                                                            </Link>
-                                                        </h2>
-                                                        <p className="mt-0.5 text-[11.5px] text-ink-soft">{verified ? 'AICTE' : scholarship.provider}</p>
-                                                    </div>
-                                                    <Badge tone={scholarship.providerType === 'Government' ? 'navy' : 'purple'}>
-                                                        {scholarship.providerType}
-                                                    </Badge>
-                                                </div>
-
-                                                <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
-                                                    <div>
-                                                        <dt className="text-ink-soft">Amount</dt>
-                                                        <dd className="font-bold text-green">
-                                                            {verified ? 'See NSP guidelines' : (scholarship.amountNote ?? (scholarship.amountMax ? `Up to ${formatCompactINR(scholarship.amountMax)}` : 'See guidelines'))}
-                                                        </dd>
-                                                    </div>
-                                                    <div>
-                                                        <dt className="text-ink-soft">Deadline</dt>
-                                                        <dd className="font-bold text-ink">{verified ? AICTE_2026_NSP.studentDeadline : formatDate(scholarship.applicationDeadline)}</dd>
-                                                    </div>
-                                                </dl>
-
-                                                <Link
-                                                    href={`/scholarships/${scholarship.slug}`}
-                                                    className="mt-auto inline-flex h-9 items-center justify-center rounded-[9px] bg-navy px-3 text-[12px] font-bold text-white hover:bg-navy-800"
-                                                >
-                                                    Eligibility & apply
-                                                </Link>
-                                            </article>
-                                        </li>
-                                    );
-                                })}
-                        </ul>
-                    )}
-
-                    <Pagination
-                        className="mt-5"
-                        basePath={basePath}
-                        params={query as Record<string, string | undefined>}
-                        page={result.page}
-                        totalPages={result.totalPages}
-                        total={result.total}
-                        pageSize={result.pageSize}
-                    />
-                </SectionCard>
-
+                <ScholarshipDirectory result={result} params={canonical} basePath={basePath} states={states ? states.map(({name,slug})=>({name,slug})) : null} courseScoped />
                 <CtaBanner
                     title={`Funding a ${course.shortName ?? course.name} seat?`}
-                    description="Combine a scholarship with an education loan — our counsellors help you sequence both."
+                    description="Review possible funding options and their requirements; awards and loan approvals are not guaranteed."
                     ctaLabel="Talk to a counsellor"
                     ctaUrl="/book-counselling?type=loan"
                 />

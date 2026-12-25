@@ -1,5 +1,6 @@
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import { isClosedAccountTombstone } from '@/lib/auth/closed-account';
+import { canonicalHistoricalRanking } from '@/lib/admin/historical-nirf-integrity';
 
 type Doc = Record<string, unknown>;
 type Projection = Record<string, 1>;
@@ -52,7 +53,7 @@ function editorValue(field: AdminField, value: unknown): unknown {
 /** Positive projection only: list columns, title and id. Not search/sort-only
  * fields, hidden detail fields or whole documents. */
 export function adminListProjection(resource: AdminResource): Projection {
-    return pathsProjection(['_id', resource.titleField, ...resource.columns.map(column => column.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : [])]);
+    return pathsProjection(['_id', resource.titleField, ...resource.columns.map(column => column.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : []), ...(resource.model === 'Ranking' ? ['college','sourceUrl'] : [])]);
 }
 export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
     const result: Doc = {};
@@ -66,6 +67,7 @@ export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
         else if (column.type === 'badge' && Array.isArray(value)) set(result, column.name, value.filter(scalar));
     }
     if (resource.model === 'User' && isClosedAccountTombstone(plain)) result.closedAccount = true;
+    if(resource.model==='Ranking'&&canonicalHistoricalRanking(plain))result.historicalRankingLocked=true;
     return result;
 }
 function detailMetadata(resource: AdminResource): string[] {

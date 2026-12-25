@@ -28,6 +28,32 @@ describe('comparison public PDF export', () => {
         expect(pdf).toContain('Public College');
         for (const marker of ['PRIVATE_TITLE','PRIVATE_OWNER','PRIVATE_SHARE_TOKEN','PRIVATE_ANON','PRIVATE_CATALOGUE_ID']) expect(pdf).not.toContain(marker);
     });
+    it('exports only allowlisted public rows and wraps long supported values without leaking notes',async()=>{
+        mocks.build.mockResolvedValue({colleges:[
+            {name:'Public College',slug:'public-college',sourceStatus:'source-recorded'},
+            {name:'Second College',slug:'second',sourceStatus:'unverified'},
+            {name:'Third College',slug:'third',sourceStatus:'unverified'},
+            {name:'Fourth College',slug:'fourth',sourceStatus:'unverified'},
+        ],rows:[
+            {group:'Data coverage',label:'Source note',values:['PRIVATE_FREEFORM_NOTE',null,null,null]},
+            {group:'Private',label:'Personal plan',values:['PRIVATE_WORKSHEET',null,null,null]},
+            {group:'Fees',label:'Recorded fee currency',values:['INR','USD',null,'INR']},
+            {group:'Fees',label:'Listed annual fee (from)',values:[123456.78,987654,null,0]},
+            {group:'Campus',label:'Facilities',values:['Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Omega',null,null,null]},
+        ]});
+        const response=await GET(new NextRequest('https://admissionsathi.test/api/compare/pdf?slugs=public-college,second,third,fourth'));
+        expect(response.status).toBe(200);
+        const pdf=Buffer.from(await response.arrayBuffer()).toString('latin1');
+        for(const marker of ['PRIVATE_FREEFORM_NOTE','PRIVATE_WORKSHEET','987654'])expect(pdf).not.toContain(marker);
+        expect(pdf).toContain('123456.78');
+        for(const word of ['Alpha','Beta','Gamma','Delta','Epsilon','Zeta','Eta','Theta','Iota','Kappa','Lambda','Omega'])expect(pdf).toContain(word);
+    });
+    it('returns a distinct unavailable response for a failed public catalogue read',async()=>{
+        mocks.build.mockResolvedValue({colleges:[],rows:[],availability:'unavailable',catalogueAvailable:false});
+        const response=await GET(new NextRequest('https://admissionsathi.test/api/compare/pdf?slugs=public-college'));
+        expect(response.status).toBe(503);
+        expect(response.headers.get('cache-control')).toContain('no-store');
+    });
     it('returns same unavailable error for unreadable share and does not attempt to build a PDF', async () => {
         mocks.share.mockResolvedValue(null);
         const response = await GET(new NextRequest('https://admissionsathi.test/api/compare/pdf?share=unavailable'));

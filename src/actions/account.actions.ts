@@ -72,15 +72,15 @@ export async function resetPasswordAction(input: unknown): Promise<ActionResult<
     }
 }
 
-export async function updateProfileAction(input: unknown): Promise<ActionResult<{ id: string }>> {
+export async function updateProfileAction(input: unknown): Promise<ActionResult<{ id: string; revision: string }>> {
     return runAction({ action: 'account.update_profile' }, async () => {
         const actor = await requireActor();
         const data = updateProfileSchema.parse(input);
 
-        await saveProfile(actor.id, data);
+        const revision = await saveProfile(actor.id, data);
 
         revalidatePath('/dashboard/profile');
-        return succeed({ id: actor.id }, 'Profile updated.');
+        return succeed({ id: actor.id, revision }, 'Profile updated.');
     });
 }
 

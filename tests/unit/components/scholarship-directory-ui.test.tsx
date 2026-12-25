@@ -1,0 +1,57 @@
+// @vitest-environment jsdom
+import { afterEach, expect, it, vi } from 'vitest';
+import { cleanup, render, screen } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { ScholarshipCard } from '@/components/scholarships/scholarship-card';
+import { ScholarshipDirectory } from '@/components/scholarships/scholarship-directory';
+import type { ScholarshipDoc } from '@/db/models/finance.model';
+import { SCHOLARSHIP_SEEDS } from '@/db/seeds/data/finance.data';
+import type { ScholarshipSearchResult } from '@/services/finance.service';
+vi.mock('@/components/ui/intent-link',()=>({IntentLink:({href,children}:{href:string;children:ReactNode})=><a href={href}>{children}</a>}));
+vi.mock('@/components/shared/filter-panel',()=>({FilterPanel:()=> <div>Filters</div>}));
+vi.mock('@/components/shared/sort-select',()=>({SortSelect:()=> <div>Sort</div>}));
+afterEach(cleanup);
+const row={_id:'one',slug:'actual',name:'Actual programme',provider:'Recorded provider',providerType:'Government',benefitType:'Fixed Amount',targetLevels:[],amountMax:0,sourceUrl:'https://scholarships.gov.in/All-Scholarships',sourceRetrievedAt:new Date('2026-12-26')} as unknown as ScholarshipDoc;
+const base={items:[],total:0,page:1,pageSize:12,totalPages:1,hasPrev:false,hasNext:false,unresolved:[]} satisfies ScholarshipSearchResult;
+it('renders the recorded zero benefit without implying awarded amount or universal eligibility, with real source link',()=>{
+    render(<ScholarshipCard scholarship={row}/>);
+    expect(screen.getByText('Listed benefit (not awarded)')).toBeInTheDocument();
+    expect(screen.getByText('Up to ₹0.00')).toBeInTheDocument();
+    expect(screen.getAllByText('Not recorded')).toHaveLength(2);
+    expect(screen.queryByText('All')).not.toBeInTheDocument();
+    expect(screen.getByRole('link',{name:'Recorded source'})).toHaveAttribute('href','https://scholarships.gov.in/All-Scholarships');
+    expect(screen.getByRole('link',{name:'Actual programme'})).toHaveAttribute('href','/scholarships/actual');
+});
+it('uses exact official source-only benefit/deadline rather than the raw seed fields',()=>{
+    const seed=SCHOLARSHIP_SEEDS.find(s=>s.slug==='pragati-scholarship-girls')!;
+    render(<ScholarshipCard scholarship={{...row,...seed,amountMax:999999,applicationDeadline:new Date('2030-01-01')} as ScholarshipDoc}/>);
+    expect(screen.getByText('Official reference')).toBeInTheDocument();
+    expect(screen.getByText('AY 2026–27')).toBeInTheDocument();
+    expect(screen.getByText('31 December 2026')).toBeInTheDocument();
+    expect(screen.getByText('INR 50,000 per eligible academic year')).toBeInTheDocument();
+    expect(screen.queryByText(/2030|999999/)).not.toBeInTheDocument();
+});
+it('separates outage, unresolved selection and healthy empty; retains query when returning from an out-of-range page',()=>{
+    const params={q:'merit',state:'delhi',benefit:'Full Tuition,Fixed Amount',deadlineFrom:'2026-12-01',sort:'deadline',page:'4'};
+    const props={params,basePath:'/scholarships/course/b-tech',states:null,courseScoped:true};
+    const {rerender}=render(<ScholarshipDirectory {...props} result={null}/>);
+    expect(screen.getByText('Scholarships could not be loaded')).toBeInTheDocument();
+    expect(screen.queryByText('No scholarships match these filters')).not.toBeInTheDocument();
+    rerender(<ScholarshipDirectory {...props} result={{...base,unresolved:['state']}}/>);
+    expect(screen.getByText('Some filters could not be resolved')).toBeInTheDocument();
+    rerender(<ScholarshipDirectory {...props} result={{...base,page:4,total:12}}/>);
+    const first=screen.getByRole('link',{name:'First page'});
+    const href=new URL(first.getAttribute('href')!,'https://admissionsathi.org');
+    expect(href.pathname).toBe('/scholarships/course/b-tech');
+    expect(href.searchParams.get('q')).toBe('merit');
+    expect(href.searchParams.get('state')).toBe('delhi');
+    expect(href.searchParams.get('benefit')).toBe('Full Tuition,Fixed Amount');
+    expect(href.searchParams.get('deadlineFrom')).toBe('2026-12-01');
+    expect(href.searchParams.get('page')).toBeNull();
+    const form=screen.getByRole('button',{name:'Apply date range'}).closest('form')!;
+    expect(form).toHaveAttribute('method','get');
+    expect(form.querySelector('input[name="benefit"]')).toHaveValue('Full Tuition,Fixed Amount');
+    expect(form.querySelector('input[name="page"]')).toBeNull();
+    rerender(<ScholarshipDirectory {...props} result={base}/>);
+    expect(screen.getByText('No scholarships match these filters')).toBeInTheDocument();
+});

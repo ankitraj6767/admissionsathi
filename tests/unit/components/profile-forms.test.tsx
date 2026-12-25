@@ -61,6 +61,25 @@ describe('profile forms', () => {
         await waitFor(() => expect(mocks.profile).toHaveBeenCalledTimes(2));
         expect(await screen.findByText('Saved mobile number is not verified.')).toBeInTheDocument();
     });
+    it('allows explicit removal of previously saved state, city and passing year', async () => {
+        const priorState = '507f1f77bcf86cd799439012';
+        const priorCity = '507f1f77bcf86cd799439013';
+        const revision = 'a'.repeat(64);
+        mocks.profile.mockResolvedValue({ ok: true, data: { id: 'id', revision: 'b'.repeat(64) }, message: 'Profile updated.' });
+        render(<ProfileForms states={[{ value: priorState, label: 'Recorded state' }]} defaults={{ name: 'Student', phone: '', stateId: priorState, cityId: priorCity, passingYear: 2028 }}
+            contact={{ email: 'student@example.test', emailVerified: true, phoneVerified: false }} preferences={{ ...preferences, channels: [...preferences.channels] }}
+            canCloseAccount profileRevision={revision} />);
+        expect(screen.getByRole('button', { name: 'Remove saved city' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Remove saved city' }));
+        expect(screen.getByText('Your saved city will be removed when you save.')).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText('State (optional)'), { target: { value: '' } });
+        fireEvent.change(screen.getByLabelText('Passing year (optional)'), { target: { value: '' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Save profile' }));
+        await waitFor(() => expect(mocks.profile).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ stateId: '', cityId: '', passingYear: null, profileRevision: revision })));
+        expect(await screen.findByText('Profile updated.')).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Remove saved city' })).not.toBeInTheDocument();
+    });
+
     it('permits no optional channels without cancelling requested services', async () => {
         mount();
         fireEvent.click(screen.getByRole('checkbox', { name: /Email/ }));

@@ -28,7 +28,7 @@ export default async function DashboardOverviewPage() {
     // The authenticated dashboard is request-dynamic; take one server-time snapshot.
     // eslint-disable-next-line react-hooks/purity
     const now = Date.now();
-    const { upcoming, unscheduled } = groupDashboardBookings(bookings, now);
+    const { scheduledNow, upcoming, unscheduled } = groupDashboardBookings(bookings, now);
     // These are capped recent lists, not account totals. Display only what was fetched.
     const activity = [
         { label: 'Saved items', value: savedRead?.length, cap: 6, icon: 'Bookmark', href: '/dashboard/saved' },
@@ -42,11 +42,15 @@ export default async function DashboardOverviewPage() {
             <DashboardTools />
 
 
-            <SectionCard title="Upcoming counselling" icon="CalendarCheck" description="Nearest future sessions from your recent account bookings." actions={<Link href="/dashboard/bookings" className="link-more">All bookings →</Link>}>
+            <SectionCard title="Upcoming counselling" icon="CalendarCheck" description="Recorded confirmed windows and nearest future requests from your recent account bookings." actions={<Link href="/dashboard/bookings" className="link-more">All bookings →</Link>}>
+                {scheduledNow.length > 0 && <div className="mb-3 rounded-xl border border-navy-100 bg-navy-50 p-3">
+                    <p className="text-sm font-bold text-navy-900">{scheduledNow.length} confirmed {scheduledNow.length === 1 ? 'session is' : 'sessions are'} within the recorded time window.</p>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-soft">This does not report meeting activity or attendance. <Link href="/dashboard/bookings" className="font-bold underline">Open booking and joining details</Link>.</p>
+                </div>}
                 {unscheduled.length > 0 ? <p className="mb-3 rounded-xl border border-orange-100 bg-orange-50 p-3 text-sm leading-relaxed text-orange-700">{unscheduled.length} active booking {unscheduled.length === 1 ? 'record has' : 'records have'} no scheduled time recorded. Check your bookings for details.</p> : null}
-                {bookingRead === null ? <DashboardReadUnavailable title="Could not load your bookings" /> : upcoming.length === 0 ? (
+                {bookingRead === null ? <DashboardReadUnavailable title="Could not load your bookings" /> : upcoming.length === 0 && scheduledNow.length === 0 ? (
                     <DashboardEmpty icon="CalendarCheck" title="No upcoming scheduled sessions in this list" description="Book free counselling when you need help reviewing your shortlist, application steps or next decisions." actions={[{ label: 'Book free counselling', href: '/book-counselling' }, { label: 'My bookings', href: '/dashboard/bookings' }]} />
-                ) : (
+                ) : upcoming.length ? (
                     <ul className="space-y-2">
                         {upcoming.slice(0, 3).map((booking) => {
                             const status = bookingStatus(booking.status);
@@ -62,7 +66,7 @@ export default async function DashboardOverviewPage() {
                             );
                         })}
                     </ul>
-                )}
+                ) : null}
             </SectionCard>
 
             <section aria-labelledby="dashboard-activity" className="min-w-0 space-y-2">

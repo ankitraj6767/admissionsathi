@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
 import { GuideContent } from '@/components/shared/guide-content';
+import { CourseProgrammeSourceExamples } from '@/components/courses/course-programme-source-examples';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 
 export async function generateMetadata({
@@ -20,13 +21,15 @@ export default async function CourseSyllabusPage({ params }: { params: Promise<{
         <CourseSubpage slug={slug} kind="syllabus">
             {(detail) => {
                 if ('redirectTo' in detail) return null;
-                const { course } = detail;
+                const { course, colleges } = detail;
 
                 return (
                     <>
                         <SectionCard title="Curriculum outline" icon="BookOpenCheck">
                             <GuideContent html={course.syllabusHtml} missing="The curriculum is not recorded in this catalogue. Consult your institution’s current official programme handbook." />
                         </SectionCard>
+
+                        <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="syllabus" />
 
                         {course.skills?.length ? (
                             <SectionCard title="Skills developed" icon="Sparkles">

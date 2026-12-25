@@ -4,8 +4,13 @@ import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-bl
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
 import { SafeLink } from '@/components/shared/safe-link';
+import { safeWebUrl } from '@/lib/url';
 import { InstitutionAdmissionContacts } from '@/components/colleges/institution-admission-contacts';
 import { getInstitutionContactEvidence } from '@/lib/institution-contact-evidence';
+import { CollegeAdmissionNotices } from '@/components/colleges/college-admission-notices';
+import { collegeAdmissionNotices } from '@/lib/college-admission-notices';
+
+const actionClass = 'flex min-h-11 items-center rounded-xl border border-line bg-white px-3 py-2 text-sm font-semibold text-navy-700 hover:border-navy-200 hover:bg-navy-50';
 
 export default async function CollegeAdmissionsPage({
     params,
@@ -18,83 +23,79 @@ export default async function CollegeAdmissionsPage({
 
     const { college } = detail;
     const institutionContacts = getInstitutionContactEvidence(college);
-    const [courses, exams] = await Promise.all([
+    const notices = collegeAdmissionNotices(college);
+    const [courseResult, examResult] = await Promise.allSettled([
         getCollegeDetailCourses(String(college._id)),
         getCollegeExamLinks((college.examsAccepted ?? []).map(String)),
     ]);
+    const courses = courseResult.status === 'fulfilled' ? courseResult.value : [];
+    const exams = examResult.status === 'fulfilled' ? examResult.value : [];
+    const base = `/colleges/${college.slug}`;
+    const website = safeWebUrl(college.contact?.website);
 
     return (
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
+            <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
+                <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>
+                <h2 id="admissions-heading" className="mt-2 font-display text-xl font-extrabold text-navy-900">Prepare your application</h2>
+                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">Start with the institution’s current programme eligibility and selection rules, then confirm deadlines and costs. Recorded catalogue fields and reviewed notice dates do not verify live availability.</p>
+                <nav aria-label="Application research shortcuts" className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                    <Link href={`${base}/courses`} className={actionClass}>Explore programmes & fees →</Link>
+                    <Link href={`${base}/cutoff`} className={actionClass}>Check historical cut-offs →</Link>
+                    <Link href="/admission-calendar" className={actionClass}>Exam & scholarship calendar →</Link>
+                    <Link href="/admission-planner" className={actionClass}>Organise my deadlines →</Link>
+                </nav>
+                <SafeLink href={website} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="mt-3 text-xs text-ink-soft">Institution website not recorded. Check the reviewed sources below or search the institution directly.</p>}>Institution website</SafeLink>
+            </section>
+
             <SectionCard title="Admission process" icon="Route">
                 {college.admissionsHtml ? <RichText html={college.admissionsHtml} /> : <p className="text-sm text-ink-soft">The current admission process is not independently verified. Follow the institution’s official admissions information before applying.</p>}
-                <SafeLink href={college.contact?.website} className="mt-3 font-semibold text-navy-700 underline underline-offset-2">Official institution website</SafeLink>
             </SectionCard>
 
+            <CollegeAdmissionNotices notices={notices} />
             <InstitutionAdmissionContacts rows={institutionContacts} />
 
             <SectionCard title="Eligibility" icon="ShieldCheck">
                 {college.eligibilityHtml ? <RichText html={college.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Programme-specific eligibility is not yet verified. Confirm requirements with the institution.</p>}
             </SectionCard>
 
-            {exams.length > 0 ? (
-                <SectionCard title="Entrance exams accepted" icon="FileText">
-                    <ul className="grid gap-2 sm:grid-cols-2">
-                        {exams.map((exam) => (
-                            <li key={exam.id}>
-                                <Link
-                                    href={`/exams/${exam.slug}`}
-                                    className="flex items-center justify-between rounded-[10px] border border-line px-3 py-2.5 transition-colors hover:border-navy-200 hover:bg-muted/60"
-                                >
-                                    <span>
-                                        <span className="block text-[13px] font-bold text-ink">{exam.shortName}</span>
-                                        <span className="block text-[11px] text-ink-soft">{exam.name}</span>
-                                    </span>
-                                    <span className="text-[11.5px] font-bold text-navy-600">Details →</span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </SectionCard>
-            ) : null}
-
-            <SectionCard title="Application deadlines" icon="CalendarDays">
-                {courses.length === 0 ? <p className="text-sm text-ink-soft">No verified programme application dates are available yet.</p> : <div className="overflow-x-auto">
-                    <table className="w-full text-left text-[12.5px]">
-                        <thead>
-                            <tr className="border-b border-line text-[10.5px] uppercase tracking-wide text-ink-soft">
-                                <th className="py-2 pr-3">Programme</th>
-                                <th className="py-2 pr-3">Admission status</th>
-                                <th className="py-2 pr-3">Last date</th>
-                                <th className="py-2">Official admissions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {courses.map((row) => (
-                                <tr key={String(row._id)} className="border-b border-line/70 last:border-0">
-                                    <td className="py-2.5 pr-3 font-semibold text-ink">{row.courseName}</td>
-                                    <td className="py-2.5 pr-3">
-                                        <span
-                                            className={`rounded-pill px-2 py-0.5 text-[10.5px] font-bold ${row.admissionOpen === true ? 'bg-green-50 text-green' : 'bg-muted text-ink-soft'
-                                                }`}
-                                        >
-                                            {row.admissionOpen === true ? 'Open' : row.admissionOpen === false ? 'Closed' : 'Not verified'}
-                                        </span>
-                                    </td>
-                                    <td className="py-2.5 pr-3 text-ink-soft">{row.applicationDeadline ? formatDate(row.applicationDeadline) : 'Not verified'}</td>
-                                    <td className="py-2.5 text-ink-soft"><SafeLink href={row.provenance?.admissionsUrl || college.contact?.website} className="font-semibold text-navy-700 underline underline-offset-2" fallback={<span>Not recorded</span>}>Official information</SafeLink></td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>}
+            <SectionCard title="Entrance exams accepted" icon="FileText">
+                {exams.length > 0 ? <ul className="grid gap-2 sm:grid-cols-2">
+                    {exams.map((exam) => (
+                        <li key={exam.id} className="min-w-0">
+                            <Link href={`/exams/${exam.slug}`} className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line px-3 py-2.5 hover:border-navy-200 hover:bg-muted/60">
+                                <span className="min-w-0 break-words">
+                                    <span className="block text-sm font-bold text-ink">{exam.shortName}</span>
+                                    <span className="block text-xs text-ink-soft">{exam.name}</span>
+                                </span>
+                                <span className="shrink-0 text-xs font-bold text-navy-600">Details →</span>
+                            </Link>
+                        </li>
+                    ))}
+                </ul> : <p className="text-sm text-ink-soft">{examResult.status === 'rejected' ? 'Entrance exam links could not be loaded.' : 'No entrance exam links are available in this view.'} This does not mean an entrance exam is unnecessary.</p>}
+                <p className="mt-3 text-xs text-ink-soft">Accepted exams and score requirements can differ by programme and cycle.</p>
             </SectionCard>
 
-            <CtaBanner
-                title="Get help with the application"
-                description="Our counsellors walk you through document verification, choice filling and fee payment."
-                ctaLabel="Book free counselling"
-                ctaUrl={`/book-counselling?college=${college.slug}`}
-            />
+            <SectionCard title="Recorded programme application fields" icon="CalendarDays">
+                <p className="text-sm leading-relaxed text-ink-soft">These catalogue entries may not identify the admission cycle, original deadline time or date last confirmed. An open or closed value is a recorded flag, not live status. Check the issuer for the current cycle.</p>
+                {courses.length === 0 ? <p className="mt-3 rounded-xl bg-muted/40 p-3 text-sm text-ink-soft">{courseResult.status === 'rejected' ? 'Programme application records could not be loaded.' : 'No programme application records are available in this view.'} Other deadlines may exist. Consult the institution or the <Link href="/institution-admission-notices" className="font-semibold text-navy-700 underline">reviewed admission notice directory</Link>.</p> : <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {courses.map(row => {
+                        const source = safeWebUrl(row.provenance?.admissionsUrl);
+                        const deadline = formatDate(row.applicationDeadline);
+                        return <li key={String(row._id)} className="min-w-0 rounded-xl border border-line p-4">
+                            <h3 className="break-words text-sm font-bold text-ink">{row.courseName}</h3>
+                            <dl className="mt-3 space-y-2 text-sm">
+                                <div><dt className="text-xs text-ink-soft">Recorded admission flag</dt><dd className="font-semibold text-ink">{row.admissionOpen === true ? 'Reported open — recheck' : row.admissionOpen === false ? 'Reported closed — recheck' : 'Not recorded'}</dd></div>
+                                <div><dt className="text-xs text-ink-soft">Recorded deadline (India date)</dt><dd className="font-semibold text-ink">{deadline === '—' ? 'Not recorded' : deadline}</dd></div>
+                            </dl>
+                            {source ? <SafeLink href={source} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline">Recorded programme admissions source</SafeLink> : website ? <SafeLink href={website} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline">Institution website (programme link unavailable)</SafeLink> : <p className="mt-3 text-xs text-ink-soft">Programme admissions source not recorded.</p>}
+                            {source && /^\d{4}-\d{2}-\d{2}$/.test(row.provenance?.retrievedOn ?? '') && <p className="text-xs text-ink-soft">Programme source retrieved <time dateTime={row.provenance!.retrievedOn}>{row.provenance!.retrievedOn}</time>; flag and deadline not independently confirmed here.</p>}
+                        </li>;
+                    })}
+                </ul>}
+            </SectionCard>
+
+            <CtaBanner title="Get help preparing your application" description="Request counselling to discuss the programme, entrance requirements and documents. The institution makes admissions decisions." ctaLabel="Request free counselling" ctaUrl={`/book-counselling?college=${college.slug}`} />
         </div>
     );
 }

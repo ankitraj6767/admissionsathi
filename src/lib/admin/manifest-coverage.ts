@@ -6,6 +6,7 @@ import { AuthorizationError, canAll, isStaff, type SessionActor } from '@/lib/au
 import neutralFirst from '../../../data/verified/official-institution-identities-1.json';
 import neutralSecond from '../../../data/verified/official-institution-identities-2.json';
 import neutralThird from '../../../data/verified/official-institution-identities-3.json';
+import nongovernment from '../../../data/verified/official-nongovernment-institution-identities-1.json';
 
 type NeutralInstitution = {
     sourceId: string; name: string; city: string; state: string; ownership: string; category: string; website: string;
@@ -22,6 +23,7 @@ export const MANIFEST_COHORTS: ManifestCohort[] = [
         key: 'identity-' + (index + 1), label: 'Official rank-neutral identity · cohort ' + (index + 1), file: 'data/verified/official-institution-identities-' + (index + 1) + '.json',
         retrievedOn: cohort.retrievedOn, sources: cohort.institutions.map(institution => ({ kind: 'neutral' as const, institution })),
     })),
+    { key: 'identity-nongovernment-1', label: 'Official UGC-listed private/deemed identities', file: 'data/verified/official-nongovernment-institution-identities-1.json', retrievedOn: nongovernment.retrievedOn, sources: nongovernment.institutions.map(institution => ({ kind: 'neutral' as const, institution })) },
 ];
 export const MANIFEST_TOTAL = MANIFEST_COHORTS.reduce((sum, cohort) => sum + cohort.sources.length, 0);
 export type CoverageActor = Pick<SessionActor, 'roles' | 'permissions'>;

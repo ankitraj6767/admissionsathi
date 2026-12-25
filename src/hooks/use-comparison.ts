@@ -33,6 +33,7 @@ function write(slugs: string[]) {
     }
     // Keep other mounted trays current even if browser storage is unavailable.
     window.dispatchEvent(new CustomEvent(EVENT, { detail: slugs }));
+    return !storageFailed;
 }
 
 /** Shared comparison tray persisted in localStorage and synced across components. */
@@ -69,10 +70,11 @@ export function useComparison(maxColleges: number = COMPARISON_MAX) {
     const replace = useCallback((selection: string[]) => {
         const current = read();
         const next = normalizeComparisonSlugs(selection, maxColleges);
-        write(next);
+        const persisted = write(next);
         setSlugs(next);
         next.filter((slug) => !current.includes(slug)).forEach(() =>
             track({ name: ANALYTICS_EVENTS.collegeCompare, properties: { count: next.length } }));
+        return { persisted };
     }, [maxColleges]);
 
     const add = useCallback(

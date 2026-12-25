@@ -491,17 +491,18 @@ export async function distinctOfferedCourseIds(): Promise<unknown[]> {
     });
 }
 
+export type CourseCurriculumReference = Pick<import('@/lib/programme-curriculum-sources').ProgrammeCurriculumSource, 'sourceUrl' | 'sourceKind' | 'cycleLabel' | 'reviewNote'> & { reviewedOn: string };
 export type CourseCollegeFeeOption = Pick<CollegeCourseDoc,
     '_id' | 'college' | 'collegeName' | 'collegeSlug' | 'courseName' | 'durationLabel' | 'studyMode' | 'totalSeats' | 'annualFee' | 'totalFee'
-    | 'provenance' | 'admissionOpen' | 'applicationDeadline' | 'status'> & { feeScheduleCount: number };
+    | 'provenance' | 'admissionOpen' | 'applicationDeadline' | 'status'> & { feeScheduleCount: number; curriculumReference?: CourseCurriculumReference };
 
 /** Bounded public programme examples. Join the active relation to its actual
  * published, non-deleted, non-demo college. Never join by a copied name/slug
  * alone; stale/mismatched denormalised identity is withheld pending correction. */
-export async function listCourseCollegeFeeOptions(courseId: string): Promise<CourseCollegeFeeOption[]> {
+export async function listCourseCollegeFeeOptions(courseId: string, options: { curriculum?: boolean } = {}): Promise<CourseCollegeFeeOption[]> {
     if (!/^[a-f0-9]{24}$/i.test(courseId)) return [];
-    type Joined = Omit<CourseCollegeFeeOption, 'feeScheduleCount'> & {
-        institution: Pick<CollegeDoc, 'name' | 'slug' | 'cityName' | 'stateName' | 'dataSourceNote' | 'contact'>;
+    type Joined = Omit<CourseCollegeFeeOption, 'feeScheduleCount' | 'curriculumReference'> & {
+        institution: Pick<CollegeDoc, '_id' | 'name' | 'slug' | 'cityName' | 'stateName' | 'dataSourceNote' | 'contact' | 'status' | 'isDeleted'>;
         feeEvidence?: CollegeCourseDoc['feeEvidence'];
     };
     const rows = await aggregateLean<Joined>(CollegeCourse, [
@@ -511,7 +512,7 @@ export async function listCourseCollegeFeeOptions(courseId: string): Promise<Cou
             from: College.collection.name, localField: 'college', foreignField: '_id', as: 'institution',
             pipeline: [
                 { $match: { ...PUBLISHED, isDeleted: { $ne: true } } },
-                { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, dataSourceNote: 1, 'contact.website': 1 } },
+                { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, status: 1, isDeleted: 1, dataSourceNote: 1, 'contact.website': 1 } },
             ],
         } },
         { $unwind: '$institution' },
@@ -531,11 +532,28 @@ export async function listCourseCollegeFeeOptions(courseId: string): Promise<Cou
     // college fee page; don't put identity notes or raw schedules in this cache.
     if (rows.length === 0) return [];
     const { resolveProgrammeFeeSchedules } = await import('@/lib/programme-fee-fallback');
-    return rows.filter((row) => row.status === 'active' && row.collegeName === row.institution?.name && row.collegeSlug === row.institution?.slug)
-        .map(({ institution, feeEvidence, ...relation }) => ({
-        ...relation,
-        feeScheduleCount: resolveProgrammeFeeSchedules(institution, { ...relation, ...(feeEvidence === undefined ? {} : { feeEvidence }) }).schedules.length,
-    }));
+    const curriculum = options.curriculum ? await import('@/lib/programme-curriculum-sources') : null;
+    const validRows = rows.filter((row) => row.status === 'active' && row.collegeName === row.institution?.name && row.collegeSlug === row.institution?.slug);
+    return validRows.map(({ institution, feeEvidence, ...relation }) => {
+        // Exact reviewed programme source and active college identity. Do not
+        // infer a generic course curriculum from its name or publish identity
+        // provenance notes. Conflicting matching active rows fail closed.
+        const related = validRows.filter(row => String(row.college) === String(relation.college));
+        const matches = curriculum?.getProgrammeCurriculumSources(institution, related) ?? [];
+        const source = matches.find(match => match.programmeName === relation.courseName
+            && match.sourceId === relation.provenance?.sourceId
+            && match.programmeSourceUrl === relation.provenance.programmeSourceUrl
+            && match.programmeRetrievedOn === relation.provenance.retrievedOn);
+        const curriculumReference = source && curriculum?.curriculumReviewedOn ? {
+            sourceUrl: source.sourceUrl, sourceKind: source.sourceKind, cycleLabel: source.cycleLabel, reviewNote: source.reviewNote,
+            reviewedOn: curriculum.curriculumReviewedOn,
+        } : undefined;
+        return {
+            ...relation,
+            feeScheduleCount: resolveProgrammeFeeSchedules(institution, { ...relation, ...(feeEvidence === undefined ? {} : { feeEvidence }) }).schedules.length,
+            ...(curriculumReference ? { curriculumReference } : {}),
+        };
+    });
 }
 
 /* --------------------------------- rankings ------------------------------ */
@@ -546,6 +564,28 @@ export async function listCollegeRankings(collegeId: string): Promise<RankingDoc
         { college: collegeId, status: 'active', publisher: { $ne: 'NIRF (demonstration data)' } },
         { sort: { year: -1, rank: 1 }, limit: 20, projection: { publisher: 1, categoryName: 1, year: 1, rank: 1 } },
     );
+}
+
+/** Public comparison-only bounded batch. Exact selected institution/edition/category
+ * rows (including conflicts) are read before deciding which rank has evidence. */
+export async function listComparisonRankEvidence(requests: {collegeId:string;year:number;categoryName:string}[]):Promise<RankingDoc[]> {
+    const terms=requests.slice(0,8).filter(row=>Types.ObjectId.isValid(row.collegeId)&&Number.isInteger(row.year)&&row.categoryName.length>0)
+        .map(row=>({college:new Types.ObjectId(row.collegeId),year:row.year,categoryName:row.categoryName}));
+    if(!terms.length)return [];
+    return findLean<RankingDoc>(Ranking,{publisher:'NIRF',status:'active',$or:terms},{
+        limit:33,projection:{college:1,collegeName:1,year:1,categoryName:1,publisher:1,status:1,rank:1,sourceUrl:1},
+    });
+}
+
+/** Count active catalogue programme relations only for the authorized public
+ * shortlist. A healthy missing group is zero; degraded reads remain marked. */
+export async function countComparisonProgrammes(collegeIds:string[]):Promise<{_id:Types.ObjectId;count:number}[]> {
+    const ids=collegeIds.slice(0,4).filter(id=>Types.ObjectId.isValid(id)).map(id=>new Types.ObjectId(id));
+    if(!ids.length)return [];
+    return aggregateLean<{_id:Types.ObjectId;count:number}>(CollegeCourse,[
+        {$match:{college:{$in:ids},status:'active'}},
+        {$group:{_id:'$college',count:{$sum:1}}},
+    ]);
 }
 
 /* ------------------------- admin counts & recency ------------------------ */

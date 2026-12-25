@@ -1,15 +1,15 @@
 import { OfficialLoanReferences } from '@/components/finance/official-loan-references';
 import { readLoanCatalogue } from '@/lib/finance/loan-catalogue-read';
-import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
-import { loanProviderIdentityEvidence, hasRecordedLoanTerms } from '@/lib/finance/loan-provider-evidence';
+import { LoanProviderCatalogue } from '@/components/finance/loan-provider-catalogue';
+import { publicLoanProfile } from '@/lib/finance/loan-public-profile';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState, IconTile } from '@/components/ui/primitives';
+import { EmptyState, IconTile } from '@/components/ui/primitives';
 import { listLoanProviders } from '@/services/finance.service';
 import { LOAN_DOCUMENT_CHECKLIST } from '@/config/finance';
-import { recordedLoanRange, recordedLoanMoney, recordedLoanDuration, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
+import { LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
@@ -46,6 +46,7 @@ export default async function EducationLoansPage() {
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Loan & finance"
                 title="Education loans"
                 description="Explore public funding routes, view recorded lender details and model hypothetical repayments. Actual loan approval and terms are decided by financing institutions."
@@ -84,79 +85,18 @@ export default async function EducationLoansPage() {
                 </div>
 
                 <SectionCard
-                    title={available ? `${providers.length} catalogue lender profiles` : 'Catalogue lender profiles temporarily unavailable'}
+                    title={available ? `${providers.length} loaded catalogue lender profiles` : 'Catalogue lender profiles temporarily unavailable'}
                     icon="Landmark"
                     actions={providers.length > 0 ? (
                         <Link href="/education-loans/compare" className="link-more">
-                            Compare all →
+                            Compare profiles →
                         </Link>
                     ) : undefined}
                 >
                     {providers.length === 0 ? (
-                        <EmptyState icon="Landmark" title={available ? "No non-demonstration lender profiles published" : "We could not confirm current catalogue availability"} />
+                        <EmptyState icon="Landmark" title={available ? "No non-demonstration lender profiles published" : "We could not confirm current catalogue availability"} description="Browse independent official funding references below. This does not establish the availability of loans." />
                     ) : (
-                        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {providers.map((provider) => {
-                                const identityEvidence = loanProviderIdentityEvidence(provider);
-                                return (
-                                <li key={String(provider._id)}>
-                                    <article className="flex h-full flex-col rounded-panel border border-line p-4">
-                                        <div className="flex items-start justify-between gap-2">
-                                            <div className="min-w-0">
-                                                <h3 className="text-[13.5px] font-extrabold text-ink">
-                                                    <Link href={`/education-loans/${provider.slug}`} className="hover:text-navy-700">
-                                                        {provider.name}
-                                                    </Link>
-                                                </h3>
-                                                <p className="text-[11px] text-ink-soft">{provider.providerType}</p>
-                                            </div>
-                                            {provider.isFeatured ? <Badge tone="neutral">Featured listing</Badge> : null}
-                                        </div>
-
-                                        <p className="mt-2 line-clamp-2 text-[11.5px] text-ink-soft">{provider.summary}</p>
-
-                                        {identityEvidence ? <LoanProviderIdentitySource evidence={identityEvidence} compact /> : null}
-                                        {hasRecordedLoanTerms(provider) ? <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
-                                            <div>
-                                                <dt className="text-ink-soft">Interest</dt>
-                                                <dd className="font-bold text-ink">
-                                                    {recordedLoanRange(provider.interestRateMin, provider.interestRateMax)}
-                                                </dd>
-                                            </div>
-                                            <div>
-                                                <dt className="text-ink-soft">Max amount</dt>
-                                                <dd className="font-bold text-ink">{recordedLoanMoney(provider.maxLoanAmount)}</dd>
-                                            </div>
-                                            <div>
-                                                <dt className="text-ink-soft">Collateral-free up to</dt>
-                                                <dd className="font-bold text-ink">
-                                                    {recordedLoanMoney(provider.maxLoanAmountWithoutCollateral)}
-                                                </dd>
-                                            </div>
-                                            <div>
-                                                <dt className="text-ink-soft">Moratorium</dt>
-                                                <dd className="font-bold text-ink">{recordedLoanDuration(provider.moratoriumMonths, 'months')}</dd>
-                                            </div>
-                                        </dl> : <p className="my-3 rounded-xl border border-line bg-muted/30 p-3 text-xs leading-relaxed text-ink-soft">Financial terms are not recorded. Check the lender&rsquo;s current written information.</p>}
-
-                                        <div className="mt-auto flex gap-2 pt-3">
-                                            <Link
-                                                href={`/education-loans/${provider.slug}`}
-                                                className="inline-flex h-9 flex-1 items-center justify-center rounded-[9px] border border-line text-[12px] font-bold text-ink hover:border-navy-200"
-                                            >
-                                                Details
-                                            </Link>
-                                            <Link
-                                                href="/education-loans/calculator"
-                                                className="inline-flex h-9 flex-1 items-center justify-center rounded-[9px] bg-navy text-[12px] font-bold text-white hover:bg-navy-800"
-                                            >
-                                                Calculate EMI
-                                            </Link>
-                                        </div>
-                                    </article>
-                                </li>
-                            );})}
-                        </ul>
+                        <LoanProviderCatalogue profiles={providers.map(publicLoanProfile)} available={available} />
                     )}
                 </SectionCard>
 

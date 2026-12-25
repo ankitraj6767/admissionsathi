@@ -99,7 +99,7 @@ function filtered(source: string, keys: string[], destination = '/filtered' + so
 }
 
 const examKeys = ['q', 'category', 'level', 'mode', 'year', 'sort', 'page'];
-const scholarshipKeys = ['q', 'provider', 'level', 'category', 'course', 'benefit', 'sort', 'page'];
+const scholarshipKeys = ['q', 'provider', 'level', 'category', 'course', 'benefit', 'state', 'deadline', 'deadlineFrom', 'deadlineTo', 'sort', 'page'];
 
 const nextConfig: NextConfig = {
     reactStrictMode: true,

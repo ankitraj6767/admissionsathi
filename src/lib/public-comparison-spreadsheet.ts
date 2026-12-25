@@ -1,7 +1,8 @@
+import { safeComparisonRankSource } from '@/lib/comparison-rank-evidence';
 import type { ComparisonPayload } from '@/services/comparison.service';
 import { comparisonValueMissing, reportedYear, type ComparisonSourceStatus, type ComparisonValue } from '@/lib/college-comparison';
 
-type ValueKind = 'text' | 'number' | 'count' | 'year' | 'rank' | 'rating' | 'percent';
+type ValueKind = 'text' | 'number' | 'count' | 'year' | 'rank' | 'rating' | 'percent' | 'currency';
 interface MetricSpec {
     group: string;
     label: string;
@@ -10,8 +11,8 @@ interface MetricSpec {
     interpretation: string;
 }
 const BASICS = 'Recorded profile information; verify the exact institution, campus and applicable recognition.';
-const FEES = 'Listed figures are not the complete cost of an exact programme; verify the fee schedule, period and mandatory charges.';
-const PLACEMENTS = 'Reported cohort and year may differ; this is not a personal salary or placement forecast.';
+const FEES = 'Only explicit INR catalogue amounts are shown; no currency conversion. Listed figures are not an exact programme cost. Verify the fee schedule, period and mandatory charges.';
+const PLACEMENTS = 'Reported cohort, period and year may differ; this is not a personal salary or placement forecast.';
 const ACADEMICS = 'Recorded catalogue information; verify the exact programme and intake cycle.';
 const CAMPUS = 'Recorded facility information; confirm campus, eligibility, availability and charges.';
 
@@ -28,10 +29,11 @@ const SPECS: readonly MetricSpec[] = [
     { group: 'Ranking & rating', label: 'NIRF category rank', unit: 'Rank position', kind: 'rank', interpretation: '' },
     { group: 'Ranking & rating', label: 'NIRF category', unit: 'Recorded category', kind: 'text', interpretation: 'Different ranking categories are not interchangeable.' },
     { group: 'Ranking & rating', label: 'Ranking year', unit: 'Reported edition year', kind: 'year', interpretation: 'An edition year is not a freshness guarantee.' },
-    { group: 'Ranking & rating', label: 'Student rating', unit: 'Reported rating out of 5', kind: 'rating', interpretation: 'Recorded review rating; inspect the number and basis of reviews. Not a ranking or verified student outcome.' },
-    { group: 'Ranking & rating', label: 'Reviews recorded', unit: 'Count', kind: 'count', interpretation: 'Review count is not a quality or verification score; a recorded zero remains zero.' },
+    { group: 'Ranking & rating', label: 'Student rating', unit: 'Reported rating out of 5', kind: 'rating', interpretation: 'Published moderated review rating; enrollment and student status are not independently verified. Not a ranking or verified outcome.' },
+    { group: 'Ranking & rating', label: 'Reviews recorded', unit: 'Count', kind: 'count', interpretation: 'Published approved non-demonstration review count, not a quality or verification score. A healthy zero is no published submissions.' },
     { group: 'Fees', label: 'Listed annual fee (from)', unit: 'INR per year (listed)', kind: 'number', interpretation: FEES },
     { group: 'Fees', label: 'Listed annual fee (up to)', unit: 'INR per year (listed)', kind: 'number', interpretation: FEES },
+    { group: 'Fees', label: 'Recorded fee currency', unit: 'ISO currency code', kind: 'currency', interpretation: 'No INR amount is inferred for missing or foreign currency.' },
     { group: 'Fees', label: 'Hostel fee (from)', unit: 'INR (period not stated)', kind: 'number', interpretation: FEES },
     { group: 'Placements', label: 'Highest package', unit: 'INR (reported package)', kind: 'number', interpretation: PLACEMENTS },
     { group: 'Placements', label: 'Average package', unit: 'INR (reported package)', kind: 'number', interpretation: PLACEMENTS },
@@ -58,10 +60,13 @@ export interface PublicComparisonMetric {
     unit: string;
     interpretation: string;
     values: (number | string | null)[];
+    sourceUrls?: (string | null)[];
 }
 export interface PublicComparisonSpreadsheet {
     colleges: PublicComparisonColumn[];
     metrics: PublicComparisonMetric[];
+    contexts?: {label:string;values:(string|null)[]}[];
+    availability?: ComparisonPayload['availability'];
 }
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,139}$/;
@@ -69,6 +74,7 @@ const UNKNOWN_TEXT = /^(?:not reported|unknown|not available|not recorded|not ve
 
 function publicMetricValue(value: ComparisonValue, kind: ValueKind): ComparisonValue {
     if (comparisonValueMissing(value)) return null;
+    if (kind === 'currency') return typeof value==='string'&&/^[A-Z]{3}$/.test(value)?value:null;
     if (kind === 'text') {
         return typeof value === 'string' && !UNKNOWN_TEXT.test(value.trim()) ? value.trim() : null;
     }
@@ -81,11 +87,11 @@ function publicMetricValue(value: ComparisonValue, kind: ValueKind): ComparisonV
     return value;
 }
 
-function rankInterpretation(values: ComparisonValue[], scopes: (string | null | undefined)[], columns: PublicComparisonColumn[]): string {
+function rankInterpretation(values: ComparisonValue[], scopes: (string | null | undefined)[], sources: (string | null)[], columns: PublicComparisonColumn[]): string {
     const reported = values.flatMap((value, index) => typeof value === 'number' ? [index] : []);
     if (reported.length < 2) return 'Fewer than two suitable rank positions recorded. Missing ranks are not a negative result.';
     const first = scopes[reported[0]];
-    if (!first || !/^\d{4}:.+$/u.test(first) || reported.some(index => columns[index].sourceStatus !== 'source-recorded' || scopes[index] !== first)) {
+    if (!first || !/^\d{4}:.+$/u.test(first) || reported.some(index => !sources[index] || scopes[index] !== first)) {
         return 'Different or unconfirmed ranking year/category scopes. Do not compare these ranks as equivalent.';
     }
     return reported.length < columns.length
@@ -110,21 +116,39 @@ export function buildPublicComparisonSpreadsheet(comparison: ComparisonPayload):
         });
     }
     const metrics: PublicComparisonMetric[] = [];
+    const currencyRow=comparison.rows.find(row=>row.group==='Fees'&&row.label==='Recorded fee currency');
     for (const spec of SPECS) {
         const candidates = comparison.rows.filter(row => row.group === spec.group && row.label === spec.label);
         if (candidates.length !== 1) continue;
         const original = candidates[0];
         const values = indexes.map((sourceIndex, columnIndex) =>
             colleges[columnIndex].sourceStatus === 'demonstration' && spec.label !== 'Location'
+                || spec.label.startsWith('Listed annual fee') && currencyRow?.values[sourceIndex]!=='INR'
                 ? null : publicMetricValue(original.values[sourceIndex], spec.kind));
+        const scopes=indexes.map(index=>original.comparisonKeys?.[index]);
+        const sourceUrls=spec.kind==='rank'?indexes.map((index,column)=>typeof values[column]==='number'
+            ? safeComparisonRankSource(original.sourceUrls?.[index],scopes[column]):null):[];
         metrics.push({
             group: spec.group, label: spec.label, unit: spec.unit, values,
+            ...(sourceUrls.some(Boolean)?{sourceUrls}:{}),
             interpretation: spec.kind === 'rank'
-                ? rankInterpretation(values, indexes.map(index => original.comparisonKeys?.[index]), colleges)
+                ? rankInterpretation(values, scopes, sourceUrls, colleges)
                 : spec.interpretation,
         });
     }
-    return { colleges, metrics };
+    const contextSpecs=[
+        {label:'Fee scalar context',allowed:['Currency not recorded; amounts withheld','Non-INR amount withheld from INR comparison','Conflicting recorded fee bounds; see fee schedules','Listed annual catalogue amounts; confirm programme fee schedule']},
+        {label:'Placement evidence scope',allowed:['Catalogue placement fields; cohort not stated','Historical NIRF cohort evidence in placements tab']},
+    ];
+    const contexts=contextSpecs.flatMap(spec=>{
+        const candidates=comparison.rows.filter(row=>row.group==='Data coverage'&&row.label===spec.label);
+        if(candidates.length!==1)return [];
+        return [{label:spec.label,values:indexes.map((idx,column)=>{
+            const value=candidates[0].values[idx];
+            return colleges[column].sourceStatus!=='demonstration'&&typeof value==='string'&&spec.allowed.includes(value)?value:null;
+        })}];
+    });
+    return { colleges, metrics, contexts, availability:comparison.availability };
 }
 
 /** RFC-style quoted CSV, with formula neutralisation (including leading
@@ -140,7 +164,7 @@ export function publicSpreadsheetCsvCell(value: string | number): string {
     return '"' + cell.replace(/"/g, '""') + '"';
 }
 
-function publicProfileLink(origin: string, slug: string, section = ''): string {
+export function publicComparisonProfileLink(origin: string, slug: string, section = ''): string {
     const path = `/colleges/${slug}${section ? '/' + section : ''}`;
     try {
         const root = new URL(origin);
@@ -166,13 +190,18 @@ export function buildPublicComparisonCsv(snapshot: PublicComparisonSpreadsheet, 
     const rows: (string | number)[][] = [
         ['Topic', 'Metric', 'Unit / scope', 'Interpretation / research caution', ...colleges.map(c => `${c.name} [${c.slug}]`)],
         ['Snapshot', 'Exported at (UTC)', 'Timestamp', 'Browser download of a previously loaded catalogue snapshot, not a source retrieval or verification date.', ...colleges.map(() => stamp)],
-        ['Source context', 'Public college profile', 'URL', 'Check the current public profile and issuer evidence. No private notes, IDs or share records are included.', ...colleges.map(c => publicProfileLink(origin, c.slug))],
-        ['Source context', 'Current programme listing', 'URL', 'Confirm the exact course, campus and intake.', ...colleges.map(c => publicProfileLink(origin, c.slug, 'courses'))],
-        ['Source context', 'Current fees listing', 'URL', 'Confirm the official programme fee and what is included.', ...colleges.map(c => publicProfileLink(origin, c.slug, 'fees'))],
-        ['Source context', 'Current placements listing', 'URL', 'Inspect the original placement cohort and year evidence.', ...colleges.map(c => publicProfileLink(origin, c.slug, 'placements'))],
+        ['Source context', 'Public college profile', 'URL', 'Check the current public profile and issuer evidence. No private notes, IDs or share records are included.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug))],
+        ['Source context', 'Public programme listing', 'URL', 'Confirm the exact course, campus and intake.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug, 'courses'))],
+        ['Source context', 'Public fees listing', 'URL', 'Confirm the official programme fee and what is included.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug, 'fees'))],
+        ['Source context', 'Public placements listing', 'URL', 'Inspect the original placement cohort and year evidence.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug, 'placements'))],
+        ['Snapshot', 'Read health', 'Status', 'Unavailable reads are not missing facts or zero; check the current profile.', ...colleges.map(() => snapshot.availability === 'partial' ? 'Partial catalogue read' : 'Loaded catalogue snapshot')],
         ['Source context', 'Catalogue source status', 'Recorded status', 'Source labels describe the catalogue, not independent verification. Free-form source notes are excluded; open the live profile for context.', ...colleges.map(c => sourceLabel[c.sourceStatus])],
         ['Data coverage', 'Reported supported fields', `Count out of ${metrics.length}`, 'Coverage describes recorded values, not institution quality, likelihood of admission or source reliability.', ...colleges.map((_c, index) => metrics.filter(m => m.values[index] !== null).length)],
-        ...metrics.map(metric => [metric.group, metric.label, metric.unit, metric.interpretation, ...colleges.map((_college, index) => metric.values[index] ?? 'Not reported')]),
+        ...(snapshot.contexts??[]).map(context=>['Source context',context.label,'Recorded scope','No institutional or admission quality score is inferred.',...context.values.map(value=>value??'Not reported')]),
+        ...metrics.flatMap(metric => [
+            [metric.group, metric.label, metric.unit, metric.interpretation, ...colleges.map((_college, index) => metric.values[index] ?? 'Not reported')],
+            ...(metric.sourceUrls?.some(Boolean)?[[metric.group,metric.label+' · NIRF source','Official edition table URL','Exact recorded rank evidence, not independent verification.',...metric.sourceUrls.map(url=>url??'Not reported')]]:[]),
+        ]),
     ];
     return rows.map(row => row.map(publicSpreadsheetCsvCell).join(',')).join('\r\n') + '\r\n';
 }

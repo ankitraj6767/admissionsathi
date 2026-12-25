@@ -35,6 +35,7 @@ import { adminDetailProjection, adminDetailViewSnapshot, adminListProjection, ad
 import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/lib/admin/list-controls';
 import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
 import { editorialPublicationDateField, editorialPublicationDateFields, prepareEditorialPublicationDate } from '@/lib/admin/editorial-publication-date';
+import { COLLEGE_HISTORICAL_LOCK_FIELDS, historicalEditableFields, historicalValue, protectHistoricalCollege, protectHistoricalRanking } from '@/lib/admin/historical-nirf-integrity';
 import { BOOKING_STUDENT_FIELDS, BOOKING_SLOT_FIELDS, validateBookingHistoryMutation, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
 import { cancelLegacyAdminBookingNotices, newAdminBookingReference, withConfirmedBookingReservation } from '@/db/repositories/booking-reservation.repository';
 import { enqueueReservedAppointmentNotices } from '@/db/repositories/appointment-notice.repository';
@@ -271,7 +272,7 @@ export function buildResourceSchema(resource: AdminResource, mode: 'create' | 'u
         .forEach((field) => {
             shape[field.name] = resource.model === 'Redirect' && field.name === 'destination'
                 ? z.string().trim().min(1).max(2000).refine((value) => safeInternalPath(value) !== null, 'Use a same-site destination path beginning with one slash.')
-                : resource.model === 'CounsellingBooking' && mode === 'update' && (BOOKING_STUDENT_FIELDS as readonly string[]).includes(field.name)
+                : mode === 'update' && ((resource.model === 'CounsellingBooking' && (BOOKING_STUDENT_FIELDS as readonly string[]).includes(field.name)) || historicalEditableFields(resource.model).includes(field.name))
                     ? fieldSchema(field).optional()
                     : fieldSchema(field);
         });
@@ -311,7 +312,7 @@ function toUpdatePayload(
                 return;
             }
 
-            if (editorialPublicationDateFields(resource.model).includes(field.name) || isSourceClaimField(resource.model, field.name) || (resource.model === 'CounsellingBooking' && ([...BOOKING_SLOT_FIELDS, 'followUpAt'] as readonly string[]).includes(field.name))) {
+            if ((resource.model === 'College' && historicalEditableFields(resource.model).includes(field.name)) || editorialPublicationDateFields(resource.model).includes(field.name) || isSourceClaimField(resource.model, field.name) || (resource.model === 'CounsellingBooking' && ([...BOOKING_SLOT_FIELDS, 'followUpAt'] as readonly string[]).includes(field.name))) {
                 if (!Object.hasOwn(values, field.name)) return;
                 if (raw === undefined || raw === '') {
                     payload[field.name] = undefined;
@@ -430,8 +431,8 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
         ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', 'credentialVersion', 'selfClosedAt']
         : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', 'reservationRevision', 'user', 'lead', 'source', 'idempotencyKey', 'studentName', 'email', 'phone', 'courseInterest', ...BOOKING_SLOT_FIELDS]
         : resource.model === 'Redirect' ? ['updatedAt', 'status', 'source', 'destination', 'isRegex']
-        : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model)];
-    return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
+        : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model), ...(resource.model === 'College' ? COLLEGE_HISTORICAL_LOCK_FIELDS : [])];
+    return Object.fromEntries(fields.map((field) => { const value=historicalValue(existing,field); return [field,value===undefined?{$exists:false}:value]; }));
 }
 
 
@@ -519,8 +520,10 @@ export async function createResourceDoc(
     const model = modelFor(resource);
 
     const payload = toUpdatePayload(resource, values);
+    if(resource.model==='College')protectHistoricalCollege(null,payload);
     authorizeReferenceChanges(actor, resource, null, payload);
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
+    if(resource.model==='Ranking')protectHistoricalRanking(null,payload,'create');
     validateSourceClaimMutation(resource.model, null, payload);
     prepareEditorialPublicationDate(resource.model, null, payload, 'create');
     validateActiveRedirect(resource, null, payload);
@@ -572,8 +575,10 @@ export async function updateResourceDoc(
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
     const payload = toUpdatePayload(resource, values);
+    if(resource.model==='College')protectHistoricalCollege(existing,payload);
     authorizeReferenceChanges(actor, resource, existing, payload);
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
+    if(resource.model==='Ranking')protectHistoricalRanking(existing,payload,'update');
     validateSourceClaimMutation(resource.model, existing, payload);
     prepareEditorialPublicationDate(resource.model, existing, payload, 'update');
     validateActiveRedirect(resource, existing, payload);
@@ -662,6 +667,7 @@ export async function deleteResourceDoc(
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
     authorizeAdminMutation(actor, resource, existing, {}, 'delete', await mutationPermissionResolver(resource, [existing]));
+    if(resource.model==='Ranking')protectHistoricalRanking(existing,{},'delete');
     const label = String(existing[resource.titleField] ?? id);
 
     if (resource.softDelete) {
@@ -698,6 +704,7 @@ export async function restoreResourceDoc(
     const existing = await findAdminDocById(model, id, true);
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
     authorizeAdminMutation(actor, resource, existing, {}, 'restore', await mutationPermissionResolver(resource, [existing]));
+    if(resource.model==='Ranking')protectHistoricalRanking(existing,{},'restore');
     validateSourceClaimMutation(resource.model, existing, {}, { restore: true });
     prepareEditorialPublicationDate(resource.model, existing, {}, 'restore');
     const matched = await setAdminDocValues(model, id, {
@@ -728,11 +735,12 @@ export async function bulkUpdateStatus(
     // authorization snapshot has not changed. No protected target is partially
     // mutated when any selected record fails authorization.
     const unique = [...new Set(ids)];
-    const existing = await findAdminMutationDocs(model, unique, resource.model === 'Redirect' ? ['source', 'destination', 'isRegex'] : [...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model)]);
+    const existing = await findAdminMutationDocs(model, unique, resource.model === 'Redirect' ? ['source', 'destination', 'isRegex'] : [...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model), ...(resource.model==='College'?COLLEGE_HISTORICAL_LOCK_FIELDS:[])]);
     if (existing.length !== unique.length) throw new NotFoundError('One or more selected records no longer exist.');
     const resolveEffective = await mutationPermissionResolver(resource, existing);
     for (const record of existing) {
         authorizeAdminMutation(actor, resource, record, { status }, 'update', resolveEffective);
+        if(resource.model==='Ranking')protectHistoricalRanking(record,{status},'bulk');
         validateSourceClaimMutation(resource.model, record, { status });
         prepareEditorialPublicationDate(resource.model, record, { status }, 'bulk');
         validateActiveRedirect(resource, record, { status });

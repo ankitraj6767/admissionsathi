@@ -57,3 +57,40 @@ describe('bounded course programme examples', () => {
         expect(reads.aggregate).not.toHaveBeenCalled();
     });
 });
+
+describe('linked course curriculum source projection', () => {
+    it('only emits reviewed curriculum evidence for an exact active programme and public institution identity', async () => {
+        const { validateProgrammeReferences } = await import('@/lib/programme-reference-fallback');
+        const { default: p1 } = await import('../../../data/verified/programmes-1.json');
+        const { default: p2 } = await import('../../../data/verified/programmes-2.json');
+        const { default: p3 } = await import('../../../data/verified/programmes-3.json');
+        const { default: manifest } = await import('../../../data/verified/programme-curriculum-sources-1.json');
+        const source = manifest.rows[0]!;
+        const i = validateProgrammeReferences([p1, p2, p3]).find(row => row.sourceId === source.sourceId)!;
+        const institution = {
+            _id: 'college-id', name: i.institutionName, slug: 'exact', cityName: i.city, stateName: i.state,
+            status: 'published', isDeleted: false, contact: { website: i.officialWebsite },
+            dataSourceNote: `Source (${i.sourceId}): ${i.rankingSource}. Identity reviewed.`,
+        };
+        const exact = { ...relation, institution, collegeName: institution.name, collegeSlug: institution.slug, courseName: source.programmeName,
+            provenance: { sourceId: source.sourceId, programmeSourceUrl: source.programmeSourceUrl, retrievedOn: source.programmeRetrievedOn } };
+        reads.aggregate.mockResolvedValue([exact]);
+        expect(await listCourseCollegeFeeOptions(id, { curriculum: true })).toEqual([expect.objectContaining({
+            curriculumReference: expect.objectContaining({ sourceUrl: source.sourceUrl, sourceKind: source.sourceKind, reviewedOn: manifest.retrievedOn }),
+        })]);
+        expect((await listCourseCollegeFeeOptions(id, { curriculum: true }))[0]).not.toHaveProperty('institution');
+        expect((await listCourseCollegeFeeOptions(id))[0]).not.toHaveProperty('curriculumReference');
+        for (const changed of [
+            { ...exact, institution: { ...institution, cityName: 'Different campus' } },
+            { ...exact, institution: { ...institution, isDeleted: true } },
+            { ...exact, institution: { ...institution, dataSourceNote: 'Identity edited' } },
+            { ...exact, provenance: { ...exact.provenance, programmeSourceUrl: 'https://wrong.example.edu/' } },
+            { ...exact, provenance: { ...exact.provenance, retrievedOn: '2026-12-24' } },
+        ]) {
+            reads.aggregate.mockResolvedValue([changed]);
+            expect((await listCourseCollegeFeeOptions(id, { curriculum: true }))[0]).not.toHaveProperty('curriculumReference');
+        }
+        reads.aggregate.mockResolvedValue([exact, exact]);
+        expect((await listCourseCollegeFeeOptions(id, { curriculum: true })).every(row => !row.curriculumReference)).toBe(true);
+    });
+});

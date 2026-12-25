@@ -18,3 +18,12 @@ export async function readLoanCatalogue<T extends Parameters<typeof isDemoLoanPr
         return { providers: error.getFallback() as T[], available: false };
     }
 }
+
+/** Distinguish a failed detail lookup, partial detail, and healthy missing row. */
+export async function readLoanDetail<T>(load:()=>Promise<T|null>):Promise<{detail:T|null;available:boolean}> {
+    try { return {detail:await withHealthyReads(load),available:true}; }
+    catch(error) {
+        if (!(error instanceof UncacheableRead)) throw error;
+        return {detail:error.getFallback() as T|null,available:false};
+    }
+}

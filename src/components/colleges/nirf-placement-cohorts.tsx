@@ -5,10 +5,10 @@ import {
     formatNirfPlacementShare,
     formatPlacementCount,
     placementEvidenceReviewedOn,
-    type NirfPlacementEvidence,
+    type PlacementDisplayEvidence,
 } from '@/lib/nirf-placement-evidence';
 
-export function NirfPlacementCohorts({ evidence }: { evidence: NirfPlacementEvidence }) {
+export function NirfPlacementCohorts({ evidence }: { evidence: PlacementDisplayEvidence }) {
     return (
         <SectionCard
             title="Historical placement outcomes by programme group"
@@ -16,9 +16,10 @@ export function NirfPlacementCohorts({ evidence }: { evidence: NirfPlacementEvid
             description={`Institution-submitted NIRF ${evidence.submissionEdition} · ${evidence.sourceCategory} category · graduation years shown below`}
         >
             <div className="mb-4 flex flex-wrap items-center gap-2">
-                <Badge tone="neutral">Official NIRF disclosure</Badge>
+                <Badge tone="neutral">{'submissionInstituteId' in evidence?'Institution-issued NIRF submission':'Official NIRF disclosure'}</Badge>
                 <Badge tone="neutral">Historical data, not a current season forecast</Badge>
             </div>
+            {'sourceScope' in evidence&&<p className="mb-3 rounded-xl border border-line bg-muted/30 p-3 text-xs leading-relaxed text-ink-soft"><strong>Institution submission, not a ranking result.</strong> {evidence.sourceScope}</p>}
             <div className="grid gap-3 sm:grid-cols-2">
                 {evidence.cohorts.map((row) => (
                     <article key={row.programmeGroup + row.graduationAcademicYear} className="min-w-0 rounded-2xl border border-line bg-muted/30 p-4">
@@ -50,7 +51,7 @@ export function NirfPlacementCohorts({ evidence }: { evidence: NirfPlacementEvid
             </div>
             <div className="mt-4 rounded-xl border border-line bg-muted/30 p-4 text-xs leading-relaxed text-ink-soft">
                 <p><strong className="text-ink">How to interpret:</strong> The share is placed ÷ students graduating in the minimum stipulated time × 100, within the same programme group and academic year. It is not a recruitment-participation placement rate. Median annual salary covers only placed graduates. NIRF programme-duration groups may include multiple branches and do not predict an individual outcome.</p>
-                <p className="mt-2">Reviewed {placementEvidenceReviewedOn} · Source ID: {evidence.sourceId}</p>
+                <p className="mt-2">Reviewed {placementEvidenceReviewedOn} · {'submissionInstituteId' in evidence?'NIRF submission ID: '+evidence.submissionInstituteId:'Source ID: '+evidence.sourceId}</p>
                 <a className="mt-2 inline-block break-words font-semibold text-navy-700 underline underline-offset-2" href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Open official NIRF placement and higher studies disclosure (PDF)</a>
             </div>
         </SectionCard>

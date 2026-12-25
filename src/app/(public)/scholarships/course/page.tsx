@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { LinkTileGrid, SectionCard } from '@/components/shared/content-blocks';
+import { withHealthyReads, UncacheableRead } from '@/lib/db-read-context';
 import { EmptyState } from '@/components/ui/primitives';
 import { distinctScholarshipCourseIds } from '@/db/repositories/finance.repository';
 import { listCourseOptionsByIds } from '@/db/repositories/course.repository';
@@ -16,8 +17,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function ScholarshipsByCourseIndexPage() {
-    const courseIds = await distinctScholarshipCourseIds();
-    const courses = await listCourseOptionsByIds(courseIds, 200);
+    const loaded = await withHealthyReads(async()=>listCourseOptionsByIds(await distinctScholarshipCourseIds(),200)).catch(error=>{if(error instanceof UncacheableRead)return null;throw error;});
+    const courses = loaded??[];
 
     // Group by stream so a long list stays scannable.
     const byCategory = courses.reduce<Record<string, typeof courses>>((acc, course) => {
@@ -39,7 +40,7 @@ export default async function ScholarshipsByCourseIndexPage() {
             <PageHeader
                 eyebrow="Directory"
                 title="Scholarships by course"
-                description="Only courses with at least one scholarship mapped to them are listed here, so every link leads to real results."
+                description="Browse recorded course associations. These are catalogue references, not proof of personal eligibility."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Scholarships', href: '/scholarships' },
@@ -56,11 +57,11 @@ export default async function ScholarshipsByCourseIndexPage() {
             />
 
             <div className="shell space-y-4 py-6">
-                {courses.length === 0 ? (
+                {!loaded ? <EmptyState icon="Award" title="Course scholarship directory unavailable" description="Browse official programme sources while the catalogue recovers." action={<Link href="/scholarship-finder" className="font-semibold underline">Official source finder</Link>} /> : courses.length === 0 ? (
                     <EmptyState
                         icon="Award"
                         title="No course-specific scholarships yet"
-                        description="Scholarships currently listed apply across programmes rather than to a single course."
+                        description="This does not mean there are no scholarships for these courses. Browse provider references and programme rules."
                         action={
                             <Link
                                 href="/scholarships"

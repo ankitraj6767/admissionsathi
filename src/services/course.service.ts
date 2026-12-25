@@ -162,10 +162,11 @@ export const getCourseSection = cache(cached(
         return toPlain({
             course,
             specializations: section === 'specializations' ? await listSpecializations(id) : [],
-            colleges: section === 'fees' ? await listCourseCollegeFeeOptions(id) : [],
+            colleges: section === 'fees' || section === 'admission' || section === 'syllabus'
+                ? await listCourseCollegeFeeOptions(id, { curriculum: section === 'syllabus' }) : [],
         });
     },
-    ['course-section-programme-sources-v2'],
+    ['course-section-programme-sources-v3'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));
 

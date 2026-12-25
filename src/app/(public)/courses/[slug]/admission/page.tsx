@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { GuideContent } from '@/components/shared/guide-content';
+import { CourseProgrammeSourceExamples } from '@/components/courses/course-programme-source-examples';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 
 export async function generateMetadata({
@@ -24,7 +25,7 @@ export default async function CourseAdmissionPage({
         <CourseSubpage slug={slug} kind="admission">
             {(detail) => {
                 if ('redirectTo' in detail) return null;
-                const { course } = detail;
+                const { course, colleges } = detail;
                 const exams = (course.entranceExams ?? []) as unknown as {
                     _id: string;
                     slug: string;
@@ -62,6 +63,8 @@ export default async function CourseAdmissionPage({
                                 </ul>
                             </SectionCard>
                         ) : null}
+
+                        <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="admission" />
 
                         <SectionCard title="Find the current official requirements" icon="Landmark" description="Check actual institution notices and designated counselling authorities; a course overview is not an application portal.">
                             <div className="grid gap-2 sm:grid-cols-2">

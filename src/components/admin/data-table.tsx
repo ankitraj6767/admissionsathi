@@ -92,7 +92,8 @@ export function DataTable({
     const [pending, startTransition] = useTransition();
     const bulkEnabled = canUpdate && bulkStatusOptions.length > 0;
     const isClosedRow = (row: Record<string, unknown>) => resourceKey === 'users' && row.closedAccount === true;
-    const rowIds = rows.filter(row => !isClosedRow(row)).map((row) => String(row._id));
+    const isHistoricalRanking = (row: Record<string, unknown>) => resourceKey === 'rankings' && row.historicalRankingLocked === true;
+    const rowIds = rows.filter(row => !isClosedRow(row) && !isHistoricalRanking(row)).map((row) => String(row._id));
     const selectedIds = bulkEnabled ? selected.filter((id) => rowIds.includes(id)) : [];
     const allSelected = rowIds.length > 0 && selectedIds.length === rowIds.length;
     const columnCount = columns.length + (bulkEnabled ? 1 : 0) + 1;
@@ -201,9 +202,10 @@ export function DataTable({
                             const label = String(readPath(row, titleField) || id);
                             const checked = selectedIds.includes(id);
                             const closed = isClosedRow(row);
+                            const pinned = isHistoricalRanking(row);
                             const rowEditable = canUpdate && !closed;
                             return <tr key={id} className={cn('border-b border-line/70 last:border-0 hover:bg-page/50', checked && 'bg-orange-50/40')}>
-                                {bulkEnabled ? <td className="p-3"><input type="checkbox" aria-label={'Select ' + label} checked={checked} disabled={pending || closed}
+                                {bulkEnabled ? <td className="p-3"><input type="checkbox" aria-label={'Select ' + label} checked={checked} disabled={pending || closed || pinned}
                                     onChange={(event) => setSelected((previous) => event.target.checked ? [...new Set([...previous.filter((key) => rowIds.includes(key)), id])] : previous.filter((key) => key !== id))}
                                     className="h-4 w-4 accent-orange" /></td> : null}
                                 {columns.map((column) => <td key={column.name} className="max-w-[250px] break-words px-3 py-3">{renderCell(column, row)}</td>)}
@@ -215,7 +217,8 @@ export function DataTable({
                                             <span className="hidden sm:inline">{rowEditable ? 'Edit' : 'View'}</span>
                                         </Link>
                                         {closed ? <Badge tone="red">Self-closed</Badge> : null}
-                                        {canDelete && !closed ? <button type="button" aria-label={'Delete ' + label} title={'Delete ' + label} disabled={pending} onClick={() => remove(row, label)}
+                                        {pinned ? <Badge tone="neutral">Source-pinned</Badge> : null}
+                                        {canDelete && !closed && !pinned ? <button type="button" aria-label={'Delete ' + label} title={'Delete ' + label} disabled={pending} onClick={() => remove(row, label)}
                                             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-soft hover:border-red-alert/40 hover:text-red-alert disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-alert">
                                             <Trash2 className="h-4 w-4" aria-hidden />
                                         </button> : null}

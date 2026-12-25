@@ -724,6 +724,19 @@ export async function aggregateCollegeRating(
         valueForMoney: rating.valueForMoney ?? 0 };
 }
 
+/** Public shortlist review counts and means from the approved non-demo set,
+ * never the potentially stale denormalized college rating. One bounded batch. */
+export async function aggregateComparisonReviewRatings(collegeIds:string[]):Promise<{_id:Types.ObjectId;count:number;average:number}[]> {
+    const ids=collegeIds.slice(0,4).filter(id=>Types.ObjectId.isValid(id)).map(id=>new Types.ObjectId(id));
+    if(!ids.length)return [];
+    return aggregateLean<{_id:Types.ObjectId;count:number;average:number}>(Review,[
+        {$match:{...publicApprovedReviewFilter(),college:{$in:ids}}},
+        {$project:{college:1,'ratings.overall':1}},
+        ...publicReviewCollegeJoin(),
+        {$group:{_id:'$college',count:{$sum:1},average:{$avg:'$ratings.overall'}}},
+    ]);
+}
+
 /** Colleges that actually have approved reviews — used for the hub filter. */
 export async function listReviewedColleges(
     limit = 40,

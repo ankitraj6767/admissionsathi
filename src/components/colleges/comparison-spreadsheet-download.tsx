@@ -15,6 +15,7 @@ export function ComparisonSpreadsheetDownload({ snapshot }: { snapshot: PublicCo
             <div className="min-w-0">
                 <h3 id="public-spreadsheet-heading" className="text-sm font-extrabold text-navy-900">Share-safe spreadsheet</h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">Download the currently loaded {snapshot.colleges.length}-college public comparison, with exact recorded numbers, units, reporting years, source status and research links. Free-form source notes, personal worksheet notes and internal or share IDs are excluded.</p>
+                {snapshot.availability==='partial'?<p className="mt-1 text-xs font-semibold text-orange-700">Partial catalogue read: fields that could not be retrieved are unknown.</p>:null}
                 <p className="mt-1.5 text-xs font-semibold text-navy-700">{summary.partial} of {summary.fields} supported metric rows have at least one value not reported. Missing values remain distinct from recorded zeros; this is not a quality score.</p>
             </div>
             <div className="min-w-0 space-y-1.5">

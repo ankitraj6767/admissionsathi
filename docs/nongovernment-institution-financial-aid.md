@@ -1,0 +1,5 @@
+# Ownership-aware institutional financial aid references
+
+15 issuer policy or aid reference pages, for 15 exact private/deemed source-listed institutions. The reviewed links appear in the existing separate official financial-aid panel, never replace recorded scholarship HTML (nonblank editor fields suppress these new references), and create neither fees, scholarship records nor canonical programme relationships. The source review date is 26 December 2026; period and historic/undated scope are labelled per row.
+
+No numeric award, fee, currency, refundable-charge or annual-total claim is transcribed. Where an issuer schedule has such facts, the source alone remains authoritative. Confirm exact intake, programme, category, amounts, charge component basis and renewals directly with the issuer. No entitlement, currently open status or award guarantee. The matcher requires exact name, city/state, website, actual ownership and full official government-list/issuer provenance note; no fuzzy joins, unverified aliases or DB mutation.

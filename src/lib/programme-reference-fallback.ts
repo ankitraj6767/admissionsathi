@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { matchReviewedUnderservedProgrammeInstitution } from './underserved-ug-programme-references';
+import { matchReviewedNongovernmentProgrammeInstitution } from './nongovernment-programme-references';
 import { matchReviewedRankNeutralProgrammeInstitution, type RankNeutralProgrammeReferenceInstitution } from './rank-neutral-programme-references';
 import programme1 from '../../data/verified/programmes-1.json';
 import programme2 from '../../data/verified/programmes-2.json';
@@ -112,7 +113,7 @@ try {
     // Fail closed on malformed/differently sourced evidence.
 }
 type CollegeIdentity = {
-    _id: unknown; name: string; cityName?: string | null; stateName?: string | null;
+    _id: unknown; name: string; cityName?: string | null; stateName?: string | null; ownership?: string | null;
     status?: string; isDeleted?: boolean; contact?: { website?: string | null } | null; dataSourceNote?: string | null;
     courses?: readonly unknown[] | null;
 };
@@ -152,7 +153,7 @@ export function programmeReferenceCandidate(college: CollegeIdentity, activeProg
     // Denormalised college.courses may hold editor-defined links even if joining
     // records have not been loaded; never pretend those records don't exist.
     if (activeProgrammes.length || college.courses?.length) return null;
-    return matchReviewedProgrammeInstitution(college) ?? matchReviewedUnderservedProgrammeInstitution(college) ?? matchReviewedRankNeutralProgrammeInstitution(college);
+    return matchReviewedProgrammeInstitution(college) ?? matchReviewedUnderservedProgrammeInstitution(college) ?? matchReviewedRankNeutralProgrammeInstitution(college) ?? matchReviewedNongovernmentProgrammeInstitution(college);
 }
 
 /** No stored relation of ANY status may exist. Read uncertainty is not absence.

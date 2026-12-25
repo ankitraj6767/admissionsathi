@@ -15,7 +15,7 @@ import { markReadFailure } from '@/lib/db-read-context';
 import { bookingDateLabel, dashboardInternalLink, dashboardWebLink, formatLoanTenure, groupDashboardBookings, predictionInputFacts } from '@/lib/dashboard-presentation';
 
 const mocks = vi.hoisted(() => ({
-    actor: vi.fn(), listSaved: vi.fn(), grouped: vi.fn(), bookings: vi.fn(), predictions: vi.fn(), loans: vi.fn(), notifications: vi.fn(),
+    actor: vi.fn(), listSaved: vi.fn(), grouped: vi.fn(), bookings: vi.fn(), predictions: vi.fn(), loans: vi.fn(), loanEnquiries: vi.fn(), notifications: vi.fn(),
     removeSaved: vi.fn(), cancel: vi.fn(), reschedule: vi.fn(), feedback: vi.fn(),
     pathname: '/dashboard', refresh: vi.fn(), signOut: vi.fn(), flush: vi.fn(),
 }));
@@ -27,6 +27,7 @@ vi.mock('@/lib/auth/session', () => ({ requireAuthPage: mocks.actor }));
 vi.mock('@/services/saved.service', () => ({ listSavedItems: mocks.listSaved, listSavedItemsGrouped: mocks.grouped }));
 vi.mock('@/services/counselling.service', () => ({ getBookingsForUser: mocks.bookings }));
 vi.mock('@/services/predictor.service', () => ({ listUserPredictionSessions: mocks.predictions }));
+vi.mock('@/services/loan-enquiry-history.service', () => ({ getOwnerLoanEnquiryHistory: mocks.loanEnquiries }));
 vi.mock('@/services/finance.service', () => ({ listUserLoanCalculations: mocks.loans }));
 vi.mock('@/services/notification.service', () => ({ listUserNotifications: mocks.notifications }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (data: unknown) => data }));
@@ -44,6 +45,7 @@ beforeEach(() => {
     mocks.bookings.mockResolvedValue([]);
     mocks.predictions.mockResolvedValue([]);
     mocks.loans.mockResolvedValue([]);
+    mocks.loanEnquiries.mockResolvedValue([]);
     mocks.notifications.mockResolvedValue([]);
     mocks.cancel.mockResolvedValue({ ok: true, message: 'Cancelled.' });
     mocks.reschedule.mockResolvedValue({ ok: true, message: 'Rescheduled.' });

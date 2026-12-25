@@ -3,6 +3,7 @@ import manifest from '../../data/verified/institution-contact-evidence-1.json';
 import { matchReviewedProgrammeInstitution } from './programme-reference-fallback';
 import { getRanklessInstitutionContactEvidence, ranklessInstitutionContactReviewedOn } from './institution-contact-evidence-cohort2';
 import { getThirdInstitutionContactEvidence, thirdInstitutionContactReviewedOn } from './institution-contact-evidence-cohort3';
+import { getNongovernmentInstitutionContactEvidence, nongovernmentInstitutionContactReviewedOn } from './nongovernment-institution-contact-evidence';
 
 const domains: Record<string,string> = {
     'IR-E-U-0456':'iitm.ac.in','IR-E-I-1074':'iitd.ac.in','IR-E-I-1075':'iitk.ac.in',
@@ -49,7 +50,7 @@ const schema=z.object({
 export type InstitutionContactEvidence=z.infer<typeof rowSchema>;
 export function validateInstitutionContactEvidence(input:unknown) { return schema.parse(input); }
 const reviewed=schema.safeParse(manifest);
-export const institutionContactReviewedOn=reviewed.success?reviewed.data.retrievedOn:(ranklessInstitutionContactReviewedOn??thirdInstitutionContactReviewedOn);
+export const institutionContactReviewedOn=reviewed.success?reviewed.data.retrievedOn:(ranklessInstitutionContactReviewedOn??thirdInstitutionContactReviewedOn??nongovernmentInstitutionContactReviewedOn);
 
 /** Keep source references separate from administrator contact fields. Require
  * exact published identity, provenance, name, location and reviewed website. */
@@ -62,5 +63,7 @@ export function getInstitutionContactEvidence(college:Parameters<typeof matchRev
         }
     }
     const existing=getRanklessInstitutionContactEvidence(college);
-    return existing.length?existing:getThirdInstitutionContactEvidence(college);
+    if(existing.length)return existing;
+    const third=getThirdInstitutionContactEvidence(college);
+    return third.length?third:getNongovernmentInstitutionContactEvidence(college);
 }

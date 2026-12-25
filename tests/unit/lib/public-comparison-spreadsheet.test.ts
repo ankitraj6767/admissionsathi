@@ -23,6 +23,7 @@ const comparison: ComparisonPayload = {
         { group: 'Ranking & rating', label: 'NIRF category rank', values: [3, 4, 1], comparisonKeys: ['2025:engineering', '2025:management', '2025:engineering'] },
         { group: 'Ranking & rating', label: 'Student rating', values: [null, 4.2, 5] },
         { group: 'Ranking & rating', label: 'Reviews recorded', values: [0, 8, 1000] },
+        { group: 'Fees', label: 'Recorded fee currency', values: ['INR', 'INR', 'INR'] },
         { group: 'Fees', label: 'Listed annual fee (from)', values: [0, 123456.78, 999999] },
         { group: 'Fees', label: 'Listed annual fee (up to)', values: [null, 250001, 999999] },
         { group: 'Fees', label: 'Hostel fee (from)', values: [null, 50000, 999999] },
@@ -63,12 +64,20 @@ describe('allowlisted public comparison spreadsheet', () => {
         expect(count.fields).toBe(snapshot.metrics.length);
         expect(count.partial).toBe(snapshot.metrics.length - 1);
     });
+    it('does not export annual scalar values if currency is absent or foreign',()=>{
+        const copy=structuredClone(comparison);
+        copy.rows.find(row=>row.label==='Recorded fee currency')!.values=['USD',null,'INR'];
+        expect(row(buildPublicComparisonSpreadsheet(copy),'Listed annual fee (from)').values).toEqual([null,null,null]);
+        copy.rows=copy.rows.filter(row=>row.label!=='Recorded fee currency');
+        expect(row(buildPublicComparisonSpreadsheet(copy),'Listed annual fee (from)').values).toEqual([null,null,null]);
+    });
     it('keeps rank scope explicit and does not crown any winner or mix categories/years', () => {
         const snapshot = buildPublicComparisonSpreadsheet(comparison);
         expect(row(snapshot, 'NIRF overall rank').interpretation).toContain('Do not compare');
         expect(row(snapshot, 'NIRF category rank').interpretation).toContain('Do not compare');
         const same = structuredClone(comparison);
         same.rows.find(m => m.label === 'NIRF category rank')!.comparisonKeys = ['2025:engineering', '2025:engineering', null];
+        same.rows.find(m => m.label === 'NIRF category rank')!.sourceUrls = ['https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html','https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html',null];
         expect(row(buildPublicComparisonSpreadsheet(same), 'NIRF category rank').interpretation).toContain('one or more colleges are not reported');
         expect(row(buildPublicComparisonSpreadsheet(same), 'NIRF category rank').interpretation).toContain('No winner');
     });

@@ -1,13 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { siteConfig } from '@/config/site';
-import { normalizeComparisonSlugs } from '@/lib/college-comparison';
+import { normalizeComparisonSlugs, formatComparisonValue } from '@/lib/college-comparison';
 import { renderTablePdf, type PdfTableSection } from '@/lib/pdf/table-pdf';
 import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
+import { buildPublicComparisonSpreadsheet,publicComparisonProfileLink,type PublicComparisonSpreadsheet } from '@/lib/public-comparison-spreadsheet';
 import { formatDate } from '@/lib/utils';
 import {
     buildComparison,
-    formatComparisonValue,
     getComparisonByShareId,
 } from '@/services/comparison.service';
 
@@ -23,17 +23,26 @@ import {
  */
 export const dynamic = 'force-dynamic';
 
-/** Turns the flat comparison matrix into one PDF section per attribute group. */
-function toSections(rows: Awaited<ReturnType<typeof buildComparison>>['rows']): PdfTableSection[] {
-    const sections: PdfTableSection[] = [];
-
-    for (const row of rows) {
-        const cells = [row.label, ...row.values.map((value) => formatComparisonValue(row.label, value))];
-        const existing = sections.find((section) => section.heading === row.group);
-        if (existing) existing.rows.push(cells);
-        else sections.push({ heading: row.group, rows: [cells] });
+/** Use the same exact allowlisted public projection as CSV; never the raw
+ * catalogue/admin note rows, private share metadata or raw database IDs. */
+function toSections(snapshot:PublicComparisonSpreadsheet):PdfTableSection[] {
+    const sections:PdfTableSection[]=[{heading:'Selected public institutions',rows:[
+        ['Institution',...snapshot.colleges.map(c=>c.name)],
+        ['Public profile',...snapshot.colleges.map(c=>publicComparisonProfileLink(siteConfig.url,c.slug))],
+        ...['courses','fees','placements','reviews'].map(section=>[section+' profile',...snapshot.colleges.map(c=>publicComparisonProfileLink(siteConfig.url,c.slug,section))]),
+        ['Profile source status',...snapshot.colleges.map(c=>c.sourceStatus==='source-recorded'?'Profile source recorded; separate metric evidence required':c.sourceStatus==='demonstration'?'Demonstration figures hidden':'Source not confirmed')],
+        ...(snapshot.contexts??[]).map(row=>[row.label,...row.values.map(value=>value??'Not reported')]),
+    ]}];
+    for(const metric of snapshot.metrics){
+        const values=metric.values.map(value=>typeof value==='number'&&metric.unit.startsWith('INR')?String(value):formatComparisonValue(metric.label,value));
+        const row=[metric.label+' ('+metric.unit+')',...values];
+        const existing=sections.find(section=>section.heading===metric.group);
+        const rows=[row,...(metric.sourceUrls?.some(Boolean)?[['NIRF source table',...metric.sourceUrls.map(url=>url??'Not reported')]]:[])];
+        // The interpretation is shared evidence scope, not free-form record text.
+        if(metric.label==='NIRF overall rank'||metric.label==='NIRF category rank')rows.push(['Rank scope: '+metric.interpretation,...snapshot.colleges.map(()=>'')]);
+        if(existing)existing.rows.push(...rows);
+        else sections.push({heading:metric.group,rows});
     }
-
     return sections;
 }
 
@@ -68,22 +77,27 @@ export async function GET(request: NextRequest) {
         }
 
         const comparison = await buildComparison(slugs);
-        if (comparison.colleges.length === 0) {
+        if(comparison.availability==='unavailable'||comparison.catalogueAvailable===false){
+            return NextResponse.json({error:'The comparison catalogue is temporarily unavailable.'},{status:503,headers:responseHeaders});
+        }
+        const snapshot=buildPublicComparisonSpreadsheet(comparison);
+        if (snapshot.colleges.length === 0) {
             return NextResponse.json({ error: 'No published colleges matched.' }, { status: 404, headers: responseHeaders });
         }
 
         const pdf = renderTablePdf({
             title: 'College Comparison',
-            subtitle: `${comparison.colleges.map((college) => college.name).join('  ·  ')}   |   Generated ${formatDate(new Date())}`,
-            columns: ['Parameter', ...comparison.colleges.map((college) => college.shortName || college.name)],
-            columnWidths: [1.7, ...comparison.colleges.map(() => 1)],
-            sections: toSections(comparison.rows),
+            subtitle: `${snapshot.colleges.length} loaded public institutions | Generated ${formatDate(new Date())}`,
+            columns: ['Metric', ...snapshot.colleges.map((_college,index) => 'College '+(index+1))],
+            columnWidths: [1.7, ...snapshot.colleges.map(() => 1)],
+            wrapCells:true,
+            sections: toSections(snapshot),
             footerNote: `${siteConfig.name} — ${siteConfig.tagline} · ${siteConfig.url}`,
             disclaimer:
-                'Not reported means no suitable recorded value, not zero. Source notes and reporting years are shown as recorded, not independent verification. Demonstration figures are hidden. Verify fees, dates and placements with the institute or official authority.',
+                (snapshot.availability==='partial'?'Some catalogue evidence was temporarily unavailable; missing values are not zero. ':'')+'Not reported is not zero. Profile sources and exact rank edition links are not independent validation of every metric. INR amounts require recorded currency where applicable; verify fee schedules, years, periods and placement cohorts. Demonstration figures, free-form notes and private IDs are excluded.',
         });
 
-        const fileName = `admission-sathi-comparison-${comparison.colleges
+        const fileName = `admission-sathi-comparison-${snapshot.colleges
             .map((college) => college.slug)
             .join('-')
             .slice(0, 80)}.pdf`;

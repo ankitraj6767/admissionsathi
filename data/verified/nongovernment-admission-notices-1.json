@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Private and deemed institution issuer admission reference notices; dates and eligibility policy excerpts only, not live status or stored admissions data",
+  "rows": [
+    {
+      "id": "ashoka-2027-ug",
+      "sourceId": "issuer-private-ashoka-university",
+      "institutionName": "Ashoka University",
+      "city": "Sonipat",
+      "state": "Haryana",
+      "ownership": "Private",
+      "officialWebsite": "https://www.ashoka.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=5",
+      "campusScope": "Sonipat undergraduate campus",
+      "programme": "Undergraduate programme",
+      "cycle": "August 2027 intake",
+      "sourceUrl": "https://www.ashoka.edu.in/undergraduate-admissions-timelines/?hl=en-IN",
+      "summary": "The schedule identifies four regular application rounds plus a separate AMC round. The official policy requires round-specific assessments and one fresh or transfer application in a cycle.",
+      "limitation": "Round 4 dates and semester commencement are explicitly subject to change; check programme-specific assessment and eligibility policy. A deadline or assessment date does not establish an invitation or acceptance.",
+      "milestones": [
+        {
+          "label": "Round 1 application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-23"
+          }
+        },
+        {
+          "label": "Round 2 application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-20"
+          }
+        },
+        {
+          "label": "Round 2 mandatory assessment",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-31"
+          }
+        },
+        {
+          "label": "Round 3 application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-04-14"
+          }
+        },
+        {
+          "label": "Round 4 application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-05-23"
+          }
+        }
+      ],
+      "relatedUrl": "https://www.ashoka.edu.in/undergraduate-admissions-related-policies/"
+    },
+    {
+      "id": "flame-2027-ug",
+      "sourceId": "issuer-private-flame-university",
+      "institutionName": "FLAME University",
+      "city": "Lavale",
+      "state": "Maharashtra",
+      "ownership": "Private",
+      "officialWebsite": "https://www.flame.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=13",
+      "campusScope": "Lavale undergraduate campus",
+      "programme": "Undergraduate programme",
+      "cycle": "2027 intake",
+      "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+      "summary": "The institution describes online admission cycles, an assessment or approved alternative score route, an essay and interview. Certain quantitative majors have school mathematics requirements.",
+      "limitation": "The issuer says dates may change. Specific assessment routes and major eligibility depend on the official policy; no guarantee of a test invitation, personal eligibility or current intake.",
+      "milestones": [
+        {
+          "label": "Early decision application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-29"
+          }
+        },
+        {
+          "label": "Online cycle I application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-03"
+          }
+        },
+        {
+          "label": "Online cycle II application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-01"
+          }
+        },
+        {
+          "label": "Online cycle III application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-28"
+          }
+        },
+        {
+          "label": "Online cycle IV final application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-05-02"
+          }
+        }
+      ],
+      "relatedUrl": "https://www.flame.edu.in/admissions/ug/minimum-eligibility"
+    },
+    {
+      "id": "ahmedabad-2027-early-ug",
+      "sourceId": "issuer-private-ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "officialWebsite": "https://ahduni.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=3",
+      "campusScope": "Ahmedabad campus; early admission rounds exclude BTech",
+      "programme": "Undergraduate programmes except BTech",
+      "cycle": "2027 early admission",
+      "sourceUrl": "https://ahduni.edu.in/admission/undergraduate-admission/admission-calendar",
+      "summary": "The 2027 early rounds consider school Class 10–11 results and require Class 12 results under offer conditions. Programme-specific rules differ.",
+      "limitation": "The source excludes BTech from these early rounds and has not announced BTech dates in this section. Do not use these dates for engineering or assume an offer guarantees a seat.",
+      "milestones": [
+        {
+          "label": "Early admission round 3 application period",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-12-09",
+            "endDate": "2026-12-31"
+          }
+        },
+        {
+          "label": "Early round 1 scheduled decision",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-15"
+          }
+        },
+        {
+          "label": "Early round 2 scheduled decision",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-10"
+          }
+        },
+        {
+          "label": "Early round 3 scheduled decision",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-04-30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nirma-2027-mba",
+      "sourceId": "issuer-private-nirma-university",
+      "institutionName": "Nirma University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "officialWebsite": "https://nirmauni.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=4",
+      "campusScope": "Institute of Management, Ahmedabad",
+      "programme": "MBA and MBA (HRM), general category institute route",
+      "cycle": "2027 intake",
+      "sourceUrl": "https://management.nirmauni.ac.in/announcement/announcement-the-last-date-for-submission-of-online-applications-for-mba-and-mba-hrm-programmes-has-been-extended-to-january-18-2027/",
+      "summary": "The institute announced an extended application deadline. Its general-category policy requires a recognized bachelor’s degree or equivalent with at least 50% aggregate or equivalent CGPA, CAT and a separate institute application.",
+      "limitation": "ACPC, NRI and international routes have separate conditions. Selection policy includes further assessment and is subject to applicable approval; no guaranteed admission.",
+      "milestones": [
+        {
+          "label": "Extended online application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-18"
+          }
+        }
+      ],
+      "relatedUrl": "https://management.nirmauni.ac.in/admission-aid/postgraduate/mba-and-mba-hrm/",
+      "noticeDate": "2026-12-21"
+    },
+    {
+      "id": "apu-2027-msc-climate",
+      "sourceId": "issuer-private-azim-premji-university-bengaluru",
+      "institutionName": "Azim Premji University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Private",
+      "officialWebsite": "https://azimpremjiuniversity.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "campusScope": "Bengaluru only; programme page explicitly labels campus",
+      "programme": "MSc in Climate Change and Sustainability",
+      "cycle": "July 2027 intake",
+      "sourceUrl": "https://azimpremjiuniversity.edu.in/postgraduate/admissions-calendar",
+      "summary": "The programme page distinguishes a two-year track for three-year bachelor’s graduates and a one-year track for four-year bachelor’s graduates or applicants with a bachelor’s and master’s. The PG calendar provides test and interview rounds, excluding Executive MBA.",
+      "limitation": "The programme page gives 1 July 2027 as batch starting date. Check specific external-score route and application conditions separately; no assumption that a particular candidate qualifies.",
+      "milestones": [
+        {
+          "label": "Round 1 application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-24"
+          }
+        },
+        {
+          "label": "Round 2 application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-14"
+          }
+        },
+        {
+          "label": "Round 2 national entrance test",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-14"
+          }
+        },
+        {
+          "label": "Round 2 personal interviews",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-03-25",
+            "endDate": "2027-03-31"
+          }
+        },
+        {
+          "label": "Programme batch start on programme page",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-07-01"
+          }
+        }
+      ],
+      "relatedUrl": "https://azimpremjiuniversity.edu.in/programmes/msc-in-climate-change-and-sustainability"
+    },
+    {
+      "id": "ustm-2027-phd",
+      "sourceId": "issuer-private-university-science-technology-meghalaya",
+      "institutionName": "University of Science and Technology Meghalaya",
+      "city": "Baridua",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "officialWebsite": "https://www.ustm.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+      "campusScope": "Baridua, Techno City campus",
+      "programme": "Ph.D.",
+      "cycle": "2027 (A) / January intake",
+      "sourceUrl": "https://www.ustm.ac.in/admission/admission-schedule",
+      "summary": "The schedule page shows a doctoral application deadline and entrance test date, and the Ph.D. portal names the 2027 (A) batch.",
+      "limitation": "The schedule includes a pending-update message and blank dates for other programmes. Treat only the clearly labelled Ph.D. entries as provisional and recheck the doctoral notice; no undergraduate or postgraduate date is inferred.",
+      "milestones": [
+        {
+          "label": "Ph.D. application deadline",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-25"
+          }
+        },
+        {
+          "label": "Ph.D. entrance test",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-28"
+          }
+        }
+      ],
+      "relatedUrl": "https://apply.ustm.ac.in/home/ph-d/"
+    },
+    {
+      "id": "sju-2027-phd",
+      "sourceId": "issuer-private-st-joseph-university-nagaland",
+      "institutionName": "St. Joseph University",
+      "city": "Chumoukedima",
+      "state": "Nagaland",
+      "ownership": "Private",
+      "officialWebsite": "https://stjosephuniv.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=14",
+      "campusScope": "Chumoukedima, Virgin Town; notice identifies campus and January session",
+      "programme": "Ph.D. in Journalism and Mass Communication, Biotechnology, Botany or Chemistry",
+      "cycle": "January 2027 session",
+      "sourceUrl": "https://stjosephuniv.edu.in/cir/29_01_2027.pdf#page=1",
+      "summary": "The signed notice dated 18 December 2026 requires a master’s degree in the relevant subject from a recognized university with 55% marks (50% for SC/ST) and describes the entrance and interview. Qualified UGC/CSIR NET or GATE applicants are exempt from the entrance exam.",
+      "limitation": "The test is at the SJU campus and the interview might extend into a subsequent day. Time zone is not stated; the date-only schedule is preserved. Verify document and category conditions directly.",
+      "milestones": [
+        {
+          "label": "Application-form issue period",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-29"
+          }
+        },
+        {
+          "label": "Application submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-29"
+          }
+        },
+        {
+          "label": "On-campus entrance examination",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-05"
+          }
+        },
+        {
+          "label": "On-campus interview",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-15"
+          }
+        }
+      ],
+      "relatedUrl": "https://stjosephuniv.edu.in/cir/29_01_2027.pdf#page=2",
+      "noticeDate": "2026-12-18"
+    },
+    {
+      "id": "mlcu-2026-ug-pg",
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "institutionName": "Martin Luther Christian University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "officialWebsite": "https://www.mlcuniv.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+      "campusScope": "Shillong; university-wide published autumn semester 2026 schedule",
+      "programme": "Diploma, UG and PG",
+      "cycle": "Historical 2026–27 autumn intake",
+      "sourceUrl": "https://www.mlcuniv.in/admissions-apply/",
+      "summary": "The 2026 schedule identifies a common start date for admission applications and distinct class commencement dates for diploma/UG and PG programmes. The prospectus describes provisional processing when qualifying results are pending.",
+      "limitation": "Historical schedule only, not a 2027 calendar or current intake. Check programme-level eligibility and updated admission instructions.",
+      "milestones": [
+        {
+          "label": "Historical admission application opening",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-03-03"
+          }
+        },
+        {
+          "label": "Historical diploma/UG commencement",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-08-03"
+          }
+        },
+        {
+          "label": "Historical PG commencement",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-08-31"
+          }
+        }
+      ],
+      "relatedUrl": "https://www.mlcuniv.in/wp-content/uploads/2026/03/MLCU-Prospectus-2026-27_02Mar2026.pdf#page=13"
+    },
+    {
+      "id": "vignan-2027-vsat",
+      "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+      "institutionName": "Vignan's Foundation for Science, Technology and Research",
+      "city": "Vadlamudi",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.vignan.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Deemed%20University/1452975_Consolidated-Deemed-Universities-List.pdf#page=1",
+      "campusScope": "Vadlamudi issuer admissions page; not Hyderabad branch",
+      "programme": "B.Tech., B.Pharmacy, B.Sc. (Hons) Agriculture and Pharm-D",
+      "cycle": "2027 admissions policy",
+      "sourceUrl": "https://www.vignan.ac.in/admissions.php",
+      "summary": "The 2027 page lists V-SAT for the identified programmes as well as AP/TS EAMCET or JEE alternatives under stated conditions, and specifies age and qualifying-school aggregate criteria.",
+      "limitation": "The date graphics contain ambiguous month/day notation, so no exact applicant date is taken. Programme-specific subject conditions, alternative-test routes and eligibility must be verified; no open status or fee claim.",
+      "milestones": [],
+      "relatedUrl": "https://www.vignan.ac.in/assets/pdf/V-SAT%20Fee%20Leaflet%20-%202027.pdf#page=2"
+    },
+    {
+      "id": "krea-2026-sias-ug",
+      "sourceId": "issuer-private-krea-university",
+      "institutionName": "Krea University",
+      "city": "Sri City",
+      "state": "Andhra Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://krea.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=1",
+      "campusScope": "Sri City SIAS campus",
+      "programme": "SIAS undergraduate programme",
+      "cycle": "Historical AY 2025–26 annual report, 2026 intake",
+      "sourceUrl": "https://krea.edu.in/wp-content/uploads/2026/10/Krea-Annual-Report-2026.pdf#page=30",
+      "summary": "The annual report records a multi-stage undergraduate admission process including application, assessment or qualified-score waiver and virtual personal interaction.",
+      "limitation": "Historical description for 2026 intake, not an assertion of current selection criteria, test waiver thresholds, deadline or 2027 application availability.",
+      "milestones": [],
+      "relatedUrl": "https://krea.edu.in/sias/undergraduate-programmes/ba-bsc/"
+    }
+  ]
+}

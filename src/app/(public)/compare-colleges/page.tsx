@@ -13,6 +13,7 @@ import { buildComparison, getComparisonByShareId } from '@/services/comparison.s
 import { normalizeComparisonSlugs } from '@/lib/college-comparison';
 import { plannerCatalogueSelectionHref } from '@/lib/planner-catalogue';
 import { listFeaturedColleges } from '@/db/repositories/college.repository';
+import { withHealthyReads, UncacheableRead } from '@/lib/db-read-context';
 import { toPlain } from '@/db/repositories/base.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
@@ -64,7 +65,9 @@ export default async function CompareCollegesPage({
 
     const comparison = slugs.length > 0 ? await buildComparison(slugs) : null;
     const selected = comparison?.colleges ?? [];
-    const suggestions = selected.length === 0 ? toPlain(await listFeaturedColleges(6)) : [];
+    const failedCatalogue = comparison?.catalogueAvailable === false || comparison?.availability === 'unavailable';
+    const partial = comparison?.availability === 'partial';
+    const suggestions = selected.length === 0 && !failedCatalogue ? await withHealthyReads(async()=>toPlain(await listFeaturedColleges(6))).catch(error=>{if(error instanceof UncacheableRead)return null;throw error;}) : [];
     const missing = sharedUnavailable + slugs.length - selected.length;
 
     return (
@@ -91,7 +94,8 @@ export default async function CompareCollegesPage({
                     canRestore={!explicit}
                 />
 
-                {explicit && (missing > 0 || slugs.length === 0) && (
+                {(failedCatalogue || partial) && <p role="status" className="print:hidden rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm font-medium text-orange-700">{failedCatalogue ? 'Comparison catalogue temporarily unavailable. We cannot determine whether the selected colleges are still available.' : 'Some evidence reads are temporarily unavailable. Values that could not be retrieved are unknown, not zero.'}</p>}
+                {explicit && !failedCatalogue && (missing > 0 || slugs.length === 0) && (
                     <p role="status" className="print:hidden rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm font-medium text-orange-700">
                         {missing > 0
                             ? `${missing} selected college${missing === 1 ? ' is' : 's are'} no longer available for comparison. Choose published colleges instead.`
@@ -103,11 +107,12 @@ export default async function CompareCollegesPage({
                     <SectionCard title="Pick colleges to compare" icon="GitCompare">
                         <EmptyState
                             icon="GitCompare"
-                            title="No colleges selected yet"
-                            description="Search above, start with a published college below, or explore the college directory."
+                            title={failedCatalogue ? "Comparison temporarily unavailable" : "No colleges selected yet"}
+                            description={failedCatalogue ? "The selected profiles could not be read. Try reloading or return to the college directory." : "Search above, start with a published college below, or explore the college directory."}
                             action={<Button asChild variant="navy" size="md"><Link href="/colleges">Explore colleges</Link></Button>}
                         />
-                        {suggestions.length > 0 && (
+                        {suggestions===null?<p className="mt-3 text-sm text-ink-soft">Suggested colleges could not be loaded. Try search or return to the directory later.</p>:null}
+                        {suggestions && suggestions.length > 0 && (
                             <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                                 {suggestions.map((college) => (
                                     <li key={String(college._id)}>
@@ -125,9 +130,9 @@ export default async function CompareCollegesPage({
                     <section id="college-comparison-report" aria-labelledby="comparison-title" className="min-w-0 rounded-panel border border-line bg-white p-3 shadow-card sm:p-5 print:border-0 print:p-0 print:shadow-none">
                         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                             <div><p className="text-xs font-bold uppercase tracking-wide text-navy-600">Decision matrix</p><h2 id="comparison-title" className="text-lg font-extrabold text-navy-900">Comparing {selected.length} college{selected.length > 1 ? 's' : ''}</h2></div>
-                            <Button asChild variant="outline" size="md" className="print:hidden">
-                                {/* Server-rendered link works without JS and exports the complete matrix. */}
-                                <a href={`/api/compare/pdf?slugs=${selected.map((college) => encodeURIComponent(college.slug)).join(',')}`} download>
+                            <Button asChild variant="outline" size="md" className="print:hidden max-w-full whitespace-normal">
+                                {/* Server-derived PDF of allowlisted public metrics and exact evidence context. */}
+                                <a href={`/api/compare/pdf?slugs=${selected.map((college) => encodeURIComponent(college.slug)).join(',')}`} referrerPolicy="no-referrer" download>
                                     <Download className="h-4 w-4" aria-hidden /> Download PDF
                                 </a>
                             </Button>
@@ -147,8 +152,8 @@ export default async function CompareCollegesPage({
 
                 <div className="print:hidden"><CtaBanner
                     title="Want a second opinion on your shortlist?"
-                    description="A counsellor reviews your comparison and flags what the numbers do not show."
-                    ctaLabel="Book free counselling"
+                    description="Request guidance on your shortlist and independently confirm important application details."
+                    ctaLabel="Request counselling"
                     ctaUrl="/book-counselling?type=college"
                 /></div>
             </div>

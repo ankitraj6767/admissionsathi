@@ -10,6 +10,7 @@ describe('comparison local storage', () => {
         const { result } = renderHook(() => useComparison());
         expect(result.current.storageAvailable).toBe(false);
         act(() => { result.current.add('private-college'); });
+        act(() => { expect(result.current.replace(['private-college'])).toEqual({ persisted: false }); });
         expect(result.current.slugs).toEqual(['private-college']);
         expect(localStorage.getItem(COMPARE_STORAGE_KEY)).toBe('{private malformed data');
         expect(mocks.track).toHaveBeenCalledWith({ name: 'college_compare', properties: { count: 1 } });

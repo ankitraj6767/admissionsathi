@@ -10,6 +10,8 @@ import { getResourceDoc } from '@/services/admin/crud.service';
 import { requirePermissionPage } from '@/lib/auth/session';
 import { lockedReferenceFields } from '@/lib/admin/reference-access';
 import { can } from '@/lib/auth/rbac';
+import { importedCollegeAttribution, canonicalHistoricalRanking } from '@/lib/admin/historical-nirf-integrity';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PublicationPreflightPanel } from '@/components/admin/publication-preflight-panel';
 import { supportsPublicationReview } from '@/lib/admin/publication-preflight';
 import { publicationPublicRoute, reviewPublication } from '@/services/admin/publication-preflight.service';
@@ -45,6 +47,8 @@ export default async function AdminResourceEditPage({
     const closedAccount = resource.model === 'User' && doc.closedAccount === true;
     const editable = !closedAccount && can(actor, resource.permissions.update);
     const dedicatedReview = resource.model === 'Review';
+    const historicalCollege = resource.model === 'College' && importedCollegeAttribution(doc);
+    const historicalRanking = resource.model === 'Ranking' && Boolean(canonicalHistoricalRanking(doc));
 
     return (
         <>
@@ -68,6 +72,14 @@ export default async function AdminResourceEditPage({
                 }
             />
 
+            {historicalCollege || historicalRanking ? <section className="mb-4 rounded-panel border border-line bg-white p-4 text-sm text-ink">
+                <h2 className="font-extrabold text-navy-800">Reviewed historical NIRF attribution</h2>
+                <p className="mt-1 text-xs leading-relaxed text-ink-soft">Imported identity and historical ranking values are protected against unreviewed rewriting or removal. Source-linked ranking evidence remains reviewable; a separate reporting year or category can have its own verified record. Correct a conflicting canonical row only to its reviewed source values. Public static pages reflect the next successful deployment, not an instant edit.</p>
+                <div className="mt-2 flex flex-wrap gap-3 text-xs font-bold text-navy-700">
+                    {can(actor,'college.read')?<Link href="/admin/rankings" className="underline">Source-linked ranking records</Link>:null}
+                    {can(actor,'college.read')&&can(actor,'college.update')&&can(actor,'ranking.manage')?<Link href="/admin/catalogue-quality/coverage" className="underline">Review exact manifest coverage</Link>:null}
+                </div>
+            </section> : null}
             {supportsPublicationReview(resource.key) ? <PublicationPreflightPanel report={reviewPublication(resource, actor, doc)} editable={editable} /> : null}
             {dedicatedReview ? <>
                 <AdminResourceReadonly resource={{ ...resource, fields: resource.fields.filter(field => field.group !== 'Moderation') }} doc={doc} notice="Submitted review content, author choices and ratings are read-only. Use the moderation decision below." hideFooter />
@@ -80,7 +92,7 @@ export default async function AdminResourceEditPage({
                 docId={id}
                 initialValues={doc}
                 publicUrl={publicUrl}
-                canDelete={resource.model !== 'CounsellingBooking' && can(actor, resource.permissions.delete)}
+                canDelete={!historicalRanking && resource.model !== 'CounsellingBooking' && can(actor, resource.permissions.delete)}
             /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} notice={closedAccount ? 'Closed by the account owner. This historical reference cannot be restored or reassigned.' : undefined} />}
         </>
     );

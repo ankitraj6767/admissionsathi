@@ -10,13 +10,18 @@ type IdentityEvidenceRecord = {
 
 const sensitiveKey = /^(?:token|access[_-]?token|auth|authorization|api[_-]?key|password|secret|signature|session(?:[_-]?id)?|sid|credential|x-amz-.*)$/i;
 
-export function loanProviderIdentityEvidence(record: IdentityEvidenceRecord, now = new Date()) {
-    if (record.sourceScope !== 'identity-only' || !record.sourceNote || record.sourceNote.trim().length < 12 || record.sourceNote.length > 600) return null;
-    const url = safeCatalogueEvidenceUrl(record.sourceUrl);
+export function recordedLoanInformationUrl(value: unknown): string | null {
+    const url = safeCatalogueEvidenceUrl(value);
     if (!url) return null;
     const parsedUrl = new URL(url);
     if ([...parsedUrl.searchParams.keys(), ...new URLSearchParams(parsedUrl.hash.slice(1)).keys()].some(key => sensitiveKey.test(key))) return null;
-    if (!record.sourceRetrievedAt) return null;
+    return url;
+}
+
+export function loanProviderIdentityEvidence(record: IdentityEvidenceRecord, now = new Date()) {
+    if (record.sourceScope !== 'identity-only' || !record.sourceNote || record.sourceNote.trim().length < 12 || record.sourceNote.length > 600) return null;
+    const url = recordedLoanInformationUrl(record.sourceUrl);
+    if (!url || !record.sourceRetrievedAt) return null;
     if (typeof record.sourceRetrievedAt === 'string' && !/^\d{4}-\d{2}-\d{2}(?:$|T)/.test(record.sourceRetrievedAt)) return null;
     const retrieved = new Date(record.sourceRetrievedAt);
     if (!Number.isFinite(retrieved.getTime())) return null;
@@ -34,6 +39,7 @@ type RecordedTerms = {
     maxLoanAmountWithoutCollateral?: number | null;
     collateralRequiredAbove?: number | null;
     processingFeePercent?: number | null;
+    processingFeeNote?: string | null;
     moratoriumMonths?: number | null;
     maxTenureYears?: number | null;
     processingTimeDays?: string | null;
@@ -42,8 +48,8 @@ type RecordedTerms = {
 
 /** Identifies whether a table adds information, not whether any recorded term is verified. */
 export function hasRecordedLoanTerms(record: RecordedTerms): boolean {
-    return [record.interestRateMin, record.interestRateMax, record.maxLoanAmount,
-        record.maxLoanAmountWithoutCollateral, record.collateralRequiredAbove, record.processingFeePercent,
-        record.moratoriumMonths, record.maxTenureYears].some(recordedLoanNumber)
-        || Boolean(record.processingTimeDays?.trim()) || record.coversAbroad === true;
+    return [record.interestRateMin, record.interestRateMax, record.processingFeePercent]
+        .some(value=>recordedLoanNumber(value)&&value<=100)
+        || [record.maxLoanAmount,record.maxLoanAmountWithoutCollateral,record.collateralRequiredAbove,record.moratoriumMonths,record.maxTenureYears].some(recordedLoanNumber)
+        || Boolean(record.processingFeeNote?.trim()) || Boolean(record.processingTimeDays?.trim()) || record.coversAbroad === true;
 }

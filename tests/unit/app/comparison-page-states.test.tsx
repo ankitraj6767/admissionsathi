@@ -1,0 +1,26 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { afterEach, expect,it,vi } from 'vitest';
+const mocks=vi.hoisted(()=>({build:vi.fn(),share:vi.fn(),suggestions:vi.fn()}));
+vi.mock('@/services/comparison.service',()=>({buildComparison:mocks.build,getComparisonByShareId:mocks.share}));
+vi.mock('@/db/repositories/college.repository',()=>({listFeaturedColleges:mocks.suggestions}));
+vi.mock('@/db/repositories/base.repository',()=>({toPlain:(value:unknown)=>value}));
+vi.mock('@/components/colleges/comparison-toolbar',()=>({ComparisonToolbar:()=> <p>Choose colleges</p>}));
+vi.mock('@/components/colleges/comparison-matrix',()=>({ComparisonMatrix:()=> <p>Matrix</p>}));
+vi.mock('@/components/colleges/comparison-spreadsheet-download',()=>({ComparisonSpreadsheetDownload:()=> <p>CSV</p>}));
+import CompareCollegesPage from '@/app/(public)/compare-colleges/page';
+afterEach(()=>vi.resetAllMocks());
+it('distinguishes failed catalogue lookup from confirmed unavailable colleges without clearing selections into suggestions',async()=>{
+    mocks.build.mockResolvedValue({colleges:[],rows:[],availability:'unavailable',catalogueAvailable:false});
+    const html=renderToStaticMarkup(await CompareCollegesPage({searchParams:Promise.resolve({colleges:'first,second'})}));
+    expect(html).toContain('Comparison catalogue temporarily unavailable');
+    expect(html).not.toContain('no longer available for comparison');
+    expect(mocks.suggestions).not.toHaveBeenCalled();
+});
+it('renders actual partial profile evidence, warns about failed metric reads and never exposes bearer tokens',async()=>{
+    mocks.share.mockResolvedValue({collegeSlugs:['first']});
+    mocks.build.mockResolvedValue({colleges:[{id:'first',slug:'first',name:'First',sourceStatus:'unverified'}],rows:[],availability:'partial',catalogueAvailable:true});
+    const html=renderToStaticMarkup(await CompareCollegesPage({searchParams:Promise.resolve({share:'PRIVATE_BEARER_VALUE'})}));
+    expect(html).toContain('Some evidence reads are temporarily unavailable');
+    expect(html).toContain('/api/compare/pdf?slugs=first');
+    expect(html).not.toContain('PRIVATE_BEARER_VALUE');
+});

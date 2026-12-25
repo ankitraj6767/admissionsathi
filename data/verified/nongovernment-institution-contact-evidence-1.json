@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "public institution-issued admissions office channels and exact admissions source references only; not admissions status or personalised advice",
+  "rows": [
+    {
+      "sourceId": "issuer-private-krea-university",
+      "institutionName": "Krea University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "BA/BSc and MSc admissions office (source only)",
+          "sourceUrl": "https://old.krea.edu.in/contact/",
+          "sourceNote": "The institution’s older contact directory identifies a separate BA (Honours), BSc (Honours) and MSc admissions office and other programme-specific routes. Check its current Sri City admissions channels; no personally assigned mobile number reproduced."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-ashoka-university",
+      "institutionName": "Ashoka University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Undergraduate admissions",
+          "sourceUrl": "https://www.ashoka.edu.in/contact-us/",
+          "sourceNote": "The university contact page identifies a distinct undergraduate admissions role inbox. The main campus is in Sonipat; the issuer also identifies separate admissions office arrangements. This is not a postgraduate inbox.",
+          "email": "ugapply@ashoka.edu.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-flame-university",
+      "institutionName": "FLAME University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Admissions support team",
+          "sourceUrl": "https://application.flame.edu.in/application/EnquiryFromVF_1",
+          "sourceNote": "The official applicant support page identifies this admission inquiry mailbox and toll-free line, separate from technical support.",
+          "email": "admission@flame.edu.in",
+          "phone": "18002094567"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Undergraduate admissions and financial aid",
+          "sourceUrl": "https://ahduni.edu.in/contact/",
+          "sourceNote": "The issuer university office page identifies this shared undergraduate admissions and financial aid role inbox. Separate masters and doctoral contact routes are listed on the source.",
+          "email": "ugadmissions@ahduni.edu.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-nirma-university",
+      "institutionName": "Nirma University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Institute of Management admissions office",
+          "sourceUrl": "https://management.nirmauni.ac.in/contact/",
+          "sourceNote": "The institutional Institute of Management page identifies a separate admissions office and role mailbox at the Ahmedabad university site. It is not an institution-wide contact for every faculty.",
+          "email": "admissions.im@nirmauni.ac.in",
+          "phone": "07971652609"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-azim-premji-university-bengaluru",
+      "institutionName": "Azim Premji University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Bengaluru campus admissions enquiries",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/bengaluru",
+          "sourceNote": "The Bengaluru campus-specific page publishes this university role mailbox at its separate institutional email domain. This reference is not a different state campus or a guarantee of an applicant response.",
+          "email": "admissions@apu.edu.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-assam-royal-global-university",
+      "institutionName": "The Assam Royal Global University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "University admissions role inbox",
+          "sourceUrl": "https://rgu.ac/contact",
+          "sourceNote": "The official campus/information-centre directory identifies the shared Guwahati institution admissions mailbox. Personal regional centre contacts are not reproduced.",
+          "email": "admissions@rgu.ac"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-assam-kaziranga-university",
+      "institutionName": "The Assam Kaziranga University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "University admission helpline",
+          "sourceUrl": "https://www.kazirangauniversity.in/",
+          "sourceNote": "The Jorhat institution website identifies a public toll-free admission helpline. Individual or regional mobile contacts are omitted.",
+          "phone": "18005725898"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "institutionName": "Gopal Narayan Singh University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Admission information bulletin (source only)",
+          "sourceUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=2",
+          "sourceNote": "The issuer’s academic bulletin describes the 2026–27 university admissions route. No dedicated shared admissions mailbox or office telephone was verified separately; consult the official university route.",
+          "cycleLabel": "AY 2026–27 institution bulletin"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-kk-university",
+      "institutionName": "K.K. University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "General university admission enquiries",
+          "sourceUrl": "https://kkuniversity.ac.in/contact-us",
+          "sourceNote": "The institutional contact page identifies this shared role mailbox and toll-free line for questions about admissions across university programmes.",
+          "email": "info@kkuniversity.ac.in",
+          "phone": "18001234202"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-usha-martin-university",
+      "institutionName": "Usha Martin University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "University admissions inbox",
+          "sourceUrl": "https://www.umu.ac.in/contact/",
+          "sourceNote": "The issuer institution contact page identifies a role admissions mailbox and separately lists the Angara campus and city offices. No personal mobile number or city-campus teaching assumption.",
+          "email": "admission@umu.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-sarala-birla-university",
+      "institutionName": "Sarala Birla University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "University admissions inbox (archived directory)",
+          "sourceUrl": "https://archive.sbu.ac.in/Mandatory-Disclosure.html",
+          "sourceNote": "The issuer archive identifies an admissions role mailbox and Birla Campus, Ara, Mahilong, Ranchi district. It is an older institutional directory; confirm the current channel before contacting.",
+          "email": "admissions@sbu.ac.in",
+          "cycleLabel": "Issuer archived directory; year not stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "institutionName": "Martin Luther Christian University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Admissions enquiries",
+          "sourceUrl": "https://www.mlcuniv.in/wp-content/uploads/2026/03/MLCU-Prospectus-2026-27.pdf#page=96",
+          "sourceNote": "The issuer prospectus identifies a university admissions mailbox and Shillong office telephone. No personally assigned mobile number reproduced.",
+          "email": "admissions@mlcuniv.in",
+          "phone": "03642535437",
+          "cycleLabel": "AY 2026–27 prospectus"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-university-science-technology-meghalaya",
+      "institutionName": "University of Science and Technology Meghalaya",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "University admissions role inbox",
+          "sourceUrl": "https://www.ustm.ac.in/contact",
+          "sourceNote": "The university contact page lists a shared admissions mailbox and Baridua campus in Meghalaya. Individual counsellor mobile contacts are omitted.",
+          "email": "admission@ustm.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-sikkim-manipal-university",
+      "institutionName": "Sikkim Manipal University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Tadong medical campus admission cell",
+          "sourceUrl": "https://www.smu.edu.in/contact-us.php",
+          "sourceNote": "The issuer contact page identifies this role mailbox specifically for the Tadong medical campus admission cell. It is not the separate Majitar technical campus helpdesk.",
+          "email": "admission.smims@smu.edu.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-st-joseph-university-nagaland",
+      "institutionName": "St. Joseph University",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "Nagaland university admissions portal (source only)",
+          "sourceUrl": "https://stjosephuniv.edu.in/new_add/admission_login.php",
+          "sourceNote": "The issuer 2026 admission portal identifies the Chumoukedima institution. The linked portal is the official route; no individually assigned contacts or current registration status asserted.",
+          "cycleLabel": "2026 issuer admission portal"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-baddi-university",
+      "institutionName": "Baddi University of Emerging Sciences and Technology",
+      "ownership": "Private",
+      "offices": [
+        {
+          "label": "University admission enquiries",
+          "sourceUrl": "https://new.baddiuniv.ac.in/contact-us/",
+          "sourceNote": "The official institution page identifies a public admissions mailbox and toll-free admission helpline, and the Makhnumajra campus. Personal mobile numbers are omitted.",
+          "email": "admissions@baddiuniv.ac.in",
+          "phone": "18001230927"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-koneru-lakshmaiah-education-foundation",
+      "institutionName": "Koneru Lakshmaiah Education Foundation",
+      "ownership": "Deemed",
+      "offices": [
+        {
+          "label": "Admissions office, historical counselling source",
+          "sourceUrl": "https://www.kluniversity.in/pdfs/KLEEE-2020-Online-Counselling-Admission-Procedure.pdf#page=5",
+          "sourceNote": "The historical university counselling procedure identifies the directorate role inbox and office landline for admission clarification. Confirm a more recent contact before use; this is not current counselling or payment guidance.",
+          "email": "director.admissions@kluniversity.in",
+          "phone": "08662577715",
+          "cycleLabel": "2020–21 KLEEE counselling source (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+      "institutionName": "Vignan's Foundation for Science, Technology and Research",
+      "ownership": "Deemed",
+      "offices": [
+        {
+          "label": "Admission-specific office line",
+          "sourceUrl": "https://www.vignan.ac.in/contact.php",
+          "sourceNote": "The issuer Vadlamudi contact page identifies a separate admission-specific office telephone and toll-free line. This is the institutional contact route rather than a branch/other campus or private staff number.",
+          "phone": "08632344777"
+        }
+      ]
+    }
+  ]
+}

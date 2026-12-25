@@ -27,6 +27,9 @@ describe('comparison input and data honesty', () => {
         expect(reportedComparisonNumber(0)).toBe(0);
         expect(reportedComparisonNumber(undefined)).toBeNull();
         expect(readableComparisonText('—')).toBeNull();
+        expect(readableComparisonText('Not reported')).toBeNull();
+        expect(readableComparisonText('Unknown')).toBeNull();
+        expect(formatComparisonValue('Annual fee',123456.78)).toBe('₹ 1,23,456.78');
         expect(formatComparisonValue('Highest package', null)).toBe('Not reported');
         expect(formatComparisonValue('Annual fee', 0)).toBe('₹ 0');
         expect(formatComparisonValue('Ranking year', 2025)).toBe('2025');

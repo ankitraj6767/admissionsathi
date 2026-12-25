@@ -18,6 +18,7 @@ import { recordAudit } from '@/services/audit.service';
 import { referenceReadPermission, preserveOmittedReferenceFields } from '@/lib/admin/reference-access';
 import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
 import { preserveOmittedEditorialDates } from '@/lib/admin/editorial-publication-date';
+import { preserveOmittedHistoricalRankFields, historicalValue } from '@/lib/admin/historical-nirf-integrity';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
@@ -96,12 +97,12 @@ export async function updateResourceAction(
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'))));
+        const data = preserveOmittedHistoricalRankFields(resource.model, values, preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update')))));
         const { label, previous, appointmentDispatch } = await updateResourceDoc(resource, id, data, actor);
         scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 
         const changedKeys = Object.keys(data).filter(
-            (key) => JSON.stringify(previous[key]) !== JSON.stringify(data[key]),
+            (key) => JSON.stringify(historicalValue(previous,key)) !== JSON.stringify(data[key]),
         );
 
         await recordAudit({
@@ -110,7 +111,7 @@ export async function updateResourceAction(
             entity: resource.model,
             entityId: id,
             entityLabel: label,
-            previousValues: auditResourceValues(resource.model, Object.fromEntries(changedKeys.map((key) => [key, previous[key]]))),
+            previousValues: auditResourceValues(resource.model, Object.fromEntries(changedKeys.map((key) => [key, historicalValue(previous,key)]))),
             newValues: auditResourceValues(resource.model, Object.fromEntries(changedKeys.map((key) => [key, data[key]]))),
         });
 

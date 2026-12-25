@@ -197,6 +197,7 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
             { name: 'ranking.nirfOverall', label: 'NIRF overall rank', type: 'number', group: 'Ranking' },
             { name: 'ranking.nirfCategory', label: 'NIRF category rank', type: 'number', group: 'Ranking' },
             { name: 'ranking.nirfCategoryName', label: 'NIRF category', type: 'text', group: 'Ranking' },
+            { name: 'ranking.year', label: 'Recorded ranking year', type: 'number', group: 'Ranking', readOnly: true, help: 'The recorded historical reporting year is preserved; review exact issuer records in Rankings.' },
             { name: 'placement.highestPackage', label: 'Highest package (₹)', type: 'number', group: 'Placements' },
             { name: 'placement.averagePackage', label: 'Average package (₹)', type: 'number', group: 'Placements' },
             { name: 'placement.placementPercentage', label: 'Placement rate (%)', type: 'number', min: 0, max: 100, group: 'Placements' },

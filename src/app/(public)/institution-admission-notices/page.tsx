@@ -5,6 +5,7 @@ import { InstitutionAdmissionNoticeDirectory } from '@/components/admissions/ins
 import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
 import { RankNeutralAdmissionNoticeDirectory } from '@/components/admissions/rank-neutral-admission-notice-directory';
 import { rankNeutralAdmissionNotices, rankNeutralAdmissionNoticesReviewedOn } from '@/lib/rank-neutral-admission-notices';
+import { nongovernmentAdmissionNotices, nongovernmentAdmissionNoticesReviewedOn } from '@/lib/nongovernment-admission-notices';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -30,6 +31,7 @@ export default function InstitutionAdmissionNoticesPage() {
             </aside>
             <InstitutionAdmissionNoticeDirectory rows={institutionAdmissionNotices} reviewedOn={institutionAdmissionNoticesReviewedOn}/>
             <RankNeutralAdmissionNoticeDirectory rows={rankNeutralAdmissionNotices} reviewedOn={rankNeutralAdmissionNoticesReviewedOn}/>
+            {nongovernmentAdmissionNotices.length>0&&<RankNeutralAdmissionNoticeDirectory rows={nongovernmentAdmissionNotices} reviewedOn={nongovernmentAdmissionNoticesReviewedOn} variant="nongovernment"/>}
         </div>
     </>;
 }

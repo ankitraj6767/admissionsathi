@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Official private or deemed university listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility",
+  "notes": [
+    "sourceId is a local catalogue provenance key, not a UGC registry identifier.",
+    "Private denotes UGC private university classification; Deemed denotes UGC separately listed deemed-to-be university institutional status, not inferred ownership or recognition assurance.",
+    "Only reviewed issuer campus/administrative site identified; no additional campus, field of study, rank, fee, approval or admissions claim."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-private-krea-university",
+      "name": "Krea University",
+      "city": "Sri City",
+      "state": "Andhra Pradesh",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://krea.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=1",
+      "locationSource": "https://old.krea.edu.in/contact/",
+      "aliases": [],
+      "legacyDomains": [],
+      "locationNote": "UGC lists Sri City; issuer contact gives Central Expressway, Sri City. Separate Chennai office is not a campus profile."
+    },
+    {
+      "sourceId": "issuer-private-ashoka-university",
+      "name": "Ashoka University",
+      "city": "Sonipat",
+      "state": "Haryana",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.ashoka.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=5",
+      "locationSource": "https://www.ashoka.edu.in/contact-page/",
+      "aliases": [
+        "Ashoka University Sonipat"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Rajiv Gandhi Education City, Rai, Sonipat; separate New Delhi admissions office excluded."
+    },
+    {
+      "sourceId": "issuer-private-flame-university",
+      "name": "FLAME University",
+      "city": "Lavale",
+      "state": "Maharashtra",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.flame.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=13",
+      "locationSource": "https://www.flame.edu.in/contact-us",
+      "aliases": [
+        "FLAME University Pune"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Gat No. 1270, Lavale, Pune district as institutional campus."
+    },
+    {
+      "sourceId": "issuer-private-ahmedabad-university",
+      "name": "Ahmedabad University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://ahduni.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=3",
+      "locationSource": "https://ahduni.edu.in/contact/",
+      "aliases": [
+        "Ahmedabad University Gujarat"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies the urban institutional office at Commerce Six Roads, Navrangpura, Ahmedabad."
+    },
+    {
+      "sourceId": "issuer-private-nirma-university",
+      "name": "Nirma University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://nirmauni.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=4",
+      "locationSource": "https://design.nirmauni.ac.in/contact/",
+      "aliases": [
+        "Nirma University Ahmedabad"
+      ],
+      "legacyDomains": [],
+      "locationNote": "UGC lists Chharodi, Sarkhej-Gandhinagar Highway; issuer faculty contact identifies the Ahmedabad institutional site."
+    },
+    {
+      "sourceId": "issuer-private-azim-premji-university-bengaluru",
+      "name": "Azim Premji University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://azimpremjiuniversity.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "locationSource": "https://azimpremjiuniversity.edu.in/bengaluru",
+      "aliases": [
+        "Azim Premji University Bangalore",
+        "Azim Premji University Bengaluru"
+      ],
+      "legacyDomains": [],
+      "locationNote": "UGC lists Karnataka university established in 2010; issuer identifies Bengaluru campus on Sarjapura-Attibele Road. Other state campuses are not represented by this profile."
+    },
+    {
+      "sourceId": "issuer-private-assam-royal-global-university",
+      "name": "The Assam Royal Global University",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://rgu.ac/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "locationSource": "https://rgu.ac/contact",
+      "aliases": [
+        "Royal Global University",
+        "Assam Royal Global University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Betkuchi, Guwahati, Kamrup Metropolitan district; regional information centres are not teaching campus profiles."
+    },
+    {
+      "sourceId": "issuer-private-assam-kaziranga-university",
+      "name": "The Assam Kaziranga University",
+      "city": "Jorhat",
+      "state": "Assam",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.kazirangauniversity.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "locationSource": "https://www.kazirangauniversity.in/",
+      "aliases": [
+        "Assam Kaziranga University",
+        "Kaziranga University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Koraikhowa, NH-37, Jorhat."
+    },
+    {
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "name": "Gopal Narayan Singh University",
+      "city": "Jamuhar",
+      "state": "Bihar",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://gnsu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "locationSource": "https://gnsu.ac.in/contact-us",
+      "aliases": [
+        "GNSU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Jamuhar village, Rohtas district, between Dehri-on-Sone and Sasaram."
+    },
+    {
+      "sourceId": "issuer-private-kk-university",
+      "name": "K.K. University",
+      "city": "Biharsharif",
+      "state": "Bihar",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.kkuniversity.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "locationSource": "https://www.kkuniversity.ac.in/contact-us",
+      "aliases": [
+        "K K University",
+        "KK University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer lists Berauti, Nepura, Biharsharif, Nalanda district."
+    },
+    {
+      "sourceId": "issuer-private-usha-martin-university",
+      "name": "Usha Martin University",
+      "city": "Angara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.umu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "locationSource": "https://www.umu.ac.in/contact/",
+      "aliases": [
+        "Usha Martin University Ranchi"
+      ],
+      "legacyDomains": [
+        "ushamartinuniversity.com"
+      ],
+      "locationNote": "Issuer lists Narayansoso village near Angara Block Office, Ranchi district; separate city offices are not teaching campus profiles."
+    },
+    {
+      "sourceId": "issuer-private-sarala-birla-university",
+      "name": "Sarala Birla University",
+      "city": "Ara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.sbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "locationSource": "https://www.sbu.ac.in/contactus",
+      "aliases": [
+        "Sarla Birla University",
+        "Sarala Birla University Ranchi"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Government list spells the name Sarla; issuer and state Act use Sarala. Official campus at Ara village, Mahilong, Ranchi district, not Ara city in Bihar."
+    },
+    {
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "name": "Martin Luther Christian University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.mlcuniv.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+      "locationSource": "https://www.mlcuniv.in/contact-us/",
+      "aliases": [
+        "Martin Luther Christian University Shillong",
+        "MLCU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Dongktieh, Block 1, Nongrah, Shillong."
+    },
+    {
+      "sourceId": "issuer-private-university-science-technology-meghalaya",
+      "name": "University of Science and Technology Meghalaya",
+      "city": "Baridua",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.ustm.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+      "locationSource": "https://www.ustm.ac.in/contact",
+      "aliases": [
+        "University of Science & Technology Meghalaya",
+        "USTM"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Government and issuer identify Baridua, Ri-Bhoi district, Meghalaya; not Guwahati, Assam."
+    },
+    {
+      "sourceId": "issuer-private-sikkim-manipal-university",
+      "name": "Sikkim Manipal University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.smu.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=17",
+      "locationSource": "https://www.smu.edu.in/contact-us.php",
+      "aliases": [
+        "Sikkim Manipal University of Health, Medical and Technological Sciences"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Government list identifies Tadong, Gangtok; issuer separately identifies Majitar technical campus and Tadong medical campus. This profile covers the Tadong listed institutional location only."
+    },
+    {
+      "sourceId": "issuer-private-st-joseph-university-nagaland",
+      "name": "St. Joseph University",
+      "city": "Chumoukedima",
+      "state": "Nagaland",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://stjosephuniv.edu.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=14",
+      "locationSource": "https://stjosephuniv.edu.in/contact.php",
+      "aliases": [
+        "St Joseph University Nagaland",
+        "St. Joseph University Dimapur"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Government historical list identifies Virgin Town, Ikishe Model Village, Dimapur; issuer currently identifies Chumoukedima, Nagaland. Distinct from St. Joseph’s University Bengaluru."
+    },
+    {
+      "sourceId": "issuer-private-baddi-university",
+      "name": "Baddi University of Emerging Sciences and Technology",
+      "city": "Baddi",
+      "state": "Himachal Pradesh",
+      "ownership": "Private",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.baddiuniv.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=6",
+      "locationSource": "https://www.baddiuniv.ac.in/contact-us/",
+      "aliases": [
+        "Baddi University of Emerging Sciences & Technology",
+        "Baddi University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer identifies Makhnumajra, Baddi, Solan district."
+    },
+    {
+      "sourceId": "issuer-deemed-koneru-lakshmaiah-education-foundation",
+      "name": "Koneru Lakshmaiah Education Foundation",
+      "city": "Vaddeswaram",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.kluniversity.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Deemed%20University/1452975_Consolidated-Deemed-Universities-List.pdf#page=1",
+      "locationSource": "https://sacactivities.kluniversity.in/uploads/1796987898395-645407888-report-DC-A11-1796987894975.pdf#page=1",
+      "aliases": [
+        "KL University",
+        "Koneru Lakshmaiah University",
+        "KLEF"
+      ],
+      "legacyDomains": [],
+      "locationNote": "UGC deemed list and issuer-headed 2026 campus activity document identify Green Fields, Vaddeswaram, Guntur district. No other campuses inferred."
+    },
+    {
+      "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+      "name": "Vignan's Foundation for Science, Technology and Research",
+      "city": "Vadlamudi",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.vignan.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Deemed%20University/1452975_Consolidated-Deemed-Universities-List.pdf#page=1",
+      "locationSource": "https://www.vignan.ac.in/intadcontact.php",
+      "aliases": [
+        "Vignan University",
+        "Vignan’s Foundation for Science, Technology & Research"
+      ],
+      "legacyDomains": [],
+      "locationNote": "UGC deemed list and issuer contact explicitly identify Vadlamudi, Guntur district."
+    }
+  ]
+}

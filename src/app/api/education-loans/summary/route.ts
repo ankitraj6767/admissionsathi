@@ -5,7 +5,8 @@ import { calculateEmi } from '@/lib/finance/emi';
 import { renderTablePdf, type PdfTableSection } from '@/lib/pdf/table-pdf';
 import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatDate } from '@/lib/utils';
+import { loanScenarioMoney } from '@/lib/finance/catalogue-trust';
 
 /**
  * Downloadable EMI + amortisation summary.
@@ -16,18 +17,24 @@ import { formatCurrency, formatDate } from '@/lib/utils';
  */
 export const dynamic = 'force-dynamic';
 
+const explicitNumber = (schema: z.ZodNumber) => z.preprocess(value => typeof value === 'string' && value.trim() ? Number(value) : value, schema);
+
 /** Bounds mirror `calculatorSchema` in src/actions/finance.actions.ts. */
 const querySchema = z.object({
-    amount: z.coerce.number().min(10_000).max(50_000_000),
-    rate: z.coerce.number().min(0).max(30),
-    tenure: z.coerce.number().int().min(6).max(360),
-    moratorium: z.coerce.number().int().min(0).max(120).default(0),
-    fee: z.coerce.number().min(0).max(10).default(0),
+    amount: explicitNumber(z.number().min(10_000).max(50_000_000)),
+    rate: explicitNumber(z.number().min(0).max(30)),
+    tenure: explicitNumber(z.number().int().min(6).max(360)),
+    moratorium: explicitNumber(z.number().int().min(0).max(120)).default(0),
+    fee: explicitNumber(z.number().min(0).max(10)).default(0),
     capitalise: z
         .enum(['0', '1', 'true', 'false'])
         .default('1')
         .transform((value) => value === '1' || value === 'true'),
 });
+
+// Fixed-width PDF cells must not truncate large INR values with grouping
+// separators or the currency glyph. Column headers explicitly identify INR.
+const pdfAmount = (value:number) => value.toFixed(2);
 
 /** Amortisation rows are grouped by year so a 120-month schedule stays scannable. */
 function scheduleSections(schedule: ReturnType<typeof calculateEmi>['schedule']): PdfTableSection[] {
@@ -38,11 +45,11 @@ function scheduleSections(schedule: ReturnType<typeof calculateEmi>['schedule'])
         const heading = `Repayment year ${year}`;
         const cells = [
             `Month ${row.month}`,
-            formatCurrency(row.openingBalance),
-            formatCurrency(row.emi),
-            formatCurrency(row.interest),
-            formatCurrency(row.principal),
-            formatCurrency(row.closingBalance),
+            pdfAmount(row.openingBalance),
+            pdfAmount(row.emi),
+            pdfAmount(row.interest),
+            pdfAmount(row.principal),
+            pdfAmount(row.closingBalance),
         ];
 
         const existing = sections.find((section) => section.heading === heading);
@@ -85,39 +92,39 @@ export async function GET(request: NextRequest) {
         const summary: PdfTableSection = {
             heading: 'Loan summary',
             rows: [
-                ['Loan amount', formatCurrency(amount), '', '', '', ''],
-                ['Interest rate (annual)', `${rate}%`, '', '', '', ''],
-                ['Repayment tenure', `${tenure} months`, '', '', '', ''],
-                ['Moratorium', `${moratorium} months`, '', '', '', ''],
+                ['Loan amount', pdfAmount(amount), '', '', '', ''],
+                ['Annual rate', `${rate}%`, '', '', '', ''],
+                ['Repayment months', `${tenure} months`, '', '', '', ''],
+                ['Moratorium months', `${moratorium} months`, '', '', '', ''],
                 [
-                    'Interest during moratorium',
-                    formatCurrency(result.moratoriumInterest),
-                    capitalise ? 'Added to principal' : 'Paid separately',
+                    'Morat. interest',
+                    pdfAmount(result.moratoriumInterest),
+                    capitalise ? 'Capitalised' : 'Paid separately',
                     '',
                     '',
                     '',
                 ],
-                ['Principal repaid', formatCurrency(result.principal), '', '', '', ''],
-                ['Monthly EMI', formatCurrency(result.emi), '', '', '', ''],
-                ['Interest during repayment', formatCurrency(result.repaymentInterest), '', '', '', ''],
-                ['All interest (incl. moratorium)', formatCurrency(result.totalInterest), '', '', '', ''],
-                ['Moratorium interest paid separately', formatCurrency(result.moratoriumInterestPaidSeparately), '', '', '', ''],
-                ['Processing fee', formatCurrency(result.processingFee), `${fee}%`, '', '', ''],
-                ['Total principal and interest paid', formatCurrency(result.totalRepayment), '', '', '', ''],
-                ['Total outflow incl. assumed fee', formatCurrency(result.totalCost), '', '', '', ''],
-                ['Total commitment', `${result.effectiveTenureMonths} months`, '', '', '', ''],
+                ['Principal repaid', pdfAmount(result.principal), '', '', '', ''],
+                ['Monthly EMI', pdfAmount(result.emi), '', '', '', ''],
+                ['Repayment interest', pdfAmount(result.repaymentInterest), '', '', '', ''],
+                ['Total interest', pdfAmount(result.totalInterest), '', '', '', ''],
+                ['Morat. paid separately', pdfAmount(result.moratoriumInterestPaidSeparately), '', '', '', ''],
+                ['Processing fee', pdfAmount(result.processingFee), `${fee}%`, '', '', ''],
+                ['Principal + interest', pdfAmount(result.totalRepayment), '', '', '', ''],
+                ['Total cash outflow', pdfAmount(result.totalCost), '', '', '', ''],
+                ['Commitment months', `${result.effectiveTenureMonths} months`, '', '', '', ''],
             ],
         };
 
         const pdf = renderTablePdf({
             title: 'Hypothetical Education Loan Summary',
-            subtitle: `${formatCurrency(amount)} at ${rate}% over ${tenure} months   |   Generated ${formatDate(new Date())}`,
-            columns: ['Period', 'Opening balance', 'EMI', 'Interest', 'Principal', 'Closing balance'],
-            columnWidths: [1.2, 1.15, 1, 1, 1, 1.15],
+            subtitle: `${loanScenarioMoney(amount)} at ${rate}% over ${tenure} months   |   Generated ${formatDate(new Date())}`,
+            columns: ['Item / month', 'Amount/open INR', 'EMI INR', 'Interest INR', 'Principal INR', 'Closing INR'],
+            columnWidths: [1.2, 1.20, 0.98, 1, 1, 1.15],
             sections: [summary, ...scheduleSections(result.schedule)],
             footerNote: `${siteConfig.name} — ${siteConfig.tagline} · ${siteConfig.url}`,
             disclaimer:
-                'Hypothetical only, not a loan offer. Assumes full upfront disbursal, fixed annual rate, simple moratorium interest, and monthly repayment. Fee is paid separately; taxes, insurance, staged disbursal and rate changes are excluded. Final instalment may differ by rounding. Confirm the lender’s written schedule.',
+                'Hypothetical only, not a loan offer. Assumes full upfront disbursal, fixed annual rate, simple moratorium interest, and monthly repayment. All money cells are INR; total cash outflow includes the selected separate fee. Taxes, insurance, staged disbursal and rate changes are excluded. Final instalment may differ by rounding. Confirm the lender’s written schedule.',
         });
 
         return new NextResponse(pdf as unknown as BodyInit, {
@@ -125,8 +132,9 @@ export async function GET(request: NextRequest) {
                 'Content-Type': 'application/pdf',
                 'Content-Disposition': `attachment; filename="admission-sathi-loan-summary-${amount}-${rate}-${tenure}.pdf"`,
                 'Content-Length': String(pdf.byteLength),
-                'Cache-Control': 'private, max-age=0, must-revalidate',
+                'Cache-Control': 'private, no-store',
                 'X-Content-Type-Options': 'nosniff',
+                'Referrer-Policy': 'no-referrer',
             },
         });
     } catch (error) {

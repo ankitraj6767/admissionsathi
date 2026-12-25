@@ -6,6 +6,7 @@ const ACTIVE_BOOKING_STATUSES = new Set(['requested', 'confirmed', 'rescheduled'
 interface DashboardBooking {
     status: string;
     scheduledAt?: string | Date | null;
+    durationMinutes?: number | null;
 }
 
 export function bookingTimestamp(value?: string | Date | null): number | null {
@@ -19,13 +20,27 @@ export function isUpcomingBooking(booking: DashboardBooking, now: number): boole
     return ACTIVE_BOOKING_STATUSES.has(booking.status) && timestamp !== null && timestamp > now;
 }
 
+/**
+ * The recorded schedule window is not proof the meeting has started or anyone
+ * is present. Missing or invalid duration cannot establish a current window.
+ * Do not use this for cancellation/reschedule authorization.
+ */
+export function isWithinConfirmedBookingWindow(booking: DashboardBooking, now: number): boolean {
+    const start = bookingTimestamp(booking.scheduledAt), duration = booking.durationMinutes;
+    return (booking.status === 'confirmed' || booking.status === 'rescheduled')
+        && start !== null && typeof duration === 'number' && Number.isInteger(duration)
+        && duration >= 5 && duration <= 240 && now >= start && now < start + duration * 60_000;
+}
+
 /** Use only records already fetched for the authenticated student. Never infer a booking state. */
 export function groupDashboardBookings<T extends DashboardBooking>(bookings: readonly T[], now: number) {
     const upcoming = bookings.filter(booking => isUpcomingBooking(booking, now))
         .sort((left, right) => bookingTimestamp(left.scheduledAt)! - bookingTimestamp(right.scheduledAt)!);
+    const scheduledNow = bookings.filter(booking => isWithinConfirmedBookingWindow(booking, now))
+        .sort((left, right) => bookingTimestamp(left.scheduledAt)! - bookingTimestamp(right.scheduledAt)!);
     const unscheduled = bookings.filter(booking => ACTIVE_BOOKING_STATUSES.has(booking.status) && bookingTimestamp(booking.scheduledAt) === null);
-    const history = bookings.filter(booking => !upcoming.includes(booking) && !unscheduled.includes(booking));
-    return { upcoming, unscheduled, history };
+    const history = bookings.filter(booking => !upcoming.includes(booking) && !scheduledNow.includes(booking) && !unscheduled.includes(booking));
+    return { scheduledNow, upcoming, unscheduled, history };
 }
 
 export function bookingDateLabel(value?: string | Date | null): string {

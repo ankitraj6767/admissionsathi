@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "notes": [
+    "Source-only institutional facility descriptions; historical or undated issuer scope as labelled. Not availability, room allotment, current capacity, service access, quality, award, approval, prices or clinical guarantees.",
+    "Exact private or deemed profile identity and ownership required; no administrator fields are modified."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-private-krea-university",
+      "institutionName": "Krea University",
+      "city": "Sri City",
+      "state": "Andhra Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://krea.edu.in/",
+      "campusScope": "Sri City campus; undated issuer library FAQ",
+      "items": [
+        {
+          "kind": "library",
+          "title": "H.T. Parekh Library",
+          "detail": "The library FAQ identifies the Sri City campus library and describes lending and electronic resource access under membership rules.",
+          "sourceUrl": "https://library.krea.edu.in/faq",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-ashoka-university",
+      "institutionName": "Ashoka University",
+      "city": "Sonipat",
+      "state": "Haryana",
+      "ownership": "Private",
+      "officialWebsite": "https://www.ashoka.edu.in/",
+      "campusScope": "Sonipat campus; undated official campus tour description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "HDFC Library",
+          "detail": "Ashoka’s campus tour page identifies the library as a space for individual study, collaboration and research.",
+          "sourceUrl": "https://www.ashoka.edu.in/campus-tour/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-flame-university",
+      "institutionName": "FLAME University",
+      "city": "Lavale",
+      "state": "Maharashtra",
+      "ownership": "Private",
+      "officialWebsite": "https://www.flame.edu.in/",
+      "campusScope": "Lavale campus; August 2025 programme-event page (historical campus description)",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Academic and creative spaces",
+          "detail": "The university’s August 2025 event information describes lecture theatres, visual and performing arts studios, and science labs on the campus.",
+          "sourceUrl": "https://www.flame.edu.in/academics/flame-investment-lab/other-programs/flame-investment-lab-alumni-meet/august-2025",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-ahmedabad-university",
+      "institutionName": "Ahmedabad University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "officialWebsite": "https://ahduni.edu.in/",
+      "campusScope": "Ahmedabad campus; undated university library system description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library system",
+          "detail": "The issuer describes a central library and a reading room at the School of Arts and Sciences.",
+          "sourceUrl": "https://ahduni.edu.in/academics/libraries/about-us/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-nirma-university",
+      "institutionName": "Nirma University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "officialWebsite": "https://nirmauni.ac.in/",
+      "campusScope": "Ahmedabad campus; issuer newsletter records December 2024 library enhancement (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Nima Knowledge Centre",
+          "detail": "The newsletter records the December 2024 enhancement of the central library, with reading spaces, discussion rooms and self-service library kiosks.",
+          "sourceUrl": "https://newsletter.nirmauni.ac.in/newsletter/news-10/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-azim-premji-university-bengaluru",
+      "institutionName": "Azim Premji University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Private",
+      "officialWebsite": "https://azimpremjiuniversity.edu.in/",
+      "campusScope": "Bengaluru campus on Sarjapur-Attibele Road only; undated institutional campus page (not Bhopal)",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Residential facilities description",
+          "detail": "The Bengaluru campus page describes residential facilities for members of the university community. Room access, assignment and present availability are not established.",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/bengaluru",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-assam-royal-global-university",
+      "institutionName": "The Assam Royal Global University",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Private",
+      "officialWebsite": "https://rgu.ac/",
+      "campusScope": "Betkuchi, Guwahati campus; annual report 2024–25 (historical)",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Academic and research infrastructure",
+          "detail": "The 2024–25 annual report describes teaching and research laboratories and academic blocks for several schools at the Guwahati campus.",
+          "sourceUrl": "https://rgu.ac/mobile-assets/pdf/annual-report-2024-2025.pdf#page=43",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-gopal-narayan-singh-university",
+      "institutionName": "Gopal Narayan Singh University",
+      "city": "Jamuhar",
+      "state": "Bihar",
+      "ownership": "Private",
+      "officialWebsite": "https://gnsu.ac.in/",
+      "campusScope": "Jamuhar campus; undated Narayan School of Law page, school-specific reference",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Law teaching infrastructure",
+          "detail": "The law school describes a moot court hall, computer laboratory and digital library among its teaching facilities.",
+          "sourceUrl": "https://gnsu.ac.in/campus/narayan-school-of-law",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-kk-university",
+      "institutionName": "K.K. University",
+      "city": "Biharsharif",
+      "state": "Bihar",
+      "ownership": "Private",
+      "officialWebsite": "https://www.kkuniversity.ac.in/",
+      "campusScope": "Berauti, Nepura, Biharsharif; issuer mandatory disclosure, publication period not stated in reviewed page",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library",
+          "detail": "The issuer disclosure depicts the university library’s book collection and indoor reading environment.",
+          "sourceUrl": "https://www.kkuniversity.ac.in/images/mandatoryfile/17.pdf#page=55",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-usha-martin-university",
+      "institutionName": "Usha Martin University",
+      "city": "Angara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.umu.ac.in/",
+      "campusScope": "Permanent Angara campus; annual report 2024–25 (historical)",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Research and instrumentation resources",
+          "detail": "The annual report describes a central instrumentation centre, laboratories and a polyhouse at the Angara campus.",
+          "sourceUrl": "https://www.umu.ac.in/upload_file/Anual-Report-2024-25.pdf#page=41",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-martin-luther-christian-university",
+      "institutionName": "Martin Luther Christian University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "officialWebsite": "https://www.mlcuniv.in/",
+      "campusScope": "Nongrah main campus, Shillong; undated library description (separate Umsawli mini library not included)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Dr. Homiwell Library",
+          "detail": "The university describes a central library at Nongrah main campus and library services supporting study and access to reading material.",
+          "sourceUrl": "https://www.mlcuniv.in/library/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-sikkim-manipal-university",
+      "institutionName": "Sikkim Manipal University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "ownership": "Private",
+      "officialWebsite": "https://www.smu.edu.in/",
+      "campusScope": "Tadong medical campus, Gangtok only; undated SMIMS library page (not Majitar technical campus)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Medical campus central library",
+          "detail": "The SMIMS library page describes academic collections in medicine, nursing and physiotherapy and related disciplines.",
+          "sourceUrl": "https://www.smu.edu.in/smims/central-library.php",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-st-joseph-university-nagaland",
+      "institutionName": "St. Joseph University",
+      "city": "Chumoukedima",
+      "state": "Nagaland",
+      "ownership": "Private",
+      "officialWebsite": "https://stjosephuniv.edu.in/",
+      "campusScope": "Chumoukedima, Virgin Town campus; undated official library rules",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and digital learning rules",
+          "detail": "The institution publishes rules for library reading areas and digital library use for academic resources.",
+          "sourceUrl": "https://stjosephuniv.edu.in/lib.php",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-koneru-lakshmaiah-education-foundation",
+      "institutionName": "Koneru Lakshmaiah Education Foundation",
+      "city": "Vaddeswaram",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.kluniversity.in/",
+      "campusScope": "Green Fields, Vaddeswaram campus only; undated official central library catalogue description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library",
+          "detail": "The official catalogue describes reading rooms, discussion space, a digital library and reference services.",
+          "sourceUrl": "https://library.kluniversity.in/cgi-bin/koha/opac-main.pl",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+      "institutionName": "Vignan's Foundation for Science, Technology and Research",
+      "city": "Vadlamudi",
+      "state": "Andhra Pradesh",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.vignan.ac.in/",
+      "campusScope": "Vadlamudi campus; undated Information Technology department page (department scope only)",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Information Technology academic facilities",
+          "detail": "The department page describes teaching and research laboratories and a departmental library with print and digital resources.",
+          "sourceUrl": "https://vignan.ac.in/newvignan/departments/deptfacilities.php?deptid=sch3_dept3&deptnm=IT&school=sch3",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

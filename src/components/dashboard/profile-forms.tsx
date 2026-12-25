@@ -53,12 +53,14 @@ export function ProfileForms({
     preferences,
     contact,
     canCloseAccount,
+    profileRevision,
 }: {
     states: SelectOption[];
     defaults: ProfileValues;
     preferences: PrefValues;
     contact: Contact;
     canCloseAccount: boolean;
+    profileRevision?: string;
 }) {
     const [profileMessage, setProfileMessage] = useState<Message | null>(null);
     const [prefMessage, setPrefMessage] = useState<Message | null>(null);
@@ -68,6 +70,7 @@ export function ProfileForms({
     const closeButton = useRef<HTMLButtonElement>(null);
     const cancelButton = useRef<HTMLButtonElement>(null);
     const [saved, setSaved] = useState(defaults);
+    const [revision, setRevision] = useState(profileRevision);
     const [savedPhoneVerified, setSavedPhoneVerified] = useState(contact.phoneVerified);
 
     const profileForm = useForm<ProfileValues>({
@@ -79,6 +82,9 @@ export function ProfileForms({
         defaultValues: preferences,
     });
     const phone = useWatch({ control: profileForm.control, name: 'phone' }) ?? '';
+    const stateId = useWatch({ control: profileForm.control, name: 'stateId' }) ?? '';
+    const cityId = useWatch({ control: profileForm.control, name: 'cityId' }) ?? '';
+    const stateChanged = stateId !== (saved.stateId ?? '');
     const channels = useWatch({ control: prefForm.control, name: 'channels' }) ?? [];
     const phoneChanged = phone.trim() !== (saved.phone ?? '');
     const phoneLabel = phoneChanged ? 'Unsaved change — contact is not verified by saving.' : !saved.phone ? 'No mobile number saved.' : savedPhoneVerified ? 'Verified saved mobile number.' : 'Saved mobile number is not verified.';
@@ -145,16 +151,18 @@ export function ProfileForms({
                     onChange={() => setProfileMessage(null)}
                     onSubmit={profileForm.handleSubmit(async (values) => {
                         setProfileMessage(null);
-                        // An omitted optional year is not an instruction to remove an existing
-                        // stored year. Avoid promising a clear that the API does not support.
-                        if (saved.passingYear !== undefined && values.passingYear === undefined) {
-                            profileForm.setError('passingYear', { type: 'manual', message: 'Enter a new year. Clearing a previously saved year is not supported here.' }, { shouldFocus: true });
-                            return;
-                        }
                         try {
-                            const result = await updateProfileAction(values);
+                            // Clear location only when the student chooses to.
+                            // State changes remove the old city rather than
+                            // silently retaining a mismatched geography.
+                            const submitted = { ...values,
+                                passingYear: values.passingYear === null && saved.passingYear === undefined ? undefined : values.passingYear,
+                                ...(stateChanged ? { cityId: '' } : {}),
+                                ...(revision ? { profileRevision: revision } : {}),
+                            };
+                            const result = await updateProfileAction(submitted);
                             if (!result.ok) {
-                                const fields = ['name', 'phone', 'stateId', 'currentQualification', 'passingYear', 'category', 'gender'] as const;
+                                const fields = ['name', 'phone', 'stateId', 'cityId', 'currentQualification', 'passingYear', 'category', 'gender'] as const;
                                 for (const field of fields) {
                                     const message = result.fieldErrors?.[field]?.[0];
                                     if (message) profileForm.setError(field, { type: 'server', message });
@@ -163,8 +171,10 @@ export function ProfileForms({
                                 return;
                             }
                             if ((values.phone ?? '') !== (saved.phone ?? '')) setSavedPhoneVerified(false);
-                            setSaved(values);
-                            profileForm.reset(values);
+                            if (result.data.revision) setRevision(result.data.revision);
+                            const updated = { ...values, cityId: stateChanged ? '' : values.cityId, passingYear: values.passingYear ?? undefined };
+                            setSaved(updated);
+                            profileForm.reset(updated);
                             setProfileMessage({ ok: true, text: result.message ?? 'Profile updated.' });
                         } catch { setProfileMessage({ ok: false, text: 'Could not save your profile. Your edits are still here.' }); }
                     })}
@@ -180,15 +190,21 @@ export function ProfileForms({
                                 <Input id="pf-phone" type="tel" autoComplete="tel" inputMode="tel" {...fieldAttrs('phone', 'pf-phone', true)} {...profileForm.register('phone')} />
                                 <p className="text-xs font-semibold text-navy-700" role="status">{phoneLabel}</p>
                             </Field>
-                            <Field label="State (optional)" htmlFor="pf-state" error={fieldError('stateId')} hint={saved.cityId ? 'A city is already saved; contact support to change both city and state together.' : saved.stateId ? 'Choose a new state to change the saved state.' : undefined}>
-                                <Select id="pf-state" placeholder={saved.stateId ? undefined : saved.cityId ? 'State not recorded' : 'Select your state'} options={includeCurrent(saved.cityId ? states.filter((state) => state.value === saved.stateId) : states, saved.stateId)} {...fieldAttrs('stateId', 'pf-state', Boolean(saved.stateId))} {...profileForm.register('stateId')} />
+                            <Field label="State (optional)" htmlFor="pf-state" error={fieldError('stateId')} hint="Choose Prefer not to say to remove your saved state. Changing state also removes any previously saved city.">
+                                <Select id="pf-state" placeholder="Prefer not to say" options={includeCurrent(states, saved.stateId)} {...fieldAttrs('stateId', 'pf-state', true)} {...profileForm.register('stateId')} />
                             </Field>
+                            {saved.cityId ? <div className="rounded-xl border border-line p-3">
+                                <p className="text-sm font-bold text-ink">Saved city (optional)</p>
+                                <p className="mt-1 text-xs text-ink-soft">{stateChanged ? 'Your saved city will be removed when you save the new state.' : cityId ? 'A city is stored in your account.' : 'Your saved city will be removed when you save.'}</p>
+                                {!stateChanged && <button type="button" className="mt-2 min-h-11 rounded-lg border border-line px-3 text-sm font-bold text-navy-700" onClick={() => profileForm.setValue('cityId', cityId ? '' : saved.cityId ?? '', { shouldDirty: true })}>{cityId ? 'Remove saved city' : 'Keep saved city'}</button>}
+                                {fieldError('cityId') && <p role="alert" className="text-xs font-semibold text-red-alert">{fieldError('cityId')}</p>}
+                            </div> : null}
                             <Field label="Current qualification (optional)" htmlFor="pf-qual" error={fieldError('currentQualification')}>
                                 <Input id="pf-qual" maxLength={120} placeholder="e.g. Class 12 (PCM)" {...fieldAttrs('currentQualification', 'pf-qual')} {...profileForm.register('currentQualification')} />
                             </Field>
-                            <Field label="Passing year (optional)" htmlFor="pf-year" error={fieldError('passingYear')} hint={saved.passingYear !== undefined ? "Replace with a year between 1980 and 2100. Clearing a saved year is not supported here." : "Year between 1980 and 2100."}>
+                            <Field label="Passing year (optional)" htmlFor="pf-year" error={fieldError('passingYear')} hint="Enter a year between 1980 and 2100, or leave blank to remove your saved year.">
                                 <Input id="pf-year" type="number" inputMode="numeric" min={1980} max={2100} step={1} {...fieldAttrs('passingYear', 'pf-year', true)}
-                                    {...profileForm.register('passingYear', { setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value) })} />
+                                    {...profileForm.register('passingYear', { setValueAs: (value) => value === '' ? null : value === undefined ? undefined : Number(value) })} />
                             </Field>
                             <Field label="Category (optional)" htmlFor="pf-category" error={fieldError('category')}>
                                 <Select id="pf-category" placeholder="Prefer not to say" options={includeCurrent(RESERVATION_CATEGORIES.map((value) => ({ label: value, value })), saved.category)} {...fieldAttrs('category', 'pf-category')} {...profileForm.register('category')} />

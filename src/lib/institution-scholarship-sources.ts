@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getNongovernmentInstitutionFinancialAid, nongovernmentInstitutionFinancialAidReviewedOn } from './nongovernment-institution-financial-aid';
 import manifest from '../../data/verified/institution-scholarship-sources-1.json';
 import { matchReviewedProgrammeInstitution } from './programme-reference-fallback';
 import { getRankNeutralInstitutionScholarshipSources, rankNeutralInstitutionScholarshipSourcesReviewedOn } from './rank-neutral-institution-scholarship-sources';
@@ -39,13 +40,13 @@ const datasetSchema = z.object({
 export type InstitutionScholarshipSource = z.infer<typeof rowSchema>;
 export function validateInstitutionScholarshipSources(input:unknown) { return datasetSchema.parse(input); }
 const reviewed=datasetSchema.safeParse(manifest);
-export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.data.retrievedOn:(institutionScholarshipSourcesCohort2ReviewedOn??rankNeutralInstitutionScholarshipSourcesReviewedOn);
+export const institutionScholarshipSourcesReviewedOn=reviewed.success?reviewed.data.retrievedOn:(institutionScholarshipSourcesCohort2ReviewedOn??rankNeutralInstitutionScholarshipSourcesReviewedOn??nongovernmentInstitutionFinancialAidReviewedOn);
 
 /** The institution identity check includes exact published NIRF marker, name,
  * city/state and reviewed website (including only explicitly reviewed aliases).
  * Reference links are independent from, and never replace, admin scholarship data. */
-export function getInstitutionScholarshipSources(college:Parameters<typeof matchReviewedProgrammeInstitution>[0]): InstitutionScholarshipSource[] {
+export function getInstitutionScholarshipSources(college:Parameters<typeof matchReviewedProgrammeInstitution>[0] & {ownership?:string|null;scholarshipsHtml?:string|null}): InstitutionScholarshipSource[] {
     const identity=reviewed.success?matchReviewedProgrammeInstitution(college):null;
     const first=reviewed.success&&identity?reviewed.data.rows.filter(row=>row.sourceId===identity.sourceId&&row.institutionName===identity.institutionName):[];
-    return [...first,...getInstitutionScholarshipSourcesCohort2(college),...getRankNeutralInstitutionScholarshipSources(college)];
+    return [...first,...getInstitutionScholarshipSourcesCohort2(college),...getRankNeutralInstitutionScholarshipSources(college),...getNongovernmentInstitutionFinancialAid(college)];
 }

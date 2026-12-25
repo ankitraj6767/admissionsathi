@@ -1,4 +1,4 @@
-import { formatCurrency, slugify, escapeRegex } from '@/lib/utils';
+import { slugify, escapeRegex } from '@/lib/utils';
 
 /** Exact identities from the explicitly illustrative original lender seed. */
 export const DEMO_LENDER_IDENTITIES = [
@@ -54,8 +54,14 @@ export function recordedLoanNumber(value?: number | null): value is number {
     return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
+const wholeInr = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',maximumFractionDigits:0});
+const paiseInr = new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2});
+/** Scenario arithmetic can include a negative budget difference. Preserve paise. */
+export function loanScenarioMoney(value: number): string {
+    return Number.isFinite(value) ? (Number.isInteger(value)?wholeInr:paiseInr).format(value) : missing;
+}
 export function recordedLoanMoney(value?: number | null): string {
-    return recordedLoanNumber(value) ? formatCurrency(value) : missing;
+    return recordedLoanNumber(value) ? loanScenarioMoney(value) : missing;
 }
 export function recordedLoanRate(value?: number | null): string {
     return recordedLoanNumber(value) && value <= 100 ? value.toLocaleString('en-IN', { maximumFractionDigits: 4 }) + '%' : missing;

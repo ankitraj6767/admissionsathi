@@ -29,6 +29,8 @@ export interface PdfDocumentInput {
     columns: string[];
     /** Relative column widths; normalised internally. */
     columnWidths?: number[];
+    /** Opt-in continuation lines for exports that must retain full values. */
+    wrapCells?: boolean;
     sections: PdfTableSection[];
     /** Small print rendered at the bottom of every page. */
     footerNote?: string;
@@ -106,6 +108,29 @@ function fitText(text: string, maxWidth: number, fontSize: number): string {
         result += char;
     }
     return `${result.trimEnd()}...`;
+}
+
+/** Wrap public table cells using the same font measurement as the clipping
+ * path. Long unbroken URLs and identifiers split without dropping characters. */
+function wrapCell(text:string,maxWidth:number,fontSize:number):string[] {
+    const words=toWinAnsi(text).split(/\s+/).filter(Boolean);
+    const lines:string[]=[];
+    let line='';
+    for(const word of words) {
+        if(textWidth(word,fontSize)>maxWidth) {
+            if(line){lines.push(line);line='';}
+            let piece='';
+            for(const ch of word) {
+                if(piece&&textWidth(piece+ch,fontSize)>maxWidth){lines.push(piece);piece='';}
+                piece+=ch;
+            }
+            line=piece;
+        } else if(line&&textWidth(line+' '+word,fontSize)>maxWidth) {
+            lines.push(line);line=word;
+        } else line=line?line+' '+word:word;
+    }
+    if(line)lines.push(line);
+    return lines.length?lines:[''];
 }
 
 /** Greedy word wrap used for the disclaimer paragraph. */
@@ -301,21 +326,21 @@ function renderPages(input: PdfDocumentInput): PageBuilder[] {
         }
 
         for (const row of section.rows) {
-            if (page.remaining < ROW_HEIGHT + 4) newPage();
-
-            if (bandToggle) page.rect(MARGIN, CONTENT_WIDTH, ROW_HEIGHT, BAND);
-            bandToggle = !bandToggle;
-
-            row.slice(0, input.columns.length).forEach((cell, index) => {
-                page.text(fitText(cell ?? '', widths[index]! - 10, SIZE_BODY), offsets[index]! + 5, {
-                    size: SIZE_BODY,
-                    bold: index === 0,
-                    color: index === 0 ? INK : INK,
+            const cells=row.slice(0,input.columns.length);
+            const lines=cells.map((cell,index)=>input.wrapCells?wrapCell(cell??'',widths[index]!-10,SIZE_BODY):[fitText(cell??'',widths[index]!-10,SIZE_BODY)]);
+            const lineCount=Math.max(1,...lines.map(cell=>cell.length));
+            // Prefer keeping short logical rows together in the wrapped export.
+            if(input.wrapCells&&lineCount<=6&&page.remaining<ROW_HEIGHT*lineCount+4)newPage();
+            for(let lineIndex=0;lineIndex<lineCount;lineIndex+=1){
+                if (page.remaining < ROW_HEIGHT + 4) newPage();
+                if (bandToggle) page.rect(MARGIN, CONTENT_WIDTH, ROW_HEIGHT, BAND);
+                lines.forEach((cell,index)=>{
+                    page.text(cell[lineIndex]??'',offsets[index]!+5,{size:SIZE_BODY,bold:index===0,color:INK});
                 });
-            });
-
-            page.advance(ROW_HEIGHT);
-            page.hairline(0);
+                page.advance(ROW_HEIGHT);
+                if(lineIndex===lineCount-1)page.hairline(0);
+            }
+            bandToggle=!bandToggle;
         }
     }
 

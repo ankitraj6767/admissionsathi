@@ -1,4 +1,3 @@
-import { safeWebUrl } from '@/lib/url';
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -11,10 +10,12 @@ import {
     RichText,
     SectionCard,
 } from '@/components/shared/content-blocks';
-import { Badge } from '@/components/ui/primitives';
 import { ScholarshipStatus } from '@/components/scholarships/scholarship-status';
 import { getScholarship } from '@/services/finance.service';
-import { formatCompactINR, formatCurrency, formatDate } from '@/lib/utils';
+import { formatCurrency } from '@/lib/utils';
+import { listedScholarshipAmount, recordedScholarshipDate, scholarshipSource } from '@/lib/scholarship-presentation';
+import { withHealthyReads, UncacheableRead } from '@/lib/db-read-context';
+import { listStates } from '@/db/repositories/geo.repository';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
 
@@ -54,12 +55,17 @@ export default async function ScholarshipDetailPage({
     params: Promise<{ slug: string }>;
 }) {
     const { slug } = await params;
-    const detail = await getScholarship(slug);
+    const detail = await withHealthyReads(()=>getScholarship(slug)).catch(error=>{if(error instanceof UncacheableRead)return undefined;throw error;});
+    if (detail === undefined) return <><PageHeader title="Scholarship currently unavailable" description="The catalogue could not be loaded. Check official references or try again later." /><div className="shell py-8"><Link href="/scholarship-finder" className="font-bold underline">Explore official sources</Link></div></>;
     if (!detail) notFound();
 
     const { scholarship, related } = detail;
     const verified = verifiedAicteDemoScholarship(scholarship);
     if (verified) return <OfficialAicteScholarship scholarship={verified} slug={scholarship.slug} />;
+    const source = scholarshipSource(scholarship);
+    const stateIds = new Set((scholarship.targetStates??[]).map(String));
+    const states = stateIds.size ? await listStates({limit:40}) : [];
+    const targetStates = states.filter(state=>stateIds.has(String(state._id))).map(state=>state.name);
     const faqJson = buildFaqJsonLd(
         (scholarship.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })),
     );
@@ -86,38 +92,45 @@ export default async function ScholarshipDetailPage({
                     { label: scholarship.name },
                 ]}
                 actions={
-                    safeWebUrl(scholarship.applicationUrl) ? (
+                    source.applicationUrl ? (
                         <a
-                            href={safeWebUrl(scholarship.applicationUrl) ?? undefined}
+                            href={source.applicationUrl}
                             target="_blank"
                             rel="noopener noreferrer nofollow"
                             className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
                         >
-                            Check official application portal
+                            Open recorded application portal
                         </a>
                     ) : undefined
                 }
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <div className="space-y-4">
+                <div className="mb-4 rounded-panel border border-navy-100 bg-navy-50 p-4">
+                    <h2 className="font-bold text-navy-900">Check the source before applying</h2>
+                    <p className="mt-1 text-sm text-ink-soft">Listed benefit is not an awarded scholarship. Application availability, award and eligibility require provider confirmation.</p>
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                        {source.evidenceUrl ? <a href={source.evidenceUrl} className="inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline">Recorded source</a> : <span className="inline-flex min-h-11 items-center text-sm text-ink-soft">Source link not recorded.</span>}
+                        {source.applicationUrl ? <a href={source.applicationUrl} className="inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline">Recorded application portal</a> : <span className="inline-flex min-h-11 items-center text-sm text-ink-soft">Secure application portal not recorded.</span>}
+                        <Link href="/admission-calendar" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-800 underline">Source calendar</Link>
+                    </div>
+                    {source.checkedOn ? <p className="text-xs text-ink-soft">Source checked {source.checkedOn}</p> : null}
+                    {scholarship.sourceNote ? <p className="mt-2 break-words text-sm text-ink-soft">{scholarship.sourceNote}</p> : null}
+                </div>
+                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+                    <div className="min-w-0 space-y-4">
                         <SectionCard title="Key details" icon="Award">
                             <KeyValueGrid
-                                columns={4}
+                                columns={2}
                                 items={[
                                     { label: 'Provider', value: scholarship.provider },
                                     { label: 'Benefit type', value: scholarship.benefitType },
                                     {
-                                        label: 'Amount',
-                                        value: scholarship.amountNote ?? (scholarship.amountMax != null
-                                            ? scholarship.amountMin != null && scholarship.amountMin !== scholarship.amountMax
-                                                ? `${formatCurrency(scholarship.amountMin)} – ${formatCurrency(scholarship.amountMax)}`
-                                                : scholarship.amountMin == null ? `Up to ${formatCurrency(scholarship.amountMax)}` : formatCurrency(scholarship.amountMax)
-                                            : 'See official guidelines'),
+                                        label: 'Listed benefit (not awarded)',
+                                        value: listedScholarshipAmount(scholarship),
                                     },
-                                    { label: 'Listed application opens', value: scholarship.applicationStart ? formatDate(scholarship.applicationStart) : 'Check official portal' },
-                                    { label: 'Listed student deadline', value: scholarship.applicationDeadline ? formatDate(scholarship.applicationDeadline) : 'Check official portal' },
+                                    { label: 'Listed application opens', value: recordedScholarshipDate(scholarship.applicationStart) },
+                                    { label: 'Listed student deadline', value: recordedScholarshipDate(scholarship.applicationDeadline) },
                                     {
                                         label: 'Status',
                                         value: (
@@ -131,33 +144,26 @@ export default async function ScholarshipDetailPage({
                                             />
                                         ),
                                     },
-                                    { label: 'Minimum marks', value: scholarship.minPercentage ? `${scholarship.minPercentage}%` : '—' },
+                                    { label: 'Minimum marks', value: scholarship.minPercentage != null && Number.isFinite(scholarship.minPercentage) && scholarship.minPercentage >= 0 && scholarship.minPercentage <= 100 ? `${scholarship.minPercentage}%` : 'Not recorded' },
                                     {
                                         label: 'Family income cap',
-                                        value: scholarship.maxFamilyIncome ? formatCompactINR(scholarship.maxFamilyIncome) : '—',
+                                        value: scholarship.maxFamilyIncome != null && Number.isFinite(scholarship.maxFamilyIncome) && scholarship.maxFamilyIncome >= 0 ? formatCurrency(scholarship.maxFamilyIncome) : 'Not recorded',
                                     },
                                 ]}
                             />
                         </SectionCard>
 
-                        <SectionCard title="About this scholarship" icon="Info">
-                            <RichText html={scholarship.detailsHtml} />
-                        </SectionCard>
+                        {scholarship.detailsHtml ? <SectionCard title="About this scholarship" icon="Info"><RichText html={scholarship.detailsHtml} /></SectionCard> : null}
 
                         <SectionCard title="Eligibility" icon="ShieldCheck">
-                            <RichText html={scholarship.eligibilityHtml} />
-                            <div className="mt-3 flex flex-wrap gap-1.5">
-                                {scholarship.targetLevels.map((level) => (
-                                    <Badge key={level} tone="navy" size="lg">
-                                        {level}
-                                    </Badge>
-                                ))}
-                                {scholarship.targetCategories.map((category) => (
-                                    <Badge key={category} tone="purple" size="lg">
-                                        {category}
-                                    </Badge>
-                                ))}
+                            {scholarship.eligibilityHtml ? <RichText html={scholarship.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Detailed eligibility requirements are not recorded. Confirm the provider’s published rules.</p>}
+                            <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                                <div><p className="font-bold text-ink">Listed study levels</p><p className="text-ink-soft">{scholarship.targetLevels?.join(', ') || 'Not recorded'}</p></div>
+                                <div><p className="font-bold text-ink">Listed categories</p><p className="text-ink-soft">{scholarship.targetCategories?.join(', ') || 'Not recorded'}</p></div>
+                                <div><p className="font-bold text-ink">Listed states</p><p className="text-ink-soft">{targetStates.join(', ') || 'Names not recorded'}{stateIds.size>targetStates.length ? ` · ${stateIds.size-targetStates.length} additional state reference(s); check provider` : ''}</p></div>
+                                <div><p className="font-bold text-ink">Other recorded restrictions</p><p className="text-ink-soft">{scholarship.genderRestriction || 'Not recorded'}</p></div>
                             </div>
+                            <p className="mt-3 text-xs leading-relaxed text-ink-soft">Missing fields do not imply universal eligibility. Other criteria, course requirements and renewal conditions may apply.</p>
                         </SectionCard>
 
                         <SectionCard title="Documents required" icon="FileCheck">
@@ -179,7 +185,7 @@ export default async function ScholarshipDetailPage({
 
                         <CtaBanner
                             title="Need help with the application?"
-                            description="Counsellors check your eligibility and document set before you submit."
+                            description="Request guidance on eligibility and documents. The provider decides awards and application acceptance."
                             ctaLabel="Get scholarship help"
                             ctaUrl="/book-counselling?type=loan"
                             tone="teal"
@@ -200,7 +206,7 @@ export default async function ScholarshipDetailPage({
                                                 <span className="mt-0.5 block text-[11px] text-ink-soft">
                                                     {verifiedAicteDemoScholarship(item)
                                                         ? `Student deadline: ${AICTE_2026_NSP.studentDeadline}`
-                                                        : (item.amountNote ?? (item.amountMax ? `Up to ${formatCompactINR(item.amountMax)}` : item.benefitType))}
+                                                        : listedScholarshipAmount(item)}
                                                 </span>
                                             </Link>
                                         </li>
@@ -211,8 +217,7 @@ export default async function ScholarshipDetailPage({
 
                         <SectionCard title="Reduce your loan" icon="Landmark">
                             <p className="text-[12.5px] text-ink-soft">
-                                Every scholarship you win is a loan you do not have to repay. Check your loan eligibility only
-                                after applying for scholarships.
+                                Review confirmed funding separately from potential awards. Loan terms and approval remain subject to lender requirements.
                             </p>
                             <Link href="/education-loans/eligibility" className="link-more mt-2 inline-flex">
                                 Check loan eligibility →
@@ -271,7 +276,8 @@ function OfficialAicteScholarship({
                     <a href={dates.calendarUrl} className="link-more mt-2 inline-flex">See the official scheme calendar</a>
                 </SectionCard>
                 <SectionCard title="Eligibility, benefit and required documents" icon="ShieldCheck">
-                    <p className="text-sm font-semibold text-ink">{scholarship.benefit}</p>
+                    <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">Listed benefit, not an award</p>
+                    <p className="mt-1 text-sm font-semibold text-ink">{scholarship.benefit}</p>
                     <p className="mt-2 text-[12.5px] text-ink-soft">{scholarship.eligibility}</p>
                     <p className="mt-2 text-[12.5px] text-ink-soft">
                         Use the official guidelines for your programme. The degree and diploma schemes are listed separately on the National Scholarship Portal.

@@ -2,7 +2,6 @@ import 'server-only';
 import { cache } from 'react';
 import {
     createLoanCalculation,
-    findCourseIdBySlug,
     getLoanProviderBySlug,
     getScholarshipBySlug,
     listFeaturedScholarshipRows,
@@ -14,6 +13,10 @@ import {
     listScholarshipsForState,
     paginateScholarships,
 } from '@/db/repositories/finance.repository';
+import { findCourseIdBySlug } from '@/db/repositories/course.repository';
+import { getStateBySlug } from '@/db/repositories/geo.repository';
+import { normalizeScholarshipQuery, scholarshipDeadlineConditions, type ScholarshipSearchParams } from '@/lib/scholarship-directory-query';
+import { publicScholarshipFilter, sourceOnlyScholarshipIdentities } from '@/lib/scholarship-catalogue';
 import { toPlain } from '@/db/repositories/base.repository';
 import { isDemoLoanProvider, isDemoLoanProduct } from '@/lib/finance/catalogue-trust';
 import { escapeRegex } from '@/lib/utils';
@@ -42,8 +45,7 @@ const loadLoanProvider = cached(async (slug: string) => {
 export const getLoanProvider = cache(async (slug: string) => loadLoanProvider(slug));
 
 export async function saveLoanCalculation(input: {
-    userId?: string;
-    anonymousId?: string;
+    userId: string;
     courseFee?: number;
     loanAmount: number;
     interestRate: number;
@@ -51,11 +53,10 @@ export async function saveLoanCalculation(input: {
     moratoriumMonths: number;
     processingFeePercent?: number;
     result: EmiResult;
-    providerId?: string;
 }): Promise<string> {
+    if (!/^[a-f0-9]{24}$/i.test(input.userId)) throw new Error('Calculation account unavailable.');
     return createLoanCalculation({
         user: input.userId,
-        anonymousId: input.anonymousId,
         courseFee: input.courseFee,
         loanAmount: input.loanAmount,
         interestRate: input.interestRate,
@@ -65,7 +66,6 @@ export async function saveLoanCalculation(input: {
         emi: input.result.emi,
         totalInterest: input.result.totalInterest,
         totalRepayment: input.result.totalRepayment,
-        provider: input.providerId,
     });
 }
 
@@ -75,23 +75,27 @@ export async function listUserLoanCalculations(userId: string, limit = 20) {
 
 /* ------------------------------ scholarships ----------------------------- */
 
-export interface ScholarshipSearchParams {
-    q?: string;
-    provider?: string;
-    level?: string;
-    category?: string;
-    course?: string;
-    benefit?: string;
-    sort?: string;
-    page?: string;
-}
+export type { ScholarshipSearchParams } from '@/lib/scholarship-directory-query';
+
+export type ScholarshipSearchResult = Paginated<ScholarshipDoc> & { unresolved: string[] };
 
 export async function searchScholarships(
-    params: ScholarshipSearchParams,
+    input: ScholarshipSearchParams,
     resolvedCourseId?: string,
-): Promise<Paginated<ScholarshipDoc>> {
-    const filter: Record<string, unknown> = { status: 'published' };
-
+): Promise<ScholarshipSearchResult> {
+    const {params, invalid, benefits, page} = normalizeScholarshipQuery(input);
+    const empty = (unresolved: string[]): ScholarshipSearchResult => ({
+        items: [], total: 0, page, pageSize: 12, totalPages: 1, hasNext: false, hasPrev: page > 1, unresolved,
+    });
+    if (invalid.length) return empty(invalid);
+    const [courseId, state] = await Promise.all([
+        params.course ? resolvedCourseId ?? findCourseIdBySlug(params.course) : null,
+        params.state ? getStateBySlug(params.state) : null,
+    ]);
+    if (params.course && !courseId || params.state && !state) {
+        return empty([...(params.course && !courseId ? ['course'] : []), ...(params.state && !state ? ['state'] : [])]);
+    }
+    const filter: Record<string, unknown> = {...publicScholarshipFilter()};
     if (params.q) {
         const rx = new RegExp(escapeRegex(params.q), 'i');
         filter.$or = [{ name: rx }, { provider: rx }];
@@ -99,27 +103,22 @@ export async function searchScholarships(
     if (params.provider) filter.providerType = params.provider;
     if (params.level) filter.targetLevels = params.level;
     if (params.category) filter.targetCategories = params.category;
-    if (params.benefit) filter.benefitType = params.benefit;
-    if (params.course) {
-        const courseId = resolvedCourseId ?? await findCourseIdBySlug(params.course);
-        if (courseId) filter.targetCourses = courseId;
+    if (benefits.length) filter.benefitType = {$in:benefits};
+    if (courseId) filter.targetCourses = courseId;
+    if (state) filter.targetStates = state._id;
+    const dateConditions = scholarshipDeadlineConditions(params,new Date());
+    // Source-only AICTE references deliberately do not match raw legacy
+    // eligibility or date fields; direct access and the official finder remain.
+    if (params.level || params.category || benefits.length || courseId || state || dateConditions.length) {
+        filter.$and = [...dateConditions, {$nor:sourceOnlyScholarshipIdentities}];
     }
-
     const sort: Record<string, 1 | -1> =
         params.sort === 'deadline'
-            ? { applicationDeadline: 1 }
+            ? { applicationDeadline: 1, _id: 1 }
             : params.sort === 'amount'
-                ? { amountMax: -1 }
-                : { isFeatured: -1, applicationDeadline: 1 };
-
-    return toPlain(
-        await paginateScholarships({
-            filter,
-            page: Number(params.page) || 1,
-            pageSize: 12,
-            sort,
-        }),
-    );
+                ? { amountMax: -1, _id: 1 }
+                : { isFeatured: -1, applicationDeadline: 1, _id: 1 };
+    return {...toPlain(await paginateScholarships({filter,page,pageSize:12,sort})),unresolved:[]};
 }
 
 const loadScholarship = cached(async (slug: string) => {
@@ -133,7 +132,7 @@ const loadScholarship = cached(async (slug: string) => {
     );
 
     return toPlain({ scholarship, related });
-}, ['scholarship-detail'], {
+}, ['scholarship-detail-public-integrity-v2'], {
     tags: [CACHE_TAGS.scholarships], revalidate: CACHE_TTL.medium,
 });
 

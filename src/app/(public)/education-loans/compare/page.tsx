@@ -1,12 +1,13 @@
-import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
-import { loanProviderIdentityEvidence } from '@/lib/finance/loan-provider-evidence';
+import { LoanProfileComparison } from '@/components/finance/loan-profile-comparison';
+import { publicLoanProfile } from '@/lib/finance/loan-public-profile';
+import { readLoanCatalogue } from '@/lib/finance/loan-catalogue-read';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState } from '@/components/ui/primitives';
+import { EmptyState } from '@/components/ui/primitives';
 import { listLoanProviders } from '@/services/finance.service';
-import { isDemoLoanProvider, recordedLoanRange, recordedLoanMoney, recordedLoanDuration, recordedLoanRate, recordedLoanPositiveFlag, LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
+import { LOAN_CATALOGUE_NOTICE } from '@/lib/finance/catalogue-trust';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function CompareLoansPage() {
-    const providers = (await listLoanProviders()).filter(provider => !isDemoLoanProvider(provider));
+    const {providers,available} = await readLoanCatalogue(listLoanProviders);
 
     return (
         <>
@@ -31,9 +32,10 @@ export default async function CompareLoansPage() {
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow="Loan tools"
                 title="Compare education loans"
-                description="Side-by-side editorial fields, sorted by lender name. These are not current verified offers or rankings."
+                description="Compare recorded editorial fields by selecting profiles. Lender names are alphabetical, not ranked. Missing terms and identity-only records are separate; confirm actual written terms."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Education loans', href: '/education-loans' },
@@ -42,69 +44,11 @@ export default async function CompareLoansPage() {
             />
 
             <div className="shell space-y-4 py-6">
-                <SectionCard title={`${providers.length} catalogue lender profiles`} icon="GitCompare">
+                <SectionCard title={available ? `${providers.length} loaded catalogue lender profiles` : "Catalogue lender profiles temporarily unavailable"} icon="GitCompare">
                     {providers.length === 0 ? (
-                        <EmptyState icon="Landmark" title="No non-demonstration lender profiles published" />
+                        <EmptyState icon="Landmark" title={available ? "No non-demonstration lender profiles published" : "We could not confirm current catalogue availability"} description="Official funding resources are separate from recorded lender comparisons." action={<Link href="/education-funding" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-800">Official funding resources</Link>} />
                     ) : (
-                        <div className="overflow-x-auto">
-                            <table className="w-full min-w-[900px] text-left text-[12px]">
-                                <thead>
-                                    <tr className="border-b border-line text-[10px] uppercase tracking-wide text-ink-soft">
-                                        <th className="py-2.5 pr-3">Lender</th>
-                                        <th className="py-2.5 pr-3">Type</th>
-                                        <th className="py-2.5 pr-3">Interest rate</th>
-                                        <th className="py-2.5 pr-3">Max amount</th>
-                                        <th className="py-2.5 pr-3">Collateral-free up to</th>
-                                        <th className="py-2.5 pr-3">Moratorium</th>
-                                        <th className="py-2.5 pr-3">Tenure</th>
-                                        <th className="py-2.5 pr-3">Processing fee</th>
-                                        <th className="py-2.5 pr-3">Turnaround</th>
-                                        <th className="py-2.5">Abroad</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {[...providers]
-                                        .sort((a, b) => a.name.localeCompare(b.name))
-                                        .map((provider) => {
-                                            const identityEvidence = loanProviderIdentityEvidence(provider);
-                                            return (
-                                            <tr key={String(provider._id)} className="border-b border-line/70 last:border-0">
-                                                <td className="py-2.5 pr-3">
-                                                    <Link
-                                                        href={`/education-loans/${provider.slug}`}
-                                                        className="font-bold text-ink hover:text-navy-700"
-                                                    >
-                                                        {provider.name}
-                                                    </Link>
-                                                    {provider.isFeatured ? (
-                                                        <Badge tone="orange" className="ml-1.5">
-                                                            Featured listing
-                                                        </Badge>
-                                                    ) : null}
-                                                    {identityEvidence ? <LoanProviderIdentitySource evidence={identityEvidence} compact /> : null}
-                                                </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{provider.providerType}</td>
-                                                <td className="py-2.5 pr-3 font-bold text-ink">
-                                                    {recordedLoanRange(provider.interestRateMin, provider.interestRateMax)}
-                                                </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{recordedLoanMoney(provider.maxLoanAmount)}</td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">
-                                                    {recordedLoanMoney(provider.maxLoanAmountWithoutCollateral)}
-                                                </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{recordedLoanDuration(provider.moratoriumMonths, 'months')}</td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{recordedLoanDuration(provider.maxTenureYears, 'years')}</td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">
-                                                    {recordedLoanRate(provider.processingFeePercent)}
-                                                </td>
-                                                <td className="py-2.5 pr-3 text-ink-soft">{provider.processingTimeDays?.trim() || 'Not recorded'}</td>
-                                                <td className="py-2.5">
-                                                    {recordedLoanPositiveFlag(provider.coversAbroad)}
-                                                </td>
-                                            </tr>
-                                        );})}
-                                </tbody>
-                            </table>
-                        </div>
+                        <><p className={available?"sr-only":"mb-3 rounded-xl border border-line p-3 text-sm text-ink-soft"}>{available?"Loaded profiles are shown below.":"Some catalogue data is unavailable. Only the records that loaded are shown."}</p><LoanProfileComparison profiles={providers.map(publicLoanProfile)} /></>
                     )}
                     <p className="mt-3 rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[11.5px] text-orange-700">
                         {LOAN_CATALOGUE_NOTICE}
@@ -114,7 +58,7 @@ export default async function CompareLoansPage() {
                 <Link href="/education-funding" className="inline-block font-semibold text-navy-700 underline">Review official funding resources</Link>
 
                 <CtaBanner
-                    title="Not sure which lender fits your profile?"
+                    title="Need help reviewing written terms?"
                     description="Explore the official application portals and ask lenders for current written terms."
                     ctaLabel="Ask about funding options"
                     ctaUrl="/book-counselling?type=loan"

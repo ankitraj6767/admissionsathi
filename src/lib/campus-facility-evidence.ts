@@ -1,3 +1,4 @@
+import { getNongovernmentCampusFacility, type NongovernmentCampusFacilityEvidence } from './nongovernment-campus-facilities';
 import evidence from '../../data/verified/campus-facilities-evidence.json';
 import rankNeutral from '../../data/verified/rank-neutral-campus-facilities-1.json';
 import rankNeutral2 from '../../data/verified/rank-neutral-campus-facilities-2.json';
@@ -8,7 +9,7 @@ import identities3 from '../../data/verified/official-institution-identities-3.j
 export type CampusFacilityItem = typeof evidence.institutions[number]['items'][number];
 type RankedCampusFacilityEvidence = typeof evidence.institutions[number];
 export type RankNeutralCampusFacilityEvidence = typeof rankNeutral.institutions[number];
-export type CampusFacilityEvidence = RankedCampusFacilityEvidence | RankNeutralCampusFacilityEvidence;
+export type CampusFacilityEvidence = RankedCampusFacilityEvidence | RankNeutralCampusFacilityEvidence | NongovernmentCampusFacilityEvidence;
 const rankNeutralCatalogue = [...identities1.institutions, ...identities2.institutions];
 const allRankNeutralCatalogue = [...rankNeutralCatalogue, ...identities3.institutions];
 const permittedKinds = new Set(['library', 'residence', 'sports', 'health', 'accessibility', 'support', 'learning']);
@@ -73,6 +74,7 @@ type CollegeIdentity = {
     name: string;
     cityName?: string | null;
     stateName?: string | null;
+    ownership?: string | null;
     status?: string;
     isDeleted?: boolean;
     contact?: { website?: string | null } | null;
@@ -111,7 +113,7 @@ export function getCampusFacilityFallback(college: CollegeIdentity): CampusFacil
         });
     });
     if (candidates.length > 1) return null;
-    const r = candidates[0] ?? getRankNeutralCampusFacility(college);
+    const r = candidates[0] ?? getRankNeutralCampusFacility(college) ?? getNongovernmentCampusFacility(college);
     if (!r) return null;
     // Independent residence evidence is descriptive, not availability. Defer when admin supplied positive hostel data
     // or any numeric fee (explicit zero is meaningful). The legacy false default cannot establish absence.
