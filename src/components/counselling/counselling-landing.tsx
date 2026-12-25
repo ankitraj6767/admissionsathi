@@ -45,6 +45,7 @@ export async function CounsellingLanding({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow={eyebrow}
                 title={title}
                 description={description}
@@ -56,8 +57,8 @@ export async function CounsellingLanding({
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
-                    <div className="space-y-4">
+                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+                    <div className="order-2 min-w-0 space-y-4 lg:order-1">
                         <SectionCard title="What this session covers" icon="ListChecks">
                             <ul className="grid gap-3 sm:grid-cols-2">
                                 {benefits.map((benefit) => (
@@ -98,21 +99,15 @@ export async function CounsellingLanding({
                         />
                     </div>
 
-                    <div id="book">
+                    <div id="book" className="order-1 min-w-0 scroll-mt-28 lg:order-2">
                         <PublicBookingForm
                             courses={courses}
                             states={states}
                             consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
                             defaultType={type}
                         />
-                        <p className="mt-3 text-center text-[11.5px] text-ink-soft">
-                            Prefer a call?{' '}
-                            <Link
-                                href={`tel:${readString(settings, 'contact.phone', '').replace(/\s/g, '')}`}
-                                className="font-bold text-navy-600 hover:text-orange"
-                            >
-                                {readString(settings, 'contact.phone', '')}
-                            </Link>
+                        <p className="mt-3 text-center text-xs text-ink-soft">
+                            Prefer to contact the team first? <Link href="/contact" className="font-bold text-navy-600 underline">Contact us</Link>.
                         </p>
                     </div>
                 </div>

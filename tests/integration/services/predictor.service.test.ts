@@ -216,6 +216,13 @@ describe('runPrediction', () => {
         expect(result?.summary).toMatchObject({ very_high: 0, very_low: 0 });
     });
 
+    it('does not persist a zero or fractional rank', async () => {
+        await seedPredictor();
+        await expect(runPrediction(runInput({ metricValue: 0 }))).rejects.toThrow('positive whole-number rank');
+        await expect(runPrediction(runInput({ metricValue: 10.5 }))).rejects.toThrow('positive whole-number rank');
+        expect(await PredictionSession.countDocuments()).toBe(0);
+    });
+
     it('persists the run as a prediction session', async () => {
         const predictor = await seedPredictor();
         const dataset = await seedDataset(predictor._id);
@@ -229,6 +236,25 @@ describe('runPrediction', () => {
         expect(session?.resultCount).toBe(1);
         expect(session?.anonymousId).toBe('anon-123');
         expect(session?.completedAt).toBeInstanceOf(Date);
+        expect(result?.guestProof).toMatch(/^[A-Za-z0-9_-]{43}$/);
+        expect(session?.guestProofHash).toBeUndefined();
+        expect(JSON.stringify(session?.inputs)).not.toContain(result?.guestProof);
+        const privateRow = await PredictionSession.findById(result?.sessionId).select('+guestProofHash +guestProofExpiresAt').lean();
+        expect(privateRow?.guestProofHash).toHaveLength(64);
+        expect(privateRow?.guestProofHash).not.toBe(result?.guestProof);
+        expect(privateRow?.guestProofExpiresAt).toBeInstanceOf(Date);
+    });
+
+    it('assigns authenticated ownership at creation and never issues a guest proof', async () => {
+        const predictor = await seedPredictor();
+        const dataset = await seedDataset(predictor._id);
+        await seedCutoff(predictor._id, dataset._id);
+        const owner = '507f1f77bcf86cd799439012';
+        const result = await runPrediction(runInput(), owner);
+        expect(result?.guestProof).toBeUndefined();
+        const row = await PredictionSession.findById(result?.sessionId).select('+guestProofHash').lean();
+        expect(String(row?.user)).toBe(owner);
+        expect(row?.guestProofHash).toBeUndefined();
     });
 
     it('reports the published dataset version and year', async () => {

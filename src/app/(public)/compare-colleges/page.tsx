@@ -62,16 +62,22 @@ export default async function CompareCollegesPage({
 
     return (
         <>
+            <style>{`@media print {
+                body:has(#college-comparison-report) header,
+                body:has(#college-comparison-report) footer { display: none !important; }
+                body:has(#college-comparison-report) { background: white !important; }
+            }`}</style>
             <JsonLd data={buildBreadcrumbJsonLd([{ label: 'Home', href: '/' }, { label: 'Compare colleges', href: '/compare-colleges' }])} />
 
-            <PageHeader
+            <div className="print:hidden"><PageHeader
+                variant="directory"
                 eyebrow="College tools"
                 title="Compare colleges"
                 description="Review up to four shortlisted colleges side by side on the information that matters to your choice."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Compare colleges' }]}
-            />
+            /></div>
 
-            <div className="shell min-w-0 space-y-5 py-6">
+            <div className="shell min-w-0 space-y-5 py-6 print:max-w-none print:space-y-2 print:p-0">
                 <ComparisonToolbar
                     initialSlugs={selected.map((college) => college.slug)}
                     names={Object.fromEntries(selected.map((college) => [college.slug, college.shortName ?? college.name]))}
@@ -79,7 +85,7 @@ export default async function CompareCollegesPage({
                 />
 
                 {explicit && (missing > 0 || slugs.length === 0) && (
-                    <p role="status" className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm font-medium text-orange-700">
+                    <p role="status" className="print:hidden rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm font-medium text-orange-700">
                         {missing > 0
                             ? `${missing} selected college${missing === 1 ? ' is' : 's are'} no longer available for comparison. Choose published colleges instead.`
                             : 'This selection or share link is unavailable. You can start a fresh comparison below.'}
@@ -109,20 +115,21 @@ export default async function CompareCollegesPage({
                         )}
                     </SectionCard>
                 ) : (
-                    <SectionCard title={`Comparing ${selected.length} college${selected.length > 1 ? 's' : ''}`} icon="GitCompare"
-                        actions={
-                            <Button asChild variant="outline" size="md">
+                    <section id="college-comparison-report" aria-labelledby="comparison-title" className="min-w-0 rounded-panel border border-line bg-white p-3 shadow-card sm:p-5 print:border-0 print:p-0 print:shadow-none">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                            <div><p className="text-xs font-bold uppercase tracking-wide text-navy-600">Decision matrix</p><h2 id="comparison-title" className="text-lg font-extrabold text-navy-900">Comparing {selected.length} college{selected.length > 1 ? 's' : ''}</h2></div>
+                            <Button asChild variant="outline" size="md" className="print:hidden">
                                 {/* Server-rendered link works without JS and exports the complete matrix. */}
                                 <a href={`/api/compare/pdf?slugs=${selected.map((college) => encodeURIComponent(college.slug)).join(',')}`} download>
                                     <Download className="h-4 w-4" aria-hidden /> Download PDF
                                 </a>
                             </Button>
-                        }>
+                        </div>
                         <ComparisonMatrix comparison={comparison} />
-                    </SectionCard>
+                    </section>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-navy-100 bg-navy-50 p-4 sm:p-5">
+                <div className="print:hidden flex flex-wrap items-center justify-between gap-3 rounded-panel border border-navy-100 bg-navy-50 p-4 sm:p-5">
                     <div className="min-w-0 flex-1">
                         <h2 className="text-lg font-extrabold text-navy-800">Next step: build your admission plan</h2>
                         <p className="mt-1 text-sm text-ink-soft">Organise application checklists and personal target dates for your shortlist.</p>
@@ -130,12 +137,12 @@ export default async function CompareCollegesPage({
                     <Button asChild variant="navy" size="md"><Link href={plannerCatalogueSelectionHref(selected.map((college) => college.slug))}>Open admission planner →</Link></Button>
                 </div>
 
-                <CtaBanner
+                <div className="print:hidden"><CtaBanner
                     title="Want a second opinion on your shortlist?"
                     description="A counsellor reviews your comparison and flags what the numbers do not show."
                     ctaLabel="Book free counselling"
                     ctaUrl="/book-counselling?type=college"
-                />
+                /></div>
             </div>
         </>
     );

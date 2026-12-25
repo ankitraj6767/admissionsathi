@@ -61,9 +61,9 @@ function CalendarEventCard({
                     <a className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-4"
                         href={event.portalUrl} target="_blank" rel="noopener noreferrer">{event.kind === 'scholarship' ? 'NSP student portal' : 'Official exam portal'} ↗</a>
                 )}
-                <Link href={event.detailHref} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 hover:underline">
+                {event.detailHref ? <Link href={event.detailHref} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 hover:underline">
                     {event.kind === 'scholarship' ? 'Scholarship directory' : 'Exam details'} →
-                </Link>
+                </Link> : null}
             </div>
             <label className={`mt-auto flex min-h-12 cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold ${selected ? 'border-navy-700 bg-navy-50 text-navy-800' : 'border-line text-ink hover:bg-muted'}`}>
                 <input type="checkbox" checked={selected} disabled={!interactive} className="h-5 w-5 shrink-0 accent-navy-700"

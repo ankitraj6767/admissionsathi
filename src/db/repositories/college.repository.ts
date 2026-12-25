@@ -229,6 +229,17 @@ export async function listSimilarColleges(
     );
 }
 
+const COLLEGE_AUTOCOMPLETE_PROJECTION = { name: 1, slug: 1, shortName: 1, aliases: 1, cityName: 1, stateName: 1, ownership: 1 } as const;
+
+/** Fixed-size public search snapshot; caller checks the sentinel before using any rows. */
+export async function listCollegeSearchCandidates(limit: number): Promise<CollegeDoc[]> {
+    return findLean<CollegeDoc>(College, { ...PUBLISHED, isDeleted: { $ne: true } }, {
+        sort: { name: 1, slug: 1 },
+        limit,
+        projection: COLLEGE_AUTOCOMPLETE_PROJECTION,
+    });
+}
+
 export async function collegeAutocomplete(terms: string | readonly string[], limit = 6): Promise<CollegeDoc[]> {
     const queries = typeof terms === 'string' ? [terms] : terms;
     const rows = await findLean<CollegeDoc>(
@@ -237,9 +248,7 @@ export async function collegeAutocomplete(terms: string | readonly string[], lim
         {
             sort: { name: 1, slug: 1 },
             limit: Math.min(120, Math.max(40, limit * 12)),
-            projection: {
-                name: 1, slug: 1, shortName: 1, aliases: 1, cityName: 1, stateName: 1, ownership: 1,
-            },
+            projection: COLLEGE_AUTOCOMPLETE_PROJECTION,
         },
     );
     return rankCatalogCandidates(rows, queries, 'college', limit);

@@ -365,6 +365,7 @@ export const RESERVED_PAGE_SLUGS = [
     'career-explorer',
     'scholarship-finder',
     'counselling-authorities',
+    'institution-verification',
     'api',
     'articles',
     'book-counselling',

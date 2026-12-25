@@ -182,6 +182,15 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             { source: '/(.*)', headers: securityHeaders },
+            // Legacy local uploads may predate the current file-format guard.
+            // Never let uploaded documents execute scripts with the site's origin.
+            {
+                source: '/uploads/:path*',
+                headers: [
+                    { key: 'Content-Security-Policy', value: "default-src 'none'; sandbox; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'" },
+                    { key: 'X-Content-Type-Options', value: 'nosniff' },
+                ],
+            },
             ...publicDocuments,
             {
                 source: '/api/auth/session',

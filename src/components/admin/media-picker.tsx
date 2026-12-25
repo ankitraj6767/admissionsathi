@@ -5,6 +5,7 @@ import { AlertTriangle, Check, Loader2, Search, Upload } from 'lucide-react';
 import { Modal } from '@/components/ui/modal';
 import { Button } from '@/components/ui/button';
 import { cn, formatBytes } from '@/lib/utils';
+import { IMAGE_ACCEPT, DOCUMENT_ACCEPT } from '@/lib/storage/policy';
 
 /**
  * Media library browser and uploader.
@@ -47,7 +48,13 @@ export interface MediaPickerProps {
     title?: string;
 }
 
-export function MediaPicker({
+export function MediaPicker(props: MediaPickerProps) {
+    // Reopening mounts a clean picker; stale selections/permissions never
+    // survive a closed modal.
+    return props.open ? <OpenMediaPicker {...props} /> : null;
+}
+
+function OpenMediaPicker({
     open,
     onClose,
     onSelect,
@@ -65,18 +72,15 @@ export function MediaPicker({
     const [error, setError] = React.useState<string | null>(null);
     const [selected, setSelected] = React.useState<Record<string, LibraryAsset>>({});
     const [uploading, setUploading] = React.useState(false);
+    const [canUpload, setCanUpload] = React.useState(false);
     const fileInputRef = React.useRef<HTMLInputElement>(null);
 
-    /* Reset per opening so a previous selection never leaks into a new field. */
+    const alive = React.useRef(true);
+    const uploadController = React.useRef<AbortController | null>(null);
     React.useEffect(() => {
-        if (open) {
-            setSelected({});
-            setQuery('');
-            setFolder('');
-            setPage(1);
-            setError(null);
-        }
-    }, [open]);
+        alive.current = true;
+        return () => { alive.current = false; uploadController.current?.abort(); };
+    }, []);
 
     const load = React.useCallback(
         async (signal?: AbortSignal) => {
@@ -92,16 +96,19 @@ export function MediaPicker({
                     items?: LibraryAsset[];
                     folders?: string[];
                     totalPages?: number;
+                    canUpload?: boolean;
                     error?: string;
                 };
 
                 if (!response.ok) throw new Error(data.error ?? 'Could not load media.');
 
+                setCanUpload(Boolean(data.canUpload));
                 setAssets(data.items ?? []);
                 setFolders(data.folders ?? []);
                 setTotalPages(data.totalPages ?? 1);
             } catch (caught) {
                 if ((caught as Error).name === 'AbortError') return;
+                setCanUpload(false);
                 setError(caught instanceof Error ? caught.message : 'Could not load media.');
             } finally {
                 setLoading(false);
@@ -146,6 +153,9 @@ export function MediaPicker({
     };
 
     const upload = async (files: FileList) => {
+        if (!canUpload || kind === 'video' || !window.confirm('Selected files will have publicly accessible URLs. Upload only material approved for public sharing. Continue?')) return;
+        const controller = new AbortController();
+        uploadController.current = controller;
         setUploading(true);
         setError(null);
 
@@ -153,18 +163,21 @@ export function MediaPicker({
         const failures: string[] = [];
 
         for (const file of Array.from(files)) {
+            if (!alive.current) return;
             const body = new FormData();
             body.append('file', file);
+            body.append('visibility', 'public');
+            body.append('expectedKind', kind);
             body.append('folder', folder || '/');
 
             try {
-                const response = await fetch('/api/admin/upload', { method: 'POST', body });
+                const response = await fetch('/api/admin/upload', { method: 'POST', body, signal: controller.signal });
                 const data = (await response.json()) as {
-                    asset?: { id: string; url: string };
+                    asset?: { id: string; url: string; kind: string };
                     error?: string;
                 };
 
-                if (!response.ok || !data.asset) {
+                if (!response.ok || !data.asset || data.asset.kind !== kind) {
                     failures.push(`${file.name}: ${data.error ?? 'upload failed'}`);
                     continue;
                 }
@@ -174,6 +187,8 @@ export function MediaPicker({
             }
         }
 
+        if (!alive.current) return;
+        uploadController.current = null;
         setUploading(false);
         if (failures.length > 0) setError(failures.join(' • '));
 
@@ -193,7 +208,7 @@ export function MediaPicker({
             open={open}
             onClose={onClose}
             title={title ?? (multiple ? 'Add images' : 'Choose an image')}
-            description="Pick from the media library, or upload a new file."
+            description="Choose public media. Never upload confidential or personal records."
             size="full"
             footer={
                 <>
@@ -207,7 +222,7 @@ export function MediaPicker({
                         Cancel
                     </Button>
                     <span className="ml-auto text-[11.5px] text-ink-soft">
-                        JPEG, PNG, WebP, AVIF or SVG up to 5 MB
+                        {kind === 'document' ? 'PDF, Word, Excel or CSV up to 15 MB. Public files only.' : kind === 'image' ? 'JPEG, PNG, WebP or AVIF up to 5 MB. Public files only.' : 'Select an existing public video.'}
                     </span>
                 </>
             }
@@ -253,10 +268,10 @@ export function MediaPicker({
                     ))}
                 </select>
 
-                <input
+                {canUpload && kind !== 'video' ? <><input
                     ref={fileInputRef}
                     type="file"
-                    accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml"
+                    accept={kind === 'document' ? DOCUMENT_ACCEPT : IMAGE_ACCEPT}
                     multiple={multiple}
                     className="sr-only"
                     onChange={(event) => {
@@ -270,10 +285,11 @@ export function MediaPicker({
                     onClick={() => fileInputRef.current?.click()}
                     loading={uploading}
                     loadingText="Uploading…"
+                    disabled={uploading || loading}
                 >
                     <Upload className="h-4 w-4" aria-hidden />
                     Upload
-                </Button>
+                </Button></> : null}
             </div>
 
             {error ? (

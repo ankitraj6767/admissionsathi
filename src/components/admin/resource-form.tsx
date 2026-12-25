@@ -14,6 +14,7 @@ import { GalleryField, type GalleryItemValue } from '@/components/admin/gallery-
 import { VideoUrlField } from '@/components/admin/video-url-field';
 import { UrlField } from '@/components/admin/url-field';
 import { cn, slugify } from '@/lib/utils';
+import { formatAdminIstDateTime } from '@/lib/admin/booking-time';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 
 /**
@@ -109,7 +110,7 @@ function toInputValue(field: AdminField, value: unknown): unknown {
     if (field.type === 'tags') return (value as string[]).map(String);
     if (field.type === 'json') return JSON.stringify(value, null, 2);
     if (field.type === 'date') return new Date(String(value)).toISOString().slice(0, 10);
-    if (field.type === 'datetime') return new Date(String(value)).toISOString().slice(0, 16);
+    if (field.type === 'datetime') return field.timeZone === 'Asia/Kolkata' ? formatAdminIstDateTime(value) : new Date(String(value)).toISOString().slice(0, 16);
     if (field.type === 'reference') return String(value);
     return String(value);
 }
@@ -325,7 +326,7 @@ export function ResourceForm({
                 case 'date':
                     return <Input id={id} type="date" invalid={Boolean(fieldError)} {...register(field.name)} />;
                 case 'datetime':
-                    return <Input id={id} type="datetime-local" invalid={Boolean(fieldError)} {...register(field.name)} />;
+                    return <Input id={id} type="datetime-local" step={field.timeZone === 'Asia/Kolkata' ? 0.001 : undefined} invalid={Boolean(fieldError)} {...register(field.name)} />;
                 case 'select':
                     return (
                         <Select

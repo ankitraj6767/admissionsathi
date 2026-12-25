@@ -6,8 +6,9 @@ import { CardSkeleton, Skeleton } from '@/components/ui/primitives';
 import { getCollegeDetail } from '@/services/college.service';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { buildMetadata } from '@/lib/seo/metadata';
-import { JsonLd, buildBreadcrumbJsonLd, buildCollegeJsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
+import { JsonLd, buildBreadcrumbJsonLd, buildCollegeJsonLd } from '@/lib/seo/json-ld';
 import { getLayoutSettings } from '@/services/public-layout.service';
+import { comparisonSourceStatus } from '@/lib/college-comparison';
 import { readString } from '@/services/settings.service';
 
 interface LayoutProps {
@@ -52,7 +53,8 @@ export async function generateMetadata({
             `${college.name} in ${college.cityName}: courses, fee structure, admission process, cut-offs, placements, facilities and student reviews.`,
         path: `/colleges/${college.slug}`,
         ogImage: college.banner?.url ?? college.logo?.url,
-        noIndex: college.seo?.noIndex,
+        noIndex: college.seo?.noIndex || comparisonSourceStatus(college.isVerified, college.dataSourceNote) === 'demonstration',
+        noFollow: college.seo?.noFollow,
     });
 }
 
@@ -65,16 +67,14 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
 
     const { college } = detail;
 
-    const faqJson = buildFaqJsonLd(
-        (college.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })),
-    );
+    const demonstration = comparisonSourceStatus(college.isVerified, college.dataSourceNote) === 'demonstration';
 
     return (
         <>
             <ViewCountTracker entity="college" id={String(college._id)} slug={college.slug} />
             <JsonLd
                 data={[
-                    buildCollegeJsonLd({
+                    ...(!demonstration ? [buildCollegeJsonLd({
                         name: college.name,
                         slug: college.slug,
                         description: college.description,
@@ -86,13 +86,14 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
                         website: college.contact?.website,
                         foundingDate: college.establishedYear,
                         rating: college.rating,
-                    }),
+                        // getCollegeDetail replaces catalogue ratings with public approved-review aggregation.
+                        ratingSource: 'approved-reviews',
+                    })] : []),
                     buildBreadcrumbJsonLd([
                         { label: 'Home', href: '/' },
                         { label: 'Colleges', href: '/colleges' },
                         { label: college.name, href: `/colleges/${college.slug}` },
                     ]),
-                    ...(faqJson ? [faqJson] : []),
                 ]}
             />
 

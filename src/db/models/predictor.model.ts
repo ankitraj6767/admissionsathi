@@ -15,7 +15,6 @@ import {
     seoSchema,
     slugField,
     softDeletePlugin,
-    statusField,
     type FaqItem,
     type SeoMeta,
 } from './shared/base';
@@ -326,6 +325,9 @@ export interface PredictionSessionDoc {
     predictorSlug: string;
     user?: Types.ObjectId;
     anonymousId?: string;
+    guestProofHash?: string;
+    guestProofExpiresAt?: Date;
+    leadCaptureKey?: string;
     inputs: Record<string, unknown>;
     datasetVersion?: number;
     resultCount: number;
@@ -345,6 +347,11 @@ const predictionSessionSchema = new Schema<PredictionSessionDoc>(
         predictorSlug: { type: String, required: true, trim: true },
         user: { type: Schema.Types.ObjectId, ref: 'User', index: true },
         anonymousId: { type: String, trim: true, index: true },
+        // New guest runs have a short-lived proof. No raw proof or claim token
+        // is ever stored. These internal fields are omitted from normal reads.
+        guestProofHash: { type: String, select: false },
+        guestProofExpiresAt: { type: Date, select: false },
+        leadCaptureKey: { type: String, select: false },
         inputs: { type: Schema.Types.Mixed, default: {} },
         datasetVersion: Number,
         resultCount: { type: Number, default: 0 },

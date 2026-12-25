@@ -1,0 +1,401 @@
+{
+  "retrievedOn": "2026-12-26",
+  "evidence": [
+    {
+      "sourceId": "IR-E-U-0564",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Dehradun",
+      "nirfState": "Uttarakhand",
+      "ownershipSource": "https://www.upes.ac.in/about-us",
+      "websiteSource": "https://www.upes.ac.in/about-us",
+      "website": "https://www.upes.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0202",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Ranchi",
+      "nirfState": "Jharkhand",
+      "ownershipSource": "https://www.bitmesra.ac.in/UploadedDocuments/admadmission/files/EOA%20Report%202024-2025.PDF#page=1",
+      "websiteSource": "https://www.bitmesra.ac.in/UploadedDocuments/admadmission/files/EOA%20Report%202024-2025.PDF#page=1",
+      "website": "https://www.bitmesra.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0555",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Dehradun",
+      "nirfState": "Uttarakhand",
+      "ownershipSource": "https://geu.ac.in/frontend/assets/pdf/eoa-2025-26.pdf#page=1",
+      "websiteSource": "https://geu.ac.in/frontend/assets/pdf/eoa-2025-26.pdf#page=1",
+      "website": "https://geu.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0906",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Jammu",
+      "nirfState": "Jammu and Kashmir",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2127413.pdf#page=1",
+      "websiteSource": "https://iitjammu.ac.in/about-iitjammu",
+      "website": "https://iitjammu.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0946",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Durg",
+      "nirfState": "Chhattisgarh",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2127413.pdf#page=1",
+      "websiteSource": "https://www.iitbhilai.ac.in/",
+      "website": "https://www.iitbhilai.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0197",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Srinagar",
+      "nirfState": "Jammu and Kashmir",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=243",
+      "websiteSource": "https://nitsri.ac.in/",
+      "website": "https://nitsri.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0207",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Jamshedpur",
+      "nirfState": "Jharkhand",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=243",
+      "websiteSource": "https://www.nitjsr.ac.in/Institute/About_NITJSR",
+      "website": "https://www.nitjsr.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0619",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Shillong",
+      "nirfState": "Meghalaya",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=397",
+      "websiteSource": "https://www.nitm.ac.in/",
+      "website": "https://www.nitm.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0092",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Raipur",
+      "nirfState": "Chhattisgarh",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=243",
+      "websiteSource": "https://nitrr.ac.in/contact.php/aboutus.php",
+      "website": "https://nitrr.ac.in/"
+    },
+    {
+      "sourceId": "IR-E-U-0189",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "nirfCity": "Hamirpur",
+      "nirfState": "Himachal Pradesh",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=243",
+      "websiteSource": "https://web.nith.ac.in/",
+      "website": "https://web.nith.ac.in/"
+    },
+    {
+      "sourceId": "IR-M-U-1004",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "nirfCity": "Jammu",
+      "nirfState": "Jammu and Kashmir",
+      "ownershipSource": "https://www.iimj.ac.in/institute/about-iimj.php",
+      "websiteSource": "https://www.iimj.ac.in/institute/about-iimj.php",
+      "website": "https://www.iimj.ac.in/"
+    },
+    {
+      "sourceId": "IR-M-S-8937",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "nirfCity": "Shillong",
+      "nirfState": "Meghalaya",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=396",
+      "websiteSource": "https://www.iimshillong.ac.in/",
+      "website": "https://www.iimshillong.ac.in/"
+    },
+    {
+      "sourceId": "IR-M-S-87",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "nirfCity": "Sanquelim",
+      "nirfState": "Goa",
+      "ownershipSource": "https://gim.ac.in/sites/default/files/2023-11/Mandatory%20Disclosure%202023.pdf#page=3",
+      "websiteSource": "https://gim.ac.in/sites/default/files/2023-11/Mandatory%20Disclosure%202023.pdf#page=3",
+      "website": "https://gim.ac.in/"
+    },
+    {
+      "sourceId": "IR-M-S-15911",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "nirfCity": "Sirmaur",
+      "nirfState": "Himachal Pradesh",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=396",
+      "websiteSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/annual_report_he/AR_Sirmaur_2023_24.pdf#page=242",
+      "website": "https://www.iimsirmaur.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0052",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Guwahati",
+      "nirfState": "Assam",
+      "ownershipSource": "https://highereducation.assam.gov.in/portlets/profiles-of-universities-and-colleges",
+      "websiteSource": "https://gauhati.ac.in/contact/",
+      "website": "https://gauhati.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0196",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Srinagar",
+      "nirfState": "Jammu and Kashmir",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/reportsSU/KashmirUniversity.pdf#page=4",
+      "websiteSource": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf#page=3",
+      "website": "https://kashmiruniversity.net/"
+    },
+    {
+      "sourceId": "IR-O-U-0195",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Jammu",
+      "nirfState": "Jammu and Kashmir",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=16",
+      "websiteSource": "https://jammuuniversity.ac.in/ju-address",
+      "website": "https://jammuuniversity.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0190",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Solan",
+      "nirfState": "Himachal Pradesh",
+      "ownershipSource": "https://www.ugc.gov.in/universitydetails/Private_university_other?id=434",
+      "websiteSource": "https://shooliniuniversity.com/media/about-us",
+      "website": "https://shooliniuniversity.com/"
+    },
+    {
+      "sourceId": "IR-O-U-0056",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Tezpur",
+      "nirfState": "Assam",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "websiteSource": "https://www.tezu.ernet.in/tu_codl/Uploads/Recognition_application_july_2025.pdf#page=1",
+      "website": "https://www.tezu.ernet.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0345",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Aizawl",
+      "nirfState": "Mizoram",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "websiteSource": "https://mzu.edu.in/wp-content/uploads/2024/09/SSR-2024.pdf#page=10",
+      "website": "https://mzu.edu.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0050",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Silchar",
+      "nirfState": "Assam",
+      "ownershipSource": "https://www.aus.ac.in/about/",
+      "websiteSource": "https://www.aus.ac.in/about/",
+      "website": "https://www.aus.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0199",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Jammu",
+      "nirfState": "Jammu and Kashmir",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=16",
+      "websiteSource": "https://skuast.org/admin/backend/news/1765270102Final%20Brochure%20SKUAST-J%20CET-2025%20%28M.V.Sc.%20%26%20Ph.D%29_compressed.pdf.pdf#page=11",
+      "website": "https://skuast.org/"
+    },
+    {
+      "sourceId": "IR-G-U-0336",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Imphal West",
+      "nirfState": "Manipur",
+      "ownershipSource": "https://cau.ac.in/university-profile/",
+      "websiteSource": "https://cau.ac.in/university-profile/",
+      "website": "https://cau.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0087",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Raipur",
+      "nirfState": "Chhattisgarh",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20list%20of%20All%20Universities.pdf#page=7",
+      "websiteSource": "https://igkv.ac.in/site/about/about-overview",
+      "website": "https://igkv.ac.in/"
+    },
+    {
+      "sourceId": "IR-G-U-0060",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "nirfCity": "Bhagalpur",
+      "nirfState": "Bihar",
+      "ownershipSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=2",
+      "websiteSource": "https://bausabour.ac.in/",
+      "website": "https://bausabour.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-S-58036",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Hajipur",
+      "nirfState": "Bihar",
+      "ownershipSource": "https://www.pharma-dept.gov.in/en/agencies-under-department",
+      "websiteSource": "https://niperhajipur.ac.in/contact-us/",
+      "website": "https://niperhajipur.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-U-0085",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Bilaspur (Chhattisgarh)",
+      "nirfState": "Chhattisgarh",
+      "ownershipSource": "https://ggu.ac.in/ggvataglance",
+      "websiteSource": "https://ggu.ac.in/ggvataglance",
+      "website": "https://ggu.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-U-0051",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Dibrugarh",
+      "nirfState": "Assam",
+      "ownershipSource": "https://highereducation.assam.gov.in/portlets/profiles-of-universities-and-colleges",
+      "websiteSource": "https://www.dibru.ac.in/about-us",
+      "website": "https://www.dibru.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-U-0562",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Nainital",
+      "nirfState": "Uttarakhand",
+      "ownershipSource": "https://www.ugc.gov.in/pdfnews/7034768_LSPQ-No-100-Annexure-I.pdf#page=37",
+      "websiteSource": "https://www.kunainital.ac.in/about/university-at-a-glance",
+      "website": "https://www.kunainital.ac.in/"
+    },
+    {
+      "sourceId": "IR-P-C-30858",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "nirfCity": "Panaji",
+      "nirfState": "Goa",
+      "ownershipSource": "https://gcp.goa.gov.in/",
+      "websiteSource": "https://gcp.goa.gov.in/",
+      "website": "https://gcp.goa.gov.in/"
+    },
+    {
+      "sourceId": "IR-L-U-1035",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "nirfCity": "Select City",
+      "nirfState": "Himachal Pradesh",
+      "ownershipSource": "https://www.hpnlu.ac.in/1/about-us-overview",
+      "websiteSource": "https://www.hpnlu.ac.in/1/about-us-overview",
+      "website": "https://www.hpnlu.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-8308",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Aizawl",
+      "nirfState": "Mizoram",
+      "ownershipSource": "https://pucollege.edu.in/page/the-college",
+      "websiteSource": "https://pucollege.edu.in/page/the-college",
+      "website": "https://pucollege.edu.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0027",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Hyderabad",
+      "nirfState": "Telangana",
+      "ownershipSource": "https://www.osmania.ac.in/SSR%20REPORT%2024-09-2024.pdf#page=11",
+      "websiteSource": "https://www.osmania.ac.in/SSR%20REPORT%2024-09-2024.pdf#page=11",
+      "website": "https://www.osmania.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0323",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Pune",
+      "nirfState": "Maharashtra",
+      "ownershipSource": "https://www.unipune.ac.in/university_files/Act2005/Manual%201/Manual%201%20%282023-07-01%29-%20English_08072023.pdf#page=2",
+      "websiteSource": "https://www.unipune.ac.in/university_files/Act2005/Manual%201/Manual%201%20%282023-07-01%29-%20English_08072023.pdf#page=2",
+      "website": "https://www.unipune.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0136",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Ahmedabad",
+      "nirfState": "Gujarat",
+      "ownershipSource": "https://iqac.gujaratuniversity.ac.in/docs/ssr.pdf#page=10",
+      "websiteSource": "https://iqac.gujaratuniversity.ac.in/docs/ssr.pdf#page=10",
+      "website": "https://www.gujaratuniversity.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0449",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Tiruvarur",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "websiteSource": "https://cutn.ac.in/about-university/",
+      "website": "https://cutn.ac.in/"
+    },
+    {
+      "sourceId": "IR-O-U-0392",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "nirfCity": "Kishangarh",
+      "nirfState": "Rajasthan",
+      "ownershipSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "websiteSource": "https://curaj.ac.in/contacts",
+      "website": "https://curaj.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-43921",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Chennai",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://www.pcc.ac.in/",
+      "websiteSource": "https://www.pcc.ac.in/",
+      "website": "https://www.pcc.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-6502",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "PUDUCHERRY",
+      "nirfState": "Pondicherry",
+      "ownershipSource": "https://www.py.gov.in/websites",
+      "websiteSource": "https://kmcpgs.py.gov.in/wp-content/uploads/2024/11/Print-Copy-BoS-Aug-2022-KMGIPSR-MSc-Computer-Science-Syllabus.pdf#page=5",
+      "website": "https://kmcpgs.py.gov.in/"
+    },
+    {
+      "sourceId": "IR-C-C-43705",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Thiruvananthapuram",
+      "nirfState": "Kerala",
+      "ownershipSource": "https://gcwtvm.ac.in/",
+      "websiteSource": "https://gcwtvm.ac.in/",
+      "website": "https://gcwtvm.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-41035",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Coimbatore",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://gacbe.ac.in/",
+      "websiteSource": "https://gacbe.ac.in/",
+      "website": "https://gacbe.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-28526",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Karaikudi",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://www.agacollege.in/",
+      "websiteSource": "https://www.agacollege.in/",
+      "website": "https://www.agacollege.in/"
+    },
+    {
+      "sourceId": "IR-C-C-35846",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Thanjavur",
+      "nirfState": "Tamil Nadu",
+      "ownershipSource": "https://tndce.tn.gov.in/Home/telephone_fax",
+      "websiteSource": "https://www.rsgc.ac.in/",
+      "website": "https://www.rsgc.ac.in/"
+    },
+    {
+      "sourceId": "IR-C-C-43646",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "nirfCity": "Thiruvananthapuram",
+      "nirfState": "Kerala",
+      "ownershipSource": "https://collegiateedu.kerala.gov.in/?page_id=179",
+      "websiteSource": "https://gcatl.ac.in/",
+      "website": "https://gcatl.ac.in/"
+    }
+  ]
+}

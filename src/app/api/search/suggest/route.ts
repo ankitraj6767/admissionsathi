@@ -26,7 +26,11 @@ function getSuggestions(term: string, types: SearchEntityType[] | undefined): Pr
         if (oldest !== undefined) recentSuggestions.delete(oldest);
     }
 
-    const result = withHealthyReads(() => globalSearch(term, { limitPerGroup: 5, types }));
+    const result = withHealthyReads(async () => {
+        const data = await globalSearch(term, { limitPerGroup: 5, types });
+        if (data.unavailable) throw new UncacheableRead(data);
+        return data;
+    });
     const entry = { expiresAt: Infinity, result };
     recentSuggestions.set(key, entry);
     void result.then(
@@ -44,7 +48,17 @@ function getSuggestions(term: string, types: SearchEntityType[] | undefined): Pr
 export async function GET(request: NextRequest) {
     const rawTerm = (request.nextUrl.searchParams.get('q') ?? '').trim();
     const term = rawTerm.slice(0, 80);
-    const typeParam = request.nextUrl.searchParams.get('types');
+    const params = request.nextUrl.searchParams;
+    const typeParam = params.get('types');
+    // Even an allowlisted q can be accompanied by a private extra parameter,
+    // duplicate q, or arbitrary types string. Never let those full URLs enter
+    // a shared CDN key.
+    const onlyPublicParams = [...params.keys()].every((key) => key === 'q' || key === 'types')
+        && params.getAll('q').length === 1 && params.getAll('types').length <= 1;
+    const rawTypes = typeParam?.split(',') ?? [];
+    const knownTypes = typeParam === null || (typeParam.length > 0 && typeParam.length <= 100
+        && new Set(rawTypes).size === rawTypes.length
+        && rawTypes.every((type) => SEARCH_ENTITY_TYPES.some((known) => known === type)));
     const hasLegacyVisitorId = request.nextUrl.searchParams.has('aid');
     const log = request.nextUrl.searchParams.get('log') === '1';
 
@@ -56,7 +70,7 @@ export async function GET(request: NextRequest) {
     if (!limited.success) {
         return NextResponse.json(
             { error: 'Too many requests. Please slow down.' },
-            { status: 429, headers: { 'Retry-After': String(limited.retryAfterSeconds) } },
+            { status: 429, headers: { 'Retry-After': String(limited.retryAfterSeconds), 'Cache-Control': 'no-store' } },
         );
     }
 
@@ -69,7 +83,7 @@ export async function GET(request: NextRequest) {
         const editorialTopic = publicSearchTopic(term);
         result = await (editorialTopic ? getSuggestions(editorialTopic, types) : withHealthyReads(() => globalSearch(term, { limitPerGroup: 5, types })));
         // Requests with visitor-specific parameters or logging stay out of the shared CDN cache.
-        if (editorialTopic && !log && !hasLegacyVisitorId && rawTerm === term) {
+        if (editorialTopic && !result.unavailable && onlyPublicParams && knownTypes && !log && !hasLegacyVisitorId && rawTerm === term) {
             cacheControl = 'public, max-age=20, s-maxage=60';
         }
     } catch (error) {

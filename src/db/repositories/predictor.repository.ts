@@ -11,6 +11,7 @@ import {
     type PredictorDoc,
 } from '@/db/models/predictor.model';
 import { College, type CollegeDoc } from '@/db/models/college.model';
+import { Lead } from '@/db/models/lead.model';
 import { connectToDatabase } from '@/db/connect';
 import { DEMO_CUTOFF_DATASET_FINGERPRINT } from '@/config/demo-catalog';
 import {
@@ -21,6 +22,7 @@ import {
     paginate,
     type SlugRow,
 } from './base.repository';
+import { predictionAccessFilter, type PredictionSessionAccess } from '@/lib/prediction-session-access';
 import type { Paginated } from '@/types/common';
 
 const PUBLISHED = { status: 'published' as const };
@@ -242,13 +244,17 @@ export async function listCutoffOptionValues(predictorId: string): Promise<Cutof
 
 /* --------------------------- prediction sessions -------------------------- */
 
-export async function findPredictionSessionById(
-    id: string,
-): Promise<PredictionSessionDoc | null> {
-    return findOneLean<PredictionSessionDoc>(PredictionSession, { _id: id });
+/** Only the small authorized subset used for lead capture, not private inputs/results. */
+export async function findPredictionSessionSummary(
+    id: string, access: PredictionSessionAccess,
+): Promise<Pick<PredictionSessionDoc, '_id' | 'predictorSlug' | 'resultCount'> | null> {
+    return findOneLean<PredictionSessionDoc>(
+        PredictionSession, predictionAccessFilter(id, access) as FilterQuery<PredictionSessionDoc>,
+        { projection: { predictorSlug: 1, resultCount: 1 } },
+    );
 }
 
-/** Stores a completed run so it can be reopened, audited and followed up on. */
+/** Stores a completed run, with authenticated ownership or guest proof fixed at creation. */
 export async function createPredictionSession(
     values: Record<string, unknown>,
 ): Promise<PredictionSessionDoc> {
@@ -264,32 +270,48 @@ export async function listPredictionSessionsForUser(
     return findLean<PredictionSessionDoc>(
         PredictionSession,
         { user: userId } as FilterQuery<PredictionSessionDoc>,
-        { sort: { createdAt: -1 }, limit },
+        { sort: { createdAt: -1 }, limit, projection: '-guestProofHash -guestProofExpiresAt -leadCaptureKey -anonymousId -inputs.anonymousId' },
     );
 }
 
-/** Claims an anonymous session for an account after sign-in. */
-export async function attachUserToPredictionSession(
-    sessionId: string,
-    userId: string,
-): Promise<void> {
+/** Exactly one contact binding can reserve a session; same-contact retries
+ * reuse the binding, while different-contact races and old linked sessions fail. */
+export async function reservePredictionLeadCapture(
+    sessionId: string, access: PredictionSessionAccess, captureKey: string,
+): Promise<boolean> {
     await connectToDatabase();
-    await PredictionSession.updateOne({ _id: sessionId }, { $set: { user: userId } }).exec();
+    const result = await PredictionSession.updateOne({
+        ...predictionAccessFilter(sessionId, access),
+        resultCount: { $gt: 0 },
+        $or: [
+            { leadCaptureKey: captureKey },
+            { leadCaptureKey: { $exists: false }, leadCaptured: { $ne: true }, lead: { $exists: false } },
+        ],
+    }, { $set: { leadCaptureKey: captureKey } }).exec();
+    return result.matchedCount === 1;
 }
 
-/**
- * Links a captured lead to the session that produced it, so counsellors can see
- * the exact result list the student was looking at.
- */
+/** Compare-and-set: authorized session, same reservation and no competing lead.
+ * Never attach a lead to another user's run or overwrite a previous capture. */
 export async function attachLeadToPredictionSession(
-    sessionId: string,
-    leadId: string,
-): Promise<void> {
+    sessionId: string, access: PredictionSessionAccess, captureKey: string, leadId: string,
+): Promise<boolean> {
     await connectToDatabase();
-    await PredictionSession.updateOne(
-        { _id: sessionId },
-        { $set: { leadCaptured: true, lead: leadId } },
-    ).exec();
+    // The CRM row must also belong to this exact session/contact binding.
+    // A caller cannot link an unrelated lead even with a valid reservation.
+    const leadMatches = await Lead.exists({
+        _id: leadId, predictionSession: sessionId, idempotencyKey: captureKey,
+        ...(access.kind === 'owner' ? { user: access.userId } : { user: { $exists: false } }),
+        isDeleted: { $ne: true },
+    });
+    if (!leadMatches) return false;
+    const result = await PredictionSession.updateOne({
+        ...predictionAccessFilter(sessionId, access),
+        resultCount: { $gt: 0 },
+        leadCaptureKey: captureKey,
+        $or: [{ lead: { $exists: false } }, { lead: leadId }],
+    }, { $set: { leadCaptured: true, lead: leadId } }).exec();
+    return result.matchedCount === 1;
 }
 
 /* --------------------------- cut-off dataset admin ------------------------ */

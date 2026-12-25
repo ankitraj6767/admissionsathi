@@ -39,7 +39,6 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import {
     JsonLd,
     buildBreadcrumbJsonLd,
-    buildEventJsonLd,
     buildFaqJsonLd,
 } from '@/lib/seo/json-ld';
 
@@ -56,6 +55,8 @@ export async function generateMetadata({
         title: 'NIMCET 2027 — Official schedule and verification status',
         description: nimcet2027PendingCopy,
         path: `/exams/${exam.slug}`,
+        noIndex: exam.seo?.noIndex,
+        noFollow: exam.seo?.noFollow,
     });
     return buildMetadata({
         title: exam.seo?.title ?? `${exam.shortName} ${exam.examYear} — Dates, Eligibility, Pattern & Result`,
@@ -63,6 +64,8 @@ export async function generateMetadata({
             exam.seo?.description ??
             `${exam.shortName} ${exam.examYear}: registration dates, eligibility, application process, exam pattern, syllabus, cut-off trends and counselling.`,
         path: `/exams/${exam.slug}`,
+        noIndex: exam.seo?.noIndex,
+        noFollow: exam.seo?.noFollow,
     });
 }
 
@@ -98,14 +101,9 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
     // The seeded GPAT overview and FAQs repeat a 2027 organizer we could not verify.
     const faqs = nimcetDemo || pendingSchedule?.slug === 'gpat' ? [] : xatSchedule ? xat2027Faqs : (exam.faqs ?? []);
     const faqJson = buildFaqJsonLd(faqs.map((f) => ({ question: f.question, answer: f.answer })));
-    const eventJson = (nimcetDemo || catSchedule || verifiedSchedule || iniSchedule || pendingSchedule || lawSchedule || gateSchedule || xatSchedule || engineeringSchedule) ? null : buildEventJsonLd({
-        name: `${exam.shortName} ${exam.examYear}`,
-        slug: exam.slug,
-        startDate: exam.examDateFrom,
-        endDate: exam.examDateTo,
-        description: exam.overviewHtml,
-        organizer: exam.conductingBody,
-    });
+    // The overview is an exam guide with potentially multiple sessions and
+    // date-only/tentative notices. Do not turn an unverified DB date into an event.
+
 
     return (
         <>
@@ -118,7 +116,6 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         { label: exam.shortName, href: `/exams/${exam.slug}` },
                     ]),
                     ...(faqJson ? [faqJson] : []),
-                    ...(eventJson ? [eventJson] : []),
                 ]}
             />
 

@@ -72,20 +72,23 @@ describe('cancelBooking', () => {
 });
 
 describe('rescheduleBooking', () => {
-    it('moves the session, records the previous slot and notifies the student', async () => {
-        const booking = await seedBooking();
+    it('records the preferred time, clears the previous joining link and acknowledges the pending request', async () => {
+        const booking = await seedBooking({ meetingLink: 'https://meet.google.com/old' });
         const next = new Date(Date.now() + 6 * 86_400_000);
 
         await rescheduleBooking(String(booking._id), next, 'Student requested a later slot');
 
         const updated = await CounsellingBooking.findById(booking._id).lean();
-        expect(updated?.status).toBe('rescheduled');
+        expect(updated?.status).toBe('requested');
+        expect(updated?.meetingLink).toBe('');
         expect(updated?.rescheduledFrom).toBeInstanceOf(Date);
         expect(updated?.rescheduleCount).toBe(1);
 
-        const row = await Notification.findOne({ event: 'booking.rescheduled' }).lean();
+        const row = await Notification.findOne({ event: 'booking.requested' }).lean();
         const variables = (row?.payload as { variables?: Record<string, string> })?.variables;
         expect(variables?.name).toBe('Aarav Sharma');
         expect(variables?.scheduledAt).toBeTruthy();
+        expect(row?.body).toContain('awaits confirmation');
+        expect(await Notification.countDocuments({ event: { $in: ['booking.confirmed', 'booking.reminder'] }, state: 'queued' })).toBe(0);
     });
 });

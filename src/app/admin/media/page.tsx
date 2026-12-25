@@ -3,19 +3,21 @@ import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { MediaLibrary, type MediaRow } from '@/components/admin/media-library';
 import { getMediaLibrary } from '@/services/media.service';
 import { requirePermissionPage } from '@/lib/auth/session';
+import { can } from '@/lib/auth/rbac';
+import { safeLibraryMediaUrl } from '@/lib/storage/policy';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = { title: 'Media library' };
 
 export default async function AdminMediaPage() {
-    await requirePermissionPage('media.read');
+    const actor = await requirePermissionPage('media.read');
 
     const { result } = await getMediaLibrary({ pageSize: 120 });
 
     const rows: MediaRow[] = result.items.map((asset) => ({
         id: String(asset._id),
-        url: asset.url,
+        url: safeLibraryMediaUrl(asset.url, asset.mimeType) ?? '',
         fileName: asset.fileName,
         originalName: asset.originalName,
         kind: asset.kind,
@@ -32,12 +34,12 @@ export default async function AdminMediaPage() {
         <>
             <AdminPageHeader
                 title="Media library"
-                description="Upload images and documents, organise them into folders, add alt text and tags. Assets in use are protected from deletion."
+                description="Upload images and documents, organise them into folders, add alt text and tags. Public uploads can be archived without breaking existing links. Never upload confidential records."
                 icon="Palette"
                 breadcrumbs={[{ label: 'Media library' }]}
             />
 
-            <MediaLibrary assets={rows} />
+            <MediaLibrary assets={rows} canManage={can(actor, 'media.manage')} />
         </>
     );
 }

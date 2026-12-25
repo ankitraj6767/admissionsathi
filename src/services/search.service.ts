@@ -1,16 +1,16 @@
 import { AICTE_2026_NSP, verifiedAicteDemoScholarship } from '@/config/aicte-scholarships-2026';
 import 'server-only';
-import { connectToDatabase } from '@/db/connect';
 import type { SearchQueryDoc, SearchSynonymDoc } from '@/db/models/system.model';
 import { toPlain } from '@/db/repositories/base.repository';
 import {
     createSearchQuery,
     findSynonymsForTerm,
     listAllSynonyms,
+    listSearchSynonymCandidates,
     listRecentSearchQueries,
 } from '@/db/repositories/system.repository';
-import { collegeAutocomplete } from '@/db/repositories/college.repository';
-import { courseAutocomplete } from '@/db/repositories/course.repository';
+import { collegeAutocomplete, listCollegeSearchCandidates } from '@/db/repositories/college.repository';
+import { courseAutocomplete, listCourseSearchCandidates } from '@/db/repositories/course.repository';
 import { examAutocomplete } from '@/db/repositories/exam.repository';
 import { articleAutocomplete } from '@/db/repositories/content.repository';
 import { cityAutocomplete, stateAutocomplete } from '@/db/repositories/geo.repository';
@@ -18,9 +18,10 @@ import { listPredictorSearchCandidates } from '@/db/repositories/predictor.repos
 import { scholarshipAutocomplete } from '@/db/repositories/finance.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { formatCompactINR } from '@/lib/utils';
+import { markReadFailure, UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 import { SEARCH_EXAMPLES, searchAnalyticsTopic } from '@/lib/search-privacy';
-import { boundedSearchTerms } from '@/lib/catalog-search';
+import { boundedSearchTerms, rankCatalogCandidates } from '@/lib/catalog-search';
 import type { SearchEntityType } from '@/config/constants';
 
 export interface SearchHit {
@@ -72,6 +73,31 @@ const getPredictorSearchCandidates = cached(async () => (await listPredictorSear
     tags: [CACHE_TAGS.predictors], revalidate: CACHE_TTL.short,
 });
 
+const MAX_CATALOG_SNAPSHOT = 400;
+const MAX_SYNONYM_SNAPSHOT = 200;
+const MAX_SNAPSHOT_BYTES = 512_000;
+
+type Snapshot<T> = { complete: true; rows: T[] } | { complete: false; rows: [] };
+
+/** Only bounded, projected public catalogue rows are cached, never a user's query.
+ * Oversized catalogues use the complete native lookup rather than partial matching. */
+function makeSnapshot<T>(rows: T[], limit: number): Snapshot<T> {
+    if (rows.length > limit) return { complete: false, rows: [] };
+    const serial = JSON.stringify(rows);
+    if (Buffer.byteLength(serial, 'utf8') > MAX_SNAPSHOT_BYTES) return { complete: false, rows: [] };
+    return { complete: true, rows: JSON.parse(serial) as T[] };
+}
+
+const getCollegeCandidates = cached(async () => makeSnapshot(
+    await listCollegeSearchCandidates(MAX_CATALOG_SNAPSHOT + 1), MAX_CATALOG_SNAPSHOT,
+), ['search-college-public-candidates-v1'], { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.short });
+const getCourseCandidates = cached(async () => makeSnapshot(
+    await listCourseSearchCandidates(MAX_CATALOG_SNAPSHOT + 1), MAX_CATALOG_SNAPSHOT,
+), ['search-course-public-candidates-v1'], { tags: [CACHE_TAGS.courses], revalidate: CACHE_TTL.short });
+const getSynonymCandidates = cached(async () => makeSnapshot(
+    await listSearchSynonymCandidates(MAX_SYNONYM_SNAPSHOT + 1), MAX_SYNONYM_SNAPSHOT,
+), ['search-active-public-synonym-candidates-v1'], { tags: ['search-synonyms'], revalidate: CACHE_TTL.short });
+
 /**
  * Expands the query with admin-managed synonyms and returns promoted results.
  * This is the seam that lets us swap the MongoDB implementation for Atlas Search
@@ -79,14 +105,18 @@ const getPredictorSearchCandidates = cached(async () => (await listPredictorSear
  */
 async function resolveSynonyms(term: string): Promise<{ terms: string[]; promoted: SearchHit[] }> {
     const normalized = term.trim().toLowerCase().replace(/\s+/g, ' ');
-    const rows = await findSynonymsForTerm(normalized, 5).catch(() => [] as SearchSynonymDoc[]);
+    const snapshot = await getSynonymCandidates();
+    const rows = snapshot.complete
+        ? snapshot.rows.filter((row) => row.term === normalized || (Array.isArray(row.synonyms) && row.synonyms.includes(normalized))).slice(0, 5)
+        : await findSynonymsForTerm(normalized, 5);
+
 
     const terms = new Set<string>([normalized]);
     const promoted: SearchHit[] = [];
 
     rows.forEach((row) => {
         terms.add(row.term);
-        row.synonyms.forEach((s) => terms.add(s.toLowerCase()));
+        (row.synonyms ?? []).forEach((s) => { if (typeof s === 'string') terms.add(s.toLowerCase()); });
         if (row.promotedUrl && row.promotedLabel && row.promotedEntityType) {
             promoted.push({
                 type: row.promotedEntityType as SearchEntityType,
@@ -118,7 +148,7 @@ async function searchScholarships(term: string, limit = 3): Promise<SearchHit[]>
 }
 
 /** Global search used by the header dialog, hero search card and /search page. */
-export async function globalSearch(
+async function loadGlobalSearch(
     rawTerm: string,
     options: { limitPerGroup?: number; types?: SearchEntityType[] } = {},
 ): Promise<SearchResponse> {
@@ -129,19 +159,19 @@ export async function globalSearch(
         return { term, groups: [], total: 0, tookMs: 0 };
     }
 
-    try {
-        await connectToDatabase();
-    } catch (error) {
-        logger.warn('search.database_unavailable', {
-            error: error instanceof Error ? error.message : String(error),
-        });
-        return { term, groups: [], total: 0, tookMs: Date.now() - started, unavailable: true };
-    }
     const limit = Math.max(1, Math.min(20, options.limitPerGroup ?? 5));
     const types = options.types;
+    if (types?.length === 0) return { term, groups: [], total: 0, tookMs: Date.now() - started };
     const want = (t: SearchEntityType) => !types || types.includes(t);
 
-    const { terms, promoted } = await resolveSynonyms(term);
+    // Candidate reads do not depend on the visitor's term, so start the cold
+    // catalogue reads and synonym read together. A warm small catalogue needs
+    // no database connection or term-specific Mongo query at all.
+    const [{ terms, promoted }, collegeCandidates, courseCandidates] = await Promise.all([
+        resolveSynonyms(term),
+        want('college') ? getCollegeCandidates() : Promise.resolve(null),
+        want('course') ? getCourseCandidates() : Promise.resolve(null),
+    ]);
     const searchTerms = terms.length ? terms : [term];
     // Other entity types retain their native matching; only try alternatives when the first
     // query found too few results, cap the number of reads, and deduplicate by stable identity.
@@ -158,8 +188,8 @@ export async function globalSearch(
 
     const [colleges, courses, exams, articles, scholarships, cities, states, predictors] =
         await Promise.all([
-            want('college') ? collegeAutocomplete(searchTerms, limit) : Promise.resolve([]),
-            want('course') ? courseAutocomplete(searchTerms, limit) : Promise.resolve([]),
+            collegeCandidates ? (collegeCandidates.complete ? Promise.resolve(rankCatalogCandidates(collegeCandidates.rows, searchTerms, 'college', limit)) : collegeAutocomplete(searchTerms, limit)) : Promise.resolve([]),
+            courseCandidates ? (courseCandidates.complete ? Promise.resolve(rankCatalogCandidates(courseCandidates.rows, searchTerms, 'course', limit)) : courseAutocomplete(searchTerms, limit)) : Promise.resolve([]),
             want('exam') ? alternatives(examAutocomplete, limit, (row) => String(row._id)) : Promise.resolve([]),
             want('article') ? alternatives(articleAutocomplete, 3, (row) => String(row._id)) : Promise.resolve([]),
             want('scholarship') ? alternatives(searchScholarships, 3, (row) => row.id) : Promise.resolve([]),
@@ -292,6 +322,25 @@ export async function globalSearch(
     const total = visible.reduce((sum, g) => sum + g.hits.length, 0);
 
     return { term, groups: visible, total, tookMs: Date.now() - started };
+}
+
+/** Mark incomplete reads even when a caller does not wrap the search in a read context. */
+export async function globalSearch(
+    rawTerm: string,
+    options: { limitPerGroup?: number; types?: SearchEntityType[] } = {},
+): Promise<SearchResponse> {
+    const started = Date.now();
+    try {
+        return await withHealthyReads(() => loadGlobalSearch(rawTerm, options));
+    } catch (error) {
+        if (error instanceof UncacheableRead) {
+            return { ...(error.getFallback() as SearchResponse), unavailable: true };
+        }
+        // An unexpected read error must not be represented as a successful empty search.
+        markReadFailure();
+        logger.warn('search.read_unavailable', { error: error instanceof Error ? error.name : 'unknown' });
+        return { term: rawTerm.trim().slice(0, 80), groups: [], total: 0, tookMs: Date.now() - started, unavailable: true };
+    }
 }
 
 /** Fire-and-forget analytics write; zero-result terms are flagged for the admin report. */

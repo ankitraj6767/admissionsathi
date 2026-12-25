@@ -2,6 +2,7 @@ import 'server-only';
 import {
     addCounsellorRating,
     createBooking,
+    cancelQueuedBookingAppointmentNotices,
     findBookingByIdempotencyKey,
     findBookingByReference,
     findBookingOwner,
@@ -20,12 +21,15 @@ import { createLeadFromForm } from '@/services/lead.service';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit } from '@/services/audit.service';
 import { logger } from '@/lib/logger';
-import { formatDate } from '@/lib/utils';
+import { BOOKING_STATUSES, type BookingStatus } from '@/config/constants';
+import { safeRecordedMeetingLink } from '@/lib/counselling/meeting-link';
+import type { CounsellingBookingDoc } from '@/db/models/counselling.model';
 import type { BookingFormInput } from '@/schemas/counselling.schema';
 
 export interface CreateBookingResult {
     reference: string;
     scheduledAt: Date;
+    status: BookingStatus;
     counsellorName?: string;
     meetingLink?: string;
 }
@@ -38,24 +42,18 @@ export async function createBookingFromForm(
     input: BookingFormInput & { userId?: string },
 ): Promise<CreateBookingResult> {
     const existing = await findBookingByIdempotencyKey(input.idempotencyKey);
-    if (existing) {
-        // Never return a different account's booking, or a guest booking with different contact details.
-        if ((existing.user ? String(existing.user) : undefined) !== input.userId
-            || normalizePhone(existing.phone) !== normalizePhone(input.phone)
-            || (existing.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
-            throw new ConflictError('Unable to reuse this booking request. Please start a new booking.');
-        }
-        return {
-            reference: existing.reference,
-            scheduledAt: existing.scheduledAt ?? new Date(),
-            counsellorName: existing.counsellorName,
-            meetingLink: existing.meetingLink,
-        };
+    if (existing) return replayBooking(existing, input);
+
+    const scheduledAt = new Date(input.scheduledAt);
+    if (!Number.isFinite(scheduledAt.getTime()) || scheduledAt.getTime() <= Date.now()) {
+        throw new ConflictError('Choose a preferred time in the future.');
     }
 
-    const counsellor = input.counsellorSlug
+    const candidate = input.counsellorSlug
         ? await getCounsellorBySlug(input.counsellorSlug)
         : await pickCounsellorForAssignment({ stateId: input.stateId || undefined });
+    // This is an assignment preference, not proof of availability or a reservation.
+    const counsellor = candidate?.isAcceptingLeads === true && !candidate.isDeleted ? candidate : null;
 
     const { lead } = await createLeadFromForm({
         name: input.name,
@@ -73,40 +71,39 @@ export async function createBookingFromForm(
         examSlug: input.examSlug || undefined,
         idempotencyKey: `${input.idempotencyKey}-lead`,
         userId: input.userId,
-    });
+    }, { notifyStudent: false });
 
     const reference = await generateBookingReference();
-    const scheduledAt = new Date(input.scheduledAt);
-
-    const booking = await createBooking({
-        reference,
-        lead: lead._id,
-        user: input.userId as never,
-        counsellor: counsellor?._id,
-        counsellorName: counsellor?.name,
-        type: input.type,
-        mode: input.mode,
-        isPaid: false,
-        paymentStatus: 'not_required',
-        studentName: input.name,
-        phone: input.phone,
-        email: input.email || undefined,
-        courseInterest: input.courseInterest || undefined,
-        scheduledAt,
-        durationMinutes: counsellor?.freeSessionMinutes ?? 30,
-        status: 'confirmed',
-        meetingLink: counsellor?.meetingLinkTemplate ?? 'https://meet.example.org/admission-sathi',
-        source: 'website',
-        idempotencyKey: input.idempotencyKey,
-    });
-
-    await addLeadActivity({
-        lead: lead._id,
-        type: 'booking',
-        title: `Session booked for ${formatDate(scheduledAt, { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}`,
-        detail: counsellor ? `Counsellor: ${counsellor.name}` : 'Awaiting counsellor assignment',
-        isInternal: false,
-    });
+    let booking: CounsellingBookingDoc;
+    try {
+        booking = await createBooking({
+            reference,
+            lead: lead._id,
+            user: input.userId as never,
+            counsellor: counsellor?._id,
+            counsellorName: counsellor?.name,
+            type: input.type,
+            mode: input.mode,
+            isPaid: false,
+            paymentStatus: 'not_required',
+            studentName: input.name,
+            phone: input.phone,
+            email: input.email || undefined,
+            courseInterest: input.courseInterest || undefined,
+            scheduledAt,
+            durationMinutes: counsellor?.freeSessionMinutes ?? 30,
+            status: 'requested',
+            source: 'website',
+            idempotencyKey: input.idempotencyKey,
+        });
+    } catch (error) {
+        // Concurrent identical requests can hit the unique idempotency key.
+        // Only recover a matching owner/contact record, and never repeat side effects.
+        if ((error as { code?: number }).code !== 11000) throw error;
+        const winner = await findBookingByIdempotencyKey(input.idempotencyKey);
+        if (!winner) throw error;
+        return replayBooking(winner, input);
+    }
 
     const whenLabel = scheduledAt.toLocaleString('en-IN', {
         dateStyle: 'medium',
@@ -114,70 +111,81 @@ export async function createBookingFromForm(
         timeZone: 'Asia/Kolkata',
     });
 
-    // Variables for the admin-managed `booking.*` templates; the inline copy below
-    // remains the fallback when no active template matches.
+    await addLeadActivity({
+        lead: lead._id,
+        type: 'booking',
+        title: `Counselling requested for ${whenLabel} IST`,
+        detail: counsellor ? `Preferred counsellor: ${counsellor.name} (pending confirmation)` : 'Awaiting counsellor assignment and confirmation',
+        isInternal: false,
+    });
+
     const bookingVariables = {
         name: input.name,
         reference,
         scheduledAt: whenLabel,
-        counsellorName: counsellor?.name ?? 'your counsellor',
+        counsellorName: counsellor?.name ?? 'To be assigned',
         mode: input.mode,
-        meetingLink: booking.meetingLink ?? '',
     };
+
+    const acknowledgement = `Hi ${input.name}, we received your counselling request for ${whenLabel} IST (reference ${reference}). This is your preferred time, not a confirmed appointment. Our team must confirm availability before the session.`;
 
     if (input.email) {
         await queueNotification({
-            event: 'booking.confirmed',
+            event: 'booking.requested',
             channel: 'email',
             to: input.email,
-            title: `Your counselling session is confirmed for ${whenLabel}`,
-            body: `Hi ${input.name}, your ${input.mode.toLowerCase()} session${counsellor ? ` with ${counsellor.name}` : ''} is confirmed for ${whenLabel}. Reference ${reference}. Join link: ${booking.meetingLink}`,
+            title: 'Your counselling request was received',
+            body: acknowledgement,
             actionUrl: '/dashboard/bookings',
             variables: bookingVariables,
-            dedupeKey: `booking-email-${booking._id}`,
+            dedupeKey: `booking-request-email-${booking._id}`,
         });
     }
 
     await queueNotification({
-        event: 'booking.confirmed',
+        event: 'booking.requested',
         channel: 'whatsapp',
         to: input.phone,
-        title: 'Session confirmed',
-        body: `Hi ${input.name}, your Admission Sathi counselling session is confirmed for ${whenLabel}. Ref ${reference}.`,
+        title: 'Counselling request received',
+        body: acknowledgement,
         variables: bookingVariables,
-        dedupeKey: `booking-wa-${booking._id}`,
+        dedupeKey: `booking-request-wa-${booking._id}`,
     });
-
-    // Reminder 24h before the session.
-    const reminderAt = new Date(scheduledAt.getTime() - 24 * 3600 * 1000);
-    if (reminderAt.getTime() > Date.now()) {
-        await queueNotification({
-            event: 'booking.reminder',
-            channel: 'whatsapp',
-            to: input.phone,
-            title: 'Session reminder',
-            body: `Reminder: your Admission Sathi counselling session is on ${whenLabel}.`,
-            variables: bookingVariables,
-            scheduledFor: reminderAt,
-            dedupeKey: `booking-reminder-${booking._id}`,
-        });
-    }
 
     await recordAudit({
         action: 'booking.create',
         entity: 'CounsellingBooking',
         entityId: String(booking._id),
         entityLabel: `${reference} — ${input.name}`,
-        newValues: { type: input.type, counsellor: counsellor?.name, scheduledAt: scheduledAt.toISOString() },
+        newValues: { status: 'requested', type: input.type, counsellor: counsellor?.name, scheduledAt: scheduledAt.toISOString() },
     });
 
     logger.info('booking.created', { reference, counsellor: counsellor?.slug, type: input.type });
 
+    return replayBooking(booking, input);
+}
+
+function replayBooking(
+    booking: CounsellingBookingDoc,
+    input: BookingFormInput & { userId?: string },
+): CreateBookingResult {
+    if ((booking.user ? String(booking.user) : undefined) !== input.userId
+        || normalizePhone(booking.phone) !== normalizePhone(input.phone)
+        || (booking.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
+        throw new ConflictError('Unable to reuse this booking request. Please start a new booking.');
+    }
+    if (!booking.scheduledAt || !Number.isFinite(booking.scheduledAt.getTime())) {
+        throw new ConflictError('This booking has no recorded time. Please check its details with support.');
+    }
+    if (!BOOKING_STATUSES.includes(booking.status as BookingStatus)) {
+        throw new ConflictError('This booking has an unrecognised status. Please check its details with support.');
+    }
     return {
-        reference,
-        scheduledAt,
-        counsellorName: counsellor?.name,
-        meetingLink: booking.meetingLink,
+        reference: booking.reference,
+        scheduledAt: booking.scheduledAt,
+        status: booking.status as BookingStatus,
+        counsellorName: booking.counsellorName,
+        meetingLink: safeRecordedMeetingLink(booking.status, booking.meetingLink),
     };
 }
 
@@ -186,41 +194,60 @@ export async function rescheduleBooking(
     scheduledAt: Date,
     reason: string | undefined,
     ownerId?: string,
-): Promise<void> {
+): Promise<'requested'> {
     const booking = await getBookingById(bookingId);
     if (!booking || (ownerId && String(booking.user) !== ownerId)) throw new NotFoundError('Booking not found.');
+    if (!Number.isFinite(scheduledAt.getTime()) || scheduledAt.getTime() <= Date.now()) {
+        throw new ConflictError('Choose a preferred time in the future.');
+    }
 
+    // All public action time changes return to requested. Actual reservation
+    // and confirmation are separate admin workflows with availability checks.
     const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, {
         rescheduledFrom: booking.scheduledAt,
         scheduledAt,
         rescheduleCount: (booking.rescheduleCount ?? 0) + 1,
-        status: 'rescheduled',
+        status: 'requested',
+        meetingLink: '',
         ...(reason
-            ? { internalNotes: `${booking.internalNotes ?? ''}\nRescheduled: ${reason}`.trim() }
+            ? { internalNotes: `${booking.internalNotes ?? ''}\nReschedule requested: ${reason}`.trim() }
             : {}),
-    });
-
+    }, booking.status);
     if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
+
+    await cancelQueuedBookingAppointmentNotices(String(booking._id));
 
     const whenLabel = scheduledAt.toLocaleString('en-IN', {
         dateStyle: 'medium',
         timeStyle: 'short',
         timeZone: 'Asia/Kolkata',
     });
-
+    const variables = {
+        name: booking.studentName,
+        reference: booking.reference,
+        scheduledAt: whenLabel,
+        counsellorName: booking.counsellorName ?? 'To be assigned',
+        mode: booking.mode,
+    };
+    const body = `Your preferred counselling time is now ${whenLabel} IST (reference ${booking.reference}). Your request still awaits confirmation. The previous appointment and any previous meeting link no longer apply.`;
     await queueNotification({
-        event: 'booking.rescheduled',
+        event: 'booking.requested',
         channel: 'whatsapp',
         to: booking.phone,
-        title: 'Session rescheduled',
-        body: `Your Admission Sathi session has been moved to ${whenLabel}.`,
-        variables: {
-            name: booking.studentName,
-            reference: booking.reference,
-            scheduledAt: whenLabel,
-            counsellorName: booking.counsellorName ?? 'your counsellor',
-        },
+        title: 'Counselling request updated',
+        body,
+        variables,
     });
+    if (booking.email) await queueNotification({
+        event: 'booking.requested',
+        channel: 'email',
+        to: booking.email,
+        title: 'Counselling request updated',
+        body,
+        actionUrl: '/dashboard/bookings',
+        variables,
+    });
+    return 'requested';
 }
 
 export async function cancelBooking(bookingId: string, reason: string, ownerId?: string): Promise<void> {
@@ -229,6 +256,8 @@ export async function cancelBooking(bookingId: string, reason: string, ownerId?:
 
     const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, { status: 'cancelled', cancellationReason: reason });
     if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
+
+    await cancelQueuedBookingAppointmentNotices(String(booking._id));
 
     // The student must be told, whoever cancelled. A silently cancelled session is
     // someone turning up to an empty meeting link.

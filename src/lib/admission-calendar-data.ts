@@ -1,5 +1,6 @@
 import 'server-only';
 import examManifest from '../../data/verified/exams-2027-official.json';
+import examSupplement from '../../data/verified/exam-calendar-supplement-2027.json';
 import scholarshipManifest from '../../data/verified/scholarships-2026-27-official.json';
 import { examDateSource } from '@/lib/exam-calendar-display';
 import {
@@ -14,6 +15,7 @@ const IDENTITIES: Record<string, { name: string; category: AdmissionCategory }> 
     'neet-ug': { name: 'NEET UG', category: 'Medical' },
     'neet-pg': { name: 'NEET PG', category: 'Medical' },
     'cuet-ug': { name: 'CUET UG', category: 'University Entrance' },
+    'cuet-pg': { name: 'CUET PG', category: 'University Entrance' },
     cat: { name: 'CAT', category: 'Management' },
     clat: { name: 'CLAT', category: 'Law' },
     bitsat: { name: 'BITSAT', category: 'Engineering' },
@@ -61,7 +63,9 @@ export function loadAdmissionCalendarData(): AdmissionCalendarData {
     const seen = new Set<string>();
 
     if (examManifest.cycle === 2027 && reviewedDay(examReviewDate)) {
-        for (const exam of examManifest.exams) {
+        const reviewedExams = examSupplement.cycle === 2027 && examSupplement.verifiedOn === examReviewDate
+            ? [...examManifest.exams, ...examSupplement.exams] : examManifest.exams;
+        for (const exam of reviewedExams) {
             const identity = IDENTITIES[exam.slug];
             if (!identity) continue;
             const portalUrl = examIssuerUrl(identity.name, exam.officialWebsite, examReviewDate);
@@ -80,7 +84,7 @@ export function loadAdmissionCalendarData(): AdmissionCalendarData {
                     isApplicationWindow: /\b(?:application|registration|correction) window\b/i.test(row.event),
                     tentative: row.tentative, sourceUrl, portalUrl, reviewedOn: examReviewDate,
                     ...('note' in row && typeof row.note === 'string' && row.note ? { note: row.note } : {}),
-                    detailHref: `/exams/${exam.slug}/dates`,
+                    ...(exam.slug === 'cuet-pg' ? {} : { detailHref: `/exams/${exam.slug}/dates` }),
                 };
                 if (!validCycleBounds(event, '2026-01-01', '2027-12-31')) continue;
                 seen.add(id);

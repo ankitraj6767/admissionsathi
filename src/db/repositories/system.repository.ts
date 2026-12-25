@@ -386,7 +386,7 @@ export async function findSynonymsForTerm(term: string, limit = 5): Promise<Sear
     return findLean<SearchSynonymDoc>(
         SearchSynonym,
         { status: 'active', $or: [{ term }, { synonyms: term }] },
-        { limit, sort: { displayOrder: 1 } },
+        { limit, sort: { displayOrder: 1, _id: 1 } },
     );
 }
 
@@ -404,6 +404,17 @@ export async function listTrendingSearchTerms(
         { $sort: { count: -1 } },
         { $limit: limit },
     ]);
+}
+
+/** Public active rules only; no visitor search logs, user IDs or audit fields. */
+export async function listSearchSynonymCandidates(limit: number): Promise<SearchSynonymDoc[]> {
+    return findLean<SearchSynonymDoc>(
+        SearchSynonym,
+        { status: 'active' },
+        { limit, sort: { displayOrder: 1, _id: 1 }, projection: {
+            term: 1, synonyms: 1, promotedEntityType: 1, promotedLabel: 1, promotedUrl: 1,
+        } },
+    );
 }
 
 export async function listActiveSynonyms(limit = 200): Promise<SearchSynonymDoc[]> {

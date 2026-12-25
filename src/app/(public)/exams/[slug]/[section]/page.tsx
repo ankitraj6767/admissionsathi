@@ -65,7 +65,9 @@ export async function generateMetadata({
         description: section !== 'papers' && isNimcet2027Demo(detail.exam)
             ? nimcet2027PendingCopy
             : `${detail.exam.shortName} ${detail.exam.examYear} — ${meta.description}`,
-        path: `/exams/${slug}/${section}`,
+        path: `/exams/${detail.exam.slug}/${section}`,
+        noIndex: detail.exam.seo?.noIndex,
+        noFollow: detail.exam.seo?.noFollow,
     });
 }
 

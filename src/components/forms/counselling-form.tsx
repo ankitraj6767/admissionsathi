@@ -1,13 +1,14 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarCheck, CheckCircle2 } from 'lucide-react';
 import { leadFormSchema, PREFERRED_TIME_OPTIONS, type LeadFormValues } from '@/schemas/lead.schema';
 import { submitLeadAction } from '@/actions/lead.actions';
 import { Button } from '@/components/ui/button';
-import { Checkbox, FieldError, Input, Select } from '@/components/ui/field';
+import { Checkbox, Input, Select } from '@/components/ui/field';
 import { Icon } from '@/components/ui/icon';
 import { captureUtm, track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
@@ -33,7 +34,7 @@ export interface CounsellingFormProps {
 }
 
 function newIdempotencyKey() {
-    return `lead_${Math.random().toString(36).slice(2, 12)}${Date.now().toString(36)}`;
+    return `lead_${crypto.randomUUID()}`;
 }
 
 /**
@@ -44,7 +45,7 @@ function newIdempotencyKey() {
 export function CounsellingForm({
     title,
     subtitle,
-    submitLabel = 'Book My Counselling',
+    submitLabel = 'Request counselling',
     badges = [],
     courses,
     states = [],
@@ -59,11 +60,21 @@ export function CounsellingForm({
     className,
 }: CounsellingFormProps) {
     const dark = variant === 'dark';
-    const mountedAt = useRef<number>(Date.now());
+    const id = useId();
+    const mountedAt = useRef(0);
+    const successRef = useRef<HTMLDivElement>(null);
+    const errorRef = useRef<HTMLParagraphElement>(null);
+    const formRef = useRef<HTMLFormElement>(null);
     const startedTracked = useRef(false);
-    const [success, setSuccess] = useState<{ reference: string; message: string } | null>(null);
+    const [success, setSuccess] = useState<{ reference: string; counsellorName?: string } | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
-    const idempotencyKey = useMemo(() => newIdempotencyKey(), []);
+    const idempotencyKey = useRef<string | null>(null);
+    const fieldId = (name: string) => `${id}-${name}`;
+    const errorId = (name: string) => `${fieldId(name)}-error`;
+    const labelClass = cn('mb-1 block text-xs font-semibold', dark ? 'text-white/90' : 'text-ink');
+    const errorMessage = (name: string, message?: string) => message ? (
+        <p id={errorId(name)} role="alert" className={cn('mt-1 text-xs font-semibold', dark ? 'text-orange-200' : 'text-red-alert')}>{message}</p>
+    ) : null;
 
     const {
         register,
@@ -85,7 +96,7 @@ export function CounsellingForm({
             sourceDetail,
             collegeSlug,
             examSlug,
-            idempotencyKey,
+            idempotencyKey: 'client-pending',
             website: '',
         },
     });
@@ -93,6 +104,9 @@ export function CounsellingForm({
     useEffect(() => {
         mountedAt.current = Date.now();
     }, []);
+
+    useEffect(() => { if (success) successRef.current?.focus(); }, [success]);
+    useEffect(() => { if (serverError) errorRef.current?.focus(); }, [serverError]);
 
     const onFirstInteraction = () => {
         if (startedTracked.current) return;
@@ -104,8 +118,12 @@ export function CounsellingForm({
         setServerError(null);
         const utm = captureUtm();
 
-        const result = await submitLeadAction({
+        let result: Awaited<ReturnType<typeof submitLeadAction>>;
+        try {
+            idempotencyKey.current ??= newIdempotencyKey();
+            result = await submitLeadAction({
             ...values,
+            idempotencyKey: idempotencyKey.current,
             elapsedMs: Date.now() - mountedAt.current,
             utm: {
                 source: utm.utm_source,
@@ -118,10 +136,14 @@ export function CounsellingForm({
                 referrer: utm.referrer,
                 landingPage: utm.landing_page,
             },
-        });
+            });
+        } catch {
+            setServerError('Unable to confirm receipt. Your details are still here; please try again.');
+            return;
+        }
 
         if (result.ok) {
-            setSuccess({ reference: result.data.reference, message: result.data.message });
+            setSuccess({ reference: result.data.reference, counsellorName: result.data.counsellorName });
             track({
                 name: ANALYTICS_EVENTS.counsellingFormSubmit,
                 properties: { source, reference: result.data.reference },
@@ -140,7 +162,7 @@ export function CounsellingForm({
 
     if (success) {
         return (
-            <div
+            <div ref={successRef} tabIndex={-1} role="status"
                 className={cn(
                     'rounded-panel p-5 text-center',
                     dark ? 'bg-navy-800 text-white' : 'border border-line bg-white',
@@ -155,18 +177,18 @@ export function CounsellingForm({
                 >
                     <CheckCircle2 className="h-6 w-6" aria-hidden />
                 </span>
-                <h3 className={cn('mt-3 text-[16px] font-bold', dark && 'text-white')}>Request confirmed</h3>
+                <h3 className={cn('mt-3 text-[16px] font-bold', dark && 'text-white')}>Request received</h3>
                 <p className={cn('mt-1 text-[13px]', dark ? 'text-white/75' : 'text-ink-soft')}>
-                    {success.message}
+                    {success.counsellorName ? `Assigned counsellor: ${success.counsellorName}. ` : ''}Your contact request has been recorded. Keep the reference for follow-up; a session has not been booked yet.
                 </p>
                 <p className={cn('mt-2 text-[12px]', dark ? 'text-white/60' : 'text-ink-soft')}>
                     Reference: <span className="font-bold">{success.reference}</span>
                 </p>
                 <Button
                     variant={dark ? 'outlineWhite' : 'outline'}
-                    size="sm"
+                    size="md"
                     className="mt-4"
-                    onClick={() => setSuccess(null)}
+                    onClick={() => { idempotencyKey.current = null; mountedAt.current = Date.now(); startedTracked.current = false; setSuccess(null); requestAnimationFrame(() => formRef.current?.querySelector('input')?.focus()); }}
                 >
                     Submit another request
                 </Button>
@@ -193,124 +215,128 @@ export function CounsellingForm({
                 ) : null}
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} onFocus={onFirstInteraction} className="space-y-2.5" noValidate>
+            <p className={cn("mb-3 text-xs leading-relaxed", dark ? "text-white/80" : "text-ink-soft")}>Request a callback, not a confirmed session. Required fields are marked *.</p>
+            <form ref={formRef} aria-busy={isSubmitting} onSubmit={(event) => { void handleSubmit(onSubmit)(event); }} onFocus={onFirstInteraction} className="space-y-2.5" noValidate>
                 <div>
-                    <label htmlFor="lead-name" className="sr-only">
-                        Your name
+                    <label htmlFor={fieldId('name')} className={labelClass}>
+                        Your name *
                     </label>
                     <Input
-                        id="lead-name"
+                        id={fieldId('name')}
                         tone={dark ? 'dark' : 'light'}
                         placeholder="Your Name"
-                        autoComplete="name"
+                        autoComplete="name" required
                         invalid={Boolean(errors.name)}
-                        {...register('name')}
+                        aria-describedby={errors.name ? errorId('name') : undefined} {...register('name')}
                     />
-                    <FieldError message={errors.name?.message} />
+                    {errorMessage('name', errors.name?.message)}
                 </div>
 
                 <div>
-                    <label htmlFor="lead-phone" className="sr-only">
-                        Mobile number
+                    <label htmlFor={fieldId('phone')} className={labelClass}>
+                        Mobile number *
                     </label>
                     <Input
-                        id="lead-phone"
+                        id={fieldId('phone')}
                         type="tel"
                         inputMode="numeric"
                         tone={dark ? 'dark' : 'light'}
                         placeholder="Mobile Number"
-                        autoComplete="tel"
+                        autoComplete="tel" required
                         invalid={Boolean(errors.phone)}
-                        {...register('phone')}
+                        aria-describedby={errors.phone ? errorId('phone') : undefined} {...register('phone')}
                     />
-                    <FieldError message={errors.phone?.message} />
+                    {errorMessage('phone', errors.phone?.message)}
                 </div>
 
                 {showEmail ? (
                     <div>
-                        <label htmlFor="lead-email" className="sr-only">
-                            Email address
+                        <label htmlFor={fieldId('email')} className={labelClass}>
+                            Email address (optional)
                         </label>
                         <Input
-                            id="lead-email"
+                            id={fieldId('email')}
                             type="email"
                             tone={dark ? 'dark' : 'light'}
                             placeholder="Email Address"
                             autoComplete="email"
                             invalid={Boolean(errors.email)}
-                            {...register('email')}
+                            aria-describedby={errors.email ? errorId('email') : undefined} {...register('email')}
                         />
-                        <FieldError message={errors.email?.message} />
+                        {errorMessage('email', errors.email?.message)}
                     </div>
                 ) : null}
 
                 <div>
-                    <label htmlFor="lead-course" className="sr-only">
-                        Course of interest
+                    <label htmlFor={fieldId('course')} className={labelClass}>
+                        Course of interest (optional)
                     </label>
                     <Select
-                        id="lead-course"
+                        id={fieldId('course')}
                         tone={dark ? 'dark' : 'light'}
-                        placeholder="Select Course of Interest"
+                        placeholder={courses.length ? "Select a course" : "No courses listed"}
                         options={courses.map((c) => ({ label: c.label, value: c.value }))}
                         invalid={Boolean(errors.courseInterest)}
-                        {...register('courseInterest')}
+                        aria-describedby={errors.courseInterest ? errorId('course') : undefined} {...register('courseInterest')}
                     />
-                    <FieldError message={errors.courseInterest?.message} />
+                    {errorMessage('course', errors.courseInterest?.message)}
                 </div>
 
                 <div>
-                    <label htmlFor="lead-time" className="sr-only">
-                        Preferred time
+                    <label htmlFor={fieldId('time')} className={labelClass}>
+                        Preferred callback time (IST, optional)
                     </label>
                     <Select
-                        id="lead-time"
+                        id={fieldId('time')}
                         tone={dark ? 'dark' : 'light'}
                         placeholder="Select Preferred Time"
                         options={PREFERRED_TIME_OPTIONS}
-                        {...register('preferredTime')}
+                        aria-describedby={errors.preferredTime ? errorId('time') : undefined} {...register('preferredTime')}
                     />
+                    {errorMessage('time', errors.preferredTime?.message)}
                 </div>
 
                 {showState && states.length > 0 ? (
                     <div>
-                        <label htmlFor="lead-state" className="sr-only">
-                            State
+                        <label htmlFor={fieldId('state')} className={labelClass}>
+                            State (optional)
                         </label>
                         <Select
-                            id="lead-state"
+                            id={fieldId('state')}
                             tone={dark ? 'dark' : 'light'}
                             placeholder="Select State"
                             options={states.map((s) => ({ label: s.label, value: s.value }))}
-                            {...register('stateId')}
+                            aria-describedby={errors.stateId ? errorId('state') : undefined} {...register('stateId')}
                         />
+                        {errorMessage('state', errors.stateId?.message)}
                     </div>
                 ) : null}
 
                 {/* Honeypot: visually hidden, not display:none, so bots still fill it */}
                 <div aria-hidden className="pointer-events-none absolute left-[-9999px] h-0 w-0 overflow-hidden">
-                    <label htmlFor="lead-website">Website</label>
-                    <input id="lead-website" tabIndex={-1} autoComplete="off" {...register('website')} />
+                    <label htmlFor={fieldId('website')}>Website</label>
+                    <input id={fieldId('website')} tabIndex={-1} autoComplete="off" {...register('website')} />
                 </div>
 
-                <div className="flex items-start gap-2 pt-0.5">
-                    <Checkbox id="lead-consent" invalid={Boolean(errors.consent)} {...register('consent')} />
+                <div className={cn("flex min-h-11 items-start gap-3 rounded-xl border p-3", dark ? "border-white/20" : "border-line")}>
+                    <Checkbox required className="h-5 w-5" id={fieldId('consent')} invalid={Boolean(errors.consent)} aria-describedby={errors.consent ? errorId('consent') : undefined} {...register('consent')} />
                     <label
-                        htmlFor="lead-consent"
-                        className={cn('text-[10.5px] leading-relaxed', dark ? 'text-white/65' : 'text-ink-soft')}
+                        htmlFor={fieldId('consent')}
+                        className={cn('cursor-pointer text-xs leading-relaxed', dark ? 'text-white/65' : 'text-ink-soft')}
                     >
-                        {consentText}
+                        {consentText.trim() || 'I agree to be contacted about my counselling request.'}
                     </label>
                 </div>
-                <FieldError message={errors.consent?.message} />
+                {errorMessage('consent', errors.consent?.message)}
+                <p className={cn('text-xs leading-relaxed', dark ? 'text-white/80' : 'text-ink-soft')}>Review the <Link href="/privacy-policy" className="font-semibold underline">Privacy Policy</Link> before sharing your details.</p>
 
                 {serverError ? (
-                    <p role="alert" className={cn('text-[12px] font-semibold', dark ? 'text-orange-200' : 'text-red-alert')}>
+                    <p ref={errorRef} tabIndex={-1} role="alert" className={cn('rounded-lg border border-current p-3 text-[12px] font-semibold', dark ? 'text-orange-200' : 'text-red-alert')}>
                         {serverError}
                     </p>
                 ) : null}
 
-                <Button type="submit" variant="primary" size="lg" full loading={isSubmitting} loadingText="Submitting…">
+                <Button type="submit" variant="primary" size="lg" full className="whitespace-normal leading-tight" loading={isSubmitting} loadingText="Submitting…">
                     {submitLabel}
                     <CalendarCheck className="h-4 w-4" aria-hidden />
                 </Button>
@@ -319,7 +345,7 @@ export function CounsellingForm({
             {badges.length > 0 ? (
                 <div
                     className={cn(
-                        'mt-3 flex items-center justify-between gap-2 border-t pt-3',
+                        'mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-3',
                         dark ? 'border-white/10' : 'border-line',
                     )}
                 >

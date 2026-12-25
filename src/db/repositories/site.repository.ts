@@ -270,7 +270,9 @@ export async function mediaFolders(): Promise<string[]> {
 }
 
 export async function findMediaAsset(id: string): Promise<MediaAssetDoc | null> {
-    return findOneLean<MediaAssetDoc>(MediaAsset, { _id: id } as FilterQuery<MediaAssetDoc>);
+    if (!Types.ObjectId.isValid(id)) return null;
+    await connectToDatabase();
+    return MediaAsset.findOne({ _id: id, isDeleted: { $ne: true } }).maxTimeMS(4_000).lean<MediaAssetDoc>().exec();
 }
 
 export async function createMediaAsset(values: Record<string, unknown>): Promise<MediaAssetDoc> {
@@ -282,25 +284,17 @@ export async function createMediaAsset(values: Record<string, unknown>): Promise
 export async function updateMediaAsset(
     id: string,
     values: Record<string, unknown>,
-): Promise<void> {
+): Promise<boolean> {
     await connectToDatabase();
-    await MediaAsset.updateOne({ _id: id }, { $set: values }).exec();
+    const result = await MediaAsset.updateOne({ _id: id, isDeleted: { $ne: true } }, { $set: values }, { runValidators: true }).exec();
+    return result.matchedCount === 1;
 }
 
-export async function deleteMediaAsset(id: string): Promise<void> {
+/** Hide library row without destroying objects still reachable through public URLs. */
+export async function softDeleteMediaAsset(id: string, deletedBy?: string): Promise<boolean> {
     await connectToDatabase();
-    await MediaAsset.deleteOne({ _id: id }).exec();
-}
-
-/**
- * Soft-deletes an asset: the row is retained (and hidden by the soft-delete
- * query guard) so existing references degrade visibly instead of 404-ing
- * silently, and the deletion stays attributable.
- */
-export async function softDeleteMediaAsset(id: string, deletedBy?: string): Promise<void> {
-    await connectToDatabase();
-    await MediaAsset.updateOne(
-        { _id: id },
+    const result = await MediaAsset.updateOne(
+        { _id: id, isDeleted: { $ne: true }, usageCount: { $not: { $gt: 0 } }, 'usedIn.0': { $exists: false } },
         {
             $set: {
                 isDeleted: true,
@@ -309,6 +303,7 @@ export async function softDeleteMediaAsset(id: string, deletedBy?: string): Prom
             },
         },
     ).exec();
+    return result.matchedCount === 1;
 }
 
 /* ------------------------------- static pages ----------------------------- */

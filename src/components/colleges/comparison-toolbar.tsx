@@ -6,7 +6,6 @@ import { Loader2, Printer, Search, Share2, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useComparison } from '@/hooks/use-comparison';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
-import { saveComparisonAction } from '@/actions/comparison.actions';
 import { normalizeComparisonSlugs } from '@/lib/college-comparison';
 
 interface SuggestHit {
@@ -42,13 +41,12 @@ export function ComparisonToolbar({
     const [resultsFor, setResultsFor] = useState('');
     const [shareUrl, setShareUrl] = useState<string | null>(null);
     const [notice, setNotice] = useState<string | null>(null);
-    const [sharing, setSharing] = useState(false);
     const [pending, startTransition] = useTransition();
     const searchInputId = useId();
     const resultListId = useId();
     const shareInputId = useId();
     const debounced = useDebouncedValue(term, 260);
-    const busy = pending || sharing;
+    const busy = pending;
     const selectionKey = initialSlugs.join(',');
     const trayDiffers = ready && slugs.length > 0 && selectionKey !== savedSlugs.join(',');
     const restore = canRestore && ready && !slugs.length && savedSlugs.length > 0;
@@ -110,25 +108,15 @@ export function ComparisonToolbar({
     }
 
     async function onShare() {
-        if (busy || slugs.length < 2) return;
-        setSharing(true);
-        setNotice(null);
+        const selected = normalizeComparisonSlugs(slugs);
+        if (busy || selected.length === 0) return;
+        const url = `${window.location.origin}/compare-colleges?colleges=${selected.map(encodeURIComponent).join(',')}`;
+        setShareUrl(url);
         try {
-            const response = await saveComparisonAction({ slugs });
-            if (response.ok) {
-                const url = `${window.location.origin}/compare-colleges?share=${response.data.shareId}`;
-                setShareUrl(url);
-                try {
-                    await navigator.clipboard.writeText(url);
-                    setNotice('Share link copied to clipboard.');
-                } catch {
-                    setNotice('Share link ready below.');
-                }
-            } else setNotice(response.error);
+            await navigator.clipboard.writeText(url);
+            setNotice('Share link copied. It contains only these selected college URLs.');
         } catch {
-            setNotice('Could not create a share link. Please try again.');
-        } finally {
-            setSharing(false);
+            setNotice('Share link ready below. Copy it to share this shortlist.');
         }
     }
 
@@ -136,7 +124,7 @@ export function ComparisonToolbar({
     const availableHits = currentSearch ? hits.filter((hit) => !slugs.includes(hitSlug(hit) ?? '')) : [];
 
     return (
-        <section aria-label="Choose colleges to compare" aria-busy={busy} className="min-w-0 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
+        <section aria-label="Choose colleges to compare" aria-busy={busy} className="min-w-0 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5 print:hidden">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-lg font-extrabold text-navy-800">Your comparison shortlist</h2>
@@ -218,8 +206,8 @@ export function ComparisonToolbar({
                     <Button type="button" variant="outline" size="md" disabled={busy || !slugs.length} onClick={() => window.print()}>
                         <Printer className="h-4 w-4" aria-hidden /> Print
                     </Button>
-                    <Button type="button" variant="soft" size="md" onClick={onShare} disabled={busy || slugs.length < 2}>
-                        <Share2 className="h-4 w-4" aria-hidden /> {sharing ? 'Creating…' : 'Share'}
+                    <Button type="button" variant="soft" size="md" onClick={onShare} disabled={busy || !slugs.length}>
+                        <Share2 className="h-4 w-4" aria-hidden /> Share
                     </Button>
                     {slugs.length > 0 && (
                         <Button type="button" variant="ghost" size="md" disabled={busy} onClick={() => applySelection([])}>

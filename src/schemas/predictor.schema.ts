@@ -4,11 +4,11 @@ import { PROBABILITY_BANDS, QUOTA_TYPES, RESERVATION_CATEGORIES, THEME_COLORS } 
 /** Public predictor run input. Field presence is validated against the predictor config. */
 export const predictorRunSchema = z.object({
     predictorSlug: z.string().min(2).max(140),
-    metricValue: z.coerce.number().min(0).max(2_000_000),
+    metricValue: z.union([z.number(), z.string().trim().min(1, 'Enter your score or rank')]).transform(value => Number(value)).pipe(z.number().min(0).max(2_000_000)),
     category: z.enum(RESERVATION_CATEGORIES).default('General'),
-    gender: z.enum(['Male', 'Female', 'Other']).optional(),
+    gender: z.enum(['Male', 'Female', 'Other']).or(z.literal('')).transform(value => value || undefined).optional(),
     homeState: z.string().max(120).optional().or(z.literal('')),
-    quota: z.enum(QUOTA_TYPES).optional(),
+    quota: z.enum(QUOTA_TYPES).or(z.literal('')).transform(value => value || undefined).optional(),
     round: z.coerce.number().int().min(1).max(12).default(1),
     branches: z.array(z.string().max(200)).max(10).default([]),
     preferredStates: z.array(z.string().max(120)).max(10).default([]),
@@ -21,7 +21,8 @@ export type PredictorRunValues = z.input<typeof predictorRunSchema>;
 
 /** Optional lead capture attached to a prediction session. */
 export const predictorLeadSchema = z.object({
-    sessionId: z.string().min(1),
+    sessionId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid prediction session'),
+    guestProof: z.string().regex(/^[A-Za-z0-9_-]{43}$/).optional(),
     name: z.string().trim().min(2).max(120),
     phone: z
         .string()
@@ -29,7 +30,7 @@ export const predictorLeadSchema = z.object({
         .regex(/^(\+?91[-\s]?)?[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
     email: z.string().trim().toLowerCase().email().optional().or(z.literal('')),
     consent: z.boolean().refine((v) => v, 'Please accept the consent to continue'),
-    idempotencyKey: z.string().min(8).max(64),
+    idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
 });
 
 /* ------------------------------ admin side ------------------------------- */

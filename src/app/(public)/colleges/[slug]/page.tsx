@@ -7,6 +7,8 @@ import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getColl
 import { safeWebUrl } from '@/lib/url';
 import { ProgrammeFeeScheduleLink, publicProgrammeFeeSchedules } from '@/components/colleges/programme-fee-schedules';
 import { formatCompactINR, formatDate } from '@/lib/utils';
+import { JsonLd, buildFaqJsonLd } from '@/lib/seo/json-ld';
+import { comparisonSourceStatus } from '@/lib/college-comparison';
 import { isBlankHtml } from '@/lib/html/policy';
 
 const recorded = (value?: number | null) => typeof value === 'number' && Number.isFinite(value) && value >= 0
@@ -35,6 +37,9 @@ export default async function CollegeOverviewPage({
     if (!detail || 'redirectTo' in detail) notFound();
 
     const { college } = detail;
+    // The FAQ is rendered only on the overview, never by the shared tab layout.
+    const faqJson = comparisonSourceStatus(college.isVerified, college.dataSourceNote) !== 'demonstration'
+        ? buildFaqJsonLd(college.faqs ?? []) : null;
     const [courses, exams, { reviews, similar, rankings }] = await Promise.all([
         getCollegeDetailCourses(String(college._id)),
         getCollegeExamLinks((college.examsAccepted ?? []).map(String)),
@@ -57,6 +62,7 @@ export default async function CollegeOverviewPage({
 
     return (
         <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
+            {faqJson ? <JsonLd data={faqJson} /> : null}
             <div className="min-w-0 space-y-5">
                 <SectionCard id="overview" title={`About ${college.shortName ?? college.name}`} icon="Building2">
                     <ProfileFacts

@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { getMediaLibrary } from '@/services/media.service';
 import { getCurrentActor } from '@/lib/auth/session';
-import { can } from '@/lib/auth/rbac';
+import { can, isStaff } from '@/lib/auth/rbac';
+import { safeLibraryMediaUrl } from '@/lib/storage/policy';
 import { logger } from '@/lib/logger';
 
 export const runtime = 'nodejs';
@@ -17,7 +18,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: NextRequest) {
     const actor = await getCurrentActor();
     if (!actor) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
-    if (!can(actor, 'media.read')) {
+    if (!isStaff(actor) || !can(actor, 'media.read')) {
         return NextResponse.json({ error: 'You cannot browse the media library.' }, { status: 403 });
     }
 
@@ -33,9 +34,13 @@ export async function GET(request: NextRequest) {
         });
 
         return NextResponse.json({
-            items: result.items.map((asset) => ({
+            canUpload: can(actor, 'media.manage'),
+            items: result.items.flatMap((asset) => {
+                const url = safeLibraryMediaUrl(asset.url, asset.mimeType);
+                if (!url) return [];
+                return [{
                 id: String(asset._id),
-                url: asset.url,
+                url,
                 fileName: asset.fileName,
                 originalName: asset.originalName,
                 kind: asset.kind,
@@ -45,12 +50,13 @@ export async function GET(request: NextRequest) {
                 height: asset.height,
                 altText: asset.altText,
                 folder: asset.folder,
-            })),
+                }];
+            }),
             page: result.page,
             totalPages: result.totalPages,
             total: result.total,
             folders,
-        });
+        }, { headers: { 'Cache-Control': 'private, no-store' } });
     } catch (error) {
         logger.error('media.list_failed', {
             error: error instanceof Error ? error.message : String(error),

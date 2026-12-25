@@ -18,11 +18,11 @@ const docs = () => {
 };
 
 test('all reviewed college cohorts validate offline and have distinct source identities', () => {
-    const all = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json'].flatMap(file=>validateCollegeCohort(read(file)).institutions);
-    assert.equal(all.length,140);
-    assert.equal(new Set(all.map(row=>row.sourceId)).size,140);
-    assert.equal(new Set(all.map(row=>row.sourceId.replace(/^IR-[A-Z]+-/,'') )).size,140);
-    assert.equal(new Set(all.map(row=>row.name.toLowerCase().trim()+'|'+row.city.toLowerCase().trim())).size,140);
+    const all = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json','nirf-2025-cohort-5.json'].flatMap(file=>validateCollegeCohort(read(file)).institutions);
+    assert.equal(all.length,184);
+    assert.equal(new Set(all.map(row=>row.sourceId)).size,184);
+    assert.equal(new Set(all.map(row=>row.sourceId.replace(/^IR-[A-Z]+-/,'') )).size,184);
+    assert.equal(new Set(all.map(row=>row.name.toLowerCase().trim()+'|'+row.city.toLowerCase().trim())).size,184);
 });
 
 test('duplicate or mismapped institutional evidence and unsafe URLs are rejected', () => {

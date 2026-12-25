@@ -1,14 +1,17 @@
 import 'server-only';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
+import { mkdir, realpath, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { env } from '@/lib/env';
 import { slugify } from '@/lib/utils';
+import {
+    ALLOWED_DOC_TYPES, ALLOWED_IMAGE_TYPES, MAX_DOC_BYTES, MAX_IMAGE_BYTES,
+    normalizeMediaFolder, resolveMediaFormat, safeLibraryMediaUrl, type MediaFormat,
+} from './policy';
+import { matchesMediaSignature } from './signatures';
 
-/**
- * Storage adapter.
- * `local` writes into /public/uploads (development). `cloudinary` and `s3` use
- * signed uploads. The interface is identical so callers never change.
- */
+export { ALLOWED_DOC_TYPES, ALLOWED_IMAGE_TYPES, MAX_DOC_BYTES, MAX_IMAGE_BYTES };
+
 export interface StoredFile {
     url: string;
     provider: 'local' | 'cloudinary' | 's3';
@@ -20,91 +23,69 @@ export interface StoredFile {
     height?: number;
 }
 
-export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/svg+xml'];
-export const ALLOWED_DOC_TYPES = [
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'application/vnd.ms-excel',
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'text/csv',
-];
-
-export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
-export const MAX_DOC_BYTES = 15 * 1024 * 1024;
+export class UploadInputError extends Error {
+    constructor(message: string, readonly status = 400) { super(message); }
+}
 
 export function fileKind(mimeType: string): 'image' | 'document' | 'video' | 'other' {
     if (mimeType.startsWith('image/')) return 'image';
     if (mimeType.startsWith('video/')) return 'video';
-    if (ALLOWED_DOC_TYPES.includes(mimeType)) return 'document';
+    if ((ALLOWED_DOC_TYPES as readonly string[]).includes(mimeType)) return 'document';
     return 'other';
 }
 
-/** Validates MIME type and size before anything touches storage. */
+/** Metadata check is cheap; uploadFile independently validates actual bytes. */
 export function validateUpload(file: { type: string; size: number; name: string }): string | null {
-    const kind = fileKind(file.type);
-
-    if (kind === 'image') {
-        if (!ALLOWED_IMAGE_TYPES.includes(file.type)) return 'Unsupported image type.';
-        if (file.size > MAX_IMAGE_BYTES) return 'Images must be 5 MB or smaller.';
-        return null;
+    const format = resolveMediaFormat(file.name, file.type);
+    if (!format) return 'Unsupported filename or mismatched file type. SVG and web-page uploads are not allowed.';
+    if (!Number.isSafeInteger(file.size) || file.size <= 0) return 'Choose a non-empty file.';
+    if (file.size > (format.kind === 'image' ? MAX_IMAGE_BYTES : MAX_DOC_BYTES)) {
+        return format.kind === 'image' ? 'Images must be 5 MB or smaller.' : 'Documents must be 15 MB or smaller.';
     }
-
-    if (kind === 'document') {
-        if (file.size > MAX_DOC_BYTES) return 'Documents must be 15 MB or smaller.';
-        return null;
-    }
-
-    return 'This file type is not allowed.';
+    return null;
 }
 
-function safeName(original: string): string {
-    const ext = path.extname(original).toLowerCase().slice(0, 8);
-    const base = slugify(path.basename(original, path.extname(original))).slice(0, 60) || 'file';
-    return `${base}-${Date.now().toString(36)}${ext}`;
+function safeName(original: string, format: MediaFormat): string {
+    const base = slugify(path.basename(original, path.extname(original))).slice(0, 50) || 'file';
+    return `${base}-${randomBytes(12).toString('hex')}.${format.extension}`;
 }
 
-/** True when running on a serverless host with a read-only filesystem. */
-function isEphemeralFilesystem(): boolean {
-    return Boolean(process.env.VERCEL) || env.NODE_ENV === 'production';
-}
-
-async function uploadLocal(file: File, folder: string): Promise<StoredFile> {
-    /*
-     * Fail loudly rather than with a raw `EROFS` deep inside fs/promises.
-     * On Vercel the filesystem is read-only apart from /tmp, and anything
-     * written there vanishes with the invocation — so a "successful" local
-     * upload would leave a media record pointing at a URL that 404s forever.
-     */
-    if (isEphemeralFilesystem()) {
-        throw new Error(
-            'Local file storage cannot be used on this host: the filesystem is ephemeral, so uploads would be lost. ' +
-            'Set STORAGE_PROVIDER=cloudinary and configure CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.',
-        );
+async function uploadLocal(bytes: Buffer, folder: string, fileName: string, format: MediaFormat): Promise<StoredFile> {
+    if (Boolean(process.env.VERCEL) || env.NODE_ENV === 'production') {
+        throw new UploadInputError('Local storage is disabled on deployed servers. Configure STORAGE_PROVIDER=cloudinary and the Cloudinary environment variables.', 503);
     }
-
-    const fileName = safeName(file.name);
-    const relativeDir = path.posix.join('uploads', folder.replace(/^\/+|\.\./g, ''));
-    const absoluteDir = path.join(process.cwd(), 'public', relativeDir);
-
-    await mkdir(absoluteDir, { recursive: true });
-    const buffer = Buffer.from(await file.arrayBuffer());
-    await writeFile(path.join(absoluteDir, fileName), buffer);
-
+    const publicDir = path.resolve(process.cwd(), 'public');
+    const root = path.join(publicDir, 'uploads');
+    const segments = folder === '/' ? [] : folder.slice(1).split('/');
+    const absoluteDir = path.resolve(root, ...segments);
+    const relative = path.relative(root, absoluteDir);
+    if (relative.startsWith('..') || path.isAbsolute(relative)) throw new UploadInputError('Invalid upload folder.');
+    await mkdir(root, { recursive: true });
+    const realRoot = await realpath(root);
+    const realPublic = await realpath(publicDir);
+    if (realRoot !== path.join(realPublic, 'uploads')) throw new UploadInputError('Upload directory cannot be a symbolic link.');
+    let realDir = realRoot;
+    for (const segment of segments) {
+        const candidate = path.join(realDir, segment);
+        await mkdir(candidate, { recursive: true });
+        realDir = await realpath(candidate);
+        // Check each parent before creating anything beneath it.
+        if (realDir !== candidate) throw new UploadInputError('Upload folders cannot be symbolic links.');
+    }
+    await writeFile(path.join(realDir, fileName), bytes, { flag: 'wx' });
     return {
-        url: `/${relativeDir}/${fileName}`,
+        url: '/uploads/' + [...segments, fileName].map(encodeURIComponent).join('/'),
         provider: 'local',
         fileName,
-        sizeBytes: file.size,
-        mimeType: file.type,
+        sizeBytes: bytes.length,
+        mimeType: format.mimeType,
     };
 }
 
-async function uploadCloudinary(file: File, folder: string): Promise<StoredFile> {
+async function uploadCloudinary(bytes: Buffer, folder: string, fileName: string, format: MediaFormat): Promise<StoredFile> {
     if (!env.CLOUDINARY_CLOUD_NAME || !env.CLOUDINARY_API_KEY || !env.CLOUDINARY_API_SECRET) {
-        throw new Error('Cloudinary credentials are not configured.');
+        throw new UploadInputError('Cloudinary storage is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET in the deployment environment.', 503);
     }
-
     const { v2: cloudinary } = await import('cloudinary');
     cloudinary.config({
         cloud_name: env.CLOUDINARY_CLOUD_NAME,
@@ -112,54 +93,44 @@ async function uploadCloudinary(file: File, folder: string): Promise<StoredFile>
         api_secret: env.CLOUDINARY_API_SECRET,
         secure: true,
     });
-
-    const buffer = Buffer.from(await file.arrayBuffer());
-    const dataUri = `data:${file.type};base64,${buffer.toString('base64')}`;
-
+    const dataUri = `data:${format.mimeType};base64,${bytes.toString('base64')}`;
     const uploaded = await cloudinary.uploader.upload(dataUri, {
-        folder: `admission-sathi/${folder.replace(/^\/+/, '')}`,
-        resource_type: 'auto',
+        folder: 'admission-sathi' + (folder === '/' ? '' : folder),
+        resource_type: format.kind === 'image' ? 'image' : 'raw',
+        public_id: format.kind === 'image' ? fileName.slice(0, -(format.extension.length + 1)) : fileName,
+        overwrite: false,
+        unique_filename: false,
     });
-
+    const url = safeLibraryMediaUrl(uploaded.secure_url, format.mimeType);
+    if (!url || !url.startsWith('https://res.cloudinary.com/')) throw new Error('Storage provider returned an invalid media URL.');
     return {
-        url: uploaded.secure_url,
+        url,
         provider: 'cloudinary',
         providerPublicId: uploaded.public_id,
-        fileName: uploaded.original_filename ?? safeName(file.name),
-        sizeBytes: uploaded.bytes ?? file.size,
-        mimeType: file.type,
-        width: uploaded.width,
-        height: uploaded.height,
+        fileName,
+        sizeBytes: uploaded.bytes ?? bytes.length,
+        mimeType: format.mimeType,
+        width: format.kind === 'image' ? uploaded.width : undefined,
+        height: format.kind === 'image' ? uploaded.height : undefined,
     };
 }
 
 export async function uploadFile(file: File, folder = '/'): Promise<StoredFile> {
-    if (env.STORAGE_PROVIDER === 'cloudinary') return uploadCloudinary(file, folder);
-
-    if (env.STORAGE_PROVIDER === 's3') {
-        // No S3 adapter yet. Say so instead of quietly writing to a local path
-        // the operator believes is a bucket.
-        throw new Error(
-            'STORAGE_PROVIDER=s3 is not implemented yet. Use STORAGE_PROVIDER=cloudinary, or local for development.',
-        );
+    const format = resolveMediaFormat(file.name, file.type);
+    const metadataError = validateUpload(file);
+    if (metadataError || !format) throw new UploadInputError(metadataError ?? 'Unsupported file type.',
+        file.size > (format?.kind === 'image' ? MAX_IMAGE_BYTES : MAX_DOC_BYTES) ? 413 : 400);
+    const normalizedFolder = normalizeMediaFolder(folder);
+    if (!normalizedFolder) throw new UploadInputError('Choose a folder using letters, numbers, hyphens or underscores.');
+    const bytes = Buffer.from(await file.arrayBuffer());
+    if (bytes.length !== file.size || !matchesMediaSignature(bytes, format)) {
+        throw new UploadInputError('File content does not match the supported file format.');
     }
-
-    return uploadLocal(file, folder);
+    const name = safeName(file.name, format);
+    if (env.STORAGE_PROVIDER === 'cloudinary') return uploadCloudinary(bytes, normalizedFolder, name, format);
+    if (env.STORAGE_PROVIDER === 's3') throw new UploadInputError('S3 storage is not implemented. Configure Cloudinary for deployed media uploads.', 503);
+    return uploadLocal(bytes, normalizedFolder, name, format);
 }
 
-export async function deleteFile(stored: {
-    provider: string;
-    providerPublicId?: string;
-}): Promise<void> {
-    if (stored.provider === 'cloudinary' && stored.providerPublicId) {
-        const { v2: cloudinary } = await import('cloudinary');
-        cloudinary.config({
-            cloud_name: env.CLOUDINARY_CLOUD_NAME,
-            api_key: env.CLOUDINARY_API_KEY,
-            api_secret: env.CLOUDINARY_API_SECRET,
-            secure: true,
-        });
-        await cloudinary.uploader.destroy(stored.providerPublicId);
-    }
-    // Local files are left in place deliberately; the DB record is the source of truth.
-}
+// Library archival is intentionally metadata-only. Physical deletion requires
+// an independently verified retention/reference workflow, not a usage counter.

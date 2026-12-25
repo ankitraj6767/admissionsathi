@@ -1,5 +1,6 @@
 import 'server-only';
 import { connectToDatabase } from '@/db/connect';
+import { Notification } from '@/db/models/system.model';
 import {
     CounsellingBooking,
     Counsellor,
@@ -253,14 +254,29 @@ export async function updateUpcomingBooking(
     previousSchedule: Date | undefined,
     ownerId: string | undefined,
     update: Partial<CounsellingBookingDoc>,
+    previousStatus?: string,
 ): Promise<CounsellingBookingDoc | null> {
     if (!previousSchedule || previousSchedule.getTime() <= Date.now()) return null;
     await connectToDatabase();
     return CounsellingBooking.findOneAndUpdate({
         _id: id, ...(ownerId ? { user: ownerId } : {}),
-        status: { $in: ['requested', 'confirmed', 'rescheduled'] },
+        status: { $in: ['requested', 'confirmed', 'rescheduled'], ...(previousStatus ? { $eq: previousStatus } : {}) },
         scheduledAt: { $eq: previousSchedule, $gt: new Date() },
     }, { $set: update }, { new: true }).lean<CounsellingBookingDoc>().exec();
+}
+
+/** Cancel only queued historical booking notices that refer to the previous appointment.
+ * Preserve sent/failed/processing records as operational history.
+ */
+export async function cancelQueuedBookingAppointmentNotices(bookingId: string): Promise<void> {
+    await connectToDatabase();
+    await Notification.updateMany({
+        state: 'queued',
+        $or: [
+            { event: 'booking.confirmed', dedupeKey: { $in: [`booking-email-${bookingId}`, `booking-wa-${bookingId}`] } },
+            { event: 'booking.reminder', dedupeKey: `booking-reminder-${bookingId}` },
+        ],
+    }, { $set: { state: 'cancelled', lastError: 'Previous appointment changed or cancelled' } }).exec();
 }
 
 /** Atomic first rating: only the owning student can rate a completed session. */

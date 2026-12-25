@@ -274,7 +274,7 @@ export function SearchBox({
                         <div className="px-1.5 py-1">
                             <div className="mb-1 flex items-center justify-between">
                                 <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink-soft">
-                                    Recent searches
+                                    Recent common searches
                                 </p>
                                 <button
                                     type="button"

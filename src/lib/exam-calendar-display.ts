@@ -7,7 +7,7 @@ export interface PublicExamDate {
 const issuerHosts:Record<string,string[]>={
     'JEE Main':['jeemain.nta.nic.in','www.nta.gov.in','examination.nta.gov.in','nta.ac.in','cdnbbsr.s3waas.gov.in'],
     'JEE Advanced':['jeeadv.ac.in'],'NEET UG':['neet.nta.nic.in','www.nta.gov.in'],
-    'NEET PG':['natboard.edu.in','www.natboard.edu.in'],'CUET UG':['cuet.nta.nic.in'],
+    'NEET PG':['natboard.edu.in','www.natboard.edu.in'],'CUET UG':['cuet.nta.nic.in'],'CUET PG':['nta.gov.in','www.nta.gov.in','examination.nta.gov.in'],
     CAT:['iimcat.ac.in'],CLAT:['consortiumofnlus.ac.in','s3.ap-south-1.amazonaws.com'],
     BITSAT:['admissions.bits-pilani.ac.in'],GATE:['gate2027.iitm.ac.in'],
     XAT:['xatonline.in','applications.xatonline.in'],MAT:['mat.aima.in','www.aima.in'],

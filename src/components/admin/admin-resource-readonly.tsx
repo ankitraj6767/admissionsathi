@@ -10,6 +10,7 @@ function readPath(doc: Record<string, unknown>, path: string): unknown {
 function describeValue(field: AdminField, value: unknown, doc: Record<string, unknown>): string {
     if (value === null || value === undefined || value === '') return 'Not recorded';
     if (field.type === 'boolean') return value === true ? 'Yes' : value === false ? 'No' : 'Not recorded';
+    if (field.type === 'datetime' && field.timeZone === 'Asia/Kolkata') return formatDate(String(value), { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' IST';
     if (field.type === 'date' || field.type === 'datetime') return formatDate(String(value));
     if (field.type === 'richtext' && typeof value === 'string') return stripHtml(value) || 'Not recorded';
     if (field.type === 'reference') return String(doc[field.name + 'Name'] ?? value);

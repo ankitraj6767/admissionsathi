@@ -73,6 +73,8 @@ export interface AdminField {
     htmlPolicy?: HtmlPolicy;
     /** Preview shape for an `image` field. Logos read better square. */
     imageAspect?: 'square' | 'wide' | 'video';
+    /** Explicit timezone for datetime-local admin inputs where UTC would be misleading. */
+    timeZone?: 'Asia/Kolkata';
 }
 
 export interface AdminColumn {
@@ -537,7 +539,7 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
         label: 'Loan providers',
         labelSingular: 'Loan provider',
         icon: 'Landmark',
-        description: 'Lenders with rates, limits, collateral rules and documents.',
+        description: 'Lender identity evidence and editorial loan fields. Identity evidence does not verify current rates or terms.',
         titleField: 'name',
         slugField: 'slug',
         searchFields: ['name'],
@@ -554,7 +556,8 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
         columns: [
             { name: 'name', label: 'Lender' },
             { name: 'providerType', label: 'Type', type: 'badge' },
-            { name: 'interestRateMin', label: 'Rate from', type: 'number' },
+            { name: 'sourceRetrievedAt', label: 'Identity source checked', type: 'date' },
+            { name: 'interestRateMin', label: 'Recorded rate from', type: 'number' },
             { name: 'maxLoanAmount', label: 'Max amount', type: 'currency' },
             { name: 'status', label: 'Status', type: 'badge' },
         ],
@@ -570,6 +573,14 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
                 group: 'Basics',
             },
             { name: 'summary', label: 'Summary', type: 'textarea', group: 'Basics', colSpan: 2 },
+            { name: 'sourceUrl', label: 'Official lender information URL', type: 'url', group: 'Identity evidence', colSpan: 2,
+                help: 'Public HTTPS lender/authority page establishing this institution and education-loan information. This is not proof of current loan terms.' },
+            { name: 'sourceRetrievedAt', label: 'Identity source checked on', type: 'date', group: 'Identity evidence',
+                help: 'Actual source review date, not a rate effective date.' },
+            { name: 'sourceScope', label: 'Evidence scope', type: 'select', options: ['identity-only'], group: 'Identity evidence',
+                help: 'Only lender identity/information is reviewed; terms remain unverified.' },
+            { name: 'sourceNote', label: 'Identity evidence note', type: 'textarea', group: 'Identity evidence', colSpan: 2,
+                help: 'Describe the precise official lender or authority page and review limitations. Do not imply the identity review verifies loan terms.' },
             { name: 'detailsHtml', label: 'Details', type: 'richtext', group: 'Content', colSpan: 2 },
             { name: 'eligibilityHtml', label: 'Eligibility', type: 'richtext', group: 'Content', colSpan: 2 },
             { name: 'interestRateMin', label: 'Interest rate from (%)', type: 'number', step: 0.05, group: 'Terms' },
@@ -583,7 +594,7 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
             { name: 'processingTimeDays', label: 'Processing time', type: 'text', group: 'Terms' },
             { name: 'coversAbroad', label: 'Covers study abroad', type: 'boolean', group: 'Terms' },
             { name: 'documentsRequired', label: 'Documents required', type: 'tags', group: 'Terms', colSpan: 2 },
-            { name: 'applyUrl', label: 'Apply URL', type: 'url', group: 'Terms', colSpan: 2 },
+            { name: 'applyUrl', label: 'Recorded lender/application URL', type: 'url', group: 'Terms', colSpan: 2 },
             { name: 'logo', label: 'Lender logo', type: 'image', imageAspect: 'square', group: 'Media' },
             { name: 'isFeatured', label: 'Featured', type: 'boolean', group: 'Publishing' },
             { name: 'displayOrder', label: 'Display order', type: 'number', group: 'Publishing' },
@@ -1452,7 +1463,7 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
         label: 'Bookings',
         labelSingular: 'Booking',
         icon: 'CalendarCheck',
-        description: 'Counselling sessions with status, counsellor and notes.',
+        description: 'Booking requests and confirmed counselling sessions. Confirmation validates a real counsellor slot.',
         titleField: 'reference',
         searchFields: ['reference', 'studentName', 'phone', 'email'],
         defaultSort: { createdAt: -1 },
@@ -1484,10 +1495,10 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
                 required: true,
                 group: 'Session',
             },
-            { name: 'mode', label: 'Mode', type: 'text', group: 'Session' },
-            { name: 'scheduledAt', label: 'Scheduled at', type: 'datetime', group: 'Session' },
-            { name: 'durationMinutes', label: 'Duration (minutes)', type: 'number', group: 'Session' },
-            { name: 'meetingLink', label: 'Meeting link', type: 'text', group: 'Session', colSpan: 2 },
+            { name: 'mode', label: 'Session mode', type: 'text', group: 'Session', help: 'Use Video Call or Phone Call before confirming.' },
+            { name: 'scheduledAt', label: 'Scheduled at (IST)', type: 'datetime', timeZone: 'Asia/Kolkata', group: 'Session', help: 'Choose a future time within the assigned counsellor’s active IST availability.' },
+            { name: 'durationMinutes', label: 'Duration (minutes)', type: 'number', min: 5, max: 240, group: 'Session', help: 'Whole minutes; required for confirmation.' },
+            { name: 'meetingLink', label: 'Video meeting link', type: 'text', group: 'Session', colSpan: 2, help: 'Required for video confirmation: real HTTPS meeting URL. Phone sessions have no join link.' },
             {
                 name: 'status',
                 label: 'Status',
@@ -1495,8 +1506,9 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
                 options: ['requested', 'confirmed', 'rescheduled', 'completed', 'cancelled', 'no_show'],
                 required: true,
                 group: 'Workflow',
+                help: 'Requested is not a reservation. Confirmed/rescheduled requires a validated, unoccupied counselor slot. Update one booking at a time.',
             },
-            { name: 'followUpAt', label: 'Follow-up at', type: 'datetime', group: 'Workflow' },
+            { name: 'followUpAt', label: 'Follow-up at (IST)', type: 'datetime', timeZone: 'Asia/Kolkata', group: 'Workflow' },
             { name: 'internalNotes', label: 'Internal notes', type: 'textarea', group: 'Workflow', colSpan: 2 },
             { name: 'studentSummary', label: 'Summary shared with student', type: 'textarea', group: 'Workflow', colSpan: 2 },
             { name: 'cancellationReason', label: 'Cancellation reason', type: 'text', group: 'Workflow', colSpan: 2 },

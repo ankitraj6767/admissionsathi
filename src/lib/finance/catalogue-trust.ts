@@ -73,6 +73,6 @@ export function recordedLoanDuration(value: number | null | undefined, unit: 'mo
     return recordedLoanNumber(value) ? value + ' ' + unit : missing;
 }
 
-export const LOAN_CATALOGUE_NOTICE = 'Editorial catalogue values only. Structured lender source and effective date are not recorded, so these are not verified current offers, quotes or approval criteria. Ask the lender for written terms and the applicable Key Facts Statement.';
+export const LOAN_CATALOGUE_NOTICE = 'Editorial catalogue values only. Structured lender source and effective date are not recorded for financial terms, so these are not verified current offers, quotes or approval criteria. Ask the lender for written terms and the applicable Key Facts Statement.';
 /** False is historically a schema default, not evidence that the product excludes this feature. */
 export const recordedLoanPositiveFlag = (value?: boolean | null) => value === true ? 'Recorded: yes' : 'Not confirmed';

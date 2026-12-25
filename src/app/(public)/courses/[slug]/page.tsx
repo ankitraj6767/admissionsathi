@@ -35,6 +35,7 @@ export async function generateMetadata({
             `${course.name}: eligibility, duration, fees, entrance exams, specialisations, syllabus, top colleges and career options.`,
         path: `/courses/${course.slug}`,
         noIndex: course.seo?.noIndex,
+        noFollow: course.seo?.noFollow,
     });
 }
 
@@ -66,7 +67,6 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                         name: course.name,
                         slug: course.slug,
                         description: course.overview,
-                        durationMonths: course.durationMonths,
                         level: course.level,
                     }),
                     buildBreadcrumbJsonLd([

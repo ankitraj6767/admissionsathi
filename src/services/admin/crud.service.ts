@@ -29,6 +29,10 @@ import { hasSourceClaimPolicy, isSourceClaimField, sourceClaimGuardFields, valid
 import { requiresRetainedOwner } from '@/lib/auth/owner-safety';
 import { withRetainedRecoveryOwner } from '@/db/repositories/owner-safety.repository';
 import { adminStatusField, adminServerSort, normalizeAdminListQuery } from '@/lib/admin/list-controls';
+import { parseAdminIstDateTime } from '@/lib/admin/booking-time';
+import { BOOKING_SLOT_FIELDS, bookingReservationForMutation, isReservingBookingStatus, prepareBookingPatch } from '@/lib/admin/booking-confirmation';
+import { cancelLegacyAdminBookingNotices, newAdminBookingReference, withConfirmedBookingReservation } from '@/db/repositories/booking-reservation.repository';
+import { logger } from '@/lib/logger';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import type { Paginated } from '@/types/common';
@@ -123,6 +127,7 @@ function fieldSchema(field: AdminField): z.ZodTypeAny {
                 (v) => {
                     if (v === '' || v === null || v === undefined) return undefined;
                     if (v instanceof Date) return v;
+                    if (field.timeZone === 'Asia/Kolkata') return parseAdminIstDateTime(v);
                     const text = String(v);
                     const date = new Date(text);
                     // JS Date otherwise silently rolls 31 February into March.
@@ -137,6 +142,7 @@ function fieldSchema(field: AdminField): z.ZodTypeAny {
                 .string()
                 .max(40)
                 .optional()
+                .refine((v) => field.name !== 'counsellor' || !v || /^[0-9a-f]{24}$/i.test(v), 'Choose a valid counsellor')
                 .transform((v) => (v && Types.ObjectId.isValid(v) ? v : undefined));
         case 'url':
             /**
@@ -284,7 +290,7 @@ function toUpdatePayload(
         .forEach((field) => {
             const raw = values[field.name];
 
-            if (isSourceClaimField(resource.model, field.name)) {
+            if (isSourceClaimField(resource.model, field.name) || (resource.model === 'CounsellingBooking' && ([...BOOKING_SLOT_FIELDS, 'followUpAt'] as readonly string[]).includes(field.name))) {
                 if (!Object.hasOwn(values, field.name)) return;
                 if (raw === undefined || raw === '') {
                     payload[field.name] = undefined;
@@ -378,7 +384,7 @@ export async function getReferenceOptions(
  * ordinary editor's previously authorised write affect newly protected content.
  */
 function needsMutationGuard(resource: AdminResource): boolean {
-    return ['College', 'Article', 'User'].includes(resource.model) || hasSourceClaimPolicy(resource.model);
+    return ['College', 'Article', 'User', 'CounsellingBooking'].includes(resource.model) || hasSourceClaimPolicy(resource.model);
 }
 
 function mutationGuard(resource: AdminResource, existing: Record<string, unknown>): FilterQuery<Record<string, unknown>> | undefined {
@@ -387,6 +393,7 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
     // field guards also cover a concurrent write within the same millisecond.
     const fields = resource.model === 'User'
         ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision']
+        : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', ...BOOKING_SLOT_FIELDS]
         : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model)];
     return Object.fromEntries(fields.map((field) => [field, existing[field] === undefined ? { $exists: false } : existing[field]]));
 }
@@ -440,7 +447,8 @@ async function applyDenormalisation(
             await setName('assignedTo', 'Counsellor', 'name', 'assignedToName');
             break;
         case 'CounsellingBooking':
-            await setName('counsellor', 'Counsellor', 'name', 'counsellorName');
+            if (Object.hasOwn(payload, 'counsellor') && !payload.counsellor) payload.counsellorName = undefined;
+            else await setName('counsellor', 'Counsellor', 'name', 'counsellorName');
             break;
         case 'Resource':
             await setName('relatedExam', 'Exam', 'shortName', 'relatedExamName');
@@ -468,6 +476,12 @@ export async function createResourceDoc(
     const payload = toUpdatePayload(resource, values);
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
     validateSourceClaimMutation(resource.model, null, payload);
+    const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(null, payload) : null;
+    if (resource.model === 'CounsellingBooking') {
+        prepareBookingPatch(null, payload, reservation);
+        payload.reference = newAdminBookingReference();
+        payload.source = 'admin_manual';
+    }
 
     // auto slug when the resource has one and the field is empty
     if (resource.slugField && !payload[resource.slugField]) {
@@ -481,11 +495,11 @@ export async function createResourceDoc(
         if (payload.status === 'published' && !payload.publishedAt) payload.publishedAt = new Date();
     }
 
-    const doc = await createAdminDoc(model, {
-        ...payload,
-        createdBy: actor.id,
-        updatedBy: actor.id,
-    });
+    const write = (session?: ClientSession, counsellorName?: string) => {
+        const fields = { ...payload, createdBy: actor.id, updatedBy: actor.id, ...(counsellorName ? { counsellorName } : {}) };
+        return session ? createAdminDoc(model, fields, { session }) : createAdminDoc(model, fields);
+    };
+    const doc = reservation ? await withConfirmedBookingReservation(reservation, undefined, write) : await write();
 
     return { id: String(doc._id), label: String(doc[resource.titleField] ?? doc._id) };
 }
@@ -504,6 +518,8 @@ export async function updateResourceDoc(
     const payload = toUpdatePayload(resource, values);
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
     validateSourceClaimMutation(resource.model, existing, payload);
+    const reservation = resource.model === 'CounsellingBooking' ? bookingReservationForMutation(existing, payload) : null;
+    if (resource.model === 'CounsellingBooking') prepareBookingPatch(existing, payload, reservation);
     await applyDenormalisation(resource, payload);
 
     // Slug history is included in the same authorised/guarded write.
@@ -519,8 +535,8 @@ export async function updateResourceDoc(
 
     if (payload.status === 'published' && !existing.publishedAt) payload.publishedAt = new Date();
 
-    const write = async (session?: ClientSession) => {
-        const matched = await setAdminDocValues(model, id, { ...payload, updatedBy: actor.id }, {
+    const write = async (session?: ClientSession, counsellorName?: string) => {
+        const matched = await setAdminDocValues(model, id, { ...payload, updatedBy: actor.id, ...(counsellorName ? { counsellorName } : {}) }, {
             guard: mutationGuard(resource, existing),
             push,
             ...(session ? { session } : {}),
@@ -528,10 +544,19 @@ export async function updateResourceDoc(
         if (!matched) throw new StaleDataError();
         return matched;
     };
-    if (resource.model === 'User' && requiresRetainedOwner(existing, payload, 'update')) {
+    if (reservation) {
+        await withConfirmedBookingReservation(reservation, id, async (session, counsellorName) => {
+            const saved = await write(session, counsellorName);
+            await cancelLegacyAdminBookingNotices(id, session);
+            return saved;
+        });
+    } else if (resource.model === 'User' && requiresRetainedOwner(existing, payload, 'update')) {
         await withRetainedRecoveryOwner(actor.id, [id], write);
     } else {
         await write();
+        if (resource.model === 'CounsellingBooking' && isReservingBookingStatus(existing.status) && Object.hasOwn(payload, 'status') && !isReservingBookingStatus(payload.status)) {
+            await cancelLegacyAdminBookingNotices(id).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
+        }
     }
 
     const label = String(payload[resource.titleField] ?? existing[resource.titleField] ?? id);
@@ -570,7 +595,12 @@ export async function deleteResourceDoc(
         return { id, label, softDeleted: true };
     }
 
-    await deleteAdminDoc(model, id);
+    if (resource.model === 'CounsellingBooking') {
+        if (!(await deleteAdminDoc(model, id, mutationGuard(resource, existing)))) throw new StaleDataError();
+        await cancelLegacyAdminBookingNotices(id).catch(() => logger.warn('booking.legacy_notice_cancel_failed', { bookingId: id }));
+    } else {
+        await deleteAdminDoc(model, id);
+    }
     return { id, label, softDeleted: false };
 }
 
@@ -600,6 +630,9 @@ export async function bulkUpdateStatus(
 ): Promise<number> {
     ensureAdminStaff(actor);
     validateBulkAdminStatus(resource, status);
+    if (resource.model === 'CounsellingBooking') {
+        throw new ConflictError('Change booking statuses individually so reservation and appointment checks cannot be bypassed.');
+    }
     const model = modelFor(resource);
     if (!needsMutationGuard(resource)) {
         return bulkSetAdminDocValues(model, ids, { status, updatedBy: actor.id });

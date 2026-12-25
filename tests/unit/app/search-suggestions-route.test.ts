@@ -67,6 +67,28 @@ describe('autocomplete caching', () => {
         expect(mocks.log).not.toHaveBeenCalled();
     });
 
+    it('never caches a full URL containing extra, repeated or arbitrary type query parameters', async () => {
+        for (const query of [
+            'q=NEET+UG&email=student%40example.com',
+            'q=NEET+UG&q=student%40example.com',
+            'q=NEET+UG&types=college,private-identifier',
+            'q=NEET+UG&types=college&types=private-identifier',
+            'q=NEET+UG&types=college,college',
+        ]) {
+            expect((await suggest(query)).headers.get('cache-control')).toBe('no-store');
+        }
+    });
+
+    it('does not reuse an explicitly unavailable result, even without a handled read marker', async () => {
+        mocks.search.mockImplementationOnce(async (term: string) => ({ term, groups: [], total: 0, tookMs: 1, unavailable: true }));
+        const first = await suggest('q=B.Pharm');
+        expect(await first.json()).toMatchObject({ unavailable: true });
+        expect(first.headers.get('cache-control')).toBe('no-store');
+        const second = await suggest('q=B.Pharm');
+        expect(second.headers.get('cache-control')).toContain('s-maxage=60');
+        expect(mocks.search).toHaveBeenCalledTimes(2);
+    });
+
     it('checks the rate limit on every origin request before consulting the recent results', async () => {
         await suggest('q=MBA');
         mocks.limit.mockResolvedValueOnce({ success: false, retryAfterSeconds: 42 });

@@ -51,7 +51,7 @@ export function BookingActions({ bookingId, canModify, canReview }: {
             {canModify ? (
                 <>
                     <Button type="button" variant="outline" size="md" disabled={pending} aria-expanded={mode === 'reschedule'} onClick={() => changeMode('reschedule')}>
-                        <CalendarClock className="h-4 w-4" aria-hidden />Reschedule
+                        <CalendarClock className="h-4 w-4" aria-hidden />Request new time
                     </Button>
                     <Button type="button" variant="ghost" size="md" disabled={pending} aria-expanded={mode === 'cancel'} onClick={() => changeMode('cancel')}>
                         <X className="h-4 w-4" aria-hidden />Cancel booking
@@ -70,11 +70,11 @@ export function BookingActions({ bookingId, canModify, canReview }: {
                     }
                     run(() => rescheduleBookingAction({ bookingId, scheduledAt: new Date(time).toISOString() }));
                 }}>
-                    <label htmlFor={`resched-${bookingId}`} className="block text-sm font-bold text-navy-900">New date and time</label>
-                    <p className="text-xs leading-relaxed text-ink-soft">Choose the time in your device’s local time zone. Booking times on this page use IST.</p>
+                    <label htmlFor={`resched-${bookingId}`} className="block text-sm font-bold text-navy-900">Preferred new date and time</label>
+                    <p className="text-xs leading-relaxed text-ink-soft">Choose the time in your device’s local time zone. Booking times on this page use IST. Changing the time returns the booking to requested status until the team confirms availability.</p>
                     <Input id={`resched-${bookingId}`} type="datetime-local" value={value} onChange={event => setValue(event.target.value)} required disabled={pending} className="max-w-full sm:max-w-[300px]" />
                     <div className="flex flex-wrap gap-2">
-                        <Button type="submit" size="md" variant="navy" loading={pending}>Confirm new slot</Button>
+                        <Button type="submit" size="md" variant="navy" loading={pending}>Send time request</Button>
                         <Button type="button" size="md" variant="outline" disabled={pending} onClick={() => changeMode('none')}>Keep booking</Button>
                     </div>
                 </form>

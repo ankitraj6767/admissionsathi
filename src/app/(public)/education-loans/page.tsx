@@ -1,3 +1,5 @@
+import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
+import { loanProviderIdentityEvidence, hasRecordedLoanTerms } from '@/lib/finance/loan-provider-evidence';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -92,7 +94,9 @@ export default async function EducationLoansPage() {
                         <EmptyState icon="Landmark" title="No non-demonstration lender profiles published" />
                     ) : (
                         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {providers.map((provider) => (
+                            {providers.map((provider) => {
+                                const identityEvidence = loanProviderIdentityEvidence(provider);
+                                return (
                                 <li key={String(provider._id)}>
                                     <article className="flex h-full flex-col rounded-panel border border-line p-4">
                                         <div className="flex items-start justify-between gap-2">
@@ -109,7 +113,8 @@ export default async function EducationLoansPage() {
 
                                         <p className="mt-2 line-clamp-2 text-[11.5px] text-ink-soft">{provider.summary}</p>
 
-                                        <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
+                                        {identityEvidence ? <LoanProviderIdentitySource evidence={identityEvidence} compact /> : null}
+                                        {hasRecordedLoanTerms(provider) ? <dl className="mt-3 grid grid-cols-2 gap-2 text-[11.5px]">
                                             <div>
                                                 <dt className="text-ink-soft">Interest</dt>
                                                 <dd className="font-bold text-ink">
@@ -130,7 +135,7 @@ export default async function EducationLoansPage() {
                                                 <dt className="text-ink-soft">Moratorium</dt>
                                                 <dd className="font-bold text-ink">{recordedLoanDuration(provider.moratoriumMonths, 'months')}</dd>
                                             </div>
-                                        </dl>
+                                        </dl> : <p className="my-3 rounded-xl border border-line bg-muted/30 p-3 text-xs leading-relaxed text-ink-soft">Financial terms are not recorded. Check the lender&rsquo;s current written information.</p>}
 
                                         <div className="mt-auto flex gap-2 pt-3">
                                             <Link
@@ -148,7 +153,7 @@ export default async function EducationLoansPage() {
                                         </div>
                                     </article>
                                 </li>
-                            ))}
+                            );})}
                         </ul>
                     )}
                 </SectionCard>

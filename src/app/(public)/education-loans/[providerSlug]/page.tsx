@@ -1,3 +1,5 @@
+import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
+import { loanProviderIdentityEvidence, hasRecordedLoanTerms } from '@/lib/finance/loan-provider-evidence';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
@@ -48,6 +50,7 @@ export default async function LoanProviderPage({
     const { provider } = detail;
     const products = detail.products.filter(product => !isDemoLoanProduct(product));
     const applyHref = safeWebUrl(provider.applyUrl);
+    const identityEvidence = loanProviderIdentityEvidence(provider);
 
     return (
         <>
@@ -91,8 +94,13 @@ export default async function LoanProviderPage({
             <div className="shell py-6">
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <div className="space-y-4">
+                        {identityEvidence ? (
+                            <SectionCard title="Source and lender identity" icon="ShieldCheck">
+                                <LoanProviderIdentitySource evidence={identityEvidence} />
+                            </SectionCard>
+                        ) : null}
                         <SectionCard title="Recorded loan terms (unverified)" icon="Landmark">
-                            <KeyValueGrid
+                            {hasRecordedLoanTerms(provider) ? <KeyValueGrid
                                 columns={4}
                                 items={[
                                     {
@@ -113,7 +121,7 @@ export default async function LoanProviderPage({
                                     { label: 'Processing time', value: provider.processingTimeDays?.trim() || 'Not recorded' },
                                     { label: 'Study abroad', value: recordedLoanPositiveFlag(provider.coversAbroad) },
                                 ]}
-                            />
+                            /> : <p className="rounded-xl border border-line bg-muted/30 p-4 text-sm leading-relaxed text-ink-soft">No loan rates, amounts, fees, repayment tenure or security conditions are recorded for this lender. Consult its official information and ask for the current written terms for your specific product.</p>}
                             <DataNotice
                                 className="mt-3"
                                 note={LOAN_CATALOGUE_NOTICE}
@@ -121,11 +129,11 @@ export default async function LoanProviderPage({
                         </SectionCard>
 
                         <SectionCard title="About this lender" icon="Info">
-                            <RichText html={provider.detailsHtml} />
+                            {provider.detailsHtml ? <RichText html={provider.detailsHtml} /> : <p className="text-sm text-ink-soft">For current product information, consult the lender’s official source.</p>}
                         </SectionCard>
 
                         <SectionCard title="Recorded eligibility guidance (confirm with lender)" icon="ShieldCheck">
-                            <RichText html={provider.eligibilityHtml} />
+                            {provider.eligibilityHtml ? <RichText html={provider.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Eligibility is not recorded. The financing institution decides its own requirements.</p>}
                         </SectionCard>
 
                         {products.length > 0 ? (
@@ -205,10 +213,11 @@ export default async function LoanProviderPage({
                     <aside className="space-y-4">
                         <SectionCard title="Recorded document checklist" icon="FileCheck">
                             <ul className="list-disc space-y-1.5 pl-5 text-[12px] text-ink-soft">
-                                {provider.documentsRequired.map((document) => (
+                                {(provider.documentsRequired ?? []).map((document) => (
                                     <li key={document}>{document}</li>
                                 ))}
                             </ul>
+                            {!provider.documentsRequired?.length ? <p className="text-sm text-ink-soft">No lender-specific checklist recorded.</p> : null}
                         </SectionCard>
 
                         <SectionCard title="Next steps" icon="Route">

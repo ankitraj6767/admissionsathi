@@ -34,7 +34,7 @@ vi.mock('@/actions/counselling.actions', () => ({ cancelBookingAction: mocks.can
 
 const savedFixture = { id: 'saved-a', entityType: 'college', entitySlug: 'fixture-college', entityName: 'Fixture college', href: '/colleges/fixture-college', createdAt: '2026-12-24T00:00:00Z' };
 const future = () => new Date(Date.now() + 86_400_000).toISOString();
-const bookingFixture = () => ({ _id: 'booking-a', type: 'career', status: 'confirmed', reference: 'BOOK-A', scheduledAt: future(), counsellorName: 'Recorded counsellor', durationMinutes: 30, mode: 'Video Call', meetingLink: 'https://meet.example/session', internalNotes: 'Private staff notes not shown', studentName: 'Private student field' });
+const bookingFixture = () => ({ _id: 'booking-a', type: 'career', status: 'confirmed', reference: 'BOOK-A', scheduledAt: future(), counsellorName: 'Recorded counsellor', durationMinutes: 30, mode: 'Video Call', meetingLink: 'https://meet.google.com/abc-defg-hij', internalNotes: 'Private staff notes not shown', studentName: 'Private student field' });
 
 beforeEach(() => {
     mocks.actor.mockResolvedValue({ id: 'owner-a', name: 'Ankit Test' });
@@ -147,10 +147,10 @@ describe('student dashboard presentation', () => {
         ]);
         const { container } = render(await BookingsPage());
         expect(mocks.bookings).toHaveBeenCalledWith('owner-a');
-        expect(screen.getByRole('heading', { name: 'Upcoming scheduled sessions' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Upcoming requests and sessions' })).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Active bookings without a recorded time' })).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Past and other bookings' })).toBeInTheDocument();
-        expect(screen.getByRole('link', { name: /Join session/ })).toHaveAttribute('href', 'https://meet.example/session');
+        expect(screen.getByRole('link', { name: /Join session/ })).toHaveAttribute('href', 'https://meet.google.com/abc-defg-hij');
         expect(screen.getByText('Scheduled time not recorded')).toBeInTheDocument();
         expect(container.innerHTML).not.toContain('javascript:');
         expect(container.innerHTML).not.toContain('Private staff notes not shown');
@@ -200,9 +200,9 @@ describe('student dashboard presentation', () => {
 
     it('booking confirmation blocks a past new slot and clears draft text when switching modes', async () => {
         render(<BookingActions bookingId="booking-a" canModify canReview={false} />);
-        fireEvent.click(screen.getByRole('button', { name: 'Reschedule' }));
-        fireEvent.change(screen.getByLabelText('New date and time'), { target: { value: '2000-01-01T10:00' } });
-        fireEvent.submit(screen.getByRole('button', { name: 'Confirm new slot' }).closest('form')!);
+        fireEvent.click(screen.getByRole('button', { name: 'Request new time' }));
+        fireEvent.change(screen.getByLabelText('Preferred new date and time'), { target: { value: '2000-01-01T10:00' } });
+        fireEvent.submit(screen.getByRole('button', { name: 'Send time request' }).closest('form')!);
         expect(screen.getByRole('alert')).toHaveTextContent('Choose a valid future date and time.');
         expect(mocks.reschedule).not.toHaveBeenCalled();
         fireEvent.click(screen.getByRole('button', { name: 'Cancel booking' }));

@@ -56,6 +56,7 @@ export default async function CounsellorProfilePage({
             />
 
             <PageHeader
+                variant="directory"
                 eyebrow={counsellor.designation}
                 title={counsellor.name}
                 description={counsellor.bio}
@@ -68,13 +69,13 @@ export default async function CounsellorProfilePage({
 
             <div className="shell py-6">
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
-                    <div className="space-y-4">
+                    <div className="order-2 min-w-0 space-y-4 lg:order-1">
                         <SectionCard title="Profile" icon="UserCheck">
                             <KeyValueGrid
                                 columns={4}
                                 items={[
-                                    { label: 'Experience', value: `${counsellor.experienceYears ?? 0}+ years` },
-                                    { label: 'Rating', value: `${counsellor.rating.average.toFixed(1)}★ (${counsellor.rating.count})` },
+                                    { label: 'Experience', value: typeof counsellor.experienceYears === 'number' && counsellor.experienceYears > 0 ? `${counsellor.experienceYears}+ years` : 'Not reported' },
+                                    { label: 'Rating', value: counsellor.rating?.count > 0 && counsellor.rating.average > 0 ? `${counsellor.rating.average.toFixed(1)}★ (${counsellor.rating.count})` : 'No ratings yet' },
                                     { label: 'Sessions completed', value: counsellor.completedSessions },
                                     { label: 'Free session', value: `${counsellor.freeSessionMinutes} minutes` },
                                 ]}
@@ -133,7 +134,7 @@ export default async function CounsellorProfilePage({
                         </SectionCard>
                     </div>
 
-                    <div>
+                    <div className="order-1 min-w-0 lg:order-2">
                         <BookingForm
                             slots={slots}
                             courses={courses}
@@ -141,6 +142,7 @@ export default async function CounsellorProfilePage({
                             consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
                             counsellorSlug={counsellor.slug}
                             counsellorName={counsellor.name}
+                            sessionMinutes={counsellor.freeSessionMinutes}
                         />
                     </div>
                 </div>

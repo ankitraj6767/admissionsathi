@@ -2,14 +2,16 @@
 
 import { predictorLeadSchema, predictorRunSchema } from '@/schemas/predictor.schema';
 import {
-    attachUserToSession,
     getPredictionSessionSummary,
     linkLeadToPredictionSession,
+    reservePredictionLead,
     runPrediction,
     PredictorDatasetUnavailableError,
+    PredictorMetricInvalidError,
     type PredictionResult,
 } from '@/services/predictor.service';
 import { createLeadFromForm } from '@/services/lead.service';
+import { predictionSessionAccess, predictionLeadCaptureKey } from '@/lib/prediction-session-access';
 import { getCurrentActor } from '@/lib/auth/session';
 import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
@@ -28,17 +30,16 @@ export async function runPredictorAction(input: unknown): Promise<ActionResult<P
             );
         }
 
+        const actor = await getCurrentActor();
         let result: PredictionResult | null;
         try {
-            result = await runPrediction(data);
+            result = await runPrediction(data, actor?.id);
         } catch (error) {
             if (error instanceof PredictorDatasetUnavailableError) return fail(error.message, 'CONFLICT');
+            if (error instanceof PredictorMetricInvalidError) return fail(error.message, 'VALIDATION', { metricValue: [error.message] });
             throw error;
         }
         if (!result) throw new NotFoundError('Predictor not found or not published.');
-
-        const actor = await getCurrentActor();
-        if (actor) await attachUserToSession(result.sessionId, actor.id);
 
         if (result.rows.length === 0) {
             return succeed(
@@ -58,29 +59,49 @@ export async function savePredictorLeadAction(
     return runAction({ action: 'predictor.lead' }, async () => {
         const data = predictorLeadSchema.parse(input);
 
-        const session = await getPredictionSessionSummary(data.sessionId);
-        if (!session) throw new NotFoundError('Prediction session expired. Please run the predictor again.');
-
         const actor = await getCurrentActor();
+        const access = predictionSessionAccess(actor?.id, data.guestProof);
+        const unavailable = () => new NotFoundError('Prediction session unavailable or expired. Please run the predictor again.');
+        if (!access) throw unavailable();
 
-        const { lead } = await createLeadFromForm({
+        const limited = await rateLimit({ key: 'predictor:lead', limit: 8, windowSeconds: 600 });
+        if (!limited.success) return fail('Too many follow-up requests. Try again in a few minutes.', 'RATE_LIMITED');
+        const session = await getPredictionSessionSummary(data.sessionId, access);
+        if (!session) throw unavailable();
+        if (session.resultCount < 1) return fail('There are no result rows to send. Run the predictor with different inputs first.', 'VALIDATION');
+
+        // Never use the client-supplied retry key as a CRM key. The server
+        // binds a single contact to a single authorized session instead.
+        const captureKey = predictionLeadCaptureKey(session.id, data.phone, data.email);
+        if (!await reservePredictionLead(session.id, access, captureKey)) {
+            return fail('This result has another pending or completed request. Retry with the original contact details or run the predictor again.', 'CONFLICT');
+        }
+
+        const leadInput = {
             name: data.name,
             phone: data.phone,
             email: data.email || '',
             consent: data.consent,
-            source: 'predictor_submission',
+            source: 'predictor_submission' as const,
             sourceDetail: session.predictorSlug,
-            idempotencyKey: data.idempotencyKey,
+            idempotencyKey: captureKey,
             courseInterest: '',
             preferredTime: '',
             stateId: '',
             cityId: '',
             message: `Predictor: ${session.predictorSlug} • ${session.resultCount} results`,
-            userId: actor?.id,
+            userId: access.kind === 'owner' ? access.userId : undefined,
+            predictionSessionId: session.id,
+        };
+        // A parallel retry may race the unique lead key. Re-read using the
+        // identical authorized binding once; never issue a different request.
+        const { lead } = await createLeadFromForm(leadInput).catch(async (error: unknown) => {
+            if ((error as { code?: number })?.code !== 11000) throw error;
+            return createLeadFromForm(leadInput);
         });
+        const linked = await linkLeadToPredictionSession(session.id, access, captureKey, String(lead._id));
+        if (!linked) return fail('Could not confirm that your result list was linked. Retry with the same contact details.', 'CONFLICT');
 
-        await linkLeadToPredictionSession(session.id, String(lead._id));
-
-        return succeed({ reference: lead.reference }, 'Saved. A counsellor will review your result list.');
+        return succeed({ reference: lead.reference }, 'Request recorded for this result list. A response or appointment is not guaranteed.');
     });
 }

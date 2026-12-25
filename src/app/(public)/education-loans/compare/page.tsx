@@ -1,3 +1,5 @@
+import { LoanProviderIdentitySource } from '@/components/finance/loan-provider-identity-source';
+import { loanProviderIdentityEvidence } from '@/lib/finance/loan-provider-evidence';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -63,7 +65,9 @@ export default async function CompareLoansPage() {
                                 <tbody>
                                     {[...providers]
                                         .sort((a, b) => a.name.localeCompare(b.name))
-                                        .map((provider) => (
+                                        .map((provider) => {
+                                            const identityEvidence = loanProviderIdentityEvidence(provider);
+                                            return (
                                             <tr key={String(provider._id)} className="border-b border-line/70 last:border-0">
                                                 <td className="py-2.5 pr-3">
                                                     <Link
@@ -77,6 +81,7 @@ export default async function CompareLoansPage() {
                                                             Featured listing
                                                         </Badge>
                                                     ) : null}
+                                                    {identityEvidence ? <LoanProviderIdentitySource evidence={identityEvidence} compact /> : null}
                                                 </td>
                                                 <td className="py-2.5 pr-3 text-ink-soft">{provider.providerType}</td>
                                                 <td className="py-2.5 pr-3 font-bold text-ink">
@@ -96,7 +101,7 @@ export default async function CompareLoansPage() {
                                                     {recordedLoanPositiveFlag(provider.coversAbroad)}
                                                 </td>
                                             </tr>
-                                        ))}
+                                        );})}
                                 </tbody>
                             </table>
                         </div>

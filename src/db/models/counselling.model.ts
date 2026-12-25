@@ -47,6 +47,8 @@ export interface CounsellorDoc {
     paidSessionFee?: number;
     availability: AvailabilitySlot[];
     maxDailyBookings: number;
+    /** Internal transaction fence for confirmed/rescheduled appointment writes. */
+    bookingAccessRevision?: number;
     meetingLinkTemplate?: string;
     activeLeadCount: number;
     completedSessions: number;
@@ -96,6 +98,7 @@ const counsellorSchema = new Schema<CounsellorDoc>(
         paidSessionFee: { type: Number, min: 0 },
         availability: { type: [availabilitySchema], default: [] },
         maxDailyBookings: { type: Number, default: 8, min: 1, max: 50 },
+        bookingAccessRevision: { type: Number, default: 0, min: 0 },
         meetingLinkTemplate: { type: String, trim: true },
         activeLeadCount: { type: Number, default: 0, min: 0 },
         completedSessions: { type: Number, default: 0, min: 0 },

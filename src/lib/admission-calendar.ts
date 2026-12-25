@@ -27,7 +27,7 @@ export interface AdmissionCalendarEvent {
     portalUrl: string;
     reviewedOn: string;
     note?: string;
-    detailHref: string;
+    detailHref?: string;
 }
 
 export interface AdmissionCalendarCycle {

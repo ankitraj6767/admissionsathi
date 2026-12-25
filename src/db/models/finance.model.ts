@@ -137,7 +137,12 @@ export interface LoanProviderDoc {
     processingTimeDays?: string;
     documentsRequired: string[];
     eligibilityHtml?: string;
-    coversAbroad: boolean;
+    coversAbroad?: boolean;
+    /** Evidence is for lender identity/information page, never a verified rate quotation. */
+    sourceUrl?: string;
+    sourceRetrievedAt?: Date;
+    sourceNote?: string;
+    sourceScope?: 'identity-only';
     applyUrl?: string;
     rating?: number;
     faqs: FaqItem[];
@@ -175,7 +180,11 @@ const loanProviderSchema = new Schema<LoanProviderDoc>(
         processingTimeDays: { type: String, trim: true, maxlength: 60 },
         documentsRequired: { type: [String], default: [] },
         eligibilityHtml: { type: String, maxlength: 20000 },
-        coversAbroad: { type: Boolean, default: false },
+        coversAbroad: { type: Boolean },
+        sourceUrl: { type: String, trim: true, maxlength: 2000 },
+        sourceRetrievedAt: Date,
+        sourceNote: { type: String, trim: true, maxlength: 600 },
+        sourceScope: { type: String, enum: ['identity-only'] },
         applyUrl: { type: String, trim: true },
         rating: { type: Number, min: 0, max: 5 },
         faqs: { type: [faqItemSchema], default: [] },

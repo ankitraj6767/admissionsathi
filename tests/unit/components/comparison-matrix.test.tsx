@@ -28,6 +28,24 @@ describe('ComparisonMatrix', () => {
         expect(screen.getByText('Source not confirmed')).toBeInTheDocument();
     });
 
+    it('reports field coverage without treating it as verified and provides detail links', () => {
+        render(<ComparisonMatrix comparison={comparison} />);
+        expect(screen.getByText('3 of 3 fields reported')).toBeInTheDocument();
+        expect(screen.getByText('2 of 3 fields reported')).toBeInTheDocument();
+        expect(screen.getAllByRole('link', { name: 'fees' }).map((link) => link.getAttribute('href'))).toEqual(['/colleges/a/fees', '/colleges/b/fees']);
+        expect(screen.getByRole('region', { name: 'Scrollable college comparison table' })).toHaveAttribute('tabindex', '0');
+    });
+
+    it('switches topics via keyboard-capable pressed buttons and restores all rows', () => {
+        render(<ComparisonMatrix comparison={comparison} />);
+        const fees = screen.getByRole('button', { name: 'Fees' });
+        fireEvent.click(fees);
+        expect(fees).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.queryByText('NIRF overall rank')).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'All topics' }));
+        expect(screen.getAllByText('NIRF overall rank')).toHaveLength(2);
+    });
+
     it('filters rows by difference and topic with a reset for identical results', () => {
         render(<ComparisonMatrix comparison={comparison} />);
         fireEvent.click(screen.getByRole('checkbox', { name: 'Only show differences' }));
@@ -35,6 +53,6 @@ describe('ComparisonMatrix', () => {
         fireEvent.change(screen.getByLabelText('Topic'), { target: { value: 'Fees' } });
         expect(screen.queryByText('NIRF overall rank')).not.toBeInTheDocument();
         expect(screen.getAllByText('Listed annual fee')).toHaveLength(2);
-        expect(screen.getByRole('status')).toHaveTextContent('1 comparison metrics');
+        expect(screen.getByRole('status')).toHaveTextContent('1 comparison metric');
     });
 });

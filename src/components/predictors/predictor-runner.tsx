@@ -1,11 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useRef, useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertTriangle, Gauge, Loader2, Sparkles } from 'lucide-react';
-import { predictorRunSchema, type PredictorRunValues } from '@/schemas/predictor.schema';
+import { predictorRunSchema, type PredictorRunValues, type PredictorRunInput } from '@/schemas/predictor.schema';
 import { runPredictorAction, savePredictorLeadAction } from '@/actions/predictor.actions';
 import type { PredictionResult } from '@/services/predictor.service';
 import { Button } from '@/components/ui/button';
@@ -13,7 +13,7 @@ import { Checkbox, Field, Input, Select } from '@/components/ui/field';
 import { Badge, EmptyState } from '@/components/ui/primitives';
 import { RESERVATION_CATEGORIES, QUOTA_TYPES } from '@/config/constants';
 import { formatCompactINR } from '@/lib/utils';
-import { getAnonymousId, track } from '@/lib/analytics/client';
+import { track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 
 const bandStyles: Record<string, string> = {
@@ -41,7 +41,6 @@ export interface PredictorRunnerProps {
 /** Predictor input form + results table + optional counsellor lead capture. */
 export function PredictorRunner({
     predictorSlug,
-    predictorName,
     metric,
     disclaimer,
     options,
@@ -51,16 +50,17 @@ export function PredictorRunner({
     const [message, setMessage] = useState<string | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
     const [leadSaved, setLeadSaved] = useState<string | null>(null);
-    const idempotencyKey = useMemo(
-        () => `pred_${Math.random().toString(36).slice(2, 12)}${Date.now().toString(36)}`,
-        [],
-    );
+    const [leadError, setLeadError] = useState<string | null>(null);
+    const generation = useRef(0);
+    // In-memory only. This is a retry identifier, not an authorization credential.
+    // The server independently binds the authorized session to the contact.
+    const leadKeys = useRef(new Map<string, string>());
 
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
-    } = useForm<PredictorRunValues>({
+    } = useForm<PredictorRunValues, unknown, PredictorRunInput>({
         resolver: zodResolver(predictorRunSchema),
         defaultValues: {
             predictorSlug,
@@ -78,27 +78,71 @@ export function PredictorRunner({
         defaultValues: { name: '', phone: '', email: '', consent: false },
     });
 
-    const onSubmit = async (values: PredictorRunValues) => {
+    function clearPreviousRun() {
+        const current = ++generation.current;
+        setResult(null);
         setServerError(null);
         setMessage(null);
+        setLeadSaved(null);
+        setLeadError(null);
+        leadKeys.current.clear();
+        leadForm.reset({ name: '', phone: '', email: '', consent: false });
+        return current;
+    }
+
+    const onSubmit = async (values: PredictorRunInput) => {
+        const current = clearPreviousRun();
         track({ name: ANALYTICS_EVENTS.predictorStart, properties: { predictor: predictorSlug } });
-
-        const response = await runPredictorAction({
-            ...values,
-            anonymousId: getAnonymousId(),
-            branches: values.branches ?? [],
-            preferredStates: values.preferredStates ?? [],
-        });
-
-        if (response.ok) {
-            setResult(response.data);
-            setMessage(response.message ?? null);
-            track({
-                name: ANALYTICS_EVENTS.predictorComplete,
-                properties: { predictor: predictorSlug, results: response.data.rows.length },
+        try {
+            const response = await runPredictorAction({
+                ...values,
+                branches: values.branches ?? [],
+                preferredStates: values.preferredStates ?? [],
             });
-        } else {
-            setServerError(response.error);
+            if (generation.current !== current) return;
+            if (response.ok) {
+                setResult(response.data);
+                setMessage(response.message ?? null);
+                track({
+                    name: ANALYTICS_EVENTS.predictorComplete,
+                    properties: { predictor: predictorSlug, results: response.data.rows.length },
+                });
+            } else {
+                setServerError(response.error);
+            }
+        } catch {
+            if (generation.current === current) setServerError('Could not run this prediction. Please try again.');
+        }
+    };
+
+    const submitLead = async (values: { name: string; phone: string; email: string; consent: boolean }) => {
+        if (!result || !result.rows.length) return;
+        const current = generation.current;
+        const contact = JSON.stringify([result.sessionId, values.phone.replace(/\D/g, '').slice(-10), values.email.trim().toLowerCase()]);
+        let key = leadKeys.current.get(contact);
+        if (!key) {
+            // Created only at submission, stable for this result and equivalent
+            // contact formatting. It never contains the private contact values.
+            key = typeof globalThis.crypto?.randomUUID === 'function' ? 'pred_' + globalThis.crypto.randomUUID()
+                : 'pred_' + result.sessionId + '_' + leadKeys.current.size;
+            leadKeys.current.set(contact, key);
+        }
+        setLeadError(null);
+        try {
+            const response = await savePredictorLeadAction({
+                sessionId: result.sessionId,
+                ...(result.guestProof ? { guestProof: result.guestProof } : {}),
+                name: values.name,
+                phone: values.phone,
+                email: values.email,
+                consent: values.consent,
+                idempotencyKey: key,
+            });
+            if (generation.current !== current) return;
+            if (response.ok) setLeadSaved(response.data.reference);
+            else setLeadError(response.error);
+        } catch {
+            if (generation.current === current) setLeadError('Could not confirm your request. Retry with the same contact details.');
         }
     };
 
@@ -120,7 +164,7 @@ export function PredictorRunner({
                 </section>
             ) : null}
             <form
-                onSubmit={handleSubmit(onSubmit)}
+                onSubmit={event => { void handleSubmit(onSubmit, () => { clearPreviousRun(); })(event); }}
                 className="rounded-panel border border-line bg-white p-4 shadow-card md:p-5"
                 noValidate
             >
@@ -332,31 +376,21 @@ export function PredictorRunner({
                         {message ? <p className="mt-3 text-[12px] text-ink-soft">{message}</p> : null}
                     </div>
 
-                    {/* Lead capture */}
-                    <div className="rounded-panel border border-line bg-white p-4 shadow-card">
+                    {/* Only a current, nonempty result can be sent for follow-up. */}
+                    {result.rows.length > 0 ? <div className="rounded-panel border border-line bg-white p-4 shadow-card">
                         {leadSaved ? (
                             <p className="text-[13px] font-semibold text-green">
-                                Saved. Reference {leadSaved}. A counsellor will review your list and call you.
+                                Request recorded for this result list. Reference {leadSaved}. This does not confirm an appointment or response.
                             </p>
                         ) : (
                             <form
-                                onSubmit={leadForm.handleSubmit(async (values) => {
-                                    const response = await savePredictorLeadAction({
-                                        sessionId: result.sessionId,
-                                        name: values.name,
-                                        phone: values.phone,
-                                        email: values.email,
-                                        consent: values.consent,
-                                        idempotencyKey,
-                                    });
-                                    if (response.ok) setLeadSaved(response.data.reference);
-                                    else setServerError(response.error);
-                                })}
+                                onSubmit={event => { void leadForm.handleSubmit(submitLead)(event); }}
                                 className="space-y-3"
                             >
                                 <h2 className="text-[14px] font-extrabold text-navy-800">
                                     Want a counsellor to review this list with you?
                                 </h2>
+                                <p className="text-xs leading-relaxed text-ink-soft">Optional: send this specific result list and your contact details for follow-up, not official counselling registration. {result.guestProof ? 'Guest access expires; run the predictor again if asked.' : 'This result is associated with your signed-in account.'}</p>
                                 <div className="grid gap-3 sm:grid-cols-3">
                                     <Input placeholder="Your name" aria-label="Your name" {...leadForm.register('name', { required: true })} />
                                     <Input placeholder="Mobile number" aria-label="Mobile number" inputMode="numeric" {...leadForm.register('phone', { required: true })} />
@@ -366,12 +400,13 @@ export function PredictorRunner({
                                     <Checkbox {...leadForm.register('consent', { required: true })} />
                                     {consentText}
                                 </label>
-                                <Button type="submit" variant="navy" size="md" loading={leadForm.formState.isSubmitting}>
+                                {leadError ? <p role="alert" className="text-sm font-semibold text-red-alert">{leadError}</p> : null}
+                                <Button type="submit" variant="navy" size="md" loading={leadForm.formState.isSubmitting} disabled={isSubmitting}>
                                     Send my result list to a counsellor
                                 </Button>
                             </form>
                         )}
-                    </div>
+                    </div> : null}
                 </section>
             ) : null}
         </div>

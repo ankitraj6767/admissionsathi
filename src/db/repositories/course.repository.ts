@@ -299,6 +299,17 @@ export async function findCourseBySlugOrId(
     );
 }
 
+const COURSE_AUTOCOMPLETE_PROJECTION = { name: 1, shortName: 1, slug: 1, categoryName: 1, level: 1 } as const;
+
+/** Fixed-size public search snapshot; caller checks the sentinel before using any rows. */
+export async function listCourseSearchCandidates(limit: number): Promise<CourseDoc[]> {
+    return findLean<CourseDoc>(Course, { ...PUBLISHED, isDeleted: { $ne: true } }, {
+        sort: { name: 1, slug: 1 },
+        limit,
+        projection: COURSE_AUTOCOMPLETE_PROJECTION,
+    });
+}
+
 export async function courseAutocomplete(terms: string | readonly string[], limit = 6): Promise<CourseDoc[]> {
     const queries = typeof terms === 'string' ? [terms] : terms;
     const rows = await findLean<CourseDoc>(
@@ -307,7 +318,7 @@ export async function courseAutocomplete(terms: string | readonly string[], limi
         {
             sort: { name: 1, slug: 1 },
             limit: Math.min(120, Math.max(40, limit * 12)),
-            projection: { name: 1, shortName: 1, slug: 1, categoryName: 1, level: 1 },
+            projection: COURSE_AUTOCOMPLETE_PROJECTION,
         },
     );
     return rankCatalogCandidates(rows, queries, 'course', limit);

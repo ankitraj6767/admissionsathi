@@ -1,0 +1,67 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { ADMIN_RESOURCES } from '@/config/admin-resources';
+import { buildResourceSchema, createResourceDoc, updateResourceDoc, bulkUpdateStatus, deleteResourceDoc } from '@/services/admin/crud.service';
+import { resolvePermissions } from '@/lib/auth/rbac';
+
+const id='6a647bb04a9a6303e5d22078', owner='6a647bb04a9a6303e5d22079';
+const actor={id,name:'Admin',email:'admin@example.invalid',roles:['super_admin'],permissions:resolvePermissions(['super_admin'])};
+const start=new Date('2090-01-01T05:00:00Z');
+const values={studentName:'Student',phone:'9876500000',type:'general',mode:'Video Call',counsellor:owner,scheduledAt:start,durationMinutes:30,status:'confirmed',meetingLink:'https://meet.google.com/abc-defg-hij'};
+const previous={...values,_id:id,status:'requested',meetingLink:undefined,updatedAt:new Date('2026-12-25')};
+const mocks=vi.hoisted(()=>({create:vi.fn(),read:vi.fn(),update:vi.fn(),bulk:vi.fn(),remove:vi.fn(),ref:vi.fn(),fence:vi.fn(),cancel:vi.fn()}));
+vi.mock('@/db/repositories/admin.repository',async(importOriginal)=>({
+    ...(await importOriginal<Record<string,unknown>>()),createAdminDoc:mocks.create,findAdminDocById:mocks.read,setAdminDocValues:mocks.update,bulkSetAdminDocValues:mocks.bulk,deleteAdminDoc:mocks.remove,findAdminFieldValue:mocks.ref,
+}));
+vi.mock('@/db/repositories/booking-reservation.repository',async(importOriginal)=>({
+    ...(await importOriginal<Record<string,unknown>>()),withConfirmedBookingReservation:mocks.fence,cancelLegacyAdminBookingNotices:mocks.cancel,
+}));
+const session={fakeTransaction:true};
+beforeEach(()=>{
+    mocks.read.mockResolvedValue(previous);
+    mocks.create.mockResolvedValue({_id:id,reference:'BKTEST'});
+    mocks.update.mockResolvedValue(true);mocks.remove.mockResolvedValue(true);
+    mocks.ref.mockResolvedValue('Legacy name');
+    mocks.cancel.mockResolvedValue(undefined);
+    mocks.fence.mockImplementation(async (_reservation:unknown,_id:unknown,operation:(session:unknown,name:string)=>Promise<unknown>)=>operation(session,'Active counsellor'));
+});
+describe('actual generic admin booking reservation boundaries',()=>{
+    it('creates manual booking reference and writes newly confirmed booking inside counsellor transaction',async()=>{
+        await expect(createResourceDoc(ADMIN_RESOURCES.counselling,values,actor)).resolves.toMatchObject({id});
+        expect(mocks.fence).toHaveBeenCalledWith(expect.objectContaining({counsellorId:owner,start}),undefined,expect.any(Function));
+        expect(mocks.create).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({reference:expect.stringMatching(/^BK\d{4}[A-F0-9]{16}$/),counsellorName:'Active counsellor',source:'admin_manual',timezone:'Asia/Kolkata',status:'confirmed'}),{session});
+    });
+    it('refuses a false video confirmation before any booking write',async()=>{
+        await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'confirmed',meetingLink:'https://meet.example.org/demo'},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        expect(mocks.fence).not.toHaveBeenCalled();expect(mocks.update).not.toHaveBeenCalled();
+    });
+    it('fences confirmation and matches exact prior slot snapshot including status',async()=>{
+        await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'confirmed',meetingLink:values.meetingLink},actor);
+        expect(mocks.fence).toHaveBeenCalledWith(expect.objectContaining({counsellorId:owner,start}),id,expect.any(Function));
+        expect(mocks.update).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({status:'confirmed',meetingLink:values.meetingLink,counsellorName:'Active counsellor'}),expect.objectContaining({session,guard:expect.objectContaining({status:'requested',scheduledAt:start,counsellor:owner,durationMinutes:30})}));
+        expect(mocks.cancel).toHaveBeenCalledWith(id,session);
+    });
+    it('allows historical unrelated editing and unconfirmation, and clears stale meeting link',async()=>{
+        const legacy={...previous,status:'confirmed',scheduledAt:new Date('2025-01-01'),meetingLink:'https://meet.example.org/demo'};
+        mocks.read.mockResolvedValue(legacy);
+        await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{internalNotes:'Updated'},actor);
+        expect(mocks.fence).not.toHaveBeenCalled();
+        await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'requested'},actor);
+        expect(mocks.update).toHaveBeenLastCalledWith(expect.anything(),id,expect.objectContaining({status:'requested',meetingLink:undefined}),expect.objectContaining({guard:expect.objectContaining({status:'confirmed'})}));
+        expect(mocks.cancel).toHaveBeenCalledWith(id);
+        expect(mocks.fence).not.toHaveBeenCalled();
+    });
+    it('blocks unsafe bulk booking transitions and conditions deletion on recorded state',async()=>{
+        for(const status of ['confirmed','rescheduled','cancelled']){
+            await expect(bulkUpdateStatus(ADMIN_RESOURCES.counselling,[id],status,actor)).rejects.toMatchObject({code:'CONFLICT'});
+        }
+        expect(mocks.bulk).not.toHaveBeenCalled();
+        await deleteResourceDoc(ADMIN_RESOURCES.counselling,id,actor);
+        expect(mocks.remove).toHaveBeenCalledWith(expect.anything(),id,expect.objectContaining({status:'requested',scheduledAt:start}));
+        expect(mocks.cancel).toHaveBeenCalledWith(id);
+    });
+    it('converts admin IST local inputs at schema boundary rather than server timezone',()=>{
+        const parsed=buildResourceSchema(ADMIN_RESOURCES.counselling).parse({...values,scheduledAt:'2090-01-01T10:30'});
+        expect(parsed.scheduledAt).toEqual(start);
+        expect(buildResourceSchema(ADMIN_RESOURCES.counselling).safeParse({...values,scheduledAt:'2090-02-30T10:30'}).success).toBe(false);
+    });
+});

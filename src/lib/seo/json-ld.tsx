@@ -1,6 +1,8 @@
 import { siteConfig } from '@/config/site';
-import { absoluteUrl, stripHtml, truncate } from '@/lib/utils';
+import { absoluteUrl, truncate } from '@/lib/utils';
 import { resolveBranding } from '@/lib/branding';
+import { stripHtmlTags } from '@/lib/html/sanitize';
+import { structuredDate, structuredPublicationDates, structuredWebUrl } from './evidence';
 import { sanitizePublicSettings } from '@/lib/public-settings';
 
 type Json = Record<string, unknown>;
@@ -38,17 +40,16 @@ export function buildOrganizationJsonLd(rawSettings: Record<string, unknown>): J
     ]
         .map((key) => settings[key])
         .filter((v): v is string => typeof v === 'string' && v.length > 0)
-        .map((v) => v.startsWith('/') ? absoluteUrl(v) : v);
+        .map(structuredWebUrl)
+        .filter((v): v is string => Boolean(v));
 
     return {
         '@context': 'https://schema.org',
-        '@type': 'EducationalOrganization',
+        '@type': 'Organization',
         name: branding.name,
         alternateName: branding.name,
         url: siteConfig.url,
-        logo: branding.logoUrl.startsWith('https://')
-            ? branding.logoUrl
-            : absoluteUrl(branding.logoUrl),
+        logo: structuredWebUrl(branding.logoUrl),
         slogan: branding.tagline,
         description:
             typeof settings['seo.defaultDescription'] === 'string'
@@ -62,7 +63,6 @@ export function buildOrganizationJsonLd(rawSettings: Record<string, unknown>): J
                 telephone: phone,
                 email,
                 areaServed: 'IN',
-                availableLanguage: ['English', 'Hindi'],
             },
         ] : undefined,
     };
@@ -94,49 +94,61 @@ export function buildBreadcrumbJsonLd(items: { label: string; href?: string }[])
             '@type': 'ListItem',
             position: index + 1,
             name: item.label,
-            ...(item.href ? { item: absoluteUrl(item.href) } : {}),
+            ...(structuredWebUrl(item.href) ? { item: structuredWebUrl(item.href) } : {}),
         })),
     };
 }
 
 export function buildFaqJsonLd(faqs: { question: string; answer: string }[]): Json | null {
-    if (faqs.length === 0) return null;
-    return {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: { '@type': 'Answer', text: stripHtml(faq.answer) },
-        })),
-    };
+    const seen = new Set<string>();
+    const mainEntity = faqs.flatMap(faq => {
+        const question = typeof faq.question === 'string' ? faq.question.trim() : '';
+        const answer = stripHtmlTags(faq.answer).replace(/&nbsp;|&#160;/gi, ' ').trim();
+        const key = question.toLowerCase().replace(/\s+/g, ' ');
+        if (!question || !answer || seen.has(key)) return [];
+        seen.add(key);
+        return [{ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } }];
+    });
+    return mainEntity.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity } : null;
 }
 
 export function buildArticleJsonLd(article: {
     title: string;
     slug: string;
+    kind?: 'article' | 'news';
     excerpt?: string;
     contentHtml?: string;
     image?: string;
     authorName?: string;
+    authorType?: 'Person' | 'Organization';
     publishedAt?: string | Date;
     updatedAt?: string | Date;
+    sourceUrl?: string;
 }): Json {
+    const news = article.kind === 'news';
+    const pageUrl = absoluteUrl(`/${news ? 'news' : 'articles'}/${encodeURIComponent(article.slug)}`);
+    const image = structuredWebUrl(article.image);
+    const authorName = article.authorName?.trim();
+    const description = stripHtmlTags(article.excerpt || article.contentHtml);
+    const { datePublished, dateModified } = structuredPublicationDates(article.publishedAt, article.updatedAt);
     return {
         '@context': 'https://schema.org',
-        '@type': 'Article',
+        '@type': news ? 'NewsArticle' : 'Article',
+        '@id': pageUrl + '#article',
+        url: pageUrl,
         headline: truncate(article.title, 110),
-        description: truncate(article.excerpt ?? stripHtml(article.contentHtml ?? ''), 250),
-        image: article.image ? [article.image] : undefined,
-        author: { '@type': article.authorName ? 'Person' : 'Organization', name: article.authorName ?? siteConfig.name },
+        description: description ? truncate(description, 250) : undefined,
+        image: image ? [image] : undefined,
+        author: authorName && article.authorType ? { '@type': article.authorType, name: authorName } : undefined,
         publisher: {
             '@type': 'Organization',
             name: siteConfig.name,
             logo: { '@type': 'ImageObject', url: absoluteUrl('/brand/logo.svg') },
         },
-        datePublished: article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined,
-        dateModified: article.updatedAt ? new Date(article.updatedAt).toISOString() : undefined,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(`/articles/${article.slug}`) },
+        datePublished,
+        dateModified,
+        citation: structuredWebUrl(article.sourceUrl),
+        mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
     };
 }
 
@@ -156,6 +168,8 @@ export function buildCollegeJsonLd(college: {
     website?: string;
     foundingDate?: number;
     rating?: { overall: number; count: number };
+    /** Must be the public approved-review aggregate, not catalogue seed values. */
+    ratingSource?: 'approved-reviews';
 }): Json {
     const json: Json = {
         '@context': 'https://schema.org',
@@ -163,10 +177,10 @@ export function buildCollegeJsonLd(college: {
         name: college.name,
         url: absoluteUrl(`/colleges/${college.slug}`),
         description: college.description ? truncate(college.description, 300) : undefined,
-        logo: college.logoUrl,
+        logo: structuredWebUrl(college.logoUrl),
         telephone: college.phone,
-        sameAs: college.website,
-        foundingDate: college.foundingDate ? String(college.foundingDate) : undefined,
+        sameAs: structuredWebUrl(college.website),
+        foundingDate: Number.isInteger(college.foundingDate) && college.foundingDate! >= 1000 && college.foundingDate! <= new Date().getUTCFullYear() ? String(college.foundingDate) : undefined,
         address: {
             '@type': 'PostalAddress',
             streetAddress: college.address,
@@ -176,47 +190,44 @@ export function buildCollegeJsonLd(college: {
         },
     };
 
-    if (college.rating && college.rating.count > 0 && college.rating.overall > 0) {
+    if (college.ratingSource === 'approved-reviews' && college.rating
+        && Number.isSafeInteger(college.rating.count) && college.rating.count > 0
+        && Number.isFinite(college.rating.overall) && college.rating.overall >= 1 && college.rating.overall <= 5) {
         json.aggregateRating = {
             '@type': 'AggregateRating',
-            ratingValue: college.rating.overall.toFixed(1),
+            ratingValue: Number(college.rating.overall.toFixed(1)),
             reviewCount: college.rating.count,
-            bestRating: '5',
-            worstRating: '1',
+            bestRating: 5,
+            worstRating: 1,
         };
     }
 
     return json;
 }
 
+// This is an editorial guide to a qualification, not a course sold or taught
+// by Admission Sathi. Do not claim a provider, CourseInstance or attendance mode.
 export function buildCourseJsonLd(course: {
     name: string;
     slug: string;
     description?: string;
-    durationMonths?: number;
     level?: string;
 }): Json {
+    const description = stripHtmlTags(course.description);
+    const url = absoluteUrl(`/courses/${encodeURIComponent(course.slug)}`);
     return {
         '@context': 'https://schema.org',
-        '@type': 'Course',
+        '@type': 'WebPage',
+        '@id': url,
         name: course.name,
-        description: course.description ? truncate(stripHtml(course.description), 300) : undefined,
-        url: absoluteUrl(`/courses/${course.slug}`),
-        provider: { '@type': 'Organization', name: siteConfig.name, sameAs: siteConfig.url },
-        educationalLevel: course.level,
-        timeRequired: course.durationMonths ? `P${course.durationMonths}M` : undefined,
-        hasCourseInstance: course.durationMonths
-            ? [
-                {
-                    '@type': 'CourseInstance',
-                    courseMode: 'Full Time',
-                    courseWorkload: `P${course.durationMonths}M`,
-                },
-            ]
-            : undefined,
+        description: description ? truncate(description, 300) : undefined,
+        url,
+        about: { '@type': 'Thing', name: course.name, ...(course.level ? { description: course.level } : {}) },
     };
 }
 
+/** For future dedicated, issuer-reviewed event pages only. An exam overview can
+ * contain multiple sessions or tentative dates; it is not automatically an Event. */
 export function buildEventJsonLd(exam: {
     name: string;
     slug: string;
@@ -224,18 +235,23 @@ export function buildEventJsonLd(exam: {
     endDate?: string | Date;
     description?: string;
     organizer?: string;
+    sourceUrl?: string;
+    verifiedSource?: boolean;
 }): Json | null {
-    if (!exam.startDate) return null;
+    const startDate = structuredDate(exam.startDate);
+    const endDate = structuredDate(exam.endDate);
+    const source = structuredWebUrl(exam.sourceUrl);
+    if (!exam.verifiedSource || !source || !startDate || (exam.endDate && (!endDate || Date.parse(endDate) < Date.parse(startDate)))) return null;
     return {
         '@context': 'https://schema.org',
         '@type': 'EducationEvent',
         name: exam.name,
-        startDate: new Date(exam.startDate).toISOString(),
-        endDate: exam.endDate ? new Date(exam.endDate).toISOString() : undefined,
-        url: absoluteUrl(`/exams/${exam.slug}`),
-        description: exam.description ? truncate(stripHtml(exam.description), 250) : undefined,
+        startDate,
+        endDate,
+        url: absoluteUrl(`/exams/${encodeURIComponent(exam.slug)}`),
+        description: exam.description ? truncate(stripHtmlTags(exam.description), 250) : undefined,
         organizer: exam.organizer ? { '@type': 'Organization', name: exam.organizer } : undefined,
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        subjectOf: { '@type': 'WebPage', url: source },
     };
 }
 
@@ -243,16 +259,23 @@ export function buildItemListJsonLd(
     items: { name: string; url: string }[],
     listName: string,
 ): Json {
+    const seen = new Set<string>();
+    const valid = items.flatMap(item => {
+        const url = structuredWebUrl(item.url);
+        if (!url || !item.name.trim() || seen.has(url)) return [];
+        seen.add(url);
+        return [{ name: item.name, url }];
+    });
     return {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: listName,
-        numberOfItems: items.length,
-        itemListElement: items.map((item, index) => ({
+        numberOfItems: valid.length,
+        itemListElement: valid.map((item, index) => ({
             '@type': 'ListItem',
             position: index + 1,
             name: item.name,
-            url: absoluteUrl(item.url),
+            url: item.url,
         })),
     };
 }

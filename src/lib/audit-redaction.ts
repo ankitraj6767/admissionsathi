@@ -3,7 +3,7 @@ const REDACTED = '[redacted]';
 const CREDENTIAL_FIELDS = [
     'password', 'passphrase', 'secret', 'token', 'apikey', 'authorization', 'cookie',
     'credential', 'privatekey', 'connectionstring', 'mongodburi', 'databaseurl',
-    'idempotencykey', 'accesskey', 'clientkey', 'authkey',
+    'idempotencykey', 'accesskey', 'clientkey', 'authkey', 'meetinglink',
 ];
 
 function secretKey(key: string): boolean {

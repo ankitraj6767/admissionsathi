@@ -26,7 +26,7 @@ describe('official exam migration',()=>{
         const rows=fixture(),p=buildExamPlan('test',data,rows,[]);
         expect(p.changes.filter(c=>c.kind==='update')).toHaveLength(15);
         const inserts=p.changes.flatMap(c=>c.kind==='insert'?[c.document]:[]);
-        expect(inserts).toHaveLength(36);
+        expect(inserts).toHaveLength(37);
         expect(inserts.filter(e=>e.examShortName==='BITSAT')[0]?.isTentative).toBe(true);
         expect(inserts.filter(e=>e.examShortName==='JEE Main').some(e=>e.sessionLabel==='Session 2')).toBe(true);
         expect(inserts.filter(e=>e.examShortName==='GATE' && e.event.startsWith('GATE examination')).every(e=>e.isTentative)).toBe(true);

@@ -34,12 +34,16 @@ export async function generateMetadata({
             title: verified.title,
             description: verified.description,
             path: `/scholarships/${scholarship.slug}`,
+            noIndex: scholarship.seo?.noIndex,
+            noFollow: scholarship.seo?.noFollow,
         });
     }
     return buildMetadata({
         title: scholarship.seo?.title ?? `${scholarship.name} — Eligibility, Amount & Application`,
         description: scholarship.seo?.description ?? scholarship.description,
         path: `/scholarships/${scholarship.slug}`,
+        noIndex: scholarship.seo?.noIndex,
+        noFollow: scholarship.seo?.noFollow,
     });
 }
 

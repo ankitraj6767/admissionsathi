@@ -19,10 +19,12 @@ import { RATE_LIMITS, rateLimit } from '@/lib/rate-limit';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
 import { can, isStaff } from '@/lib/auth/rbac';
 import type { ActionResult } from '@/types/common';
+import type { BookingStatus } from '@/config/constants';
 
 export interface BookingSuccess {
     reference: string;
     scheduledAt: string;
+    status: BookingStatus;
     counsellorName?: string;
     meetingLink?: string;
 }
@@ -31,7 +33,7 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
     return runAction({ action: 'booking.create' }, async () => {
         const data = bookingFormSchema.parse(input);
         if (data.website) {
-            return succeed({ reference: 'IGNORED', scheduledAt: new Date().toISOString() });
+            return succeed({ reference: 'IGNORED', scheduledAt: new Date().toISOString(), status: 'requested' });
         }
 
         const limited = await rateLimit({ ...RATE_LIMITS.bookingCreate, identifier: data.phone });
@@ -40,7 +42,7 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
         }
 
         const scheduled = new Date(data.scheduledAt);
-        if (Number.isNaN(scheduled.getTime()) || scheduled.getTime() < Date.now()) {
+        if (Number.isNaN(scheduled.getTime()) || scheduled.getTime() <= Date.now()) {
             return fail('Choose a slot in the future.', 'VALIDATION', { scheduledAt: ['Pick a valid slot'] });
         }
 
@@ -49,14 +51,23 @@ export async function createBookingAction(input: unknown): Promise<ActionResult<
 
         revalidatePath('/dashboard/bookings');
 
+        const statusMessages: Record<BookingStatus, string> = {
+            requested: 'Request received. Your preferred time is not yet confirmed.',
+            confirmed: 'Your existing session is confirmed.',
+            rescheduled: 'Your existing session was rescheduled.',
+            completed: 'Your existing session is completed.',
+            cancelled: 'Your existing request was cancelled.',
+            no_show: 'Your existing session is recorded as a no-show.',
+        };
         return succeed(
             {
                 reference: result.reference,
                 scheduledAt: result.scheduledAt.toISOString(),
+                status: result.status,
                 counsellorName: result.counsellorName,
                 meetingLink: result.meetingLink,
             },
-            'Session confirmed. Check your WhatsApp and email for details.',
+            statusMessages[result.status],
         );
     });
 }
@@ -80,7 +91,7 @@ export async function rescheduleBookingAction(input: unknown): Promise<ActionRes
         await rescheduleBooking(data.bookingId, scheduled, data.reason, ownerId);
         revalidatePath('/dashboard/bookings');
         revalidatePath('/admin/counselling');
-        return succeed({ id: data.bookingId }, 'Session rescheduled.');
+        return succeed({ id: data.bookingId }, 'Preferred time updated. Request still awaits confirmation.');
     });
 }
 

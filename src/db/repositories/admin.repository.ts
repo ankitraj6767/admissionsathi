@@ -109,8 +109,13 @@ export async function listAdminReferenceOptions(
 export async function createAdminDoc(
     model: Model<AdminDoc>,
     values: AdminDoc,
+    options?: { session?: ClientSession },
 ): Promise<AdminDoc> {
     await connectToDatabase();
+    if (options?.session) {
+        const [created] = await model.create([values], { session: options.session });
+        return created.toObject() as AdminDoc;
+    }
     const created = await model.create(values);
     return created.toObject() as AdminDoc;
 }
@@ -161,9 +166,10 @@ export async function pushAdminSlugHistory(
         .exec();
 }
 
-export async function deleteAdminDoc(model: Model<AdminDoc>, id: string): Promise<void> {
+export async function deleteAdminDoc(model: Model<AdminDoc>, id: string, guard?: FilterQuery<AdminDoc>): Promise<boolean> {
     await connectToDatabase();
-    await model.deleteOne({ _id: id }).exec();
+    const result = await model.deleteOne({ ...guard, _id: id }).exec();
+    return result.deletedCount === 1;
 }
 
 export async function bulkSetAdminDocValues(

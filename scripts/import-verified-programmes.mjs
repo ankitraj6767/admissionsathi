@@ -25,7 +25,9 @@ const officialDomains = {
 // Read only repository-owned evidence; --file cannot replace this allowlist.
 const cohort2Mapping=JSON.parse(readFileSync(new URL('../data/verified/programmes-2-mapping.json',import.meta.url),'utf8'));
 const cohort2Manifest=JSON.parse(readFileSync(new URL('../data/verified/programmes-2.json',import.meta.url),'utf8'));
-Object.assign(officialDomains,cohort2Mapping.officialDomainAllowlist);
+const cohort3Mapping=JSON.parse(readFileSync(new URL('../data/verified/programmes-3-mapping.json',import.meta.url),'utf8'));
+const cohort3Manifest=JSON.parse(readFileSync(new URL('../data/verified/programmes-3.json',import.meta.url),'utf8'));
+Object.assign(officialDomains,cohort2Mapping.officialDomainAllowlist,cohort3Mapping.officialDomainAllowlist);
 const governmentDomains=['josaa.nic.in','jeeadv.ac.in','mcc.nic.in','consortiumofnlus.ac.in'];
 const httpsUrl=z.string().url().refine(s=>{
   const u=new URL(s); return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;
@@ -47,9 +49,18 @@ const schema=z.object({
   }).strict()).min(1).max(100),
 }).strict();
 
-const approvedCohort2=schema.parse(cohort2Manifest);
-const exactCohort2Institution=sourceId=>approvedCohort2.institutions.find(i=>i.sourceId===sourceId);
-const exactCohort2Mapping=(institution,p)=>cohort2Mapping.programmeMappings.find(m=>m.sourceId===institution.sourceId
+const reviewedCohorts=[
+  {label:'Cohort 2',manifest:schema.parse(cohort2Manifest),mapping:cohort2Mapping},
+  {label:'Cohort 3',manifest:schema.parse(cohort3Manifest),mapping:cohort3Mapping},
+];
+const reviewedInstitution=sourceId=>{
+  for(const cohort of reviewedCohorts){
+    const institution=cohort.manifest.institutions.find(i=>i.sourceId===sourceId);
+    if(institution)return {...cohort,institution};
+  }
+  return null;
+};
+const exactReviewedMapping=(context,institution,p)=>context.mapping.programmeMappings.find(m=>m.sourceId===institution.sourceId
   &&m.exactInstitutionName===institution.name&&m.exactProgrammeName===p.programmeName
   &&m.programmeSourceUrl===p.programmeSourceUrl&&m.durationMonths===p.durationMonths
   &&m.normalizedStudyMode===(p.studyMode?'Full Time':undefined)
@@ -62,10 +73,10 @@ export function validateData(input) {
     const d=officialDomains[institution.sourceId];
     if (!d || !validHost(institution.officialWebsite,d) || ids.has(institution.sourceId)) throw new Error('Unrecognized or duplicate institution identity: '+institution.sourceId);
     ids.add(institution.sourceId);
-    const approved=exactCohort2Institution(institution.sourceId);
+    const context=reviewedInstitution(institution.sourceId), approved=context?.institution;
     if(approved&&(institution.name!==approved.name||institution.city!==approved.city||institution.state!==approved.state
-      ||institution.officialWebsite!==approved.officialWebsite||data.retrievedOn!==approvedCohort2.retrievedOn)){
-      throw new Error('Cohort 2 exact reviewed institution identity mismatch: '+institution.sourceId);
+      ||institution.officialWebsite!==approved.officialWebsite||data.retrievedOn!==context.manifest.retrievedOn)){
+      throw new Error(context.label+' exact reviewed institution identity mismatch: '+institution.sourceId);
     }
     const names=new Set();
     for(const p of institution.programmes){
@@ -73,8 +84,8 @@ export function validateData(input) {
       names.add(norm(p.programmeName));
       if(approved){
         const reviewed=approved.programmes.find(r=>r.programmeName===p.programmeName);
-        if(!reviewed||JSON.stringify(reviewed)!==JSON.stringify(p)||!exactCohort2Mapping(institution,p))
-          throw new Error('Cohort 2 exact reviewed programme/evidence/mapping mismatch: '+institution.sourceId+' '+p.programmeName);
+        if(!reviewed||JSON.stringify(reviewed)!==JSON.stringify(p)||!exactReviewedMapping(context,institution,p))
+          throw new Error(context.label+' exact reviewed programme/evidence/mapping mismatch: '+institution.sourceId+' '+p.programmeName);
       }
       if(p.retrievedOn!==data.retrievedOn || p.retrievedOn>new Date().toISOString().slice(0,10)) throw new Error('Invalid evidence date');
       if(!validHost(p.programmeSourceUrl,d)) throw new Error('Programme evidence not on verified institutional domain');
@@ -107,8 +118,9 @@ const mappings=[
   [['LL.M. (Master of Laws)','LL.M. (One Year)'],'llm','LLM','law'],
 ];
 function mappingFor(institution,p){
-  if(exactCohort2Institution(institution.sourceId)){
-    const row=exactCohort2Mapping(institution,p);
+  const context=reviewedInstitution(institution.sourceId);
+  if(context){
+    const row=exactReviewedMapping(context,institution,p);
     return row?{slug:row.canonicalCourseSlug,name:row.canonicalCourseName,categorySlug:row.categorySlug,
       level:row.level,strategy:row.strategy,exact:true}:null;
   }
@@ -116,7 +128,7 @@ function mappingFor(institution,p){
   if(!m) return null;
   return {slug:m[1],name:m[2],categorySlug:m[3],level:m[4]??p.level};
 }
-const nirfCategoryBySourcePrefix={E:'Engineering',D:'Medical',M:'Management',L:'Law',...cohort2Mapping.nirfCategoryBySourcePrefix};
+const nirfCategoryBySourcePrefix={E:'Engineering',D:'Medical',M:'Management',L:'Law',...cohort2Mapping.nirfCategoryBySourcePrefix,...cohort3Mapping.nirfCategoryBySourcePrefix};
 export function hasNirfEvidence(note, sourceId){
   const category=nirfCategoryBySourcePrefix[sourceId.split('-')[1]];
   if(!category||!officialDomains[sourceId]||typeof note!=='string')return false;
@@ -139,9 +151,11 @@ const sameWebsite=(a,b)=>{try {
 }catch{return false;}};
 function matchesInstitutionWebsite(website,institution){
   if(sameWebsite(website,institution.officialWebsite))return true;
-  const alias=cohort2Mapping.websiteMigrationReview;
-  return institution.sourceId===alias.sourceId&&institution.officialWebsite===alias.existingImportedWebsite
-    &&sameWebsite(website,alias.currentOfficialWebsite);
+  return reviewedCohorts.some(({mapping})=>{
+    const alias=mapping.websiteMigrationReview;
+    return alias&&institution.sourceId===alias.sourceId&&institution.officialWebsite===alias.existingImportedWebsite
+      &&sameWebsite(website,alias.currentOfficialWebsite);
+  });
 }
 const affected=['colleges','courses','collegecourses','coursecategories'];
 const createDatePlaceholder=new Date(0);

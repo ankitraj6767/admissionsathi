@@ -3,7 +3,6 @@ import { cache } from 'react';
 import type { PredictorDoc } from '@/db/models/predictor.model';
 import {
     attachLeadToPredictionSession,
-    attachUserToPredictionSession,
     countPublishedPredictors,
     createPredictionSession,
     listCutoffOptionValues,
@@ -16,7 +15,8 @@ import {
     findExistingCollegeNames,
     findLatestDatasetVersion,
     findLatestRolledBackDataset,
-    findPredictionSessionById,
+    findPredictionSessionSummary,
+    reservePredictionLeadCapture,
     getActiveDataset,
     getPredictorById,
     getPredictorBySlug,
@@ -37,7 +37,8 @@ import { toPlain } from '@/db/repositories/base.repository';
 import { DEMO_DATA_NOTICE, PROBABILITY_BAND_META, type ProbabilityBand } from '@/config/constants';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { logger } from '@/lib/logger';
-import type { PredictorRunInput } from '@/schemas/predictor.schema';
+import { predictorRunSchema, type PredictorRunInput } from '@/schemas/predictor.schema';
+import { mintGuestPredictionProof, type PredictionSessionAccess } from '@/lib/prediction-session-access';
 
 export interface PredictionRow {
     collegeName: string;
@@ -58,6 +59,8 @@ export interface PredictionRow {
 
 export interface PredictionResult {
     sessionId: string;
+    /** Present only for guest runs, in client response memory. Never in inputs. */
+    guestProof?: string;
     predictor: {
         name: string;
         slug: string;
@@ -166,6 +169,10 @@ export const getPredictorOptions = cached(
     { tags: [CACHE_TAGS.predictors], revalidate: CACHE_TTL.long },
 );
 
+export class PredictorMetricInvalidError extends Error {
+    constructor(message: string) { super(message); this.name = 'PredictorMetricInvalidError'; }
+}
+
 export class PredictorDatasetUnavailableError extends Error {
     constructor() {
         super('Verified historical cut-offs are not available for this predictor yet. Check the official counselling authority for previous closing ranks.');
@@ -177,9 +184,12 @@ export class PredictorDatasetUnavailableError extends Error {
  * Runs a prediction.
  * Reads only from the published cut-off dataset; never invents cut-off values.
  */
-export async function runPrediction(input: PredictorRunInput): Promise<PredictionResult | null> {
+export async function runPrediction(input: PredictorRunInput, ownerId?: string): Promise<PredictionResult | null> {
+    input = predictorRunSchema.parse(input);
     const predictor = await getPredictorBySlug(input.predictorSlug);
     if (!predictor) return null;
+    if (predictor.metric === 'rank' && (!Number.isInteger(input.metricValue) || input.metricValue < 1)) throw new PredictorMetricInvalidError('Enter a positive whole-number rank.');
+    if (predictor.metric === 'percentile' && input.metricValue > 100) throw new PredictorMetricInvalidError('Enter a percentile from 0 to 100.');
 
     const dataset = await getActiveDataset(String(predictor._id));
     // No matches and no trustworthy dataset are different outcomes. Never
@@ -258,12 +268,16 @@ export async function runPrediction(input: PredictorRunInput): Promise<Predictio
         {} as Record<ProbabilityBand, number>,
     );
 
-    // Persist the session (used for history, analytics and counsellor follow-up).
+    // Owner is bound during creation, not via an unscoped post-hoc claim.
+    // Re-parse inputs to exclude unexpected properties including any proof.
+    const safeInputs = input;
+    const guest = ownerId ? undefined : mintGuestPredictionProof();
     const session = await createPredictionSession({
         predictor: predictor._id,
         predictorSlug: predictor.slug,
-        anonymousId: input.anonymousId,
-        inputs: input as unknown as Record<string, unknown>,
+        ...(ownerId ? { user: ownerId } : { guestProofHash: guest!.proofHash, guestProofExpiresAt: guest!.expiresAt }),
+        anonymousId: safeInputs.anonymousId,
+        inputs: safeInputs as unknown as Record<string, unknown>,
         datasetVersion: dataset?.version,
         resultCount: limited.length,
         results: limited,
@@ -280,6 +294,7 @@ export async function runPrediction(input: PredictorRunInput): Promise<Predictio
 
     return {
         sessionId: String(session._id),
+        ...(guest ? { guestProof: guest.proof } : {}),
         predictor: {
             name: predictor.name,
             slug: predictor.slug,
@@ -287,7 +302,7 @@ export async function runPrediction(input: PredictorRunInput): Promise<Predictio
             disclaimer: predictor.disclaimer,
             examShortName: predictor.examShortName,
         },
-        inputs: input,
+        inputs: safeInputs,
         datasetYear: dataset?.year,
         datasetVersion: dataset?.version,
         rows: limited,
@@ -296,18 +311,9 @@ export async function runPrediction(input: PredictorRunInput): Promise<Predictio
     };
 }
 
-export async function getPredictionSession(id: string) {
-    const session = await findPredictionSessionById(id);
-    return session ? toPlain(session) : null;
-}
-
 export async function listUserPredictionSessions(userId: string, limit = 20) {
     const rows = await listPredictionSessionsForUser(userId, limit);
     return toPlain(rows);
-}
-
-export async function attachUserToSession(sessionId: string, userId: string): Promise<void> {
-    await attachUserToPredictionSession(sessionId, userId);
 }
 
 export interface PredictionSessionSummary {
@@ -316,29 +322,26 @@ export interface PredictionSessionSummary {
     resultCount: number;
 }
 
-/**
- * The few session facts the lead-capture flow needs.
- * Returns `null` when the session has expired so the caller can ask the student
- * to run the predictor again.
- */
+/** Uniformly returns null for missing, expired or unauthorized sessions. */
 export async function getPredictionSessionSummary(
     sessionId: string,
+    access: PredictionSessionAccess,
 ): Promise<PredictionSessionSummary | null> {
-    const session = await findPredictionSessionById(sessionId);
+    const session = await findPredictionSessionSummary(sessionId, access);
     if (!session) return null;
-    return {
-        id: String(session._id),
-        predictorSlug: session.predictorSlug,
-        resultCount: session.resultCount,
-    };
+    return { id: String(session._id), predictorSlug: session.predictorSlug, resultCount: session.resultCount };
 }
 
-/** Marks a session as converted and links the lead it produced. */
+export async function reservePredictionLead(
+    sessionId: string, access: PredictionSessionAccess, captureKey: string,
+): Promise<boolean> {
+    return reservePredictionLeadCapture(sessionId, access, captureKey);
+}
+
 export async function linkLeadToPredictionSession(
-    sessionId: string,
-    leadId: string,
-): Promise<void> {
-    await attachLeadToPredictionSession(sessionId, leadId);
+    sessionId: string, access: PredictionSessionAccess, captureKey: string, leadId: string,
+): Promise<boolean> {
+    return attachLeadToPredictionSession(sessionId, access, captureKey, leadId);
 }
 
 export async function countPredictorsPublished(): Promise<number> {

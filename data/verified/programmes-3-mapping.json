@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Reviewed, non-executing exact programme-to-Course mapping for cohort 3.",
+  "sourceFile": "data/verified/programmes-3.json",
+  "officialDomainAllowlist": {
+    "IR-E-U-0013": [
+      "iith.ac.in"
+    ],
+    "IR-E-U-0467": [
+      "nitt.edu"
+    ],
+    "IR-M-S-8918": [
+      "iimidr.ac.in"
+    ],
+    "IR-M-U-1006": [
+      "iimbg.ac.in"
+    ],
+    "IR-P-U-0380": [
+      "niper.ac.in",
+      "niper.gov.in"
+    ],
+    "IR-P-N-14": [
+      "niperahm.ac.in",
+      "niper.gov.in"
+    ],
+    "IR-A-U-0627": [
+      "spav.ac.in"
+    ],
+    "IR-A-C-43708": [
+      "cet.ac.in"
+    ],
+    "IR-G-C-45375": [
+      "niftem-t.ac.in"
+    ],
+    "IR-G-S-8898": [
+      "niftem.ac.in"
+    ],
+    "IR-G-U-0257": [
+      "kau.in"
+    ],
+    "IR-G-U-0293": [
+      "cife.edu.in"
+    ],
+    "IR-N-C-6548": [
+      "mgpgi.py.gov.in"
+    ],
+    "IR-C-C-6377": [
+      "hinducollege.ac.in",
+      "admission.uod.ac.in"
+    ],
+    "IR-C-C-6415": [
+      "lsr.edu.in",
+      "admission.uod.ac.in"
+    ]
+  },
+  "nirfCategoryBySourcePrefix": {
+    "E": "Engineering",
+    "M": "Management",
+    "P": "Pharmacy",
+    "A": "Architecture",
+    "G": "Agriculture",
+    "N": "Dental",
+    "C": "College"
+  },
+  "websiteMigrationReview": {
+    "sourceId": "IR-P-U-0380",
+    "existingImportedWebsite": "https://www.niper.ac.in/",
+    "currentOfficialWebsite": "https://niper.gov.in/",
+    "officialNoticeUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf",
+    "policy": "Joint official NIPER JEE 2026 brochure institution directory explicitly lists niper.gov.in for Mohali; match exact old or reviewed current website only, no automatic overwrite."
+  },
+  "categoryReviewNotes": [
+    "Reuse canonical b-arch, b-plan, b-tech-mechanical, b-tech-food-technology, bds/mds, mba, pgp-management only when exact existing names, active category, status, level, duration and verified mode match. No overwrite or duplicate on conflict.",
+    "BDS legacy published medical or dental category may only be reused under existing importer exact reviewed BDS strategy.",
+    "M.S. (Pharm.) is not M.Pharm.; preserve distinct specialised degree identities. NIPER joint official admissions source lists both campuses.",
+    "Design, science and education are source-evidenced academic disciplines but active catalogue categories may not exist. Do not create categories in importer or force these into unrelated existing categories; these rows must skip with a category blocker until separately approved.",
+    "B.Com (Hons) historic 36-month Course conflicts with documented UGCF four-year full programme; preserve the existing Course and require review. Do not create duplicate or auto-retime it.",
+    "BBA (Honours) analytics distinct from generic BBA; standalone food technology, technology and management, and integrated food-technology MBA are different degrees. Documented multiple-exit opportunities do not shorten stated full-programme duration.",
+    "Source title B.Arch. vs institution listing B..Arch typo clarified by official department. All names and fields approved exactly as represented in source manifest."
+  ],
+  "programmeMappings": [
+    {
+      "sourceId": "IR-E-U-0013",
+      "exactInstitutionName": "Indian Institute of Technology Hyderabad",
+      "exactProgrammeName": "B. Tech in Artificial Intelligence",
+      "programmeSourceUrl": "https://ai.iith.ac.in/",
+      "canonicalCourseSlug": "b-tech-artificial-intelligence",
+      "canonicalCourseName": "B.Tech. in Artificial Intelligence",
+      "categorySlug": "engineering",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "exactInstitutionName": "Indian Institute of Technology Hyderabad",
+      "exactProgrammeName": "B.Tech in Chemical Engineering",
+      "programmeSourceUrl": "https://che.iith.ac.in/academics/curriculum",
+      "canonicalCourseSlug": "b-tech-chemical",
+      "canonicalCourseName": "B.Tech. in Chemical Engineering",
+      "categorySlug": "engineering",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "exactInstitutionName": "Indian Institute of Technology Hyderabad",
+      "exactProgrammeName": "Bachelor of Design (B Des)",
+      "programmeSourceUrl": "https://design.iith.ac.in/academics/bdes/",
+      "canonicalCourseSlug": "b-des",
+      "canonicalCourseName": "Bachelor of Design (B.Des.)",
+      "categorySlug": "design",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "exactInstitutionName": "National Institute of Technology Tiruchirappalli",
+      "exactProgrammeName": "Bachelor of Technology (Civil Engineering)",
+      "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+      "canonicalCourseSlug": "b-tech-civil",
+      "canonicalCourseName": "B.Tech. in Civil Engineering",
+      "categorySlug": "engineering",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "exactInstitutionName": "National Institute of Technology Tiruchirappalli",
+      "exactProgrammeName": "Bachelor of Technology (Mechanical Engineering)",
+      "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+      "canonicalCourseSlug": "b-tech-mechanical",
+      "canonicalCourseName": "B.Tech. in Mechanical Engineering",
+      "categorySlug": "engineering",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "exactInstitutionName": "National Institute of Technology Tiruchirappalli",
+      "exactProgrammeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+      "canonicalCourseSlug": "b-arch",
+      "canonicalCourseName": "Bachelor of Architecture (B.Arch.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "exactInstitutionName": "Indian Institute of Management Indore",
+      "exactProgrammeName": "Post Graduate Programme in Management (PGP)",
+      "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/",
+      "canonicalCourseSlug": "pgp-management",
+      "canonicalCourseName": "Post Graduate Programme in Management (PGP)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "exactInstitutionName": "Indian Institute of Management Indore",
+      "exactProgrammeName": "Post Graduate Programme in Human Resource Management (PGP-HRM)",
+      "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-human-resource-management-pgp-hrm/",
+      "canonicalCourseSlug": "pgp-hrm",
+      "canonicalCourseName": "Post Graduate Programme in Human Resource Management (PGP-HRM)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "exactInstitutionName": "Indian Institute of Management Indore",
+      "exactProgrammeName": "Five Year Integrated Programme in Management (IPM)",
+      "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/",
+      "canonicalCourseSlug": "ipm",
+      "canonicalCourseName": "Integrated Programme in Management (IPM)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Integrated",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "exactInstitutionName": "Indian Institute of Management Bodh Gaya",
+      "exactProgrammeName": "Master of Business Administration (MBA)",
+      "programmeSourceUrl": "https://iimbg.ac.in/programs/mba/",
+      "canonicalCourseSlug": "mba",
+      "canonicalCourseName": "Master of Business Administration (MBA)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "exactInstitutionName": "Indian Institute of Management Bodh Gaya",
+      "exactProgrammeName": "MBA – Digital Business and AI",
+      "programmeSourceUrl": "https://iimbg.ac.in/programs/mba-dbai/",
+      "canonicalCourseSlug": "mba-digital-business-ai",
+      "canonicalCourseName": "MBA (Digital Business and AI)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "exactInstitutionName": "Indian Institute of Management Bodh Gaya",
+      "exactProgrammeName": "MBA – Hospital & Healthcare Management",
+      "programmeSourceUrl": "https://iimbg.ac.in/programs/mba-hhm/",
+      "canonicalCourseSlug": "mba-hospital-healthcare-management",
+      "canonicalCourseName": "MBA (Hospital & Healthcare Management)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "exactInstitutionName": "National Institute of Pharmaceutical Education and Research, Mohali",
+      "exactProgrammeName": "M.S.(Pharm.) – Pharmaceutics",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "canonicalCourseSlug": "ms-pharm-pharmaceutics",
+      "canonicalCourseName": "M.S. (Pharm.) Pharmaceutics",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "exactInstitutionName": "National Institute of Pharmaceutical Education and Research, Mohali",
+      "exactProgrammeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "canonicalCourseSlug": "ms-pharm-pharmacology-toxicology",
+      "canonicalCourseName": "M.S. (Pharm.) Pharmacology & Toxicology",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "exactInstitutionName": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "exactProgrammeName": "M.S.(Pharm.) – Pharmaceutics",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "canonicalCourseSlug": "ms-pharm-pharmaceutics",
+      "canonicalCourseName": "M.S. (Pharm.) Pharmaceutics",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "exactInstitutionName": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "exactProgrammeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+      "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+      "canonicalCourseSlug": "ms-pharm-pharmacology-toxicology",
+      "canonicalCourseName": "M.S. (Pharm.) Pharmacology & Toxicology",
+      "categorySlug": "pharmacy",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "exactInstitutionName": "School of Planning & Architecture, Vijayawada",
+      "exactProgrammeName": "Bachelor of Architecture",
+      "programmeSourceUrl": "https://spav.ac.in/courseoffered.php",
+      "canonicalCourseSlug": "b-arch",
+      "canonicalCourseName": "Bachelor of Architecture (B.Arch.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "exactInstitutionName": "School of Planning & Architecture, Vijayawada",
+      "exactProgrammeName": "Bachelor of Planning",
+      "programmeSourceUrl": "https://spav.ac.in/bplanning.php",
+      "canonicalCourseSlug": "b-plan",
+      "canonicalCourseName": "Bachelor of Planning (B.Plan.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "exactInstitutionName": "College of Engineering Trivandrum",
+      "exactProgrammeName": "B.Tech in Civil Engineering",
+      "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+      "canonicalCourseSlug": "b-tech-civil",
+      "canonicalCourseName": "B.Tech. in Civil Engineering",
+      "categorySlug": "engineering",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "exactInstitutionName": "College of Engineering Trivandrum",
+      "exactProgrammeName": "B.Tech in Industrial Engineering",
+      "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+      "canonicalCourseSlug": "b-tech-industrial",
+      "canonicalCourseName": "B.Tech. in Industrial Engineering",
+      "categorySlug": "engineering",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "exactInstitutionName": "College of Engineering Trivandrum",
+      "exactProgrammeName": "B.Arch.",
+      "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+      "canonicalCourseSlug": "b-arch",
+      "canonicalCourseName": "Bachelor of Architecture (B.Arch.)",
+      "categorySlug": "architecture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "exactInstitutionName": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+      "exactProgrammeName": "BTech (Food Technology)",
+      "programmeSourceUrl": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf#page=15",
+      "canonicalCourseSlug": "b-tech-food-technology",
+      "canonicalCourseName": "B.Tech. (Food Technology)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48,
+      "normalizedStudyMode": "Full Time"
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "exactInstitutionName": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+      "exactProgrammeName": "M.Tech (Food Technology) in Food Process Engineering",
+      "programmeSourceUrl": "https://www.niftem-t.ac.in/academic_programs.php",
+      "canonicalCourseSlug": "m-tech-food-process-engineering",
+      "canonicalCourseName": "M.Tech. (Food Technology) in Food Process Engineering",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "exactInstitutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "exactProgrammeName": "B.Tech. (Food Technology and Management)",
+      "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+      "canonicalCourseSlug": "b-tech-food-technology-management",
+      "canonicalCourseName": "B.Tech. (Food Technology and Management)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "exactInstitutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "exactProgrammeName": "M.Tech. Food Plant Operations and Management (FPOM)",
+      "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+      "canonicalCourseSlug": "m-tech-food-plant-operations-management",
+      "canonicalCourseName": "M.Tech. (Food Plant Operations and Management)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "exactInstitutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "exactProgrammeName": "BBA (Honours) in Data & Business Analytics",
+      "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+      "canonicalCourseSlug": "bba-hons-data-business-analytics",
+      "canonicalCourseName": "BBA (Honours) in Data & Business Analytics",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "exactInstitutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "exactProgrammeName": "B.Tech (Food Technology) + MBA (Food & Agribusiness Management)",
+      "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+      "canonicalCourseSlug": "b-tech-food-technology-mba-agribusiness",
+      "canonicalCourseName": "B.Tech (Food Technology) + MBA (Food & Agribusiness Management)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Integrated",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "exactInstitutionName": "Kerala Agricultural University, Thrissur",
+      "exactProgrammeName": "B.Sc. (Hons.) Horticulture",
+      "programmeSourceUrl": "https://education.kau.in/sites/default/files/academicfiles/bsc_hons_horticulture_prospectus_2026.pdf#page=5",
+      "canonicalCourseSlug": "b-sc-hons-horticulture",
+      "canonicalCourseName": "B.Sc. (Hons.) Horticulture",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "exactInstitutionName": "Kerala Agricultural University, Thrissur",
+      "exactProgrammeName": "B.Sc. (Hons.) Forestry",
+      "programmeSourceUrl": "https://cohvka.kau.in/academic-programme/86",
+      "canonicalCourseSlug": "b-sc-hons-forestry",
+      "canonicalCourseName": "B.Sc. (Hons.) Forestry",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-G-U-0293",
+      "exactInstitutionName": "Central Institute of Fisheries Education, Fisheries University",
+      "exactProgrammeName": "MFSc in Aquaculture (AQC)",
+      "programmeSourceUrl": "https://www.cife.edu.in/academic-programs-disciplines",
+      "canonicalCourseSlug": "mfsc-aquaculture",
+      "canonicalCourseName": "Master of Fisheries Science (Aquaculture)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-G-U-0293",
+      "exactInstitutionName": "Central Institute of Fisheries Education, Fisheries University",
+      "exactProgrammeName": "MFSc in Fisheries Resources Management (FRM)",
+      "programmeSourceUrl": "https://www.cife.edu.in/academic-programs-disciplines",
+      "canonicalCourseSlug": "mfsc-fisheries-resources-management",
+      "canonicalCourseName": "Master of Fisheries Science (Fisheries Resources Management)",
+      "categorySlug": "agriculture",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 24
+    },
+    {
+      "sourceId": "IR-N-C-6548",
+      "exactInstitutionName": "Mahatma Gandhi P.G. Institute of Dental Sciences",
+      "exactProgrammeName": "BDS",
+      "programmeSourceUrl": "https://mgpgi.py.gov.in/about-us",
+      "canonicalCourseSlug": "bds",
+      "canonicalCourseName": "Bachelor of Dental Surgery (BDS)",
+      "categorySlug": "medical",
+      "strategy": "reuse-existing-exact-bds",
+      "level": "Undergraduate",
+      "durationMonths": 60
+    },
+    {
+      "sourceId": "IR-N-C-6548",
+      "exactInstitutionName": "Mahatma Gandhi P.G. Institute of Dental Sciences",
+      "exactProgrammeName": "MDS",
+      "programmeSourceUrl": "https://mgpgi.py.gov.in/about-us",
+      "canonicalCourseSlug": "mds",
+      "canonicalCourseName": "Master of Dental Surgery (MDS)",
+      "categorySlug": "dental",
+      "strategy": "exact-specific-course",
+      "level": "Postgraduate",
+      "durationMonths": 36
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "exactInstitutionName": "Hindu College",
+      "exactProgrammeName": "B.Sc.(H) Physics",
+      "programmeSourceUrl": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+      "canonicalCourseSlug": "b-sc-hons-physics",
+      "canonicalCourseName": "B.Sc. (Hons.) Physics",
+      "categorySlug": "science",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "exactInstitutionName": "Hindu College",
+      "exactProgrammeName": "B.Sc. Physical Science with Electronics",
+      "programmeSourceUrl": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+      "canonicalCourseSlug": "b-sc-physical-science-electronics",
+      "canonicalCourseName": "B.Sc. Physical Science with Electronics",
+      "categorySlug": "science",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "exactInstitutionName": "Lady Shri Ram College For Women",
+      "exactProgrammeName": "Bachelor of Elementary Education (B.El.Ed)",
+      "programmeSourceUrl": "https://lsr.edu.in/admissions/discipline-profiles/",
+      "canonicalCourseSlug": "b-el-ed",
+      "canonicalCourseName": "Bachelor of Elementary Education (B.El.Ed)",
+      "categorySlug": "education",
+      "strategy": "exact-specific-course",
+      "level": "Integrated",
+      "durationMonths": 48
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "exactInstitutionName": "Lady Shri Ram College For Women",
+      "exactProgrammeName": "B.Com. (Hons.)",
+      "programmeSourceUrl": "https://lsr.edu.in/admissions/courses-offered/",
+      "canonicalCourseSlug": "b-com-hons",
+      "canonicalCourseName": "B.Com (Hons)",
+      "categorySlug": "management",
+      "strategy": "exact-specific-course",
+      "level": "Undergraduate",
+      "durationMonths": 48
+    }
+  ]
+}

@@ -56,8 +56,8 @@ describe('student booking authorization at server action boundary', () => {
         expect(await cancelBookingAction({ bookingId, reason: 'Cannot attend' })).toMatchObject({ ok: true });
         expect(mocks.cancel).toHaveBeenCalledWith(bookingId, 'Cannot attend', owner.id);
         mocks.actor = null;
-        mocks.create.mockResolvedValue({ reference: 'GUEST', scheduledAt: new Date(Date.now() + 3600_000) });
-        expect(await createBookingAction({ name: 'Guest', phone: '9876543210', scheduledAt: new Date(Date.now() + 3600_000).toISOString(), consent: true, idempotencyKey: 'guest-form-1' })).toMatchObject({ ok: true });
+        mocks.create.mockResolvedValue({ reference: 'GUEST', scheduledAt: new Date(Date.now() + 3600_000), status: 'requested' });
+        expect(await createBookingAction({ name: 'Guest', phone: '9876543210', scheduledAt: new Date(Date.now() + 3600_000).toISOString(), consent: true, idempotencyKey: 'guest-form-1' })).toMatchObject({ ok: true, data: { status: 'requested', reference: 'GUEST' }, message: 'Request received. Your preferred time is not yet confirmed.' });
         expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({ userId: undefined }));
     });
 });

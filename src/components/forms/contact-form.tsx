@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CheckCircle2, Send } from 'lucide-react';
 import {
     CONTACT_SUBJECT_OPTIONS,
@@ -26,7 +27,10 @@ export interface ContactFormProps {
  * the single source of truth for what actually gets stored.
  */
 export function ContactForm({ consentText, className }: ContactFormProps) {
-    const mountedAt = useRef<number>(Date.now());
+    const mountedAt = useRef(0);
+    const id = useId();
+    const successRef = useRef<HTMLDivElement>(null);
+    const errorRef = useRef<HTMLParagraphElement>(null);
     const [success, setSuccess] = useState<string | null>(null);
     const [serverError, setServerError] = useState<string | null>(null);
 
@@ -53,16 +57,22 @@ export function ContactForm({ consentText, className }: ContactFormProps) {
         mountedAt.current = Date.now();
     }, []);
 
+    useEffect(() => { if (success) successRef.current?.focus(); }, [success]);
+    useEffect(() => { if (serverError) errorRef.current?.focus(); }, [serverError]);
+
     const onSubmit = async (values: ContactFormValues) => {
         setServerError(null);
 
-        const result = await submitContactAction({
-            ...values,
-            elapsedMs: Date.now() - mountedAt.current,
-        });
+        let result: Awaited<ReturnType<typeof submitContactAction>>;
+        try {
+            result = await submitContactAction({ ...values, elapsedMs: Date.now() - mountedAt.current });
+        } catch {
+            setServerError('Unable to confirm receipt. Your details are still here; please try again.');
+            return;
+        }
 
         if (result.ok) {
-            setSuccess(result.message ?? 'Message sent. Our team will reply shortly.');
+            setSuccess('Your message has been recorded. Keep an eye on the contact details you provided for a response.');
             reset();
             return;
         }
@@ -82,15 +92,15 @@ export function ContactForm({ consentText, className }: ContactFormProps) {
                     'rounded-panel border border-line bg-white p-5 text-center shadow-card md:p-6',
                     className,
                 )}
-                role="status"
+                ref={successRef} tabIndex={-1} role="status"
                 aria-live="polite"
             >
                 <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-50 text-green">
                     <CheckCircle2 className="h-6 w-6" aria-hidden />
                 </span>
-                <h2 className="mt-3 text-[16px] font-bold text-ink">Message sent</h2>
+                <h2 className="mt-3 text-[16px] font-bold text-ink">Message received</h2>
                 <p className="mx-auto mt-1 max-w-sm text-[13px] text-ink-soft">{success}</p>
-                <Button variant="outline" size="md" className="mt-4" onClick={() => setSuccess(null)}>
+                <Button variant="outline" size="md" className="mt-4" onClick={() => { mountedAt.current = Date.now(); setSuccess(null); }}>
                     Send another message
                 </Button>
             </div>
@@ -102,116 +112,117 @@ export function ContactForm({ consentText, className }: ContactFormProps) {
             <div className="mb-4">
                 <h2 className="text-[16px] font-extrabold leading-tight text-ink">Send us a message</h2>
                 <p className="mt-1 text-[12.5px] text-ink-soft">
-                    Fill in the form and our support team will reply within one working day.
+                    Share your question with our team. Required fields are marked *.
                 </p>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-3.5" noValidate>
+            <form aria-busy={isSubmitting} onSubmit={(event) => { void handleSubmit(onSubmit)(event); }} className="space-y-3.5" noValidate>
                 <div className="grid gap-3.5 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                        <Label htmlFor="contact-name" required>
+                        <Label htmlFor={`${id}-name`} required>
                             Full name
                         </Label>
                         <Input
-                            id="contact-name"
+                            id={`${id}-name`}
                             placeholder="e.g. Ananya Sharma"
-                            autoComplete="name"
+                            autoComplete="name" required
                             invalid={Boolean(errors.name)}
-                            aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                            aria-describedby={errors.name ? `${id}-name-error` : undefined}
                             {...register('name')}
                         />
-                        <FieldError id="contact-name-error" message={errors.name?.message} />
+                        <FieldError id={`${id}-name-error`} message={errors.name?.message} />
                     </div>
 
                     <div className="space-y-1.5">
-                        <Label htmlFor="contact-email" required>
+                        <Label htmlFor={`${id}-email`} required>
                             Email address
                         </Label>
                         <Input
-                            id="contact-email"
+                            id={`${id}-email`}
                             type="email"
                             placeholder="you@example.com"
-                            autoComplete="email"
+                            autoComplete="email" required
                             invalid={Boolean(errors.email)}
-                            aria-describedby={errors.email ? 'contact-email-error' : undefined}
+                            aria-describedby={errors.email ? `${id}-email-error` : undefined}
                             {...register('email')}
                         />
-                        <FieldError id="contact-email-error" message={errors.email?.message} />
+                        <FieldError id={`${id}-email-error`} message={errors.email?.message} />
                     </div>
 
                     <div className="space-y-1.5">
-                        <Label htmlFor="contact-phone">Mobile number (optional)</Label>
+                        <Label htmlFor={`${id}-phone`}>Mobile number (optional)</Label>
                         <Input
-                            id="contact-phone"
+                            id={`${id}-phone`}
                             type="tel"
                             inputMode="numeric"
                             placeholder="10-digit mobile number"
                             autoComplete="tel"
                             invalid={Boolean(errors.phone)}
-                            aria-describedby={errors.phone ? 'contact-phone-error' : 'contact-phone-hint'}
+                            aria-describedby={errors.phone ? `${id}-phone-error` : `${id}-phone-hint`}
                             {...register('phone')}
                         />
                         {errors.phone ? (
-                            <FieldError id="contact-phone-error" message={errors.phone.message} />
+                            <FieldError id={`${id}-phone-error`} message={errors.phone.message} />
                         ) : (
-                            <p id="contact-phone-hint" className="text-[11.5px] text-ink-soft">
+                            <p id={`${id}-phone-hint`} className="text-[11.5px] text-ink-soft">
                                 Add it if you would rather get a call back.
                             </p>
                         )}
                     </div>
 
                     <div className="space-y-1.5">
-                        <Label htmlFor="contact-subject" required>
+                        <Label htmlFor={`${id}-subject`} required>
                             What is this about?
                         </Label>
                         <Select
-                            id="contact-subject"
+                            id={`${id}-subject`}
                             options={CONTACT_SUBJECT_OPTIONS}
                             invalid={Boolean(errors.subject)}
-                            aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
+                            aria-describedby={errors.subject ? `${id}-subject-error` : undefined}
                             {...register('subject')}
                         />
-                        <FieldError id="contact-subject-error" message={errors.subject?.message} />
+                        <FieldError id={`${id}-subject-error`} message={errors.subject?.message} />
                     </div>
                 </div>
 
                 <div className="space-y-1.5">
-                    <Label htmlFor="contact-message" required>
+                    <Label htmlFor={`${id}-message`} required>
                         Your message
                     </Label>
                     <Textarea
-                        id="contact-message"
-                        rows={6}
+                        id={`${id}-message`}
+                        rows={6} required maxLength={4000}
                         placeholder="Share your question with as much detail as you can — course, exam, city or college names help us answer faster."
                         invalid={Boolean(errors.message)}
-                        aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                        aria-describedby={errors.message ? `${id}-message-error` : undefined}
                         {...register('message')}
                     />
-                    <FieldError id="contact-message-error" message={errors.message?.message} />
+                    <FieldError id={`${id}-message-error`} message={errors.message?.message} />
                 </div>
 
                 {/* Honeypot: visually hidden, not display:none, so bots still fill it */}
                 <div aria-hidden className="pointer-events-none absolute left-[-9999px] h-0 w-0 overflow-hidden">
-                    <label htmlFor="contact-website">Website</label>
-                    <input id="contact-website" tabIndex={-1} autoComplete="off" {...register('website')} />
+                    <label htmlFor={`${id}-website`}>Website</label>
+                    <input id={`${id}-website`} tabIndex={-1} autoComplete="off" {...register('website')} />
                 </div>
 
                 <div className="flex items-start gap-2.5 rounded-[10px] border border-line bg-muted/50 px-3 py-2.5">
                     <Checkbox
-                        id="contact-consent"
-                        className="h-5 w-5"
+                        id={`${id}-consent`}
+                        className="h-5 w-5" required
                         invalid={Boolean(errors.consent)}
-                        aria-describedby={errors.consent ? 'contact-consent-error' : undefined}
+                        aria-describedby={errors.consent ? `${id}-consent-error` : undefined}
                         {...register('consent')}
                     />
-                    <label htmlFor="contact-consent" className="text-[11.5px] leading-relaxed text-ink-soft">
-                        {consentText}
+                    <label htmlFor={`${id}-consent`} className="text-[11.5px] leading-relaxed text-ink-soft">
+                        {consentText.trim() || 'I agree to be contacted about this message.'}
                     </label>
                 </div>
-                <FieldError id="contact-consent-error" message={errors.consent?.message} />
+                <FieldError id={`${id}-consent-error`} message={errors.consent?.message} />
 
+                <p className="text-xs text-ink-soft">Review our <Link href="/privacy-policy" className="font-bold text-navy-700 underline">Privacy Policy</Link> before sharing your details.</p>
                 {serverError ? (
-                    <p role="alert" className="text-[12.5px] font-semibold text-red-alert">
+                    <p ref={errorRef} tabIndex={-1} role="alert" className="rounded-lg bg-orange-50 p-3 text-[12.5px] font-semibold text-red-alert">
                         {serverError}
                     </p>
                 ) : null}

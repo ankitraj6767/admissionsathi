@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { registerUploadedAsset } from '@/services/media.service';
-import { fileKind, uploadFile, validateUpload } from '@/lib/storage';
+import { fileKind, uploadFile, UploadInputError } from '@/lib/storage';
+import { isSameOriginMediaUpload, parseMediaUpload, readBoundedMediaMultipart } from '@/lib/storage/multipart';
 import { getCurrentActor } from '@/lib/auth/session';
-import { can } from '@/lib/auth/rbac';
+import { can, isStaff } from '@/lib/auth/rbac';
 import { recordAudit } from '@/services/audit.service';
 import { rateLimit } from '@/lib/rate-limit';
 import { logger } from '@/lib/logger';
@@ -16,9 +17,10 @@ export const dynamic = 'force-dynamic';
  * Validation runs before storage; the DB record is written after a successful upload.
  */
 export async function POST(request: NextRequest) {
+    if (!isSameOriginMediaUpload(request)) return NextResponse.json({ error: 'Cross-origin media upload is not allowed.' }, { status: 403 });
     const actor = await getCurrentActor();
     if (!actor) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
-    if (!can(actor, 'media.manage')) {
+    if (!isStaff(actor) || !can(actor, 'media.manage')) {
         return NextResponse.json({ error: 'You do not have permission to upload media.' }, { status: 403 });
     }
 
@@ -28,21 +30,7 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-        const formData = await request.formData();
-        const file = formData.get('file');
-        const folder = String(formData.get('folder') ?? '/');
-        const altText = String(formData.get('altText') ?? '');
-        const tags = String(formData.get('tags') ?? '')
-            .split(',')
-            .map((tag) => tag.trim())
-            .filter(Boolean);
-
-        if (!(file instanceof File)) {
-            return NextResponse.json({ error: 'No file received.' }, { status: 400 });
-        }
-
-        const validationError = validateUpload({ type: file.type, size: file.size, name: file.name });
-        if (validationError) return NextResponse.json({ error: validationError }, { status: 400 });
+        const { file, folder, altText, tags } = parseMediaUpload(await readBoundedMediaMultipart(request));
 
         const stored = await uploadFile(file, folder);
 
@@ -83,9 +71,9 @@ export async function POST(request: NextRequest) {
             },
         });
     } catch (error) {
-        logger.error('media.upload_failed', {
-            error: error instanceof Error ? error.message : String(error),
-        });
+        if (error instanceof UploadInputError) return NextResponse.json({ error: error.message }, { status: error.status });
+        // Provider errors can contain credentials or raw upload details.
+        logger.error('media.upload_failed', { actorId: actor.id });
         return NextResponse.json({ error: 'Upload failed. Please try again.' }, { status: 500 });
     }
 }

@@ -14,6 +14,7 @@ import { displayHost } from '@/lib/url';
 import { publicNewsSource, publicNewsInternalPath } from '@/lib/news-destination';
 import { siteConfig } from '@/config/site';
 import { isBlankHtml } from '@/lib/html/policy';
+import { structuredDate } from '@/lib/seo/evidence';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
@@ -33,7 +34,9 @@ export async function generateMetadata({
         description: post.seo?.description ?? post.summary,
         path: `/news/${post.slug}`,
         type: 'article',
-        publishedTime: new Date(post.publishDate).toISOString(),
+        publishedTime: structuredDate(post.publishDate),
+        noIndex: post.seo?.noIndex,
+        noFollow: post.seo?.noFollow,
     });
 }
 
@@ -52,11 +55,12 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                 data={[
                     buildArticleJsonLd({
                         title: post.title,
+                        kind: 'news',
                         slug: post.slug,
                         excerpt: post.summary,
                         contentHtml: post.contentHtml,
                         publishedAt: post.publishDate,
-                        updatedAt: post.updatedAt,
+                        sourceUrl: source ?? undefined,
                     }),
                     buildBreadcrumbJsonLd([
                         { label: 'Home', href: '/' },
@@ -87,7 +91,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                                 <Badge tone="navy">
                                     {TRENDING_CATEGORY_LABELS[post.category as TrendingCategory] ?? post.category}
                                 </Badge>
-                                <span>Published {formatDate(post.publishDate)}</span>
+                                {structuredDate(post.publishDate) ? <span>Published {formatDate(post.publishDate)}</span> : <span>Publication date not recorded</span>}
                                 {post.expiryDate ? <span>Listed notice end: {formatDate(post.expiryDate)}</span> : null}
                             </p>
 

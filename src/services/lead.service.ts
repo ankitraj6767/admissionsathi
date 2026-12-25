@@ -62,12 +62,14 @@ function scoreLead(input: {
  * timeline and acknowledgement notifications.
  */
 export async function createLeadFromForm(
-    input: LeadFormInput & { userId?: string },
+    input: LeadFormInput & { userId?: string; predictionSessionId?: string },
+    options: { notifyStudent?: boolean } = {},
 ): Promise<CreateLeadResult> {
     // 1. Idempotency — a resubmitted form returns the original lead.
     const existing = await findLeadByIdempotencyKey(input.idempotencyKey);
     if (existing) {
         if ((existing.user ? String(existing.user) : undefined) !== input.userId
+            || (existing.predictionSession ? String(existing.predictionSession) : undefined) !== input.predictionSessionId
             || existing.phoneNormalized !== normalizePhone(input.phone)
             || (existing.email ?? '').toLowerCase() !== (input.email ?? '').toLowerCase()) {
             throw new ConflictError('Unable to reuse this enquiry request. Please start a new enquiry.');
@@ -106,6 +108,7 @@ export async function createLeadFromForm(
     const lead = await createLead({
         reference,
         user: toObjectId(input.userId),
+        predictionSession: toObjectId(input.predictionSessionId),
         name: input.name,
         phone: input.phone,
         phoneNormalized,
@@ -184,7 +187,7 @@ export async function createLeadFromForm(
         supportPhone,
     };
 
-    if (input.email) {
+    if (options.notifyStudent !== false && input.email) {
         await queueNotification({
             event: 'lead.acknowledgement',
             channel: 'email',
@@ -198,7 +201,7 @@ export async function createLeadFromForm(
         });
     }
 
-    await queueNotification({
+    if (options.notifyStudent !== false) await queueNotification({
         event: 'lead.acknowledgement',
         channel: 'whatsapp',
         to: input.phone,

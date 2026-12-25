@@ -140,16 +140,23 @@ export function matchesCatalogTerm(row: Candidate, term: string, kind: CatalogKi
 }
 /** Exact/prefix name before descriptive/location matches. No unsupported ratings or pay-to-rank. */
 export function rankCatalogCandidates<T extends Candidate>(rows: readonly T[], terms: readonly string[], kind: CatalogKind, limit: number): T[] {
-    const bounded = boundedSearchTerms(terms);
-    const score = (row: T): number => Math.max(-1, ...bounded.map((term, index) => {
-        if (!matchesCatalogTerm(row, term, kind)) return -1;
-        const query = normalizeCatalogTerm(term);
-        const names = [row.name, row.shortName ?? '', ...(row.aliases ?? [])].map(normalizeCatalogTerm);
-        const exact = names.includes(query);
-        const prefix = names.some((name) => name.startsWith(query));
-        const allName = catalogPatterns(term, kind).every((rx) => [row.name, row.shortName ?? '', ...(row.aliases ?? [])].some((n) => rx.test(n)));
-        return (exact ? 400 : prefix ? 300 : allName ? 200 : 100) - index;
-    }));
+    const prepared = boundedSearchTerms(terms).map((term, index) => ({
+        query: normalizeCatalogTerm(term), patterns: catalogPatterns(term, kind), index,
+    })).filter((term) => term.patterns.length > 0);
+    const score = (row: T): number => {
+        const fields = values(row, kind);
+        const nameFields = [row.name, row.shortName ?? '', ...(row.aliases ?? [])];
+        const names = nameFields.map(normalizeCatalogTerm);
+        let best = -1;
+        for (const { query, patterns, index } of prepared) {
+            if (!patterns.every((rx) => fields.some((value) => rx.test(value)))) continue;
+            const exact = names.includes(query);
+            const prefix = names.some((name) => name.startsWith(query));
+            const allName = patterns.every((rx) => nameFields.some((name) => rx.test(name)));
+            best = Math.max(best, (exact ? 400 : prefix ? 300 : allName ? 200 : 100) - index);
+        }
+        return best;
+    };
     return rows.map((row) => ({ row, score: score(row) }))
         .filter((entry) => entry.score >= 0)
         .sort((a, b) => b.score - a.score || a.row.name.localeCompare(b.row.name) || (a.row.slug ?? '').localeCompare(b.row.slug ?? ''))

@@ -9,7 +9,8 @@ import {
     type MediaListArgs,
 } from '@/db/repositories/site.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { deleteFile } from '@/lib/storage';
+import { ConflictError, NotFoundError } from '@/lib/action-helpers';
+import { normalizeMediaFolder, safeLibraryMediaUrl } from '@/lib/storage/policy';
 import type { MediaAssetDoc } from '@/db/models/site.model';
 import type { Paginated } from '@/types/common';
 
@@ -45,7 +46,10 @@ export async function registerUploadedAsset(values: {
     altText?: string;
     uploadedBy?: string;
 }): Promise<MediaAssetDoc> {
-    const created = await createMediaAsset({ folder: '/', ...values });
+    const folder = normalizeMediaFolder(values.folder ?? '/');
+    const url = safeLibraryMediaUrl(values.url, values.mimeType);
+    if (!folder || !url) throw new ConflictError('Invalid stored media metadata.');
+    const created = await createMediaAsset({ ...values, folder, url, secureUrl: url });
     return toPlain(created);
 }
 
@@ -53,7 +57,13 @@ export async function updateAssetMetadata(
     id: string,
     values: { altText?: string; caption?: string; folder?: string; tags?: string[] },
 ): Promise<void> {
-    await updateMediaAsset(id, values);
+    const patch = { ...values };
+    if (values.folder !== undefined) {
+        const folder = normalizeMediaFolder(values.folder);
+        if (!folder) throw new ConflictError('Use letters, numbers, hyphens or underscores in media folders.');
+        patch.folder = folder;
+    }
+    if (!(await updateMediaAsset(id, patch))) throw new NotFoundError('Media asset not found.');
 }
 
 export type RemoveAssetResult =
@@ -61,34 +71,23 @@ export type RemoveAssetResult =
     | { ok: false; code: 'NOT_FOUND' | 'IN_USE'; reason: string; usageCount: number };
 
 /**
- * Deletes the stored file and soft-deletes the library row.
- *
- * Media referenced by published content is never removed, so pages cannot end up
- * pointing at a missing file. The row itself is only soft-deleted, which keeps
- * the audit trail and lets an operator recover a mistake. Storage failures are
- * swallowed on purpose: an orphaned remote object must not block the delete.
- * Callers surface `reason` and switch on `code`.
+ * Archive only. Usage metadata is incomplete because content may also embed raw
+ * URLs in HTML, page settings or images. Physical deletion could break live
+ * records. Existing public URLs therefore deliberately remain accessible.
  */
 export async function removeAsset(id: string, actorId?: string): Promise<RemoveAssetResult> {
     const asset = await findMediaAsset(id);
-    if (!asset) {
-        return { ok: false, code: 'NOT_FOUND', reason: 'Media asset not found.', usageCount: 0 };
-    }
+    if (!asset) return { ok: false, code: 'NOT_FOUND', reason: 'Media asset not found.', usageCount: 0 };
 
-    if (asset.usageCount > 0) {
-        return {
-            ok: false,
-            code: 'IN_USE',
-            reason: `This asset is used in ${asset.usageCount} place(s). Replace those references before deleting.`,
-            usageCount: asset.usageCount,
-        };
-    }
+    const knownUses = Math.max(asset.usageCount ?? 0, asset.usedIn?.length ?? 0);
+    if (knownUses > 0) return {
+        ok: false, code: 'IN_USE',
+        reason: `This asset has ${knownUses} recorded reference(s). Review those references before archiving.`,
+        usageCount: knownUses,
+    };
 
-    await deleteFile({ provider: asset.provider, providerPublicId: asset.providerPublicId }).catch(
-        () => undefined,
-    );
-
-    await softDeleteMediaAsset(id, actorId);
-
+    if (!(await softDeleteMediaAsset(id, actorId))) return {
+        ok: false, code: 'IN_USE', reason: 'The asset changed or was already archived. Reload the library and try again.', usageCount: 0,
+    };
     return { ok: true, originalName: asset.originalName };
 }

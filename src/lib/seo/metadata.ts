@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
+import { localCanonicalPath, structuredWebUrl, structuredPublicationDates } from './evidence';
 import { truncate } from '@/lib/utils';
 
 export interface MetadataInput {
@@ -20,19 +21,22 @@ export interface MetadataInput {
 
 /** Single place that builds canonical URLs, OG/Twitter cards and robots directives. */
 export function buildMetadata(input: MetadataInput): Metadata {
-    const canonicalPath = input.path.startsWith('/') ? input.path : `/${input.path}`;
+    const canonicalPath = localCanonicalPath(input.path);
+    const noIndex = input.noIndex || !canonicalPath;
+    const image = structuredWebUrl(input.ogImage);
+    const dates = structuredPublicationDates(input.publishedTime, input.modifiedTime);
     const description = truncate(input.description?.trim() || siteConfig.description, 300);
-    const images = input.ogImage ? [{ url: input.ogImage }] : undefined;
+    const images = image ? [{ url: image }] : undefined;
 
     const metadata: Metadata = {
         title: input.title,
         description,
         keywords: input.keywords,
-        alternates: { canonical: canonicalPath },
+        alternates: canonicalPath ? { canonical: canonicalPath } : undefined,
         robots: {
-            index: !input.noIndex,
+            index: !noIndex,
             follow: !input.noFollow,
-            googleBot: { index: !input.noIndex, follow: !input.noFollow },
+            googleBot: { index: !noIndex, follow: !input.noFollow },
         },
         openGraph: {
             type: input.type ?? 'website',
@@ -44,8 +48,8 @@ export function buildMetadata(input: MetadataInput): Metadata {
             images,
             ...(input.type === 'article'
                 ? {
-                    publishedTime: input.publishedTime,
-                    modifiedTime: input.modifiedTime,
+                    publishedTime: dates.datePublished,
+                    modifiedTime: dates.dateModified,
                     authors: input.authors,
                 }
                 : {}),
@@ -55,16 +59,16 @@ export function buildMetadata(input: MetadataInput): Metadata {
             title: input.title,
             description,
             site: siteConfig.twitter,
-            images: input.ogImage ? [input.ogImage] : undefined,
+            images: image ? [image] : undefined,
         },
     };
 
-    if (input.pagination && input.pagination.totalPages > 1) {
+    if (canonicalPath && input.pagination && input.pagination.totalPages > 1) {
         const { page, totalPages } = input.pagination;
         const separator = canonicalPath.includes('?') ? '&' : '?';
-        metadata.alternates = {
-            canonical: page > 1 ? `${canonicalPath}${separator}page=${page}` : canonicalPath,
-        };
+        const paginatedCanonical = page > 1 ? `${canonicalPath}${separator}page=${page}` : canonicalPath;
+        metadata.alternates = { canonical: paginatedCanonical };
+        if (metadata.openGraph) metadata.openGraph.url = paginatedCanonical;
         metadata.other = {
             ...(page > 1
                 ? { 'link:prev': `${canonicalPath}${page - 1 > 1 ? `${separator}page=${page - 1}` : ''}` }

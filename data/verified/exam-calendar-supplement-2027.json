@@ -1,0 +1,63 @@
+{
+  "cycle": 2027,
+  "verifiedOn": "2026-12-26",
+  "exams": [
+    {
+      "slug": "cuet-pg",
+      "officialWebsite": "https://nta.gov.in/exams/cuet-pg/",
+      "conductingBody": "National Testing Agency",
+      "identitySource": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+      "cycleNote": "The NTA notice dated 21 December 2026 lists a tentative CUET PG schedule for postgraduate admissions. Verify revisions and individual exam details with NTA. This reviewed notice is kept separate from the database-backed exam identity import until the exact catalogue identity can be reviewed.",
+      "events": [
+        {
+          "key": "registration",
+          "event": "CUET PG application window",
+          "date": "2026-12-21",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-11T23:50:00+05:30",
+          "note": "The application and payment deadline in the notice is 11 January at 11:50 PM IST. Confirm updates on the portal."
+        },
+        {
+          "key": "late-registration",
+          "event": "CUET PG late application window",
+          "date": "2027-01-12",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-15T23:50:00+05:30",
+          "note": "The issuer describes this as a late submission window."
+        },
+        {
+          "key": "correction",
+          "event": "CUET PG correction window",
+          "date": "2027-01-16",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-18T23:50:00+05:30"
+        },
+        {
+          "key": "city",
+          "event": "CUET PG exam city announcement",
+          "date": "2027-02-10",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "admit",
+          "event": "CUET PG admit card availability",
+          "date": "2027-02-23",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "exam-start",
+          "event": "CUET PG examination begins",
+          "date": "2027-03-02",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "note": "The notice gives an onward start date, not an end date or an individual exam schedule. Check the admit card."
+        }
+      ]
+    }
+  ]
+}

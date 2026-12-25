@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "classificationSource": "https://www.financialservices.gov.in/public-sector-banks",
+  "scope": "identity-only",
+  "providers": [
+    {
+      "slug": "state-bank-of-india",
+      "name": "State Bank of India",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://sbi.bank.in/web/student-platform/sbi-student-loan-scheme",
+      "sourceAccess": "issuer-indexed",
+      "sourceNote": "SBI's official Student Loan Scheme page was identified in the issuer index; direct automated re-opening was unavailable. Public-sector identity confirmed from the Department of Financial Services bank list. Identity and education-loan information only; terms not verified."
+    },
+    {
+      "slug": "punjab-national-bank",
+      "name": "Punjab National Bank",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://pnb.bank.in/CF_education_loan.aspx",
+      "sourceAccess": "issuer-page",
+      "sourceNote": "Official PNB education-loan listing and Department of Financial Services public-sector bank list. Identity and education-loan information only; terms not verified."
+    },
+    {
+      "slug": "bank-of-baroda",
+      "name": "Bank of Baroda",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://bankofbaroda.bank.in/loans/education-loan",
+      "sourceAccess": "issuer-page",
+      "sourceNote": "Official Bank of Baroda education-loan listing and Department of Financial Services public-sector bank list. Identity and education-loan information only; terms not verified."
+    },
+    {
+      "slug": "canara-bank",
+      "name": "Canara Bank",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://www.canarabank.bank.in/pages/pradhan-mantri-vidyalaxmi-scheme",
+      "sourceAccess": "issuer-page",
+      "sourceNote": "Official Canara Bank PM-Vidyalaxmi education-loan information and Department of Financial Services public-sector bank list. Identity and education-loan information only; terms not verified."
+    },
+    {
+      "slug": "union-bank-of-india",
+      "name": "Union Bank of India",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://www.unionbankofindia.bank.in/en/listing/education-loan",
+      "sourceAccess": "issuer-page",
+      "sourceNote": "Official Union Bank of India education-loan listing and Department of Financial Services public-sector bank list. Identity and education-loan information only; terms not verified."
+    },
+    {
+      "slug": "indian-bank",
+      "name": "Indian Bank",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://indianbank.bank.in/en/education-loan",
+      "sourceAccess": "issuer-page",
+      "sourceNote": "Official Indian Bank education-loan listing and Department of Financial Services public-sector bank list. Identity and education-loan information only; terms not verified."
+    },
+    {
+      "slug": "central-bank-of-india",
+      "name": "Central Bank of India",
+      "providerType": "Public Bank",
+      "sourceUrl": "https://centralbank.bank.in/en/cent-vidyarthi",
+      "sourceAccess": "issuer-page",
+      "sourceNote": "Official Central Bank of India Cent Vidyarthi education-loan information and Department of Financial Services public-sector bank list. Identity and education-loan information only; terms not verified."
+    }
+  ]
+}

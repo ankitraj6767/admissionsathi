@@ -47,6 +47,10 @@ const stateMeta = {
   'Jammu and Kashmir':{ code:'JK', region:'North', isUnionTerritory:true },
   // Official India directory code HP; Survey of India locates the state in the North.
   'Himachal Pradesh':{ code:'HP', region:'North', isUnionTerritory:false },
+  // Government state codes and Ministry of Development of North Eastern Region classification.
+  Meghalaya:{ code:'ML', region:'North-East', isUnionTerritory:false },
+  Mizoram:{ code:'MZ', region:'North-East', isUnionTerritory:false },
+  Manipur:{ code:'MN', region:'North-East', isUnionTerritory:false },
 };
 const affected = ['colleges','rankings','states','cities','coursecategories'];
 const categoryMeta={dental:'Dental',architecture:'Architecture and Planning',agriculture:'Agriculture and Allied Sectors'};

@@ -13,9 +13,9 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'Book Free Counselling — Talk to an Admission Expert',
+    title: 'Request Free Admission Counselling',
     description:
-        'Book a free 30-minute counselling session with an Admission Sathi expert. Get help with course selection, college shortlisting, entrance exams, counselling rounds and education loans.',
+        'Request a free counselling session with Admission Sathi. Get help with course selection, college shortlisting, entrance exams, counselling rounds and education loans.',
     path: '/book-counselling',
 });
 
@@ -48,9 +48,10 @@ export default async function BookCounsellingPage({
             />
 
             <PageHeader
-                eyebrow="100% free"
-                title="Book your free counselling session"
-                description="One-to-one guidance from counsellors who work on admissions every day. No charge, no obligation."
+                variant="directory"
+                eyebrow="Free admission guidance"
+                title="Request your free counselling session"
+                description="Choose a topic and preferred time. Submit your contact details to request a session; the team confirms availability separately."
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Counselling', href: '/counselling' },
@@ -59,8 +60,14 @@ export default async function BookCounsellingPage({
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    <Suspense fallback={<div role="status">Loading available times…</div>}>
+                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+                    {query.counsellor && !counsellor ? (
+                        <section className="rounded-panel border border-line bg-white p-5">
+                            <h2 className="font-extrabold text-navy-900">This counsellor is not available to request</h2>
+                            <p className="mt-2 text-sm text-ink-soft">The selected profile may no longer be published. Start a new general request rather than silently changing your preferred counsellor.</p>
+                            <Link href="/book-counselling" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Start a general request</Link>
+                        </section>
+                    ) : <Suspense fallback={<div role="status">Loading available times…</div>}>
                         <ReferredBookingForm
                             slots={slots}
                             courses={courses}
@@ -68,17 +75,18 @@ export default async function BookCounsellingPage({
                             consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
                             counsellorSlug={counsellor?.slug}
                             counsellorName={counsellor?.name}
+                            sessionMinutes={counsellor?.freeSessionMinutes}
                         />
-                    </Suspense>
+                    </Suspense>}
 
                     <aside className="space-y-4">
-                        <SectionCard title="What you get" icon="BadgeCheck">
+                        <SectionCard title="Topics you can discuss" icon="BadgeCheck">
                             <ul className="space-y-2 text-[12.5px] text-ink-soft">
                                 <li className="flex gap-2">
-                                    <span className="text-green">✓</span> A shortlist matched to your score and budget
+                                    <span className="text-green">✓</span> Shortlisting by score and budget
                                 </li>
                                 <li className="flex gap-2">
-                                    <span className="text-green">✓</span> Clarity on eligibility and documents
+                                    <span className="text-green">✓</span> Eligibility and document requirements
                                 </li>
                                 <li className="flex gap-2">
                                     <span className="text-green">✓</span> Counselling round strategy and backup options
@@ -90,6 +98,7 @@ export default async function BookCounsellingPage({
                         </SectionCard>
 
                         <SectionCard title="Our counsellors" icon="Users">
+                            {counsellors.length === 0 && <p className="text-sm text-ink-soft">No counsellor profiles are listed currently.</p>}
                             <ul className="space-y-2">
                                 {counsellors.slice(0, 5).map((item) => (
                                     <li key={String(item._id)}>
@@ -98,11 +107,11 @@ export default async function BookCounsellingPage({
                                             className="block rounded-[10px] border border-line px-3 py-2 transition-colors hover:border-navy-200 hover:bg-muted/50"
                                         >
                                             <span className="flex items-center justify-between gap-2">
-                                                <span className="truncate text-[12.5px] font-bold text-ink">{item.name}</span>
-                                                <Badge tone="green">{item.rating.average.toFixed(1)}★</Badge>
+                                                <span className="min-w-0 break-words text-[12.5px] font-bold text-ink">{item.name}</span>
+                                                {item.rating?.count > 0 && item.rating.average > 0 ? <Badge tone="green">{item.rating.average.toFixed(1)}★</Badge> : null}
                                             </span>
-                                            <span className="mt-0.5 block truncate text-[11px] text-ink-soft">
-                                                {item.designation} • {item.experienceYears}+ yrs
+                                            <span className="mt-0.5 block break-words text-[11px] text-ink-soft">
+                                                {[item.designation, typeof item.experienceYears === 'number' && item.experienceYears > 0 ? `${item.experienceYears}+ yrs` : null].filter(Boolean).join(' • ')}
                                             </span>
                                         </Link>
                                     </li>

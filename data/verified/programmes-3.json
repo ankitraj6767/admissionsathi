@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-25",
+  "purpose": "Third verified institution programme and official admissions source cohort; staged only, requiring exact catalogue identity matching and reviewed dry-run/apply.",
+  "notes": [
+    "Exact published NIRF cohort 3/4 institution IDs, names, locations and website values preserved. Only official institution, joint admissions authority or University of Delhi portal sources; dates refer to source review.",
+    "No fees, placement outcomes, seats, cutoffs, applicant eligibility, admission deadline, current open/closed claim or study mode inference. Duration is the stated full programme; documented exit pathways are disclosed where applicable.",
+    "NIPER joint official 2026 brochure identifies campus-specific M.S.(Pharm.) disciplines and two-year duration; Mohali official website now listed as niper.gov.in while previous imported website remains exact identity evidence. Distinct M.S.(Pharm.) and M.Pharm. awards are never merged.",
+    "Cohort covers actual published programmes at 15 institution identities. Ambiguous campus links, variable durations or conflicting nomenclature deferred."
+  ],
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0013",
+      "name": "Indian Institute of Technology Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://iith.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B. Tech in Artificial Intelligence",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ai.iith.ac.in/",
+          "admissionsUrl": "https://iith.ac.in/academics/under-graduate/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "Official AI department lists the exact programme and four-year length."
+        },
+        {
+          "programmeName": "B.Tech in Chemical Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://che.iith.ac.in/academics/curriculum",
+          "admissionsUrl": "https://iith.ac.in/academics/under-graduate/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Advanced and JoSAA",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "Official curriculum lists the eight semesters; institute undergraduate list confirms JEE Advanced."
+        },
+        {
+          "programmeName": "Bachelor of Design (B Des)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://design.iith.ac.in/academics/bdes/",
+          "admissionsUrl": "https://design.iith.ac.in/admissions/bdes/",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time",
+          "admissionRoute": "UCEED",
+          "evidenceNote": "Four-year full-time programme. Do not create a design category automatically if no verified active category exists."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "name": "National Institute of Technology Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://www.nitt.edu/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Technology (Civil Engineering)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+          "admissionsUrl": "https://www.nitt.edu/home/admissions/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "NIT Trichy lists Civil Engineering under Bachelor of Technology (8 Semesters)."
+        },
+        {
+          "programmeName": "Bachelor of Technology (Mechanical Engineering)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+          "admissionsUrl": "https://www.nitt.edu/home/academics/departments/mech/programmes/btech/admission/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JEE Main / JoSAA",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "Institute programme list specifies eight semesters and Mechanical Engineering."
+        },
+        {
+          "programmeName": "Bachelor of Architecture",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.nitt.edu/home/academics/programmes/",
+          "admissionsUrl": "https://www.nitt.edu/home/academics/departments/architecture/programmes/barch/admission/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JoSAA / CSAB admission",
+          "evidenceNote": "Institute list specifies ten semesters for its Bachelor of Architecture."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "name": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.iimidr.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Post Graduate Programme in Management (PGP)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/",
+          "admissionsUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/pgp-indore-admissions-details/",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "evidenceNote": "Official programme explicitly equivalent to MBA, but preserve PGP identity; 2027-29 admission detail destination."
+        },
+        {
+          "programmeName": "Post Graduate Programme in Human Resource Management (PGP-HRM)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-human-resource-management-pgp-hrm/",
+          "admissionsUrl": "https://iimidr.ac.in/wp-content/uploads/2026/12/Admissions-Procedure-PGP-HRM-2027-29-Batch.pdf#page=1",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential"
+        },
+        {
+          "programmeName": "Five Year Integrated Programme in Management (IPM)",
+          "level": "Integrated",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/",
+          "admissionsUrl": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/",
+          "retrievedOn": "2026-12-25",
+          "degree": "Bachelor of Arts (Foundations of Management) and Master of Business Administration",
+          "evidenceNote": "Full dual-degree completion is five years; the source describes an exit option after three years. No inferred mode."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "name": "Indian Institute of Management Bodh Gaya",
+      "city": "Gaya",
+      "state": "Bihar",
+      "officialWebsite": "https://www.iimbg.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iimbg.ac.in/programs/mba/",
+          "admissionsUrl": "https://admission.iimbg.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Current official programme page states two years. Admission portal refers to cycle-specific availability; no current-open claim."
+        },
+        {
+          "programmeName": "MBA – Digital Business and AI",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iimbg.ac.in/programs/mba-dbai/",
+          "admissionsUrl": "https://admission.iimbg.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time residential",
+          "evidenceNote": "Official current title Digital Business and AI; older descriptive text uses Digital Business Management. Preserve current heading/admission portal naming."
+        },
+        {
+          "programmeName": "MBA – Hospital & Healthcare Management",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://iimbg.ac.in/programs/mba-hhm/",
+          "admissionsUrl": "https://admission.iimbg.ac.in/",
+          "retrievedOn": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "name": "National Institute of Pharmaceutical Education and Research, Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "officialWebsite": "https://www.niper.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.S.(Pharm.) – Pharmaceutics",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+          "admissionsUrl": "https://www.niper.gov.in/niperjee2026/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NIPER JEE 2026 official admission reference",
+          "additionalEvidenceUrls": [
+            "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf"
+          ],
+          "evidenceNote": "2026-27 joint official brochure section 2.2 explicitly lists the discipline for this exact campus; section 4.5.4 states two years. M.S. (Pharm.) is not M.Pharm. Do not merge distinct degrees. Joint brochure lists Mohali official site niper.gov.in."
+        },
+        {
+          "programmeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+          "admissionsUrl": "https://www.niper.gov.in/niperjee2026/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NIPER JEE 2026 official admission reference",
+          "additionalEvidenceUrls": [
+            "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf"
+          ],
+          "evidenceNote": "2026-27 joint official brochure section 2.2 explicitly lists the discipline for this exact campus; section 4.5.4 states two years. M.S. (Pharm.) is not M.Pharm. Do not merge distinct degrees. Joint brochure lists Mohali official site niper.gov.in."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "name": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "officialWebsite": "https://www.niperahm.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "M.S.(Pharm.) – Pharmaceutics",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+          "admissionsUrl": "https://www.niper.gov.in/niperjee2026/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NIPER JEE 2026 official admission reference",
+          "additionalEvidenceUrls": [
+            "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf",
+            "https://niperahm.ac.in/programmes/master-of-science-in-pharmacy/"
+          ],
+          "evidenceNote": "2026-27 joint official brochure section 2.2 explicitly lists the discipline for this exact campus; section 4.5.4 states two years. M.S. (Pharm.) is not M.Pharm. Do not merge distinct degrees. Joint brochure lists Mohali official site niper.gov.in."
+        },
+        {
+          "programmeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=28",
+          "admissionsUrl": "https://www.niper.gov.in/niperjee2026/",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "NIPER JEE 2026 official admission reference",
+          "additionalEvidenceUrls": [
+            "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf",
+            "https://niperahm.ac.in/programmes/master-of-science-in-pharmacy/"
+          ],
+          "evidenceNote": "2026-27 joint official brochure section 2.2 explicitly lists the discipline for this exact campus; section 4.5.4 states two years. M.S. (Pharm.) is not M.Pharm. Do not merge distinct degrees. Joint brochure lists Mohali official site niper.gov.in."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "name": "School of Planning & Architecture, Vijayawada",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://spav.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Architecture",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://spav.ac.in/courseoffered.php",
+          "admissionsUrl": "https://spav.ac.in/courseoffered.php",
+          "retrievedOn": "2026-12-25",
+          "admissionRoute": "JoSAA / CSAB",
+          "additionalEvidenceUrls": [
+            "https://spav.ac.in/pdf/barchcourse.pdf#page=1",
+            "https://www.spav.ac.in/2024/pdf/B.Arch%20Brochure%202024.pdf#page=3",
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "Current programme listing and five-year institutional curriculum corroborate actual architecture degree."
+        },
+        {
+          "programmeName": "Bachelor of Planning",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://spav.ac.in/bplanning.php",
+          "admissionsUrl": "https://spav.ac.in/courseoffered.php",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time",
+          "admissionRoute": "JoSAA / CSAB",
+          "additionalEvidenceUrls": [
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "Official department states four-year full-time, eight-semester programme."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "name": "College of Engineering Trivandrum",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "officialWebsite": "https://www.cet.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech in Civil Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+          "admissionsUrl": "https://www.cet.ac.in/2026/07/15/b-tech-b-arch-admissions-2026/",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Exact undergraduate list, eight semesters. 2026 official admission notice only as reference."
+        },
+        {
+          "programmeName": "B.Tech in Industrial Engineering",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+          "admissionsUrl": "https://www.cet.ac.in/2026/07/15/b-tech-b-arch-admissions-2026/",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Exact undergraduate list, eight semesters."
+        },
+        {
+          "programmeName": "B.Arch.",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.cet.ac.in/ug-programmes/",
+          "admissionsUrl": "https://ar.cet.ac.in/ugadmissionprocedure.php",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.cet.ac.in/2026/07/15/b-tech-b-arch-admissions-2026/"
+          ],
+          "evidenceNote": "CET undergraduate list states ten semesters; department confirms B.Arch. and admission route. The programme listing has a punctuation typo B..Arch."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "name": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "officialWebsite": "https://niftem-t.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "BTech (Food Technology)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf#page=15",
+          "admissionsUrl": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf#page=15",
+          "retrievedOn": "2026-12-25",
+          "studyMode": "Full-time",
+          "admissionRoute": "JEE Main / JoSAA / CSAB",
+          "additionalEvidenceUrls": [
+            "https://www.niftem-t.ac.in/academic_programs.php",
+            "https://josaa.nic.in/"
+          ],
+          "evidenceNote": "2026-27 prospectus specifies four years (8 semesters), full time."
+        },
+        {
+          "programmeName": "M.Tech (Food Technology) in Food Process Engineering",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.niftem-t.ac.in/academic_programs.php",
+          "admissionsUrl": "https://www.niftem-t.ac.in/academic_programs.php",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Current academic page explicitly states four semesters / two years. Other M.Tech specialisations have conflicting durations in catalogue and are omitted."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "name": "National Institute of Food Technology, Enterprenurship & Management",
+      "city": "Sonipat",
+      "state": "Haryana",
+      "officialWebsite": "https://www.niftem.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. (Food Technology and Management)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+          "admissionsUrl": "https://niftem.ac.in/admission",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "2026-27 prospectus B.Tech(FTM) programme name and four years (8 semesters); different from standalone B.Tech Food Technology."
+        },
+        {
+          "programmeName": "M.Tech. Food Plant Operations and Management (FPOM)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+          "admissionsUrl": "https://niftem.ac.in/admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://niftem.ac.in/academics/programmes/mtech"
+          ],
+          "evidenceNote": "2026-27 prospectus M.Tech table names this discipline and programme duration two years (4 semesters)."
+        },
+        {
+          "programmeName": "BBA (Honours) in Data & Business Analytics",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+          "admissionsUrl": "https://niftem.ac.in/admission",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "2026-27 prospectus names four years (8 semesters), multiple exit options. Do not merge with generic three-year BBA."
+        },
+        {
+          "programmeName": "B.Tech (Food Technology) + MBA (Food & Agribusiness Management)",
+          "level": "Integrated",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf",
+          "admissionsUrl": "https://niftem.ac.in/admission",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Distinct integrated five-year (10 semesters) programme specified by 2026-27 prospectus; documented exit option. Do not merge with standalone B.Tech or MBA."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "name": "Kerala Agricultural University, Thrissur",
+      "city": "Thrissur",
+      "state": "Kerala",
+      "officialWebsite": "https://www.kau.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Horticulture",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://education.kau.in/sites/default/files/academicfiles/bsc_hons_horticulture_prospectus_2026.pdf#page=5",
+          "admissionsUrl": "https://www.kau.in/basic-page/admissions",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://admissions.kau.in/kauonline/main/newsdetails.php?id=762"
+          ],
+          "evidenceNote": "2026 prospectus explicitly identifies College of Agriculture, Vellanikkara, Thrissur and four years (8 semesters)."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Forestry",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://cohvka.kau.in/academic-programme/86",
+          "admissionsUrl": "https://www.kau.in/basic-page/admissions",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.kau.in/institution/college-forestry-vellanikkara"
+          ],
+          "evidenceNote": "Official programme specifies four-year eight-semester degree and separate official college page establishes Vellanikkara campus. B.Tech Agricultural Engineering Tavanur and B.Sc RF Agriculture Kottayam omitted."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0293",
+      "name": "Central Institute of Fisheries Education, Fisheries University",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.cife.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MFSc in Aquaculture (AQC)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.cife.edu.in/academic-programs-disciplines",
+          "admissionsUrl": "https://cife.edu.in/admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.cife.edu.in/pdf/handbook/SSR-CIFE-24-11-2022.pdf#page=2"
+          ],
+          "evidenceNote": "Current Mumbai-based issuer lists discipline and two years for MFSc; official SSR corroborates."
+        },
+        {
+          "programmeName": "MFSc in Fisheries Resources Management (FRM)",
+          "level": "Postgraduate",
+          "durationMonths": 24,
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.cife.edu.in/academic-programs-disciplines",
+          "admissionsUrl": "https://cife.edu.in/admission",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.cife.edu.in/pdf/handbook/SSR-CIFE-24-11-2022.pdf#page=18"
+          ],
+          "evidenceNote": "Current institute catalogue lists discipline and two years; official admissions contact is Mumbai."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-6548",
+      "name": "Mahatma Gandhi P.G. Institute of Dental Sciences",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "officialWebsite": "https://mgpgi.py.gov.in/",
+      "programmes": [
+        {
+          "programmeName": "BDS",
+          "level": "Undergraduate",
+          "durationMonths": 60,
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://mgpgi.py.gov.in/about-us",
+          "admissionsUrl": "https://mgpgi.py.gov.in/notice-bds-admission-fees-and-contact-details-year-2026-2027",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Official government institution lists five years including one-year rotating internship; 2026-27 official admission notice link."
+        },
+        {
+          "programmeName": "MDS",
+          "level": "Postgraduate",
+          "durationMonths": 36,
+          "durationLabel": "3 years",
+          "programmeSourceUrl": "https://mgpgi.py.gov.in/about-us",
+          "admissionsUrl": "https://mgpgi.py.gov.in/notice-mds-admission-fees-and-contact-details-year-2026-2027",
+          "retrievedOn": "2026-12-25",
+          "evidenceNote": "Official institution states three-year programme; specialties not mapped individually without exact programme-specific evidence."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "name": "Hindu College",
+      "city": "Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://hinducollege.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc.(H) Physics",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+          "admissionsUrl": "https://admission.uod.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf#page=41"
+          ],
+          "evidenceNote": "Official 2025-26 Hindu College prospectus Physics Department states both four-year degrees with annual exit options; current central DU admissions portal. Require approved active science category; never misclassify as engineering."
+        },
+        {
+          "programmeName": "B.Sc. Physical Science with Electronics",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+          "admissionsUrl": "https://admission.uod.ac.in/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf#page=41"
+          ],
+          "evidenceNote": "Official 2025-26 Hindu College prospectus Physics Department states both four-year degrees with annual exit options; current central DU admissions portal. Require approved active science category; never misclassify as engineering."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "name": "Lady Shri Ram College For Women",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "officialWebsite": "https://lsr.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Elementary Education (B.El.Ed)",
+          "level": "Integrated",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://lsr.edu.in/admissions/discipline-profiles/",
+          "admissionsUrl": "https://lsr.edu.in/admissions/admission-procedure/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://lsr.edu.in/admissions/courses-offered/"
+          ],
+          "evidenceNote": "College explicitly calls this four-year integrated teacher education. Require approved active education category; do not invent one."
+        },
+        {
+          "programmeName": "B.Com. (Hons.)",
+          "level": "Undergraduate",
+          "durationMonths": 48,
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://lsr.edu.in/admissions/courses-offered/",
+          "admissionsUrl": "https://lsr.edu.in/admissions/admission-procedure/",
+          "retrievedOn": "2026-12-25",
+          "additionalEvidenceUrls": [
+            "https://lsr.edu.in/students-corner/"
+          ],
+          "evidenceNote": "College course list mentions Honours Commerce; UGCF student page states 4 years/8 semesters with exit option after each year. Existing older 3-year canonical identity, if present, must be preserved and blocked pending review."
+        }
+      ]
+    }
+  ]
+}

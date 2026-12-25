@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ComparisonToolbar } from '@/components/colleges/comparison-toolbar';
 
@@ -28,12 +28,21 @@ describe('ComparisonToolbar URL selection', () => {
         expect(mocks.push).toHaveBeenCalledWith('/compare-colleges?colleges=saved-college', { scroll: false });
     });
 
+    it('creates a public link for a shortlist containing just one college', async () => {
+        render(<ComparisonToolbar initialSlugs={['first']} canRestore={false} />);
+        fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+        const share = await screen.findByLabelText('Comparison share URL');
+        expect((share as HTMLInputElement).value).toContain('/compare-colleges?colleges=first');
+    });
+
     it('shares the visible URL selection rather than the local tray', async () => {
-        mocks.save.mockResolvedValue({ ok: true, data: { shareId: 'share-id' } });
+
         render(<ComparisonToolbar initialSlugs={['first', 'second']} canRestore={false} />);
         fireEvent.click(screen.getByRole('button', { name: 'Share' }));
-        await waitFor(() => expect(mocks.save).toHaveBeenCalledWith({ slugs: ['first', 'second'] }));
         const share = await screen.findByLabelText('Comparison share URL');
-        expect((share as HTMLInputElement).value).toContain('/compare-colleges?share=share-id');
+        expect((share as HTMLInputElement).value).toContain('/compare-colleges?colleges=first,second');
+        expect((share as HTMLInputElement).value).not.toContain('saved-college');
+        expect(mocks.save).not.toHaveBeenCalled();
+        expect(mocks.push).not.toHaveBeenCalledWith(expect.stringContaining('share='));
     });
 });

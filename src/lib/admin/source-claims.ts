@@ -1,4 +1,5 @@
 import { ConflictError } from '@/lib/action-helpers';
+import { isDemoLoanProvider } from '@/lib/finance/catalogue-trust';
 import { safeCatalogueEvidenceUrl } from '@/lib/catalogue-quality';
 
 type RecordValues = Record<string, unknown>;
@@ -6,6 +7,12 @@ type RecordValues = Record<string, unknown>;
 const EVIDENCE_FIELDS = ['sourceUrl', 'sourceRetrievedAt', 'sourceNote'] as const;
 const CLAIM_FIELDS: Record<string, readonly string[]> = {
     Ranking: ['college', 'publisher', 'year', 'categoryName', 'rank', 'score'],
+    LoanProvider: [
+        'name', 'slug', 'providerType', 'summary', 'detailsHtml', 'eligibilityHtml', 'applyUrl',
+        'sourceScope', 'interestRateMin', 'interestRateMax', 'maxLoanAmount', 'maxLoanAmountWithoutCollateral',
+        'collateralRequiredAbove', 'processingFeePercent', 'processingFeeNote', 'moratoriumMonths',
+        'maxTenureYears', 'processingTimeDays', 'coversAbroad', 'documentsRequired',
+    ],
     ExamDate: ['exam', 'examYear', 'event', 'description', 'startDate', 'endDate', 'isTentative', 'sessionLabel'],
     Scholarship: [
         'name', 'provider', 'providerType', 'benefitType', 'amountMin', 'amountMax', 'amountNote',
@@ -38,12 +45,13 @@ export function sourceClaimGuardFields(model: string): string[] {
     if (!hasSourceClaimPolicy(model)) return [];
     const structural = model === 'Ranking' ? ['college', 'publisher', 'categoryName', 'year', 'rank', 'score']
         : model === 'ExamDate' ? ['exam', 'event', 'examYear', 'startDate', 'endDate', 'isTentative']
+        : model === 'LoanProvider' ? CLAIM_FIELDS.LoanProvider
         : ['name', 'provider', 'benefitType', 'amountMin', 'amountMax', 'minPercentage', 'maxFamilyIncome', 'applicationStart', 'applicationDeadline', 'applicationUrl'];
     return [...EVIDENCE_FIELDS, ...structural];
 }
 
 function publicStatus(model: string, value: unknown): boolean {
-    return model === 'Scholarship' ? value === 'published' || value === 'scheduled' : value === 'active';
+    return model === 'Scholarship' || model === 'LoanProvider' ? value === 'published' || value === 'scheduled' : value === 'active';
 }
 
 function day(value: unknown): string | undefined {
@@ -118,6 +126,24 @@ function validateClaims(model: string, values: RecordValues) {
             throw new ConflictError('Enter an exam event date or explicitly mark the event tentative.');
         }
     }
+    if (model === 'LoanProvider') {
+        if (values.sourceScope !== 'identity-only') throw new ConflictError('Choose identity-only evidence scope for the lender profile.');
+        if (values.applyUrl && !validPublicEvidenceUrl(values.applyUrl)) throw new ConflictError('Use a public HTTPS lender/application link without credentials.');
+        optionalNonnegative(values.interestRateMin, 'Recorded minimum interest rate', 100);
+        optionalNonnegative(values.interestRateMax, 'Recorded maximum interest rate', 100);
+        optionalNonnegative(values.processingFeePercent, 'Recorded processing fee', 100);
+        optionalNonnegative(values.maxLoanAmount, 'Recorded maximum amount');
+        optionalNonnegative(values.maxLoanAmountWithoutCollateral, 'Recorded collateral-free limit');
+        optionalNonnegative(values.collateralRequiredAbove, 'Recorded collateral threshold');
+        optionalNonnegative(values.moratoriumMonths, 'Recorded moratorium', 120);
+        optionalNonnegative(values.maxTenureYears, 'Recorded tenure', 30);
+        if (typeof values.interestRateMin === 'number' && typeof values.interestRateMax === 'number' && values.interestRateMin > values.interestRateMax) {
+            throw new ConflictError('Recorded minimum rate must not exceed the recorded maximum rate.');
+        }
+        if (typeof values.maxLoanAmount === 'number' && typeof values.maxLoanAmountWithoutCollateral === 'number' && values.maxLoanAmountWithoutCollateral > values.maxLoanAmount) {
+            throw new ConflictError('Recorded collateral-free limit must not exceed the recorded maximum amount.');
+        }
+    }
     if (model === 'Scholarship') {
         optionalNonnegative(values.amountMin, 'Minimum benefit');
         optionalNonnegative(values.amountMax, 'Maximum benefit');
@@ -145,7 +171,7 @@ export function validateSourceClaimMutation(
 ): void {
     if (!hasSourceClaimPolicy(model)) return;
     const next = { ...previous, ...patch };
-    const status = next.status ?? (model === 'Scholarship' ? 'draft' : 'active');
+    const status = next.status ?? (model === 'Scholarship' || model === 'LoanProvider' ? 'draft' : 'active');
     // Drafts may omit evidence but may not introduce unsafe credentialed URLs
     // or impossible retrieval dates. An unchanged legacy value never blocks disabling.
     if (Object.hasOwn(patch, 'sourceUrl') && differs('sourceUrl', previous?.sourceUrl, patch.sourceUrl)
@@ -167,6 +193,11 @@ export function validateSourceClaimMutation(
         || [...CLAIM_FIELDS[model], ...EVIDENCE_FIELDS].some((field) =>
             Object.hasOwn(patch, field) && differs(field, previous?.[field], patch[field]));
     if (!requiresEvidence) return;
+    // Do not publish a known demo record as a real bank by adding a source link.
+    // An independently verified identity should have a separately reviewed record.
+    if (model === 'LoanProvider' && (isDemoLoanProvider(next) || (previous && isDemoLoanProvider(previous)))) {
+        throw new ConflictError('Known demonstration lender records cannot be published as real lenders. Create a separately reviewed provider record.');
+    }
 
     if (!validPublicEvidenceUrl(next.sourceUrl)) {
         throw new ConflictError('Add a public HTTPS official source URL for this claim before publishing.');

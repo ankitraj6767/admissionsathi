@@ -1,0 +1,12 @@
+# Structured data and SEO trust review
+
+Verified against the public route code and Google Search Central's structured data policies (https://developers.google.com/search/docs/appearance/structured-data/sd-policies), article guidance (https://developers.google.com/search/docs/appearance/structured-data/article), and course guidance (https://developers.google.com/search/docs/appearance/structured-data/course).
+
+- News notices had Article mainEntityOfPage URLs under /articles instead of /news. Correct NewsArticle type, canonical-aligned URL, and optional explicitly linked source citation. Article/news invalid dates are omitted rather than causing a render crash; date-only sources remain date-only. A real editorial byline is not automatically a Person, and unknown authors are not invented.
+- Generic qualification guides are editorial WebPages about a course, not courses delivered by Admission Sathi. Remove fictitious provider, full-time CourseInstance and workload. No invented fees or offers.
+- Exam overview fallback marked unverified catalogue exam dates as an EducationEvent with invented precise timestamps and offline attendance. Remove this fallback; retain visible reviewed source schedules and breadcrumb/FAQ markup. Future explicit event builder requires source evidence and no invented attendance mode.
+- College profile layout already replaces seeded ratings with public approved-review aggregation. Retain only complete valid numeric ratings with explicit approved-review origin, suppress demonstration entity markup and noindex those profiles. Move overview-only FAQs out of the shared college-tab layout, so tabs do not expose hidden Q&A. Preserve deliberate canonical-to-overview consolidation of college tabs and avoid turning empty tabs into new indexable pages.
+- Suppress duplicate/blank FAQ markup, hidden script content and malformed/unsafe machine-readable links. Fix item-list repeated target URLs and canonical/OG disagreement on pagination. Honor stored noIndex/noFollow in college/course/exam (including sections), scholarship, article and news metadata.
+- Scholarship pages do not publish Offers or invented award/availability schema. Preserve source-linked dates and visible content, not machine-generated eligibility claims.
+
+No production database, sitemap changes, or Search Console submission. Existing source facts and published page functionality remain unchanged. Google does not guarantee rich results. This is a code-level audit, not a live crawl.

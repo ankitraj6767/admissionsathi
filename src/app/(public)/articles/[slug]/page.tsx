@@ -9,6 +9,7 @@ import { getArticleBySlug, listRelatedArticles } from '@/db/repositories/content
 import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
 import { formatDate } from '@/lib/utils';
+import { structuredPublicationDates } from '@/lib/seo/evidence';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {
     JsonLd,
@@ -36,16 +37,19 @@ export async function generateMetadata({
     const article = await readArticle(slug);
     if (!article) return buildMetadata({ title: 'Article not found', path: `/articles/${slug}`, noIndex: true });
 
+    const dates = structuredPublicationDates(article.publishedAt, article.updatedAt);
     return buildMetadata({
         title: article.seo?.title ?? article.title,
         description: article.seo?.description ?? article.excerpt,
         path: `/articles/${article.slug}`,
         ogImage: article.featuredImage?.url,
         type: 'article',
-        publishedTime: article.publishedAt ? new Date(article.publishedAt).toISOString() : undefined,
-        modifiedTime: new Date(article.updatedAt).toISOString(),
+        publishedTime: dates.datePublished,
+        modifiedTime: dates.dateModified,
         authors: article.authorName ? [article.authorName] : undefined,
         keywords: article.tags,
+        noIndex: article.seo?.noIndex,
+        noFollow: article.seo?.noFollow,
     });
 }
 
@@ -56,6 +60,8 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
     const related = await readRelated({ _id: article._id, category: article.category, tags: article.tags });
 
+    const dates = structuredPublicationDates(article.publishedAt, article.updatedAt);
+    const authorType = /^Admission Sathi(?: Editorial (?:Team|Desk))?$/i.test(article.authorName?.trim() ?? '') ? 'Organization' : article.author ? 'Person' : undefined;
     const faqJson = buildFaqJsonLd((article.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
 
     return (
@@ -70,8 +76,9 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                         contentHtml: article.contentHtml,
                         image: article.featuredImage?.url,
                         authorName: article.authorName,
-                        publishedAt: article.publishedAt,
-                        updatedAt: article.updatedAt,
+                        authorType,
+                        publishedAt: dates.datePublished,
+                        updatedAt: dates.dateModified,
                     }),
                     buildBreadcrumbJsonLd([
                         { label: 'Home', href: '/' },
@@ -99,7 +106,8 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                         <div className="rounded-panel border border-line bg-white p-4 shadow-card md:p-6">
                             <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line pb-3 text-[11.5px] text-ink-soft">
                                 <span className="font-semibold text-ink">{article.authorName}</span>
-                                <span>• {formatDate(article.publishedAt)}</span>
+                                {dates.datePublished ? <span>• Published {formatDate(dates.datePublished)}</span> : null}
+                                {dates.dateModified && dates.dateModified !== dates.datePublished ? <span>• Updated {formatDate(dates.dateModified)}</span> : null}
                                 <span>• {article.readingTimeMinutes} min read</span>
                                 <span>• {article.viewCount.toLocaleString('en-IN')} views</span>
                             </p>

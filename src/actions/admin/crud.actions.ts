@@ -46,10 +46,17 @@ function revalidateResource(key: string, tags?: string[]) {
     // Do not serve an old permanent redirect after an administrator changes it.
     if (key === 'redirects') updateTag(CACHE_TAGS.redirects);
     revalidatePath(`/admin/${key}`);
+    if (key === 'counselling') revalidatePath('/dashboard/bookings');
     // `adminCounts` covers the cached sidebar badges, dashboard tiles and listing
     // status chips, so a write is reflected in them immediately instead of after
     // their short TTL expires.
     invalidateTags([...(tags ?? []), CACHE_TAGS.adminCounts]);
+}
+
+/** Meeting URLs may contain join passcodes; audit whether one was supplied, not its secret. */
+function auditResourceValues(model: string, values: Record<string, unknown>): Record<string, unknown> {
+    if (model !== 'CounsellingBooking' || !Object.hasOwn(values, 'meetingLink')) return values;
+    return { ...values, meetingLink: values.meetingLink ? '[meeting link recorded]' : undefined };
 }
 
 /** Create a document for any registered admin resource. */
@@ -76,7 +83,7 @@ export async function createResourceAction(
             entity: resource.model,
             entityId: id,
             entityLabel: label,
-            newValues: data,
+            newValues: auditResourceValues(resource.model, data),
         });
 
         revalidateResource(resourceKey, resource.revalidateTags);
@@ -113,10 +120,8 @@ export async function updateResourceAction(
             entity: resource.model,
             entityId: id,
             entityLabel: label,
-            previousValues: Object.fromEntries(changedKeys.map((key) => [key, previous[key]])),
-            newValues: Object.fromEntries(
-                changedKeys.map((key) => [key, data[key]]),
-            ),
+            previousValues: auditResourceValues(resource.model, Object.fromEntries(changedKeys.map((key) => [key, previous[key]]))),
+            newValues: auditResourceValues(resource.model, Object.fromEntries(changedKeys.map((key) => [key, data[key]]))),
         });
 
         revalidateResource(resourceKey, resource.revalidateTags);

@@ -8,12 +8,13 @@ import { recordAudit } from '@/services/audit.service';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
 import type { ActionResult } from '@/types/common';
 
-/** Soft-deletes a media asset. Assets referenced elsewhere are protected. */
+/** Archives library metadata; existing public media URLs remain accessible. */
 export async function deleteMediaAction(id: string): Promise<ActionResult<{ id: string }>> {
-    return runAction({ action: 'admin.media.delete' }, async () => {
+    return runAction({ action: 'admin.media.archive' }, async () => {
         const actor = await requirePermission('media.manage');
 
-        const result = await removeAsset(id, actor.id);
+        const assetId = z.string().regex(/^[0-9a-f]{24}$/i).parse(id);
+        const result = await removeAsset(assetId, actor.id);
         if (!result.ok) {
             if (result.code === 'NOT_FOUND') throw new NotFoundError(result.reason);
             return fail(result.reason, 'CONFLICT');
@@ -21,19 +22,19 @@ export async function deleteMediaAction(id: string): Promise<ActionResult<{ id: 
 
         await recordAudit({
             actor,
-            action: 'media.delete',
+            action: 'media.archive',
             entity: 'MediaAsset',
             entityId: id,
             entityLabel: result.originalName,
         });
 
         revalidatePath('/admin/media');
-        return succeed({ id }, 'Media asset deleted.');
+        return succeed({ id }, 'Archived from the library. Existing public URLs remain accessible.');
     });
 }
 
 const updateMediaSchema = z.object({
-    id: z.string().min(1),
+    id: z.string().regex(/^[0-9a-f]{24}$/i),
     altText: z.string().max(300).optional(),
     caption: z.string().max(300).optional(),
     tags: z.array(z.string().max(40)).max(20).optional(),

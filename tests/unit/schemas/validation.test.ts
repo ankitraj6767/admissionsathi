@@ -281,6 +281,12 @@ describe('reviewFormSchema', () => {
 });
 
 describe('predictorRunSchema', () => {
+    it('treats optional Any selections as absent rather than rejects, but not a blank rank as zero', () => {
+        const base = { predictorSlug: 'jee-main-college-predictor', metricValue: '1000', gender: '', quota: '' };
+        expect(predictorRunSchema.parse(base)).toMatchObject({ metricValue: 1000, gender: undefined, quota: undefined });
+        expect(predictorRunSchema.safeParse({ ...base, metricValue: '' }).success).toBe(false);
+        expect(predictorRunSchema.safeParse({ ...base, metricValue: null }).success).toBe(false);
+    });
     it('applies defaults for category, round, branches and states', () => {
         const result = predictorRunSchema.safeParse({
             predictorSlug: 'jee-main-college-predictor',
@@ -340,9 +346,14 @@ describe('predictorRunSchema', () => {
 });
 
 describe('predictorLeadSchema', () => {
+    it('rejects a non-object-ID session or malformed guest proof', () => {
+        const base = { sessionId: '507f1f77bcf86cd799439011', name: 'Student', phone: '9876543210', consent: true, idempotencyKey: 'predictor-key-01' };
+        expect(predictorLeadSchema.safeParse({ ...base, sessionId: 's1' }).success).toBe(false);
+        expect(predictorLeadSchema.safeParse({ ...base, guestProof: 'guess' }).success).toBe(false);
+    });
     it('accepts a valid capture and rejects missing consent', () => {
         const valid = {
-            sessionId: 's1',
+            sessionId: '507f1f77bcf86cd799439011',
             name: 'Ankit Raj',
             phone: '9876543210',
             consent: true,
