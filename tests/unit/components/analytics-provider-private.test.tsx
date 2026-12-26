@@ -17,7 +17,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllEnvs());
 
 describe('route-scoped analytics scripts and tracker', () => {
-    it.each(['/admin/users/fixture', '/dashboard/saved', '/account', '/newsletter/confirm', '/compare-colleges', '/%61dmin', '/login', '/resource-access/fixture'])('does not mount marketing scripts or tracking on direct %s', path => {
+    it.each(['/admin/users/fixture', '/dashboard/saved', '/account', '/newsletter/confirm', '/compare-colleges', '/college-match', '/filtered/college-match', '/%61dmin', '/login', '/resource-access/fixture'])('does not mount marketing scripts or tracking on direct %s', path => {
         mocks.path = path;
         render(<AnalyticsProvider />);
         expect(screen.queryByTestId('marketing-script')).toBeNull();

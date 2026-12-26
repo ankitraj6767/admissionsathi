@@ -17,8 +17,24 @@ function literal(value: string) {
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Course membership is resolved from active programme relationships and
+ * separately reviewed degree-family evidence, not College.courses. A shared
+ * "empty" state snapshot from a direct-course array is never authoritative.
+ * Preserve manifest indices even if an older unsafe row is encountered. */
+export function courseStateDirectoryViews(
+    courses: readonly { _id: unknown; slug: string }[],
+    states: readonly { _id: unknown; slug: string }[],
+    recordedPairs: ReadonlySet<string>,
+    degreeRoots: ReadonlySet<string>,
+): DirectoryView[] {
+    return courses.flatMap(course => states
+        .filter(state => degreeRoots.has(course.slug) || recordedPairs.has(String(course._id) + '/' + String(state._id)))
+        .map(state => ({ area: 'colleges' as const, query: { course: course.slug, state: state.slug } })));
+}
+
 export function viewRules(views: DirectoryView[]) {
-    return views.map(({ area, query, emptyValues }, index) => ({
+    return views.flatMap(({ area, query, emptyValues }, index) => area === 'colleges' && query.course && emptyValues
+        ? [] : [{
         source: '/' + area,
         has: Object.entries(query).map(([key, value]) => ({
             type: 'query' as const, key,
@@ -27,5 +43,5 @@ export function viewRules(views: DirectoryView[]) {
         })),
         missing: directoryKeys[area].filter(key => !(key in query)).map(key => ({ type: 'query' as const, key })),
         destination: '/directory-view/' + index,
-    }));
+    }]);
 }

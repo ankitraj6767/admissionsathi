@@ -119,8 +119,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                                     { label: 'Level', value: course.level || 'Not recorded' },
                                     { label: 'Duration', value: course.durationLabel || 'Not recorded' },
                                     { label: 'Study modes', value: course.studyModes?.join(', ') || 'Not recorded' },
-                                    { label: 'Stored exact-course count', value: course.collegeCount ?? 'Not recorded' },
-                                    ...(course.degreeFamilyMatch ? [{label:course.degreeFamilyMatch.label+' family institutions',value:course.degreeFamilyMatch.total}] : []),
+                                    ...(course.degreeFamilyMatch ? [{label:course.degreeFamilyMatch.label+' matching institutions',value:course.degreeFamilyMatch.total}] : [{ label: 'Stored exact-course count', value: course.collegeCount ?? 'Not recorded' }]),
                                 ]}
                             />
                             <GuideContent html={course.overview} missing="A detailed overview is not published in our catalogue. Check the exact curriculum and award with individual institutions." />
@@ -193,7 +192,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
                         {course.degreeFamilyMatch ? <SectionCard title={course.degreeFamilyMatch.label+' institution directory'} icon="Building2" description="Matches exact published programme relationships and reviewed degree specialisations.">
                             <p className="text-sm font-bold text-navy-900">{course.degreeFamilyMatch.total.toLocaleString('en-IN')} matching institutions</p>
-                            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{course.degreeFamilyMatch.active.toLocaleString('en-IN')} with active matching catalogue programme records{course.degreeFamilyMatch.officialReferences>0?` and ${course.degreeFamilyMatch.officialReferences.toLocaleString('en-IN')} additional official JoSAA 2026–27 source references`:''}. This is distinct from the stored exact-course count and does not establish current seats, tuition or admissions.</p>
+                            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{course.degreeFamilyMatch.active.toLocaleString('en-IN')} with active matching catalogue programme records{course.degreeFamilyMatch.officialReferences>0?` and ${course.degreeFamilyMatch.officialReferences.toLocaleString('en-IN')} additional official JoSAA 2026–27 source references`:''}. Matches include reviewed degree specialisations, not just the generic course record. They do not establish current seats, tuition or admissions.</p>
                             <Link href={`/colleges/course/${course.slug}`} className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Browse matching degree-family institutions →</Link>
                         </SectionCard> : null}
                         {colleges.length > 0 ? (
@@ -258,8 +257,8 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                                     <span className="font-bold text-ink">{course.durationLabel || 'Not recorded'}</span>
                                 </li>
                                 <li className="flex items-center justify-between gap-2">
-                                    <span className="text-ink-soft">Stored exact-course count</span>
-                                    <span className="font-bold text-ink">{course.collegeCount ?? 'Not recorded'}</span>
+                                    <span className="text-ink-soft">{course.degreeFamilyMatch ? 'Matching institutions' : 'Stored exact-course count'}</span>
+                                    <span className="font-bold text-ink">{course.degreeFamilyMatch?.total ?? course.collegeCount ?? 'Not recorded'}</span>
                                 </li>
                             </ul>
                         </SectionCard>

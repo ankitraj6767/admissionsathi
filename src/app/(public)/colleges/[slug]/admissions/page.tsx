@@ -1,3 +1,4 @@
+import { EngineeringFeeCohort2Evidence } from '@/components/colleges/engineering-fee-cohort2-evidence';
 import { JoSaaBTechProgrammeEvidence } from '@/components/colleges/josaa-btech-programme-evidence';
 import { ClatProgrammeProspectusEvidence } from '@/components/colleges/clat-programme-prospectus-evidence';
 import { InstitutionProspectusEvidence } from '@/components/colleges/institution-prospectus-evidence';
@@ -65,6 +66,8 @@ export default async function CollegeAdmissionsPage({
             <SectionCard title="Eligibility" icon="ShieldCheck">
                 {college.eligibilityHtml ? <RichText html={college.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Programme-specific eligibility is not yet verified. Confirm requirements with the institution.</p>}
             </SectionCard>
+
+            <EngineeringFeeCohort2Evidence college={college} view="admissions" />
 
             <SectionCard title="Entrance exams accepted" icon="FileText">
                 {exams.length > 0 ? <ul className="grid gap-2 sm:grid-cols-2">

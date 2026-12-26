@@ -59,4 +59,27 @@ describe('admin dashboard independent streaming', () => {
         await expect(AdminDashboardPage()).rejects.toThrow('DENIED');
         expect(mock.panels).not.toHaveBeenCalled();
     });
+    it('never serializes contaminated private top-page labels for analytics.view-only staff', async () => {
+        mock.panels.mockReturnValue({
+            overview: Promise.resolve({}), content: Promise.resolve({}), crm: Promise.resolve({}),
+            analytics: Promise.resolve({ events: [], topPages: [
+                { _id: '/admin/leads/synthetic-private-id', count: 90 },
+                { _id: '/%2561dmin/encoded-id', count: 80 },
+                { _id: '/colleges/fixture', count: 3 },
+            ] }),
+        });
+        const tree = await AdminDashboardPage();
+        const out = new PassThrough(); let html = '';
+        out.on('data', chunk => { html += chunk.toString(); });
+        const done = new Promise<void>((resolve, reject) => { out.on('end', resolve); out.on('error', reject); });
+        const stream = renderToPipeableStream(<html><body>{tree}</body></html>, {
+            onShellReady() { stream.pipe(out); },
+            onShellError(error) { out.destroy(error as Error); },
+            onError(error) { out.destroy(error as Error); },
+        });
+        await done;
+        expect(html).toContain('/colleges/fixture');
+        expect(html).not.toContain('synthetic-private-id');
+        expect(html).not.toContain('encoded-id');
+    });
 });

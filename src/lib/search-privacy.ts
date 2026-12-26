@@ -43,19 +43,32 @@ const PRIVATE_ANALYTICS_ROOTS = new Set([
     'logout', 'sign-in', 'sign-out', 'forgot-password', 'reset-password',
     'verify-email', 'password-reset', '403', 'resource-access', 'newsletter',
     'compare', 'compare-colleges', 'share', 'shares', 'admission-planner',
-    'college-decision', 'education-cost-planner', 'ai-assistant', 'api',
+    'college-match', 'college-decision', 'education-cost-planner', 'ai-assistant', 'api',
     'directory-view', 'profile', 'settings',
 ]);
+
+// Share both predicates between incoming events and historical reporting.
+// Keep the ASCII grammar case-sensitive; only the private-route denylist is
+// case-insensitive. The negative end assertion also rejects trailing newlines.
+export const PUBLIC_ANALYTICS_PATH_PATTERN = /^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/?)?(?![\s\S])/;
+export const PRIVATE_ANALYTICS_PATH_PATTERN = new RegExp(
+    '^/(?:(?:' + [...PRIVATE_ANALYTICS_ROOTS].join('|') + ')|' +
+    'education-loans/(?:eligibility|calculator|compare)|filtered/college-match)(?:/|$)',
+    'i',
+);
 
 /** Only unambiguous, public route paths; no query strings or fragments. */
 export function safeAnalyticsPath(value: unknown): string | undefined {
     if (typeof value !== 'string') return undefined;
     const path = value.split(/[?#]/, 1)[0];
-    if (!path || path.length > 400 || !/^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/?)?(?![\s\S])/.test(path)) return undefined;
-    const [, root, section] = path.toLowerCase().split('/');
-    if (root && PRIVATE_ANALYTICS_ROOTS.has(root)) return undefined;
-    if (root === 'education-loans' && ['eligibility', 'calculator', 'compare'].includes(section ?? '')) return undefined;
+    if (!path || path.length > 400 || !PUBLIC_ANALYTICS_PATH_PATTERN.test(path) || PRIVATE_ANALYTICS_PATH_PATTERN.test(path)) return undefined;
     return path;
+}
+
+/** Reports receive canonical grouped paths, not arbitrary event payloads.
+ * Drop a compromised, private or noncanonical row without relabeling it. */
+export function publicAnalyticsPageRows<T extends { _id: unknown }>(rows: readonly T[]): T[] {
+    return rows.filter(row => typeof row._id === 'string' && safeAnalyticsPath(row._id) === row._id);
 }
 
 /** Only a referrer's origin is useful for attribution; search strings and URL

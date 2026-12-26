@@ -1,7 +1,8 @@
 import '@/db/load-script-env';
 import { writeFileSync } from 'node:fs';
 import { COURSE_LEVELS, OWNERSHIP_TYPES } from '@/config/constants';
-import type { Directory, DirectoryView } from '@/config/directory-views';
+import { courseStateDirectoryViews, type Directory, type DirectoryView } from '@/config/directory-views';
+import { DEGREE_FAMILIES } from '@/lib/course-degree-family';
 import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 
 // Only the deployment's own public links are eligible. Never read searches,
@@ -70,7 +71,7 @@ async function collect(): Promise<DirectoryView[]> {
             }
         }
         const featured = states.filter(row => row.isFeatured).slice(0, 12);
-        pairs('course', courses, 'state', featured, new Set(colleges.flatMap(c => (c.courses ?? []).map(id => id + '/' + c.state))));
+        views.push(...courseStateDirectoryViews(courses, featured, new Set(colleges.flatMap(c => (c.courses ?? []).map(id => id + '/' + c.state))), new Set(DEGREE_FAMILIES.map(family => family.root.slug))));
         pairs('exam', exams, 'state', featured, new Set(colleges.flatMap(c => (c.examsAccepted ?? []).map(id => id + '/' + c.state))));
         pairs('city', cities, 'category', categories.slice(0, 8), new Set(colleges.flatMap(c => (c.categories ?? []).map(id => c.city + '/' + id))));
         // Keep space for framework and live routes. Overflow goes to the normal live listing.

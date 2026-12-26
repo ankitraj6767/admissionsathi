@@ -1,7 +1,9 @@
 import 'server-only';
 import data from '../../data/verified/nirf-2025-student-strength-evidence-1.json';
+import additional from '../../data/verified/nirf-2025-student-strength-evidence-2.json';
 
-export type NirfStudentStrengthEvidence = typeof data.institutions[number];
+export type NirfStudentStrengthEvidence = typeof data.institutions[number] | typeof additional.institutions[number];
+const reviewedRows: NirfStudentStrengthEvidence[] = [...data.institutions, ...additional.institutions];
 type CollegeIdentity = {
     name:string;
     cityName?:string|null;
@@ -27,7 +29,7 @@ function exactWebsite(a?:string|null,b?:string|null):boolean{
 export function getNirfStudentStrengthEvidence(college:CollegeIdentity):NirfStudentStrengthEvidence|null{
     if(college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string'||/demonstration data|demo data|illustrative samples?|synthetic data/i.test(college.dataSourceNote))return null;
     const note=college.dataSourceNote;
-    const matches=data.institutions.filter(row=>{
+    const matches=reviewedRows.filter(row=>{
         if(college.name!==row.institutionName||college.cityName!==row.city||college.stateName!==row.state||!exactWebsite(college.contact?.website,row.officialWebsite))return false;
         return [': ', ', '].some(delimiter=>{
             const marker='('+row.sourceId+')'+delimiter+row.rankingSource;

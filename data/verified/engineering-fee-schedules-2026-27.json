@@ -1,0 +1,1424 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "purpose": "Dated official source-only B.Tech fee schedule references, not generic tuition or live admission availability",
+  "institutions": [
+    {
+      "sourceId": "IR-E-U-0355",
+      "josaaInstituteCode": "101",
+      "programmeScope": "B.Tech. and dual degree students admitted from 2026–27 (B.Tech scope shown)",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=101",
+        "sha256": "5e6eff7cd776d0ea306f5d28caaf7ee5cbbbac8cb15feddb41bfddd769b2d16e",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 100000,
+          "basis": "Per semester",
+          "category": "Domestic full-fee category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD",
+          "kind": "tuition"
+        },
+        {
+          "label": "Refundable caution money",
+          "amountINR": 12000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Admission fee bundle",
+          "amountINR": 8000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Other semester fees",
+          "amountINR": 9650,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "academic"
+        },
+        {
+          "label": "Medical insurance (actual, variable)",
+          "amountINR": 3248,
+          "basis": "Per academic year",
+          "category": "All domestic categories in the table",
+          "kind": "other"
+        },
+        {
+          "label": "Hostel mess advance",
+          "amountINR": 18000,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Hostel establishment charge",
+          "amountINR": 9500,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Combined fee quoted at new admission",
+          "amountINR": 160398,
+          "basis": "First semester, 2026 entry",
+          "category": "GEN/OBC",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined fee quoted at new admission",
+          "amountINR": 60398,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD",
+          "kind": "combined"
+        }
+      ],
+      "note": "2026 institution-supplied table; complete tuition waiver for SC/ST/PwD, full remission for family income below ₹1 lakh, two-thirds remission for ₹1–5 lakh subject to eligibility. Insurance actuals and fees may change."
+    },
+    {
+      "sourceId": "IR-E-U-0184",
+      "josaaInstituteCode": "103",
+      "programmeScope": "B.Tech./BS 2026 fresh entrants, first semester",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://academics.iitmandi.ac.in/orientation",
+        "sha256": "754f286b36402a7474960e2ac6091ae275281cee6b83a03ba17441f170a78b1c",
+        "method": "issuer_html",
+        "section": "Orientation 2026: Category I–IV"
+      },
+      "additionalSources": [
+        {
+          "url": "https://academics.iitmandi.ac.in/pdf/fees/Fee_strucutre_EVEN_Semester_2026_27_Existing_students.pdf",
+          "sha256": "4675bdc8dbfefb2ab490aa8d63f0f4aaaf6851b7fa374493cc43fd4386e64060",
+          "method": "issuer_pdf",
+          "section": "2026–27 even semester existing-student fee schedule",
+          "pdfPage": 1
+        }
+      ],
+      "fees": [
+        {
+          "label": "Institute fee before JoSAA adjustment",
+          "amountINR": 118000,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Institute fee before JoSAA adjustment",
+          "amountINR": 51333,
+          "basis": "First semester, 2026 entry",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Institute fee before JoSAA adjustment",
+          "amountINR": 18000,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD or eligible income below ₹1 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Hostel/mess and amenities",
+          "amountINR": 37234,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Combined fee before JoSAA adjustment",
+          "amountINR": 155234,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined fee before JoSAA adjustment",
+          "amountINR": 88567,
+          "basis": "First semester, 2026 entry",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined fee before JoSAA adjustment",
+          "amountINR": 55234,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD or eligible income below ₹1 lakh",
+          "kind": "combined"
+        }
+      ],
+      "note": "Category I deadline text has a 2025 typo despite 2026 batch orientation; no deadline used. Fee remission requires valid evidence. JoSAA adjustment varies; figure is explicitly before adjustment. Additional current even-semester notice covers 2026 and earlier batches."
+    },
+    {
+      "sourceId": "IR-E-U-0273",
+      "josaaInstituteCode": "105",
+      "programmeScope": "B.Tech./B.S. 2026 batch, 2026 Autumn semester",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://academic.iiti.ac.in/fee/fee/2026/Fees_Autumn_2026.pdf",
+        "sha256": "1db2c76f2568d8dc06b44518c67f589e9c1598eb89296d4e2c4d3db19bc7cd78",
+        "method": "issuer_pdf",
+        "section": "Annexure A, Indian students and 2026 utility charges",
+        "pdfPage": 2
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Academic fee after seat acceptance deduction",
+          "amountINR": 101000,
+          "basis": "First semester, 2026 entry",
+          "category": "UR/EWS/OBC",
+          "kind": "academic"
+        },
+        {
+          "label": "Academic fee after seat acceptance deduction",
+          "amountINR": 16000,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD",
+          "kind": "academic"
+        },
+        {
+          "label": "Mess advance",
+          "amountINR": 17000,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Hostel charges",
+          "amountINR": 16000,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Combined utility charges",
+          "amountINR": 33000,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "combined"
+        }
+      ],
+      "note": "Official 11 July 2026 notice; academic amount is already net of seat acceptance fee and is not tuition/full cost. JoSAA profile has an earlier different mess advance; the dated institute notice is used instead."
+    },
+    {
+      "sourceId": "IR-E-U-0573",
+      "josaaInstituteCode": "106",
+      "programmeScope": "UG entrants 2026–27; B.Tech./B.Arch./B.S. common tuition lines",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=106",
+        "sha256": "709a2662a03b46ca88c9fd4b8f0868d05f4616358b602d7a33f5cde5d8f35ee4",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 100000,
+          "basis": "2026 entry tuition line; recurrence not explicitly labelled",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 33333,
+          "basis": "2026 entry tuition line; recurrence not explicitly labelled",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "2026 entry tuition line; recurrence not explicitly labelled",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Institute/library/hostel caution deposit",
+          "amountINR": 6000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Hostel overhead charge",
+          "amountINR": 1177,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Hall establishment charge",
+          "amountINR": 24354,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Mess charges",
+          "amountINR": 14500,
+          "basis": "Semester fee section",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        }
+      ],
+      "note": "Tentative issuer table. Tuition line not explicitly periodic in this notice, so no semester or annual tuition inference. Confirm latest amounts before payment."
+    },
+    {
+      "sourceId": "IR-E-U-0013",
+      "josaaInstituteCode": "107",
+      "programmeScope": "UG newly enrolled July 2026, B.Tech. scope",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=107",
+        "sha256": "1d1390e2176c546ab6ed4370c7b24874c6fe6e102b6799246e4e497cb125de1b",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 100000,
+          "basis": "Per semester",
+          "category": "GEN/OBC",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PH",
+          "kind": "tuition"
+        },
+        {
+          "label": "Joining fee",
+          "amountINR": 7000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Student activity funds",
+          "amountINR": 6000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable security",
+          "amountINR": 6000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Hostel expenses",
+          "amountINR": 18000,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Dining expenses",
+          "amountINR": 14430,
+          "basis": "July–December 2026 semester, 111 days",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Medical insurance",
+          "amountINR": 1888,
+          "basis": "Per academic year",
+          "category": "All domestic categories in the table",
+          "kind": "other"
+        },
+        {
+          "label": "Combined grand total",
+          "amountINR": 168993,
+          "basis": "First semester, 2026 entry",
+          "category": "GEN/OBC",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined grand total",
+          "amountINR": 68993,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PH",
+          "kind": "combined"
+        }
+      ],
+      "note": "Institution-supplied fee table for July–December 2026; mess/insurance subject to change. Mid-semester break charged separately as used; no inference for next semester."
+    },
+    {
+      "sourceId": "IR-E-U-0395",
+      "josaaInstituteCode": "108",
+      "programmeScope": "B.Tech./B.S. regular programmes, academic year 2026–27",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://www.iitj.ac.in/PageImages/Gallery/07-2026/Fee-structure-for-AY-2026-27-Regular-639186884218584492.pdf",
+        "sha256": "7c6be4ea6e2dfb9d2a312f4e59310c991d9e9749c7e31e8f191c54f1a9c02be5",
+        "method": "issuer_pdf",
+        "section": "Fee structure p1, tuition Annexure I and waiver note p3",
+        "pdfPage": 1
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 100000,
+          "basis": "Per semester",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 33333,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Admission fee",
+          "amountINR": 3800,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Convocation fee",
+          "amountINR": 4000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable deposits",
+          "amountINR": 8000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Semester fee",
+          "amountINR": 32250,
+          "basis": "Per semester",
+          "category": "Hosteller",
+          "kind": "academic"
+        },
+        {
+          "label": "Semester fee",
+          "amountINR": 20000,
+          "basis": "Per semester",
+          "category": "Day scholar",
+          "kind": "academic"
+        }
+      ],
+      "note": "Direct institutional 2026–27 regular fee circular used rather than older conflicting JoSAA semester-fee row. Semester components subject to revision. Do not treat semester fee as tuition or add a separate hostel amount to it without reading the circular."
+    },
+    {
+      "sourceId": "IR-E-U-0139",
+      "josaaInstituteCode": "111",
+      "programmeScope": "B.Tech. entrant information for July 2026",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=111",
+        "sha256": "ca275f5ff0033b33d77ffb5905baa468813073b2a2bbe0edb1c484f9095af190",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 109516,
+          "basis": "Current semester-wise table, indicative",
+          "category": "Domestic full-fee category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Admission fee + refundable deposit (combined)",
+          "amountINR": 24956,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "combined"
+        },
+        {
+          "label": "Other allied charges",
+          "amountINR": 9516,
+          "basis": "Current semester-wise table, indicative",
+          "category": "All domestic categories in the table",
+          "kind": "academic"
+        },
+        {
+          "label": "Mess and laundry advance estimate",
+          "amountINR": 24960,
+          "basis": "Current semester-wise table, indicative",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Hostel rent and utilities",
+          "amountINR": 20384,
+          "basis": "Current semester-wise table, indicative",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Combined quoted fee",
+          "amountINR": 179456,
+          "basis": "Current semester-wise table, indicative",
+          "category": "Domestic full-fee category",
+          "kind": "combined"
+        }
+      ],
+      "note": "Issuer states fees subject to change and revised first-semester fee to be communicated. Full tuition waiver/reimbursement up to ₹2.5 lakh parental annual income; one-third tuition payable for ₹2.5–5 lakh; SC/ST/PwD with minimum 40% disability waiver per rules. Indicative table, not actual individual invoice."
+    },
+    {
+      "sourceId": "IR-E-U-0701",
+      "josaaInstituteCode": "116",
+      "programmeScope": "Four-year B.Tech. entrants selected through JEE Advanced 2026",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=116",
+        "sha256": "4060de1762f8826e41115a79c82dc656f04c6fcbbd367c0c2abe02207d789fec",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "One-time payment",
+          "amountINR": 5750,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable caution money",
+          "amountINR": 9000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Semester fee (combined)",
+          "amountINR": 106350,
+          "basis": "Per semester",
+          "category": "GEN/OBC/EWS full fee",
+          "kind": "academic"
+        },
+        {
+          "label": "Semester fee (combined)",
+          "amountINR": 39683,
+          "basis": "Per semester",
+          "category": "Eligible family income above ₹1 lakh and below ₹5 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Semester fee (combined)",
+          "amountINR": 6350,
+          "basis": "Per semester",
+          "category": "Eligible annual family income below ₹1 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Semester fee (combined)",
+          "amountINR": 6050,
+          "basis": "Per semester",
+          "category": "SC/ST/PD",
+          "kind": "academic"
+        },
+        {
+          "label": "Medical insurance",
+          "amountINR": 500,
+          "basis": "Every odd semester",
+          "category": "All domestic categories in the table",
+          "kind": "other"
+        },
+        {
+          "label": "Mess advance",
+          "amountINR": 16500,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        }
+      ],
+      "note": "Published semester fee combines tuition/other charges; no separate tuition amount derived. Dedicated B.Arch columns excluded."
+    },
+    {
+      "sourceId": "issuer-iit-goa",
+      "josaaInstituteCode": "119",
+      "programmeScope": "B.Tech. 2026–27 Autumn fee structure",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://iitgoa.ac.in/wp-content/uploads/B.Tech-Autumn-2026-27.pdf",
+        "sha256": "3ab4b881a4580d92ae4ad22729f162a02f815693c1a590dc9adeda231e2cd3c4",
+        "method": "issuer_pdf",
+        "section": "B.Tech fee slab and mess notes",
+        "pdfPage": 1
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 100000,
+          "basis": "Per semester",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 33333,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "One-time non-refundable fees",
+          "amountINR": 5000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Combined fee excluding separate mess advance",
+          "amountINR": 126750,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined fee excluding separate mess advance",
+          "amountINR": 60083,
+          "basis": "First semester, 2026 entry",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined fee excluding separate mess advance",
+          "amountINR": 26750,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "combined"
+        },
+        {
+          "label": "Mess advance",
+          "amountINR": 20345,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Refundable mess advance",
+          "amountINR": 2000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        }
+      ],
+      "note": "Direct institute Autumn 2026–27 table; fees subject to subsequent revision, mess rates variable. Hostel components included in the compound semester table."
+    },
+    {
+      "sourceId": "IR-E-U-0906",
+      "josaaInstituteCode": "122",
+      "programmeScope": "B.Tech. 2026 batch, academic year 2026–27",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://w.iitjammu.ac.in/pdf/program/fee/2026/ug/B%20Tech%202026_Short%202026-27.pdf",
+        "sha256": "a2df6d744579242de7273f8369916134d683434bc7fffb1731d7ed57ee924ab5",
+        "method": "issuer_pdf",
+        "section": "May 2026 Details of Institute Fee and Other Charges",
+        "pdfPage": 1
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 100000,
+          "basis": "Per semester",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 33333,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Annual fee",
+          "amountINR": 3410,
+          "basis": "Every odd semester",
+          "category": "All domestic categories in the table",
+          "kind": "other"
+        },
+        {
+          "label": "Semester fee including single occupancy",
+          "amountINR": 38710,
+          "basis": "Per semester",
+          "category": "Single occupancy",
+          "kind": "academic"
+        },
+        {
+          "label": "Semester fee including shared occupancy",
+          "amountINR": 33240,
+          "basis": "Per semester",
+          "category": "Shared occupancy",
+          "kind": "academic"
+        },
+        {
+          "label": "One-time payment",
+          "amountINR": 7220,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Security fee",
+          "amountINR": 10000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Combined admission fee, shared occupancy",
+          "amountINR": 153870,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "combined"
+        }
+      ],
+      "note": "Mess notified separately, specialized-facility charges excluded, non-tuition components may increase. Single/shared occupancy rates must not be added."
+    },
+    {
+      "sourceId": "issuer-nit-agartala",
+      "josaaInstituteCode": "205",
+      "programmeScope": "B.Tech. 2026–27 admitted students only (BTMT/BS-MS separate schedules excluded)",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=205",
+        "sha256": "c363242dc530d9f815a66759a84c7240aabb83bf16f47e19c3b1161fb6c5eaed",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "Per semester",
+          "category": "Domestic full-fee category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Caution money",
+          "amountINR": 10000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Admission fee",
+          "amountINR": 1000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Institute development fee",
+          "amountINR": 5000,
+          "basis": "Semester I and semester II each",
+          "category": "All domestic categories in the table",
+          "kind": "academic"
+        },
+        {
+          "label": "Combined institute fee",
+          "amountINR": 84625,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic full-fee category",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined institute fee",
+          "amountINR": 71925,
+          "basis": "Second semester, 2026 entry",
+          "category": "Domestic full-fee category",
+          "kind": "combined"
+        }
+      ],
+      "note": "SC/ST/PH receive full tuition waiver; eligible annual family income below ₹1 lakh full remission and ₹1–5 lakh two-thirds remission. Hostel/mess amount not included/inferred from this institute table."
+    },
+    {
+      "sourceId": "issuer-nit-goa",
+      "josaaInstituteCode": "209",
+      "programmeScope": "B.Tech. General schedule, academic year 2026–27",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://www.nitgoa.ac.in/static/Fee_Structure.pdf",
+        "sha256": "e8430f70874a77dd6492f8b61ef3616e9a5cf94a57aa3372b1013e15b5f6144e",
+        "method": "issuer_pdf",
+        "section": "General B.Tech institute schedule p2 and hostel schedule p12",
+        "pdfPage": 2
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.nitgoa.ac.in/static/Fee_Structure.pdf",
+          "sha256": "e8430f70874a77dd6492f8b61ef3616e9a5cf94a57aa3372b1013e15b5f6144e",
+          "method": "issuer_pdf",
+          "section": "Hostel fee schedule 2026–27",
+          "pdfPage": 12
+        }
+      ],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "Per semester",
+          "category": "General fee schedule, before remission",
+          "kind": "tuition"
+        },
+        {
+          "label": "Admission fee",
+          "amountINR": 1000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable security deposit",
+          "amountINR": 4000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Combined institute fee",
+          "amountINR": 84000,
+          "basis": "First semester, 2026 entry",
+          "category": "General fee schedule, before remission",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined institute fee",
+          "amountINR": 63500,
+          "basis": "Second semester, 2026 entry",
+          "category": "General fee schedule, before remission",
+          "kind": "combined"
+        },
+        {
+          "label": "Hostel seat rent",
+          "amountINR": 6000,
+          "basis": "Per semester",
+          "category": "Hostellers",
+          "kind": "hostel"
+        },
+        {
+          "label": "Hostel mess advance",
+          "amountINR": 21750,
+          "basis": "Per semester",
+          "category": "Hostellers",
+          "kind": "mess"
+        }
+      ],
+      "note": "Institute and hostel tables separate. Full tuition remission for eligible family income below ₹1 lakh, two-thirds for ₹1–5 lakh subject to documents. Tuition may change per ministry instructions."
+    },
+    {
+      "sourceId": "IR-E-U-0237",
+      "josaaInstituteCode": "211",
+      "programmeScope": "B.Tech. 2026–27 first-year admits",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://www.nitk.ac.in/document/attachments/9831/Fees_Structure_removed.pdf",
+        "sha256": "f39169b1f9ae1b85a7bcb2a041a1177d681ae866d95ec86fce5718b2174d3c5d",
+        "method": "issuer_pdf",
+        "section": "B.Tech. fee structure, 2026–27",
+        "pdfPage": 2
+      },
+      "additionalSources": [
+        {
+          "url": "https://www.nitk.ac.in/document/attachments/9800/Fee_structure_2026-2027.pdf",
+          "sha256": "0b949226114084a178bc8a4b1968c372f402c5167bbe63241172021c28945fe1",
+          "method": "issuer_pdf",
+          "section": "Hostels Trust fee structure June 15, 2026",
+          "pdfPage": 1
+        }
+      ],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "Per semester",
+          "category": "Domestic full-fee category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Institute admission fee",
+          "amountINR": 1410,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable security deposit",
+          "amountINR": 7050,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Mess advance (Hostels Trust)",
+          "amountINR": 22000,
+          "basis": "New admission/odd/even semester, 2026–27",
+          "category": "Hostellers",
+          "kind": "mess"
+        },
+        {
+          "label": "Combined Hostels Trust fee",
+          "amountINR": 35310,
+          "basis": "New hostel admission 2026–27",
+          "category": "Hostellers",
+          "kind": "combined"
+        }
+      ],
+      "note": "Provisional fee subject to revision. Eligible Open/OBC/EWS below ₹1 lakh full tuition remission, ₹1–5 lakh remission ₹41,667 per semester; SC/ST/PwD exempt, not applicable to DASA/ICCR/MEA. Separate Trust charge includes mess advance; do not add to institute hosteller totals without checking overlap."
+    },
+    {
+      "sourceId": "IR-E-U-0092",
+      "josaaInstituteCode": "216",
+      "programmeScope": "B.Tech. first-year, AY 2026–27 admits",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://www.nitrr.ac.in/downloads/fees/Fees_2026/Fee%20Structure%202026-27.pdf",
+        "sha256": null,
+        "method": "indexed_pdf",
+        "section": "Official circular p2 B.Tech programme fee table",
+        "pdfPage": 2
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "Per semester",
+          "category": "Domestic full-fee category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 20833,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Admission fee",
+          "amountINR": 2200,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Institute development fee",
+          "amountINR": 22000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable caution money",
+          "amountINR": 10000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        }
+      ],
+      "note": "Official circular 16 April 2026, PDF indexed text reviewed directly; download blocked so file hash unavailable. DASA/MEA exempt rules differ; financial year 2025–26 income certificate issued on/after 1 April 2026 needed for remission. No combined amount used."
+    },
+    {
+      "sourceId": "IR-E-U-0357",
+      "josaaInstituteCode": "223",
+      "programmeScope": "B.Tech. 2026–27 entry fee schedule",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://www.nitrkl.ac.in/docs/Announcement/14072026180430277.pdf",
+        "sha256": "96545885fc8e5a007e5d2ef264eaaea3d7560cda10de149795d7a187f5c80a6b",
+        "method": "issuer_pdf",
+        "section": "B.Tech fee structure, first and second semester, p1",
+        "pdfPage": 1
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "Per semester",
+          "category": "Domestic full-fee category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 20833,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Admission fee",
+          "amountINR": 2500,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Refundable caution money",
+          "amountINR": 10000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Institute Emergency Fund",
+          "amountINR": 12500,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Hostel seat rent",
+          "amountINR": 5000,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Hall establishment fee",
+          "amountINR": 5000,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "hostel"
+        },
+        {
+          "label": "Mess advance (approximate)",
+          "amountINR": 30000,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Combined published fee",
+          "amountINR": 136500,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic full-fee category",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined published fee",
+          "amountINR": 111500,
+          "basis": "Second semester, 2026 entry",
+          "category": "Domestic full-fee category",
+          "kind": "combined"
+        }
+      ],
+      "note": "Source mess advance is approximate; refund of caution money conditional on programme completion. Combined fee includes listed components."
+    },
+    {
+      "sourceId": "IR-E-U-0055",
+      "josaaInstituteCode": "224",
+      "programmeScope": "B.Tech. 2026 entry first semester",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://www.nits.ac.in/storage/Feestructure/Feestructure_6a15a5b6d6c231779803574.pdf",
+        "sha256": "0c3231749434730ba6e491e131965bf16253a8112ebddd2214e986167c118c44",
+        "method": "issuer_pdf",
+        "section": "First semester fee structure, 2026 entry batch Parts I & II",
+        "pdfPage": 1
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 20833,
+          "basis": "First semester, 2026 entry",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "Institute caution money (refundable)",
+          "amountINR": 10000,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Hostel caution money (refundable)",
+          "amountINR": 10000,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Part I total before JoSAA adjustment",
+          "amountINR": 112205,
+          "basis": "First semester, 2026 entry",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "combined"
+        },
+        {
+          "label": "Part I total before JoSAA adjustment",
+          "amountINR": 70538,
+          "basis": "First semester, 2026 entry",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "combined"
+        },
+        {
+          "label": "Part I total before JoSAA adjustment",
+          "amountINR": 49705,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "combined"
+        },
+        {
+          "label": "Mess advance (adjustable)",
+          "amountINR": 22500,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        },
+        {
+          "label": "Part II combined payable amount",
+          "amountINR": 24000,
+          "basis": "First semester, 2026 entry",
+          "category": "All domestic categories in the table",
+          "kind": "combined"
+        }
+      ],
+      "note": "Part I and Part II payable separately. Any JoSAA admission payment deducted from Part I; fees before deduction shown. Waiver requires category/income evidence; no amount extrapolated for later semesters."
+    },
+    {
+      "sourceId": "IR-E-U-0197",
+      "josaaInstituteCode": "225",
+      "programmeScope": "B.Tech. 2026 admission batch",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=225",
+        "sha256": "4935fe682cac76012aca860cba0f29e52230e330db5f14f437d04fe8da6da26f",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 62500,
+          "basis": "Per semester",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 20833,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "tuition"
+        },
+        {
+          "label": "One-time non-refundable admission bundle",
+          "amountINR": 6500,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Institute security deposit (refundable on completion)",
+          "amountINR": 12000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Institute fee combined",
+          "amountINR": 73000,
+          "basis": "Per semester",
+          "category": "Domestic General/OBC/EWS, annual family income above ₹5 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Institute fee combined",
+          "amountINR": 31333,
+          "basis": "Per semester",
+          "category": "Eligible annual family income ₹1–5 lakh",
+          "kind": "academic"
+        },
+        {
+          "label": "Institute fee combined",
+          "amountINR": 10500,
+          "basis": "Per semester",
+          "category": "SC/ST/PwD (or PH as stated) / verified eligible income-remission category",
+          "kind": "academic"
+        },
+        {
+          "label": "Hostel rent",
+          "amountINR": 8000,
+          "basis": "Per semester",
+          "category": "Resident students",
+          "kind": "hostel"
+        },
+        {
+          "label": "Mess registration",
+          "amountINR": 1000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        },
+        {
+          "label": "Mess charge (actuals)",
+          "amountINR": 20000,
+          "basis": "Per semester",
+          "category": "All domestic categories in the table",
+          "kind": "mess"
+        }
+      ],
+      "note": "Tuition remission subject to income certificate rules. Mess charges as per actuals; only residents pay hostel fee."
+    },
+    {
+      "sourceId": "IR-E-U-0334",
+      "josaaInstituteCode": "230",
+      "programmeScope": "B.Tech. 2026 JoSAA admits (B.Arch one-time amount excluded)",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=230",
+        "sha256": "0833b33f5e144707dba0429f562de2ce092abc33e389c3642ef9a0970e30e636",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Combined academic fee",
+          "amountINR": 67725,
+          "basis": "First and second semester each",
+          "category": "OPEN/OBC/EWS",
+          "kind": "academic"
+        },
+        {
+          "label": "Combined academic fee",
+          "amountINR": 5225,
+          "basis": "First and second semester each",
+          "category": "SC/ST/PwD",
+          "kind": "academic"
+        },
+        {
+          "label": "B.Tech. one-time fees",
+          "amountINR": 15500,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "one_time"
+        }
+      ],
+      "note": "Hostel charges separate. No tuition component derived from the combined academic fee."
+    },
+    {
+      "sourceId": "IR-O-U-0056",
+      "josaaInstituteCode": "412",
+      "programmeScope": "B.Tech. 2026 admitted students, School of Engineering",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=412",
+        "sha256": "6674fa1588f619805d128e9bf2961335682b009e45d93a9e5f4356cad381cea2",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 15000,
+          "basis": "Per semester",
+          "category": "Published general B.Tech schedule",
+          "kind": "tuition"
+        },
+        {
+          "label": "Combined published fee",
+          "amountINR": 34643,
+          "basis": "First semester, 2026 entry",
+          "category": "Published general B.Tech schedule",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined published fee",
+          "amountINR": 27143,
+          "basis": "Semesters II–VIII each",
+          "category": "Published general B.Tech schedule",
+          "kind": "combined"
+        },
+        {
+          "label": "Library/laboratory caution deposit (refundable)",
+          "amountINR": 2000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Hostel caution deposit (refundable)",
+          "amountINR": 3000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Food Engineering & Technology consumables",
+          "amountINR": 1200,
+          "basis": "Per semester",
+          "category": "B.Tech. Food Engineering & Technology only",
+          "kind": "other"
+        }
+      ],
+      "note": "Published combined fee includes listed hostel-related rows; food engineering consumables extra; separate menial payment at hostel admission and SC/ST hostel admission reduction described. Do not assume mess included."
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "josaaInstituteCode": "430",
+      "programmeScope": "B.Tech. 2026–27, NIFTEM Kundli (not Thanjavur)",
+      "academicCycle": "2026–27",
+      "source": {
+        "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=430",
+        "sha256": "f1ffd619fad27b544a9f3c4d316344418c7f94e46596b4fea527343f1cdf5c7b",
+        "method": "issuer_profile",
+        "section": "Fee Structure"
+      },
+      "additionalSources": [],
+      "fees": [
+        {
+          "label": "Tuition fee",
+          "amountINR": 51650,
+          "basis": "First semester, 2026 entry",
+          "category": "OPEN/OBC-NCL/GEN-EWS",
+          "kind": "tuition"
+        },
+        {
+          "label": "Tuition fee",
+          "amountINR": 0,
+          "basis": "First semester, 2026 entry",
+          "category": "SC/ST/PwD category and eligible family income below ₹1 lakh",
+          "kind": "tuition"
+        },
+        {
+          "label": "Hostel room rent incl. utilities",
+          "amountINR": 9000,
+          "basis": "First semester, 2026 entry",
+          "category": "Published shared-room schedule",
+          "kind": "hostel"
+        },
+        {
+          "label": "Refundable institution/library/mess security",
+          "amountINR": 15000,
+          "basis": "One-time at admission",
+          "category": "All domestic categories in the table",
+          "kind": "deposit"
+        },
+        {
+          "label": "Combined first-semester fee",
+          "amountINR": 125100,
+          "basis": "First semester, 2026 entry",
+          "category": "OPEN/OBC-NCL/GEN-EWS",
+          "kind": "combined"
+        },
+        {
+          "label": "Combined first-semester fee",
+          "amountINR": 73450,
+          "basis": "First semester, 2026 entry",
+          "category": "Tuition-exempt listed categories",
+          "kind": "combined"
+        },
+        {
+          "label": "Variable mess advance",
+          "amountINR": 27000,
+          "basis": "Per semester",
+          "category": "Hostel students",
+          "kind": "mess"
+        },
+        {
+          "label": "Single room charge if allotted",
+          "amountINR": 12000,
+          "basis": "Per semester",
+          "category": "Single room if available",
+          "kind": "hostel"
+        }
+      ],
+      "note": "Two-thirds graded tuition waiver for eligible annual income ₹1–5 lakh. Mess advance variable and separately payable; hostel rent is not refundable during internship/study tour/vacation. Single-room amount is alternative, not additional."
+    }
+  ]
+}

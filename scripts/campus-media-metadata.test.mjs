@@ -24,9 +24,12 @@ function jpegMetadata(bytes) {
 }
 const contact = /[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}|mailto:|(?:facebook|instagram|linkedin|twitter|whatsapp)\.com|(?:phone|mobile|tel|contact)\s*[:=]\s*\+?[0-9][0-9\s().\-]{7,}/i;
 test('published campus photo thumbnails exclude flagged private contact metadata', () => {
-    const directory=join(process.cwd(), 'public/media/verified-campus');
-    const files=readdirSync(directory).filter(name=>name.endsWith('.jpg'));
-    assert.equal(files.length,26);
-    assert.ok(!files.includes('ir-o-u-0500.jpg'));
-    for(const file of files)assert.ok(!contact.test(jpegMetadata(readFileSync(join(directory,file)))), 'Contact metadata detected in '+file);
+    for (const [folder,count] of [['verified-campus',26],['verified-campus-cohort2',9]]) {
+        const directory=join(process.cwd(), 'public/media', folder);
+        const files=readdirSync(directory).filter(name=>name.endsWith('.jpg'));
+        assert.equal(files.length,count);
+        assert.ok(!files.includes('ir-o-u-0500.jpg'));
+        assert.ok(!files.includes('ir-m-s-8967.jpg'));
+        for(const file of files)assert.ok(!contact.test(jpegMetadata(readFileSync(join(directory,file)))), 'Contact metadata detected in '+file);
+    }
 });

@@ -1,0 +1,2697 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Fourth source-reviewed cohort of independently named Indian admission entrance and selection-test identities.",
+  "notes": [
+    "Exact edition years remain 2026 or 2027. Dates from tentative/early schedule explicitly marked. No future cycle or open status inferred.",
+    "BVDU officially describes its common admission framework as distinct programme-specific exams; retain one identity per separately printed examination code, not umbrella BVCET, repeated programmes or exam rounds/stages. External NATA/PGETA and portfolio-only BVDU pathways excluded.",
+    "Source-backed eligibility/fee facts, where explicitly given, remain contextual prose. Exact course association is candidate only; no generic first-year links for lateral entry.",
+    "Panjab PUMEET excluded due discontinuation notice despite older calendar row. KEA M.Sc. Nursing/MPT/AHS and pharmacy dates deferred pending current valid issuer evidence; LBS regular BSc Nursing uses qualifying merit rather than an entrance test."
+  ],
+  "exams": [
+    {
+      "slug": "pu-cet-ug",
+      "name": "Panjab University Common Entrance Test Undergraduate",
+      "shortName": "PU CET UG",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cetug.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "B.Pharm and B.Sc. Hons programmes, minimum 10+2; precise course conditions apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under CETUG as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2025-11-14",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-04-22",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-05-10",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "puthat",
+      "name": "Panjab University Tourism and Hospitality Aptitude Test",
+      "shortName": "PUTHAT",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://puthat.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "Bachelor of Hotel Management and Catering Technology and Bachelor of Tourism and Travel Management; minimum 10+2.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under PUTHAT as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2025-11-27",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-05-08",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-05-15",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "pu-met",
+      "name": "Panjab University Management Entrance Test",
+      "shortName": "PU MET",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://met.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "Sectoral MBA admissions at UIAMS; minimum graduation. Distinct from Manipal MET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under MET as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2025-12-03",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-03-28",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-04-12",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "pu-ug-law",
+      "name": "Panjab University Undergraduate Law Entrance Test",
+      "shortName": "PU UG Law",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://uglaw.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "Five-year integrated BA LLB and B.Com LLB Hons; minimum 10+2.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under UGLAW as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2026-03-03",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-04-16",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-04-26",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "puleet",
+      "name": "Panjab University Lateral Entry Entrance Test",
+      "shortName": "PULEET",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://puleet.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "Diploma in engineering for lateral entry to B.E. Do not infer first-year B.Tech route.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under PULEET as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2026-04-28",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-05-26",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-06-14",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "pu-pg-law",
+      "name": "Panjab University Three-Year Law Entrance Test",
+      "shortName": "PU PG Law",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://pglaw.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "Three-year LL.B. after graduation; not LL.M.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under PGLAW as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2026-05-06",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-06-13",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-06-28",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "pu-cet-pg",
+      "name": "Panjab University Common Entrance Test Postgraduate",
+      "shortName": "PU CET PG",
+      "examYear": 2026,
+      "conductingBody": "Panjab University Chandigarh",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cetpg.puchd.ac.in/",
+      "identitySource": "https://admissions.puchd.ac.in/entrance-test-details.php",
+      "purpose": "Graduation-level entry to listed PG programmes including LL.M., MCA, management and science programmes. Subject papers are not separate exams.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        },
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Panjab University Chandigarh",
+          "programmes": "Programmes under CETPG as in tentative 2026 schedule",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2026-05-08",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "application-close",
+          "event": "Tentative application deadline",
+          "date": "2026-06-09",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-06-19",
+          "sourceUrl": "https://admissions.puchd.ac.in/entrance-test-details.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "karnataka-ugcet",
+      "name": "Karnataka Undergraduate Common Entrance Test",
+      "shortName": "Karnataka UGCET",
+      "examYear": 2026,
+      "conductingBody": "Karnataka Examinations Authority",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cetonline.karnataka.gov.in/kea/",
+      "identitySource": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_UGCET_Diksuchi_21012026english.pdf#page=50",
+      "purpose": "Engineering, pharmacy and farm science routes as specified; B.E./B.Tech merit combines qualifying exam PCM and CET PCM equally. Architecture uses NATA and medicine uses separate national admission routes.",
+      "aliases": [
+        "KCET"
+      ],
+      "additionalSources": [
+        "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_EXAM_SCHEDUL_16012026kannada.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_UGCET_Diksuchi_21012026english.pdf#page=50"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_UGCET_Diksuchi_21012026english.pdf#page=50"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Issuer-listed application opening",
+          "date": "2026-01-17",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_EXAM_SCHEDUL_16012026kannada.pdf#page=1",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed examination window",
+          "date": "2026-04-23",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_EXAM_SCHEDUL_16012026kannada.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-24",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "karnataka-pgcet",
+      "name": "Karnataka Postgraduate Common Entrance Test",
+      "shortName": "Karnataka PGCET",
+      "examYear": 2026,
+      "conductingBody": "Karnataka Examinations Authority",
+      "level": "State",
+      "category": "Management",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://cetonline.karnataka.gov.in/kea/",
+      "identitySource": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=16",
+      "purpose": "Admission to MBA, MCA and applicable M.E./M.Tech disciplines. M.Arch uses PGETA with separate KEA registration. Some disciplines use qualifying degree marks rather than PGCET. Original bulletin dates, check subsequent revisions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=2"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=16"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=16"
+        },
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=16"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original issuer application window",
+          "date": "2026-03-23T11:00:00+05:30",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-04-08T23:59:00+05:30",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Original fee deadline",
+          "date": "2026-04-10",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=2",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Original M.E./M.Tech and MBA/MCA examination window",
+          "date": "2026-05-23",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/pgcet2026/PGCET_2026_Information_Bulletin26032026english.pdf#page=16",
+          "tentative": false,
+          "endDate": "2026-05-24",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "karnataka-dcet",
+      "name": "Karnataka Diploma Common Entrance Test",
+      "shortName": "Karnataka DCET",
+      "examYear": 2026,
+      "conductingBody": "Karnataka Examinations Authority",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cetonline.karnataka.gov.in/kea/",
+      "identitySource": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_EXAM_SCHEDUL_16012026kannada.pdf#page=1",
+      "purpose": "Lateral entry to engineering courses, not first-year undergraduate entry. Date from early issuer calendar may have been revised.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Early issuer-listed examination date",
+          "date": "2026-05-23",
+          "sourceUrl": "https://cetonline.karnataka.gov.in/keawebentry456/ugcet2026/KEA_EXAM_SCHEDUL_16012026kannada.pdf#page=1",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "pgeta",
+      "name": "Council of Architecture Postgraduate Entrance Test in Architecture",
+      "shortName": "PGETA",
+      "examYear": 2026,
+      "conductingBody": "Council of Architecture",
+      "level": "National",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.pgeta.in/index.html",
+      "identitySource": "https://www.pgeta.in/images/Pgeta%20Brochure%202026.pdf#page=4",
+      "purpose": "Master of Architecture admissions at approved institutions. B.Arch or equivalent, final-year candidates may sit; PG degree admission requires at least 50% aggregate or equivalent per the 2026 brochure. Three attempts are one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pgeta.in/images/Pgeta%20Brochure%202026.pdf#page=8",
+        "https://www.pgeta.in/schedule.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "attempt1",
+          "event": "Issuer-listed first examination date",
+          "date": "2026-05-31",
+          "sourceUrl": "https://www.pgeta.in/images/Pgeta%20Brochure%202026.pdf#page=4",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "attempt2",
+          "event": "Issuer-listed second examination date",
+          "date": "2026-06-14",
+          "sourceUrl": "https://www.pgeta.in/images/Pgeta%20Brochure%202026.pdf#page=4",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "attempt3",
+          "event": "Issuer-listed third examination date",
+          "date": "2026-06-28",
+          "sourceUrl": "https://www.pgeta.in/images/Pgeta%20Brochure%202026.pdf#page=4",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "uttarakhand-jeep",
+      "name": "Uttarakhand Joint Entrance Examination Polytechnics",
+      "shortName": "Uttarakhand JEEP",
+      "examYear": 2026,
+      "conductingBody": "Uttarakhand Board of Technical Education",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.ubter.in/",
+      "identitySource": "https://ubter.in/assets/Jeep/JEEP2026/JEEP%20Brochure%202026.pdf#page=2",
+      "purpose": "Admission to eligible first-year engineering and pharmacy diplomas, engineering diploma lateral entry, and textile/garment/fashion design programmes. State domicile or prescribed qualifying-exam conditions apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original online application window",
+          "date": "2026-01-15",
+          "sourceUrl": "https://ubter.in/assets/Jeep/JEEP2026/JEEP%20Brochure%202026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-04-15",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "uttarakhand-nursing-paramedical",
+      "name": "Uttarakhand Nursing and Paramedical Entrance Examinations",
+      "shortName": "Uttarakhand Nursing/AHS Entrance",
+      "examYear": 2026,
+      "conductingBody": "Hemwati Nandan Bahuguna Uttarakhand Medical Education University",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://hnbumu.ac.in/",
+      "identitySource": "https://hnbumu.ac.in/",
+      "purpose": "2026 state nursing and paramedical entrance admission family as listed by issuer. Programme-specific test and academic criteria separate; no dates or unverified exact course associations inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "kerala-post-basic-nursing",
+      "name": "Kerala Post Basic B.Sc Nursing Entrance Examination",
+      "shortName": "Kerala Post Basic Nursing",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.in/pbbscnursingdegree2026/",
+      "identitySource": "https://lbscentre.in/pbbscnursingdegree2026/downloads/prospectus.pdf#page=13",
+      "purpose": "Post Basic Nursing degree entrance examination in 2026; one 90-minute paper. Date announced separately by LBS Centre; not the qualifying-marks route for regular BSc nursing.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://lbscentre.in/pbbscnursingdegree2026/downloads/prospectus.pdf#page=13"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "rajasthan-pre-deled",
+      "name": "Rajasthan Pre-D.El.Ed Entrance Examination",
+      "shortName": "Rajasthan Pre-D.El.Ed",
+      "examYear": 2026,
+      "conductingBody": "Vardhman Mahaveer Open University, Kota",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.vmou.ac.in/node/1389",
+      "identitySource": "https://www.vmou.ac.in/node/1389",
+      "purpose": "State-level pre-Diploma in Elementary Education admission examination; distinct from Rajasthan PTET B.Ed route. Issuer result announcement confirmed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vmou.ac.in/node/1736"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "aima-ugat",
+      "name": "AIMA Under Graduate Aptitude Test",
+      "shortName": "AIMA UGAT",
+      "examYear": 2026,
+      "conductingBody": "All India Management Association",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://apps.aima.in/ugat2026/",
+      "identitySource": "https://www.aima.in/content/testing-and-assessment/ugat/information-to-candidates-for-ugat",
+      "purpose": "Screening for eligible undergraduate management, computer application and hospitality programmes. Minimum 10+2 or equivalent; appearing candidates may apply. Fee ₹850 on 2026 issuer registration information; confirm individual institutions accept the score.",
+      "aliases": [],
+      "additionalSources": [
+        "https://apps.aima.in/UGAT2026/ugat_general.htm"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.aima.in/content/testing-and-assessment/ugat/information-to-candidates-for-ugat"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.aima.in/content/testing-and-assessment/ugat/information-to-candidates-for-ugat"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Issuer-listed written test",
+          "date": "2026-06-14",
+          "sourceUrl": "https://www.aima.in/content/testing-and-assessment/ugat/information-to-candidates-for-ugat",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "nmat",
+      "name": "NMAT by GMAC",
+      "shortName": "NMAT",
+      "examYear": 2026,
+      "conductingBody": "Graduate Management Admission Council",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.mba.com/exams/nmat/about/important-dates-fees",
+      "identitySource": "https://www.mba.com/exams/nmat/about/important-dates-fees",
+      "purpose": "Graduate management admissions test accepted where participating institution policies permit. Separate application for each business school required; no admission eligibility inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "atma",
+      "name": "AIMS Test for Management Admissions",
+      "shortName": "ATMA",
+      "examYear": 2027,
+      "conductingBody": "Association of Indian Management Schools",
+      "level": "National",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.atmaaims.com/",
+      "identitySource": "https://apply.atmaaims.com/",
+      "purpose": "National postgraduate management admissions test. Issuer 2027 registration describes 50% recognized bachelor degree and eligible final-year students; check institution-specific requirements. No invented exam dates.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.atmaaims.com/aboutatma.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "karnataka-kmat",
+      "name": "Karnataka Management Aptitude Test",
+      "shortName": "Karnataka KMAT",
+      "examYear": 2026,
+      "conductingBody": "Karnataka Private Post Graduate Colleges Association",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://kmatindia.com/keydates",
+      "identitySource": "https://kmatindia.com/keydates",
+      "purpose": "Management quota admission test for participating MBA/MCA institutions in Karnataka. Conducted remotely proctored online; applicants nationally eligible subject to specific degree conditions. Different from Kerala K-MAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://kmatindia.com/aboutus"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://kmatindia.com/keydates"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://kmatindia.com/keydates"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mit-wpu-cet",
+      "name": "MIT World Peace University Common Entrance Test",
+      "shortName": "MIT-WPU CET",
+      "examYear": 2027,
+      "conductingBody": "MIT World Peace University, Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://mitwpu.edu.in/mit-wpu-cet-2027",
+      "identitySource": "https://mitwpu.edu.in/uploads/images/Admission-Policy-2027-28-V2.pdf#page=17",
+      "purpose": "University admissions route for designated UG and PG programmes. Non-refundable ₹2,000 entrance and/or application processing fee per policy. Multiple clusters, interview and portfolio are not distinct exam identities; programme-specific eligibility applies.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MIT World Peace University",
+          "programmes": "Applicable programmes in 2027–28 admission policy",
+          "sourceUrl": "https://mitwpu.edu.in/uploads/images/Admission-Policy-2027-28-V2.pdf#page=17"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bv-lawug",
+      "name": "Bharati Vidyapeeth BV-LAWUG Admission Entrance Test",
+      "shortName": "BV-LAWUG",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-LAWUG-2027 for BBA LLB and BA LLB five-year integrated programmes. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "BBA LLB and BA LLB five-year integrated programmes",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-07",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-05-24",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bva-aa",
+      "name": "Bharati Vidyapeeth BVA-AA Admission Entrance Test",
+      "shortName": "BVA-AA",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BVA-AA-2027 for Bachelor of Visual Arts – Applied Arts. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Bachelor of Visual Arts – Applied Arts",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-15",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bumat",
+      "name": "Bharati Vidyapeeth BUMAT Admission Entrance Test",
+      "shortName": "BUMAT",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BUMAT-2027 for BBA and BCA. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "BBA and BCA",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-22",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-29",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-08",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-hotelmgnt",
+      "name": "Bharati Vidyapeeth BV-HotelMgnt Admission Entrance Test",
+      "shortName": "BV-HotelMgnt",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-HotelMgnt-2027 for B.Sc. Hospitality and Hotel Administration. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "B.Sc. Hospitality and Hotel Administration",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-22",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-29",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-08",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bcom",
+      "name": "Bharati Vidyapeeth BV-BCom Admission Entrance Test",
+      "shortName": "BV-BCom",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Commerce",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BCom-2027 for B.Com and B.Com (Hons) Accounting & Finance. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "B.Com and B.Com (Hons) Accounting & Finance",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-22",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-29",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-08",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bsms",
+      "name": "Bharati Vidyapeeth BV-BSMS Admission Entrance Test",
+      "shortName": "BV-BSMS",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BSMS-2027 for B.Sc. Economics and Financial Technology and integrated BS-MS Data Science & AI. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "B.Sc. Economics and Financial Technology and integrated BS-MS Data Science & AI",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-22",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-29",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-08",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-llb",
+      "name": "Bharati Vidyapeeth BV-LLB Admission Entrance Test",
+      "shortName": "BV-LLB",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-LLB-2027 for LLB three-year programme. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "LLB three-year programme",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-22",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-30",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-04",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-btech",
+      "name": "Bharati Vidyapeeth BV-BTECH Admission Entrance Test",
+      "shortName": "BV-BTECH",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BTECH-2027 for B.Tech Engineering. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "B.Tech Engineering",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-24",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-30",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-07",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-abo",
+      "name": "Bharati Vidyapeeth BV-ABO Admission Entrance Test",
+      "shortName": "BV-ABO",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-ABO-2027 for BASLP, B.Sc. Biotechnology and B.Optometry. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "BASLP, B.Sc. Biotechnology and B.Optometry",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-24",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-30",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-07",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bpharm",
+      "name": "Bharati Vidyapeeth BV-BPharm Admission Entrance Test",
+      "shortName": "BV-BPharm",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Pharmacy",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BPharm-2027 for B.Pharm and Pharm.D. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "B.Pharm and Pharm.D",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-24",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-30",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-07",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-btechse",
+      "name": "Bharati Vidyapeeth BV-BTECHSE Admission Entrance Test",
+      "shortName": "BV-BTECHSE",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BTECHSE-2027 for Direct second year B.Tech only. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Direct second year B.Tech only",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bscnursing",
+      "name": "Bharati Vidyapeeth BV-BScNURSING Admission Entrance Test",
+      "shortName": "BV-BScNURSING",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BScNURSING-2027 for B.Sc. Nursing. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "B.Sc. Nursing",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-03",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-pbbnursing",
+      "name": "Bharati Vidyapeeth BV-PBBNursing Admission Entrance Test",
+      "shortName": "BV-PBBNursing",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-PBBNursing-2027 for Post Basic B.Sc. Nursing. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Post Basic B.Sc. Nursing",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-02",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bpharmse",
+      "name": "Bharati Vidyapeeth BV-BPHARMSE Admission Entrance Test",
+      "shortName": "BV-BPHARMSE",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Pharmacy",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BPHARMSE-2027 for Direct second year B.Pharm only. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Direct second year B.Pharm only",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-05",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-boplet",
+      "name": "Bharati Vidyapeeth BV-BOPLET Admission Entrance Test",
+      "shortName": "BV-BOPLET",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BOPLET-2027 for Direct second year B.Optometry only. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Direct second year B.Optometry only",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-07-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-07-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-30",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bsw",
+      "name": "Bharati Vidyapeeth BV-BSW Admission Entrance Test",
+      "shortName": "BV-BSW",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-BSW-2027 for Bachelor of Social Work. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Bachelor of Social Work",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/ug-cet-schedule-2027-28-latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mevst-mgi",
+      "name": "Bharati Vidyapeeth BV-MEVST-MGI Admission Entrance Test",
+      "shortName": "BV-MEVST-MGI",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MEVST-MGI-2027 for M.Sc. Environment and M.Sc. Geoinformatics. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Environment and M.Sc. Geoinformatics",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "round1-application-close",
+          "event": "Issuer-listed Round 1: Last date to apply",
+          "date": "2027-03-09",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-exam",
+          "event": "Issuer-listed Round 1: Entrance examination",
+          "date": "2027-03-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-result",
+          "event": "Issuer-listed Round 1: Result date",
+          "date": "2027-03-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-application-close",
+          "event": "Issuer-listed Round 2: Last date to apply",
+          "date": "2027-05-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "Issuer-listed Round 2: Entrance examination",
+          "date": "2027-05-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-result",
+          "event": "Issuer-listed Round 2: Result date",
+          "date": "2027-05-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-application-close",
+          "event": "Issuer-listed Round 3: Last date to apply",
+          "date": "2027-06-10",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-exam",
+          "event": "Issuer-listed Round 3: Entrance examination",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-result",
+          "event": "Issuer-listed Round 3: Result date",
+          "date": "2027-06-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mwca",
+      "name": "Bharati Vidyapeeth BV-MWCA Admission Entrance Test",
+      "shortName": "BV-MWCA",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MWCA-2027 for M.Sc. Wildlife Conservation Action. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Wildlife Conservation Action",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "round1-application-close",
+          "event": "Issuer-listed Round 1: Last date to apply",
+          "date": "2027-03-09",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-exam",
+          "event": "Issuer-listed Round 1: Entrance examination",
+          "date": "2027-03-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-result",
+          "event": "Issuer-listed Round 1: Result date",
+          "date": "2027-03-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-application-close",
+          "event": "Issuer-listed Round 2: Last date to apply",
+          "date": "2027-05-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "Issuer-listed Round 2: Entrance examination",
+          "date": "2027-05-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-result",
+          "event": "Issuer-listed Round 2: Result date",
+          "date": "2027-05-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-application-close",
+          "event": "Issuer-listed Round 3: Last date to apply",
+          "date": "2027-06-10",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-exam",
+          "event": "Issuer-listed Round 3: Entrance examination",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-result",
+          "event": "Issuer-listed Round 3: Result date",
+          "date": "2027-06-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-pgdcas",
+      "name": "Bharati Vidyapeeth PGDCAS Admission Entrance Test",
+      "shortName": "PGDCAS",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination PGDCAS-2027 for Postgraduate Diploma Climate Action and Sustainability. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Postgraduate Diploma Climate Action and Sustainability",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "round1-application-close",
+          "event": "Issuer-listed Round 1: Last date to apply",
+          "date": "2027-03-09",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-exam",
+          "event": "Issuer-listed Round 1: Entrance examination",
+          "date": "2027-03-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-result",
+          "event": "Issuer-listed Round 1: Result date",
+          "date": "2027-03-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-application-close",
+          "event": "Issuer-listed Round 2: Last date to apply",
+          "date": "2027-05-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "Issuer-listed Round 2: Entrance examination",
+          "date": "2027-05-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-result",
+          "event": "Issuer-listed Round 2: Result date",
+          "date": "2027-05-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-application-close",
+          "event": "Issuer-listed Round 3: Last date to apply",
+          "date": "2027-06-10",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-exam",
+          "event": "Issuer-listed Round 3: Entrance examination",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-result",
+          "event": "Issuer-listed Round 3: Result date",
+          "date": "2027-06-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mcas",
+      "name": "Bharati Vidyapeeth BV-MCAS Admission Entrance Test",
+      "shortName": "BV-MCAS",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MCAS-2027 for M.Sc. Climate Action and Sustainability. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Climate Action and Sustainability",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "round1-application-close",
+          "event": "Issuer-listed Round 1: Last date to apply",
+          "date": "2027-03-09",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-exam",
+          "event": "Issuer-listed Round 1: Entrance examination",
+          "date": "2027-03-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round1-result",
+          "event": "Issuer-listed Round 1: Result date",
+          "date": "2027-03-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-application-close",
+          "event": "Issuer-listed Round 2: Last date to apply",
+          "date": "2027-05-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "Issuer-listed Round 2: Entrance examination",
+          "date": "2027-05-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round2-result",
+          "event": "Issuer-listed Round 2: Result date",
+          "date": "2027-05-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-application-close",
+          "event": "Issuer-listed Round 3: Last date to apply",
+          "date": "2027-06-10",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-exam",
+          "event": "Issuer-listed Round 3: Entrance examination",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "round3-result",
+          "event": "Issuer-listed Round 3: Result date",
+          "date": "2027-06-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-jimes",
+      "name": "Bharati Vidyapeeth JIMES Admission Entrance Test",
+      "shortName": "BV-JIMES",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "M.Sc. Environmental Sustainability JIMES 2027 named exam with Stage 1 and Stage 2. Both stages and all dated rounds belong to one identity; stage attendance and eligibility as specified by issuer.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Environmental Sustainability JIMES",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "stage2-round1-application-close",
+          "event": "Issuer-listed Stage 2 sequence 1: Last date to apply",
+          "date": "2027-03-15",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round1-exam",
+          "event": "Issuer-listed Stage 2 sequence 1: Entrance examination",
+          "date": "2027-03-22",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round1-result",
+          "event": "Issuer-listed Stage 2 sequence 1: Result date",
+          "date": "2027-03-24",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round2-application-close",
+          "event": "Issuer-listed Stage 2 sequence 2: Last date to apply",
+          "date": "2027-05-18",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round2-exam",
+          "event": "Issuer-listed Stage 2 sequence 2: Entrance examination",
+          "date": "2027-05-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round2-result",
+          "event": "Issuer-listed Stage 2 sequence 2: Result date",
+          "date": "2027-05-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round3-application-close",
+          "event": "Issuer-listed Stage 2 sequence 3: Last date to apply",
+          "date": "2027-06-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round3-exam",
+          "event": "Issuer-listed Stage 2 sequence 3: Entrance examination",
+          "date": "2027-06-23",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage2-round3-result",
+          "event": "Issuer-listed Stage 2 sequence 3: Result date",
+          "date": "2027-06-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round1-application-close",
+          "event": "Issuer-listed Stage 1 Round 1: Last date to apply",
+          "date": "2027-03-09",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round1-exam",
+          "event": "Issuer-listed Stage 1 Round 1: Entrance examination",
+          "date": "2027-03-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round1-result",
+          "event": "Issuer-listed Stage 1 Round 1: Result date",
+          "date": "2027-03-16",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round2-application-close",
+          "event": "Issuer-listed Stage 1 Round 2: Last date to apply",
+          "date": "2027-05-13",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round2-exam",
+          "event": "Issuer-listed Stage 1 Round 2: Entrance examination",
+          "date": "2027-05-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round2-result",
+          "event": "Issuer-listed Stage 1 Round 2: Result date",
+          "date": "2027-05-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round3-application-close",
+          "event": "Issuer-listed Stage 1 Round 3: Last date to apply",
+          "date": "2027-06-10",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round3-exam",
+          "event": "Issuer-listed Stage 1 Round 3: Entrance examination",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "stage1-round3-result",
+          "event": "Issuer-listed Stage 1 Round 3: Result date",
+          "date": "2027-06-17",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-bmat",
+      "name": "Bharati Vidyapeeth BMAT Admission Entrance Test",
+      "shortName": "BMAT",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BMAT-2027 for MBA, MCA and MBA Healthcare and Hospital Management. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "MBA, MCA and MBA Healthcare and Hospital Management",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-04-12",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-04-18",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-04-24",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mbt",
+      "name": "Bharati Vidyapeeth MBT Admission Entrance Test",
+      "shortName": "MBT",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination MBT-2027 for M.Sc. Biotechnology, Medical Biotechnology and Bioinformatics. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Biotechnology, Medical Biotechnology and Bioinformatics",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-05-18",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-05-30",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-04",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mtech",
+      "name": "Bharati Vidyapeeth BV-MTECH Admission Entrance Test",
+      "shortName": "BV-MTECH",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MTECH-2027 for M.Tech Engineering. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Tech Engineering",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-llm",
+      "name": "Bharati Vidyapeeth BV-LLM Admission Entrance Test",
+      "shortName": "BV-LLM",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-LLM-2027 for One-year LL.M.. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "One-year LL.M.",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-12",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-26",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-msw",
+      "name": "Bharati Vidyapeeth BV-MSW Admission Entrance Test",
+      "shortName": "BV-MSW",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MSW-2027 for Master of Social Work. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Master of Social Work",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-06-28",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-msspeech",
+      "name": "Bharati Vidyapeeth BV-MSSPEECH Admission Entrance Test",
+      "shortName": "BV-MSSPEECH",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MSSPEECH-2027 for M.Sc. Speech. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Speech",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-05",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-msaudio",
+      "name": "Bharati Vidyapeeth BV-MSAUDIO Admission Entrance Test",
+      "shortName": "BV-MSAUDIO",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MSAUDIO-2027 for M.Sc. Audiology. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Audiology",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-20",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-05",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mscnursing",
+      "name": "Bharati Vidyapeeth BV-MScNursing Admission Entrance Test",
+      "shortName": "BV-MScNursing",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MScNursing-2027 for M.Sc. Nursing. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Sc. Nursing",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-06-21",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-06-27",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-02",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-pharmpg",
+      "name": "Bharati Vidyapeeth BV-PharmPG Admission Entrance Test",
+      "shortName": "BV-PharmPG",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Pharmacy",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-PharmPG-2027 for M.Pharm and Pharm.D Post Baccalaureate. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-pharma",
+          "name": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "M.Pharm and Pharm.D Post Baccalaureate",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-07-05",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-07-11",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-mpt",
+      "name": "Bharati Vidyapeeth BV-MPT Admission Entrance Test",
+      "shortName": "BV-MPT",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MPT-2027 for Master of Physiotherapy. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Master of Physiotherapy",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-07-19",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-07-25",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-07-28",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bv-moptom",
+      "name": "Bharati Vidyapeeth BV-MOPTOM Admission Entrance Test",
+      "shortName": "BV-MOPTOM",
+      "examYear": 2027,
+      "conductingBody": "Bharati Vidyapeeth (Deemed to be University), Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.bvuniversity.edu.in/",
+      "identitySource": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+      "purpose": "Issuer named examination BV-MOPTOM-2027 for Master of Optometry. Programme eligibility and admissions criteria apply; dates may be revised. Part of the wider BVDU separate entrance examination framework.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bvuniversity.edu.in/blogs/bharati-vidyapeeth-common-entrance-test-bvcet-your-golden-gateway-to-39-ug-and-pg-programs/20"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharati Vidyapeeth (Deemed to be University), Pune",
+          "programmes": "Master of Optometry",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed last date to apply",
+          "date": "2027-08-02",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2027-08-08",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Issuer-listed result date",
+          "date": "2027-08-14",
+          "sourceUrl": "https://www.bvuniversity.edu.in/Uploads/moduleimg/17577imguf_PGCETSchedule2027-28_27Oct2026_Latest.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "exam": "CAT 2026",
+  "academicCycle": "2027-29",
+  "policies": [
+    {
+      "id": "iima-pgp",
+      "institution": "IIM Ahmedabad",
+      "programme": "PGP",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1009_2026.pdf#page=4",
+      "sourceSha256": "8dae872ebf9405c0251349565c58e9bf1bf2d3e1b0e3959841ec6c9e37848c59",
+      "stage": "Minimum CAT percentile cutoffs (Table 4)",
+      "additionalCriteria": "The policy uses an academic application-rating and composite process before AWT/PI and final selection. Check the full academic, category, age and application conditions; reaching the listed figures is not a shortlist.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General, EWS",
+          "varc": 85,
+          "dilr": 85,
+          "qa": 85,
+          "overall": 95,
+          "sourceColumn": "Non-PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "General, EWS",
+          "varc": 75,
+          "dilr": 75,
+          "qa": 75,
+          "overall": 85,
+          "sourceColumn": "PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 80,
+          "dilr": 80,
+          "qa": 80,
+          "overall": 90,
+          "sourceColumn": "Non-PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 70,
+          "dilr": 70,
+          "qa": 70,
+          "overall": 80,
+          "sourceColumn": "PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 75,
+          "dilr": 75,
+          "qa": 75,
+          "overall": 85,
+          "sourceColumn": "Non-PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 65,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 75,
+          "sourceColumn": "PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 65,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 75,
+          "sourceColumn": "Non-PwD CAT cut-off"
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 65,
+          "sourceColumn": "PwD CAT cut-off"
+        }
+      ]
+    },
+    {
+      "id": "iima-fabm",
+      "institution": "IIM Ahmedabad",
+      "programme": "PGP-FABM",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP-FABM_1009_2026.pdf#page=3",
+      "sourceSha256": "2e663c922898caffe8c9737a3a44c2b82796d6c21d82bb6a57912705619c269c",
+      "stage": "Preliminary screening (Table 1)",
+      "additionalCriteria": "The source says candidates must be above the listed minimums and have positive raw scores in all sections. Select the exact academic category from Table 8 and verify degree/sector requirements. Non-agricultural applicants may need the separate prescribed interest form. Later composite scoring and AWT/PI still apply.",
+      "minimumWording": "above",
+      "rows": [
+        {
+          "categoryLabel": "General, EWS",
+          "varc": 70,
+          "dilr": 70,
+          "qa": 70,
+          "overall": 90,
+          "sourceColumn": "AC 1 and AC 2"
+        },
+        {
+          "categoryLabel": "General, EWS",
+          "varc": 75,
+          "dilr": 75,
+          "qa": 75,
+          "overall": 95,
+          "sourceColumn": "AC 3, AC 4, and AC 5"
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 65,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 85,
+          "sourceColumn": "AC 1 and AC 2"
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 70,
+          "dilr": 70,
+          "qa": 70,
+          "overall": 90,
+          "sourceColumn": "AC 3, AC 4, and AC 5"
+        },
+        {
+          "categoryLabel": "SC, ST",
+          "varc": 60,
+          "dilr": 60,
+          "qa": 60,
+          "overall": 70,
+          "sourceColumn": "AC 1 and AC 2"
+        },
+        {
+          "categoryLabel": "SC, ST",
+          "varc": 65,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 75,
+          "sourceColumn": "AC 3, AC 4, and AC 5"
+        },
+        {
+          "categoryLabel": "PwD (General, EWS)",
+          "varc": 60,
+          "dilr": 60,
+          "qa": 60,
+          "overall": 80,
+          "sourceColumn": "AC 1 and AC 2"
+        },
+        {
+          "categoryLabel": "PwD (General, EWS)",
+          "varc": 65,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 85,
+          "sourceColumn": "AC 3, AC 4, and AC 5"
+        },
+        {
+          "categoryLabel": "PwD (NC-OBC)",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 75,
+          "sourceColumn": "AC 1 and AC 2"
+        },
+        {
+          "categoryLabel": "PwD (NC-OBC)",
+          "varc": 60,
+          "dilr": 60,
+          "qa": 60,
+          "overall": 80,
+          "sourceColumn": "AC 3, AC 4, and AC 5"
+        },
+        {
+          "categoryLabel": "PwD (SC, ST)",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 60,
+          "sourceColumn": "AC 1 and AC 2"
+        },
+        {
+          "categoryLabel": "PwD (SC, ST)",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 65,
+          "sourceColumn": "AC 3, AC 4, and AC 5"
+        }
+      ]
+    },
+    {
+      "id": "iiml-mba",
+      "institution": "IIM Lucknow",
+      "programme": "MBA",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf#page=1",
+      "sourceSha256": "a2729f545fc14a8cf1f30eaedf4e6b6fcb97147c2d8e723768019463679380bb",
+      "stage": "Stage 1a eligibility for WAT–PI (Table 1)",
+      "additionalCriteria": "Only Stage 1a listed percentiles are compared. Stage 1b uses CAT scaled scores, academics and other profile criteria; WAT/PI and final composite selection still apply.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 85,
+          "dilr": 85,
+          "qa": 85,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 77,
+          "dilr": 77,
+          "qa": 77,
+          "overall": 82
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 77,
+          "dilr": 77,
+          "qa": 77,
+          "overall": 82
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 65
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 60
+        },
+        {
+          "categoryLabel": "PwD",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 60
+        }
+      ]
+    },
+    {
+      "id": "iiml-mba-abm",
+      "institution": "IIM Lucknow",
+      "programme": "MBA-ABM",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf#page=1",
+      "sourceSha256": "a2729f545fc14a8cf1f30eaedf4e6b6fcb97147c2d8e723768019463679380bb",
+      "stage": "Stage 1a eligibility for WAT–PI (Table 1)",
+      "additionalCriteria": "Only Stage 1a listed percentiles are compared. Stage 1b uses CAT scaled scores, academics and other profile criteria; WAT/PI and final composite selection still apply.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 80,
+          "dilr": 80,
+          "qa": 80,
+          "overall": 85
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 72,
+          "dilr": 72,
+          "qa": 72,
+          "overall": 77
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 72,
+          "dilr": 72,
+          "qa": 72,
+          "overall": 77
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 65
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 55
+        },
+        {
+          "categoryLabel": "PwD",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 55
+        }
+      ]
+    },
+    {
+      "id": "iiml-mba-sm",
+      "institution": "IIM Lucknow",
+      "programme": "MBA-SM",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf#page=1",
+      "sourceSha256": "a2729f545fc14a8cf1f30eaedf4e6b6fcb97147c2d8e723768019463679380bb",
+      "stage": "Stage 1a eligibility for WAT–PI (Table 1)",
+      "additionalCriteria": "Only Stage 1a listed percentiles are compared. Stage 1b uses CAT scaled scores, academics and other profile criteria; WAT/PI and final composite selection still apply. MBA-SM also requires at least 24 months of work experience.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 80,
+          "dilr": 80,
+          "qa": 80,
+          "overall": 85
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 72,
+          "dilr": 72,
+          "qa": 72,
+          "overall": 77
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 72,
+          "dilr": 72,
+          "qa": 72,
+          "overall": 77
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 60
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 55
+        },
+        {
+          "categoryLabel": "PwD",
+          "varc": 50,
+          "dilr": 50,
+          "qa": 50,
+          "overall": 55
+        }
+      ]
+    },
+    {
+      "id": "iimi-pgp",
+      "institution": "IIM Indore",
+      "programme": "PGP",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf#page=3",
+      "sourceSha256": "26b79028b2191fe7926e1dec69173a1260b301f5974ccd13d38a38f39b626d19",
+      "stage": "Stage I eligibility (Table 1)",
+      "additionalCriteria": "Verify CAT and degree eligibility. Stage II uses programme-specific composite scoring, including academic marks, CAT scores, diversity and work experience as specified, and personal interview/final selection.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 80.0,
+          "dilr": 80.0,
+          "qa": 80.0,
+          "overall": 90.0
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 80.0,
+          "dilr": 80.0,
+          "qa": 80.0,
+          "overall": 90.0
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 70.0,
+          "dilr": 70.0,
+          "qa": 70.0,
+          "overall": 80.0
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 55.0,
+          "dilr": 55.0,
+          "qa": 55.0,
+          "overall": 60.0
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 40.0,
+          "dilr": 40.0,
+          "qa": 40.0,
+          "overall": 45.0
+        },
+        {
+          "categoryLabel": "PwD",
+          "varc": 40.0,
+          "dilr": 40.0,
+          "qa": 40.0,
+          "overall": 45.0
+        }
+      ]
+    },
+    {
+      "id": "iimi-hrm",
+      "institution": "IIM Indore",
+      "programme": "PGP-HRM",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iimidr.ac.in/wp-content/uploads/2026/12/Admissions-Procedure-PGP-HRM-2027-29-Batch.pdf#page=3",
+      "sourceSha256": "8fb7793593549dbe13c7ac5cc1b8809ed28489d436abec7ac0011fddcfc9b2a4",
+      "stage": "Stage I eligibility (Table 1)",
+      "additionalCriteria": "Verify CAT and degree eligibility. Stage II uses programme-specific composite scoring, including academic marks, CAT scores, diversity and work experience as specified, and personal interview/final selection.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 75.0,
+          "dilr": 60.0,
+          "qa": 60.0,
+          "overall": 90.0
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 65.0,
+          "dilr": 55.0,
+          "qa": 55.0,
+          "overall": 60.0
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 65.0,
+          "dilr": 55.0,
+          "qa": 55.0,
+          "overall": 60.0
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 55.0,
+          "dilr": 50.0,
+          "qa": 50.0,
+          "overall": 55.0
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 40.0,
+          "dilr": 40.0,
+          "qa": 40.0,
+          "overall": 45.0
+        },
+        {
+          "categoryLabel": "PwD",
+          "varc": 40.0,
+          "dilr": 40.0,
+          "qa": 40.0,
+          "overall": 45.0
+        }
+      ]
+    },
+    {
+      "id": "iimk-pgp",
+      "institution": "IIM Kozhikode",
+      "programme": "PGP",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iimk.ac.in/uploads/programsmenu/PGP%20Admissions%20Policy%2027-29%20%281%29_20261208042925.pdf#page=1",
+      "sourceSha256": "1ac8ca816a77ac1d88bf4117df01acf669d1c05f547a454c93eff4c32749b3fa",
+      "stage": "Stage 1 registration minimum eligibility (Table 1)",
+      "additionalCriteria": "The policy requires positive scaled CAT scores in all sections, separate Class X/XII marks, graduation 60% or the stated CA/CMA/CS alternative, and registration. Special pandemic marks conditions may apply. Later composite shortlisting and interviews remain separate.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "GEN",
+          "varc": 75,
+          "dilr": 75,
+          "qa": 75,
+          "overall": 85,
+          "class10Minimum": 60,
+          "class12Minimum": 60
+        },
+        {
+          "categoryLabel": "OBC-NCL/EWS",
+          "varc": 65,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 75,
+          "class10Minimum": 60,
+          "class12Minimum": 60
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 65,
+          "class10Minimum": 55,
+          "class12Minimum": 55
+        },
+        {
+          "categoryLabel": "ST/PwD",
+          "varc": 45,
+          "dilr": 45,
+          "qa": 45,
+          "overall": 55,
+          "class10Minimum": 55,
+          "class12Minimum": 55
+        }
+      ]
+    },
+    {
+      "id": "iimc-mba",
+      "institution": "IIM Calcutta",
+      "programme": "MBA",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iimcal.ac.in/programs/pgp/admission/admission-policy/admission-procedure-for-domestic-candidates",
+      "sourceSha256": "02cf8fd374c707ae16b240b9ae7fb5c9f92fa66040a6c938534e715a2dac8368",
+      "stage": "Stage I minimum CAT percentile requirements (Table 1)",
+      "additionalCriteria": "The policy requires non-negative raw scores in all three sections and academic eligibility. Actual shortlisting cutoffs may be much higher. Stage II composite and PI/WAT, academics/diversity and final selection are separate.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "OPEN",
+          "varc": 80,
+          "dilr": 80,
+          "qa": 75,
+          "overall": 85
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 70,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 75
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 70,
+          "dilr": 65,
+          "qa": 65,
+          "overall": 75
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 65,
+          "dilr": 60,
+          "qa": 60,
+          "overall": 70
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 55,
+          "overall": 65
+        },
+        {
+          "categoryLabel": "PwD",
+          "varc": 45,
+          "dilr": 45,
+          "qa": 45,
+          "overall": 55
+        }
+      ]
+    },
+    {
+      "id": "iimam-mba",
+      "institution": "IIM Amritsar",
+      "programme": "MBA",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iimamritsar.ac.in/academics/mba/admission",
+      "sourceSha256": "713e987a6789488d54ed7e7a9db9e4c0f6ffe5119e2d78f4bc20ea3928e3b689",
+      "stage": "Stage 1 first shortlist minimums (Table 1)",
+      "additionalCriteria": "Positive raw score in each CAT section and degree eligibility are required. Academic marks, CAT performance, work experience, diversity, interview and final composite stage also apply; numerical screening is not an interview call.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 80,
+          "dilr": 75,
+          "qa": 80,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 77,
+          "dilr": 75,
+          "qa": 80,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "Non Creamy Other Backward Classes (NC-OBC)",
+          "varc": 65,
+          "dilr": 60,
+          "qa": 65,
+          "overall": 80
+        },
+        {
+          "categoryLabel": "Scheduled Castes (SC)",
+          "varc": 52,
+          "dilr": 50,
+          "qa": 55,
+          "overall": 55
+        },
+        {
+          "categoryLabel": "Scheduled Tribes (ST)",
+          "varc": 37,
+          "dilr": 35,
+          "qa": 40,
+          "overall": 40
+        },
+        {
+          "categoryLabel": "Persons with Disabilities (PwD)",
+          "varc": 37,
+          "dilr": 35,
+          "qa": 40,
+          "overall": 40
+        }
+      ]
+    },
+    {
+      "id": "iimam-ba",
+      "institution": "IIM Amritsar",
+      "programme": "MBA-BA",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iimamritsar.ac.in/academics/mba-ba/admission-process",
+      "sourceSha256": "7f1c30e7b6a155ba1c95f658d15c9185e4e58291045194b0f9183d2db40b76ea",
+      "stage": "Stage 1 first shortlist minimums (Table 1)",
+      "additionalCriteria": "Positive raw score in each CAT section and degree eligibility are required. Academic marks, CAT performance, work experience, diversity, interview and final composite stage also apply; numerical screening is not an interview call.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 80,
+          "dilr": 75,
+          "qa": 80,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 77,
+          "dilr": 75,
+          "qa": 80,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "Non Creamy Other Backward Classes (NC-OBC)",
+          "varc": 65,
+          "dilr": 60,
+          "qa": 65,
+          "overall": 80
+        },
+        {
+          "categoryLabel": "Scheduled Castes (SC)",
+          "varc": 52,
+          "dilr": 50,
+          "qa": 55,
+          "overall": 55
+        },
+        {
+          "categoryLabel": "Scheduled Tribes (ST)",
+          "varc": 37,
+          "dilr": 35,
+          "qa": 40,
+          "overall": 40
+        },
+        {
+          "categoryLabel": "Persons with Disabilities (PwD)",
+          "varc": 37,
+          "dilr": 35,
+          "qa": 40,
+          "overall": 40
+        }
+      ]
+    },
+    {
+      "id": "iimam-hr",
+      "institution": "IIM Amritsar",
+      "programme": "MBA-HR",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iimamritsar.ac.in/academics/mba-hr/admission-process",
+      "sourceSha256": "4132a4f25db0b49aa4003fbd0728345bf6151fa71303b9f913a2546bd0333b7e",
+      "stage": "Stage 1 first shortlist minimums (Table 1)",
+      "additionalCriteria": "Positive raw score in each CAT section and degree eligibility are required. Academic marks, CAT performance, work experience, diversity, interview and final composite stage also apply; numerical screening is not an interview call.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": 80,
+          "dilr": 75,
+          "qa": 80,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 77,
+          "dilr": 75,
+          "qa": 80,
+          "overall": 90
+        },
+        {
+          "categoryLabel": "Non Creamy Other Backward Classes (NC-OBC)",
+          "varc": 65,
+          "dilr": 60,
+          "qa": 65,
+          "overall": 80
+        },
+        {
+          "categoryLabel": "Scheduled Castes (SC)",
+          "varc": 52,
+          "dilr": 50,
+          "qa": 55,
+          "overall": 55
+        },
+        {
+          "categoryLabel": "Scheduled Tribes (ST)",
+          "varc": 37,
+          "dilr": 35,
+          "qa": 40,
+          "overall": 40
+        },
+        {
+          "categoryLabel": "Persons with Disabilities (PwD)",
+          "varc": 37,
+          "dilr": 35,
+          "qa": 40,
+          "overall": 40
+        }
+      ]
+    },
+    {
+      "id": "iimg-mba",
+      "institution": "IIM Guwahati",
+      "programme": "MBA",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iimg.ac.in/admission-process/",
+      "sourceSha256": "b3c9a13d03d471febc8bdbaaa05846d3d754c3871e195bd01f35ddae241b679f",
+      "stage": "Stage 1 CAT eligibility (Table I)",
+      "additionalCriteria": "Positive raw score in every CAT section and basic academic eligibility are required. Application, composite profile scoring and interview scores are separate conditions.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "GENERAL",
+          "varc": 75,
+          "dilr": 75,
+          "qa": 75,
+          "overall": 90,
+          "sourceColumn": "Non-PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "GENERAL",
+          "varc": 25,
+          "dilr": 25,
+          "qa": 25,
+          "overall": 30,
+          "sourceColumn": "PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 60,
+          "dilr": 60,
+          "qa": 60,
+          "overall": 75,
+          "sourceColumn": "Non-PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": 25,
+          "dilr": 25,
+          "qa": 25,
+          "overall": 30,
+          "sourceColumn": "PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 60,
+          "dilr": 60,
+          "qa": 60,
+          "overall": 75,
+          "sourceColumn": "Non-PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": 25,
+          "dilr": 25,
+          "qa": 25,
+          "overall": 30,
+          "sourceColumn": "PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 45,
+          "dilr": 45,
+          "qa": 45,
+          "overall": 50,
+          "sourceColumn": "Non-PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 25,
+          "dilr": 25,
+          "qa": 25,
+          "overall": 30,
+          "sourceColumn": "PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 25,
+          "dilr": 25,
+          "qa": 25,
+          "overall": 30,
+          "sourceColumn": "Non-PwBD CAT Cut-off"
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": 25,
+          "dilr": 25,
+          "qa": 25,
+          "overall": 30,
+          "sourceColumn": "PwBD CAT Cut-off"
+        }
+      ]
+    },
+    {
+      "id": "iimr-pgp",
+      "institution": "IIM Rohtak",
+      "programme": "PGP",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://www.iimrohtak.ac.in/panel/assets/images/prospectus/17982697367201.pdf#page=6",
+      "sourceSha256": "7275eaafbd097c77c5cf6b3ce5985bd01f65b904b1c97f70d7ae036c18d1f1a3",
+      "stage": "Stage I aggregate percentile registration minimum (Table 1)",
+      "additionalCriteria": "The source lists overall percentile only in Table 1. It explicitly states that reaching this registration threshold does not ensure a PI shortlist. Separate application, interview, diversity and final selection rules apply.",
+      "minimumWording": "at-least",
+      "rows": [
+        {
+          "categoryLabel": "General",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 97
+        },
+        {
+          "categoryLabel": "EWS",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 93
+        },
+        {
+          "categoryLabel": "NC-OBC",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 83
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 60
+        },
+        {
+          "categoryLabel": "ST",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 50
+        },
+        {
+          "categoryLabel": "DAP-General",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 87
+        },
+        {
+          "categoryLabel": "DAP-EWS",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 83
+        },
+        {
+          "categoryLabel": "DAP-NC-OBC",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 73
+        },
+        {
+          "categoryLabel": "DAP-SC",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 50
+        },
+        {
+          "categoryLabel": "DAP-ST",
+          "varc": null,
+          "dilr": null,
+          "qa": null,
+          "overall": 40
+        }
+      ]
+    }
+  ]
+}

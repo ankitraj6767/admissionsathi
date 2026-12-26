@@ -1,5 +1,5 @@
 import 'server-only';
-import { NORMALIZED_SAFE_SEARCH_TOPICS, OTHER_SEARCH_TOPIC } from '@/lib/search-privacy';
+import { NORMALIZED_SAFE_SEARCH_TOPICS, OTHER_SEARCH_TOPIC, PUBLIC_ANALYTICS_PATH_PATTERN, PRIVATE_ANALYTICS_PATH_PATTERN } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 import { aggregateAnalytics, aggregateSearchQueries } from './system.repository';
 
@@ -38,12 +38,21 @@ export async function aggregateEventTrend(eventName: string, since: Date): Promi
     ]);
 }
 
-/** Most viewed paths, from page-view events only. */
+/** Most viewed public paths, excluding private and malformed legacy records
+ * before grouping or ranking. This is a read-only reporting boundary. */
 export async function aggregateTopPages(since: Date, limit: number): Promise<CountedRow[]> {
     return aggregateAnalytics<CountedRow>([
         { $match: { name: ANALYTICS_EVENTS.pageView, createdAt: { $gte: since } } },
-        { $group: { _id: { $arrayElemAt: [{ $split: [{ $arrayElemAt: [{ $split: [{ $ifNull: ['$path', ''] }, '?'] }, 0] }, '#'] }, 0] }, count: { $sum: 1 } } },
-        { $sort: { count: -1 } },
+        // $type in an expression distinguishes a true scalar string from
+        // arrays containing strings. No null/invalid path becomes a homepage.
+        { $project: { _id: 0, path: { $cond: [
+            { $eq: [{ $type: '$path' }, 'string'] },
+            { $arrayElemAt: [{ $split: [{ $arrayElemAt: [{ $split: ['$path', '?'] }, 0] }, '#'] }, 0] },
+            '',
+        ] } } },
+        { $match: { path: { $regex: PUBLIC_ANALYTICS_PATH_PATTERN, $not: PRIVATE_ANALYTICS_PATH_PATTERN }, $expr: { $lte: [{ $strLenCP: '$path' }, 400] } } },
+        { $group: { _id: '$path', count: { $sum: 1 } } },
+        { $sort: { count: -1, _id: 1 } },
         { $limit: limit },
     ]);
 }

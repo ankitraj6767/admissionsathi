@@ -5,6 +5,7 @@ import { SafeLink } from '@/components/shared/safe-link';
 import { GalleryView } from '@/components/colleges/gallery-view';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, institutionMediaReviewedOn } from '@/lib/institution-media-references';
+import { getInstitutionMediaReferencesCohort2, institutionMediaCohort2ReviewedOn } from '@/lib/institution-media-references-cohort2';
 import { getCollegeDetail } from '@/services/college.service';
 import { collegeGalleryMedia } from '@/lib/media/college-gallery-source';
 import { safeCollegeWebsite } from '@/lib/college-contact-safety';
@@ -22,7 +23,9 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
         videoCount ? `${videoCount} video${videoCount === 1 ? '' : 's'}` : null,
     ].filter(Boolean).join(' • ');
     const website = safeCollegeWebsite(college.contact?.website);
-    const references = getInstitutionMediaReferences(college);
+    const originalReferences = getInstitutionMediaReferences(college);
+    const references = originalReferences ?? getInstitutionMediaReferencesCohort2(college);
+    const reviewedOn = originalReferences ? institutionMediaReviewedOn : institutionMediaCohort2ReviewedOn;
 
     return (
         <div className="min-w-0 space-y-4">
@@ -38,7 +41,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
                         action={website ? <SafeLink href={website} className="inline-flex min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Visit institution website</SafeLink> : undefined} />
                 ) : <GalleryView items={items} collegeName={college.name} />}
             </SectionCard>
-            {references && institutionMediaReviewedOn ? <CollegeMediaReferences reference={references} reviewedOn={institutionMediaReviewedOn} /> : null}
+            {references && reviewedOn ? <CollegeMediaReferences reference={references} reviewedOn={reviewedOn} /> : null}
         </div>
     );
 }

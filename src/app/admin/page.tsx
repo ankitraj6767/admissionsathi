@@ -1,3 +1,4 @@
+import { publicAnalyticsPageRows } from '@/lib/search-privacy';
 import { Suspense } from 'react';
 import { AdminContentLoading } from '@/components/admin/admin-content-loading';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -334,6 +335,7 @@ async function ContentPanel({ dataPromise, actor }: { dataPromise: DashboardPane
 
 async function AnalyticsPanel({ dataPromise }: { dataPromise: DashboardPanels['analytics'] }) {
     const data = await dataPromise;
+    const topPages = data.topPages == null ? null : publicAnalyticsPageRows(data.topPages);
     return (
                 <section aria-labelledby="operations-analytics" className="space-y-3">
                     <h2 id="operations-analytics" className="font-display text-lg font-extrabold text-navy-800">Discovery performance</h2>
@@ -341,10 +343,10 @@ async function AnalyticsPanel({ dataPromise }: { dataPromise: DashboardPanels['a
                         <SectionCard title="Tracked events · last 30 days" icon="BarChart3">
                             {data.events == null ? <ReadUnavailable /> : data.events.length === 0 ? <QuietState>No analytics events recorded yet.</QuietState> : <EventBarChart data={data.events.slice(0, 10)} />}
                         </SectionCard>
-                        <SectionCard title="Top pages · last 30 days" icon="Eye">
-                            {data.topPages == null ? <ReadUnavailable /> : data.topPages.length === 0 ? <QuietState>No page views recorded yet.</QuietState> : (
+                        <SectionCard title="Top public pages · last 30 days" icon="Eye">
+                            {topPages === null ? <ReadUnavailable /> : topPages.length === 0 ? <QuietState>No public page views recorded yet.</QuietState> : (
                                 <ul className="divide-y divide-line text-sm">
-                                    {data.topPages.map((page) => (
+                                    {topPages.map((page) => (
                                         <li key={page._id} className="flex items-center justify-between gap-3 py-3">
                                             <span className="min-w-0 break-all text-ink">{page._id}</span>
                                             <span className="shrink-0 font-bold tabular-nums text-navy-700">{number(page.count)}</span>

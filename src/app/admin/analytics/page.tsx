@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { publicAnalyticsPageRows } from '@/lib/search-privacy';
 import { Suspense } from 'react';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { AdminContentLoading } from '@/components/admin/admin-content-loading';
@@ -149,9 +150,10 @@ async function PipelinePanel({ dataPromise }: { dataPromise: Read<typeof leadCou
 }
 
 async function TopPagesPanel({ dataPromise }: { dataPromise: Read<typeof getTopPages> }) {
-    const topPages = await dataPromise;
-    return <SectionCard title="Top pages — last 30 days" icon="Eye">
-        {topPages === null ? <Unavailable /> : topPages.length === 0 ? <EmptyState icon="Eye" title="No page views recorded yet" className="py-8" /> : (
+    const rows = await dataPromise;
+    const topPages = rows === null ? null : publicAnalyticsPageRows(rows);
+    return <SectionCard title="Top public pages — last 30 days" icon="Eye">
+        {topPages === null ? <Unavailable /> : topPages.length === 0 ? <EmptyState icon="Eye" title="No public page views recorded yet" className="py-8" /> : (
             <ul className="divide-y divide-line text-[12.5px]">
                 {topPages.map((page) => (
                     <li key={page._id} className="flex items-center justify-between gap-2 py-2">

@@ -15,6 +15,12 @@ vi.mock('next/navigation',()=>({notFound:()=>{throw Error('missing');},useRouter
 const empty={items:[],total:0,page:1,pageSize:12,totalPages:1};
 beforeEach(()=>{mocks.resolve.mockReset().mockResolvedValue({page:1,pageSize:12});mocks.search.mockReset().mockResolvedValue(empty);mocks.categories.mockResolvedValue([]);mocks.groups.mockResolvedValue([]);});
 describe('main and level course directory recovery',()=>{
+    it('offers separately labelled official course sources without changing published result counts',async()=>{
+        const html=renderToStaticMarkup(await Courses({searchParams:Promise.resolve({})}));
+        for(const route of ['/official-technical-course-nomenclature','/official-online-distance-programmes','/official-distance-programme-prospectus'])expect(html).toContain('href="'+route+'"');
+        expect(html).toContain('Official course source catalogues');
+        expect(html).toContain('published courses match');
+    });
     it('distinguishes unavailable selected filters, narrow removal preserving keyword and zero fee',async()=>{
         mocks.resolve.mockResolvedValue({page:1,pageSize:12,unresolvedFilters:['exam']});
         const html=renderToStaticMarkup(await Courses({searchParams:Promise.resolve({q:'MBA',exam:'unknown',feeMax:'0',sort:'name-asc'})}));

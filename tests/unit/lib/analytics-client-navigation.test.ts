@@ -150,20 +150,20 @@ describe('first-party client batching', () => {
 
     it('does not track login, dashboard or ambiguous path variants as page views', async () => {
         const { trackPageView, flushFirstParty } = await import('@/lib/analytics/client');
-        for (const path of ['/login', '/dashboard', '/admin/users/private-id', '/%61dmin', '/%2561dmin', '/compare-colleges?share=secret', 'https://external.example', '/articles/../admin']) trackPageView(path);
+        for (const path of ['/login', '/dashboard', '/admin/users/private-id', '/%61dmin', '/%2561dmin', '/compare-colleges?share=secret', '/college-match?budget=123456', 'https://external.example', '/articles/../admin']) trackPageView(path);
         flushFirstParty();
         expect(beacon).not.toHaveBeenCalled();
         expect(gtag).not.toHaveBeenCalled();
     });
 
-    it('suppresses private current paths, optional providers, UTM storage, and queued public views', async () => {
+    it.each(['/admin/users/private-id', '/college-match'])('suppresses private current path %s, optional providers, UTM storage, and queued public views', async (privatePath) => {
         vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party,ga,gtm,meta');
         const { track, trackPageView, trackContentView, captureUtm, flushFirstParty } = await import('@/lib/analytics/client');
         trackPageView(path);
         gtag.mockClear();
         const fbq = vi.fn(), dataLayer: unknown[] = [];
         const storage = { getItem: vi.fn(), setItem: vi.fn() };
-        Object.assign(browser, { location: { pathname: '/admin/users/private-id', search: '?utm_source=private' }, fbq, dataLayer, sessionStorage: storage, localStorage: storage });
+        Object.assign(browser, { location: { pathname: privatePath, search: '?utm_source=private&budget=123456' }, fbq, dataLayer, sessionStorage: storage, localStorage: storage });
         trackPageView(path);
         track({ name: 'search', properties: { term: 'Delhi' } });
         trackContentView(content);

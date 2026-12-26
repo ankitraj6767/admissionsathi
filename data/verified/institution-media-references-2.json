@@ -1,0 +1,827 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-media-2",
+  "retrievedOn": "2026-12-26",
+  "scope": "source-reviewed campus photographs and official institution media references only; not evidence of current facilities or availability",
+  "previewPolicy": "Wikimedia Commons source-generated 500-pixel JPEG thumbnails, locally stored unchanged; attribution and original file/license links accompany each photo. No institute-hosted image or video copied; official media opens externally.",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0013",
+      "institutionName": "Indian Institute of Technology Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://iith.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Hyderabad campus and department photograph gallery",
+          "sourceUrl": "https://ccs.iith.ac.in/gallery/",
+          "sourceNote": "The Computer Science and Engineering department gallery includes campus views."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0053",
+      "institutionName": "Indian Institute of Technology Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitg.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIT Guwahati Campus 2.jpg",
+          "caption": "IIT Guwahati campus grounds and trees",
+          "author": "Ganesh Mohan T",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIT_Guwahati_Campus_2.jpg",
+          "filePageId": 149364705,
+          "sourceDateLabel": "25 May 2024 (according to Exif data)",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/IIT_Guwahati_Campus_2.jpg/500px-IIT_Guwahati_Campus_2.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-e-u-0053.jpg",
+            "bytes": 199474,
+            "sha256": "8c8a6e1a3fa05030c6e3292d7795ea986dc5160232a1850fb08be234ff6fa77e",
+            "width": 500,
+            "height": 667
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Guwahati institutional gallery",
+          "sourceUrl": "https://www.iitg.ac.in/iitg_gallery_all.php",
+          "sourceNote": "The institute's official gallery link."
+        },
+        {
+          "kind": "video-tour",
+          "title": "IIT Guwahati institutional videos",
+          "sourceUrl": "https://www.iitg.ac.in/iitg_videos.php",
+          "sourceNote": "The institute's own video collection."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitt.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "NIT Tiruchirappalli virtual campus tour",
+          "sourceUrl": "https://www.nitt.edu/home/students/events/vr360/",
+          "sourceNote": "The institute links this virtual tour from its student page."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0701",
+      "institutionName": "Indian Institute of Technology (Banaras Hindu University) Varanasi",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitbhu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT (BHU) Varanasi student affairs gallery",
+          "sourceUrl": "https://www.iitbhu.ac.in/dean/dosa/gallery",
+          "sourceNote": "Institute-linked student affairs photograph gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0273",
+      "institutionName": "Indian Institute of Technology Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iiti.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Indore alumni galleries",
+          "sourceUrl": "https://alumni.iiti.ac.in/galleries",
+          "sourceNote": "Official alumni portal's institutional photo collections."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0357",
+      "institutionName": "National Institute of Technology Rourkela",
+      "city": "Rourkela",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitrkl.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:NIT Rourkela arched gateway structure leads to the administrative building.jpg",
+          "caption": "NIT Rourkela campus gateway",
+          "author": "Sri Sankalpa Mishra",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIT_Rourkela_arched_gateway_structure_leads_to_the_administrative_building.jpg",
+          "filePageId": 185488931,
+          "sourceDateLabel": "2026-01-10 14:38:58",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/NIT_Rourkela_arched_gateway_structure_leads_to_the_administrative_building.jpg/500px-NIT_Rourkela_arched_gateway_structure_leads_to_the_administrative_building.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-e-u-0357.jpg",
+            "bytes": 84988,
+            "sha256": "14f0e70f35e25cd14436f0ff1d81b58aef08a6d06a22a3c55b10bc840e54370a",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIT Rourkela institute gallery",
+          "sourceUrl": "https://www.nitrkl.ac.in/Institute/Gallery/",
+          "sourceNote": "The institute's own photo gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0473",
+      "institutionName": "S.R.M. Institute of Science and Technology",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.srmist.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Clock tower, SRM Institute of Science and Technology.jpg",
+          "caption": "SRMIST Kattankulathur campus clock tower at night",
+          "author": "Annni07",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_tower,_SRM_Institute_of_Science_and_Technology.jpg",
+          "filePageId": 193392651,
+          "sourceDateLabel": "5 June 2026 (according to Exif data)",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Clock_tower%2C_SRM_Institute_of_Science_and_Technology.jpg/500px-Clock_tower%2C_SRM_Institute_of_Science_and_Technology.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-e-u-0473.jpg",
+            "bytes": 66391,
+            "sha256": "dffb5e8e0d904156d9a886f16ee73a58a682cf5cb518a2f18fa09dc0f0e97d25",
+            "width": 500,
+            "height": 953
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-document",
+          "title": "SRMIST 2023 university newsletter",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2023/newsletter-oct-2023.pdf#page=49",
+          "sourceNote": "The orientation and campus-tour photographs include the Kattankulathur Tech Park building."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0205",
+      "institutionName": "Indian Institute of Technology (Indian School of Mines)",
+      "city": "Dhanbad",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitism.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT (ISM) Dhanbad public relations gallery",
+          "sourceUrl": "https://people.iitism.ac.in/~inmedia/index.php",
+          "sourceNote": "The institutional public-relations page displays archival and campus event photographs."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0490",
+      "institutionName": "Vellore Institute of Technology",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "ownership": "Deemed",
+      "officialWebsite": "https://vit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "VIT campus tour",
+          "sourceUrl": "https://campustour.vit.ac.in/",
+          "sourceNote": "VIT's official campus-tour website; choose the Vellore campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0237",
+      "institutionName": "National Institute of Technology Karnataka, Surathkal",
+      "city": "Surathkal",
+      "state": "Karnataka",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitk.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Chemical Eng. Dept., National Institute of Technology Karnataka, Surathkal, Karnataka, India (2019).jpg",
+          "caption": "NIT Karnataka Surathkal Chemical Engineering department building",
+          "author": "Knowldgetree",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chemical_Eng._Dept.,_National_Institute_of_Technology_Karnataka,_Surathkal,_Karnataka,_India_(2019).jpg",
+          "filePageId": 79751398,
+          "sourceDateLabel": "2019-03-29",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Chemical_Eng._Dept.%2C_National_Institute_of_Technology_Karnataka%2C_Surathkal%2C_Karnataka%2C_India_%282019%29.jpg/500px-Chemical_Eng._Dept.%2C_National_Institute_of_Technology_Karnataka%2C_Surathkal%2C_Karnataka%2C_India_%282019%29.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-e-u-0237.jpg",
+            "bytes": 54255,
+            "sha256": "7ea3399a0b9dd359c11eb377613683ceb8a979bad6d686b54710610f03d82337",
+            "width": 500,
+            "height": 283
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIT Karnataka Surathkal gallery",
+          "sourceUrl": "https://www.nitk.ac.in/gallery",
+          "sourceNote": "Institute-hosted gallery linked from the main website."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0184",
+      "institutionName": "Indian Institute of Technology Mandi",
+      "city": "Mandi",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://iitmandi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Mandi campus images",
+          "sourceUrl": "https://iitmandi.ac.in/dora/campus_gallery",
+          "sourceNote": "The campus images section on the institutional website."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0025",
+      "institutionName": "National Institute of Technology Warangal",
+      "city": "Warangal",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitw.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIT Warangal alumni galleries",
+          "sourceUrl": "https://alumni.nitw.ac.in/galleries",
+          "sourceNote": "Institute alumni site photographs and campus reunion galleries."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0747",
+      "institutionName": "Chandigarh University",
+      "city": "Mohali",
+      "state": "Punjab",
+      "ownership": "Private",
+      "officialWebsite": "https://www.cuchd.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Block 1 of Chandigarh University Punjab.jpg",
+          "caption": "Chandigarh University Block 1 building",
+          "author": "Navyison",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Block_1_of_Chandigarh_University_Punjab.jpg",
+          "filePageId": 114067144,
+          "sourceDateLabel": "2021-09-15",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Block_1_of_Chandigarh_University_Punjab.jpg/500px-Block_1_of_Chandigarh_University_Punjab.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-e-u-0747.jpg",
+            "bytes": 41820,
+            "sha256": "b67df45abf720f463b578d17a57078a6b10ee4723e3055268ae7ea3def8f67ee",
+            "width": 500,
+            "height": 333
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Chandigarh University campus life",
+          "sourceUrl": "https://www.cuchd.in/campus-life/",
+          "sourceNote": "The university's campus-life page includes images of campus events and student life."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0378",
+      "institutionName": "Indian Institute of Technology Ropar",
+      "city": "Rupnagar",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitrpr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Ropar campus and hostel gallery",
+          "sourceUrl": "https://hostel.iitrpr.ac.in/",
+          "sourceNote": "The institute's residential portal features campus and infrastructure photographs."
+        },
+        {
+          "kind": "photo-video-gallery",
+          "title": "IIT Ropar library media gallery",
+          "sourceUrl": "https://www.iitrpr.ac.in/library/",
+          "sourceNote": "The Nalanda Library site links its photo and video galleries."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0410",
+      "institutionName": "Malaviya National Institute of Technology",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "ownership": "Government",
+      "officialWebsite": "https://www.mnit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "MNIT Jaipur photo gallery",
+          "sourceUrl": "https://www.mnit.ac.in/quick_links/gallery.php",
+          "sourceNote": "The institute's gallery link from its public website."
+        },
+        {
+          "kind": "virtual-tour",
+          "title": "MNIT Jaipur virtual tour",
+          "sourceUrl": "https://www.mnit.ac.in/students/virtualtour",
+          "sourceNote": "Institution-hosted campus virtual tour."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "MNIT Jaipur institution-linked tour video",
+          "sourceUrl": "https://www.youtube.com/watch?v=6z7dYISoMqw",
+          "issuerProofUrl": "https://www.mnit.ac.in/students/virtualtour",
+          "sourceNote": "The institute embeds this video on its Virtual Tour page."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0379",
+      "institutionName": "Lovely Professional University",
+      "city": "Phagwara",
+      "state": "Punjab",
+      "ownership": "Private",
+      "officialWebsite": "https://www.lpu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Lovely Professional University campus events",
+          "sourceUrl": "https://www.lpu.in/campus-life/campus-events.php",
+          "sourceNote": "University-hosted campus event images and descriptions."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0577",
+      "institutionName": "National Institute of Technology Durgapur",
+      "city": "Durgapur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitdgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIT Durgapur CSE photo gallery",
+          "sourceUrl": "https://nitdgp.ac.in/department/computer-science-engineering/photo-gallery-1",
+          "sourceNote": "Departmental photographs on the institute website."
+        },
+        {
+          "kind": "photo-document",
+          "title": "NIT Durgapur 2022 newsletter",
+          "sourceUrl": "https://nitdgp.ac.in/uploads/c598cc8f6d57c5296b943b13e71b1b83.pdf#page=1",
+          "sourceNote": "The dated institute newsletter cover contains photographs of its campus buildings."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0055",
+      "institutionName": "National Institute of Technology Silchar",
+      "city": "Silchar",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nits.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIT Silchar photo gallery",
+          "sourceUrl": "https://www.nits.ac.in/hi/gallary",
+          "sourceNote": "The institute's photo gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0374",
+      "institutionName": "Dr. B R Ambedkar National Institute of Technology, Jalandhar",
+      "city": "Jalandhar",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIT Jalandhar explore gallery",
+          "sourceUrl": "https://www.nitj.ac.in/admin/explore.html",
+          "sourceNote": "The institute links this gallery from its homepage."
+        },
+        {
+          "kind": "virtual-tour",
+          "title": "NIT Jalandhar campus tour",
+          "sourceUrl": "https://www.nitj.ac.in/admin/virtualtour.html",
+          "sourceNote": "The institute links its official campus tour from its homepage."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "NIT Jalandhar institution-linked virtual tour video",
+          "sourceUrl": "https://www.youtube.com/watch?v=fd2hUOmm8kA",
+          "issuerProofUrl": "https://www.nitj.ac.in/admin/virtualtour.html",
+          "sourceNote": "The institute embeds this video on its Virtual Tour page."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8918",
+      "institutionName": "Indian Institute of Management Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimidr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Academic block, IIM Indore.jpg",
+          "caption": "IIM Indore academic block at night",
+          "author": "Sriharikraman at English Wikipedia",
+          "license": "Public domain",
+          "licenseUrl": null,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Academic_block,_IIM_Indore.jpg",
+          "filePageId": 7596231,
+          "sourceDateLabel": "21 February 2009 (original upload date)",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Academic_block%2C_IIM_Indore.jpg/500px-Academic_block%2C_IIM_Indore.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-m-s-8918.jpg",
+            "bytes": 47533,
+            "sha256": "642dd5d37c817213b19d936e7c14b80c844c41f6e22fc385e5b9264601ce1a76",
+            "width": 500,
+            "height": 333
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Indore alumni campus photographs",
+          "sourceUrl": "https://alumniportal.iimidr.ac.in/albums/photos/69994.dz",
+          "sourceNote": "The institution-hosted alumni portal campus album."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8868",
+      "institutionName": "Indian Institute of Management Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimraipur.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIM Raipur.jpg",
+          "caption": "IIM Raipur administrative block",
+          "author": "Twink05",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIM_Raipur.jpg",
+          "filePageId": 94669664,
+          "sourceDateLabel": "2019-10-10",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/IIM_Raipur.jpg/500px-IIM_Raipur.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-m-s-8868.jpg",
+            "bytes": 40256,
+            "sha256": "5d509cbf7d1696cafedf637e7fd8096bde14b50d1ae45f6257e1adde2f352db5",
+            "width": 500,
+            "height": 243
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-video-gallery",
+          "title": "IIM Raipur gallery",
+          "sourceUrl": "https://iimraipur.ac.in/gallery/",
+          "sourceNote": "Institute-hosted collection of student and exchange programme media."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8948",
+      "institutionName": "Indian Institute of Management Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimtrichy.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Indian Institute of Management Tiruchirappalli, sports block beside lake.jpg",
+          "caption": "IIM Tiruchirappalli sports block beside a lake",
+          "author": "Totalupdater",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Institute_of_Management_Tiruchirappalli,_sports_block_beside_lake.jpg",
+          "filePageId": 100158222,
+          "sourceDateLabel": "2019-11-21",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Indian_Institute_of_Management_Tiruchirappalli%2C_sports_block_beside_lake.jpg/500px-Indian_Institute_of_Management_Tiruchirappalli%2C_sports_block_beside_lake.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-m-s-8948.jpg",
+            "bytes": 51734,
+            "sha256": "1af9829c76a5fd6cf6f5ef21a4e6b7d04a18a225ed71727033bc6315bda3241c",
+            "width": 500,
+            "height": 333
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Tiruchirappalli campus gallery",
+          "sourceUrl": "https://students.iimtrichy.ac.in/iimgallery.html",
+          "sourceNote": "The institute labels separate Tiruchirappalli and Chennai campus galleries; choose Tiruchirappalli."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8904",
+      "institutionName": "Indian Institute of Management Ranchi",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimranchi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Life at IIM Ranchi",
+          "sourceUrl": "https://www.iimranchi.ac.in/life-iim-ranchi/",
+          "sourceNote": "The campus life and facilities section linked from the institution homepage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8895",
+      "institutionName": "Indian Institute of Management Rohtak",
+      "city": "Rohtak",
+      "state": "Haryana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimrohtak.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Indian Institute of Management Rohtak, Academic Block.jpg",
+          "caption": "IIM Rohtak academic block",
+          "author": "Mananjainhsr",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Institute_of_Management_Rohtak,_Academic_Block.jpg",
+          "filePageId": 81243167,
+          "sourceDateLabel": "2019-08-11",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Indian_Institute_of_Management_Rohtak%2C_Academic_Block.jpg/500px-Indian_Institute_of_Management_Rohtak%2C_Academic_Block.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort2/ir-m-s-8895.jpg",
+            "bytes": 58256,
+            "sha256": "fd24319a225d51ab1be734e9898a8cf31855d826ac248a316a3d4944704e0244",
+            "width": 500,
+            "height": 342
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Rohtak event gallery",
+          "sourceUrl": "https://www.iimrohtak.ac.in/event-gallery.php",
+          "sourceNote": "The institute event photograph gallery linked on its homepage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8942",
+      "institutionName": "Indian Institute of Management Udaipur",
+      "city": "Udaipur",
+      "state": "Rajasthan",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Udaipur campus photographs",
+          "sourceUrl": "https://www.iimu.ac.in/campus/",
+          "sourceNote": "Institute-hosted campus overview with campus and infrastructure photography."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8967",
+      "institutionName": "Indian Institute of Management Kashipur",
+      "city": "Kashipur",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimkashipur.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "not-available",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Kashipur photograph gallery",
+          "sourceUrl": "https://www.iimkashipur.ac.in/photo-gallery",
+          "sourceNote": "The institute's own photo gallery."
+        }
+      ],
+      "missingPhotoNote": "A local photograph is withheld after metadata review. Use the institution-hosted media source below."
+    },
+    {
+      "sourceId": "IR-M-U-1007",
+      "institutionName": "Indian Institute of Management Visakhapatnam",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimv.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "IIM Visakhapatnam virtual tour",
+          "sourceUrl": "https://www.iimv.ac.in/about/virtual-tour",
+          "sourceNote": "The institute's official virtual-tour page."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Visakhapatnam photo gallery",
+          "sourceUrl": "https://www.iimv.ac.in/qlinks/gallery",
+          "sourceNote": "Photo gallery linked from the public institute website."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0691",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "city": "Rishikesh",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsrishikesh.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "AIIMS Rishikesh photograph gallery",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/a1_1/?page_id=525",
+          "sourceNote": "The institution's public photograph gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0688",
+      "institutionName": "All India Institute of Medical Sciences Bhubaneswar",
+      "city": "Khordha",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsbhubaneswar.nic.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "AIIMS Bhubaneswar photograph gallery",
+          "sourceUrl": "https://aiimsbhubaneswar.nic.in/photo-gallery/",
+          "sourceNote": "The public institutional photo gallery linked from the homepage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0690",
+      "institutionName": "All India Institute of Medical Sciences Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsraipur.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No suitable independently licensed campus photograph has been verified for display. Use the reviewed institution media links below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "AIIMS Raipur image gallery",
+          "sourceUrl": "https://aiimsraipur.edu.in/user/image-gallery.php",
+          "sourceNote": "The public institution image gallery."
+        },
+        {
+          "kind": "video-tour",
+          "title": "AIIMS Raipur video gallery",
+          "sourceUrl": "https://aiimsraipur.edu.in/user/video-gallery.php",
+          "sourceNote": "The official institution video gallery."
+        }
+      ]
+    }
+  ]
+}

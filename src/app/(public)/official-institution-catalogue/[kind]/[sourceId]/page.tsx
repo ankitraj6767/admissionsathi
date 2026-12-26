@@ -101,7 +101,7 @@ export default async function SourceInstitutionPage(props:Props) {
             </section>
             <section className="rounded-panel border border-line bg-white p-4 sm:p-6">
                 <h2 className="font-extrabold text-navy-900">How to use this reference</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink">A listed UGC designation is not a guarantee of current admission, programme approval, course availability or eligibility. No per-institution Admissionsathi profile match has been reviewed for this registry record; similar names cannot establish identity. {row.kind==='college'?'The college table row number is a snapshot position, not an official institution code.':'The listed website, where available, is a source-provided link, not an independent validation of all its content.'}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink">A listed UGC designation is not a guarantee of current admission, programme approval, course availability or eligibility. This is a source-reference view, not a canonical Admissionsathi profile; similar names cannot establish identity. {row.kind==='college'?'The college table row number is a snapshot position, not an official institution code.':'The listed website, where available, is a source-provided link, not an independent validation of all its content.'}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                     <Link href={root} className={button}><ChevronLeft className="h-4 w-4" aria-hidden/>Back to source catalogue</Link>
                     <Link href="/colleges" className={button}>Explore reviewed college profiles</Link>

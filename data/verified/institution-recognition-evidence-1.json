@@ -1,0 +1,3112 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "scope": "Exact institution-level NAAC evidence and UGC registry listing only; do not infer current validity or programme-specific approval.",
+  "naacAnnexureSource": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf",
+  "parliamentAnswerSource": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1",
+  "naacAnnexureAsOf": "2024-12-18",
+  "annexureSha256": "36eb41a4b370f7474ce5e7a24014c4b49dc44f3f2da8d3479aab5f47665730aa",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0109",
+        "name": "Jawaharlal Nehru University",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.jnu.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0109",
+        "printedName": "JAWAHARLAL NEHRU UNIVERSITY",
+        "printedState": "Delhi",
+        "grade": "A++",
+        "cgpa": 3.62,
+        "cycle": 3,
+        "declarationDate": "2024-09-05",
+        "committeeRef": "EC(SC-215)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=29",
+        "sourcePage": 29,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "9",
+        "sourceId": "ugc-university-9",
+        "printedName": "Jawaharlal Nehru University",
+        "printedState": "Delhi",
+        "address": "New Mehrauli Road,New Delhi",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0234",
+        "name": "Manipal Academy of Higher Education-Manipal",
+        "city": "Manipal",
+        "state": "Karnataka",
+        "officialWebsite": "https://www.manipal.edu/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0234",
+        "printedName": "MANIPAL ACADEMY OF HIGHER EDUCATION (DEEMED-TO-BE- UNIVERSITY U/S 3 OF THE UGC ACT)",
+        "printedState": "Karnataka",
+        "grade": "A++",
+        "cgpa": 3.65,
+        "cycle": 3,
+        "declarationDate": "2022-05-31",
+        "committeeRef": "EC(SC-108)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=62",
+        "sourcePage": 62,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0108",
+        "name": "Jamia Millia Islamia",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://jmi.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0108",
+        "printedName": "JAMIA MILLIA ISLAMIA",
+        "printedState": "Delhi",
+        "grade": "A++",
+        "cgpa": 3.61,
+        "cycle": 2,
+        "declarationDate": "2021-12-14",
+        "committeeRef": "EC(SC-84)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=25",
+        "sourcePage": 25,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0120",
+        "name": "University of Delhi",
+        "city": "Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.du.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "institution-certificate",
+        "aisheId": null,
+        "printedName": "University of Delhi",
+        "printedState": "Delhi",
+        "grade": "A++",
+        "cgpa": 3.55,
+        "cycle": 2,
+        "declarationDate": "2025-08-08",
+        "committeeRef": "EC(SC)/258/2nd Cycle/DLUNGN100918",
+        "listedAsValidOn": null,
+        "validUntil": "2030-08-07",
+        "sourceUrl": "https://www.du.ac.in/uploads/2026/02022026_naacA%2B%2B_Certificate.pdf",
+        "sourcePage": 1,
+        "answerUrl": null
+      },
+      "ugc": {
+        "registryId": "8",
+        "sourceId": "ugc-university-8",
+        "printedName": "University of Delhi",
+        "printedState": "Delhi",
+        "address": "North Delhi Campus,Near Mall Road",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0500",
+        "name": "Banaras Hindu University",
+        "city": "Varanasi",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://www.bhu.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "23",
+        "sourceId": "ugc-university-23",
+        "printedName": "Banaras Hindu University",
+        "printedState": "Uttar Pradesh",
+        "address": "Varanasi",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0238",
+        "name": "National Law School of India University",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "officialWebsite": "https://www.nls.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "336",
+        "sourceId": "ugc-university-336",
+        "printedName": "National law School of India University",
+        "printedState": "Karnataka",
+        "address": "Nagarbhavi, BengaluruBangalore - 560 072.",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0111",
+        "name": "National Law University",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://nludelhi.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0111",
+        "printedName": "NATIONAL LAW UNIVERSITY DELHI",
+        "printedState": "Delhi",
+        "grade": "A",
+        "cgpa": 3.1,
+        "cycle": 2,
+        "declarationDate": "2023-04-21",
+        "committeeRef": "EC(SC-153)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=27",
+        "sourcePage": 27,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0134",
+        "name": "Gujarat National Law University",
+        "city": "Gandhinagar",
+        "state": "Gujarat",
+        "officialWebsite": "https://gnlu.ac.in/GNLU/Home/Home",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "255",
+        "sourceId": "ugc-university-255",
+        "printedName": "Gujarat National Law University",
+        "printedState": "Gujarat",
+        "address": "ATTALIKA AVENUE, KNOWLEDGE CORRIDOR, KOBA, SUB P.O. KOBA, GANDHINAGAR, GUJARATKoba (Sub P.O)Gandhinagar,",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0107",
+        "name": "Jamia Hamdard",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.jamiahamdard.edu/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0107",
+        "printedName": "JAMIA HAMDARD (HAMDARD UNIVERSITY)",
+        "printedState": "Delhi",
+        "grade": "A+",
+        "cgpa": 3.41,
+        "cycle": 4,
+        "declarationDate": "2023-12-15",
+        "committeeRef": "EC(SC-177)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=22",
+        "sourcePage": 22,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "58",
+        "sourceId": "ugc-university-58",
+        "printedName": "Jamia Hamdard",
+        "printedState": "Delhi",
+        "address": "Hamdard Nagar, New Delhi",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0078",
+        "name": "Panjab University",
+        "city": "Chandigarh",
+        "state": "Chandigarh",
+        "officialWebsite": "https://www.puchd.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "481",
+        "sourceId": "ugc-university-481",
+        "printedName": "Panjab University",
+        "printedState": "Chandigarh",
+        "address": "Sector-14/25Chandigarh",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0308",
+        "name": "Institute of Chemical Technology",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "officialWebsite": "https://www.ictmumbai.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0308",
+        "printedName": "INSTITUTE OF CHEMICAL TECHNOLOGY",
+        "printedState": "Maharashtra",
+        "grade": "A+",
+        "cgpa": 3.3,
+        "cycle": 2,
+        "declarationDate": "2024-07-19",
+        "committeeRef": "EC(SC-208)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=95",
+        "sourcePage": 95,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "106",
+        "sourceId": "ugc-university-106",
+        "printedName": "Institute of Chemical Technology",
+        "printedState": "Maharashtra",
+        "address": "Nathalal Parekh Marg, Matunga, Mumbai",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-I-1441",
+        "name": "Saveetha Institute of Medical and Technical Sciences",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "officialWebsite": "https://www.saveetha.com/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "149",
+        "sourceId": "ugc-university-149",
+        "printedName": "Saveetha Institute of Medical and Technical Sciences",
+        "printedState": "Tamil Nadu",
+        "address": "Saveetha Nagar, Thandalam, Kanchipuram - Chennai Rd, Chennai",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-I-1110",
+        "name": "Dr. D. Y. Patil Vidyapeeth",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "officialWebsite": "https://dpu.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "100",
+        "sourceId": "ugc-university-100",
+        "printedName": "Dr. D.Y. Patil Vidyapeeth",
+        "printedState": "Maharashtra",
+        "address": "Sant Tukaram Nagar, Pimpri, Pune",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-U-0523",
+        "name": "King George`s Medical University",
+        "city": "Lucknow",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://www.kgmu.org/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0523",
+        "printedName": "KING GEORGE'S MEDICAL UNIVERSITY, LUCKNOW",
+        "printedState": "Uttar Pradesh",
+        "grade": "A+",
+        "cgpa": 3.36,
+        "cycle": 2,
+        "declarationDate": "2023-02-07",
+        "committeeRef": "EC(SC-143)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=183",
+        "sourcePage": 183,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0101",
+        "name": "Indian Agricultural Research Institute",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.iari.res.in/en/about-iari.php",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0101",
+        "printedName": "Indian Agricultural Research Institute",
+        "printedState": "Delhi",
+        "grade": "A",
+        "cgpa": 3.16,
+        "cycle": 2,
+        "declarationDate": "2023-12-15",
+        "committeeRef": "EC(SC-177)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=27",
+        "sourcePage": 27,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "54",
+        "sourceId": "ugc-university-54",
+        "printedName": "Indian Agricultural Research Institute",
+        "printedState": "Delhi",
+        "address": "PUSA IARI, New Delhi",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0490",
+        "name": "Vellore Institute of Technology",
+        "city": "Vellore",
+        "state": "Tamil Nadu",
+        "officialWebsite": "https://vit.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0490",
+        "printedName": "VELLORE INSTITUTE OF TECHNOLOGY",
+        "printedState": "Tamil nadu",
+        "grade": "A++",
+        "cgpa": 3.66,
+        "cycle": 4,
+        "declarationDate": "2021-08-31",
+        "committeeRef": "EC(SC-71)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=142",
+        "sourcePage": 142,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "155",
+        "sourceId": "ugc-university-155",
+        "printedName": "Vellore Institute of Technology",
+        "printedState": "Tamil Nadu",
+        "address": "Tiruvalam Rd, Katpadi, Vellore",
+        "status": "Section-III",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0747",
+        "name": "Chandigarh University",
+        "city": "Mohali",
+        "state": "Punjab",
+        "officialWebsite": "https://www.cuchd.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "669",
+        "sourceId": "ugc-university-669",
+        "printedName": "Chandigarh University",
+        "printedState": "Punjab",
+        "address": "NH-95, Chandigarh Ludhiana Highway, Gharuan, Mohali, Punjab.Punjab",
+        "status": "2(f) & 12B",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0379",
+        "name": "Lovely Professional University",
+        "city": "Phagwara",
+        "state": "Punjab",
+        "officialWebsite": "https://www.lpu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0379",
+        "printedName": "LOVELY PROFESSIONAL UNIVERSITY",
+        "printedState": "Punjab",
+        "grade": "A++",
+        "cgpa": 3.68,
+        "cycle": 1,
+        "declarationDate": "2023-08-12",
+        "committeeRef": "EC(SC-162)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=116",
+        "sourcePage": 116,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "448",
+        "sourceId": "ugc-university-448",
+        "printedName": "Lovely Professional University",
+        "printedState": "Punjab",
+        "address": "Jalandhar-Delhi G.T. Road, Ludhiana, Phagwara, Distt. Kappurthala",
+        "status": "2(f) & 12B Category-I",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0358",
+        "name": "National Law University",
+        "city": "Cuttack",
+        "state": "Odisha",
+        "officialWebsite": "https://nluo.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0358",
+        "printedName": "NATIONAL LAW UNIVERSITY",
+        "printedState": "Odisha",
+        "grade": "B+",
+        "cgpa": 2.58,
+        "cycle": 2,
+        "declarationDate": "2023-09-22",
+        "committeeRef": "EC(SC-166)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=111",
+        "sourcePage": 111,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "496",
+        "sourceId": "ugc-university-496",
+        "printedName": "National Law University",
+        "printedState": "Odisha",
+        "address": "Kathajodi Campus, Sec – 13, Cuttack",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0063",
+        "name": "Chanakya National Law University",
+        "city": "Patna",
+        "state": "Bihar",
+        "officialWebsite": "https://www.cnlu.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0063",
+        "printedName": "CHANAKYA NATIONAL LAW UNIVERSITY",
+        "printedState": "Bihar",
+        "grade": "B",
+        "cgpa": 2.17,
+        "cycle": 2,
+        "declarationDate": "2022-06-14",
+        "committeeRef": "EC(SC-110)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=16",
+        "sourcePage": 16,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "220",
+        "sourceId": "ugc-university-220",
+        "printedName": "Chanakya National Law University",
+        "printedState": "Bihar",
+        "address": "Mithapur, Nyaya Nagar, Patna",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0062",
+        "name": "Central University of South Bihar",
+        "city": "Gaya",
+        "state": "Bihar",
+        "officialWebsite": "https://www.cusb.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0062",
+        "printedName": "CENTRAL UNIVERSITY OF SOUTH BIHAR",
+        "printedState": "Bihar",
+        "grade": "A++",
+        "cgpa": 3.58,
+        "cycle": 2,
+        "declarationDate": "2023-06-10",
+        "committeeRef": "EC(SC-157)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=17",
+        "sourcePage": 17,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "41",
+        "sourceId": "ugc-university-41",
+        "printedName": "Central University of South Bihar",
+        "printedState": "Bihar",
+        "address": "SH-7, Gaya-Panchanpur Road,Village–Karhara, Post- Fatehpur, P.S. –Tekari,District-Gaya",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0880",
+        "name": "Maharashtra National Law University, Nagpur",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "officialWebsite": "https://www.nlunagpur.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "885",
+        "sourceId": "ugc-university-885",
+        "printedName": "Maharashtra National Law University, Nagpur",
+        "printedState": "Maharashtra",
+        "address": "Training Institute(JOTI), Civil Lines, C P Club Road, Nagpur",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0677",
+        "name": "National Law University and Judicial Academy",
+        "city": "Kamrup",
+        "state": "Assam",
+        "officialWebsite": "https://www.nluassam.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "653",
+        "sourceId": "ugc-university-653",
+        "printedName": "National Law University and Judicial Academy",
+        "printedState": "Assam",
+        "address": "Hajo Road, Amingaon, Kamrup (Rural), AssamBholanath Mandir Parh, UlubariGuwahati",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-A-U-0575",
+        "name": "Jadavpur University",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "officialWebsite": "https://jadavpuruniversity.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0575",
+        "printedName": "JADAVPUR UNIVERSITY",
+        "printedState": "West Bengal",
+        "grade": "A+",
+        "cgpa": 3.46,
+        "cycle": 4,
+        "declarationDate": "2024-09-21",
+        "committeeRef": "EC(SC-217)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=188",
+        "sourcePage": 188,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "269",
+        "sourceId": "ugc-university-269",
+        "printedName": "Jadavpur University",
+        "printedState": "West Bengal",
+        "address": "188, Raja S. C. Mallik Road, Jadavpur, KolkataKolkatta,PIN - 700 032.",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0853",
+        "name": "Delhi Pharmaceutical Sciences and Research University",
+        "city": "Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://dpsru.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0853",
+        "printedName": "DELHI PHARMACEUTICAL SCIENCES AND RESEARCH UNIVERSITY",
+        "printedState": "Delhi",
+        "grade": "A",
+        "cgpa": 3.02,
+        "cycle": 1,
+        "declarationDate": "2023-08-02",
+        "committeeRef": "EC(SC-161)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=26",
+        "sourcePage": 26,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0372",
+        "name": "Central University of Punjab",
+        "city": "Bathinda",
+        "state": "Punjab",
+        "officialWebsite": "https://www.cup.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0372",
+        "printedName": "CENTRAL UNIVERSITY OF PUNJAB",
+        "printedState": "Punjab",
+        "grade": "A+",
+        "cgpa": 3.3,
+        "cycle": 2,
+        "declarationDate": "2023-02-28",
+        "committeeRef": "EC(SC-121)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=120",
+        "sourcePage": 120,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0568",
+        "name": "Bidhan Chandra Krishi Vishwavidyalaya",
+        "city": "Nadia",
+        "state": "West Bengal",
+        "officialWebsite": "https://bckv.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "212",
+        "sourceId": "ugc-university-212",
+        "printedName": "Bidhan Chandra Krishi Vishwavidyalaya",
+        "printedState": "West Bengal",
+        "address": "Mohanpur, Nadia, West BengalDistt. Nadia 741 252 (WB)",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0181",
+        "name": "Dr. Y.S. Parmar University of Horticulture and Forestry",
+        "city": "Solan",
+        "state": "Himachal Pradesh",
+        "officialWebsite": "https://www.yspuniversity.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "245",
+        "sourceId": "ugc-university-245",
+        "printedName": "Dr. Y.S.Parmar University of Horticulture & Forestry",
+        "printedState": "Himachal Pradesh",
+        "address": "Nauni Solan (HP)",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0496",
+        "name": "Aligarh Muslim University",
+        "city": "Aligarh",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://www.amu.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0496",
+        "printedName": "ALIGARH MUSLIM UNIVERSITY",
+        "printedState": "Uttar Pradesh",
+        "grade": "A+",
+        "cgpa": 3.35,
+        "cycle": 2,
+        "declarationDate": "2022-05-10",
+        "committeeRef": "EC(SC-83)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=181",
+        "sourcePage": 181,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "21",
+        "sourceId": "ugc-university-21",
+        "printedName": "Aligarh Muslim University",
+        "printedState": "Uttar Pradesh",
+        "address": "Zainul Abidin Road,Aligarh",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0042",
+        "name": "University of Hyderabad",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "officialWebsite": "https://www.uohyd.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0042",
+        "printedName": "UNIVERSITY OF HYDERABAD",
+        "printedState": "Telangana",
+        "grade": "A+",
+        "cgpa": 3.28,
+        "cycle": 4,
+        "declarationDate": "2023-01-03",
+        "committeeRef": "EC(SC-105)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=159",
+        "sourcePage": 159,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "4",
+        "sourceId": "ugc-university-4",
+        "printedName": "University of Hyderabad",
+        "printedState": "Telangana",
+        "address": "P.O. Central University Campus, PROFESSOR C.R. RAO RAOD, GACHIBOWLI,Hyderabad",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0439",
+        "name": "Anna University",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "officialWebsite": "https://www.annauniv.edu/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0439",
+        "printedName": "ANNA UNIVERSITY",
+        "printedState": "Tamil nadu",
+        "grade": "A++",
+        "cgpa": 3.54,
+        "cycle": 3,
+        "declarationDate": "2023-08-21",
+        "committeeRef": "EC(SC-163)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=140",
+        "sourcePage": 140,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "193",
+        "sourceId": "ugc-university-193",
+        "printedName": "Anna University",
+        "printedState": "Tamil Nadu",
+        "address": "Sardar Patel Road, Guindy, ChennaiGuindyChennai",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0006",
+        "name": "Andhra University, Visakhapatnam",
+        "city": "Visakhapatnam",
+        "state": "Andhra Pradesh",
+        "officialWebsite": "https://www.andhrauniversity.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0006",
+        "printedName": "ANDHRA UNIVERSITY",
+        "printedState": "Andhra Pradesh",
+        "grade": "A++",
+        "cgpa": 3.74,
+        "cycle": 4,
+        "declarationDate": "2023-11-09",
+        "committeeRef": "EC(SC-173)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=1",
+        "sourcePage": 1,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0260",
+        "name": "Kerala University",
+        "city": "Thiruvananthapuram",
+        "state": "Kerala",
+        "officialWebsite": "https://keralauniversity.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0260",
+        "printedName": "UNIVERSITY OF KERALA",
+        "printedState": "Kerala",
+        "grade": "A++",
+        "cgpa": 3.67,
+        "cycle": 3,
+        "declarationDate": "2022-06-21",
+        "committeeRef": "EC(SC-111)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=79",
+        "sourcePage": 79,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-C-C-6380",
+        "name": "Acharya Narendra Dev College",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.andcollege.du.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "institution-certificate",
+        "aisheId": null,
+        "printedName": "Acharya Narendra Dev College",
+        "printedState": "Delhi",
+        "grade": "A+",
+        "cgpa": 3.29,
+        "cycle": null,
+        "declarationDate": "2023-12-15",
+        "committeeRef": null,
+        "listedAsValidOn": null,
+        "validUntil": "2028-12-14",
+        "sourceUrl": "https://www.andcollege.du.ac.in/achievements/institute/naaccertification",
+        "sourcePage": null,
+        "answerUrl": null
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0564",
+        "name": "UPES",
+        "city": "Dehradun",
+        "state": "Uttarakhand",
+        "officialWebsite": "https://www.upes.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0564",
+        "printedName": "UNIVERSITY OF PETROLEUM AND ENERGY STUDIES",
+        "printedState": "Uttarakhand",
+        "grade": "A",
+        "cgpa": 3.02,
+        "cycle": 2,
+        "declarationDate": "2021-03-01",
+        "committeeRef": "EC(SC-60)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=187",
+        "sourcePage": 187,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0202",
+        "name": "Birla Institute of Technology",
+        "city": "Ranchi",
+        "state": "Jharkhand",
+        "officialWebsite": "https://www.bitmesra.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0202",
+        "printedName": "BIRLA INSTITUTE OF TECHNOLOGY",
+        "printedState": "Jharkhand",
+        "grade": "A",
+        "cgpa": 3.17,
+        "cycle": 2,
+        "declarationDate": "2022-11-22",
+        "committeeRef": "EC(SC-132)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=56",
+        "sourcePage": 56,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "73",
+        "sourceId": "ugc-university-73",
+        "printedName": "Birla Institute of Technology",
+        "printedState": "Jharkhand",
+        "address": "BIT Mesra, Ranchi",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0555",
+        "name": "Graphic Era University",
+        "city": "Dehradun",
+        "state": "Uttarakhand",
+        "officialWebsite": "https://geu.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0555",
+        "printedName": "GRAPHIC ERA DEEMED TO BE UNIVERSITY",
+        "printedState": "Uttarakhand",
+        "grade": "A+",
+        "cgpa": 3.29,
+        "cycle": 2,
+        "declarationDate": "2022-08-23",
+        "committeeRef": "EC(SC-78)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=169",
+        "sourcePage": 169,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0052",
+        "name": "Gauhati University",
+        "city": "Guwahati",
+        "state": "Assam",
+        "officialWebsite": "https://gauhati.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0052",
+        "printedName": "GAUHATI UNIVERSITY",
+        "printedState": "Assam",
+        "grade": "A+",
+        "cgpa": 3.32,
+        "cycle": 4,
+        "declarationDate": "2024-07-05",
+        "committeeRef": "EC(SC-206)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=10",
+        "sourcePage": 10,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "249",
+        "sourceId": "ugc-university-249",
+        "printedName": "Gauhati University",
+        "printedState": "Assam",
+        "address": "Gopinath Bordoloi Nagar,Guwahati -781014 KAMRUP , AssamGuwahati",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0190",
+        "name": "Shoolini University of Biotechnology and Management Sciences",
+        "city": "Solan",
+        "state": "Himachal Pradesh",
+        "officialWebsite": "https://shooliniuniversity.com/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "434",
+        "sourceId": "ugc-university-434",
+        "printedName": "Shoolini University of Biotechnology and Management Sciences",
+        "printedState": "Himachal Pradesh",
+        "address": "Village - Bajhol, PO - Sultanpur, District - Solan",
+        "status": "2(f) & Category-I",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0056",
+        "name": "Tezpur University",
+        "city": "Tezpur",
+        "state": "Assam",
+        "officialWebsite": "https://www.tezu.ernet.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0056",
+        "printedName": "TEZPUR UNIVERSITY",
+        "printedState": "Assam",
+        "grade": "A+",
+        "cgpa": 3.41,
+        "cycle": 4,
+        "declarationDate": "2022-08-10",
+        "committeeRef": "EC(SC-118)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=11",
+        "sourcePage": 11,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "3",
+        "sourceId": "ugc-university-3",
+        "printedName": "Tezpur University",
+        "printedState": "Assam",
+        "address": "P.O. -Napaam, Tezpur, Dist. Sonitpur",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0050",
+        "name": "Assam University-Silchar",
+        "city": "Silchar",
+        "state": "Assam",
+        "officialWebsite": "https://www.aus.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0050",
+        "printedName": "ASSAM UNIVERSITY",
+        "printedState": "Assam",
+        "grade": "B",
+        "cgpa": 2.39,
+        "cycle": 3,
+        "declarationDate": "2021-09-20",
+        "committeeRef": "EC(SC-74)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=12",
+        "sourcePage": 12,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0336",
+        "name": "Central Agricultural University",
+        "city": "Imphal West",
+        "state": "Manipur",
+        "officialWebsite": "https://cau.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "16",
+        "sourceId": "ugc-university-16",
+        "printedName": "Central Agricultural University",
+        "printedState": "Manipur",
+        "address": "Lamphelpat,Imphal West,",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0085",
+        "name": "Guru Ghasidas Vishwavidyalaya",
+        "city": "Bilaspur",
+        "state": "Chhattisgarh",
+        "officialWebsite": "https://ggu.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0085",
+        "printedName": "GURU GHASIDAS VISHWAVIDYALAYA, BILASPUR",
+        "printedState": "Chattisgarh",
+        "grade": "A++",
+        "cgpa": 3.62,
+        "cycle": 2,
+        "declarationDate": "2024-04-25",
+        "committeeRef": "EC(SC-196)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=19",
+        "sourcePage": 19,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "40",
+        "sourceId": "ugc-university-40",
+        "printedName": "Guru Ghasidas Vishwavidyalaya",
+        "printedState": "Chhattisgarh",
+        "address": "Main Campus,Koni,Bilaspur",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0051",
+        "name": "Dibrugarh University",
+        "city": "Dibrugarh",
+        "state": "Assam",
+        "officialWebsite": "https://www.dibru.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0051",
+        "printedName": "DIBRUGARH UNIVERSITY",
+        "printedState": "Assam",
+        "grade": "B++",
+        "cgpa": 2.79,
+        "cycle": 4,
+        "declarationDate": "2023-11-23",
+        "committeeRef": "EC(SC-174)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=11",
+        "sourcePage": 11,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "233",
+        "sourceId": "ugc-university-233",
+        "printedName": "Dibrugarh University",
+        "printedState": "Assam",
+        "address": "Rajabheta,Dibrugarh",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0562",
+        "name": "Kumaun University, Nainital",
+        "city": "Nainital",
+        "state": "Uttarakhand",
+        "officialWebsite": "https://www.kunainital.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0562",
+        "printedName": "KUMAUN UNIVERSITY",
+        "printedState": "Uttarakhand",
+        "grade": "B+",
+        "cgpa": 2.67,
+        "cycle": 3,
+        "declarationDate": "2023-09-14",
+        "committeeRef": "EC(SC-165)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=164",
+        "sourcePage": 164,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0027",
+        "name": "Osmania University",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "officialWebsite": "https://www.osmania.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "345",
+        "sourceId": "ugc-university-345",
+        "printedName": "Osmania University",
+        "printedState": "Telangana",
+        "address": "Administrative Building Osmania University Campus Hyderabad-500007, Telangana State, India.PIN - 500 007.",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0323",
+        "name": "Savitribai Phule Pune University",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "officialWebsite": "https://www.unipune.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "352",
+        "sourceId": "ugc-university-352",
+        "printedName": "Savitribai Phule Pune University",
+        "printedState": "Maharashtra",
+        "address": "Ganeshkhind Road, Pune, Maharashtra, India.Pune",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0136",
+        "name": "Gujarat University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "officialWebsite": "https://www.gujaratuniversity.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "257",
+        "sourceId": "ugc-university-257",
+        "printedName": "Gujarat University",
+        "printedState": "Gujarat",
+        "address": "P.B.No.4010, Navrangpura,Ahmedabad",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0449",
+        "name": "Central University of Tamil Nadu",
+        "city": "Tiruvarur",
+        "state": "Tamil Nadu",
+        "officialWebsite": "https://cutn.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0449",
+        "printedName": "CENTRAL UNIVERSITY OF TAMIL NADU",
+        "printedState": "Tamil nadu",
+        "grade": "A+",
+        "cgpa": 3.44,
+        "cycle": 2,
+        "declarationDate": "2024-05-23",
+        "committeeRef": "EC(SC-200)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=155",
+        "sourcePage": 155,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "27",
+        "sourceId": "ugc-university-27",
+        "printedName": "Central University of Tamil Nadu",
+        "printedState": "Tamil Nadu",
+        "address": "Neelakudi,Tiruvarur",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0392",
+        "name": "Central University of Rajasthan",
+        "city": "Kishangarh",
+        "state": "Rajasthan",
+        "officialWebsite": "https://curaj.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "locationSourceUrl": null
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0392",
+        "printedName": "Central University of Rajasthan",
+        "printedState": "Rajasthan",
+        "grade": "A++",
+        "cgpa": 3.54,
+        "cycle": 2,
+        "declarationDate": "2023-06-10",
+        "committeeRef": "EC(SC-157)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=133",
+        "sourcePage": 133,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "29",
+        "sourceId": "ugc-university-29",
+        "printedName": "Central University of Rajasthan",
+        "printedState": "Rajasthan",
+        "address": "NH-8, Bandar Sindri, Kishangarh Dist-Ajmer",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-rajiv-gandhi-university-arunachal",
+        "name": "Rajiv Gandhi University",
+        "city": "Doimukh",
+        "state": "Arunachal Pradesh",
+        "officialWebsite": "https://rgu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+        "locationSourceUrl": "https://rgu.ac.in/rgu-profile"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0047",
+        "printedName": "RAJIV GANDHI UNIVERSITY",
+        "printedState": "Arunachal Pradesh",
+        "grade": "A",
+        "cgpa": 3.02,
+        "cycle": 3,
+        "declarationDate": "2024-03-14",
+        "committeeRef": "EC(SC-190)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=10",
+        "sourcePage": 10,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "1",
+        "sourceId": "ugc-university-1",
+        "printedName": "Rajiv Gandhi University",
+        "printedState": "Arunachal Pradesh",
+        "address": "Rono Hills, P.O. Doimukh, Itanagar",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nagaland-university",
+        "name": "Nagaland University",
+        "city": "Lumami",
+        "state": "Nagaland",
+        "officialWebsite": "https://nagalanduniversity.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+        "locationSourceUrl": "https://nagalanduniversity.ac.in/about/genesis"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0347",
+        "printedName": "NAGALAND UNIVERSITY",
+        "printedState": "Nagaland",
+        "grade": "B+",
+        "cgpa": 2.52,
+        "cycle": 3,
+        "declarationDate": "2024-04-10",
+        "committeeRef": "EC(SC-194)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=104",
+        "sourcePage": 104,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "751",
+        "sourceId": "ugc-university-751",
+        "printedName": "Nagaland University",
+        "printedState": "Nagaland",
+        "address": "HQ Campus: Lumami, Zunheboto,Kohima Campus: Meriema",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-sikkim-university",
+        "name": "Sikkim University",
+        "city": "Gangtok",
+        "state": "Sikkim",
+        "officialWebsite": "https://www.cus.ac.in/index.php/en/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+        "locationSourceUrl": "https://www.cus.ac.in/index.php/en/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "19",
+        "sourceId": "ugc-university-19",
+        "printedName": "Sikkim University",
+        "printedState": "Sikkim",
+        "address": "6th Mile, SamdurP.O. Tadong,Gangtok",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-tripura-university",
+        "name": "Tripura University",
+        "city": "Suryamaninagar",
+        "state": "Tripura",
+        "officialWebsite": "https://www.tripurauniv.ac.in/site/index.php/en/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+        "locationSourceUrl": "https://www.tripurauniv.ac.in/site/index.php/en/tu-contact-us-en/tu-contact-information-en"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0495",
+        "printedName": "TRIPURA UNIVERSITY",
+        "printedState": "Tripura",
+        "grade": "B++",
+        "cgpa": 2.77,
+        "cycle": 3,
+        "declarationDate": "2022-08-10",
+        "committeeRef": "EC(SC-118)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=157",
+        "sourcePage": 157,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "20",
+        "sourceId": "ugc-university-20",
+        "printedName": "Tripura University",
+        "printedState": "Tripura",
+        "address": "NH8, University RdSuryamani Nagar,Agartala",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-manipur-university",
+        "name": "Manipur University",
+        "city": "Imphal",
+        "state": "Manipur",
+        "officialWebsite": "https://www.manipuruniv.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+        "locationSourceUrl": "https://www.manipuruniv.ac.in/p/contacts"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0337",
+        "printedName": "MANIPUR UNIVERSITY",
+        "printedState": "Manipur",
+        "grade": "B+",
+        "cgpa": 2.63,
+        "cycle": 3,
+        "declarationDate": "2023-05-01",
+        "committeeRef": "EC(SC-154)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=96",
+        "sourcePage": 96,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "15",
+        "sourceId": "ugc-university-15",
+        "printedName": "Manipur University",
+        "printedState": "Manipur",
+        "address": "Canchipur, Imphal, Manipur",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-north-eastern-hill-university",
+        "name": "North-Eastern Hill University",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "officialWebsite": "https://nehu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+        "locationSourceUrl": "https://nehu.ac.in/contact-us"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "14",
+        "sourceId": "ugc-university-14",
+        "printedName": "North Eastern Hill University",
+        "printedState": "Meghalaya",
+        "address": "NEHU Campus,Shillong,Mawlai",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-goa-university",
+        "name": "Goa University",
+        "city": "Taleigao",
+        "state": "Goa",
+        "officialWebsite": "https://unigoa.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.goa.gov.in/department/goa-university/",
+        "locationSourceUrl": "https://unigoa.ac.in/goa-university-contact-us.php"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0121",
+        "printedName": "GOA UNIVERSITY",
+        "printedState": "Goa",
+        "grade": "B++",
+        "cgpa": 2.87,
+        "cycle": 4,
+        "declarationDate": "2022-12-27",
+        "committeeRef": "EC(SC-101)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=30",
+        "sourcePage": 30,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "252",
+        "sourceId": "ugc-university-252",
+        "printedName": "Goa University",
+        "printedState": "Goa",
+        "address": "Taleigao Plateau",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-odisha",
+        "name": "Central University of Odisha",
+        "city": "Sunabeda",
+        "state": "Odisha",
+        "officialWebsite": "https://cuo.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=2"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "31",
+        "sourceId": "ugc-university-31",
+        "printedName": "Central University of Odisha",
+        "printedState": "Odisha",
+        "address": "Sunabeda, Post: NAD, Dist. Koraput",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-jharkhand",
+        "name": "Central University of Jharkhand",
+        "city": "Cheri-Manatu",
+        "state": "Jharkhand",
+        "officialWebsite": "https://cuj.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://cuj.ac.in/contact-us.php"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "35",
+        "sourceId": "ugc-university-35",
+        "printedName": "Central University of Jharkhand",
+        "printedState": "Jharkhand",
+        "address": "Vill- Cheri Manatu, P.O- Kamre,P.S- Kanke, Brambe, Ranchi",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-himachal-pradesh",
+        "name": "Central University of Himachal Pradesh",
+        "city": "Dharamshala",
+        "state": "Himachal Pradesh",
+        "officialWebsite": "https://www.cuhimachal.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://www.cuhimachal.ac.in/index.php/Home/contact"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0178",
+        "printedName": "Central University of Himachal Pradesh",
+        "printedState": "Himachal Pradesh",
+        "grade": "A+",
+        "cgpa": 3.42,
+        "cycle": 2,
+        "declarationDate": "2023-07-19",
+        "committeeRef": "EC(SC-160)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=47",
+        "sourcePage": 47,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-hnb-garhwal-university",
+        "name": "Hemvati Nandan Bahuguna Garhwal University",
+        "city": "Srinagar",
+        "state": "Uttarakhand",
+        "officialWebsite": "https://hnbgu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://hnbgu.ac.in/sites/default/files/2023-09/RTI%20Manuals%20under%20Section%204%281%29%28b%29_0_0.pdf#page=12"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0557",
+        "printedName": "HEMVATI NANDAN BAHUGUNA GARHWAL UNIVERSITY (A CENTRAL UNIVERSITY)",
+        "printedState": "Uttarakhand",
+        "grade": "A",
+        "cgpa": 3.06,
+        "cycle": 3,
+        "declarationDate": "2024-06-16",
+        "committeeRef": "EC(SC-203)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=165",
+        "sourcePage": 165,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "26",
+        "sourceId": "ugc-university-26",
+        "printedName": "Hemvati Nandan Bahuguna Garhwal University",
+        "printedState": "Uttarakhand",
+        "address": "Madhi Chauras,Srinagar,Garhwal",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nerist",
+        "name": "North Eastern Regional Institute of Science and Technology",
+        "city": "Nirjuli",
+        "state": "Arunachal Pradesh",
+        "officialWebsite": "https://nerist.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://nerist.ac.in/about-us/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "50",
+        "sourceId": "ugc-university-50",
+        "printedName": "North Eastern Regional Institute of Science & Technology",
+        "printedState": "Arunachal Pradesh",
+        "address": "P.O. Nirjuli, District- Papumpare",
+        "status": "Section-III",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-pandit-ravishankar-shukla-university",
+        "name": "Pandit Ravishankar Shukla University",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "officialWebsite": "https://www.prsu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3",
+        "locationSourceUrl": "https://www.prsu.ac.in/frontend/web/theme/files/CGUNGN10085_4.7.2025_SSR_After_DVV.pdf#page=12"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0093",
+        "printedName": "PANDIT RAVISHANKAR SHUKLA UNIVERSITY",
+        "printedState": "Chattisgarh",
+        "grade": "B++",
+        "cgpa": 2.79,
+        "cycle": 4,
+        "declarationDate": "2023-08-02",
+        "committeeRef": "EC(SC-161)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=17",
+        "sourcePage": 17,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-shaheed-mahendra-karma-vishwavidyalaya",
+        "name": "Shaheed Mahendra Karma Vishwavidyalaya, Bastar",
+        "city": "Jagdalpur",
+        "state": "Chhattisgarh",
+        "officialWebsite": "https://www.smkvbastar.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3",
+        "locationSourceUrl": "https://www.smkvbastar.ac.in/en/page/official-map.aspx"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0082",
+        "printedName": "SHAHEED MAHENDRA KARMA VISHWAVIDYALAYA, BASTAR (FORMERLY BASTAR VISHWAVIDYALAYA)",
+        "printedState": "Chattisgarh",
+        "grade": "C",
+        "cgpa": 1.76,
+        "cycle": 1,
+        "declarationDate": "2022-06-21",
+        "committeeRef": "EC(SC-111)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=20",
+        "sourcePage": 20,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-rama-devi-womens-university",
+        "name": "Rama Devi Women's University",
+        "city": "Bhubaneswar",
+        "state": "Odisha",
+        "officialWebsite": "https://rdwu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://dhe.odisha.gov.in/en/universities/list-of-univerisities-in-odisha",
+        "locationSourceUrl": "https://rdwu.ac.in/AboutusLocation.aspx"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0838",
+        "printedName": "RAMA DEVI WOMEN'S UNIVERSITY",
+        "printedState": "Odisha",
+        "grade": "B++",
+        "cgpa": 2.87,
+        "cycle": 1,
+        "declarationDate": "2024-10-03",
+        "committeeRef": "EC(SC-219)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=109",
+        "sourcePage": 109,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "857",
+        "sourceId": "ugc-university-857",
+        "printedName": "Rama Devi Women's University",
+        "printedState": "Odisha",
+        "address": "Vidya Vihar, Bhoi Nagar, Bhubaneswar",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-jammu",
+        "name": "Central University of Jammu",
+        "city": "Bagla",
+        "state": "Jammu and Kashmir",
+        "officialWebsite": "https://www.cujammu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://www.cujammu.ac.in/en/contactus/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "37",
+        "sourceId": "ugc-university-37",
+        "printedName": "Central University of Jammu",
+        "printedState": "Jammu and Kashmir",
+        "address": "Rahya-Suchani (Bagla),District Samba,Jammu",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-kashmir",
+        "name": "Central University of Kashmir",
+        "city": "Ganderbal",
+        "state": "Jammu and Kashmir",
+        "officialWebsite": "https://cukashmir.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://cukashmir.ac.in/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "36",
+        "sourceId": "ugc-university-36",
+        "printedName": "Central University of Kashmir",
+        "printedState": "Jammu and Kashmir",
+        "address": "Green Campus,Duderhama Ganderbal,Kashmir",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-baba-ghulam-shah-badshah-university",
+        "name": "Baba Ghulam Shah Badshah University",
+        "city": "Rajouri",
+        "state": "Jammu and Kashmir",
+        "officialWebsite": "https://www.bgsbu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=15",
+        "locationSourceUrl": "https://www.bgsbu.ac.in/contact"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0191",
+        "printedName": "BABA GHULAM SHAH BADSHAH UNIVERSITY",
+        "printedState": "Jammu & Kashmir",
+        "grade": "B",
+        "cgpa": 2.5,
+        "cycle": 1,
+        "declarationDate": "2020-01-08",
+        "committeeRef": "EC(SC-48)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=58",
+        "sourcePage": 58,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "201",
+        "sourceId": "ugc-university-201",
+        "printedName": "Baba Ghulam Shah Badshah University",
+        "printedState": "Jammu and Kashmir",
+        "address": "Baba Ghulam Shah Badshah University, Rajouri, J&K - 185234Road,Chinnai Himmat, Jammu",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-islamic-university-science-technology",
+        "name": "Islamic University of Science and Technology",
+        "city": "Awantipora",
+        "state": "Jammu and Kashmir",
+        "officialWebsite": "https://iust.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=15",
+        "locationSourceUrl": "https://iust.ac.in/about-us.aspx"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0194",
+        "printedName": "ISLAMIC UNIVERSITY OF SCIENCE AND TECHNOLOGY",
+        "printedState": "Jammu & Kashmir",
+        "grade": "B+",
+        "cgpa": 2.7,
+        "cycle": 2,
+        "declarationDate": "2022-06-28",
+        "committeeRef": "EC(SC-112)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=59",
+        "sourcePage": 59,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-university-ladakh",
+        "name": "University of Ladakh",
+        "city": "Leh",
+        "state": "Ladakh",
+        "officialWebsite": "https://uol.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://highereducation.ladakh.gov.in/list-of-institutes",
+        "locationSourceUrl": "https://uol.ac.in/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "1069",
+        "sourceId": "ugc-university-1069",
+        "printedName": "University of Ladakh",
+        "printedState": "Ladakh",
+        "address": "Melongthang, Leh-Ladakh near FRL, Leh",
+        "status": "2(f)",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-mahatma-gandhi-central-university",
+        "name": "Mahatma Gandhi Central University",
+        "city": "Motihari",
+        "state": "Bihar",
+        "officialWebsite": "https://mgcub.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://mgcub.ac.in/index.php/contact-us/address"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "785",
+        "sourceId": "ugc-university-785",
+        "printedName": "Mahatma Gandhi Central University",
+        "printedState": "Bihar",
+        "address": "Camp Office : Opposite Circuit House,Motihari,Distt: East Champaran",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-lalit-narayan-mithila-university",
+        "name": "Lalit Narayan Mithila University",
+        "city": "Darbhanga",
+        "state": "Bihar",
+        "officialWebsite": "https://lnmu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated%20State%20%20University%20List.pdf#page=3",
+        "locationSourceUrl": "https://mail.lnmu.ac.in/contact-us"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0068",
+        "printedName": "LALIT NARAYAN MITHILA UNIVERSITY",
+        "printedState": "Bihar",
+        "grade": "B++",
+        "cgpa": 2.78,
+        "cycle": 3,
+        "declarationDate": "2023-11-30",
+        "committeeRef": "EC(SC-175)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=15",
+        "sourcePage": 15,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "303",
+        "sourceId": "ugc-university-303",
+        "printedName": "Lalit Narayan Mithila University",
+        "printedState": "Bihar",
+        "address": "Darbhanga",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-ranchi-university",
+        "name": "Ranchi University",
+        "city": "Ranchi",
+        "state": "Jharkhand",
+        "officialWebsite": "https://www.ranchiuniversity.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=7",
+        "locationSourceUrl": "https://www.ranchiuniversity.ac.in/contact"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "365",
+        "sourceId": "ugc-university-365",
+        "printedName": "Ranchi University",
+        "printedState": "Jharkhand",
+        "address": "Ranchi,PIN - 834 008. (JHARKHAND)",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-vinoba-bhave-university",
+        "name": "Vinoba Bhave University",
+        "city": "Hazaribag",
+        "state": "Jharkhand",
+        "officialWebsite": "https://www.vbu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=7",
+        "locationSourceUrl": "https://www.vbu.ac.in/about_us"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0212",
+        "printedName": "VINOBA BHAVE UNIVERSITY",
+        "printedState": "Jharkhand",
+        "grade": "B",
+        "cgpa": 2.11,
+        "cycle": 2,
+        "declarationDate": "2024-05-30",
+        "committeeRef": "EC(SC-201)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=57",
+        "sourcePage": 57,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-himachal-pradesh-university",
+        "name": "Himachal Pradesh University",
+        "city": "Shimla",
+        "state": "Himachal Pradesh",
+        "officialWebsite": "https://www.hpuniv.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=6",
+        "locationSourceUrl": "https://www.hpuniv.ac.in/innerpage/contact-us.php"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0183",
+        "printedName": "HIMACHAL PRADESH UNIVERSITY",
+        "printedState": "Himachal Pradesh",
+        "grade": "A",
+        "cgpa": 3.07,
+        "cycle": 4,
+        "declarationDate": "2022-11-09",
+        "committeeRef": "EC(SC-130)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=44",
+        "sourcePage": 44,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "265",
+        "sourceId": "ugc-university-265",
+        "printedName": "Himachal Pradesh University",
+        "printedState": "Himachal Pradesh",
+        "address": "Summer Hills, Shimla,",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+        "name": "Dr. Harisingh Gour Vishwavidyalaya",
+        "city": "Sagar",
+        "state": "Madhya Pradesh",
+        "officialWebsite": "https://www.dhsgsu.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://www.dhsgsu.edu.in/index.php/en/contact-us-main"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0271",
+        "printedName": "DR. HARISINGH GOUR VISHWAVIDYALAYA",
+        "printedState": "Madhya Pradesh",
+        "grade": "A+",
+        "cgpa": 3.38,
+        "cycle": 4,
+        "declarationDate": "2023-06-02",
+        "committeeRef": "EC(SC-156)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=97",
+        "sourcePage": 97,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "32",
+        "sourceId": "ugc-university-32",
+        "printedName": "Dr. Harisingh Gour Vishwavidyalaya",
+        "printedState": "Madhya Pradesh",
+        "address": "Sagar,Gour Nagar,Patharia Hills",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-haryana",
+        "name": "Central University of Haryana",
+        "city": "Mahendragarh",
+        "state": "Haryana",
+        "officialWebsite": "https://www.cuh.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://www.cuh.ac.in/contact.aspx"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0158",
+        "printedName": "CENTRAL UNIVERSITY OF HARYANA",
+        "printedState": "Haryana",
+        "grade": "A",
+        "cgpa": 3.08,
+        "cycle": 2,
+        "declarationDate": "2023-08-12",
+        "committeeRef": "EC(SC-150)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=53",
+        "sourcePage": 53,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": null
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-maulana-azad-national-urdu-university",
+        "name": "Maulana Azad National Urdu University",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "officialWebsite": "https://manuu.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://manuu.edu.in/contact"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0023",
+        "printedName": "MAULANA AZAD NATIONAL URDU UNIVERSITY",
+        "printedState": "Telangana",
+        "grade": "A+",
+        "cgpa": 3.36,
+        "cycle": 3,
+        "declarationDate": "2022-12-20",
+        "committeeRef": "EC(SC-136)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=160",
+        "sourcePage": 160,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "5",
+        "sourceId": "ugc-university-5",
+        "printedName": "Maulana Azad National Urdu University",
+        "printedState": "Telangana",
+        "address": "Gachibowli,Hyderabad",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-kerala",
+        "name": "Central University of Kerala",
+        "city": "Periye",
+        "state": "Kerala",
+        "officialWebsite": "https://www.cukerala.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+        "locationSourceUrl": "https://cukerala.ac.in/About/About_CUK_Location"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0252",
+        "printedName": "CENTRAL UNIVERSITY OF KERALA",
+        "printedState": "Kerala",
+        "grade": "A",
+        "cgpa": 3.14,
+        "cycle": 2,
+        "declarationDate": "2022-09-27",
+        "committeeRef": "EC(SC-125)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=81",
+        "sourcePage": 81,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "33",
+        "sourceId": "ugc-university-33",
+        "printedName": "Central University of Kerala",
+        "printedState": "Kerala",
+        "address": "Tejaswini Hills,Periye (PO),Kasaragod (DT)",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+        "name": "Rani Lakshmi Bai Central Agricultural University",
+        "city": "Jhansi",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://rlbcau.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://icar.gov.in/index.php/hi/node/11674",
+        "locationSourceUrl": "https://rlbcau.ac.in/page/university-address/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "1212",
+        "sourceId": "ugc-university-1212",
+        "printedName": "Rani Lakshmi Bai Central Agricultural University",
+        "printedState": "Uttar Pradesh",
+        "address": "NH-75, Near Pahuj,Dam, Gwalier Road,Jhansi",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-university-agricultural-sciences-dharwad",
+        "name": "University of Agricultural Sciences Dharwad",
+        "city": "Dharwad",
+        "state": "Karnataka",
+        "officialWebsite": "https://uasd.edu/en/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+        "locationSourceUrl": "https://uasd.edu/en/contact-us/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "410",
+        "sourceId": "ugc-university-410",
+        "printedName": "University of Agricultural Sciences Dharwad",
+        "printedState": "Karnataka",
+        "address": "University of Agricultural Sciences, Dharwad (Karnataka)Dharwad",
+        "status": "2(f) & 12B",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+        "name": "Kerala Veterinary and Animal Sciences University",
+        "city": "Pookode",
+        "state": "Kerala",
+        "officialWebsite": "https://www.kvasu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+        "locationSourceUrl": "https://www.kvasu.ac.in/about"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "566",
+        "sourceId": "ugc-university-566",
+        "printedName": "Kerala Veterinary & Animal Sciences University",
+        "printedState": "Kerala",
+        "address": "Kerala Veterinary and Animal Sciences University, Pookode, Wayanad, KeralaWayanad",
+        "status": "2(f)",
+        "universityType": "State",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-ignou-new-delhi",
+        "name": "Indira Gandhi National Open University",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.ignou.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=236",
+        "locationSourceUrl": "https://www.ignou.ac.in/contactUs?nav=9"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0104",
+        "printedName": "INDIRA GANDHI NATIONAL OPEN UNIVERSITY",
+        "printedState": "Delhi",
+        "grade": "A++",
+        "cgpa": 3.56,
+        "cycle": 1,
+        "declarationDate": "2021-01-08",
+        "committeeRef": "EC(SC-54)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=23",
+        "sourcePage": 23,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "10",
+        "sourceId": "ugc-university-10",
+        "printedName": "Indira Gandhi National Open University",
+        "printedState": "Delhi",
+        "address": "Maidan Garhi,New Delhi",
+        "status": "2(f) & 12B",
+        "universityType": "Central",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-krea-university",
+        "name": "Krea University",
+        "city": "Sri City",
+        "state": "Andhra Pradesh",
+        "officialWebsite": "https://krea.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=1",
+        "locationSourceUrl": "https://old.krea.edu.in/contact/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "997",
+        "sourceId": "ugc-university-997",
+        "printedName": "KREA University",
+        "printedState": "Andhra Pradesh",
+        "address": "Appaiahpalem, Central Expressway, Sri City",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-flame-university",
+        "name": "FLAME University",
+        "city": "Lavale",
+        "state": "Maharashtra",
+        "officialWebsite": "https://www.flame.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=13",
+        "locationSourceUrl": "https://www.flame.edu.in/contact-us"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-1181",
+        "printedName": "FLAME UNIVERSITY",
+        "printedState": "Maharashtra",
+        "grade": "A++",
+        "cgpa": 3.56,
+        "cycle": 1,
+        "declarationDate": "2024-10-09",
+        "committeeRef": "EC(SC-220)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=93",
+        "sourcePage": 93,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "787",
+        "sourceId": "ugc-university-787",
+        "printedName": "Flame University",
+        "printedState": "Maharashtra",
+        "address": "GAT No. 1270Village LavaleTaluka Mulshi, Pune",
+        "status": "2(f) & Category-I",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-ahmedabad-university",
+        "name": "Ahmedabad University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "officialWebsite": "https://ahduni.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=3",
+        "locationSourceUrl": "https://ahduni.edu.in/contact/"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0122",
+        "printedName": "AHMEDABAD UNIVERSITY",
+        "printedState": "Gujarat",
+        "grade": "A",
+        "cgpa": 3.25,
+        "cycle": 1,
+        "declarationDate": "2022-10-11",
+        "committeeRef": "EC(SC-98)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=30",
+        "sourcePage": 30,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "429",
+        "sourceId": "ugc-university-429",
+        "printedName": "Ahmedabad University",
+        "printedState": "Gujarat",
+        "address": "Ahmedabad University, Commerce Six Roads, Navrangpura, Ahmedabad, GujaratAhmedabad",
+        "status": "2(f) & 12B",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-nirma-university",
+        "name": "Nirma University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "officialWebsite": "https://nirmauni.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=4",
+        "locationSourceUrl": "https://design.nirmauni.ac.in/contact/"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0146",
+        "printedName": "NIRMA UNIVERSITY",
+        "printedState": "Gujarat",
+        "grade": "A+",
+        "cgpa": 3.33,
+        "cycle": 3,
+        "declarationDate": "2022-04-05",
+        "committeeRef": "EC(SC-100)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=35",
+        "sourcePage": 35,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "181",
+        "sourceId": "ugc-university-181",
+        "printedName": "Nirma University",
+        "printedState": "Gujarat",
+        "address": "Nirma University, S. G. Highway, Ahmedabad, GujaratVillage - ChharodiAhmedabad",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-azim-premji-university-bengaluru",
+        "name": "Azim Premji University",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "officialWebsite": "https://azimpremjiuniversity.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+        "locationSourceUrl": "https://azimpremjiuniversity.edu.in/bengaluru"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "539",
+        "sourceId": "ugc-university-539",
+        "printedName": "Azim Premji University",
+        "printedState": "Karnataka",
+        "address": "Survey No 66,Burugunte Village,Bikkanahalli Main Rd,Sarjapura, Bengaluru",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-assam-royal-global-university",
+        "name": "The Assam Royal Global University",
+        "city": "Guwahati",
+        "state": "Assam",
+        "officialWebsite": "https://rgu.ac/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+        "locationSourceUrl": "https://rgu.ac/contact"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "867",
+        "sourceId": "ugc-university-867",
+        "printedName": "The Assam Royal Global University",
+        "printedState": "Assam",
+        "address": "Betkuchi, Opp Tirupati Balaji Temple, Guwahati",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-assam-kaziranga-university",
+        "name": "The Assam Kaziranga University",
+        "city": "Jorhat",
+        "state": "Assam",
+        "officialWebsite": "https://www.kazirangauniversity.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+        "locationSourceUrl": "https://www.kazirangauniversity.in/"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0682",
+        "printedName": "THE ASSAM KAZIRANGA UNIVERSITY",
+        "printedState": "Assam",
+        "grade": "B++",
+        "cgpa": 2.77,
+        "cycle": 1,
+        "declarationDate": "2024-05-16",
+        "committeeRef": "EC(SC-199)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=13",
+        "sourcePage": 13,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "629",
+        "sourceId": "ugc-university-629",
+        "printedName": "The Assam Kaziranga University",
+        "printedState": "Assam",
+        "address": "Jorhat, Assam",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-gopal-narayan-singh-university",
+        "name": "Gopal Narayan Singh University",
+        "city": "Jamuhar",
+        "state": "Bihar",
+        "officialWebsite": "https://gnsu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+        "locationSourceUrl": "https://gnsu.ac.in/contact-us"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "969",
+        "sourceId": "ugc-university-969",
+        "printedName": "Gopal Narayan Singh University",
+        "printedState": "Bihar",
+        "address": "Jamuhar, PO-Jamuhar, Dist-Rohtas",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-kk-university",
+        "name": "K.K. University",
+        "city": "Biharsharif",
+        "state": "Bihar",
+        "officialWebsite": "https://www.kkuniversity.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+        "locationSourceUrl": "https://www.kkuniversity.ac.in/contact-us"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "905",
+        "sourceId": "ugc-university-905",
+        "printedName": "K K University",
+        "printedState": "Bihar",
+        "address": "Berauti, Nepura, Biharsharif, Nalanda",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-usha-martin-university",
+        "name": "Usha Martin University",
+        "city": "Angara",
+        "state": "Jharkhand",
+        "officialWebsite": "https://www.umu.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+        "locationSourceUrl": "https://www.umu.ac.in/contact/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "865",
+        "sourceId": "ugc-university-865",
+        "printedName": "Usha Martin University",
+        "printedState": "Jharkhand",
+        "address": "Ranchi Purulia Road, Vill.- Narayan Soso, Nera Angara Block Office, Anagar, Ranchi, JharkhandRanchi Khunti Road,NH-75, Ranchi",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-martin-luther-christian-university",
+        "name": "Martin Luther Christian University",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "officialWebsite": "https://www.mlcuniv.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+        "locationSourceUrl": "https://www.mlcuniv.in/contact-us/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "441",
+        "sourceId": "ugc-university-441",
+        "printedName": "Martin Luther Christian University",
+        "printedState": "Meghalaya",
+        "address": "Block 1, Dongktieh, Nongrah, Shillong, Meghalaya 793006Nongrah,Shillong, Meghalaya",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-university-science-technology-meghalaya",
+        "name": "University of Science and Technology Meghalaya",
+        "city": "Baridua",
+        "state": "Meghalaya",
+        "officialWebsite": "https://www.ustm.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+        "locationSourceUrl": "https://www.ustm.ac.in/contact"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0639",
+        "printedName": "UNIVERSITY OF SCIENCE AND TECHNOLOGY, MEGHALAYA",
+        "printedState": "Meghalaya",
+        "grade": "A",
+        "cgpa": 3.07,
+        "cycle": 1,
+        "declarationDate": "2021-11-03",
+        "committeeRef": "EC(SC-79)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=96",
+        "sourcePage": 96,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "444",
+        "sourceId": "ugc-university-444",
+        "printedName": "University of Science & Technology, Meghalaya",
+        "printedState": "Meghalaya",
+        "address": "Techno City, Kling Road 9th Mile, Baridua Dist. Ri-Bhoi",
+        "status": "2(f) & 12B",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-sikkim-manipal-university",
+        "name": "Sikkim Manipal University",
+        "city": "Gangtok",
+        "state": "Sikkim",
+        "officialWebsite": "https://www.smu.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=17",
+        "locationSourceUrl": "https://www.smu.edu.in/contact-us.php"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0431",
+        "printedName": "SIKKIM MANIPAL UNIVERSITY",
+        "printedState": "Sikkim",
+        "grade": "A+",
+        "cgpa": 3.28,
+        "cycle": 1,
+        "declarationDate": "2022-08-23",
+        "committeeRef": "EC(SC-120)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=137",
+        "sourcePage": 137,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "465",
+        "sourceId": "ugc-university-465",
+        "printedName": "Sikkim Manipal University",
+        "printedState": "Sikkim",
+        "address": "5th Mile Tadong, GangtokEast Sikkim",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-baddi-university",
+        "name": "Baddi University of Emerging Sciences and Technology",
+        "city": "Baddi",
+        "state": "Himachal Pradesh",
+        "officialWebsite": "https://www.baddiuniv.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=6",
+        "locationSourceUrl": "https://www.baddiuniv.ac.in/contact-us/"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "540",
+        "sourceId": "ugc-university-540",
+        "printedName": "Baddi University of Emerging Sciences & Technology",
+        "printedState": "Himachal Pradesh",
+        "address": "Makhnumajra, BADDI, Distt. Solan",
+        "status": "2(f)",
+        "universityType": "Private",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-deemed-koneru-lakshmaiah-education-foundation",
+        "name": "Koneru Lakshmaiah Education Foundation",
+        "city": "Vaddeswaram",
+        "state": "Andhra Pradesh",
+        "officialWebsite": "https://www.kluniversity.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Deemed%20University/1452975_Consolidated-Deemed-Universities-List.pdf#page=1",
+        "locationSourceUrl": "https://sacactivities.kluniversity.in/uploads/1796987898395-645407888-report-DC-A11-1796987894975.pdf#page=1"
+      },
+      "naac": null,
+      "ugc": {
+        "registryId": "45",
+        "sourceId": "ugc-university-45",
+        "printedName": "Koneru Lakshmaiah Education Foundation",
+        "printedState": "Andhra Pradesh",
+        "address": "Vaddeswaram, guntur",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-deemed-vignan-foundation-science-technology-research",
+        "name": "Vignan's Foundation for Science, Technology and Research",
+        "city": "Vadlamudi",
+        "state": "Andhra Pradesh",
+        "officialWebsite": "https://www.vignan.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.ugc.gov.in/oldpdf/Deemed%20University/1452975_Consolidated-Deemed-Universities-List.pdf#page=1",
+        "locationSourceUrl": "https://www.vignan.ac.in/intadcontact.php"
+      },
+      "naac": {
+        "kind": "parliament-list",
+        "aisheId": "U-0043",
+        "printedName": "VIGNAN'S FOUNDATION FOR SCIENCE TECHNOLOGY AND RESEARCH",
+        "printedState": "Andhra Pradesh",
+        "grade": "A+",
+        "cgpa": 3.49,
+        "cycle": 2,
+        "declarationDate": "2021-10-26",
+        "committeeRef": "EC(SC-78)",
+        "listedAsValidOn": "2024-12-18",
+        "validUntil": null,
+        "sourceUrl": "https://www.ugc.gov.in/pdfnews/5242500_RSPQNo-2584--Annexure-I-University-List.pdf#page=7",
+        "sourcePage": 7,
+        "answerUrl": "https://sansad.in/getFile/annex/266/AU2584_YwQHEI.pdf?source=pqars#page=1"
+      },
+      "ugc": {
+        "registryId": "49",
+        "sourceId": "ugc-university-49",
+        "printedName": "Vignan's Foundation for Science, Technology and Research",
+        "printedState": "Andhra Pradesh",
+        "address": "Vadlamudi, Guntur",
+        "status": "Section-III & 12B",
+        "universityType": "Deemed to be Universities",
+        "sourceUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+        "retrievedOn": "2026-12-27"
+      }
+    }
+  ]
+}

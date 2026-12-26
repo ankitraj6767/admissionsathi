@@ -116,3 +116,11 @@ it('routes actual article query values before representative snapshots and prese
     expect((await route('/articles')).headers.has('x-middleware-rewrite')).toBe(false);
     expect((await route('/articles')).headers.get(cdn)).toBe('public, max-age=7200');
 });
+
+it('never forwards matcher preference URLs as a document referrer', async () => {
+    for (const path of ['/college-match', '/college-match?run=1&budget=123456', '/filtered/college-match?refresh=1']) {
+        const response = await route(path);
+        expect(response.headers.get('referrer-policy'),path).toBe('no-referrer');
+        expect(response.headers.has(cdn),path).toBe(false);
+    }
+});

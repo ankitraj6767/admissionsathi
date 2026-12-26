@@ -1,4 +1,5 @@
 import 'server-only';
+import { publicAnalyticsPageRows } from '@/lib/search-privacy';
 import {
     aggregateEventCounts,
     aggregateEventTrend,
@@ -10,7 +11,6 @@ import { countSearchQueries } from '@/db/repositories/system.repository';
 import { countPublishedColleges } from '@/db/repositories/college.repository';
 import {
     countPublishedCourses,
-    incrementCourseViewCount,
 } from '@/db/repositories/course.repository';
 import { countPublishedExams } from '@/db/repositories/exam.repository';
 import {
@@ -149,7 +149,7 @@ export async function getEventTrend(
 }
 
 export async function getTopPages(days = 30, limit = 10) {
-    return aggregateTopPages(daysAgo(days), limit);
+    return publicAnalyticsPageRows(await aggregateTopPages(daysAgo(days), limit)).map(({ _id, count }) => ({ _id, count }));
 }
 
 export async function getTopSearchTerms(days = 30, limit = 10) {

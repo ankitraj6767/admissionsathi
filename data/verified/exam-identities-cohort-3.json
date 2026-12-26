@@ -1,0 +1,1714 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Third source-reviewed cohort of distinct Indian admission exam and named selection-test families.",
+  "notes": [
+    "Exact 2026 and 2027 editions; two historical 2025 Chhattisgarh identity rows retained and explicitly labelled. Do not infer current cycle from prior notices.",
+    "Programme-specific fees and academic facts are recorded only in issuer-context prose; no unverified generic fee or eligibility fields. Lateral-entry references are not first-year course links.",
+    "An edition-labelled 2026 B.Pharm LE examination is scheduled 3 January 2027: no structured date inserted outside the existing edition-calendar constraint. Paper, programme, rounds and sessions are not extra exam identities."
+  ],
+  "exams": [
+    {
+      "slug": "assam-jlee",
+      "name": "Assam Joint Lateral Entry Examination",
+      "shortName": "Assam JLEE",
+      "examYear": 2026,
+      "conductingBody": "Assam Science and Technology University",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://astu.ac.in/",
+      "identitySource": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+      "purpose": "Third-semester B.Tech lateral entry for participating engineering colleges of Assam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original application window",
+          "date": "2026-05-11",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-19",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability from",
+          "date": "2026-06-17",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed examination",
+          "date": "2026-06-21",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "assam-jmee",
+      "name": "Assam Joint MCA Entrance Examination",
+      "shortName": "Assam JMEE",
+      "examYear": 2026,
+      "conductingBody": "Assam Science and Technology University",
+      "level": "State",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://astu.ac.in/",
+      "identitySource": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+      "purpose": "First-semester MCA in engineering colleges of Assam for session 2026–27.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original application window",
+          "date": "2026-05-11",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-19",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability from",
+          "date": "2026-06-17",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Issuer-listed examination",
+          "date": "2026-06-21",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/JLEE-JMEE-2026-Advertisement-Notification.pdf#page=1",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "gujcet",
+      "name": "Gujarat Common Entrance Test",
+      "shortName": "GUJCET",
+      "examYear": 2027,
+      "conductingBody": "Gujarat Secondary and Higher Secondary Education Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://gujcet.gseb.org/",
+      "identitySource": "https://www.gseb.org/GUJCETBooklet%28English%29.pdf#page=1",
+      "purpose": "Degree engineering and degree/diploma pharmacy admissions. The 2027 booklet lists ₹350 examination fee; admission committee application is separate.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.gseb.org/GUJCETBooklet%28English%29.pdf#page=1"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.gseb.org/GUJCETBooklet%28English%29.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Issuer-listed online registration window",
+          "date": "2026-12-16",
+          "sourceUrl": "https://www.gseb.org/GUJCETBooklet%28English%29.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "gujarat-ddcet",
+      "name": "Gujarat Diploma to Degree Common Entrance Test",
+      "shortName": "Gujarat DDCET",
+      "examYear": 2026,
+      "conductingBody": "Admission Committee for Professional Courses, Gujarat",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://gujacpc.admissions.nic.in/ddcet/",
+      "identitySource": "https://gujacpc.admissions.nic.in/ddcet/",
+      "purpose": "Lateral entry to diploma-to-degree engineering and pharmacy, one examination family; distinct streams.",
+      "aliases": [],
+      "additionalSources": [
+        "https://gujacpc.admissions.nic.in/diploma-to-degree/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "engineering-exam",
+          "event": "Revised engineering examination date",
+          "date": "2026-05-05",
+          "sourceUrl": "https://gujacpc.admissions.nic.in/ddcet/",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "pharmacy-exam",
+          "event": "Revised pharmacy examination date",
+          "date": "2026-05-09",
+          "sourceUrl": "https://gujacpc.admissions.nic.in/ddcet/",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "gujarat-pgcet",
+      "name": "Gujarat Post Graduate Common Entrance Test",
+      "shortName": "Gujarat PGCET",
+      "examYear": 2026,
+      "conductingBody": "Admission Committee for Professional Courses, Gujarat",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://gujacpc.admissions.nic.in/",
+      "identitySource": "https://gujacpc.admissions.nic.in/ddcet/",
+      "purpose": "For M.E., M.Tech., M.Pharm. and M.Plan. admission; this issuer announcement notes rescheduling, so no obsolete exam date is asserted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://gujacpc.admissions.nic.in/ddcet/"
+        },
+        {
+          "slug": "m-pharma",
+          "name": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://gujacpc.admissions.nic.in/ddcet/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "tancet",
+      "name": "Tamil Nadu Common Entrance Test",
+      "shortName": "TANCET",
+      "examYear": 2026,
+      "conductingBody": "Anna University on behalf of Government of Tamil Nadu",
+      "level": "State",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://tancet.annauniv.edu/tancet/",
+      "identitySource": "https://tancet.annauniv.edu/tancet/Information%20Brochure%202026.pdf#page=1",
+      "purpose": "MBA and MCA at participating Tamil Nadu institutions; separate from CEETA-PG. Admission depends on programme-specific criteria.",
+      "aliases": [],
+      "additionalSources": [
+        "https://tancet.annauniv.edu/tancet/sdt.html"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://tancet.annauniv.edu/tancet/Information%20Brochure%202026.pdf#page=1"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://tancet.annauniv.edu/tancet/Information%20Brochure%202026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed final registration date",
+          "date": "2026-04-10",
+          "sourceUrl": "https://tancet.annauniv.edu/tancet/sdt.html",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "ceeta-pg",
+      "name": "Common Engineering Entrance Test and Admissions Postgraduate",
+      "shortName": "CEETA-PG",
+      "examYear": 2026,
+      "conductingBody": "Anna University on behalf of Government of Tamil Nadu",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://tancet.annauniv.edu/tancet/",
+      "identitySource": "https://tancet.annauniv.edu/tancet/Information%20Brochure%202026.pdf#page=1",
+      "purpose": "M.E., M.Tech., M.Arch. and M.Plan. admission in notified institutions. The ₹500/₹1,000 examination fee for TN SC/SCA/ST and others respectively is distinct from the additional counselling fee plus 18% GST.",
+      "aliases": [],
+      "additionalSources": [
+        "https://tancet.annauniv.edu/tancet/ALL.pdf#page=1",
+        "https://tancet.annauniv.edu/tancet/fees.html"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://tancet.annauniv.edu/tancet/Information%20Brochure%202026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Issuer-listed examination date",
+          "date": "2026-05-10",
+          "sourceUrl": "https://tancet.annauniv.edu/tancet/fees.html",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "cusat-cat",
+      "name": "Cochin University of Science and Technology Common Admission Test",
+      "shortName": "CUSAT CAT",
+      "examYear": 2026,
+      "conductingBody": "Cochin University of Science and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admissions.cusat.ac.in/",
+      "identitySource": "https://admissions.cusat.ac.in/Prospectus/Prospectus2026.pdf#page=20",
+      "purpose": "Applicable CUSAT programme admissions; the university prospectus specifies MBA and M.Tech. do not have separate CUSAT CAT tests. Not the IIM CAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Cochin University of Science and Technology",
+          "programmes": "Applicable programmes in the 2026 prospectus",
+          "sourceUrl": "https://admissions.cusat.ac.in/Prospectus/Prospectus2026.pdf#page=20"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nmims-npat",
+      "name": "NMIMS Programme Aptitude Test",
+      "shortName": "NMIMS NPAT",
+      "examYear": 2026,
+      "conductingBody": "SVKM’s Narsee Monjee Institute of Management Studies",
+      "level": "University",
+      "category": "Commerce",
+      "mode": [],
+      "officialWebsite": "https://www.nmims.edu/",
+      "identitySource": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1",
+      "purpose": "Selected undergraduate commerce, economics, management and humanities programmes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SVKM’s Narsee Monjee Institute of Management Studies",
+          "programmes": "Programmes under NMIMS NPAT in the 2026–27 handout",
+          "sourceUrl": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nmims-cet",
+      "name": "NMIMS Common Entrance Test",
+      "shortName": "NMIMS CET",
+      "examYear": 2026,
+      "conductingBody": "SVKM’s Narsee Monjee Institute of Management Studies",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.nmims.edu/",
+      "identitySource": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1",
+      "purpose": "Selected engineering, technology management and pharmacy programmes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SVKM’s Narsee Monjee Institute of Management Studies",
+          "programmes": "Programmes under NMIMS CET in the 2026–27 handout",
+          "sourceUrl": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nmims-mst",
+      "name": "NMIMS Mathematical Sciences Test",
+      "shortName": "NMIMS MST",
+      "examYear": 2026,
+      "conductingBody": "SVKM’s Narsee Monjee Institute of Management Studies",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.nmims.edu/",
+      "identitySource": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1",
+      "purpose": "Undergraduate mathematics, statistics and analytics programmes at the specified school.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SVKM’s Narsee Monjee Institute of Management Studies",
+          "programmes": "Programmes under NMIMS MST in the 2026–27 handout",
+          "sourceUrl": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nmims-lat",
+      "name": "NMIMS Law Aptitude Test",
+      "shortName": "NMIMS LAT",
+      "examYear": 2026,
+      "conductingBody": "SVKM’s Narsee Monjee Institute of Management Studies",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.nmims.edu/",
+      "identitySource": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1",
+      "purpose": "Selected undergraduate law programmes under NMIMS LAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SVKM’s Narsee Monjee Institute of Management Studies",
+          "programmes": "Programmes under NMIMS LAT in the 2026–27 handout",
+          "sourceUrl": "https://www.nmims.edu/docs/2026/NPAT_NCET_MST_NLAT_2026-%28For-SF%29.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bits-hd",
+      "name": "BITS Higher Degree Admission Test",
+      "shortName": "BITS HD",
+      "examYear": 2026,
+      "conductingBody": "Birla Institute of Technology and Science, Pilani",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.bitsadmission.com/HD/hd.html",
+      "identitySource": "https://www.bitsadmission.com/HD/downloads/HD_Brochure_2026_27.pdf#page=15",
+      "purpose": "Higher degree admission test distinct from first-degree BITSAT. Relevant higher degree programmes may also accept GATE/GPAT routes according to the institute.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Birla Institute of Technology and Science, Pilani",
+          "programmes": "Higher degree programmes in the 2026–27 brochure",
+          "sourceUrl": "https://www.bitsadmission.com/HD/downloads/HD_Brochure_2026_27.pdf#page=15"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Issuer-listed test dates",
+          "date": "2026-05-25",
+          "sourceUrl": "https://www.bitsadmission.com/HD/downloads/HD_Brochure_2026_27.pdf#page=15",
+          "tentative": false,
+          "endDate": "2026-05-26",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "imu-cet",
+      "name": "Indian Maritime University Common Entrance Test",
+      "shortName": "IMU CET",
+      "examYear": 2026,
+      "conductingBody": "Indian Maritime University",
+      "level": "National",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.imu.edu.in/imunew/admissions-2026-27/",
+      "identitySource": "https://www.imu.edu.in/imunew/uploads/files/admissions/2026/Prospectus_2026-27_24022026.pdf#page=35",
+      "purpose": "Admission routes for participating maritime programmes at IMU campuses and affiliated institutions. BBA uses a separate admission mechanism; other programme-specific exceptions apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Maritime University",
+          "programmes": "Eligible maritime programmes as specified",
+          "sourceUrl": "https://www.imu.edu.in/imunew/uploads/files/admissions/2026/Prospectus_2026-27_24022026.pdf#page=35"
+        }
+      ],
+      "events": [
+        {
+          "key": "extension",
+          "event": "Extended registration deadline",
+          "date": "2026-04-28T12:00:00+05:30",
+          "sourceUrl": "https://www.imu.edu.in/imunew/admissions-2026-27/",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "icar-aieea-pg",
+      "name": "Indian Council of Agricultural Research All India Entrance Examination for Admission Postgraduate",
+      "shortName": "ICAR AIEEA PG",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency on behalf of Indian Council of Agricultural Research",
+      "level": "National",
+      "category": "Agriculture",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://exams.nta.nic.in/icar/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20260509011036.pdf#page=1",
+      "purpose": "Master’s degree programmes in agricultural and allied sciences for 2026–27.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original online submission window",
+          "date": "2026-05-08",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20260509011036.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-07T17:00:00+05:30",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "icar-aice-jrf-srf",
+      "name": "Indian Council of Agricultural Research All India Competitive Examination for JRF/SRF Doctoral Programmes",
+      "shortName": "ICAR AICE JRF/SRF PhD",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency on behalf of Indian Council of Agricultural Research",
+      "level": "National",
+      "category": "Agriculture",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://exams.nta.nic.in/icar/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20260509011036.pdf#page=1",
+      "purpose": "Doctoral programmes in agricultural and allied sciences for 2026–27; distinct from PG AIEEA.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original online submission window",
+          "date": "2026-05-08",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20260509011036.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-07T17:00:00+05:30",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "aiapget",
+      "name": "All India AYUSH Post Graduate Entrance Test",
+      "shortName": "AIAPGET",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://exams.nta.nic.in/aiapget/",
+      "identitySource": "https://exams.nta.nic.in/about-department/aiapget-introduction/",
+      "purpose": "Postgraduate Ayurveda, Siddha, Unani and Homoeopathy courses for the 2026–27 session, not MBBS/NEET PG.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jest",
+      "name": "Joint Entrance Screening Test",
+      "shortName": "JEST",
+      "examYear": 2027,
+      "conductingBody": "JEST organising committee / IISER Berhampur",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.jest.org.in/",
+      "identitySource": "https://www.jest.org.in/eligibility",
+      "purpose": "Research programme screening in physics and theoretical computer science at participating institutes, including PhD, integrated PhD and MSc depending on institute. Separate institutional eligibility applies.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.jest.org.in/contact",
+        "https://www.jest.org.in/faq"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "tifr-gs",
+      "name": "Tata Institute of Fundamental Research Graduate School Entrance Examination",
+      "shortName": "TIFR GS",
+      "examYear": 2027,
+      "conductingBody": "Tata Institute of Fundamental Research",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.tifr.res.in/~academics/gs_admissions.php",
+      "identitySource": "https://www.tifr.res.in/~academics/gs_advertisement.php",
+      "purpose": "Graduate school research admission screening; multiple subject papers are not separate exam identities. GS 2027 application cycle started September 2026.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tata Institute of Fundamental Research",
+          "programmes": "PhD, integrated MSc-PhD and selected MSc",
+          "sourceUrl": "https://www.tifr.res.in/~academics/gs_advertisement.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application portal opening",
+          "date": "2026-09-26",
+          "sourceUrl": "https://www.tifr.res.in/~academics/gs_advertisement.php",
+          "tentative": false
+        },
+        {
+          "key": "fee-waiver-close",
+          "event": "Fee waiver request deadline",
+          "date": "2026-10-11T23:00:00+05:30",
+          "sourceUrl": "https://www.tifr.res.in/~academics/gs_advertisement.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ini-ss",
+      "name": "Institute of National Importance Super Speciality Entrance Test",
+      "shortName": "INI SS",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsexams.ac.in/landingpage/courses/advertisement/68ea411ae09e18fd0e8aed3b",
+      "identitySource": "https://www.aiimsexams.ac.in/landingpage/courses/advertisement/68ea411ae09e18fd0e8aed3b",
+      "purpose": "Distinct from INI-CET. Participating institute super-speciality DM/M.Ch. admission; January 2027 session listed by issuer.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiimsexams.ac.in/prospectus/69ca86d59edaf0a2bc4ca033"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "aiims-bs-nursing",
+      "name": "AIIMS B.Sc. Nursing Entrance Examination",
+      "shortName": "AIIMS BSc Nursing",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "National",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+      "identitySource": "https://aiimsexams.ac.in/advertisement/69c7bcb19edaf0a2bc4ca013",
+      "purpose": "AIIMS B.Sc. nursing entrance admission; separate prospectus conditions and counselling apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://aiimsexams.ac.in/advertisement/69c7bcb19edaf0a2bc4ca013"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "aiims-allied-health",
+      "name": "AIIMS Allied and Health Care Courses Entrance Examination",
+      "shortName": "AIIMS Allied Health Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+      "identitySource": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+      "purpose": "AIIMS Allied & Health Care Courses entrance listed in 2026 issuer academic examination schedule. No specialties counted separately.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "aiims-msc",
+      "name": "AIIMS M.Sc. and M. Biotechnology Entrance Examination",
+      "shortName": "AIIMS MSc Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+      "identitySource": "https://www.aiimsexams.ac.in/advertisement/69c7b3409edaf0a2bc4ca00d",
+      "purpose": "M.Sc. courses and M. Biotechnology admission examination; specific subject tests not independent exam identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsexams.ac.in/result/69c7b3409edaf0a2bc4ca00d"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "aiims-msc-nursing",
+      "name": "AIIMS M.Sc. Nursing Entrance Examination",
+      "shortName": "AIIMS MSc Nursing",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "National",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsexams.ac.in/landingpage/key-dates",
+      "identitySource": "https://aiimsexams.ac.in/result/69c7b3409edaf0a2bc4ca00d",
+      "purpose": "Separate M.Sc. Nursing entrance result in the issuer 2026 academic admission record. Distinct from general M.Sc./M. Biotechnology.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://aiimsexams.ac.in/result/69c7b3409edaf0a2bc4ca00d"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jipmer-pg-entrance",
+      "name": "JIPMER Postgraduate Allied Health and Diploma Entrance Examination",
+      "shortName": "JIPMER PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+      "identitySource": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+      "purpose": "Combined entrance for MSc, MPH, PBD, PGD, PGF and medical physics internship admission as named by issuer. This does not include INI-CET or NEET UG admissions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+          "programmes": "MSc/MPH/PBD/PGD/PGF and Medical Physics Interns",
+          "sourceUrl": "https://jipmer.edu.in/announcement/entrance-examinations-admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2026-07-15",
+          "sourceUrl": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "result",
+          "event": "Result announcement listing date",
+          "date": "2026-07-25",
+          "sourceUrl": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "jipmer-phd-entrance",
+      "name": "JIPMER PhD Entrance Examination",
+      "shortName": "JIPMER PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+      "identitySource": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+      "purpose": "PhD course admission test for the July 2026 session, separately named from the postgraduate allied health examination.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+          "programmes": "PhD programme",
+          "sourceUrl": "https://jipmer.edu.in/announcement/entrance-examinations-admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Issuer-listed entrance examination",
+          "date": "2026-07-15",
+          "sourceUrl": "https://jipmer.edu.in/announcement/entrance-examinations-admissions",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "kerala-bpharm-le",
+      "name": "Kerala B.Pharm Lateral Entry Entrance Examination",
+      "shortName": "Kerala B.Pharm LE",
+      "examYear": 2026,
+      "conductingBody": "Commissioner for Entrance Examinations, Kerala",
+      "level": "State",
+      "category": "Pharmacy",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cee.kerala.gov.in/bpharmle2026/",
+      "identitySource": "https://www.cee.kerala.gov.in/bpharmleonline2026/noti_view/458/Upload1#page=2",
+      "purpose": "2026 admission edition for third-semester B.Pharm: examination scheduled 3 January 2027, as notified. Application fee General ₹800, SC ₹400, ST exempt. Approved D.Pharm minimum 50% final-year marks and State Pharmacy Council registration or proof of application at counselling, along with issuer nativity rules. Calendar event intentionally omitted because the examination day is after the edition year.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.cee.kerala.gov.in/bpharmleonline2026/noti_view/458/Upload1#page=1",
+        "https://cee.kerala.gov.in/bpharmleonline2026/pdf/Prospectus.pdf#page=17"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "kerala-kmat",
+      "name": "Kerala Management Aptitude Test",
+      "shortName": "Kerala K-MAT",
+      "examYear": 2026,
+      "conductingBody": "Commissioner for Entrance Examinations, Kerala",
+      "level": "State",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://cee.kerala.gov.in/kmat2026/",
+      "identitySource": "https://cee.kerala.gov.in/kmat2026/",
+      "purpose": "Kerala management aptitude test; Session I and II are one exam family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cee.kerala.gov.in/kmats22026/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "rajasthan-jet",
+      "name": "Rajasthan Joint Entrance Test for Agriculture",
+      "shortName": "Rajasthan JET",
+      "examYear": 2026,
+      "conductingBody": "Swami Keshwanand Rajasthan Agricultural University, Bikaner",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://jetskrau2026.com/Index.aspx",
+      "identitySource": "https://www.jetskrau2026.com/PDF/Detailed%20Notification%20JET-%202026.pdf#page=1",
+      "purpose": "Undergraduate agriculture and specified allied science degree programmes at participating Rajasthan institutions. State JET is distinct from Pre-PG and Ph.D. admission examinations.",
+      "aliases": [],
+      "additionalSources": [
+        "https://raubikaner.org/2026/06/12/jet-pre-pg-ph-d-2026-notification-coordinator-new-date-etc/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "rajasthan-pre-pg",
+      "name": "Rajasthan Pre-PG Entrance Examination",
+      "shortName": "Rajasthan Pre-PG",
+      "examYear": 2026,
+      "conductingBody": "Swami Keshwanand Rajasthan Agricultural University, Bikaner",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://jetskrau2026.com/Index.aspx",
+      "identitySource": "https://jetskrau2026.com/Pdf/Pre%20PG%20Guidelines%20Booklet%202026.pdf#page=3",
+      "purpose": "Master’s degrees in agriculture and allied science at the five named state universities; separate from UG JET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Swami Keshwanand Rajasthan Agricultural University, Bikaner",
+          "programmes": "Agriculture and allied Master’s degree programmes in the Pre-PG booklet",
+          "sourceUrl": "https://jetskrau2026.com/Pdf/Pre%20PG%20Guidelines%20Booklet%202026.pdf#page=3"
+        },
+        {
+          "name": "Maharana Pratap University of Agriculture and Technology, Udaipur",
+          "programmes": "Agriculture and allied Master’s degree programmes in the Pre-PG booklet",
+          "sourceUrl": "https://jetskrau2026.com/Pdf/Pre%20PG%20Guidelines%20Booklet%202026.pdf#page=3"
+        },
+        {
+          "name": "Sri Karan Narendra Agriculture University, Jobner",
+          "programmes": "Agriculture and allied Master’s degree programmes in the Pre-PG booklet",
+          "sourceUrl": "https://jetskrau2026.com/Pdf/Pre%20PG%20Guidelines%20Booklet%202026.pdf#page=3"
+        },
+        {
+          "name": "Agriculture University, Jodhpur",
+          "programmes": "Agriculture and allied Master’s degree programmes in the Pre-PG booklet",
+          "sourceUrl": "https://jetskrau2026.com/Pdf/Pre%20PG%20Guidelines%20Booklet%202026.pdf#page=3"
+        },
+        {
+          "name": "Agriculture University, Kota",
+          "programmes": "Agriculture and allied Master’s degree programmes in the Pre-PG booklet",
+          "sourceUrl": "https://jetskrau2026.com/Pdf/Pre%20PG%20Guidelines%20Booklet%202026.pdf#page=3"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "rajasthan-pre-phd",
+      "name": "Rajasthan Agriculture Pre-Ph.D. Entrance Examination",
+      "shortName": "Rajasthan Pre-PhD",
+      "examYear": 2026,
+      "conductingBody": "Swami Keshwanand Rajasthan Agricultural University, Bikaner",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://jetskrau2026.com/Index.aspx",
+      "identitySource": "https://raubikaner.org/2026/06/12/jet-pre-pg-ph-d-2026-notification-coordinator-new-date-etc/",
+      "purpose": "Doctoral agriculture admission selection distinct from undergraduate JET and Pre-PG; latest dates must be checked in issuer notices.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "rajasthan-ptet",
+      "name": "Rajasthan Pre-Teacher Education Test",
+      "shortName": "Rajasthan PTET",
+      "examYear": 2026,
+      "conductingBody": "Vardhman Mahaveer Open University, Kota",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.vmou.ac.in/node/1543",
+      "identitySource": "https://www.vmou.ac.in/node/1543",
+      "purpose": "Historical 2026 teacher education PTET issuer information. Current B.Ed admission rules and any applicable NCET integrated-teacher routes should be verified separately.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "nucat",
+      "name": "Nitte University Common Admission Test",
+      "shortName": "NUCAT",
+      "examYear": 2027,
+      "conductingBody": "Nitte University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nucat.nitte.edu.in/",
+      "identitySource": "https://nucat.nitte.edu.in/btech-program.html",
+      "purpose": "Programme-specific admissions including B.Tech and specified B.Sc. nursing, biomedical science, MBA and MCA; one NUCAT family. B.Tech eligibility minimum 50% aggregate in specified subjects; different programme thresholds and categories apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nucat.nitte.edu.in/bsc-program.html",
+        "https://nucat.nitte.edu.in/nursing-program.html",
+        "https://nucat.nitte.edu.in/mba-program.html",
+        "https://nucat.nitte.edu.in/mca-program.html"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://nucat.nitte.edu.in/btech-program.html"
+        },
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://nucat.nitte.edu.in/nursing-program.html"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://nucat.nitte.edu.in/mba-program.html"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://nucat.nitte.edu.in/mca-program.html"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Nitte University",
+          "programmes": "Applicable programme-specific admission routes",
+          "sourceUrl": "https://nucat.nitte.edu.in/btech-program.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "snusat",
+      "name": "Shiv Nadar University Scholastic Aptitude Test",
+      "shortName": "SNUSAT",
+      "examYear": 2027,
+      "conductingBody": "Shiv Nadar University Delhi-NCR",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://snu.edu.in/admissions/",
+      "identitySource": "https://snu.edu.in/site/assets/files/24802/frequently_asked_questions_faq_27.pdf#page=3",
+      "purpose": "University-specific undergraduate entry route at Delhi-NCR only. Academic Proficiency Test (APT) required with SNUSAT for specified engineering/computer-science routes, not counted as another exam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shiv Nadar University Delhi-NCR",
+          "programmes": "Undergraduate programmes as specified in admission FAQ",
+          "sourceUrl": "https://snu.edu.in/site/assets/files/24802/frequently_asked_questions_faq_27.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed UG application deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://snu.edu.in/admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "christ-et",
+      "name": "CHRIST University Entrance Test",
+      "shortName": "CHRIST ET",
+      "examYear": 2027,
+      "conductingBody": "CHRIST (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://christuniversity.in/admission/2027-ugpgsp",
+      "identitySource": "https://christuniversity.in/admission/2027-ugpgsp",
+      "purpose": "Entrance-test programme admissions, distinct from the additional skill assessment, presentation and interview. Not all programmes require ET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "CHRIST (Deemed to be University)",
+          "programmes": "Entrance-test programmes as listed in 2027 selection process",
+          "sourceUrl": "https://christuniversity.in/admission/2027-ugpgsp"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ashoka-assessment",
+      "name": "Ashoka University Aptitude and Alternative Mathematics Admission Assessment",
+      "shortName": "Ashoka AAA/AMC",
+      "examYear": 2027,
+      "conductingBody": "Ashoka University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ashoka.edu.in/undergraduate-admissions-timelines/",
+      "identitySource": "https://www.ashoka.edu.in/undergraduate-programme-holistic-admissions-and-process/",
+      "purpose": "Holistic undergraduate admission assessment route, not a traditional entrance exam. AAA or AMC alternative with mandatory essay; tests and essay are not counted as separate families. Shortlisting and interview remain separate.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Ashoka University",
+          "programmes": "Undergraduate admissions 2027",
+          "sourceUrl": "https://www.ashoka.edu.in/undergraduate-programme-holistic-admissions-and-process/"
+        }
+      ],
+      "events": [
+        {
+          "key": "round2-close",
+          "event": "Round 2 application deadline",
+          "date": "2027-01-20",
+          "sourceUrl": "https://www.ashoka.edu.in/undergraduate-admissions-timelines/",
+          "tentative": false
+        },
+        {
+          "key": "round2-assessment",
+          "event": "Round 2 mandatory assessment",
+          "date": "2027-01-31",
+          "sourceUrl": "https://www.ashoka.edu.in/undergraduate-admissions-timelines/",
+          "tentative": false
+        },
+        {
+          "key": "round3-close",
+          "event": "Round 3 application deadline",
+          "date": "2027-04-14",
+          "sourceUrl": "https://www.ashoka.edu.in/undergraduate-admissions-timelines/",
+          "tentative": false
+        },
+        {
+          "key": "round3-assessment",
+          "event": "Round 3 mandatory assessment",
+          "date": "2027-04-25",
+          "sourceUrl": "https://www.ashoka.edu.in/undergraduate-admissions-timelines/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ipu-cet",
+      "name": "Guru Gobind Singh Indraprastha University Common Entrance Test",
+      "shortName": "IPU CET",
+      "examYear": 2026,
+      "conductingBody": "Guru Gobind Singh Indraprastha University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ipu.ac.in/adm2026/adm2026main.php",
+      "identitySource": "https://www.ipu.ac.in/adm2026/adm2026undergraduate.php",
+      "purpose": "Programme-specific common entrance tests grouped in one CET family, with national test/CUET routes separate. Consult priority and eligibility table for each programme.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Gobind Singh Indraprastha University",
+          "programmes": "CET programmes in 2026–27 admission brochures",
+          "sourceUrl": "https://www.ipu.ac.in/adm2026/adm2026undergraduate.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "lucknow-uget",
+      "name": "University of Lucknow Undergraduate Entrance Test",
+      "shortName": "Lucknow UGET",
+      "examYear": 2026,
+      "conductingBody": "University of Lucknow",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.lkouniv.ac.in/en/article/ug",
+      "identitySource": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202606231627447102Syllabus-Undergraduate_230626.pdf#page=1",
+      "purpose": "Selected undergraduate programmes including BA, BCom, BSc, integrated LLB, BBA, BCA and BVoc as syllabus specifies.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202606231627447102Syllabus-Undergraduate_230626.pdf#page=1"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202606231627447102Syllabus-Undergraduate_230626.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "University of Lucknow",
+          "programmes": "UGET programmes in 2026–27 syllabus",
+          "sourceUrl": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202606231627447102Syllabus-Undergraduate_230626.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "allahabad-pgat",
+      "name": "University of Allahabad Postgraduate Admission Test",
+      "shortName": "Allahabad PGAT",
+      "examYear": 2026,
+      "conductingBody": "University of Allahabad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.allduniv.ac.in/",
+      "identitySource": "https://www.allduniv.ac.in/",
+      "purpose": "PGAT 2026 for postgraduate admission, distinct from national CUET-UG. PGAT-1 and PGAT-2 are not counted as new exam families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Allahabad",
+          "programmes": "Postgraduate admission 2026–27",
+          "sourceUrl": "https://www.allduniv.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "uoh-executive-mba-entrance",
+      "name": "University of Hyderabad Executive MBA Entrance Examination",
+      "shortName": "UoH Executive MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Hyderabad",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://acad.uohyd.ac.in/mba_em_26.html",
+      "identitySource": "https://acad.uohyd.ac.in/mba_em_26.html",
+      "purpose": "Written examination and interview for Executive MBA. Bachelor’s degree minimum 55% or equivalent; application fee General ₹600, EWS ₹550, OBC ₹400, SC/ST/PWD(PH) ₹275. Further programme eligibility applies.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Hyderabad",
+          "programmes": "Executive MBA 2026–27",
+          "sourceUrl": "https://acad.uohyd.ac.in/mba_em_26.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application",
+          "event": "Application window as extended",
+          "date": "2026-04-07",
+          "sourceUrl": "https://acad.uohyd.ac.in/mba_em_26.html",
+          "tentative": false,
+          "endDate": "2026-05-31",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Written test and interviews",
+          "date": "2026-06-07",
+          "sourceUrl": "https://acad.uohyd.ac.in/mba_em_26.html",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "amu-admission-test",
+      "name": "Aligarh Muslim University Admission Test",
+      "shortName": "AMU Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Aligarh Muslim University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.amucontrollerexams.com/page/view/general-admission-1550578415",
+      "identitySource": "https://amucontrollerexams.com/uploads/files/56efe6409845a0a304202f40811c1e39.pdf#page=61",
+      "purpose": "AMU-administered admission tests for specified programmes; CUET and other national entrance admission routes remain separate. Subjects and faculty papers not split into fake identities.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Aligarh Muslim University",
+          "programmes": "Applicable 2026–27 admission-test programmes",
+          "sourceUrl": "https://amucontrollerexams.com/uploads/files/56efe6409845a0a304202f40811c1e39.pdf#page=61"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jmi-entrance-test",
+      "name": "Jamia Millia Islamia Entrance Test",
+      "shortName": "JMI Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Jamia Millia Islamia",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admission.jmi.ac.in/Prospectus",
+      "identitySource": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf#page=49",
+      "purpose": "University-administered entrance admission tests for designated programmes; exceptions use external tests such as JEE Main and NATA. Programme subjects not separate exam identities.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jamia Millia Islamia",
+          "programmes": "Eligible programmes specified in 2026–27 prospectus",
+          "sourceUrl": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf#page=49"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "cg-pre-bed",
+      "name": "Chhattisgarh Pre-B.Ed Entrance Examination",
+      "shortName": "CG Pre-B.Ed",
+      "examYear": 2025,
+      "conductingBody": "Chhattisgarh Professional Examination Board, Raipur",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://vyapamcg.cgstate.gov.in/",
+      "identitySource": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1",
+      "purpose": "B.Ed. entrance for the 2025 edition; separately scheduled from Pre-D.El.Ed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vyapamcg.cgstate.gov.in/uploads/pdfs/ea37a1ff-c900-470d-96ad-b72a9915548b.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original issuer-listed registration window",
+          "date": "2025-03-28",
+          "sourceUrl": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1",
+          "tentative": false,
+          "endDate": "2025-04-25T17:00:00+05:30",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative issuer-listed examination date",
+          "date": "2025-05-22",
+          "sourceUrl": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "cg-pre-deled",
+      "name": "Chhattisgarh Pre-D.El.Ed Entrance Examination",
+      "shortName": "CG Pre-D.El.Ed",
+      "examYear": 2025,
+      "conductingBody": "Chhattisgarh Professional Examination Board, Raipur",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://vyapamcg.cgstate.gov.in/",
+      "identitySource": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1",
+      "purpose": "Diploma in Elementary Education entrance for the 2025 edition; distinct paper and applicant choice from Pre-B.Ed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vyapamcg.cgstate.gov.in/uploads/pdfs/ea37a1ff-c900-470d-96ad-b72a9915548b.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Original issuer-listed registration window",
+          "date": "2025-03-28",
+          "sourceUrl": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1",
+          "tentative": false,
+          "endDate": "2025-04-25T17:00:00+05:30",
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative issuer-listed examination date",
+          "date": "2025-05-22",
+          "sourceUrl": "https://vyapamcg.cgstate.gov.in/uploads/pdfs/1ae6c696-ba12-4696-af68-0efc6c170537.pdf#page=1",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "mitid-dat",
+      "name": "MIT Institute of Design Design Aptitude Test",
+      "shortName": "MITID DAT",
+      "examYear": 2027,
+      "conductingBody": "MIT Institute of Design, Pune",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Hybrid"
+      ],
+      "officialWebsite": "https://www.mitid.edu.in/admission/admission-process/",
+      "identitySource": "https://www.mitid.edu.in/admission/admission-process/",
+      "purpose": "B.Des and B.Des Fashion admissions. Current domestic M.Des application route uses SOP and portfolio, so no M.Des acceptance is inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mitid.edu.in/admission/admissions-guidelines/",
+        "https://www.mitid.edu.in/important-dates/",
+        "https://www.mitid.edu.in/enquiry/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MIT Institute of Design, Pune",
+          "programmes": "B.Des and B.Des Fashion",
+          "sourceUrl": "https://www.mitid.edu.in/admission/admission-process/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Tentative application submission deadline",
+          "date": "2027-02-28",
+          "sourceUrl": "https://www.mitid.edu.in/important-dates/",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative DAT examination date",
+          "date": "2027-04-04",
+          "sourceUrl": "https://www.mitid.edu.in/important-dates/",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative result date after 5pm",
+          "date": "2027-04-22",
+          "sourceUrl": "https://www.mitid.edu.in/important-dates/",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "smeat",
+      "name": "Srishti Manipal Entrance and Aptitude Test",
+      "shortName": "SMEAT",
+      "examYear": 2027,
+      "conductingBody": "Srishti Manipal Institute of Art, Design and Technology (MAHE constituent unit)",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://srishtimanipalinstitute.in/admissions/",
+      "identitySource": "https://srishtimanipalinstitute.in/admissions-open-for-ug-pg-programs-for-2027/",
+      "purpose": "Common B.Des and BFA application and selection through SMEAT rank and vacancies; exact specialisation and exemption rules separate. Do not reuse the 2026 test date for 2027.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.manipal.edu/admissions/entrance-exams",
+        "https://srishtimanipalinstitute.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Srishti Manipal Institute of Art, Design and Technology",
+          "programmes": "B.Des and BFA programmes",
+          "sourceUrl": "https://srishtimanipalinstitute.in/admissions-open-for-ug-pg-programs-for-2027/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Round 1 application deadline",
+          "date": "2027-03-15",
+          "sourceUrl": "https://srishtimanipalinstitute.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iim-indore-ipmat",
+      "name": "IIM Indore Integrated Programme in Management Aptitude Test",
+      "shortName": "IIM Indore IPMAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Indore",
+      "level": "National",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/",
+      "identitySource": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/",
+      "purpose": "Integrated Programme in Management admission test. Other institutes accepting prior-year IPM AT scores do not create new exam identities; verify each 2027 policy.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Indore",
+          "programmes": "Five-year Integrated Programme in Management",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Issuer-listed afternoon-shift examination date",
+          "date": "2027-04-24",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/ipm-admissions-details/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iim-rohtak-ipmat",
+      "name": "IIM Rohtak Integrated Programme in Management Aptitude Test",
+      "shortName": "IIM Rohtak IPMAT",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Rohtak",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimrohtak.ac.in/ipm-admission.php",
+      "identitySource": "https://www.iimrohtak.ac.in/ipm-admission.php",
+      "purpose": "Rohtak’s own distinct IPM aptitude test. Class X/XII minimum marks General/EWS/NC-OBC 60%, SC/ST/DAP 55% according to 2026 policy. Legal reasoning option is not another exam identity.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iimrohtak.ac.in/ipm-important-date.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Rohtak",
+          "programmes": "Five-year IPM",
+          "sourceUrl": "https://www.iimrohtak.ac.in/ipm-admission.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-close",
+          "event": "Issuer-listed application deadline",
+          "date": "2026-04-06",
+          "sourceUrl": "https://www.iimrohtak.ac.in/ipm-important-date.php",
+          "tentative": false,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-05-10",
+          "sourceUrl": "https://www.iimrohtak.ac.in/ipm-important-date.php",
+          "tentative": true,
+          "note": "Historical issuer-listed notice; subsequent revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "iimb-dbe-entrance",
+      "name": "IIM Bangalore Digital Business and Entrepreneurship Entrance Test",
+      "shortName": "IIMB DBE Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Bangalore",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dbe.iimb.ac.in/admissions/",
+      "identitySource": "https://dbe.iimb.ac.in/admissions/",
+      "purpose": "Own computer-based entrance route to the online BBA DBE degree with external JEE/CUET routes separately allowed. Class X Maths and Class XII 60% General/NC-OBC/EWS or 55% SC/ST/PwD, per historical 2026 policy.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Bangalore",
+          "programmes": "Online BBA Digital Business and Entrepreneurship",
+          "sourceUrl": "https://dbe.iimb.ac.in/admissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "upeseat",
+      "name": "UPES Engineering Aptitude Test",
+      "shortName": "UPESEAT",
+      "examYear": 2027,
+      "conductingBody": "UPES",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.upes.ac.in/admissions/admission-alerts/upeseat",
+      "identitySource": "https://www.upes.ac.in/admissions/admission-alerts/upeseat",
+      "purpose": "Designated B.Tech admissions for AY 2027–28; alternative JEE Main, SAT or board-merit routes may apply. Programme-specific subject and eligibility rules vary.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upeseat"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "UPES",
+          "programmes": "Programme-specific 2027–28 UPESEAT admission routes",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upeseat"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ulsat",
+      "name": "UPES Law Studies Aptitude Test",
+      "shortName": "ULSAT",
+      "examYear": 2027,
+      "conductingBody": "UPES",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.upes.ac.in/admissions/admission-alerts/ulsat",
+      "identitySource": "https://www.upes.ac.in/admissions/admission-alerts/ulsat",
+      "purpose": "Five-year law programme admissions for AY 2027–28; CLAT/CUET or qualifying school marks may provide other routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "UPES",
+          "programmes": "Programme-specific 2027–28 ULSAT admission routes",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/ulsat"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "upesdat",
+      "name": "UPES Design Aptitude Test",
+      "shortName": "UPESDAT",
+      "examYear": 2027,
+      "conductingBody": "UPES",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.upes.ac.in/admissions/admission-alerts/upesdat",
+      "identitySource": "https://www.upes.ac.in/admissions/admission-alerts/upesdat",
+      "purpose": "B.Des and M.Des 2027–28 admission with portfolio and interview; national design exams and other routes as specified.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "UPES",
+          "programmes": "Programme-specific 2027–28 UPESDAT admission routes",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upesdat"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "upesmet-ug",
+      "name": "UPES Undergraduate Management Entrance Test",
+      "shortName": "UPESMET UG",
+      "examYear": 2027,
+      "conductingBody": "UPES",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.upes.ac.in/admissions/admission-alerts/upesmet-ug",
+      "identitySource": "https://www.upes.ac.in/admissions/admission-alerts/upesmet-ug",
+      "purpose": "BBA and integrated BBA-MBA admission route for AY 2027–28; UGAT and CUET exemptions subject to issuer rules.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upesmet-ug"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "UPES",
+          "programmes": "Programme-specific 2027–28 UPESMET UG admission routes",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upesmet-ug"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "upesmet",
+      "name": "UPES Management Entrance Test",
+      "shortName": "UPESMET",
+      "examYear": 2027,
+      "conductingBody": "UPES",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.upes.ac.in/admissions/admission-alerts/upesmet",
+      "identitySource": "https://www.upes.ac.in/admissions/admission-alerts/upesmet",
+      "purpose": "MBA entrance route for AY 2027–28, distinct from undergraduate management entrance. Other management exams may provide exemptions under issuer conditions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upesmet"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "UPES",
+          "programmes": "Programme-specific 2027–28 UPESMET admission routes",
+          "sourceUrl": "https://www.upes.ac.in/admissions/admission-alerts/upesmet"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

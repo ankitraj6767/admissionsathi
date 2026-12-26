@@ -130,7 +130,7 @@ export default async function CollegesPage({
             </PageHeader>
 
             <div className="shell py-6">
-                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3 text-sm leading-relaxed text-navy-800">Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college.</p>
+                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3 text-sm leading-relaxed text-navy-800">Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college. <Link href="/official-institution-catalogue" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-2">Browse official UGC institution records</Link> (separate source catalogue).</p>
                 {params.course ? <p className="mb-4 rounded-xl border border-line bg-white p-3 text-sm text-ink-soft">Course-filter results use matching active programme records and reviewed degree-family source evidence where available. General catalogue facet counts are hidden because they are not specific to this course.</p> : null}
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}

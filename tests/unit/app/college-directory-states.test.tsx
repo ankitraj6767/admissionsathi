@@ -17,6 +17,12 @@ beforeEach(()=>{
     mocks.facets.mockResolvedValue({categories:[]});
 });
 describe('directory empty and unavailable states',()=>{
+    it('keeps official UGC source records distinct from published directory results',async()=>{
+        const html=renderToStaticMarkup(await Colleges({searchParams:Promise.resolve({})}));
+        expect(html).toContain('href="/official-institution-catalogue"');
+        expect(html).toContain('separate source catalogue');
+        expect(html).toContain('published colleges match');
+    });
     it('distinguishes unresolved filters with a narrow reset link',async()=>{
         mocks.resolve.mockResolvedValue({unresolvedFilters:['state'],page:1,pageSize:12});
         const html=renderToStaticMarkup(await Colleges({searchParams:Promise.resolve({state:'unknown',q:'law',sort:'name-asc'})}));

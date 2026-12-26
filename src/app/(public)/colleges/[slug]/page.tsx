@@ -1,3 +1,5 @@
+import { InstitutionRecognitionEvidencePanel } from '@/components/colleges/institution-recognition-evidence';
+import { getInstitutionRecognitionEvidence } from '@/lib/institution-recognition-evidence';
 import { NirfStudentStrengthPanel } from '@/components/colleges/nirf-student-strength-evidence';
 import { getNirfStudentStrengthEvidence } from '@/lib/nirf-student-strength-evidence';
 import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
@@ -45,6 +47,7 @@ export default async function CollegeOverviewPage({
     if (!detail || 'redirectTo' in detail) notFound();
 
     const { college } = detail;
+    const recognitionEvidence = getInstitutionRecognitionEvidence(college);
     // The FAQ is rendered only on the overview, never by the shared tab layout.
     const faqJson = comparisonSourceStatus(college.isVerified, college.dataSourceNote) !== 'demonstration'
         ? buildFaqJsonLd(college.faqs ?? []) : null;
@@ -84,7 +87,9 @@ export default async function CollegeOverviewPage({
                     <p className="text-sm font-extrabold text-navy-900">On this overview</p>
                     <ul className="mt-2 flex min-w-0 flex-wrap gap-1.5">
                         {[
-                            { id: 'overview', label: 'About' }, { id: 'courses', label: 'Programmes' },
+                            { id: 'overview', label: 'About' },
+                            ...(recognitionEvidence ? [{ id: 'recognition', label: 'Recognition and accreditation' }] : []),
+                            { id: 'courses', label: 'Programmes' },
                             { id: 'admissions', label: 'Admissions' }, { id: 'placements', label: 'Placements' },
                             ...(rankings.length ? [{ id: 'rankings', label: 'Rankings' }] : []),
                             { id: 'facilities', label: 'Facilities' }, { id: 'reviews', label: 'Reviews' },
@@ -102,8 +107,8 @@ export default async function CollegeOverviewPage({
                             { label: 'Established', value: college.establishedYear ?? 'Not recorded' },
                             { label: 'Affiliation', value: college.affiliatedTo ?? 'Not recorded' },
                             { label: 'Campus size', value: college.campusSizeAcres ? `${college.campusSizeAcres} acres` : 'Not recorded' },
-                            { label: 'Approvals', value: college.approvals?.join(', ') || 'Not recorded' },
-                            { label: 'Accreditation', value: college.accreditation?.join(', ') || 'Not recorded' },
+                            { label: 'Recorded approvals', value: college.approvals?.join(', ') || 'Not recorded' },
+                            { label: 'Recorded accreditation', value: college.accreditation?.join(', ') || 'Not recorded' },
                             { label: 'Students', value: college.totalStudents?.toLocaleString('en-IN') ?? 'Not recorded' },
                             { label: 'Faculty ratio', value: college.facultyStudentRatio ?? 'Not recorded' },
                         ]}
@@ -113,6 +118,8 @@ export default async function CollegeOverviewPage({
                     )}
                     {college.dataSourceNote ? <DataNotice className="mt-4" note={college.dataSourceNote} /> : null}
                 </SectionCard>
+
+                <InstitutionRecognitionEvidencePanel evidence={recognitionEvidence} />
 
                 <SectionCard
                     id="courses"

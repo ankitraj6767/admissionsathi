@@ -1,0 +1,1922 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "publisher": "National Institutional Ranking Framework, Ministry of Education, Government of India",
+  "submissionEdition": 2025,
+  "sourceBasis": "Total Actual Student Strength and full tuition fee reimbursement columns in exact 2025 institutional submission. Strength table does not specify a separate academic year; no current enrolment or active scholarship claim.",
+  "publicationPolicy": "Programme-group-specific historical issuer disclosure; do not aggregate groups into current institution-wide student counts, sum reimbursement categories, calculate aid participation, infer scholarship amount, scheme eligibility or application status.",
+  "institutions": [
+    {
+      "sourceId": "IR-M-S-8904",
+      "institutionName": "Indian Institute of Management Ranchi",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8904.pdf#page=1",
+      "officialWebsite": "https://www.iimranchi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 732,
+          "fullTuitionReimbursementGovernment": 61,
+          "fullTuitionReimbursementInstitution": 16,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 226,
+          "fullTuitionReimbursementGovernment": 21,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8895",
+      "institutionName": "Indian Institute of Management Rohtak",
+      "city": "Rohtak",
+      "state": "Haryana",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8895.pdf#page=1",
+      "officialWebsite": "https://www.iimrohtak.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 630,
+          "fullTuitionReimbursementGovernment": 9,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8942",
+      "institutionName": "Indian Institute of Management Udaipur",
+      "city": "Udaipur",
+      "state": "Rajasthan",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8942.pdf#page=1",
+      "officialWebsite": "https://www.iimu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 676,
+          "fullTuitionReimbursementGovernment": 24,
+          "fullTuitionReimbursementInstitution": 7,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8967",
+      "institutionName": "Indian Institute of Management Kashipur",
+      "city": "Kashipur",
+      "state": "Uttarakhand",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-8967.pdf#page=1",
+      "officialWebsite": "https://www.iimkashipur.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 806,
+          "fullTuitionReimbursementGovernment": 65,
+          "fullTuitionReimbursementInstitution": 93,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1007",
+      "institutionName": "Indian Institute of Management Visakhapatnam",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-U-1007.pdf#page=1",
+      "officialWebsite": "https://www.iimv.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 664,
+          "fullTuitionReimbursementGovernment": 45,
+          "fullTuitionReimbursementInstitution": 6,
+          "fullTuitionReimbursementPrivateBodies": 7,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1006",
+      "institutionName": "Indian Institute of Management Bodh Gaya",
+      "city": "Gaya",
+      "state": "Bihar",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-U-1006.pdf#page=1",
+      "officialWebsite": "https://www.iimbg.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 713,
+          "fullTuitionReimbursementGovernment": 11,
+          "fullTuitionReimbursementInstitution": 46,
+          "fullTuitionReimbursementPrivateBodies": 5,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0691",
+      "institutionName": "All India Institute of Medical Sciences Rishikesh",
+      "city": "Rishikesh",
+      "state": "Uttarakhand",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0691.pdf#page=1",
+      "officialWebsite": "https://aiimsrishikesh.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 739,
+          "fullTuitionReimbursementGovernment": 55,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 17,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 57,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 610,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0688",
+      "institutionName": "All India Institute of Medical Sciences Bhubaneswar",
+      "city": "Khordha",
+      "state": "Odisha",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0688.pdf#page=1",
+      "officialWebsite": "https://aiimsbhubaneswar.nic.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 598,
+          "fullTuitionReimbursementGovernment": 151,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 16,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 50,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 350,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0689",
+      "institutionName": "All India Institute of Medical Sciences Jodhpur",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0689.pdf#page=1",
+      "officialWebsite": "https://www.aiimsjodhpur.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 600,
+          "fullTuitionReimbursementGovernment": 72,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 30,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 102,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 444,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0687",
+      "institutionName": "All India Institute of Medical Sciences Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0687.pdf#page=1",
+      "officialWebsite": "https://www.aiimsbhopal.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 598,
+          "fullTuitionReimbursementGovernment": 41,
+          "fullTuitionReimbursementInstitution": 69,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 58,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 31,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 579,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 46,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0686",
+      "institutionName": "All India Institute of Medical Sciences Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0686.pdf#page=1",
+      "officialWebsite": "https://aiimspatna.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 596,
+          "fullTuitionReimbursementGovernment": 75,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 50,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 33,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 327,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0690",
+      "institutionName": "All India Institute of Medical Sciences Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "sourceCategory": "Medical",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Medical/IR-D-U-0690.pdf#page=1",
+      "officialWebsite": "https://aiimsraipur.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 606,
+          "fullTuitionReimbursementGovernment": 111,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 12,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 412,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0358",
+      "institutionName": "National Law University",
+      "city": "Cuttack",
+      "state": "Odisha",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0358.pdf#page=1",
+      "officialWebsite": "https://nluo.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 45,
+          "fullTuitionReimbursementGovernment": 2,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 876,
+          "fullTuitionReimbursementGovernment": 55,
+          "fullTuitionReimbursementInstitution": 15,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 43,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0063",
+      "institutionName": "Chanakya National Law University",
+      "city": "Patna",
+      "state": "Bihar",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0063.pdf#page=1",
+      "officialWebsite": "https://www.cnlu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 66,
+          "fullTuitionReimbursementGovernment": 27,
+          "fullTuitionReimbursementInstitution": 8,
+          "fullTuitionReimbursementPrivateBodies": 1,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0062",
+      "institutionName": "Central University of South Bihar",
+      "city": "Gaya",
+      "state": "Bihar",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0062.pdf#page=1",
+      "officialWebsite": "https://www.cusb.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 641,
+          "fullTuitionReimbursementGovernment": 335,
+          "fullTuitionReimbursementInstitution": 41,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 27,
+          "fullTuitionReimbursementGovernment": 13,
+          "fullTuitionReimbursementInstitution": 9,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0285",
+      "institutionName": "National Law Institute University, Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0285.pdf#page=1",
+      "officialWebsite": "https://nliu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 794,
+          "fullTuitionReimbursementGovernment": 154,
+          "fullTuitionReimbursementInstitution": 14,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 60,
+          "fullTuitionReimbursementGovernment": 5,
+          "fullTuitionReimbursementInstitution": 1,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 127,
+          "fullTuitionReimbursementGovernment": 14,
+          "fullTuitionReimbursementInstitution": 2,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0600",
+      "institutionName": "National University of Study & Research in Law, Ranchi",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-0600.pdf#page=1",
+      "officialWebsite": "https://nusrlranchi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 590,
+          "fullTuitionReimbursementGovernment": 87,
+          "fullTuitionReimbursementInstitution": 10,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 40,
+          "fullTuitionReimbursementGovernment": 2,
+          "fullTuitionReimbursementInstitution": 3,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-N-153",
+      "institutionName": "Nair Hospital Dental College",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "sourceCategory": "Dental",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Dental/IR-N-N-153.pdf#page=1",
+      "officialWebsite": "https://nairhospitaldentalcollege.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 345,
+          "fullTuitionReimbursementGovernment": 130,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 72,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-13829",
+      "institutionName": "Govt. Dental College, Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "sourceCategory": "Dental",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Dental/IR-N-C-13829.pdf#page=1",
+      "officialWebsite": "https://gdcmumbai.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 599,
+          "fullTuitionReimbursementGovernment": 332,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 71,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-6548",
+      "institutionName": "Mahatma Gandhi P.G. Institute of Dental Sciences",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "sourceCategory": "Dental",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Dental/IR-N-C-6548.pdf#page=1",
+      "officialWebsite": "https://mgpgi.py.gov.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 259,
+          "fullTuitionReimbursementGovernment": 67,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 46,
+          "fullTuitionReimbursementGovernment": 3,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "institutionName": "College of Engineering Trivandrum",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "sourceCategory": "Architecture and Planning",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Architecture/IR-A-C-43708.pdf#page=1",
+      "officialWebsite": "https://www.cet.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 211,
+          "fullTuitionReimbursementGovernment": 33,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 13,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 105,
+          "fullTuitionReimbursementGovernment": 14,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0575",
+      "institutionName": "Jadavpur University",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "sourceCategory": "Architecture and Planning",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Architecture/IR-A-U-0575.pdf#page=1",
+      "officialWebsite": "https://jadavpuruniversity.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 173,
+          "fullTuitionReimbursementGovernment": 101,
+          "fullTuitionReimbursementInstitution": 4,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 19,
+          "fullTuitionReimbursementGovernment": 8,
+          "fullTuitionReimbursementInstitution": 2,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0284",
+      "institutionName": "Maulana Azad National Institute of Technology",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "sourceCategory": "Architecture and Planning",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Architecture/IR-A-U-0284.pdf#page=1",
+      "officialWebsite": "https://www.manit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 174,
+          "fullTuitionReimbursementGovernment": 87,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 4,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 468,
+          "fullTuitionReimbursementGovernment": 200,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 10,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 41,
+          "fullTuitionReimbursementGovernment": 6,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0380",
+      "institutionName": "National Institute of Pharmaceutical Education and Research, Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-U-0380.pdf#page=1",
+      "officialWebsite": "https://www.niper.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 588,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 112,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 9,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-I-1073",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-I-1073.pdf#page=1",
+      "officialWebsite": "https://www.niperguwahati.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 356,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 74,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-N-26",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Raebareli",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-N-26.pdf#page=1",
+      "officialWebsite": "https://niperraebareli.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 217,
+          "fullTuitionReimbursementGovernment": 171,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 4,
+          "fullTuitionReimbursementGovernment": 2,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0853",
+      "institutionName": "Delhi Pharmaceutical Sciences and Research University",
+      "city": "Delhi",
+      "state": "Delhi",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-U-0853.pdf#page=1",
+      "officialWebsite": "https://dpsru.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 717,
+          "fullTuitionReimbursementGovernment": 16,
+          "fullTuitionReimbursementInstitution": 127,
+          "fullTuitionReimbursementPrivateBodies": 4,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 227,
+          "fullTuitionReimbursementGovernment": 25,
+          "fullTuitionReimbursementInstitution": 15,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0372",
+      "institutionName": "Central University of Punjab",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-U-0372.pdf#page=1",
+      "officialWebsite": "https://www.cup.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 88,
+          "fullTuitionReimbursementGovernment": 57,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "sourceCategory": "Pharmacy",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Pharmacy/IR-P-N-14.pdf#page=1",
+      "officialWebsite": "https://www.niperahm.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 368,
+          "fullTuitionReimbursementGovernment": 22,
+          "fullTuitionReimbursementInstitution": 75,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0293",
+      "institutionName": "Central Institute of Fisheries Education, Fisheries University",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0293.pdf#page=1",
+      "officialWebsite": "https://www.cife.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 192,
+          "fullTuitionReimbursementGovernment": 44,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0257",
+      "institutionName": "Kerala Agricultural University, Thrissur",
+      "city": "Thrissur",
+      "state": "Kerala",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0257.pdf#page=1",
+      "officialWebsite": "https://www.kau.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 2663,
+          "fullTuitionReimbursementGovernment": 1223,
+          "fullTuitionReimbursementInstitution": 3,
+          "fullTuitionReimbursementPrivateBodies": 22,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 33,
+          "fullTuitionReimbursementGovernment": 4,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 565,
+          "fullTuitionReimbursementGovernment": 90,
+          "fullTuitionReimbursementInstitution": 3,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "institutionName": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-C-45375.pdf#page=1",
+      "officialWebsite": "https://niftem-t.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 267,
+          "fullTuitionReimbursementGovernment": 17,
+          "fullTuitionReimbursementInstitution": 107,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 67,
+          "fullTuitionReimbursementGovernment": 10,
+          "fullTuitionReimbursementInstitution": 10,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0075",
+      "institutionName": "Dr Rajendra Prasad Central Agricultural University, Samastipur",
+      "city": "Samastipur",
+      "state": "Bihar",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0075.pdf#page=1",
+      "officialWebsite": "https://rpcau.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 1357,
+          "fullTuitionReimbursementGovernment": 934,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 460,
+          "fullTuitionReimbursementGovernment": 371,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0568",
+      "institutionName": "Bidhan Chandra Krishi Vishwavidyalaya",
+      "city": "Nadia",
+      "state": "West Bengal",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0568.pdf#page=1",
+      "officialWebsite": "https://bckv.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 1054,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 326,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0360",
+      "institutionName": "Odisha University of Agriculture and Technology",
+      "city": "Khordha",
+      "state": "Odisha",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0360.pdf#page=1",
+      "officialWebsite": "https://ouat.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 2494,
+          "fullTuitionReimbursementGovernment": 652,
+          "fullTuitionReimbursementInstitution": 431,
+          "fullTuitionReimbursementPrivateBodies": 2,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 489,
+          "fullTuitionReimbursementGovernment": 123,
+          "fullTuitionReimbursementInstitution": 1,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 767,
+          "fullTuitionReimbursementGovernment": 243,
+          "fullTuitionReimbursementInstitution": 132,
+          "fullTuitionReimbursementPrivateBodies": 2,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0181",
+      "institutionName": "Dr. Y.S. Parmar University of Horticulture and Forestry",
+      "city": "Solan",
+      "state": "Himachal Pradesh",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Agriculture/IR-G-U-0181.pdf#page=1",
+      "officialWebsite": "https://www.yspuniversity.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 1996,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 8,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 571,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0496",
+      "institutionName": "Aligarh Muslim University",
+      "city": "Aligarh",
+      "state": "Uttar Pradesh",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0496.pdf#page=1",
+      "officialWebsite": "https://www.amu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 2754,
+          "fullTuitionReimbursementGovernment": 1019,
+          "fullTuitionReimbursementInstitution": 243,
+          "fullTuitionReimbursementPrivateBodies": 909,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 7660,
+          "fullTuitionReimbursementGovernment": 2834,
+          "fullTuitionReimbursementInstitution": 676,
+          "fullTuitionReimbursementPrivateBodies": 1806,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 2556,
+          "fullTuitionReimbursementGovernment": 438,
+          "fullTuitionReimbursementInstitution": 53,
+          "fullTuitionReimbursementPrivateBodies": 109,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 216,
+          "fullTuitionReimbursementGovernment": 4,
+          "fullTuitionReimbursementInstitution": 5,
+          "fullTuitionReimbursementPrivateBodies": 20,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 5244,
+          "fullTuitionReimbursementGovernment": 568,
+          "fullTuitionReimbursementInstitution": 57,
+          "fullTuitionReimbursementPrivateBodies": 763,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 810,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0042",
+      "institutionName": "University of Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0042.pdf#page=1",
+      "officialWebsite": "https://www.uohyd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 56,
+          "fullTuitionReimbursementGovernment": 1,
+          "fullTuitionReimbursementInstitution": 1,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 1090,
+          "fullTuitionReimbursementGovernment": 119,
+          "fullTuitionReimbursementInstitution": 63,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        },
+        {
+          "programmeGroup": "PG [6 Year Program(s)]",
+          "totalStudents": 106,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 37,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [6 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0006",
+      "institutionName": "Andhra University, Visakhapatnam",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0006.pdf#page=1",
+      "officialWebsite": "https://www.andhrauniversity.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 120,
+          "fullTuitionReimbursementGovernment": 45,
+          "fullTuitionReimbursementInstitution": 15,
+          "fullTuitionReimbursementPrivateBodies": 12,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 3224,
+          "fullTuitionReimbursementGovernment": 1851,
+          "fullTuitionReimbursementInstitution": 943,
+          "fullTuitionReimbursementPrivateBodies": 75,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 440,
+          "fullTuitionReimbursementGovernment": 221,
+          "fullTuitionReimbursementInstitution": 42,
+          "fullTuitionReimbursementPrivateBodies": 19,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 5260,
+          "fullTuitionReimbursementGovernment": 2857,
+          "fullTuitionReimbursementInstitution": 890,
+          "fullTuitionReimbursementPrivateBodies": 167,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 26,
+          "fullTuitionReimbursementGovernment": 12,
+          "fullTuitionReimbursementInstitution": 9,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [6 Year Program(s)]",
+          "totalStudents": 165,
+          "fullTuitionReimbursementGovernment": 74,
+          "fullTuitionReimbursementInstitution": 35,
+          "fullTuitionReimbursementPrivateBodies": 4,
+          "tableLocator": "Total Actual Student Strength > PG [6 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "institutionName": "Hindu College",
+      "city": "Delhi",
+      "state": "Delhi",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-6377.pdf#page=1",
+      "officialWebsite": "https://hinducollege.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 1329,
+          "fullTuitionReimbursementGovernment": 465,
+          "fullTuitionReimbursementInstitution": 327,
+          "fullTuitionReimbursementPrivateBodies": 36,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 2026,
+          "fullTuitionReimbursementGovernment": 702,
+          "fullTuitionReimbursementInstitution": 312,
+          "fullTuitionReimbursementPrivateBodies": 69,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 453,
+          "fullTuitionReimbursementGovernment": 107,
+          "fullTuitionReimbursementInstitution": 81,
+          "fullTuitionReimbursementPrivateBodies": 11,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6380",
+      "institutionName": "Acharya Narendra Dev College",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-6380.pdf#page=1",
+      "officialWebsite": "https://www.andcollege.du.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 739,
+          "fullTuitionReimbursementGovernment": 50,
+          "fullTuitionReimbursementInstitution": 69,
+          "fullTuitionReimbursementPrivateBodies": 41,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 1404,
+          "fullTuitionReimbursementGovernment": 105,
+          "fullTuitionReimbursementInstitution": 207,
+          "fullTuitionReimbursementPrivateBodies": 22,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 7,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-43671",
+      "institutionName": "University College, Thiruvananthapuram",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-43671.pdf#page=1",
+      "officialWebsite": "https://universitycollege.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 767,
+          "fullTuitionReimbursementGovernment": 398,
+          "fullTuitionReimbursementInstitution": 5,
+          "fullTuitionReimbursementPrivateBodies": 14,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0564",
+      "institutionName": "UPES",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0564.pdf#page=1",
+      "officialWebsite": "https://www.upes.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 6453,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 48,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 126,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0946",
+      "institutionName": "Indian Institute of Technology Bhilai",
+      "city": "Durg",
+      "state": "Chhattisgarh",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0946.pdf#page=1",
+      "officialWebsite": "https://www.iitbhilai.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 747,
+          "fullTuitionReimbursementGovernment": 7,
+          "fullTuitionReimbursementInstitution": 322,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 88,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 63,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0197",
+      "institutionName": "National Institute of Technology Srinagar",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0197.pdf#page=1",
+      "officialWebsite": "https://nitsri.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 3444,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 2721,
+          "fullTuitionReimbursementPrivateBodies": 276,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 347,
+          "fullTuitionReimbursementGovernment": 113,
+          "fullTuitionReimbursementInstitution": 101,
+          "fullTuitionReimbursementPrivateBodies": 35,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0207",
+      "institutionName": "National Institute of Technology, Jamshedpur",
+      "city": "Jamshedpur",
+      "state": "Jharkhand",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0207.pdf#page=1",
+      "officialWebsite": "https://www.nitjsr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 2979,
+          "fullTuitionReimbursementGovernment": 251,
+          "fullTuitionReimbursementInstitution": 1832,
+          "fullTuitionReimbursementPrivateBodies": 16,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 290,
+          "fullTuitionReimbursementGovernment": 115,
+          "fullTuitionReimbursementInstitution": 106,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0619",
+      "institutionName": "National Institute of Technology Meghalaya",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0619.pdf#page=1",
+      "officialWebsite": "https://www.nitm.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 640,
+          "fullTuitionReimbursementGovernment": 7,
+          "fullTuitionReimbursementInstitution": 460,
+          "fullTuitionReimbursementPrivateBodies": 3,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 37,
+          "fullTuitionReimbursementGovernment": 11,
+          "fullTuitionReimbursementInstitution": 23,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0189",
+      "institutionName": "National Institute of Technology Hamirpur",
+      "city": "Hamirpur",
+      "state": "Himachal Pradesh",
+      "sourceCategory": "Engineering",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Engineering/IR-E-U-0189.pdf#page=1",
+      "officialWebsite": "https://web.nith.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 3293,
+          "fullTuitionReimbursementGovernment": 277,
+          "fullTuitionReimbursementInstitution": 1600,
+          "fullTuitionReimbursementPrivateBodies": 73,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 446,
+          "fullTuitionReimbursementGovernment": 84,
+          "fullTuitionReimbursementInstitution": 145,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 374,
+          "fullTuitionReimbursementGovernment": 23,
+          "fullTuitionReimbursementInstitution": 115,
+          "fullTuitionReimbursementPrivateBodies": 14,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1004",
+      "institutionName": "Indian Institute of Management Jammu (IIMJ)",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-U-1004.pdf#page=1",
+      "officialWebsite": "https://www.iimj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 499,
+          "fullTuitionReimbursementGovernment": 45,
+          "fullTuitionReimbursementInstitution": 50,
+          "fullTuitionReimbursementPrivateBodies": 30,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-87",
+      "institutionName": "Goa Institute of Management",
+      "city": "Sanquelim",
+      "state": "Goa",
+      "sourceCategory": "Management",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Management/IR-M-S-87.pdf#page=1",
+      "officialWebsite": "https://gim.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 1003,
+          "fullTuitionReimbursementGovernment": 11,
+          "fullTuitionReimbursementInstitution": 23,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0050",
+      "institutionName": "Assam University-Silchar",
+      "city": "Silchar",
+      "state": "Assam",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0050.pdf#page=1",
+      "officialWebsite": "https://www.aus.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 1119,
+          "fullTuitionReimbursementGovernment": 122,
+          "fullTuitionReimbursementInstitution": 58,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 284,
+          "fullTuitionReimbursementGovernment": 62,
+          "fullTuitionReimbursementInstitution": 33,
+          "fullTuitionReimbursementPrivateBodies": 1,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 2943,
+          "fullTuitionReimbursementGovernment": 257,
+          "fullTuitionReimbursementInstitution": 373,
+          "fullTuitionReimbursementPrivateBodies": 1,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 362,
+          "fullTuitionReimbursementGovernment": 25,
+          "fullTuitionReimbursementInstitution": 55,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-1035",
+      "institutionName": "Himachal Pradesh National Law University, Shimla",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "sourceCategory": "Law",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/Law/IR-L-U-1035.pdf#page=1",
+      "officialWebsite": "https://www.hpnlu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [5 Years Program(s)]",
+          "totalStudents": 706,
+          "fullTuitionReimbursementGovernment": 14,
+          "fullTuitionReimbursementInstitution": 5,
+          "fullTuitionReimbursementPrivateBodies": 1,
+          "tableLocator": "Total Actual Student Strength > UG [5 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 72,
+          "fullTuitionReimbursementGovernment": 0,
+          "fullTuitionReimbursementInstitution": 1,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0323",
+      "institutionName": "Savitribai Phule Pune University",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0323.pdf#page=1",
+      "officialWebsite": "https://www.unipune.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 739,
+          "fullTuitionReimbursementGovernment": 278,
+          "fullTuitionReimbursementInstitution": 13,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 541,
+          "fullTuitionReimbursementGovernment": 254,
+          "fullTuitionReimbursementInstitution": 26,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [1 Year Program(s)]",
+          "totalStudents": 33,
+          "fullTuitionReimbursementGovernment": 15,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [1 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 4545,
+          "fullTuitionReimbursementGovernment": 2376,
+          "fullTuitionReimbursementInstitution": 352,
+          "fullTuitionReimbursementPrivateBodies": 40,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [3 Year Program(s)]",
+          "totalStudents": 55,
+          "fullTuitionReimbursementGovernment": 44,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [3 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 307,
+          "fullTuitionReimbursementGovernment": 189,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0449",
+      "institutionName": "Central University of Tamil Nadu",
+      "city": "Tiruvarur",
+      "state": "Tamil Nadu",
+      "sourceCategory": "University",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/University/IR-O-U-0449.pdf#page=1",
+      "officialWebsite": "https://cutn.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [4 Years Program(s)]",
+          "totalStudents": 176,
+          "fullTuitionReimbursementGovernment": 62,
+          "fullTuitionReimbursementInstitution": 28,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [4 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 1016,
+          "fullTuitionReimbursementGovernment": 590,
+          "fullTuitionReimbursementInstitution": 221,
+          "fullTuitionReimbursementPrivateBodies": 24,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        },
+        {
+          "programmeGroup": "PG-Integrated",
+          "totalStudents": 619,
+          "fullTuitionReimbursementGovernment": 312,
+          "fullTuitionReimbursementInstitution": 136,
+          "fullTuitionReimbursementPrivateBodies": 1,
+          "tableLocator": "Total Actual Student Strength > PG-Integrated"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-43921",
+      "institutionName": "Presidency College",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-43921.pdf#page=1",
+      "officialWebsite": "https://www.pcc.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 1093,
+          "fullTuitionReimbursementGovernment": 1069,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6502",
+      "institutionName": "Kanchi Mamunivar Govt. Institute for Postgraduate Studies and Research",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-6502.pdf#page=1",
+      "officialWebsite": "https://kmcpgs.py.gov.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 1139,
+          "fullTuitionReimbursementGovernment": 1139,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-41035",
+      "institutionName": "Government Arts College",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-41035.pdf#page=1",
+      "officialWebsite": "https://gacbe.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 4600,
+          "fullTuitionReimbursementGovernment": 4600,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 1129,
+          "fullTuitionReimbursementGovernment": 1129,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-28526",
+      "institutionName": "Alagappa Government Arts College, Karaikudi",
+      "city": "Karaikudi",
+      "state": "Tamil Nadu",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-28526.pdf#page=1",
+      "officialWebsite": "https://www.agacollege.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "programme groups as printed",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 3343,
+          "fullTuitionReimbursementGovernment": 3343,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 453,
+          "fullTuitionReimbursementGovernment": 453,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-35846",
+      "institutionName": "Rajah Serfoji Government College, Thanjavur - 613 005.",
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-35846.pdf#page=1",
+      "officialWebsite": "https://www.rsgc.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "UG [3 Years Program(s)]",
+          "totalStudents": 3543,
+          "fullTuitionReimbursementGovernment": 3539,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > UG [3 Years Program(s)]"
+        },
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 1211,
+          "fullTuitionReimbursementGovernment": 1210,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-43646",
+      "institutionName": "Government College, Attingal",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "sourceCategory": "College",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2025/pdf/College/IR-C-C-43646.pdf#page=1",
+      "officialWebsite": "https://gcatl.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "strengthScope": "all programmes of all years",
+      "groups": [
+        {
+          "programmeGroup": "PG [2 Year Program(s)]",
+          "totalStudents": 120,
+          "fullTuitionReimbursementGovernment": 81,
+          "fullTuitionReimbursementInstitution": 0,
+          "fullTuitionReimbursementPrivateBodies": 0,
+          "tableLocator": "Total Actual Student Strength > PG [2 Year Program(s)]"
+        }
+      ]
+    }
+  ]
+}

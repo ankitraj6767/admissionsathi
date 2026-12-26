@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
@@ -86,6 +87,11 @@ export default async function CoursesPage({
 
             <div className="shell py-6">
                 <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 p-3 text-sm leading-relaxed text-navy-800">Compare recorded course details; institution-specific fees, curriculum and eligibility may differ. Fee filters use recorded INR fee floors, not total course costs.</p>
+                <nav aria-label="Official course source catalogues" className="mb-4 flex min-w-0 flex-wrap gap-2">
+                    <Link href="/official-technical-course-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">AICTE technical course names</Link>
+                    <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">UGC-DEB programme listings</Link>
+                    <Link href="/official-distance-programme-prospectus" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Official prospectus evidence</Link>
+                </nav>
                 <Suspense><CourseStreamShortcuts categories={categories.map(category=>({label:category.name,value:category.slug}))} initialParams={params}/></Suspense>
                 {(filtersRead.unavailable||categoriesRead.unavailable)&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some filter options could not be loaded. Existing selections can still be removed.</p>}
                 <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">

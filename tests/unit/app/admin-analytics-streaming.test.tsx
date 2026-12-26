@@ -45,10 +45,10 @@ describe('admin analytics delivery', () => {
             await vi.waitFor(() => expect(html).toContain('Loading top pages'));
             await vi.waitFor(() => expect(html).toContain('Predictor runs'));
             expect(html).toContain('Conversion rate');
-            expect(html).not.toContain('No page views recorded yet');
+            expect(html).not.toContain('No public page views recorded yet');
             finishPages([]);
             await complete;
-            expect(html).toContain('No page views recorded yet');
+            expect(html).toContain('No public page views recorded yet');
         } finally { finishPages([]); }
     });
 
@@ -56,5 +56,28 @@ describe('admin analytics delivery', () => {
         mock.guard.mockRejectedValueOnce(new Error('DENIED'));
         await expect(AdminAnalyticsPage()).rejects.toThrow('DENIED');
         for (const load of [mock.counts, mock.statuses, mock.trend, mock.sources, mock.events, mock.pageViews, mock.topPages]) expect(load).not.toHaveBeenCalled();
+    });
+    it('renders only canonical public rows even for an analytics-only role receiving contaminated legacy data', async () => {
+        mock.guard.mockResolvedValue({ roles: ['exam_manager'], permissions: ['analytics.view'] });
+        mock.topPages.mockResolvedValue([
+            { _id: '/admin/users/synthetic-private-id', count: 99 },
+            { _id: '/%61dmin/users/encoded-id', count: 80 },
+            { _id: '/dashboard/saved', count: 70 },
+            { _id: '/colleges/fixture?synthetic-secret', count: 60 },
+            { _id: '/colleges/fixture', count: 4 },
+        ]);
+        const tree = await AdminAnalyticsPage();
+        const out = new PassThrough(); let html = '';
+        out.on('data', chunk => { html += chunk.toString(); });
+        const complete = new Promise<void>((resolve, reject) => { out.on('end', resolve); out.on('error', reject); });
+        const stream = renderToPipeableStream(<html><body>{tree}</body></html>, {
+            onShellReady() { stream.pipe(out); },
+            onShellError(error) { out.destroy(error as Error); },
+            onError(error) { out.destroy(error as Error); },
+        });
+        await complete;
+        expect(mock.guard).toHaveBeenCalledWith('analytics.view');
+        expect(html).toContain('/colleges/fixture');
+        for (const secret of ['synthetic-private-id', 'encoded-id', '/dashboard/saved', 'synthetic-secret']) expect(html).not.toContain(secret);
     });
 });

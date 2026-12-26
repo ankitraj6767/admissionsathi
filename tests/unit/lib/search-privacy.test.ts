@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SEARCH_EXAMPLES, searchAnalyticsTopic, publicSearchTopic, safeAnalyticsPath, safeAnalyticsReferrer, safeSearchAnalyticsProperties } from '@/lib/search-privacy';
+import { SEARCH_EXAMPLES, searchAnalyticsTopic, publicSearchTopic, safeAnalyticsPath, publicAnalyticsPageRows, safeAnalyticsReferrer, safeSearchAnalyticsProperties } from '@/lib/search-privacy';
 
 describe('privacy-safe search reporting', () => {
     it('uses a fixed exact public allowlist, never a guessed PII detector', () => {
@@ -15,6 +15,16 @@ describe('privacy-safe search reporting', () => {
         expect(safeSearchAnalyticsProperties('search', { term: 'student@email.example', results: 3, scope: 'autocomplete', id: 'private' })).toEqual({ term: 'Other search', results: 3, scope: 'autocomplete' });
         expect(safeSearchAnalyticsProperties('search_result_click', { term: 'MBA', type: 'college', url: 'https://example.com/private' })).toEqual({ term: 'MBA', type: 'college' });
         expect(safeSearchAnalyticsProperties('search_result_click', { term: 'secret', type: 'secret' })).toEqual({ term: 'Other search' });
+    });
+    it('rejects private routes and malformed paths, but preserves public route boundaries', () => {
+        for (const path of ['/admin/users/id', '/ADMIN', '/dashboard/', '/college-match?budget=123456', '/filtered/college-match?budget=123456', '/newsletter/confirm/token', '/resource-access/id', '/education-loans/calculator', '/education-loans/COMPARE/fixture', '/%61dmin', '/%2561dmin', '/foo/../admin', '/foo//bar', '/foo\n', '/K', '/', '/' + 'x'.repeat(400)]) {
+            if (path === '/') expect(safeAnalyticsPath(path)).toBe('/');
+            else expect(safeAnalyticsPath(path)).toBeUndefined();
+        }
+        for (const path of ['/login-guide', '/education-loans/fixture-bank', '/official-institution-catalogue/college/fixture']) {
+            expect(safeAnalyticsPath(path + '?query=private#fragment')).toBe(path);
+        }
+        expect(publicAnalyticsPageRows([{ _id: '/colleges/fixture', count: 1 }, { _id: '/admin/users/id', count: 3 }, { _id: '/colleges/fixture?secret', count: 8 }, { _id: null, count: 9 }])).toEqual([{ _id: '/colleges/fixture', count: 1 }]);
     });
     it('removes query and fragment from analytics paths and all referrer details beyond origin', () => {
         expect(safeAnalyticsPath('/search?q=private#fragment')).toBe('/search');
