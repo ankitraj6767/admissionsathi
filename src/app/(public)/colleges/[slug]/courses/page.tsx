@@ -1,3 +1,4 @@
+import { LawProgrammeEvidenceCohort2 } from '@/components/colleges/law-programme-evidence-cohort2';
 import { ManagementProgrammeEvidence } from '@/components/colleges/management-programme-evidence';
 import { JoSaaBTechProgrammeEvidence } from '@/components/colleges/josaa-btech-programme-evidence';
 import { NmcPgProgrammeEvidence } from '@/components/colleges/nmc-pg-programme-evidence';
@@ -59,6 +60,7 @@ export default async function CollegeCoursesPage({
             <ClatProgrammeProspectusEvidence college={college} view="courses" />
             <NmcPgProgrammeEvidence college={college} view="courses" />
             <ManagementProgrammeEvidence college={college} view="courses" />
+            <LawProgrammeEvidenceCohort2 college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>

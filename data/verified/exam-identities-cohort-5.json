@@ -1,0 +1,1297 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official issuer-sourced Indian admission examination identity cohort 5; preserve actual cycle and distinguish month-only notices from exact dates.",
+  "notes": [
+    "JKBOPEE month-only calendar statements are kept in purpose prose; no invented first/last day or date-only event. Selection by qualifying marks, NEET or NATA is not a new state examination.",
+    "Historical 2026 notices do not imply active 2027 admissions. Names, programme contexts and date scopes are distinct from canonical DB publication.",
+    "Course associations are candidates only and require an exact published matching course. No live DB writes."
+  ],
+  "exams": [
+    {
+      "slug": "assam-cee",
+      "name": "Assam Combined Entrance Examination",
+      "shortName": "Assam CEE",
+      "examYear": 2027,
+      "conductingBody": "Assam Science and Technology University",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://astu.ac.in/",
+      "identitySource": "https://astu.ac.in/wp-content/uploads/CEE-2027-PUBLIC-NOTICE.pdf#page=1",
+      "purpose": "State B.Tech first-semester entry; 14 Dec notice states the schedule can change. Examination fee ₹1,500; 120 MCQs, four marks for correct and minus one for incorrect.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/CEE-2027-PUBLIC-NOTICE.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "Application window",
+          "date": "2027-01-22",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/CEE-2027-PUBLIC-NOTICE.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-02-12"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2027-04-09",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/CEE-2027-PUBLIC-NOTICE.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-04-21"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2027-04-25T11:00:00+05:30",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/CEE-2027-PUBLIC-NOTICE.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-04-25T14:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "astu-incampus-ug-entrance",
+      "name": "ASTU In-Campus UG Entrance Examination",
+      "shortName": "ASTU In-Campus UG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Assam Science and Technology University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://astu.ac.in/",
+      "identitySource": "https://astu.ac.in/wp-content/uploads/Syllabus_Instruction_ASTU-UG-Entrance-Exam-2026.pdf#page=2",
+      "purpose": "Separate ASTU in-campus UG examination, not the statewide CEE counselling. Official instruction specifies 50 MCQs in physics and mathematics, one hour, no negative marking.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Science and Technology University",
+          "programmes": "In-campus UG entrance route",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/Syllabus_Instruction_ASTU-UG-Entrance-Exam-2026.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-bed-cet",
+      "name": "Jammu and Kashmir B.Ed Entrance Examination",
+      "shortName": "JKBOPEE B.Ed CET",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "B.Ed. (Kashmir/Jammu/CRC Bemina) under one calendar item. The official 2027–28 calendar lists tentative application month March 2027 and entrance month April 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-engineering-cet",
+      "name": "Jammu and Kashmir Engineering Common Entrance Test",
+      "shortName": "JKBOPEE Engineering CET",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "B.E./B.Tech engineering. The official 2027–28 calendar lists tentative application month March 2027 and entrance month April 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-bsc-nursing-cet",
+      "name": "Jammu and Kashmir B.Sc Nursing Common Entrance Test",
+      "shortName": "JKBOPEE B.Sc Nursing CET",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "B.Sc Nursing; the official Board homepage separately confirms 2027 CET. The official 2027–28 calendar lists tentative application month March 2027 and entrance month April 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-gnm-lateral-entry",
+      "name": "Jammu and Kashmir GNM Lateral Entry Entrance Examination",
+      "shortName": "JKBOPEE GNM Lateral Entry",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "GNM lateral entry after FMPHW/MMPHW. The official 2027–28 calendar lists tentative application month April 2027 and entrance month May 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-post-basic-nursing",
+      "name": "Jammu and Kashmir Post Basic B.Sc Nursing Entrance Examination",
+      "shortName": "JKBOPEE Post Basic Nursing",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "Post Basic B.Sc Nursing after GNM. The official 2027–28 calendar lists tentative application month April 2027 and entrance month May 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-msc-nursing",
+      "name": "Jammu and Kashmir M.Sc Nursing Entrance Examination",
+      "shortName": "JKBOPEE M.Sc Nursing",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "M.Sc Nursing after B.Sc Nursing. The official 2027–28 calendar lists tentative application month May 2027 and entrance month June 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jkbopee-msc-technology",
+      "name": "Jammu and Kashmir M.Sc Technology Entrance Examination",
+      "shortName": "JKBOPEE M.Sc Technology",
+      "examYear": 2027,
+      "conductingBody": "Jammu and Kashmir Board of Professional Entrance Examinations",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://jkbopee.gov.in/",
+      "identitySource": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1",
+      "purpose": "M.Sc Technology at SKIMS, Srinagar. The official 2027–28 calendar lists tentative application month May 2027 and entrance month June 2027, subject to Health and Medical Education Department clarification. No exact day has been announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sher-i-Kashmir Institute of Medical Sciences",
+          "programmes": "M.Sc Technology",
+          "sourceUrl": "https://jkbopee.gov.in/PDF/Tentative%20Schedule%202027-28.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "juet",
+      "name": "Jammu University Entrance Test",
+      "shortName": "JUET",
+      "examYear": 2027,
+      "conductingBody": "University of Jammu",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.jammuuniversity.ac.in/",
+      "identitySource": "https://www.jammuuniversity.ac.in/Adm/2027-28",
+      "purpose": "2027 selection may use CUET or JUET; the posted policy weights entrance score 40% and academic merit 60%, using the better score if both exams were taken. UG/PG papers remain one test family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Jammu",
+          "programmes": "PG, UG and integrated UG-PG programmes",
+          "sourceUrl": "https://www.jammuuniversity.ac.in/Adm/2027-28"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "hpcet",
+      "name": "Himachal Pradesh Common Entrance Test",
+      "shortName": "HPCET",
+      "examYear": 2026,
+      "conductingBody": "Himachal Pradesh Technical University",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://himtu.ac.in/",
+      "identitySource": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+      "purpose": "Historical 2026 prospectus; institution reserves right to cancel or change a test. One common entrance family across technical and professional programmes, distinct from national exam alternatives.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Himachal Pradesh Technical University",
+          "programmes": "Technical and professional UG/PG programmes",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8"
+        }
+      ],
+      "events": [
+        {
+          "key": "application",
+          "event": "Application window",
+          "date": "2026-03-13",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+          "tentative": false,
+          "endDate": "2026-04-19"
+        },
+        {
+          "key": "hm-environment",
+          "event": "Hotel management and M.Sc Environment Sciences test",
+          "date": "2026-05-09T09:00:00+05:30",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+          "tentative": false,
+          "endDate": "2026-05-09T11:00:00+05:30"
+        },
+        {
+          "key": "ug",
+          "event": "B.Tech/B.Pharmacy test",
+          "date": "2026-05-10T09:00:00+05:30",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+          "tentative": false,
+          "endDate": "2026-05-10T12:15:00+05:30"
+        },
+        {
+          "key": "physics",
+          "event": "M.Sc Physics test",
+          "date": "2026-05-10T09:00:00+05:30",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+          "tentative": false,
+          "endDate": "2026-05-10T11:00:00+05:30"
+        },
+        {
+          "key": "mba-mca",
+          "event": "MBA/MCA test",
+          "date": "2026-05-10T14:00:00+05:30",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+          "tentative": false,
+          "endDate": "2026-05-10T16:00:00+05:30"
+        },
+        {
+          "key": "result",
+          "event": "Tentative result by this date",
+          "date": "2026-05-21",
+          "sourceUrl": "https://himtu.ac.in/sites/default/files/2026-03/13032026_Prospectus%20part-I%2C%20Information%20Brochure%202026.pdf#page=8",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "amru-bsc-nursing",
+      "name": "AMRU B.Sc Nursing Entrance Examination",
+      "shortName": "AMRU B.Sc Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Atal Medical and Research University, Himachal Pradesh",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://amruhp.ac.in/",
+      "identitySource": "https://amruhp.ac.in/wp-content/uploads/2026/07/final-prospectus-for-B.Sc-Nursing-courses-2026-27-1.pdf#page=1",
+      "purpose": "Separate nursing admission level and separate 2026 prospectus; revised application deadline appears in joint issuer notice. Historical tentative test date, not 2027.",
+      "aliases": [],
+      "additionalSources": [
+        "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+        "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-application-notice-for-2026-27.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/final-prospectus-for-B.Sc-Nursing-courses-2026-27-1.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Revised application deadline",
+          "date": "2026-07-25T23:55:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "correct-last",
+          "event": "Correction deadline",
+          "date": "2026-07-26T12:00:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance date",
+          "date": "2026-08-02",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-application-notice-for-2026-27.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "amru-post-basic-nursing",
+      "name": "AMRU Post Basic B.Sc Nursing Entrance Examination",
+      "shortName": "AMRU Post Basic Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Atal Medical and Research University, Himachal Pradesh",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://amruhp.ac.in/",
+      "identitySource": "https://amruhp.ac.in/wp-content/uploads/2026/07/Final-Post-basic-b.sc-nursing-prospectus-2026.pdf#page=1",
+      "purpose": "Separate nursing admission level and separate 2026 prospectus; revised application deadline appears in joint issuer notice. Historical tentative test date, not 2027.",
+      "aliases": [],
+      "additionalSources": [
+        "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+        "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-application-notice-for-2026-27.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Final-Post-basic-b.sc-nursing-prospectus-2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Revised application deadline",
+          "date": "2026-07-25T23:55:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "correct-last",
+          "event": "Correction deadline",
+          "date": "2026-07-26T12:00:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance date",
+          "date": "2026-08-02",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-application-notice-for-2026-27.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "amru-msc-nursing",
+      "name": "AMRU M.Sc Nursing Entrance Examination",
+      "shortName": "AMRU M.Sc Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Atal Medical and Research University, Himachal Pradesh",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://amruhp.ac.in/",
+      "identitySource": "https://amruhp.ac.in/wp-content/uploads/2026/07/Final-M.Sc-Nursing-prospectus-2026-nnn.pdf#page=1",
+      "purpose": "Separate nursing admission level and separate 2026 prospectus; revised application deadline appears in joint issuer notice. Historical tentative test date, not 2027.",
+      "aliases": [],
+      "additionalSources": [
+        "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+        "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-application-notice-for-2026-27.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Final-M.Sc-Nursing-prospectus-2026-nnn.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Revised application deadline",
+          "date": "2026-07-25T23:55:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "correct-last",
+          "event": "Correction deadline",
+          "date": "2026-07-26T12:00:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-date-extend-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance date",
+          "date": "2026-08-02",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/07/Nursing-application-notice-for-2026-27.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "amru-allied-health-cet",
+      "name": "AMRU Allied Healthcare and B.Pharmacy Ayurveda Common Entrance Examination",
+      "shortName": "AMRU Allied Healthcare CET",
+      "examYear": 2026,
+      "conductingBody": "Atal Medical and Research University, Himachal Pradesh",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://amruhp.ac.in/",
+      "identitySource": "https://amruhp.ac.in/wp-content/uploads/2026/06/Notice-for-Allied-and-healthcare-counselling.pdf#page=1",
+      "purpose": "Joint state admission entrance examination for allied healthcare (paramedical) and B.Pharmacy Ayurveda; distinct from nursing tests. Historical original notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Original application deadline",
+          "date": "2026-07-01T23:55:00+05:30",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/06/Notice-for-Allied-and-healthcare-counselling.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination date",
+          "date": "2026-07-12",
+          "sourceUrl": "https://amruhp.ac.in/wp-content/uploads/2026/06/Notice-for-Allied-and-healthcare-counselling.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "ppmet",
+      "name": "Punjab Para Medical Entrance Test",
+      "shortName": "PPMET",
+      "examYear": 2026,
+      "conductingBody": "Baba Farid University of Health Sciences",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://admission.bfuhs.ac.in/",
+      "identitySource": "https://admission.bfuhs.ac.in/",
+      "purpose": "Historical PPMET 2026 B.Sc Nursing entrance test named by the issuer admission portal. The revised schedule PDF indexed by search returned 404 on direct retrieval, so no exact milestones are asserted here.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admission.bfuhs.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ruhs-cuet",
+      "name": "RUHS Common Undergraduate Entrance Examination",
+      "shortName": "RUHS CUET",
+      "examYear": 2026,
+      "conductingBody": "Rajasthan University of Health Sciences",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://admissions.ruhsraj.org/",
+      "identitySource": "https://admissions.ruhsraj.org/",
+      "purpose": "Official centralized Rajasthan admissions portal names a distinct RUHS undergraduate entrance examination; not NTA CUET UG. Course-specific requirements remain on the issuer portal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ruhs-pget",
+      "name": "RUHS Common Postgraduate Entrance Examination",
+      "shortName": "RUHS PGET",
+      "examYear": 2026,
+      "conductingBody": "Rajasthan University of Health Sciences",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://admissions.ruhsraj.org/",
+      "identitySource": "https://admissions.ruhsraj.org/",
+      "purpose": "Separate official RUHS postgraduate common entrance named on the 2026–27 centralized Rajasthan portal. No exact exam date asserted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "vitmee",
+      "name": "VIT Master’s Entrance Examination",
+      "shortName": "VITMEE",
+      "examYear": 2027,
+      "conductingBody": "Vellore Institute of Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://vit.ac.in/",
+      "identitySource": "https://vit.ac.in/files/prospectus/VITMEE-Prospectus.pdf#page=21",
+      "purpose": "Institutional postgraduate entrance examination; M.Tech, MCA, M.Des and selected M.Sc routes are one exam family. Dates are tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vit.ac.in/admissions/programmes-offered",
+        "https://vit.ac.in/all-courses/pg/mca-msc-data-science-msc-ai-ml"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://vit.ac.in/files/prospectus/VITMEE-Prospectus.pdf#page=21"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Vellore Institute of Technology",
+          "programmes": "M.Tech programmes",
+          "sourceUrl": "https://vit.ac.in/files/prospectus/VITMEE-Prospectus.pdf#page=21"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window",
+          "date": "2026-11-16",
+          "sourceUrl": "https://vit.ac.in/files/prospectus/VITMEE-Prospectus.pdf#page=21",
+          "tentative": true,
+          "endDate": "2027-03-31"
+        },
+        {
+          "key": "exam",
+          "event": "VITMEE CBT",
+          "date": "2027-05-02",
+          "sourceUrl": "https://vit.ac.in/files/prospectus/VITMEE-Prospectus.pdf#page=21",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "vitree",
+      "name": "VIT Research Entrance Examination",
+      "shortName": "VITREE",
+      "examYear": 2027,
+      "conductingBody": "Vellore Institute of Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://vit.ac.in/",
+      "identitySource": "https://vit.ac.in/files/prospectus/VITREE_Information_Brochure.pdf#page=3",
+      "purpose": "January 2027 research intake exam held in December 2026 according to issuer schedule; deadline extended to 25 November 2026. Ph.D. and Direct Ph.D. use the same examination. No claim about an unannounced July session.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vit.ac.in/applications-open-2027-28"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vellore Institute of Technology",
+          "programmes": "Research Ph.D. and Direct Ph.D. programmes",
+          "sourceUrl": "https://vit.ac.in/files/prospectus/VITREE_Information_Brochure.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Extended January intake application deadline",
+          "date": "2026-11-25",
+          "sourceUrl": "https://vit.ac.in/applications-open-2027-28",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "January 2027 intake examination",
+          "date": "2026-12-06",
+          "sourceUrl": "https://vit.ac.in/files/prospectus/VITREE_Information_Brochure.pdf#page=3",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "vitbee",
+      "name": "VIT Business School Entrance Examination",
+      "shortName": "VITBEE",
+      "examYear": 2027,
+      "conductingBody": "Vellore Institute of Technology",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://vit.ac.in/",
+      "identitySource": "https://vit.ac.in/files/MBA/VITBEE-Prospectus.PDF#page=4",
+      "purpose": "MBA selection test; qualifying CAT/XAT/MAT score may be an alternative. The official 2027 prospectus schedule is tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bschool.vit.ac.in/admissions/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://vit.ac.in/files/MBA/VITBEE-Prospectus.PDF#page=4"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Vellore Institute of Technology",
+          "programmes": "MBA programmes",
+          "sourceUrl": "https://vit.ac.in/files/MBA/VITBEE-Prospectus.PDF#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window",
+          "date": "2026-10-30",
+          "sourceUrl": "https://vit.ac.in/files/MBA/VITBEE-Prospectus.PDF#page=4",
+          "tentative": true,
+          "endDate": "2027-03-31"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2027-05-02",
+          "sourceUrl": "https://vit.ac.in/files/MBA/VITBEE-Prospectus.PDF#page=4",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Personal interview period",
+          "date": "2027-05-08",
+          "sourceUrl": "https://bschool.vit.ac.in/admissions/",
+          "tentative": true,
+          "endDate": "2027-05-09"
+        }
+      ]
+    },
+    {
+      "slug": "srmjeee-pg",
+      "name": "SRM Joint Entrance Examination Engineering PG",
+      "shortName": "SRMJEEE PG",
+      "examYear": 2027,
+      "conductingBody": "SRM Institute of Science and Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.srmist.edu.in/",
+      "identitySource": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1",
+      "purpose": "Separate postgraduate engineering entrance for M.Tech; exam has two phases, one family. Official FAQ gives centre-based exam and ₹1,400 per phase.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SRM Institute of Science and Technology",
+          "programmes": "M.Tech programmes",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply1-last",
+          "event": "Phase I application deadline",
+          "date": "2027-04-02",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam1",
+          "event": "Phase I examination",
+          "date": "2027-04-17",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-04-18"
+        },
+        {
+          "key": "apply2-last",
+          "event": "Phase II application deadline",
+          "date": "2027-06-04",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam2",
+          "event": "Phase II examination",
+          "date": "2027-06-19",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-faq-mtech.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-06-20"
+        }
+      ]
+    },
+    {
+      "slug": "srmjeem",
+      "name": "SRM Joint Entrance Examination for Management",
+      "shortName": "SRMJEEM",
+      "examYear": 2027,
+      "conductingBody": "SRM Institute of Science and Technology",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.srmist.edu.in/",
+      "identitySource": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeem-faq-2027.pdf#page=2",
+      "purpose": "Remote-proctored online management exam; six sessions January–June 2027, dates not specified in FAQ. ₹1,200 per application. Eligible external exam scores may allow direct interview.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeem-faq-2027.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SRM Institute of Science and Technology",
+          "programmes": "MBA programmes",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeem-faq-2027.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2027-06-30",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeem-faq-2027.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "srmjeeh-ug",
+      "name": "SRM Joint Entrance Examination for Medicine and Health Science UG",
+      "shortName": "SRMJEEH UG",
+      "examYear": 2026,
+      "conductingBody": "SRM Institute of Science and Technology",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.srmist.edu.in/",
+      "identitySource": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2",
+      "purpose": "Historical 2026 health-science UG entrance, distinct from engineering and management. The 2026 FAQ also requires same-year NEET appearance for BOT/BPT/allied health, not NEET qualification for every programme.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2"
+        },
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2"
+        },
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SRM Institute of Science and Technology",
+          "programmes": "Allied health, nursing, pharmacy, physiotherapy and occupational therapy",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam1",
+          "event": "Phase I examination",
+          "date": "2026-04-17",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-04-18"
+        },
+        {
+          "key": "exam2",
+          "event": "Phase II examination",
+          "date": "2026-06-05",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2026/mhs-ug-faq.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-06"
+        }
+      ]
+    },
+    {
+      "slug": "amrita-cat",
+      "name": "Amrita Common Aptitude Test",
+      "shortName": "Amrita CAT",
+      "examYear": 2027,
+      "conductingBody": "Amrita Vishwa Vidyapeetham",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.amrita.edu/",
+      "identitySource": "https://www.amrita.edu/admissions/business/",
+      "purpose": "MBA selection exam ACAT (not IIM CAT), alternative to eligible external exam scores. ₹1,880 application fee including GST according to official admission page.",
+      "aliases": [
+        "ACAT"
+      ],
+      "additionalSources": [
+        "https://www.amrita.edu/admissions/notifications/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.amrita.edu/admissions/business/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Amrita Vishwa Vidyapeetham",
+          "programmes": "MBA programmes",
+          "sourceUrl": "https://www.amrita.edu/admissions/business/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2027-01-31",
+          "sourceUrl": "https://www.amrita.edu/admissions/notifications/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Amrita CAT examination",
+          "date": "2027-02-14",
+          "sourceUrl": "https://www.amrita.edu/admissions/notifications/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aeel",
+      "name": "Amrita Entrance Examination for Life Sciences, Agriculture, Allied Health Sciences, Nursing and Pharmacy",
+      "shortName": "AEEL",
+      "examYear": 2026,
+      "conductingBody": "Amrita Vishwa Vidyapeetham",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.amrita.edu/",
+      "identitySource": "https://applyug.amrita.edu/storage/docrepo/1773634583.69b78417428ce.pdf#page=6",
+      "purpose": "Historical 2026 distinct common entrance for these life-science UG programmes. One test, not separate records for each speciality. Official 2026 booklet describes alternative qualifying-mark admissions; eligibility is programme-specific.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.amrita.edu/admissions/notifications/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://applyug.amrita.edu/storage/docrepo/1773634583.69b78417428ce.pdf#page=6"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://applyug.amrita.edu/storage/docrepo/1773634583.69b78417428ce.pdf#page=6"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Amrita Vishwa Vidyapeetham",
+          "programmes": "UG life sciences, agriculture, allied health, nursing and pharmacy",
+          "sourceUrl": "https://applyug.amrita.edu/storage/docrepo/1773634583.69b78417428ce.pdf#page=6"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2026-05-10",
+          "sourceUrl": "https://www.amrita.edu/admissions/notifications/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2026-05-16",
+          "sourceUrl": "https://www.amrita.edu/admissions/notifications/",
+          "tentative": false,
+          "endDate": "2026-05-17"
+        }
+      ]
+    },
+    {
+      "slug": "gitam-gat",
+      "name": "GITAM Admission Test",
+      "shortName": "GITAM GAT",
+      "examYear": 2027,
+      "conductingBody": "GITAM (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.gitam.edu/",
+      "identitySource": "https://www.gitam.edu/blogs/admissions-open-2027",
+      "purpose": "Institutional online entrance test for selected admission routes. Multiple rounds, campuses, and programme streams are one identity. Official page accepts national/state alternative tests for relevant courses.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "GITAM (Deemed to be University)",
+          "programmes": "Selected undergraduate and postgraduate admission routes",
+          "sourceUrl": "https://www.gitam.edu/blogs/admissions-open-2027"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "suat",
+      "name": "Sharda University Admission Test",
+      "shortName": "SUAT",
+      "examYear": 2027,
+      "conductingBody": "Sharda University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.sharda.ac.in/",
+      "identitySource": "https://admissions.sharda.ac.in/apply-online/",
+      "purpose": "Institutional common aptitude examination for applicable UG/PG programmes, with programme-specific selection and alternatives. No generic date or admission promise.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sharda.ac.in/admissions"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sharda University",
+          "programmes": "Applicable undergraduate and postgraduate routes",
+          "sourceUrl": "https://admissions.sharda.ac.in/apply-online/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "cusat-dat",
+      "name": "CUSAT Departmental Admission Test",
+      "shortName": "CUSAT DAT",
+      "examYear": 2026,
+      "conductingBody": "Cochin University of Science and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.cusat.ac.in/",
+      "identitySource": "https://admissions.cusat.ac.in/Prospectus/Prospectus2026.pdf#page=20",
+      "purpose": "Separate departmental admission-test route, not CUSAT CAT. MBA Executive applicants without specified scores and eligible M.Tech applicants where GATE-qualified candidates are insufficient may use this route. Department-specific tests are not counted separately.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Cochin University of Science and Technology",
+          "programmes": "MBA Executive and applicable M.Tech programmes",
+          "sourceUrl": "https://admissions.cusat.ac.in/Prospectus/Prospectus2026.pdf#page=20"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bits-baat",
+      "name": "Business Analytics Aptitude Test",
+      "shortName": "BITS BAAT",
+      "examYear": 2027,
+      "conductingBody": "Birla Institute of Technology and Science, Pilani",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.bitsadmission.com/MBA/mba.html",
+      "identitySource": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+      "purpose": "Institutional MBA Business Analytics aptitude test at Pilani, distinct from BITSAT and BITS HD. Official brochure: bachelor degree of at least three years, minimum 60% aggregate and mathematics/statistics at class 12 or higher. All dates tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bitsadmission.com/index.html",
+        "https://www.bitsadmission.com/MBA/about_mba.html"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Birla Institute of Technology and Science, Pilani",
+          "programmes": "MBA in Business Analytics at Pilani Campus",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-opening",
+          "event": "Tentative application portal opening by this date",
+          "date": "2026-12-28",
+          "sourceUrl": "https://www.bitsadmission.com/index.html",
+          "tentative": true
+        },
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2027-02-22T23:59:00+05:30",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/about_mba.html",
+          "tentative": true
+        },
+        {
+          "key": "edit",
+          "event": "Application edit window",
+          "date": "2027-03-01",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true,
+          "endDate": "2027-03-03"
+        },
+        {
+          "key": "city",
+          "event": "Test city allotment",
+          "date": "2027-03-07",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        },
+        {
+          "key": "admit",
+          "event": "Admit cards released",
+          "date": "2027-03-21",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "BAAT examination",
+          "date": "2027-03-28",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        },
+        {
+          "key": "scorecards",
+          "event": "Score cards released",
+          "date": "2027-04-05",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        },
+        {
+          "key": "interview-preferences",
+          "event": "Interview centre preference window",
+          "date": "2027-04-05",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true,
+          "endDate": "2027-04-07"
+        },
+        {
+          "key": "second-round",
+          "event": "Second round begins",
+          "date": "2027-04-16",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        },
+        {
+          "key": "offers",
+          "event": "Admission offers released",
+          "date": "2027-05-10",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        },
+        {
+          "key": "report",
+          "event": "Admitted students report",
+          "date": "2027-07-19",
+          "sourceUrl": "https://www.bitsadmission.com/MBA/downloads/MBA_Admission_Brochure.pdf#page=24",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "chitkara-cut",
+      "name": "Chitkara University Test",
+      "shortName": "Chitkara CUT",
+      "examYear": 2027,
+      "conductingBody": "Chitkara University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.chitkara.edu.in/",
+      "identitySource": "https://chitkara.edu.in/pdf/2027/fee-structure/Fees-Structure-MBA-2027.pdf#page=2",
+      "purpose": "MBA institutional test for applicants without specified valid CAT/MAT/NMAT/XAT/CMAT scores, followed by group discussion and interview.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.chitkara.edu.in/cbs/mba/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://chitkara.edu.in/pdf/2027/fee-structure/Fees-Structure-MBA-2027.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Chitkara University",
+          "programmes": "MBA programme",
+          "sourceUrl": "https://chitkara.edu.in/pdf/2027/fee-structure/Fees-Structure-MBA-2027.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "galgotias-entrance",
+      "name": "Galgotias University Entrance Examination",
+      "shortName": "GU Entrance Exam",
+      "examYear": 2026,
+      "conductingBody": "Galgotias University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.galgotiasuniversity.edu.in/",
+      "identitySource": "https://www.galgotiasuniversity.edu.in/public/uploads/media/Prospectus-2026-27-Revised-New.pdf#page=175",
+      "purpose": "Official 2026–27 prospectus lists university entrance exam for applicable programme-specific routes. No claim that it is a universal mandatory B.Tech exam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Galgotias University",
+          "programmes": "Applicable programme-specific admission routes",
+          "sourceUrl": "https://www.galgotiasuniversity.edu.in/public/uploads/media/Prospectus-2026-27-Revised-New.pdf#page=175"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -34,6 +34,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
             { label: 'Course categories', href: '/admin/course-categories', icon: 'LayoutGrid', permission: 'course.read' },
             { label: 'Specializations', href: '/admin/specializations', icon: 'ListChecks', permission: 'course.read' },
             { label: 'Exams', href: '/admin/exams', icon: 'FileText', permission: 'exam.read' },
+            { label: 'Exam source review', href: '/admin/exams/source-review', icon: 'BookOpenCheck', permission: 'exam.read' },
             { label: 'Exam dates', href: '/admin/exam-dates', icon: 'CalendarDays', permission: 'exam.read' },
             { label: 'Rankings', href: '/admin/rankings', icon: 'Trophy', permission: 'college.read' },
             { label: 'States', href: '/admin/states', icon: 'Map', permission: 'college.read' },

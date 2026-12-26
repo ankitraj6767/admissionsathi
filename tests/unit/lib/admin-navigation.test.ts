@@ -8,6 +8,9 @@ describe('admin navigation visibility', () => {
         const groups = visibleAdminNavigation(['exam.read']);
         const hrefs = groups.flatMap((group) => group.items.map((item) => item.href));
         expect(hrefs).toContain('/admin/exam-dates');
+        expect(hrefs).toContain('/admin/exams/source-review');
+        expect(activeAdminHref('/admin/exams/source-review', groups)).toBe('/admin/exams/source-review');
+        expect(visibleAdminNavigation(['college.read']).flatMap(group=>group.items.map(item=>item.href))).not.toContain('/admin/exams/source-review');
         expect(hrefs).not.toContain('/admin/users');
         expect(searchAdminNavigation(groups, 'roles')).toEqual([]);
         expect(searchAdminNavigation(groups, 'exam dates').map((item) => item.href)).toEqual(['/admin/exam-dates']);

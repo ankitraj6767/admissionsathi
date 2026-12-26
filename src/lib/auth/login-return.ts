@@ -29,7 +29,7 @@ const ADMIN_PATHS = new Set([
     '/admin/cutoff-datasets','/admin/catalogue-quality','/admin/catalogue-quality/coverage',
     '/admin/catalogue-quality/inventory','/admin/catalogue-quality/imports',
     '/admin/catalogue-quality/freshness','/admin/roles','/admin/follow-ups',
-    '/admin/programmes','/admin/programmes/coverage','/admin/search',
+    '/admin/programmes','/admin/programmes/coverage','/admin/search','/admin/exams/source-review',
 ]);
 
 function knownAdminPath(path: string): boolean {

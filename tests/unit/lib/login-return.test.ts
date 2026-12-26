@@ -29,6 +29,10 @@ describe('strict login route resume',()=>{
         expect(safeLoginReturn('/compare-colleges?slugs=first&slugs=second')).toBe('/compare-colleges?colleges=first,second');
         for(const query of ['share=PRIVATE_TOKEN','colleges=first,first','colleges=first,../admin','colleges=first,SECOND','colleges=first&slugs=other','colleges=a,b,c,d,e'])expect(safeLoginReturn('/compare-colleges?'+query)).toBe('/compare-colleges');
     });
+    it('resumes only the exact exam source-review route without triggering a stored-data check or carrying custom input',()=>{
+        expect(safeLoginReturn('/admin/exams/source-review?check=1&q=PRIVATE&page=2')).toBe('/admin/exams/source-review?page=2');
+        expect(safeLoginReturn('/admin/exams/source-review/anything')).toBe('/account');
+    });
     it('Auth.js post-auth callback rejects external/ambiguous origins and preserves explicit logout home',()=>{
         const base='https://actual-app.example.com';
         for(const input of ['https://evil.example.com/dashboard','//evil.example.com','/\\evil.example.com','javascript:alert(1)',base+'.evil.com/dashboard',base+'@evil.example.com/dashboard',base+'/dashboard/../api/auth/signout'])expect(safeAuthCallbackRedirect(input,base)).toBe(base+'/account');

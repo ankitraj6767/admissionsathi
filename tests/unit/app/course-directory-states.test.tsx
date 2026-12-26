@@ -11,7 +11,7 @@ vi.mock('@/components/shared/sort-select',()=>({SortSelect:()=>null}));
 vi.mock('@/components/search/search-box',()=>({SearchBox:()=>null}));
 vi.mock('@/components/courses/course-stream-shortcuts',()=>({CourseStreamShortcuts:()=>null}));
 vi.mock('@/components/courses/course-card',()=>({CourseCard:()=>null,toCourseCard:(row:unknown)=>row}));
-vi.mock('next/navigation',()=>({notFound:()=>{throw Error('missing');},useRouter:()=>({prefetch:vi.fn()})}));
+vi.mock('next/navigation',()=>({usePathname:()=>'/courses',notFound:()=>{throw Error('missing');},useRouter:()=>({prefetch:vi.fn()})}));
 const empty={items:[],total:0,page:1,pageSize:12,totalPages:1};
 beforeEach(()=>{mocks.resolve.mockReset().mockResolvedValue({page:1,pageSize:12});mocks.search.mockReset().mockResolvedValue(empty);mocks.categories.mockResolvedValue([]);mocks.groups.mockResolvedValue([]);});
 describe('main and level course directory recovery',()=>{

@@ -14,7 +14,7 @@ vi.mock('@/components/counselling/booking-form',()=>({
     BookingForm:({sessionModes}:{sessionModes?:string[]})=><form aria-label="Named booking form">{sessionModes?.join(',')}</form>,
     ReferredBookingForm:({counsellorSlug}:{counsellorSlug?:string})=><form aria-label={counsellorSlug?'Named booking form':'General booking form'}/>,
 }));
-vi.mock('next/navigation',()=>({notFound:()=>{throw Error('missing');},useRouter:()=>({prefetch:vi.fn(),push:vi.fn()})}));
+vi.mock('next/navigation',()=>({usePathname:()=>'/counsellors',notFound:()=>{throw Error('missing');},useRouter:()=>({prefetch:vi.fn(),push:vi.fn()})}));
 const base={_id:'profile',slug:'example',name:'Example counsellor',status:'active',isDeleted:false,isAcceptingLeads:true,sessionModes:['Phone Call'],freeSessionMinutes:30,languages:[],specializations:[],qualifications:[],rating:{average:5,count:0}};
 beforeEach(()=>{mocks.profile.mockReset().mockResolvedValue(base);mocks.slots.mockReset().mockResolvedValue([]);mocks.options.mockReset().mockResolvedValue({courses:[],states:[]});mocks.directory.mockReset().mockResolvedValue([base]);});
 describe('named counsellor profile and booking journey',()=>{

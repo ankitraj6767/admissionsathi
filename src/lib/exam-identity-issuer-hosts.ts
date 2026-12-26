@@ -399,8 +399,113 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
     "BV-MScNursing": ["www.bvuniversity.edu.in"],
     "BV-PharmPG": ["www.bvuniversity.edu.in"],
     "BV-MPT": ["www.bvuniversity.edu.in"],
-    "BV-MOPTOM": ["www.bvuniversity.edu.in"]
+    "BV-MOPTOM": ["www.bvuniversity.edu.in"],
+
+    "Assam CEE": [
+        "astu.ac.in"
+    ],
+    "ASTU In-Campus UG Entrance": [
+        "astu.ac.in"
+    ],
+    "JKBOPEE B.Ed CET": [
+        "jkbopee.gov.in"
+    ],
+    "JKBOPEE Engineering CET": [
+        "jkbopee.gov.in"
+    ],
+    "JKBOPEE B.Sc Nursing CET": [
+        "jkbopee.gov.in"
+    ],
+    "JKBOPEE GNM Lateral Entry": [
+        "jkbopee.gov.in"
+    ],
+    "JKBOPEE Post Basic Nursing": [
+        "jkbopee.gov.in"
+    ],
+    "JKBOPEE M.Sc Nursing": [
+        "jkbopee.gov.in"
+    ],
+    "JKBOPEE M.Sc Technology": [
+        "jkbopee.gov.in"
+    ],
+    "JUET": [
+        "www.jammuuniversity.ac.in"
+    ],
+    "HPCET": [
+        "himtu.ac.in"
+    ],
+    "AMRU B.Sc Nursing Entrance": [
+        "amruhp.ac.in"
+    ],
+    "AMRU Post Basic Nursing Entrance": [
+        "amruhp.ac.in"
+    ],
+    "AMRU M.Sc Nursing Entrance": [
+        "amruhp.ac.in"
+    ],
+    "AMRU Allied Healthcare CET": [
+        "amruhp.ac.in"
+    ],
+    "PPMET": [
+        "admission.bfuhs.ac.in"
+    ],
+    "RUHS CUET": [
+        "admissions.ruhsraj.org"
+    ],
+    "RUHS PGET": [
+        "admissions.ruhsraj.org"
+    ],
+    "VITMEE": [
+        "vit.ac.in"
+    ],
+    "VITREE": [
+        "vit.ac.in"
+    ],
+    "VITBEE": [
+        "bschool.vit.ac.in",
+        "vit.ac.in"
+    ],
+    "SRMJEEE PG": [
+        "webstor.srmist.edu.in",
+        "www.srmist.edu.in"
+    ],
+    "SRMJEEM": [
+        "webstor.srmist.edu.in",
+        "www.srmist.edu.in"
+    ],
+    "SRMJEEH UG": [
+        "webstor.srmist.edu.in",
+        "www.srmist.edu.in"
+    ],
+    "Amrita CAT": [
+        "www.amrita.edu"
+    ],
+    "AEEL": [
+        "applyug.amrita.edu",
+        "www.amrita.edu"
+    ],
+    "GITAM GAT": [
+        "www.gitam.edu"
+    ],
+    "SUAT": [
+        "admissions.sharda.ac.in",
+        "www.sharda.ac.in"
+    ],
+    "CUSAT DAT": [
+        "admissions.cusat.ac.in"
+    ],
+    "BITS BAAT": [
+        "www.bitsadmission.com"
+    ],
+    "Chitkara CUT": [
+        "chitkara.edu.in",
+        "www.chitkara.edu.in"
+    ],
+    "GU Entrance Exam": [
+        "www.galgotiasuniversity.edu.in"
+    ]
 };
+
 export const expandedExamIssuerBySlug: Record<string,string> = {
     "mah-b-design-cet": "MAH B.Design CET",
     "mah-aac-cet": "MAH AAC CET",
@@ -601,5 +706,38 @@ export const expandedExamIssuerBySlug: Record<string,string> = {
     "bv-mscnursing": "BV-MScNursing",
     "bv-pharmpg": "BV-PharmPG",
     "bv-mpt": "BV-MPT",
-    "bv-moptom": "BV-MOPTOM"
+    "bv-moptom": "BV-MOPTOM",
+
+    "assam-cee": "Assam CEE",
+    "astu-incampus-ug-entrance": "ASTU In-Campus UG Entrance",
+    "jkbopee-bed-cet": "JKBOPEE B.Ed CET",
+    "jkbopee-engineering-cet": "JKBOPEE Engineering CET",
+    "jkbopee-bsc-nursing-cet": "JKBOPEE B.Sc Nursing CET",
+    "jkbopee-gnm-lateral-entry": "JKBOPEE GNM Lateral Entry",
+    "jkbopee-post-basic-nursing": "JKBOPEE Post Basic Nursing",
+    "jkbopee-msc-nursing": "JKBOPEE M.Sc Nursing",
+    "jkbopee-msc-technology": "JKBOPEE M.Sc Technology",
+    "juet": "JUET",
+    "hpcet": "HPCET",
+    "amru-bsc-nursing": "AMRU B.Sc Nursing Entrance",
+    "amru-post-basic-nursing": "AMRU Post Basic Nursing Entrance",
+    "amru-msc-nursing": "AMRU M.Sc Nursing Entrance",
+    "amru-allied-health-cet": "AMRU Allied Healthcare CET",
+    "ppmet": "PPMET",
+    "ruhs-cuet": "RUHS CUET",
+    "ruhs-pget": "RUHS PGET",
+    "vitmee": "VITMEE",
+    "vitree": "VITREE",
+    "vitbee": "VITBEE",
+    "srmjeee-pg": "SRMJEEE PG",
+    "srmjeem": "SRMJEEM",
+    "srmjeeh-ug": "SRMJEEH UG",
+    "amrita-cat": "Amrita CAT",
+    "aeel": "AEEL",
+    "gitam-gat": "GITAM GAT",
+    "suat": "SUAT",
+    "cusat-dat": "CUSAT DAT",
+    "bits-baat": "BITS BAAT",
+    "chitkara-cut": "Chitkara CUT",
+    "galgotias-entrance": "GU Entrance Exam"
 };

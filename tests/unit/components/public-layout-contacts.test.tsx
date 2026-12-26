@@ -7,7 +7,7 @@ import { WhatsappPanel } from '@/components/homepage/whatsapp-panel';
 import { DEFAULT_BRANDING } from '@/lib/branding';
 import { LEGACY_ADDRESS } from '@/lib/public-settings';
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => '/' }));
 vi.mock('@/components/forms/newsletter-form', () => ({ NewsletterForm: () => null }));
 
 const footer = {

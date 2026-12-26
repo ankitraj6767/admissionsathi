@@ -8,7 +8,7 @@ vi.mock('@/services/exam.service',()=>({resolveExamFilters:mocks.resolve,searchE
 vi.mock('@/components/shared/filter-panel',()=>({FilterPanel:()=>null}));
 vi.mock('@/components/shared/sort-select',()=>({SortSelect:()=>null}));
 vi.mock('@/components/search/search-box',()=>({SearchBox:()=>null}));
-vi.mock('next/navigation',()=>({notFound:()=>{throw Error('missing');},useRouter:()=>({prefetch:vi.fn()})}));
+vi.mock('next/navigation',()=>({usePathname:()=>'/exams',notFound:()=>{throw Error('missing');},useRouter:()=>({prefetch:vi.fn()})}));
 const empty={items:[],total:0,page:1,pageSize:12,totalPages:1};
 beforeEach(()=>{mocks.resolve.mockReset().mockResolvedValue({page:1,pageSize:12});mocks.search.mockReset().mockResolvedValue(empty);mocks.groups.mockReset().mockResolvedValue([]);});
 describe('exam tracker and category recovery',()=>{

@@ -5,12 +5,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { IntentLink } from '@/components/ui/intent-link';
 import { publicPrefetchMode } from '@/lib/public-link-prefetch';
 
+const route=vi.hoisted(()=>({pathname:'/courses' as string|null}));
+vi.mock('next/navigation',()=>({usePathname:()=>route.pathname}));
+
 vi.mock('next/link', () => ({
     default: ({ prefetch, ...props }: ComponentProps<'a'> & { prefetch?: boolean | 'auto' }) =>
         <a {...props} data-prefetch={String(prefetch)} />,
 }));
 
-afterEach(() => vi.useRealTimers());
+afterEach(() => {vi.useRealTimers();route.pathname='/courses';});
 
 describe('public prefetch policy', () => {
     it.each(['/','/colleges','/courses','/exams','/admission-planner'])('prefetches the bounded browse route %s', href => {
@@ -37,6 +40,38 @@ describe('IntentLink', () => {
     it('uses Next AUTO prefetch for the bounded browse routes', () => {
         render(<IntentLink href="/courses">Courses</IntentLink>);
         expect(screen.getByRole('link', {name:'Courses'})).toHaveAttribute('data-prefetch', 'auto');
+    });
+
+    it('suppresses only exact home self-prefetch and restores native AUTO from other routes without remounting the anchor', () => {
+        route.pathname='/';
+        const onClick=vi.fn((event:React.MouseEvent)=>event.preventDefault());
+        const onFocus=vi.fn();
+        const {rerender}=render(<IntentLink href="/" onClick={onClick} onFocus={onFocus} aria-label="Home">Home</IntentLink>);
+        const anchor=screen.getByRole('link',{name:'Home'});
+        expect(anchor).toHaveAttribute('href','/');
+        expect(anchor).toHaveAttribute('data-prefetch','false');
+        fireEvent.focus(anchor);fireEvent.click(anchor);
+        expect(onFocus).toHaveBeenCalledOnce();expect(onClick).toHaveBeenCalledOnce();
+        expect(anchor).toHaveAttribute('data-prefetch','false');
+        route.pathname='/colleges';
+        rerender(<IntentLink href="/" onClick={onClick} onFocus={onFocus} aria-label="Home">Home</IntentLink>);
+        expect(screen.getByRole('link',{name:'Home'})).toBe(anchor);
+        expect(anchor).toHaveAttribute('data-prefetch','auto');
+        route.pathname='/';
+        rerender(<IntentLink href="/" onClick={onClick} onFocus={onFocus} aria-label="Home">Home</IntentLink>);
+        expect(anchor).toHaveAttribute('data-prefetch','false');
+        route.pathname=null;
+        rerender(<IntentLink href="/" onClick={onClick} onFocus={onFocus} aria-label="Home">Home</IntentLink>);
+        expect(anchor).toHaveAttribute('data-prefetch','false');
+    });
+
+    it('does not alter other primary links or enable home aliases, downloads, new tabs and query links',()=>{
+        route.pathname='/';
+        render(<><IntentLink href="/colleges">Colleges</IntentLink><IntentLink href="/" target="_blank">New tab</IntentLink>
+            <IntentLink href="/" download>Download</IntentLink><IntentLink href="/" as="/alternate">Alias</IntentLink>
+            <IntentLink href="/?source=fixture">Query home</IntentLink></>);
+        expect(screen.getByRole('link',{name:'Colleges'})).toHaveAttribute('data-prefetch','auto');
+        for(const name of ['New tab','Download','Alias','Query home'])expect(screen.getByRole('link',{name})).toHaveAttribute('data-prefetch','false');
     });
 
     it('delays catalogue pointer prefetch, cancelling incidental hover', () => {

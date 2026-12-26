@@ -1,3 +1,6 @@
+import { RankedContactReferencesPanel } from '@/components/colleges/ranked-contact-references';
+import { getRankedContactReferences } from '@/lib/ranked-contact-references';
+import { LawProgrammeEvidenceCohort2 } from '@/components/colleges/law-programme-evidence-cohort2';
 import { ManagementProgrammeEvidence } from '@/components/colleges/management-programme-evidence';
 import { InstitutionSeatEvidencePanel } from '@/components/colleges/institution-seat-evidence';
 import { getInstitutionSeatEvidence } from '@/lib/institution-seat-evidence';
@@ -49,6 +52,7 @@ export default async function CollegeAdmissionsPage({
             <InstitutionSeatEvidencePanel evidence={getInstitutionSeatEvidence(college)} />
             <NmcPgProgrammeEvidence college={college} view="admissions" />
             <ManagementProgrammeEvidence college={college} view="admissions" />
+            <LawProgrammeEvidenceCohort2 college={college} view="admissions" />
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>
@@ -69,6 +73,7 @@ export default async function CollegeAdmissionsPage({
 
             <CollegeAdmissionNotices notices={notices} />
             <InstitutionAdmissionContacts rows={institutionContacts} />
+            <RankedContactReferencesPanel rows={getRankedContactReferences(college)} />
 
             <SectionCard title="Eligibility" icon="ShieldCheck">
                 {college.eligibilityHtml ? <RichText html={college.eligibilityHtml} /> : <p className="text-sm text-ink-soft">Programme-specific eligibility is not yet verified. Confirm requirements with the institution.</p>}
