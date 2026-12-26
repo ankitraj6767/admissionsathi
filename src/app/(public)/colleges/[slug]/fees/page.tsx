@@ -1,3 +1,4 @@
+import { ManagementProgrammeEvidence } from '@/components/colleges/management-programme-evidence';
 import { EngineeringFeeCohort2Evidence } from '@/components/colleges/engineering-fee-cohort2-evidence';
 import { EngineeringFeeEvidence } from '@/components/colleges/engineering-fee-evidence';
 import { ClatProgrammeProspectusEvidence } from '@/components/colleges/clat-programme-prospectus-evidence';
@@ -40,6 +41,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             <EngineeringFeeEvidence college={college} />
             <EngineeringFeeCohort2Evidence college={college} />
             <ClatProgrammeProspectusEvidence college={college} view="fees" />
+            <ManagementProgrammeEvidence college={college} view="fees" />
             <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
             {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Source-linked programme fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · recorded amounts retain their stated academic cycle, category, currency and fee basis. Check the cited notice for current costs.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />

@@ -1,4 +1,6 @@
+import { ManagementProgrammeEvidence } from '@/components/colleges/management-programme-evidence';
 import { JoSaaBTechProgrammeEvidence } from '@/components/colleges/josaa-btech-programme-evidence';
+import { NmcPgProgrammeEvidence } from '@/components/colleges/nmc-pg-programme-evidence';
 import { ClatProgrammeProspectusEvidence } from '@/components/colleges/clat-programme-prospectus-evidence';
 import { InstitutionProspectusEvidence } from '@/components/colleges/institution-prospectus-evidence';
 import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
@@ -55,6 +57,8 @@ export default async function CollegeCoursesPage({
         <div className="space-y-4">
             <InstitutionProspectusEvidence college={college} view="courses" />
             <ClatProgrammeProspectusEvidence college={college} view="courses" />
+            <NmcPgProgrammeEvidence college={college} view="courses" />
+            <ManagementProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>

@@ -15,10 +15,10 @@ function fixture(){
   if(!courseMap.has(c.slug))courseMap.set(c.slug,{_id:new ObjectId(),slug:c.slug,name:c.name,level:c.level,status:'published',isDeleted:false});
  return {exams:[],examdates:[],courses:[...courseMap.values()]};
 }
-test('49 distinct issuer-reviewed identities, 49 separately counted events and 33 course route references',()=>{
+test('49 distinct issuer-reviewed identities, 63 separately counted events and 33 course route references',()=>{
  const d=validateExamIdentityData(source,review);
  assert.equal(d.exams.length,49);assert.equal(new Set(d.exams.map(e=>e.slug)).size,49);
- assert.equal(d.exams.reduce((n,e)=>n+e.events.length,0),49);
+ assert.equal(d.exams.reduce((n,e)=>n+e.events.length,0),63);
  assert.equal(d.exams.reduce((n,e)=>n+e.courseLinks.length,0),33);
  assert.equal(d.exams.filter(e=>e.examYear===2027).length,8);
  assert.equal(d.exams.find(e=>e.slug==='mah-bhmct-bca-bba-bms-bbm-cet').courseLinks.length,2);
@@ -27,6 +27,11 @@ test('49 distinct issuer-reviewed identities, 49 separately counted events and 3
  assert.equal(d.exams.find(e=>e.slug==='viteee').events[0].tentative,true);
  assert.equal(d.exams.find(e=>e.slug==='cmat').events.find(e=>e.key==='late').endDate,'2026-12-28T23:50:00+05:30');
  assert.equal(d.exams.find(e=>e.slug==='cuet-pg').events.length,6);
+ const niftee=d.exams.find(e=>e.slug==='niftee');
+ assert.equal(niftee.events.length,14);
+ assert.equal(niftee.events.find(e=>e.key==='international-apply').endDate,'2027-03-31T23:50:00+05:30');
+ assert.equal(niftee.events.find(e=>e.key==='exam-shift-2').date,'2027-01-10T15:00:00+05:30');
+ assert.equal(niftee.events.find(e=>e.key==='city-intimation').date,'2026-12-21');
 });
 test('modified data and future review never pass the exact reviewed evidence gate',()=>{
  for(const modify of [
@@ -46,7 +51,7 @@ test('modified data and future review never pass the exact reviewed evidence gat
 test('pure planner inserts only exact source records, links exact published courses, no legacy date or fee assumptions',()=>{
  const docs=fixture(),before=BSON.EJSON.stringify(docs,{relaxed:false});
  const plan=planExamIdentities('fixture',source,docs,review),result=summary(plan);
- assert.equal(result.identitiesToInsert,49);assert.equal(result.eventsToInsert,49);assert.equal(result.courseLinksToInsert,33);
+ assert.equal(result.identitiesToInsert,49);assert.equal(result.eventsToInsert,63);assert.equal(result.courseLinksToInsert,33);
  assert.equal(plan.deferredCourseLinks.length,0);assert.deepEqual(plan.skipped,[]);
  assert.equal(BSON.EJSON.stringify(docs,{relaxed:false}),before);
  assert.equal(planHash(plan),planHash(planExamIdentities('fixture',source,docs,review)));

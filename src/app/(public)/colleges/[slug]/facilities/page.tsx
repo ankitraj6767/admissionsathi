@@ -1,3 +1,5 @@
+import { RankedCampusServicesPanel } from '@/components/colleges/ranked-campus-services';
+import { getRankedCampusServices } from '@/lib/ranked-campus-services';
 import { NirfAccessibilityPanel } from '@/components/colleges/nirf-accessibility-evidence';
 import { getNirfAccessibilityEvidence } from '@/lib/nirf-accessibility-evidence';
 import { notFound } from 'next/navigation';
@@ -20,6 +22,7 @@ export default async function CollegeFacilitiesPage({
     const mapEmbed = safeMapEmbedUrl(college.mapEmbedUrl);
     const facilityEvidence = getCampusFacilityFallback(college);
     const publishedFacilities = hasAdminFacilities(college);
+    const rankedCampusServices = facilityEvidence?.items.length ? [] : getRankedCampusServices(college);
     const hasResidenceSource = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
     return (
@@ -38,11 +41,14 @@ export default async function CollegeFacilitiesPage({
                     </ul>
                 ) : facilityEvidence?.items.length ? (
                     <CampusFacilityEvidenceList evidence={facilityEvidence} />
+                ) : rankedCampusServices.length ? (
+                    <p className="text-[13px] text-ink-soft">Review the institution-issued campus information below.</p>
                 ) : (
                     <p className="text-[13px] text-ink-soft">Verified facility details are not published on this profile. Check the institution’s official website for campus facilities.</p>
                 )}
             </SectionCard>
 
+            <RankedCampusServicesPanel rows={rankedCampusServices} />
             <NirfAccessibilityPanel evidence={getNirfAccessibilityEvidence(college)} />
             <SectionCard title="Hostel & accommodation" icon="Home">
                 <KeyValueGrid

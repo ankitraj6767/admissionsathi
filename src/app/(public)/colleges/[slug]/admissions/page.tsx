@@ -1,3 +1,7 @@
+import { ManagementProgrammeEvidence } from '@/components/colleges/management-programme-evidence';
+import { InstitutionSeatEvidencePanel } from '@/components/colleges/institution-seat-evidence';
+import { getInstitutionSeatEvidence } from '@/lib/institution-seat-evidence';
+import { NmcPgProgrammeEvidence } from '@/components/colleges/nmc-pg-programme-evidence';
 import { EngineeringFeeCohort2Evidence } from '@/components/colleges/engineering-fee-cohort2-evidence';
 import { JoSaaBTechProgrammeEvidence } from '@/components/colleges/josaa-btech-programme-evidence';
 import { ClatProgrammeProspectusEvidence } from '@/components/colleges/clat-programme-prospectus-evidence';
@@ -42,6 +46,9 @@ export default async function CollegeAdmissionsPage({
         <div className="min-w-0 space-y-4">
             <InstitutionProspectusEvidence college={college} view="admissions" />
             <ClatProgrammeProspectusEvidence college={college} view="admissions" />
+            <InstitutionSeatEvidencePanel evidence={getInstitutionSeatEvidence(college)} />
+            <NmcPgProgrammeEvidence college={college} view="admissions" />
+            <ManagementProgrammeEvidence college={college} view="admissions" />
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>

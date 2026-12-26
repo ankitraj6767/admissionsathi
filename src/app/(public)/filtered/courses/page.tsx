@@ -88,6 +88,7 @@ export default async function CoursesPage({
             <div className="shell py-6">
                 <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 p-3 text-sm leading-relaxed text-navy-800">Compare recorded course details; institution-specific fees, curriculum and eligibility may differ. Fee filters use recorded INR fee floors, not total course costs.</p>
                 <nav aria-label="Official course source catalogues" className="mb-4 flex min-w-0 flex-wrap gap-2">
+                    <Link href="/official-medical-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">NMC medical PG programme matrix</Link>
                     <Link href="/official-technical-course-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">AICTE technical course names</Link>
                     <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">UGC-DEB programme listings</Link>
                     <Link href="/official-distance-programme-prospectus" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Official prospectus evidence</Link>

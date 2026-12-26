@@ -34,7 +34,15 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
         <article className="group min-w-0 rounded-panel border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200">
             <div className="flex min-w-0 items-start gap-3">
                 <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-navy-50">
-                    <Image src={logo && logoMode !== 'source-only' ? logo : '/brand/college-placeholder.svg'} unoptimized={logoMode === 'direct'} alt="" width={56} height={56} className="h-14 w-14 object-contain p-1" />
+                    {logo && logoMode !== 'source-only' ? (
+                        <Image src={logo} unoptimized={logoMode === 'direct'} alt="" width={56} height={56} className="h-14 w-14 object-contain p-1" />
+                    ) : (
+                        // A fixed local decorative SVG needs no optimizer or
+                        // per-card Next Image loading/decoding component work.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src="/brand/college-placeholder.svg" alt="" aria-hidden="true" width={56} height={56}
+                            loading="lazy" decoding="async" className="h-14 w-14 object-contain p-1" />
+                    )}
                 </span>
                 <div className="min-w-0 flex-1">
                     <h3 className="break-words text-base font-extrabold leading-snug text-navy-900 [overflow-wrap:anywhere]">

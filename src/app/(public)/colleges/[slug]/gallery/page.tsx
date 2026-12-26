@@ -6,6 +6,7 @@ import { GalleryView } from '@/components/colleges/gallery-view';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, institutionMediaReviewedOn } from '@/lib/institution-media-references';
 import { getInstitutionMediaReferencesCohort2, institutionMediaCohort2ReviewedOn } from '@/lib/institution-media-references-cohort2';
+import { getInstitutionMediaReferencesCohort3, institutionMediaCohort3ReviewedOn } from '@/lib/institution-media-references-cohort3';
 import { getCollegeDetail } from '@/services/college.service';
 import { collegeGalleryMedia } from '@/lib/media/college-gallery-source';
 import { safeCollegeWebsite } from '@/lib/college-contact-safety';
@@ -24,8 +25,9 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
     ].filter(Boolean).join(' • ');
     const website = safeCollegeWebsite(college.contact?.website);
     const originalReferences = getInstitutionMediaReferences(college);
-    const references = originalReferences ?? getInstitutionMediaReferencesCohort2(college);
-    const reviewedOn = originalReferences ? institutionMediaReviewedOn : institutionMediaCohort2ReviewedOn;
+    const secondReferences = originalReferences ? null : getInstitutionMediaReferencesCohort2(college);
+    const references = originalReferences ?? secondReferences ?? getInstitutionMediaReferencesCohort3(college);
+    const reviewedOn = originalReferences ? institutionMediaReviewedOn : secondReferences ? institutionMediaCohort2ReviewedOn : institutionMediaCohort3ReviewedOn;
 
     return (
         <div className="min-w-0 space-y-4">
@@ -37,7 +39,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
                 {withheld > 0 && <p className="mb-3 text-xs text-ink-soft">Some older or unsupported media is withheld rather than presented as a campus photograph.</p>}
                 {items.length === 0 ? (
                     <EmptyState icon="Palette" title={references ? "No editor-uploaded gallery media" : "No published campus media available"}
-                        description={references ? "Reviewed photographs and official media references are available in the separate source section below." : "We do not have suitable gallery photos or videos to display for this listing."}
+                        description={references ? references.photos.length ? "Reviewed photographs and official media references are available below." : "Reviewed official institution media links are available below. No independently licensed campus photograph is available for display." : "We do not have suitable gallery photos or videos to display for this listing."}
                         action={website ? <SafeLink href={website} className="inline-flex min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Visit institution website</SafeLink> : undefined} />
                 ) : <GalleryView items={items} collegeName={college.name} />}
             </SectionCard>

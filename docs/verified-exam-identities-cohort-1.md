@@ -5,7 +5,7 @@ Reviewed 27 December 2026 (IST). The tracked manifest is `data/verified/exam-ide
 ## Scope and evidence
 
 - 49 distinct examinations: 8 issuer-announced 2027 editions and 41 historical editions from 2024–2026. Historical source records are not current registration schedules.
-- 49 independent, source-linked date milestones (not counted as examinations), including tentative date windows and time-specific application deadlines.
+- 63 independent, source-linked date milestones (not counted as examinations), including tentative date windows and time-specific application deadlines.
 - 33 official exam-to-course link candidates. The importer links an exact, unique, published Course by slug/name/level only if it is not explicitly demo-marked; missing, altered, unpublished or ambiguous Course rows are deferred.
 - 12 source-named institution/programme references in overview text. These are not automatically written into `collegecourses.examsAccepted` or `colleges.examsAccepted`, because that requires a separate exact institutional programme route and identity review. The catalogue college count starts at zero links, not an assertion that no college accepts the exam.
 
@@ -27,7 +27,7 @@ node scripts/import-verified-exam-identities.mjs --offline
 node --conditions=react-server --import tsx --test scripts/import-verified-exam-identities.test.mjs
 ```
 
-The public source adapter is intentionally small: `src/lib/exam-identity-issuer-hosts.ts` carries only the exact official hostname associations, not the full 49-exam dataset. Tests verify the adapter against every manifest identity and render all 49 event rows using the actual date-evidence helper.
+The public source adapter is intentionally small: `src/lib/exam-identity-issuer-hosts.ts` carries only the exact official hostname associations, not the full 49-exam dataset. Tests verify the adapter against every manifest identity and render all 63 event rows using the actual date-evidence helper.
 
 ## Production import (operator only, after code is deployed/reviewed)
 
@@ -48,3 +48,6 @@ node scripts/import-verified-exam-identities.mjs --database admissionssathi --ap
 The importer verifies the digest, stores a private immutable BSON/EJSON plan of intended insert identities/relationships, recomputes the same plan inside a Mongo transaction and checks inserted counts after commit. It does not update existing records, delete records or consume user/CRM/account data. It requires a transaction-enabled database. A failed/mismatching preview is a review blocker, not permission to force writes.
 
 After verified import, build/deploy public static directory pages so the new entries become browsable; check the exact published routes and relevant admin access. Do not report candidate counts as live records before that verification. Further exact institution-specific exam links and additional exam families require separately reviewed evidence; do not generate thousands of duplicates to hit an arbitrary target.
+
+## NIFTEE 2027 notice refresh (2026-12-27)
+The 14 November revised regular/late application notice, 30 November correction notice (visually checked page 1), 14 December special category notice and 21 December exam city notice supply 14 additional exact milestones. Separate B.Des. Artisan, international, doctoral and regular UG/PG/NLEA application scopes preserve the issuer's distinctions; doctoral test dates are not inferred. The January 10 examination has two published shifts and remains one exam identity. No general re-opening or admit card date is claimed. Total cohort 1 milestones now 63; combined four-cohort source preview 308 milestones and the same 201 identities. The importer still preserves pre-existing/edited canonical identities and never overwrites existing calendars; a separate reviewed update would be needed for already-imported NIFTEE records.

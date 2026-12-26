@@ -1,5 +1,7 @@
 import { NirfStudentStrengthPanel } from '@/components/colleges/nirf-student-strength-evidence';
 import { getNirfStudentStrengthEvidence } from '@/lib/nirf-student-strength-evidence';
+import { AdditionalInstitutionScholarshipSources } from '@/components/colleges/institution-scholarship-sources-cohort3';
+import { getInstitutionScholarshipSourcesCohort3 } from '@/lib/institution-scholarship-sources-cohort3';
 import { InstitutionScholarshipSources } from '@/components/colleges/institution-scholarship-sources';
 import { getInstitutionScholarshipSources } from '@/lib/institution-scholarship-sources';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -36,6 +38,7 @@ export default async function CollegeScholarshipsPage({
 
             <NirfStudentStrengthPanel evidence={getNirfStudentStrengthEvidence(college)} view="scholarships" />
             <InstitutionScholarshipSources rows={institutionSources} />
+            <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort3(college)} />
 
             <SectionCard
                 title="Scholarships to explore"

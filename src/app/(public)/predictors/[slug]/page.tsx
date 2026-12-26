@@ -63,6 +63,8 @@ function VerifiedSourcePage({ entry }: { entry: VerifiedPredictorEntrypoint }) {
                         <Link href={entry.href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-navy-700 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700">
                             Open official evidence tool
                         </Link>
+                        {entry.exam === "NEET UG" ? <Link href="/neet-ug-score-evidence" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">NTA historical score and rank bounds</Link> : null}
+                        {entry.exam === "CLAT UG" ? <Link href="/clat-pg-historical-ranks" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">CLAT PG LL.M. historical ranks</Link> : null}
                         <Link href="/predictors" className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-navy-700 hover:underline">
                             All predictors
                         </Link>

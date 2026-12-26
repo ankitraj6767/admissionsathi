@@ -6,7 +6,7 @@ const {readOfficialExamManifests,OFFICIAL_EXAM_COUNTS,OFFICIAL_EXAM_PAGE_SIZE,pa
 const manifest=n=>JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+n+'.json',import.meta.url),'utf8'));
 const all=[1,2,3,4].map(manifest);
 test('counts distinguish distinct exam family, milestone, course associations and contextual institutions',()=>{
- assert.deepEqual(OFFICIAL_EXAM_COUNTS,{identities:201,events:294,courseCandidates:105,institutionReferences:105,reviewedOn:'2026-12-27'});
+ assert.deepEqual(OFFICIAL_EXAM_COUNTS,{identities:201,events:308,courseCandidates:105,institutionReferences:105,reviewedOn:'2026-12-27'});
  const rows=readOfficialExamManifests(all);
  assert.equal(rows.length,201);
  assert.equal(new Set(rows.map(e=>e.slug)).size,201);

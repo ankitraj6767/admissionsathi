@@ -1,0 +1,9 @@
+# CLAT 2026 PG LL.M. first provisional historical cutoff evidence
+
+- Official Consortium list index: https://clat2026.consortiumofnlus.ac.in/clat-2026/first-list.html . The 26 distinct PG list links are independent of the 37 UG list links.
+- Reviewed 2026-12-27 IST. All 26 exact official linked PDFs downloaded successfully. The tracked source manifest contains 306 summary rows: 259 numeric AIR values and 259 numeric category ranks; 40 horizontal deemed-fulfilled `**` pairs, seven blank AIR / dash category-rank pairs. No candidate or admit-card records retained in the manifest.
+- `scripts/extract-clat-2026-pg-round1.py` reads only the final two PDF pages to locate exact reservation summary header, then independently compares every numeric/marker sequence with Poppler layout extraction in the cutoff summary. Exact page, PDF SHA256 and issuer label retained. Scripts fail closed on missing columns, inconsistent markers, duplicates, unexpected count or layout. Neither row count nor horizontal seat values represent distinct universities or seats available.
+- Example NLSIU on p.5: General AIR 87/category rank 87, SC AIR 1,402/category rank 56, Karnataka General horizontal AIR 433/category rank 13, Women `**` (deemed fulfilled). NALSAR p.3 General AIR 114; Telangana General vertical category rank 13/AIR 643.
+- `/clat-pg-historical-ranks` filters by exact issuer programme/list, vertical/horizontal and exact reservation. 24 server-paged rows, own scorecard rank comparison in client memory only, explicit CLAT **PG** rank metric; never compare to CLAT UG ranks. No probability, current vacancies or admission guarantee.
+
+Reproduction: supply a local official index HTML and its 26 PG PDFs named `01.pdf`…`26.pdf` to the extractor; the UG and PG source manifests are separate. Future CLAT 2027 official first list not verified; the current URL returned 404 and cannot be used as an active-cycle rank table.

@@ -1,0 +1,2769 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "exam": "CLAT 2026 PG",
+  "round": "First Provisional Allotment List",
+  "sourceIndex": "https://clat2026.consortiumofnlus.ac.in/clat-2026/first-list.html",
+  "entries": [
+    {
+      "id": 1,
+      "label": "National Law School of India University (NLSIU), Bengaluru",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawSchoolofIndiaUniversityNLSIUBengaluru-2026.pdf",
+      "sourceSha256": "5222a29319a296f98f257b6f8ac1147c9fbcf14651925c00cf3d162d21af7596",
+      "sourcePages": [
+        5,
+        5
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 48,
+          "air": "87",
+          "categoryRank": "87",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 18,
+          "air": "1402",
+          "categoryRank": "56",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "2356",
+          "categoryRank": "30",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 32,
+          "air": "591",
+          "categoryRank": "79",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "474",
+          "categoryRank": "36",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 6,
+          "air": "5278",
+          "categoryRank": "30",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "General Category of Karnataka (GC-KA)",
+          "type": "horizontal",
+          "seats": 12,
+          "air": "433",
+          "categoryRank": "13",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste of Karnataka (SC-KA)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "5239",
+          "categoryRank": "6",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Tribe of Karnataka (ST-KA)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "5877",
+          "categoryRank": "4",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 36,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "OBC of Karnataka (OBC-KA)",
+          "type": "horizontal",
+          "seats": 8,
+          "air": "2498",
+          "categoryRank": "10",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "EWS of Karnataka (EWS-KA)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "8644",
+          "categoryRank": "4",
+          "sourcePage": 5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "NALSAR University of Law (NALSAR), Hyderabad",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NALSARUniversityofLawNALSARHyderabad-2026.pdf",
+      "sourceSha256": "2c522faf23c0eac92a4e5557b2511b04907ebd317919983862c20dab64a7f169",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 28,
+          "air": "114",
+          "categoryRank": "114",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 7,
+          "air": "1511",
+          "categoryRank": "61",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "1652",
+          "categoryRank": "15",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General Category of Telangana (GC-TL)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "643",
+          "categoryRank": "13",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Telangana (ST-TL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "3326",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "OBC(A) of Telangana (OBC-A-TL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "2684",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "OBC(B) of Telangana (OBC-B-TL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "1062",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "OBC(D) of Telangana (OBC-D-TL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "1235",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "OBC(E) of Telangana (OBC-E-TL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "2519",
+          "categoryRank": "2",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "306",
+          "categoryRank": "40",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "264",
+          "categoryRank": "17",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Telangana (EWS-TL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "806",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SC (Gr. II) of Telangana (SC-TL-G2)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "10095",
+          "categoryRank": "5",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SC (Gr. III) of Telangana (SC-TL-G3)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "6124",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "2859",
+          "categoryRank": "15",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 19,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "The National Law Institute University (NLIU), Bhopal",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-TheNationalLawInstituteUniversityNLIUBhopal-2026.pdf",
+      "sourceSha256": "31902d6279ccead4e79dfce0ed5a41c8f1a1fca2603442f71e993857f9fb4f59",
+      "sourcePages": [
+        5,
+        5
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 60,
+          "air": "391",
+          "categoryRank": "391",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 19,
+          "air": "2797",
+          "categoryRank": "152",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 24,
+          "air": "4352",
+          "categoryRank": "77",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 17,
+          "air": "841",
+          "categoryRank": "116",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 36,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 6,
+          "air": "8200",
+          "categoryRank": "59",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "General category of Madhya Pradesh (GC-MP)",
+          "type": "horizontal",
+          "seats": 30,
+          "air": "854",
+          "categoryRank": "92",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste of Madhya Pradesh (SC-MP)",
+          "type": "horizontal",
+          "seats": 10,
+          "air": "5785",
+          "categoryRank": "27",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Tribe of Madhya Pradesh (ST-MP)",
+          "type": "horizontal",
+          "seats": 12,
+          "air": "11986",
+          "categoryRank": "33",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Other Backward Class of Madhya Pradesh (OBC-MP)",
+          "type": "horizontal",
+          "seats": 9,
+          "air": "1727",
+          "categoryRank": "27",
+          "sourcePage": 5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "The West Bengal National University of Juridical Sciences (WBNUJS), Kolkata",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-TheWestBengalNationalUniversityofJuridicalSciencesWBNUJSKolkata-2026.pdf",
+      "sourceSha256": "5519e0bdd21ad3e62c07062b0a8d4c40d1b60b81be4c5a05d89999367cd03f19",
+      "sourcePages": [
+        4,
+        4
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 52,
+          "air": "429",
+          "categoryRank": "429",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "1851",
+          "categoryRank": "77",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "3077",
+          "categoryRank": "45",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "General Category of West Bengal Domicile (GC-WB)",
+          "type": "vertical",
+          "seats": 15,
+          "air": "1764",
+          "categoryRank": "43",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Caste of West Bengal (SC-WB)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "3833",
+          "categoryRank": "14",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Tribe of West Bengal (ST-WB)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "10891",
+          "categoryRank": "5",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Other Backward Class - A of West Bengal (OBC-A-WB)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "4098",
+          "categoryRank": "3",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Other Backward Class - B of West Bengal (OBC-B-WB)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "1902",
+          "categoryRank": "2",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "5488",
+          "categoryRank": "34",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Person With Disability of West Bengal (PWD-WB)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "14283",
+          "categoryRank": "6",
+          "sourcePage": 4
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "label": "National Law University (NLU), Jodhpur",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawUniversityNLUJodhpur-2026.pdf",
+      "sourceSha256": "939a583cb23e3d61e8edd60e8c01cd470ff61ef65e0d22b67a7e76d8017e4fa6",
+      "sourcePages": [
+        4,
+        4
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 41,
+          "air": "448",
+          "categoryRank": "448",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "2615",
+          "categoryRank": "135",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "2616",
+          "categoryRank": "36",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 17,
+          "air": "989",
+          "categoryRank": "135",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Most Backward Class of Rajasthan (MBC-RJ)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "8321",
+          "categoryRank": "9",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "949",
+          "categoryRank": "75",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "5901",
+          "categoryRank": "40",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "General Category of Rajasthan (GC-RJ)",
+          "type": "horizontal",
+          "seats": 10,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Other Backward Class of Rajasthan (OBC-RJ)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "1345",
+          "categoryRank": "20",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Caste of Rajasthan (SC-RJ)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "2705",
+          "categoryRank": "9",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Tribe of Rajasthan (ST-RJ)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "PWD Scheduled Caste (PWD-SC)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "7983",
+          "categoryRank": "4",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "PWD Other Backward Caste (PWD-OBC)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "8443",
+          "categoryRank": "15",
+          "sourcePage": 4
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "label": "Hidayatullah National Law University (HNLU), Raipur",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-HidayatullahNationalLawUniversityHNLURaipur-2026.pdf",
+      "sourceSha256": "cb169d251487a99cf96b97f10353fc70881c253c74731db92d2d16078233ab59",
+      "sourcePages": [
+        4,
+        4
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 45,
+          "air": "775",
+          "categoryRank": "775",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 14,
+          "air": "3645",
+          "categoryRank": "224",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 7,
+          "air": "5479",
+          "categoryRank": "106",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 24,
+          "air": "1768",
+          "categoryRank": "263",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 14,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 5,
+          "air": "10474",
+          "categoryRank": "84",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Women Scheduled Caste (W-SC)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Women Scheduled Tribe (W-ST)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Women Other Backward Class (W-OBC)",
+          "type": "horizontal",
+          "seats": 7,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "label": "Gujarat National Law University (GNLU), Gandhinagar",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-GujaratNationalLawUniversityGNLUGandhinagar-2026.pdf",
+      "sourceSha256": "70ca63ecc07aab3408ea0cc7c18035fdbed6257748f242fa2f33cd3526e4026f",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 26,
+          "air": "342",
+          "categoryRank": "342",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "2843",
+          "categoryRank": "158",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "3442",
+          "categoryRank": "52",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "898",
+          "categoryRank": "71",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 14,
+          "air": "1282",
+          "categoryRank": "179",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 16,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "9383",
+          "categoryRank": "71",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Gujarat Domicile (GC-GJ)",
+          "type": "horizontal",
+          "seats": 13,
+          "air": "1521",
+          "categoryRank": "17",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "label": "Gujarat National Law University (GNLU), Silvassa",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-GujaratNationalLawUniversityGNLUSilvassa-2026.pdf",
+      "sourceSha256": "a64aad86577f6301ca1f99d878e67a16383f3971f27af11a361c99a0d2daf443",
+      "sourcePages": [
+        2,
+        2
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 15,
+          "air": "1001",
+          "categoryRank": "1001",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "4434",
+          "categoryRank": "302",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6634",
+          "categoryRank": "148",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "1638",
+          "categoryRank": "122",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "2076",
+          "categoryRank": "316",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 9,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "11032",
+          "categoryRank": "86",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "General Category of Dadra and Nagar Haveli and Daman and Diu (GC-DDN)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "9775",
+          "categoryRank": "5",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Other Backward Class of Dadra and Nagar Haveli and Daman and Diu (OBC-DDN)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste of Dadra and Nagar Haveli and Daman and Diu (SC-DDN)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe of Dadra and Nagar Haveli and Daman and Diu (ST-DDN)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 2
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "label": "Dr. Ram Manohar Lohiya National Law University (RMLNLU), Lucknow",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-DrRamManoharLohiyaNationalLawUniversityRMLNLULucknow-2026.pdf",
+      "sourceSha256": "460515347b54543843ba6ae72b41495a5ba86c317fb94b9e4f89d02205544e78",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 20,
+          "air": "290",
+          "categoryRank": "290",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Uttar Pradesh (EWS-UP)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "947",
+          "categoryRank": "12",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Uttar Pradesh (SC-UP)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "2774",
+          "categoryRank": "33",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Uttar Pradesh (ST-UP)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "5892",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class of Uttar Pradesh (OBC-UP)",
+          "type": "vertical",
+          "seats": 13,
+          "air": "1100",
+          "categoryRank": "42",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 10,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "5286",
+          "categoryRank": "31",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Sons/daughters of defence personnel deployed in UP or defence personnel of UP either retired or killed (CDP-UP)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "881",
+          "categoryRank": "5",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Dependents of Freedom Fighters of Uttar Pradesh (DFF-UP)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "1729",
+          "categoryRank": "1",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "label": "Rajiv Gandhi National University of Law (RGNUL), Punjab",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-RajivGandhiNationalUniversityofLawRGNULPunjab-2026.pdf",
+      "sourceSha256": "f3b2538b21c7d541d5c5a8a2e89b79e7a03948e8f628ea36d0deb25d0b98f4ad",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 60,
+          "air": "824",
+          "categoryRank": "824",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "3606",
+          "categoryRank": "220",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "6314",
+          "categoryRank": "141",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "8370",
+          "categoryRank": "61",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "label": "Chanakya National Law University (CNLU), Patna",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-ChanakyaNationalLawUniversityCNLUPatna-2026.pdf",
+      "sourceSha256": "54682dccde4d30beb1625a148cda9d69d637a9af50c254641dc47c022d8c995c",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 26,
+          "air": "968",
+          "categoryRank": "968",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Bihar (EWS-BH)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "1832",
+          "categoryRank": "22",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Bihar (SC-BR)",
+          "type": "vertical",
+          "seats": 11,
+          "air": "5356",
+          "categoryRank": "25",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Bihar (ST-BR)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "14916",
+          "categoryRank": "9",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Extremely Backward Classes of Bihar (EBC-BR)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "4859",
+          "categoryRank": "33",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Backward Classes of Bihar (BC-BR)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "2461",
+          "categoryRank": "31",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women of Backward Classes of Bihar (W-BC-BR)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "2624",
+          "categoryRank": "25",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "10103",
+          "categoryRank": "78",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "label": "The National University of Advanced Legal Studies (NUALS), Kochi",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-TheNationalUniversityofAdvancedLegalStudiesNUALSKochi-2026.pdf",
+      "sourceSha256": "2e2bf0012ddbe4f331d7c2b54120e27fe1ece49efe0e6df55561c9959792f201",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "Transgenders (Kerala) (T-KL)",
+          "type": "vertical",
+          "seats": 2,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 31,
+          "air": "1131",
+          "categoryRank": "1131",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General Category of Kerala (GC-KL)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "1367",
+          "categoryRank": "42",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Kerala (SC-KL)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "11498",
+          "categoryRank": "14",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Kerala (ST-KL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Ezhava, Thiyya, Billava (EZ-KL)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "2788",
+          "categoryRank": "7",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Muslims (MU-KL)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "2695",
+          "categoryRank": "6",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Other Backward Hindus (OBH-KL)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6027",
+          "categoryRank": "4",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Latin Catholic and Anglo Indian (LA-KL)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "2495",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Other Backward Christian (OBX-KL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "3057",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Kudumbi (KU-KL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Kusavan and related communities (KUS-KL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Dheevara and related communities (DV-KL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "4875",
+          "categoryRank": "2",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SEBC - Viswakarma and related communities (VK-KL)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "4498",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Kerala (EWS-KL)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "14642",
+          "categoryRank": "15",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "J&K Migrants (JKM)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "2510",
+          "categoryRank": "4",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "11998",
+          "categoryRank": "94",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "label": "National Law University Odisha (NLUO)",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawUniversityOdishaNLUO-2026.pdf",
+      "sourceSha256": "19f310f3a9a24075e21b27d708de66ff92109b1bdc97d49afa9cfd552ad6e51e",
+      "sourcePages": [
+        2,
+        2
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 19,
+          "air": "907",
+          "categoryRank": "907",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "3972",
+          "categoryRank": "249",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 11,
+          "air": "6818",
+          "categoryRank": "152",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Socially & Educationally Backward category (SEBC) of Odisha (SEBC-OD)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "8257",
+          "categoryRank": "10",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "10269",
+          "categoryRank": "81",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "General Category of Odisha (DOM-OD)",
+          "type": "horizontal",
+          "seats": 5,
+          "air": "998",
+          "categoryRank": "12",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste of Odisha (SC-OD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "8569",
+          "categoryRank": "8",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe of Odisha (ST-OD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "10870",
+          "categoryRank": "5",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Wards of Ex-Service Men (WXS)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "1191",
+          "categoryRank": "14",
+          "sourcePage": 2
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "label": "National University of Study and Research in Law (NUSRL), Ranchi",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalUniversityofStudyandResearchinLawNUSRLRanchi-2026.pdf",
+      "sourceSha256": "0b0ebe2c4b9144f63e9c1314e895e7b0ffbef1a5632c9763acb1eb201c63ec97",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 15,
+          "air": "1119",
+          "categoryRank": "1119",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "4228",
+          "categoryRank": "276",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6408",
+          "categoryRank": "143",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "1896",
+          "categoryRank": "286",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "J & K Residents (JKRES)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "1181",
+          "categoryRank": "4",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General Category of Jharkhand (GC-JD)",
+          "type": "vertical",
+          "seats": 15,
+          "air": "3215",
+          "categoryRank": "71",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Jharkhand (SC-JD)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "14097",
+          "categoryRank": "12",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Jharkhand (ST-JD)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "12078",
+          "categoryRank": "36",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Backward Classes of Jharkhand (BC-JD)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6465",
+          "categoryRank": "19",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Extremely Backward Classes of Jharkhand (EBC-JD)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "9340",
+          "categoryRank": "9",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "1442",
+          "categoryRank": "106",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Jharkhand (EWS-JD)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "14635",
+          "categoryRank": "17",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "5446",
+          "categoryRank": "32",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability of Jharkhand (PWD-JD)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "label": "National Law University and Judicial Academy (NLUJA), Assam",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawUniversityandJudicialAcademyNLUJAAssam-2026.pdf",
+      "sourceSha256": "cebdaee2362dda2cf47b4de98c52d474144fbfd0b09420618a804b1c107e3219",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 20,
+          "air": "1322",
+          "categoryRank": "1322",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Assam (SC-AS)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "12219",
+          "categoryRank": "12",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "OBC (NCL)/MOBC (NCL) of Assam (OBC-AS)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "10214",
+          "categoryRank": "12",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Wards of Defense Personnel posted in Assam (WDP-AS)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "8773",
+          "categoryRank": "9",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Assam (EWS-AS)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "2084",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "ST (Plains/Hills) of Assam (ST-AS)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "8876",
+          "categoryRank": "9",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "4805",
+          "categoryRank": "330",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "5103",
+          "categoryRank": "94",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "2258",
+          "categoryRank": "345",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "1953",
+          "categoryRank": "143",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Wards of J &K Migrants (WJKM)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "11026",
+          "categoryRank": "19",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Permanent Residents of Assam (GC-AS)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "1563",
+          "categoryRank": "8",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "label": "Damodaram Sanjivayya National Law University (DSNLU), Visakhapatnam",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-DamodaramSanjivayyaNationalLawUniversityDSNLUVisakhapatnam-2026.pdf",
+      "sourceSha256": "3716732c926278ceb5b9276f4d860bd49cfe157dd81f15ad286bb0fce4697e8c",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "1279",
+          "categoryRank": "1279",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "1922",
+          "categoryRank": "141",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General Category of Andhra Pradesh (GC-AP)",
+          "type": "vertical",
+          "seats": 15,
+          "air": "4657",
+          "categoryRank": "59",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section of Andhra Pradesh (EWS-AP)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "8267",
+          "categoryRank": "13",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Andhra Pradesh (ST-AP)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "10712",
+          "categoryRank": "7",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "BC (Group-A) of Andhra Pradesh (BC-A-AP)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6774",
+          "categoryRank": "9",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "BC (Group-B) of Andhra Pradesh (BC-B-AP)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "7315",
+          "categoryRank": "12",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "BC (Group-D) of Andhra Pradesh (BC-D-AP)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "5821",
+          "categoryRank": "8",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "BC (Group-E) of Andhra Pradesh (BC-E-AP)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "8527",
+          "categoryRank": "6",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "4371",
+          "categoryRank": "292",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6053",
+          "categoryRank": "135",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "2199",
+          "categoryRank": "335",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SC-AP (Group 1) (SC-AP-G1)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "13231",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SC-AP (Group 2) (SC-AP-G2)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "5620",
+          "categoryRank": "2",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "SC-AP (Group 3) (SC-AP-G3)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "5471",
+          "categoryRank": "7",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women of Andhra Pradesh (W-AP)",
+          "type": "horizontal",
+          "seats": 11,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "15535",
+          "categoryRank": "122",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Children of Armed Personnel (CAP) of Andhra Pradesh (CAP-AP)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "National Cadet Corps (NCC) of Andhra Pradesh (NCC-AP)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Eminent Sports Persons of Andhra Pradesh (ESP-AP)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "12513",
+          "categoryRank": "6",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "label": "Tamil Nadu National Law University (TNNLU), Tiruchirappalli",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-TamilNaduNationalLawUniversityTNNLUTiruchirappalli-2026.pdf",
+      "sourceSha256": "64d52ed83db6c4f0b3cf00bccb53487e061ff5a30748ea4aa3e9e7b3bd9bd6e5",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "1361",
+          "categoryRank": "1361",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "4699",
+          "categoryRank": "323",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "6479",
+          "categoryRank": "145",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General Category of Tamil Nadu (GC-TN)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "2988",
+          "categoryRank": "77",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (Arunthathiyars) of Tamil Nadu (SCA-TN)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "7823",
+          "categoryRank": "4",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (Others) of Tamil Nadu (SCO-TN)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "5623",
+          "categoryRank": "20",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Backward Class (other than Backward Classes Muslims) of Tamil Nadu (BCO-TN)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "3788",
+          "categoryRank": "46",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Backward Class (Muslim) of Tamil Nadu (BCM-TN)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "3267",
+          "categoryRank": "5",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Most Backward Class and Denotified Communities of Tamil Nadu (MBC-DNC-TN)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "4205",
+          "categoryRank": "18",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "2708",
+          "categoryRank": "418",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability of Tamil Nadu (PWD-TN)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "label": "Maharashtra National Law University (MNLU), Mumbai",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-MaharashtraNationalLawUniversityMNLUMumbai-2026.pdf",
+      "sourceSha256": "12b516e1219a386c52bd49809a77a7130fe91cef614834304d6b0adebbbd6c40",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "458",
+          "categoryRank": "458",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Maharashtra (EWS-MH)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "3252",
+          "categoryRank": "8",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Maharashtra (SC-MH)",
+          "type": "vertical",
+          "seats": 7,
+          "air": "3827",
+          "categoryRank": "16",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Maharashtra (ST-MH)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "11147",
+          "categoryRank": "11",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class of Maharashtra (OBC-MH)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "2952",
+          "categoryRank": "17",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Denotified Tribes (A) of Maharashtra (DTA-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "6609",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Nomadic Tribes (B) of Maharashtra (NTB-MH)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "7407",
+          "categoryRank": "2",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Nomadic Tribes (C) of Maharashtra (NTC-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "3952",
+          "categoryRank": "6",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Nomadic Tribes (D) of Maharashtra (NTD-MH)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "3462",
+          "categoryRank": "2",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Special Backward Class of Maharashtra (SBC-MH)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "1597",
+          "categoryRank": "1",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Socially & Educationally Backward category (SEBC) (SEBC-MH)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "3577",
+          "categoryRank": "6",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 15,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Wards of Ex Servicemen/ Defence Personnel (XS-MH)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "908",
+          "categoryRank": "25",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "9409",
+          "categoryRank": "73",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "label": "Maharashtra National Law University (MNLU), Nagpur",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-MaharashtraNationalLawUniversityMNLUNagpur-2026.pdf",
+      "sourceSha256": "c78bc3f65cc447539762b1fa681d312ad421b5ce5a92789bef0285b182e03cbc",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 17,
+          "air": "1108",
+          "categoryRank": "1108",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Maharashtra (SC-MH)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "7363",
+          "categoryRank": "49",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Maharashtra (ST-MH)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "11838",
+          "categoryRank": "15",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class of Maharashtra (OBC-MH)",
+          "type": "vertical",
+          "seats": 11,
+          "air": "6454",
+          "categoryRank": "50",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Denotified Tribes (A) of Maharashtra (DTA-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "10080",
+          "categoryRank": "7",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Nomadic Tribes (B) of Maharashtra (NTB-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "13651",
+          "categoryRank": "10",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Nomadic Tribes (C) of Maharashtra (NTC-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "9125",
+          "categoryRank": "10",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Maharashtra (EWS-MH)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "5303",
+          "categoryRank": "18",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Nomadic Tribes (D) of Maharashtra (NTD-MH)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "4591",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Special Backward Class of Maharashtra (SBC-MH)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "5502",
+          "categoryRank": "3",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Socially & Educationally Backward category (SEBC) (SEBC-MH)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "11562",
+          "categoryRank": "26",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "12127",
+          "categoryRank": "96",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 18,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Wards of Ex Servicemen/ Defence Personnel (XS-MH)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "2522",
+          "categoryRank": "75",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "label": "Maharashtra National Law University (MNLU), Chhatrapati Sambhajinagar",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-MaharashtraNationalLawUniversityMNLUChhatrapatiSambhajinagar-2026.pdf",
+      "sourceSha256": "3b34b11d07ba0e3bf249e5b0742bff72f14a31fb1106c166d36875c136b7c2cd",
+      "sourcePages": [
+        5,
+        5
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 34,
+          "air": "1726",
+          "categoryRank": "1726",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "EWS of Maharashtra (EWS-MH)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "9390",
+          "categoryRank": "42",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste of Maharashtra (SC-MH)",
+          "type": "vertical",
+          "seats": 16,
+          "air": "10563",
+          "categoryRank": "102",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Tribe of Maharashtra (ST-MH)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "15650",
+          "categoryRank": "22",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Other Backward Class of Maharashtra (OBC-MH)",
+          "type": "vertical",
+          "seats": 22,
+          "air": "9827",
+          "categoryRank": "109",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Denotified Tribes (A) of Maharashtra (DTA-MH)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "12101",
+          "categoryRank": "12",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Nomadic Tribes (B) of Maharashtra (NTB-MH)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "14552",
+          "categoryRank": "13",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Nomadic Tribes (C) of Maharashtra (NTC-MH)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "10271",
+          "categoryRank": "14",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Nomadic Tribes (D) of Maharashtra (NTD-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "4732",
+          "categoryRank": "5",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Special Backward Class of Maharashtra (SBC-MH)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "9149",
+          "categoryRank": "6",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Socially & Educationally Backward category (SEBC) (SEBC-MH)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "15851",
+          "categoryRank": "40",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 36,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Wards of Ex Servicemen/ Defence Personnel (XS-MH)",
+          "type": "horizontal",
+          "seats": 6,
+          "air": "4788",
+          "categoryRank": "159",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Person With Disability of Maharashtra (PWD-MH)",
+          "type": "horizontal",
+          "seats": 6,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Orphan of MH (OR-MH)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "label": "Himachal Pradesh National Law University (HPNLU), Shimla",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-HimachalPradeshNationalLawUniversityHPNLUShimla-2026.pdf",
+      "sourceSha256": "3a17809256f3f990be3806384bbed1b1b245fc98c2083c2f00f0f901e3619b0e",
+      "sourcePages": [
+        4,
+        4
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 62,
+          "air": "1655",
+          "categoryRank": "1655",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "4758",
+          "categoryRank": "326",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "6781",
+          "categoryRank": "151",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "2254",
+          "categoryRank": "172",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "EWS of Himachal Pradesh (EWS-HP)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "11671",
+          "categoryRank": "5",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "14766",
+          "categoryRank": "116",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Himachal Pradesh Domicile (GC-HP)",
+          "type": "horizontal",
+          "seats": 15,
+          "air": "7326",
+          "categoryRank": "84",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Wards of Serving/Retired/Defence Personnel (WSRD-HP)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "SC of Himachal Pradesh (SC-HP)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "10576",
+          "categoryRank": "18",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "ST of Himachal Pradesh (ST-HP)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "13545",
+          "categoryRank": "13",
+          "sourcePage": 4
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 16,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 4
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "label": "Dharmashastra National Law University (MPDNLU), Jabalpur",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-DharmashastraNationalLawUniversityMPDNLUJabalpur-2026.pdf",
+      "sourceSha256": "b7df05ea1b52aa1167c98889d829c980ebb9ca51a8846df8f35a66ae4dec197b",
+      "sourcePages": [
+        3,
+        3
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 30,
+          "air": "1660",
+          "categoryRank": "1660",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 8,
+          "air": "2316",
+          "categoryRank": "352",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "5011",
+          "categoryRank": "348",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 12,
+          "air": "7488",
+          "categoryRank": "180",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "2555",
+          "categoryRank": "194",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "J & K Residents (JKRES)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "3885",
+          "categoryRank": "23",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 9,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "12830",
+          "categoryRank": "106",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Son/Grandson/Daughter/Grand daughter of freedom fighter Or Wards of war martyr of Defense personnel and permanently disabled personnel of Indian forces / depended children of the ex-servicemen of CRPF / Indian army (CDFP-MP)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "8545",
+          "categoryRank": "9",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Caste of Madhya Pradesh (SC-MP)",
+          "type": "horizontal",
+          "seats": 5,
+          "air": "7022",
+          "categoryRank": "37",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Scheduled Tribe of Madhya Pradesh (ST-MP)",
+          "type": "horizontal",
+          "seats": 6,
+          "air": "13480",
+          "categoryRank": "45",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Other Backward Class of Madhya Pradesh (OBC-MP)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "3117",
+          "categoryRank": "43",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "EWS of Madhya Pradesh (EWS-MP)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "3319",
+          "categoryRank": "32",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "General category of Madhya Pradesh (GC-MP)",
+          "type": "horizontal",
+          "seats": 15,
+          "air": "1723",
+          "categoryRank": "178",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women Scheduled Caste (W-SC)",
+          "type": "horizontal",
+          "seats": 4,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women Scheduled Tribe (W-ST)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        },
+        {
+          "reservation": "Women Other Backward Class (W-OBC)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 3
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "label": "National Law University (DBRANLU), Sonepat",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawUniversityDBRANLUSonepat-2026.pdf",
+      "sourceSha256": "0563e34efeb557de437d7f4b5898decf7b091e59e1c1647f4f8d8bba8c7be669",
+      "sourcePages": [
+        5,
+        5
+      ],
+      "cutoffs": [
+        {
+          "reservation": "BC-A of Haryana (BC-A-HR)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "5391",
+          "categoryRank": "14",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "BC-B of Haryana (BC-B-HR)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "8251",
+          "categoryRank": "30",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Deprived Scheduled Castes of Haryana (DSC-HR)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "9105",
+          "categoryRank": "8",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "2827",
+          "categoryRank": "204",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "General Category of Haryana (GC-HR)",
+          "type": "vertical",
+          "seats": 10,
+          "air": "3235",
+          "categoryRank": "179",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 41,
+          "air": "1996",
+          "categoryRank": "1996",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 24,
+          "air": "3526",
+          "categoryRank": "546",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 13,
+          "air": "5655",
+          "categoryRank": "404",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Caste of Haryana (SC-HR)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "6412",
+          "categoryRank": "26",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 7,
+          "air": "8320",
+          "categoryRank": "212",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Ward of Land owners of RGEC [WL] (WLRGEC-HR)",
+          "type": "vertical",
+          "seats": 6,
+          "air": "5287",
+          "categoryRank": "4",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "EWS of Haryana (EWS-HR)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "3751",
+          "categoryRank": "19",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "10699",
+          "categoryRank": "85",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "Person With Disability of Haryana (PWD-HR)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "PWD Scheduled Caste (PWD-SC)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "PWD Scheduled Tribe (PWD-ST)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        },
+        {
+          "reservation": "PWD Other Backward Caste (PWD-OBC)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 5
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "label": "National Law University Tripura (NLUT), Agartala",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawUniversityTripuraNLUTAgartala-2026.pdf",
+      "sourceSha256": "8ee46e6eee62fff5044c4a9f068e7fd37bb58e0831f7bc6ea3d78d677ae3d4b3",
+      "sourcePages": [
+        2,
+        2
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 25,
+          "air": "2060",
+          "categoryRank": "2060",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste of Tripura (SC-TR)",
+          "type": "vertical",
+          "seats": 9,
+          "air": "15804",
+          "categoryRank": "10",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe of Tripura (ST-TR)",
+          "type": "vertical",
+          "seats": 16,
+          "air": "15751",
+          "categoryRank": "30",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 3,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "General Category of Tripura (GC-TR)",
+          "type": "horizontal",
+          "seats": 8,
+          "air": "7280",
+          "categoryRank": "18",
+          "sourcePage": 2
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "label": "Dr. Rajendra Prasad National Law University (RPNLUP), Prayagraj",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-DrRajendraPrasadNationalLawUniversityRPNLUPPrayagraj-2026.pdf",
+      "sourceSha256": "d000ea6fdaa3b234d76cb2cefcd98f4ee9ec712a4eead82ded8cf6ee85aa5da3",
+      "sourcePages": [
+        1,
+        1
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "811",
+          "categoryRank": "811",
+          "sourcePage": 1
+        },
+        {
+          "reservation": "EWS of Uttar Pradesh (EWS-UP)",
+          "type": "vertical",
+          "seats": 1,
+          "air": "2072",
+          "categoryRank": "28",
+          "sourcePage": 1
+        },
+        {
+          "reservation": "Other Backward Class of Uttar Pradesh (OBC-UP)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "1733",
+          "categoryRank": "70",
+          "sourcePage": 1
+        },
+        {
+          "reservation": "Scheduled Caste of Uttar Pradesh (SC-UP)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "3828",
+          "categoryRank": "51",
+          "sourcePage": 1
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 1
+        },
+        {
+          "reservation": "Person With Disability of Uttarpradesh (PWD-UP)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "10247",
+          "categoryRank": "11",
+          "sourcePage": 1
+        },
+        {
+          "reservation": "Sons/daughters of defence personnel deployed in UP or defence personnel of UP either retired or killed (CDP-UP)",
+          "type": "horizontal",
+          "seats": 1,
+          "air": "2192",
+          "categoryRank": "16",
+          "sourcePage": 1
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "label": "India International University of Legal Education and Research Goa - LL.M.",
+      "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-IndiaInternationalUniversityofLegalEducationandResearchGoaLLM-2026.pdf",
+      "sourceSha256": "c562b31b22eaba2e8e3486a8a1ec7a1367bdb46a6ddbc9769376dc5c24dfc95f",
+      "sourcePages": [
+        2,
+        2
+      ],
+      "cutoffs": [
+        {
+          "reservation": "General (General)",
+          "type": "vertical",
+          "seats": 16,
+          "air": "1882",
+          "categoryRank": "1882",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste (SC)",
+          "type": "vertical",
+          "seats": 5,
+          "air": "4694",
+          "categoryRank": "322",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe (ST)",
+          "type": "vertical",
+          "seats": 2,
+          "air": "5611",
+          "categoryRank": "117",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Other Backward Class (OBC)",
+          "type": "vertical",
+          "seats": 9,
+          "air": "2875",
+          "categoryRank": "447",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Economically Weaker Section (EWS)",
+          "type": "vertical",
+          "seats": 3,
+          "air": "2888",
+          "categoryRank": "209",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "General Category of Goa (GC-GA)",
+          "type": "vertical",
+          "seats": 4,
+          "air": "5661",
+          "categoryRank": "4",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Caste of Goa (SC-GA)",
+          "type": "vertical",
+          "seats": 1,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Scheduled Tribe of Goa (ST-GA)",
+          "type": "vertical",
+          "seats": 1,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Other Backward Class of Goa (OBC-GA)",
+          "type": "vertical",
+          "seats": 2,
+          "air": null,
+          "categoryRank": "-",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Person With Disability (PWD)",
+          "type": "horizontal",
+          "seats": 2,
+          "air": "8421",
+          "categoryRank": "62",
+          "sourcePage": 2
+        },
+        {
+          "reservation": "Women (W)",
+          "type": "horizontal",
+          "seats": 13,
+          "air": "**",
+          "categoryRank": "**",
+          "sourcePage": 2
+        }
+      ]
+    }
+  ]
+}

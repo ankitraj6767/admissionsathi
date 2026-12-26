@@ -1,0 +1,3117 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "scope": "Distinct regulator-specific approved annual intake snapshots and original counselling-round seat counts. No current vacancy or admission eligibility inference.",
+  "sources": {
+    "nmc2026": {
+      "kind": "regulator-approved-intake",
+      "academicYear": "2026-27",
+      "asOf": "2026-09-18",
+      "noticeDate": "2026-09-21",
+      "sourceUrl": "https://nmc.org.in/final-seat-matrix",
+      "sourceScope": "MBBS approved annual intake excluding Institutes of National Importance (INIs); subject to competent-authority revisions.",
+      "pdfSha256": "46d8b688fc3d38fe65a21d7f21e0133db78db1f95619f910d3d08dd66d4e4425"
+    },
+    "nmc2025": {
+      "kind": "regulator-historical-intake",
+      "academicYear": "2025-26",
+      "asOf": "2025-12-03",
+      "noticeDate": "2025-12-11",
+      "sourceUrl": "https://nmc.org.in/whats-new/download/910",
+      "sourceScope": "Historical final MBBS seat matrix including AIIMS, INIs and JIPMER. Not current approved intake.",
+      "pdfSha256": "02d4f8d122bccefb3d703d432309fb221c2c27179f54930c6e26cb4f10d0e1fc"
+    },
+    "mcc2026": {
+      "kind": "counselling-round-matrix",
+      "academicYear": "2026-27",
+      "round": "Round 1",
+      "sourceDate": "2026-08-07",
+      "sourceDateKind": "PDF creation metadata; not an independently printed publication date",
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/202608071226580477.pdf",
+      "sourceIndex": "https://mcc.nic.in/current-events-ug/page/2/",
+      "sourceScope": "Original NEET UG 2026 Round 1 matrix by exact institution code, course, quota, category and seat gender; not current vacancies, admissions, regulator sanctioned intake or eligibility.",
+      "pdfSha256": "f8cb1b78e3631600523e6ce8c4aab53284dd7230041d1c0cd0ad18bf91092aee",
+      "sourceCategoryRows": 3493,
+      "sourceInstitutionCodes": 606,
+      "sourcePrintedTotalSeats": 31728
+    }
+  },
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-D-N-15",
+        "name": "All India Institute of Medical Sciences, Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://www.aiims.edu/?lang=en",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 101,
+          "sourcePage": 6,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, New Delhi",
+          "printedState": "Delhi",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 132
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200502",
+          "printedInstitution": "AIIMS, New Delhi, ANSARI NAGAR EAST, AUROBINDO MARG, NEW DELHI 110029 (200502)",
+          "printedState": "Delhi",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Foreign Country Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 7,
+              "sourcePage": 38,
+              "sourceTableRow": 9
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200502",
+          "printedInstitution": "AIIMS, New Delhi, ANSARI NAGAR EAST, AUROBINDO MARG, NEW DELHI 110029 (200502)",
+          "printedState": "Delhi",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 31,
+              "sourcePage": 38,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 39,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 39,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 39,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 39,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 39,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 39,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 39,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 10,
+              "sourcePage": 39,
+              "sourceTableRow": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0691",
+        "name": "All India Institute of Medical Sciences Rishikesh",
+        "city": "Rishikesh",
+        "state": "Uttarakhand",
+        "officialWebsite": "https://aiimsrishikesh.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 769,
+          "sourcePage": 29,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Rishikesh",
+          "printedState": "Uttarakhand",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200507",
+          "printedInstitution": "AIIMS, Rishikesh , ALL INDIA INSTITUTE OF MEDICAL SCIENCES, RISHIKESH Uttarakhand - 249203 (200507)",
+          "printedState": "Uttarakhand",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 33,
+              "sourcePage": 278,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 278,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 278,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 278,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 49,
+              "sourcePage": 278,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 278,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 278,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 278,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 279,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 279,
+              "sourceTableRow": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0688",
+        "name": "All India Institute of Medical Sciences Bhubaneswar",
+        "city": "Khordha",
+        "state": "Odisha",
+        "officialWebsite": "https://aiimsbhubaneswar.nic.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 441,
+          "sourcePage": 17,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Bhubaneswar",
+          "printedState": "Odisha",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200504",
+          "printedInstitution": "AIIMS, Bhubaneswar, AT - Sijua, POST - DUMUDUMA, BHUBANESWAR-751019 (200504)",
+          "printedState": "Odisha",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 164,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 164,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 164,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 49,
+              "sourcePage": 164,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 164,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 19,
+              "sourcePage": 164,
+              "sourceTableRow": 16
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 164,
+              "sourceTableRow": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0689",
+        "name": "All India Institute of Medical Sciences Jodhpur",
+        "city": "Jodhpur",
+        "state": "Rajasthan",
+        "officialWebsite": "https://www.aiimsjodhpur.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 484,
+          "sourcePage": 19,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Jodhpur",
+          "printedState": "Rajasthan",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 150
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200505",
+          "printedInstitution": "AIIMS, Jodhpur, BASNI PHASE - II, JODHPUR-342005 (200505)",
+          "printedState": "Rajasthan",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 38,
+              "sourcePage": 182,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 182,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 15,
+              "sourcePage": 182,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 58,
+              "sourcePage": 182,
+              "sourceTableRow": 16
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 182,
+              "sourceTableRow": 17
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 22,
+              "sourcePage": 182,
+              "sourceTableRow": 18
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 182,
+              "sourceTableRow": 19
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 183,
+              "sourceTableRow": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0687",
+        "name": "All India Institute of Medical Sciences Bhopal",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "officialWebsite": "https://www.aiimsbhopal.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 312,
+          "sourcePage": 13,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Bhopal",
+          "printedState": "Madhya Pradesh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200503",
+          "printedInstitution": "AIIMS-Bhopal,, SAKET NAGAR BHOPAL (200503)",
+          "printedState": "Madhya Pradesh",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 33,
+              "sourcePage": 121,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 121,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 121,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 121,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 49,
+              "sourcePage": 121,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 121,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 121,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 121,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 121,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 121,
+              "sourceTableRow": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0686",
+        "name": "All India Institute of Medical Sciences Patna",
+        "city": "Patna",
+        "state": "Bihar",
+        "officialWebsite": "https://aiimspatna.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 58,
+          "sourcePage": 4,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Patna",
+          "printedState": "Bihar",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200508",
+          "printedInstitution": "AIIMS, Patna, Phulwarisharif, Patna, Bihar-801507 (200508)",
+          "printedState": "Bihar",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 22,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 22,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 22,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 22,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 22,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 22,
+              "sourceTableRow": 16
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 17,
+              "sourcePage": 22,
+              "sourceTableRow": 17
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 22,
+              "sourceTableRow": 18
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 10,
+              "sourcePage": 23,
+              "sourceTableRow": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0690",
+        "name": "All India Institute of Medical Sciences Raipur",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "officialWebsite": "https://aiimsraipur.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 84,
+          "sourcePage": 5,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Raipur",
+          "printedState": "Chattisgarh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200506",
+          "printedInstitution": "AIIMS, Raipur, Tatibandh, G E Road, Raipur Chhattisgarh, Pin - 492099 (200506)",
+          "printedState": "Chhattisgarh",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 33,
+              "sourcePage": 29,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 29,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 29,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 29,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 29,
+              "sourceTableRow": 16
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 30,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 30,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 30,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 30,
+              "sourceTableRow": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-mangalagiri",
+        "name": "All India Institute of Medical Sciences Mangalagiri",
+        "city": "Mangalagiri",
+        "state": "Andhra Pradesh",
+        "officialWebsite": "https://www.aiimsmangalagiri.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+        "locationSourceUrl": "https://www.aiimsmangalagiri.edu.in/service-opd/"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 3,
+          "sourcePage": 3,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Mangalagiri, Vijayawada",
+          "printedState": "Andhra Pradesh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200510",
+          "printedInstitution": "AIIMS Mangalagiri , ALL INDIA INSTITUTE OF MEDICAL SCIENCES NEAR TADEPALLI MANGALAGIRI GUNTUR (Dt) ANDHRA PRADESH (200510)",
+          "printedState": "Andhra Pradesh",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 2,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 2,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 2,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 2,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 2,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 2,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 3,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 3,
+              "sourceTableRow": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-deoghar",
+        "name": "All India Institute of Medical Sciences Deoghar",
+        "city": "Devipur",
+        "state": "Jharkhand",
+        "officialWebsite": "https://www.aiimsdeoghar.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+        "locationSourceUrl": "https://www.aiimsdeoghar.edu.in/home/contact"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 194,
+          "sourcePage": 9,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Deoghar",
+          "printedState": "Jharkhand",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200512",
+          "printedInstitution": "AIIMS, Deogarh , AIIMS Deoghar Devipur, Jharkhand India, PIN - 814152 (200512)",
+          "printedState": "Jharkhand",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 31,
+              "sourcePage": 85,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 85,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 13,
+              "sourcePage": 85,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 85,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 85,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 85,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 85,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 85,
+              "sourceTableRow": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-bilaspur",
+        "name": "All India Institute of Medical Sciences Bilaspur",
+        "city": "Bilaspur",
+        "state": "Himachal Pradesh",
+        "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+        "locationSourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-11/Notice.pdf#page=1"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 173,
+          "sourcePage": 8,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Bilaspur",
+          "printedState": "Himachal Pradesh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200530",
+          "printedInstitution": "AIIMS Bilaspur Changar Palasiyan, Himachal Pradesh, All India Institute of Medical Sciences AIIMS Bilaspur Kothipura BILASPUR Himachal Pradesh 174001 (200530)",
+          "printedState": "Himachal Pradesh",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 33,
+              "sourcePage": 74,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 74,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 74,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 74,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 74,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 75,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 17,
+              "sourcePage": 75,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 75,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 75,
+              "sourceTableRow": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-guwahati",
+        "name": "All India Institute of Medical Sciences Guwahati",
+        "city": "Changsari",
+        "state": "Assam",
+        "officialWebsite": "https://aiimsguwahati.ac.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+        "locationSourceUrl": "https://aiimsguwahati.ac.in/page/about"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 42,
+          "sourcePage": 4,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Guwahati",
+          "printedState": "Assam",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200519",
+          "printedInstitution": "AIIMS Guwahati, PO-CHANGSARI, DISTRICT-KAMRUP (200519)",
+          "printedState": "Assam",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 26,
+              "sourcePage": 14,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 14,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 14,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 14,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 39,
+              "sourcePage": 14,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 14,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 14,
+              "sourcePage": 14,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 14,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 6,
+              "sourcePage": 14,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 14,
+              "sourceTableRow": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-bathinda",
+        "name": "All India Institute of Medical Sciences Bathinda",
+        "city": "Bathinda",
+        "state": "Punjab",
+        "officialWebsite": "https://aiimsbathinda.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+        "locationSourceUrl": "https://aiimsbathinda.edu.in/Contact.aspx"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 471,
+          "sourcePage": 19,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Bhatinda",
+          "printedState": "Punjab",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200511",
+          "printedInstitution": "AIIMS Bathinda , Jodhpur Romana near Giani Zail Singh College Mandi Dabwali Road Bathinda (200511)",
+          "printedState": "Punjab",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 178,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 178,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 178,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 178,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 49,
+              "sourcePage": 178,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 178,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 17,
+              "sourcePage": 179,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 179,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 179,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 179,
+              "sourceTableRow": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-gorakhpur",
+        "name": "All India Institute of Medical Sciences Gorakhpur",
+        "city": "Gorakhpur",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://aiimsgorakhpur.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+        "locationSourceUrl": "https://aiimsgorakhpur.edu.in/"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 681,
+          "sourcePage": 26,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Gorakhpur",
+          "printedState": "Uttar Pradesh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200513",
+          "printedInstitution": "AIIMS, Gorakhpur , AIIMS Gorakhpur, Medical College Building, Kunraghat, Gorakhpur (200513)",
+          "printedState": "Uttar Pradesh",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 249,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 249,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 249,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 249,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 249,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 249,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 249,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 249,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 10,
+              "sourcePage": 249,
+              "sourceTableRow": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-raebareli",
+        "name": "All India Institute of Medical Sciences Raebareli",
+        "city": "Raebareli",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://aiimsrbl.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index4.php?font=Normal&lang=1&level=0&lid=108&linkid=81",
+        "locationSourceUrl": "https://recruitment.aiimsrbl.edu.in/"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 682,
+          "sourcePage": 26,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Rae Bareli",
+          "printedState": "Uttar Pradesh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200516",
+          "printedInstitution": "AIIMS, Rai Bareli , All India Institute of Medical Sciences Raebareli (200516)",
+          "printedState": "Uttar Pradesh",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 249,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 249,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 13,
+              "sourcePage": 250,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 47,
+              "sourcePage": 250,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 250,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 250,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 250,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 250,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 250,
+              "sourceTableRow": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-bibinagar",
+        "name": "All India Institute of Medical Sciences Bibinagar",
+        "city": "Bibinagar",
+        "state": "Telangana",
+        "officialWebsite": "https://aiimsbibinagar.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+        "locationSourceUrl": "https://aiimsbibinagar.edu.in/pdf/AiimsBibinagarLocation.pdf#page=1"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 612,
+          "sourcePage": 23,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Bibinagar",
+          "printedState": "Telangana",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200517",
+          "printedInstitution": "AIIMS, Bibi Nagar, Hyderabad, AIIMS Bibinagar (Hyderabad Metropolitan Region) Telangana 508126 (200517)",
+          "printedState": "Telangana",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 25,
+              "sourcePage": 227,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 227,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 10,
+              "sourcePage": 227,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 39,
+              "sourcePage": 227,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 227,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 14,
+              "sourcePage": 227,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 227,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 6,
+              "sourcePage": 227,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 227,
+              "sourceTableRow": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-kalyani",
+        "name": "All India Institute of Medical Sciences Kalyani",
+        "city": "Kalyani",
+        "state": "West Bengal",
+        "officialWebsite": "https://aiimskalyani.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+        "locationSourceUrl": "https://recruitments.aiimskalyani.edu.in/"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 779,
+          "sourcePage": 29,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Kalyani, Nadia",
+          "printedState": "West Bengal",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200514",
+          "printedInstitution": "AIIMS, Kalyani, NH-34 Connector, Basantapur, Saguna, Kalyani, 741245, West Bengal, India (200514)",
+          "printedState": "West Bengal",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 281,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 282,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 13,
+              "sourcePage": 282,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 48,
+              "sourcePage": 282,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 282,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 282,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 282,
+              "sourceTableRow": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-nagpur",
+        "name": "All India Institute of Medical Sciences Nagpur",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "officialWebsite": "https://aiimsnagpur.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+        "locationSourceUrl": "https://aiimsnagpur.edu.in/about-us"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 347,
+          "sourcePage": 14,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Nagpur",
+          "printedState": "Maharashtra",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200509",
+          "printedInstitution": "AIIMS, Nagpur, PLOT NO 2 SECTOR 20 MIHAN NAGPUR (200509)",
+          "printedState": "Maharashtra",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 131,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 131,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 131,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 131,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 47,
+              "sourcePage": 132,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 132,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 17,
+              "sourcePage": 132,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 132,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 10,
+              "sourcePage": 132,
+              "sourceTableRow": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-rajkot",
+        "name": "All India Institute of Medical Sciences Rajkot",
+        "city": "Khandheri",
+        "state": "Gujarat",
+        "officialWebsite": "https://aiimsrajkot.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+        "locationSourceUrl": "https://recruite.aiimsrajkot.edu.in/contact"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 113,
+          "sourcePage": 6,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Rajkot",
+          "printedState": "Gujarat",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 75
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200520",
+          "printedInstitution": "AIIMS Rajkot, Admission cell, Academic section, First floor, Academic block, Permanent Campus, AIIMS Rajkot, Khand (200520)",
+          "printedState": "Gujarat",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 20,
+              "sourcePage": 58,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 58,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 7,
+              "sourcePage": 58,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 29,
+              "sourcePage": 58,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 58,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 58,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 5,
+              "sourcePage": 58,
+              "sourceTableRow": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-aiims-jammu",
+        "name": "All India Institute of Medical Sciences Jammu",
+        "city": "Vijaypur",
+        "state": "Jammu and Kashmir",
+        "officialWebsite": "https://www.aiimsjammu.edu.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.pmssy.mohfw.gov.in/index.php?slide=146",
+        "locationSourceUrl": "https://www.aiimsjammu.edu.in/wp-content/uploads/2024/08/Order-No-145-CME-on-Haemovigilance-Programme-of-India.pdf#page=2"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2025",
+          "serial": 181,
+          "sourcePage": 9,
+          "institutionCode": null,
+          "printedInstitution": "All India Institute of Medical Sciences, Vijaypur",
+          "printedState": "Jammu & Kashmir",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200518",
+          "printedInstitution": "AIIMS Jammu, AIIMS, Vijaypur, Jammu, Jammu and Kashmir (200518)",
+          "printedState": "Jammu And Kashmir",
+          "institutionTypeAsListed": "All India Institute Of Medical Science(AIIMS)",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 32,
+              "sourcePage": 79,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 79,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 79,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 79,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 49,
+              "sourcePage": 79,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 79,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 18,
+              "sourcePage": 79,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 79,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 79,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "ST PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 79,
+              "sourceTableRow": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0368",
+        "name": "Jawaharlal Institute of Post Graduate Medical Education & Research",
+        "city": "Puducherry",
+        "state": "Puducherry",
+        "officialWebsite": "https://jipmer.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200521",
+          "printedInstitution": "JIPMER PUDUCHERRY, Dhanvantari Nagar Gorimedu Puducherry (200521)",
+          "printedState": "Puducherry",
+          "institutionTypeAsListed": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+          "quotaAsListed": "Internal -Puducherry UT Domicile",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 176,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 176,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 4,
+              "sourcePage": 176,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 21,
+              "sourcePage": 176,
+              "sourceTableRow": 16
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 177,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 7,
+              "sourcePage": 177,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 177,
+              "sourceTableRow": 5
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200521",
+          "printedInstitution": "JIPMER PUDUCHERRY, Dhanvantari Nagar Gorimedu Puducherry (200521)",
+          "printedState": "Puducherry",
+          "institutionTypeAsListed": "Jawaharlal Institute of Postgraduate Medical Education and Research",
+          "quotaAsListed": "Open Seat Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 34,
+              "sourcePage": 177,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 177,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 12,
+              "sourcePage": 177,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "EW PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 177,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 51,
+              "sourcePage": 177,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 177,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 19,
+              "sourcePage": 177,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "SC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 177,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 11,
+              "sourcePage": 177,
+              "sourceTableRow": 14
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-C-45654",
+        "name": "Christian Medical College",
+        "city": "Vellore",
+        "state": "Tamil Nadu",
+        "officialWebsite": "https://www.cmch-vellore.edu/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2026",
+          "serial": 593,
+          "sourcePage": 22,
+          "institutionCode": "TN/008/P/4",
+          "printedInstitution": "Christian Medical College, Vellore",
+          "printedState": "Tamil Nadu",
+          "managementAsListed": "Private",
+          "renewedSeats": 100,
+          "increasedSeats": 0,
+          "totalApprovedSeats": 100
+        },
+        {
+          "sourceKey": "nmc2025",
+          "serial": 542,
+          "sourcePage": 21,
+          "institutionCode": null,
+          "printedInstitution": "Christian Medical College, Vellore",
+          "printedState": "Tamil Nadu",
+          "managementAsListed": "Trust",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 100
+        }
+      ],
+      "mccRound1Quotas": []
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-U-0523",
+        "name": "King George`s Medical University",
+        "city": "Lucknow",
+        "state": "Uttar Pradesh",
+        "officialWebsite": "https://www.kgmu.org/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2026",
+          "serial": 732,
+          "sourcePage": 25,
+          "institutionCode": "UP/048/G/1",
+          "printedInstitution": "King George Medical University, Lucknow",
+          "printedState": "Uttar Pradesh",
+          "managementAsListed": "Government",
+          "renewedSeats": 250,
+          "increasedSeats": 0,
+          "totalApprovedSeats": 250
+        },
+        {
+          "sourceKey": "nmc2025",
+          "serial": 729,
+          "sourcePage": 27,
+          "institutionCode": null,
+          "printedInstitution": "King George Medical University, Lucknow",
+          "printedState": "Uttar Pradesh",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 250
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200296",
+          "printedInstitution": "King George Medical University, Lucknow, SHAHMINA ROAD, CHOWK, LUCKNOW, Uttar Pradesh, 226003 (200296)",
+          "printedState": "Uttar Pradesh",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 271,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 271,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 271,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 16,
+              "sourcePage": 271,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 271,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 5,
+              "sourcePage": 271,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 271,
+              "sourceTableRow": 11
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200288",
+          "printedInstitution": "FACULTY OF DEN SCI, KG MED UNIV,LUCKNOW, SHAHMINA ROAD, CHOWK,LUCKNOW, Uttar Pradesh, 226003 (200288)",
+          "printedState": "Uttar Pradesh",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": "https://www.kgmu.org/department.php?department=Faculty-of-Dental-Sciences&dept_type=1",
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 263,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 263,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 263,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 263,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 263,
+              "sourceTableRow": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-rims-imphal",
+        "name": "Regional Institute of Medical Sciences, Imphal",
+        "city": "Imphal",
+        "state": "Manipur",
+        "officialWebsite": "https://rims.edu.in/rimsman/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.mohfw.gov.in/sites/default/files/8589632147856985_0.pdf#page=36",
+        "locationSourceUrl": "https://rims.edu.in/rimsman/about-us/"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2026",
+          "serial": 449,
+          "sourcePage": 18,
+          "institutionCode": "MN/003/G/1",
+          "printedInstitution": "Regional Institute of Medical Sciences, Imphal",
+          "printedState": "Manipur",
+          "managementAsListed": "Government",
+          "renewedSeats": 125,
+          "increasedSeats": 25,
+          "totalApprovedSeats": 150
+        },
+        {
+          "sourceKey": "nmc2025",
+          "serial": 434,
+          "sourcePage": 17,
+          "institutionCode": null,
+          "printedInstitution": "Regional Institute of Medical Sciences",
+          "printedState": "Manipur",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 125
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200233",
+          "printedInstitution": "Regional Institute of Medical Sciences, Imphal, PO Lamphelpat, Imphal West District (200233)",
+          "printedState": "Manipur",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 6,
+              "sourcePage": 162,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 163,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 163,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 163,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 4,
+              "sourcePage": 163,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 163,
+              "sourceTableRow": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-neigrihms-shillong",
+        "name": "North Eastern Indira Gandhi Regional Institute of Health and Medical Sciences",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "officialWebsite": "https://neigrihms.gov.in/",
+        "sourceKind": "issuer",
+        "identitySourceUrl": "https://www.mohfw.gov.in/sites/default/files/FinalforNetEnglishMoHFW040222_1.pdf#page=408",
+        "locationSourceUrl": "https://neigrihms.gov.in/ataglance.html"
+      },
+      "nmcIntake": [
+        {
+          "sourceKey": "nmc2026",
+          "serial": 451,
+          "sourcePage": 18,
+          "institutionCode": "ML/001/G/1",
+          "printedInstitution": "North Eastern Indira Gandhi Regional Instt. of Health and Medical Sciences, Shillong",
+          "printedState": "Meghalaya",
+          "managementAsListed": "Government",
+          "renewedSeats": 50,
+          "increasedSeats": 0,
+          "totalApprovedSeats": 50
+        },
+        {
+          "sourceKey": "nmc2025",
+          "serial": 436,
+          "sourcePage": 17,
+          "institutionCode": null,
+          "printedInstitution": "North Eastern Indira Gandhi Regional Instt. of Health and Medical Sciences, Shil",
+          "printedState": "Meghalaya",
+          "managementAsListed": "Govt.",
+          "renewedSeats": null,
+          "increasedSeats": null,
+          "totalApprovedSeats": 50
+        }
+      ],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200234",
+          "printedInstitution": "North Eastern Indira Gandhi Regional Instt. of Health and Medical Sciences, Shillong, Mawdiangdiang Shillong East Khasi Hills District (200234)",
+          "printedState": "Meghalaya",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "MBBS (MBBS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 163,
+              "sourceTableRow": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-28507",
+        "name": "Maulana Azad Institute of Dental Sciences",
+        "city": "Delhi",
+        "state": "Delhi",
+        "officialWebsite": "https://maids.delhi.gov.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200451",
+          "printedInstitution": "Maulana Azad Institute of Dental Sciences, New Delhi, MAMC Complex, B.S. Zafar Marg, New Delhi (200451)",
+          "printedState": "Delhi",
+          "institutionTypeAsListed": "Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 52,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 52,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 52,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 52,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 52,
+              "sourceTableRow": 11
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200451",
+          "printedInstitution": "Maulana Azad Institute of Dental Sciences, New Delhi, MAMC Complex, B.S. Zafar Marg, New Delhi (200451)",
+          "printedState": "Delhi",
+          "institutionTypeAsListed": "Central University",
+          "quotaAsListed": "Delhi NCR Children/Widows of Personnel of the",
+          "quotaLabelIncomplete": true,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 52,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 52,
+              "sourceTableRow": 13
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200451",
+          "printedInstitution": "Maulana Azad Institute of Dental Sciences, New Delhi, MAMC Complex, B.S. Zafar Marg, New Delhi (200451)",
+          "printedState": "Delhi",
+          "institutionTypeAsListed": "Central University",
+          "quotaAsListed": "Delhi University Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 9,
+              "sourcePage": 52,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "BC PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 53,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 4,
+              "sourcePage": 53,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 16,
+              "sourcePage": 53,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 53,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 6,
+              "sourcePage": 53,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 53,
+              "sourceTableRow": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-30756",
+        "name": "Postgraduate Institute of Dental Sciences",
+        "city": "Rohtak",
+        "state": "Haryana",
+        "officialWebsite": "https://www.pgids.ac.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200147",
+          "printedInstitution": "GDC,PT.BDS UNIV.OF HEALTH SCI,ROHTAK, Post Graduate Institute of Dental Sciences, Rohtak (200147)",
+          "printedState": "Haryana",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 4,
+              "sourcePage": 69,
+              "sourceTableRow": 13
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 69,
+              "sourceTableRow": 14
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 6,
+              "sourcePage": 70,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 70,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 70,
+              "sourceTableRow": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-19320",
+        "name": "A.B.Shetty Memorial Institute of Dental Sciences",
+        "city": "Mangaluru",
+        "state": "Karnataka",
+        "officialWebsite": "https://nitte.edu.in/absmids/about-absmids.php",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200333",
+          "printedInstitution": "AB Shetty Memorial Inst. of Dental Sce., Mangaluru, Dakshina Kannada District , Post Deralakatte, Mangaluru (200333)",
+          "printedState": "Karnataka",
+          "institutionTypeAsListed": "Deemed University",
+          "quotaAsListed": "Non-Resident Indian",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 5,
+              "sourcePage": 89,
+              "sourceTableRow": 3
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200333",
+          "printedInstitution": "AB Shetty Memorial Inst. of Dental Sce., Mangaluru, Dakshina Kannada District , Post Deralakatte, Mangaluru (200333)",
+          "printedState": "Karnataka",
+          "institutionTypeAsListed": "Deemed University",
+          "quotaAsListed": "Self-Financed Merit Seat",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 95,
+              "sourcePage": 89,
+              "sourceTableRow": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-8528",
+        "name": "Yenepoya Dental College",
+        "city": "Mangaluru",
+        "state": "Karnataka",
+        "officialWebsite": "https://www.ydc.yenepoya.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200350",
+          "printedInstitution": "Yenepoya Dental College, Yenepoya, University Road Deralakatte Mangaluru (200350)",
+          "printedState": "Karnataka",
+          "institutionTypeAsListed": "Deemed University",
+          "quotaAsListed": "Muslim Minority Quota",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 30,
+              "sourcePage": 110,
+              "sourceTableRow": 14
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200350",
+          "printedInstitution": "Yenepoya Dental College, Yenepoya, University Road Deralakatte Mangaluru (200350)",
+          "printedState": "Karnataka",
+          "institutionTypeAsListed": "Deemed University",
+          "quotaAsListed": "Non-Resident Indian",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 15,
+              "sourcePage": 110,
+              "sourceTableRow": 15
+            }
+          ]
+        },
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200350",
+          "printedInstitution": "Yenepoya Dental College, Yenepoya, University Road Deralakatte Mangaluru (200350)",
+          "printedState": "Karnataka",
+          "institutionTypeAsListed": "Deemed University",
+          "quotaAsListed": "Self-Financed Merit Seat",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 55,
+              "sourcePage": 110,
+              "sourceTableRow": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-13829",
+        "name": "Govt. Dental College, Mumbai",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "officialWebsite": "https://gdcmumbai.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200214",
+          "printedInstitution": "GOVT. DENTAL COLLEGE & HOSP.,MUMBAI, St Georges Hospital Compound P D Mellow road Fort Mumbai (200214)",
+          "printedState": "Maharashtra",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 5,
+              "sourcePage": 151,
+              "sourceTableRow": 7
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 151,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 8,
+              "sourcePage": 151,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 151,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 151,
+              "sourceTableRow": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-14033",
+        "name": "Govt. Dental College, Nagpur",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "officialWebsite": "https://gdcnagpur.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200215",
+          "printedInstitution": "GOVT. DENTAL COLLEGE & HOSP.,NAGPUR, Government Dental College And Hospital GMC Campus Nagpur (200215)",
+          "printedState": "Maharashtra",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 151,
+              "sourceTableRow": 12
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 152,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 152,
+              "sourceTableRow": 4
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 152,
+              "sourceTableRow": 5
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 152,
+              "sourceTableRow": 6
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 152,
+              "sourceTableRow": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-N-153",
+        "name": "Nair Hospital Dental College",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "officialWebsite": "https://nairhospitaldentalcollege.edu.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200223",
+          "printedInstitution": "NAIR HOSP DENTAL COLLEGE & HOSP,MUMBAI, Dr. A.L. Nair Road, Mumbai Central, Mumbai - 400 008 (200223)",
+          "printedState": "Maharashtra",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": null,
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 156,
+              "sourceTableRow": 8
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 156,
+              "sourceTableRow": 9
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 4,
+              "sourcePage": 156,
+              "sourceTableRow": 10
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 156,
+              "sourceTableRow": 11
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 156,
+              "sourceTableRow": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-6548",
+        "name": "Mahatma Gandhi P.G. Institute of Dental Sciences",
+        "city": "Puducherry",
+        "state": "Puducherry",
+        "officialWebsite": "https://mgpgi.py.gov.in/",
+        "sourceKind": "ranked",
+        "identitySourceUrl": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+        "locationSourceUrl": null
+      },
+      "nmcIntake": [],
+      "mccRound1Quotas": [
+        {
+          "sourceKey": "mcc2026",
+          "instituteCode": "200242",
+          "printedInstitution": "M.G.D.C. & HOSPITAL, PUDUCHERRY, GOVT. OF PUDUCHERRY INSTITUTION, GORIMEDU, PONDICHERRY (200242)",
+          "printedState": "Puducherry",
+          "institutionTypeAsListed": "All India except Central University",
+          "quotaAsListed": "All India",
+          "quotaLabelIncomplete": false,
+          "programmeAsListed": "BDS (BDS)",
+          "institutionRelationSource": "https://mgpgi.py.gov.in/about-us",
+          "rows": [
+            {
+              "categoryAsListed": "BC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 5,
+              "sourcePage": 177,
+              "sourceTableRow": 15
+            },
+            {
+              "categoryAsListed": "EW NO",
+              "seatGenderAsListed": "Both",
+              "seats": 2,
+              "sourcePage": 177,
+              "sourceTableRow": 16
+            },
+            {
+              "categoryAsListed": "OP NO",
+              "seatGenderAsListed": "Both",
+              "seats": 7,
+              "sourcePage": 177,
+              "sourceTableRow": 17
+            },
+            {
+              "categoryAsListed": "OP PH",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 177,
+              "sourceTableRow": 18
+            },
+            {
+              "categoryAsListed": "SC NO",
+              "seatGenderAsListed": "Both",
+              "seats": 3,
+              "sourcePage": 178,
+              "sourceTableRow": 3
+            },
+            {
+              "categoryAsListed": "ST NO",
+              "seatGenderAsListed": "Both",
+              "seats": 1,
+              "sourcePage": 178,
+              "sourceTableRow": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

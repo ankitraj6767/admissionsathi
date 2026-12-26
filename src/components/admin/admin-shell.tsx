@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 import { Menu, LogOut } from 'lucide-react';
@@ -46,7 +46,10 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
     const [launcherPath, setLauncherPath] = useState<string | null>(null);
     const mobileOpen = mobilePath === pathname;
     const launcherOpen = launcherPath === pathname;
-    const groups = visibleAdminNavigation(actor.permissions);
+    // The live server supplies permissions. Memoize only this presentation
+    // derivation for the current actor; a changed permission array immediately
+    // re-filters the navigation and never changes server-side authorization.
+    const groups = useMemo(() => visibleAdminNavigation(actor.permissions), [actor.permissions]);
     const closeMobile = useCallback(() => setMobilePath(null), []);
     const closeLauncher = useCallback(() => setLauncherPath(null), []);
     const openLauncher = useCallback(() => {

@@ -40,6 +40,13 @@ describe('source-native predictor entrypoints', () => {
         const props = { params: Promise.resolve({ slug }) };
         render(await PredictorPage(props));
         expect(screen.getByRole('link', { name: 'Open official evidence tool' })).toHaveAttribute('href', href);
+        const neet=screen.queryByRole('link',{name:'NTA historical score and rank bounds'});
+        const clat=screen.queryByRole('link',{name:'CLAT PG LL.M. historical ranks'});
+        if(slug==='neet-ug-college-predictor')expect(neet).toHaveAttribute('href','/neet-ug-score-evidence');
+        else expect(neet).not.toBeInTheDocument();
+        if(slug==='clat-college-predictor')expect(clat).toHaveAttribute('href','/clat-pg-historical-ranks');
+        else expect(clat).not.toBeInTheDocument();
+
         expect(screen.getByText(/not an admission probability or a guarantee/i)).toBeInTheDocument();
         expect(screen.queryByText('Legacy runner')).not.toBeInTheDocument();
         expect(screen.getByText(getVerifiedPredictorEntrypoint(slug)!.scope)).toBeInTheDocument();

@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-media-3-source-only",
+  "retrievedOn": "2026-12-26",
+  "scope": "official institution campus and event media references only; not evidence of current facilities or availability",
+  "previewPolicy": "Source links only: no copied photographs, thumbnails, video, audio or embedded players. No independent licensed photo preview verified for display in this cohort.",
+  "rows": [
+    {
+      "sourceId": "IR-L-U-0358",
+      "institutionName": "National Law University",
+      "city": "Cuttack",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://nluo.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NLU Odisha classroom and seminar hall photographs",
+          "sourceUrl": "https://nluo.ac.in/gallery2/geo-tagged-photo-of-classroom-and-seminar-hall-2/",
+          "sourceNote": "The university labels these photographs as classroom and seminar hall views."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0063",
+      "institutionName": "Chanakya National Law University",
+      "city": "Patna",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cnlu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Chanakya National Law University facilities gallery",
+          "sourceUrl": "https://www.cnlu.ac.in/gallery/cnlu-facilities/",
+          "sourceNote": "The institution's facilities photo gallery and campus tour link."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0062",
+      "institutionName": "Central University of South Bihar",
+      "city": "Gaya",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cusb.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Central University of South Bihar university photograph gallery",
+          "sourceUrl": "https://www.cusb.ac.in/index.php?option=com_phocagallery&view=category&id=2&Itemid=586",
+          "sourceNote": "University-hosted photographs of its third convocation ceremony."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0285",
+      "institutionName": "National Law Institute University, Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://nliu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NLIU Bhopal institutional gallery",
+          "sourceUrl": "https://nliu.ac.in/gallery/",
+          "sourceNote": "The university's official gallery link."
+        },
+        {
+          "kind": "video-tour",
+          "title": "NLIU Bhopal video gallery",
+          "sourceUrl": "https://nliu.ac.in/photo-gallery-2/",
+          "sourceNote": "The university labels this page as its video gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0600",
+      "institutionName": "National University of Study & Research in Law, Ranchi",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://nusrlranchi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NUSRL Ranchi gallery",
+          "sourceUrl": "https://nusrlranchi.ac.in/gallery/",
+          "sourceNote": "The university's published campus-event photograph collections."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0677",
+      "institutionName": "National Law University and Judicial Academy",
+      "city": "Kamrup",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nluassam.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "National Law University and Judicial Academy Assam gallery",
+          "sourceUrl": "https://nluassam.ac.in/g-index.php?id=lib2",
+          "sourceNote": "Photo gallery page on the university's own website."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-C-43708",
+      "institutionName": "College of Engineering Trivandrum",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cet.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "College of Engineering Trivandrum gallery",
+          "sourceUrl": "https://www.cet.ac.in/gallery-2/",
+          "sourceNote": "College-hosted photograph gallery linked from its homepage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0284",
+      "institutionName": "Maulana Azad National Institute of Technology",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.manit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "MANIT Bhopal campus photo album",
+          "sourceUrl": "https://www.manit.ac.in/photo-gallery/82",
+          "sourceNote": "The institute's own gallery labels this album Campus."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "MANIT Bhopal photo gallery",
+          "sourceUrl": "https://www.manit.ac.in/content/gallery",
+          "sourceNote": "Institution-hosted gallery link."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0627",
+      "institutionName": "School of Planning & Architecture, Vijayawada",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://spav.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "School of Planning and Architecture Vijayawada gallery",
+          "sourceUrl": "https://spav.ac.in/gallery.php",
+          "sourceNote": "The institute's public gallery link."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-I-1073",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.niperguwahati.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIPER Guwahati Bio-NEST gallery",
+          "sourceUrl": "https://www.niperguwahati.ac.in/bionest/gallery.html",
+          "sourceNote": "The institute-associated Bio-NEST centre's photo collection."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0372",
+      "institutionName": "Central University of Punjab",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cup.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Central University of Punjab cultural events gallery",
+          "sourceUrl": "https://www.cup.edu.in/cultural_events.php",
+          "sourceNote": "University-linked cultural events gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-N-14",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://www.niperahm.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIPER Ahmedabad photograph gallery",
+          "sourceUrl": "https://niperahm.ac.in/photogallery/",
+          "sourceNote": "Institute-hosted photographs of convocations, festivals and campus events."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0293",
+      "institutionName": "Central Institute of Fisheries Education, Fisheries University",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cife.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "ICAR-CIFE official photograph gallery",
+          "sourceUrl": "https://www.cife.edu.in/photo-gallery",
+          "sourceNote": "The institution's own gallery link."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "ICAR-CIFE campus overview",
+          "sourceUrl": "https://www.cife.edu.in/our-campus",
+          "sourceNote": "The institute's campus-life page links campus views and information."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0554",
+      "institutionName": "G.B. Pant Universtiy of Agriculture and Technology, Pantnagar",
+      "city": "Pantnagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.gbpuat.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "GB Pant University Pantnagar photograph gallery",
+          "sourceUrl": "https://www.gbpuat.ac.in/gallery/index.html",
+          "sourceNote": "The university's campus collections and event photograph albums."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0159",
+      "institutionName": "Chaudhary Charan Singh Haryana Agricultural University",
+      "city": "Hisar",
+      "state": "Haryana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.hau.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "CCS Haryana Agricultural University media gallery",
+          "sourceUrl": "https://www.hau.ac.in/media",
+          "sourceNote": "The university's official full gallery link."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0248",
+      "institutionName": "University of Agricultural Sciences, Bangalore",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Government",
+      "officialWebsite": "https://www.uasbangalore.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "University of Agricultural Sciences Bengaluru media gallery",
+          "sourceUrl": "https://www.uasbangalore.edu.in/en/media-gallery/",
+          "sourceNote": "Public university media gallery linked from its homepage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-C-45375",
+      "institutionName": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://niftem-t.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIFTEM Thanjavur image gallery",
+          "sourceUrl": "https://niftem-t.ac.in/gallery.php",
+          "sourceNote": "Institute-hosted photograph gallery."
+        },
+        {
+          "kind": "video-tour",
+          "title": "NIFTEM Thanjavur video gallery",
+          "sourceUrl": "https://niftem-t.ac.in/video.php",
+          "sourceNote": "The institute lists historic open-day, educational and campus-related videos."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0568",
+      "institutionName": "Bidhan Chandra Krishi Vishwavidyalaya",
+      "city": "Nadia",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://bckv.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Bidhan Chandra Krishi Vishwavidyalaya photo gallery",
+          "sourceUrl": "https://bckv.edu.in/index.php/en/photo-gallery-en?deptId=1",
+          "sourceNote": "University homepage links this photograph gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0048",
+      "institutionName": "Assam Agricultural University, Jorhat",
+      "city": "Jorhat",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://aau.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Assam Agricultural University photo gallery",
+          "sourceUrl": "https://aau.ac.in/gallery",
+          "sourceNote": "The university's official full gallery page."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0360",
+      "institutionName": "Odisha University of Agriculture and Technology",
+      "city": "Khordha",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://ouat.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Odisha University of Agriculture and Technology NAHEP photo gallery",
+          "sourceUrl": "https://ouat.ac.in/nahep/photo-gallery/",
+          "sourceNote": "The university site links this institutional project photo gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "institutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "city": "Sonipat",
+      "state": "Haryana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.niftem.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIFTEM Kundli campus photo gallery",
+          "sourceUrl": "https://niftem.ac.in/gallery?tab=campus",
+          "sourceNote": "The institute's homepage labels this gallery as campus photographs."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "NIFTEM Kundli event gallery",
+          "sourceUrl": "https://niftem.ac.in/gallery?tab=events",
+          "sourceNote": "The institute's homepage links its event photographs."
+        },
+        {
+          "kind": "video-tour",
+          "title": "NIFTEM Kundli official home campus tour link",
+          "sourceUrl": "https://www.niftem.ac.in/",
+          "sourceNote": "The institute homepage labels and links its campus tour video."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "NIFTEM Kundli Campus Tour 2025",
+          "sourceUrl": "https://www.youtube.com/watch?v=_KEe0zmGjL8",
+          "sourceNote": "The institution homepage labels this linked video as NIFTEM Campus Tour 2025. The video opens externally.",
+          "issuerProofUrl": "https://www.niftem.ac.in/"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0042",
+      "institutionName": "University of Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.uohyd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "University of Hyderabad gallery",
+          "sourceUrl": "https://www.uohyd.ac.in/gallery",
+          "sourceNote": "The university's official gallery link, including campus views."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0439",
+      "institutionName": "Anna University",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.annauniv.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Anna University official photograph gallery",
+          "sourceUrl": "https://www.annauniv.edu/photogallery.php",
+          "sourceNote": "The university links this photo gallery from its homepage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0260",
+      "institutionName": "Kerala University",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "ownership": "Government",
+      "officialWebsite": "https://keralauniversity.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "University of Kerala picture gallery",
+          "sourceUrl": "https://keralauniversity.ac.in/picture-gallery",
+          "sourceNote": "The university's homepage links its picture gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6377",
+      "institutionName": "Hindu College",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government-Aided",
+      "officialWebsite": "https://hinducollege.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "Hindu College, Delhi virtual campus tour",
+          "sourceUrl": "https://hinducollege.ac.in/virtualtour/virtual.html",
+          "sourceNote": "The college's homepage links its virtual tour."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6425",
+      "institutionName": "Hans Raj College",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government-Aided",
+      "officialWebsite": "https://www.hansrajcollege.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "Hansraj College virtual campus tour",
+          "sourceUrl": "https://www.hansrajcollege.ac.in/infrastructure/virtualtour",
+          "sourceNote": "Official virtual college tour linked from the public college website."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "Hansraj College gallery",
+          "sourceUrl": "https://www.hansrajcollege.ac.in/gallery",
+          "sourceNote": "The college's own picture gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6415",
+      "institutionName": "Lady Shri Ram College For Women",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government-Aided",
+      "officialWebsite": "https://lsr.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Lady Shri Ram College for Women gallery",
+          "sourceUrl": "https://lsr.edu.in/gallery/",
+          "sourceNote": "The college's official photo gallery."
+        },
+        {
+          "kind": "video-tour",
+          "title": "Lady Shri Ram College for Women glimpses of LSR",
+          "sourceUrl": "https://lsr.edu.in/students/glimpses-of-lsr/",
+          "sourceNote": "The college links this page as its video gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6380",
+      "institutionName": "Acharya Narendra Dev College",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://www.andcollege.du.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Acharya Narendra Dev College campus gallery",
+          "sourceUrl": "https://www.andcollege.du.ac.in/gallery/13",
+          "sourceNote": "The college's homepage labels this album College Campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-U-1004",
+      "institutionName": "Indian Institute of Management Jammu (IIMJ)",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "IIM Jammu homepage main campus virtual tour",
+          "sourceUrl": "https://www.iimj.ac.in/index.php",
+          "sourceNote": "The institutional homepage contains a section labelled Virtual tour of Main Campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8937",
+      "institutionName": "Indian Institute of Management Shillong",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimshillong.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "not-available",
+      "missingPhotoNote": "No independently licensed campus photograph has been verified for display. See the official institution media references below.",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "IIM Shillong campus tour",
+          "sourceUrl": "https://www.iimshillong.ac.in/campus-tour/",
+          "sourceNote": "The institute labels this page Campus Tour and describes illustrated campus facilities."
+        }
+      ]
+    }
+  ]
+}

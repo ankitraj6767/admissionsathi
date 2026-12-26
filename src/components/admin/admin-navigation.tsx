@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, use, useId, useState } from 'react';
+import { memo, Suspense, use, useId, useState } from 'react';
 import { ChevronDown, ChevronLeft } from 'lucide-react';
 import { AdminRouteLink as Link } from './admin-route-link';
 import { BrandLogo } from '@/components/layout/brand-logo';
@@ -42,6 +42,30 @@ function NavigationBadge({ badges, badgeKey, compact, id }: {
     </>;
 }
 
+/** Leave unrelated links mounted and stable as the active route changes.
+ * Each AdminRouteLink still owns its own focus/intent and pending status. */
+const NavigationRow = memo(function NavigationRow({ item, current, compact, badges, badgeId, onNavigate }: {
+    item: AdminNavItem;
+    current: 'page' | 'location' | undefined;
+    compact: boolean;
+    badges: AdminDeferred<AdminNavBadges | null>;
+    badgeId: string;
+    onNavigate?: () => void;
+}) {
+    return <li>
+        <Link href={item.href} onClick={onNavigate} aria-current={current}
+            aria-label={compact ? item.label : undefined} title={compact ? item.label : undefined} aria-describedby={compact && item.badgeKey ? badgeId : undefined}
+            className={cn('flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange',
+                current ? 'bg-white/15 text-white ring-1 ring-white/15' : 'text-white/75 hover:bg-white/10 hover:text-white', compact && 'justify-center px-0')}>
+            <Icon name={item.icon} className="h-4 w-4 shrink-0" />
+            {!compact ? <span className="flex-1 truncate">{item.label}</span> : null}
+            {item.badgeKey ? <Suspense fallback={null}>
+                <NavigationBadge badges={badges} badgeKey={item.badgeKey} compact={compact} id={badgeId} />
+            </Suspense> : null}
+        </Link>
+    </li>;
+});
+
 export function AdminNavigation({ groups, pathname, compact = false, branding, badges, onNavigate, onToggleCompact }: {
     groups: AdminNavGroup[];
     pathname: string;
@@ -78,22 +102,13 @@ export function AdminNavigation({ groups, pathname, compact = false, branding, b
                             {group.label}<ChevronDown className={cn('h-3.5 w-3.5 transition-transform', !expanded && '-rotate-90')} aria-hidden />
                         </button> : null}
                         <ul id={id} hidden={!expanded} className="space-y-0.5">
-                            {group.items.map((item, itemIndex) => {
-                                const active = activeHref === item.href;
-                                const badgeId = id + '-badge-' + itemIndex;
-                                return <li key={item.href}>
-                                    <Link href={item.href} onClick={onNavigate} aria-current={active ? (pathname === item.href ? 'page' : 'location') : undefined}
-                                        aria-label={compact ? item.label : undefined} title={compact ? item.label : undefined} aria-describedby={compact && item.badgeKey ? badgeId : undefined}
-                                        className={cn('flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange',
-                                            active ? 'bg-white/15 text-white ring-1 ring-white/15' : 'text-white/75 hover:bg-white/10 hover:text-white', compact && 'justify-center px-0')}>
-                                        <Icon name={item.icon} className="h-4 w-4 shrink-0" />
-                                        {!compact ? <span className="flex-1 truncate">{item.label}</span> : null}
-                                        {item.badgeKey ? <Suspense fallback={null}>
-                                            <NavigationBadge badges={badges} badgeKey={item.badgeKey} compact={compact} id={badgeId} />
-                                        </Suspense> : null}
-                                    </Link>
-                                </li>;
-                            })}
+                            {group.items.map((item, itemIndex) => <NavigationRow key={item.href}
+                                item={item}
+                                current={activeHref === item.href ? (pathname === item.href ? 'page' : 'location') : undefined}
+                                compact={compact}
+                                badges={item.badgeKey ? badges : null}
+                                badgeId={id + '-badge-' + itemIndex}
+                                onNavigate={onNavigate} />)}
                         </ul>
                     </section>;
                 })}
