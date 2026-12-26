@@ -1,116 +1,52 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarDays } from 'lucide-react';
 import { Badge, Card, SectionHeader } from '@/components/ui/primitives';
-import { examDateSource } from '@/lib/exam-calendar-display';
+import { examDateRange, examDateSource } from '@/lib/exam-calendar-display';
 import { SafeLink } from '@/components/shared/safe-link';
-import { formatDate } from '@/lib/utils';
 import type { ExamDateDoc } from '@/db/models/exam.model';
 import type { UpcomingDatesConfig } from '@/schemas/homepage.schema';
 
-/** Days until a date, or null when it has passed or is missing. */
-function daysUntil(value?: Date | string | null): number | null {
-    if (!value) return null;
-    const target = typeof value === 'string' ? new Date(value) : value;
-    if (Number.isNaN(target.getTime())) return null;
-
-    const diff = Math.ceil((target.getTime() - Date.now()) / 86_400_000);
-    return diff >= 0 ? diff : null;
+function recordedRange(row:ExamDateDoc):string {
+    const start=row.startDate&&new Date(row.startDate).getTime();
+    const end=row.endDate&&new Date(row.endDate).getTime();
+    if(typeof start!=='number'||!Number.isFinite(start))return 'Schedule date not recorded';
+    if(row.endDate&&(typeof end!=='number'||!Number.isFinite(end)||end<start))return 'Recorded date range is inconsistent; check the issuer';
+    return examDateRange(row);
 }
 
-/**
- * Upcoming exam and admission dates.
- *
- * The countdown is the point: a student who has missed a registration window cannot
- * be helped by any other feature on the page. Tentative dates are labelled, and the
- * copy defers to the official portal, because publishing an unqualified date that
- * later moves is worse than publishing none.
- */
-export function UpcomingDatesSection({
-    heading,
-    description,
-    ctaLabel,
-    ctaUrl,
-    dates,
-    config,
-}: {
-    heading: string;
-    description?: string;
-    ctaLabel?: string;
-    ctaUrl?: string;
-    dates: ExamDateDoc[];
-    config: UpcomingDatesConfig;
-}) {
-    if (dates.length === 0) return null;
-
-    return (
-        <Card as="section" aria-labelledby="upcoming-dates-heading">
-            <SectionHeader
-                headingId="upcoming-dates-heading"
-                title={heading}
-                description={description}
-                ctaLabel={ctaLabel}
-                ctaUrl={ctaUrl}
-                compact
-            />
-
-            <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {dates.map((row) => {
-                    const source = examDateSource(row);
-                    const countdown = daysUntil(row.startDate);
-                    const urgent = countdown !== null && countdown <= 7;
-
-                    return (
-                        <li key={String(row._id)}>
-                            <article
-                                className={`flex h-full gap-3 rounded-[12px] border px-3 py-2.5 ${urgent ? 'border-orange-200 bg-orange-50/60' : 'border-line bg-muted/40'
-                                    }`}
-                            >
-                                <span
-                                    aria-hidden
-                                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] ${urgent ? 'bg-orange text-white' : 'bg-navy-50 text-navy-700'
-                                        }`}
-                                >
-                                    <CalendarDays className="h-4 w-4" />
-                                </span>
-
-                                <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wide text-navy-700">
-                                            {row.examShortName}
-                                        </span>
-                                        {config.showTentativeBadge && row.isTentative ? (
-                                            <Badge tone="amber">Tentative</Badge>
-                                        ) : null}
-                                    </div>
-
-                                    <p className="mt-0.5 line-clamp-2 text-[12.5px] font-bold leading-snug text-ink">
-                                        {row.event}
-                                    </p>
-
-                                    <p className="mt-1 text-[11.5px] text-ink-soft">
-                                        {formatDate(row.startDate)}
-                                        {countdown !== null ? (
-                                            <span className={urgent ? 'ml-1.5 font-bold text-orange-700' : 'ml-1.5 font-semibold'}>
-                                                {countdown === 0 ? '• today' : `• in ${countdown} day${countdown === 1 ? '' : 's'}`}
-                                            </span>
-                                        ) : null}
-                                    </p>
-                                    {source ? <p className="mt-1 text-xs text-ink-soft"><SafeLink href={source.url} className="font-semibold text-navy-700 underline">Recorded issuer notice</SafeLink> · checked {source.reviewed}</p> : null}
-                                </div>
-                            </article>
-                        </li>
-                    );
-                })}
-            </ul>
-
-            <p className="mt-3 text-[11px] leading-relaxed text-ink-soft">
-                Calendar listings can change. Confirm the date and any cutoff time on the conducting body&rsquo;s
-                official portal before taking action.{' '}
-                <Link href="/admission-calendar" className="font-semibold text-navy-600 hover:text-orange">
-                    Explore the official-source admission calendar
-                </Link>
-                .
-            </p>
-        </Card>
-    );
+/** Cached home cards show recorded schedules, never a relative countdown or a
+ * promise of live opening. Tentative status stays visible even when the editor
+ * chooses not to show a prominent badge. */
+export function UpcomingDatesSection({heading,description,ctaLabel,ctaUrl,dates,config}:{
+    heading:string;description?:string;ctaLabel?:string;ctaUrl?:string;dates:ExamDateDoc[];config:UpcomingDatesConfig;
+}){
+    return <Card as="section" aria-labelledby="upcoming-dates-heading">
+        <SectionHeader headingId="upcoming-dates-heading" title={heading} description={description} ctaLabel={ctaLabel} ctaUrl={ctaUrl} compact/>
+        {dates.length?<ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {dates.map(row=>{
+                const source=examDateSource(row);
+                return <li key={String(row._id)} className="min-w-0">
+                    <article className="flex h-full min-w-0 gap-3 rounded-xl border border-line bg-muted/40 p-3">
+                        <span aria-hidden className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700"><CalendarDays className="h-4 w-4"/></span>
+                        <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold text-navy-700">
+                                <span className="break-words">{row.examShortName}{Number.isInteger(row.examYear)?' · '+row.examYear:''}</span>
+                                {row.isTentative===true&&(config.showTentativeBadge?<Badge tone="amber">Tentative</Badge>:<span className="text-orange-700">Tentative</span>)}
+                            </div>
+                            <h3 className="mt-1 break-words text-sm font-bold leading-snug text-ink">{row.event}</h3>
+                            {row.sessionLabel&&<p className="mt-1 break-words text-xs text-ink-soft">{row.sessionLabel}</p>}
+                            <p className="mt-2 break-words text-xs font-semibold text-ink">Recorded schedule: {recordedRange(row)}</p>
+                            {source?<div className="mt-1 text-xs text-ink-soft"><SafeLink href={source.url} className="min-h-11 font-semibold text-navy-700 underline">Recorded issuer notice</SafeLink><p>Checked {source.reviewed}</p></div>:
+                                <p className="mt-2 text-xs text-ink-soft">Issuer source not recorded.</p>}
+                        </div>
+                    </article>
+                </li>;
+            })}
+        </ul>:<p className="rounded-xl border border-dashed border-line bg-muted/30 p-3 text-sm text-ink-soft">No schedule cards are available here. Explore the reviewed source calendar and institution notices for further information.</p>}
+        <p className="mt-3 text-xs leading-relaxed text-ink-soft">Schedules may change. Confirm dates, cutoff times and application availability with the issuing body; these cards are not a live status feed.</p>
+        <div className="mt-2 flex flex-wrap gap-2">
+            {(!ctaLabel||ctaUrl?.replace(/\/$/,'')!=='/admission-calendar')&&<Link href="/admission-calendar" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 focus-visible:outline focus-visible:outline-2">Official-source admission calendar</Link>}
+            <Link href="/institution-admission-notices" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 focus-visible:outline focus-visible:outline-2">Institution notices</Link>
+        </div>
+    </Card>;
 }

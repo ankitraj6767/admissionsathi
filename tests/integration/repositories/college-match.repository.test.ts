@@ -26,11 +26,13 @@ async function seedMatchCatalogue() {
         status: 'published', state: stateId, city: cityId, stateName: 'Test State', cityName: 'Test City',
         ownership: 'Government', categories: [disciplineId], isDeleted: false,
     };
-    const source = 'Annual fee source verified: https://institution.test/fees';
+    const source = 'Annual tuition fee source verified: https://institution.edu.in/fees';
     await College.collection.insertMany([
         { ...base, name: 'Z within', slug: 'z-within', isVerified: true, dataSourceNote: source, feeRange: { min: 50000, max: 90000, currency: 'INR' } },
         { ...base, name: 'Y partial', slug: 'y-partial', isVerified: true, dataSourceNote: source, feeRange: { min: 75000, max: 120000, currency: 'INR' } },
         { ...base, name: 'A unknown', slug: 'a-unknown', isVerified: true, dataSourceNote: 'NIRF institution source only', feeRange: { min: 1, max: 2, currency: 'INR' } },
+        { ...base, name: 'B legacy fee', slug: 'b-legacy-fee', isVerified: true, dataSourceNote: 'Annual fee source verified: https://institution.edu.in/fees', feeRange: { min: 0, max: 0, currency: 'INR' } },
+        { ...base, name: 'C unsafe URL', slug: 'c-unsafe-url', isVerified: true, dataSourceNote: 'Annual tuition fee source verified: https://institution.edu.in@other.edu.in/fees', feeRange: { min: 0, max: 0, currency: 'INR' } },
         { ...base, name: 'B above', slug: 'b-above', isVerified: true, dataSourceNote: source, feeRange: { min: 120000, max: 150000, currency: 'INR' } },
         { ...base, name: 'Private Institution', slug: 'private-institution', ownership: 'Private', isVerified: false },
         { ...base, name: 'Hidden draft', slug: 'hidden-draft', status: 'draft', categories: [otherDiscipline] },
@@ -54,15 +56,15 @@ describe('published catalogue matcher repository', () => {
         const data = await getCollegeMatchPageData({ run: '1', discipline: 'engineering', state: 'test-state', city: 'test-city', ownership: 'Government', budget: '100000' });
         expect(data.unavailable).toBe(false);
         expect(data.issues).toEqual([]);
-        expect(data.result?.total).toBe(4);
+        expect(data.result?.total).toBe(6);
         expect(data.result?.colleges.map((college) => [college.slug, college.budgetStatus])).toEqual([
-            ['z-within', 'within'], ['y-partial', 'partial'], ['a-unknown', 'unknown'], ['b-above', 'above'],
+            ['z-within', 'within'], ['y-partial', 'partial'], ['a-unknown', 'unknown'], ['b-legacy-fee', 'unknown'], ['c-unsafe-url', 'unknown'], ['b-above', 'above'],
         ]);
         expect(data.result?.colleges.find(({ slug }) => slug === 'a-unknown')?.annualFee).toBeNull();
 
         const alphabetical = await listMatchedColleges({
             disciplineId: String(disciplineId), stateId: String(stateId), cityId: String(cityId), ownership: 'Government', annualBudget: null,
         }, 1);
-        expect(alphabetical.items.map(({ slug }) => slug)).toEqual(['a-unknown', 'b-above', 'y-partial', 'z-within']);
+        expect(alphabetical.items.map(({ slug }) => slug)).toEqual(['a-unknown', 'b-above', 'b-legacy-fee', 'c-unsafe-url', 'y-partial', 'z-within']);
     });
 });

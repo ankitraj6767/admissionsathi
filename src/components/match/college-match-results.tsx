@@ -13,7 +13,7 @@ import {
 import { plannerCatalogueHref, plannerCatalogueSelectionHref } from '@/lib/planner-catalogue';
 import {
     BUDGET_GROUP_DESCRIPTIONS, broadenMatchChoices, exactAnnualRupees, matchGroupLabel,
-    matchPageGroups, matchResultsHref, verifiedFeeSourceHref,
+    matchPageGroups, matchResultsHref, validateMatchCollegeFee, verifiedFeeSourceHref,
 } from '@/lib/college-match-presentation';
 
 const BUDGET_STYLES = {
@@ -52,7 +52,7 @@ function MatchCollegeCard({ college, labels, withBudget, selected, canSelect, on
                     {fee ? `${exactAnnualRupees(fee.min)}${fee.min !== fee.max ? ` – ${exactAnnualRupees(fee.max)}` : ''} / year` : 'Annual tuition not verified'}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                    {fee ? 'Editor-recorded annual range. Programme amounts and additional costs may differ.' : 'No complete explicitly verified annual fee range is recorded. This is not a zero fee.'}
+                    {fee ? 'Editor-recorded annual tuition range, not a current fee quote. Programme amounts and additional costs may differ.' : 'No complete explicitly verified annual tuition range is recorded. This is not a zero fee.'}
                 </p>
                 <div className="mt-1 flex min-w-0 flex-wrap gap-x-3 gap-y-1 text-xs">
                     <Link href={base+'/fees'} className={`inline-flex min-h-11 items-center rounded-lg font-bold text-navy-700 underline ${focus}`}>Explore fee details</Link>
@@ -93,7 +93,7 @@ export function CollegeMatchResults({ result, preferences, options }: {
     const first = result.colleges.length ? (result.page - 1) * MATCH_PAGE_SIZE + 1 : null;
     const last = first === null ? null : first + result.colleges.length - 1;
     const compareHref = `/compare-colleges?colleges=${slugs.map(encodeURIComponent).join(',')}`;
-    const groups = matchPageGroups(result.colleges, withBudget);
+    const groups = matchPageGroups(result.colleges.map(college => validateMatchCollegeFee(college, preferences.annualBudget)), withBudget);
     const widen = broadenMatchChoices(preferences);
     const selectedName = (slug: string) => result.colleges.find((college) => college.slug === slug)?.name;
     function toggleCollege(slug: string, name: string) {
@@ -124,7 +124,7 @@ export function CollegeMatchResults({ result, preferences, options }: {
                     <li className="max-w-full break-words rounded-full border border-orange-100 bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-800">{withBudget ? 'Annual tuition target: '+exactAnnualRupees(preferences.annualBudget!) : 'No budget target'}</li>
                 </ul>
                 <p className="mt-4 rounded-xl border border-line bg-muted/60 p-3 text-xs leading-relaxed text-ink-soft sm:text-sm">
-                    This is a shortlist from published catalogue attributes, not an admission recommendation, eligibility check or probability score. Discipline associations do not establish programme availability. Fee ranges require explicit annual verification recorded by an editor; check programme-specific costs, dates and requirements with the institution.
+                    This is a shortlist from published catalogue attributes, not an admission recommendation, eligibility check or probability score. Discipline associations do not establish programme availability. Fee ranges require an explicit annual tuition source recorded by an editor; check programme-specific costs, dates and requirements with the institution.
                 </p>
             </div>
 

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { STUDY_MODES } from '@/config/constants';
-import { safeCatalogueEvidenceUrl } from '@/lib/catalogue-quality';
+import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
 
 export const ADMISSION_STATES = ['unknown', 'open', 'closed'] as const;
 export type AdmissionState = typeof ADMISSION_STATES[number];
@@ -16,20 +16,9 @@ export function currentIndiaDate(now = new Date()): string {
     return new Date(now.getTime() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
-function safePublicSourceUrl(value: string): string | undefined {
-    const safe = safeCatalogueEvidenceUrl(value);
-    if (!safe) return undefined;
-    const url = new URL(safe);
-    // Source links are public editorial references, not signed/private portal URLs.
-    for (const key of url.searchParams.keys()) {
-        if (/^(?:token|access[_-]?token|auth(?:orization)?|password|api[_-]?key|signature|session(?:id)?|secret|x-amz-signature)$/i.test(key)) return undefined;
-    }
-    return safe;
-}
-
 const publicSourceInput = z.string().trim().max(1000).transform((input, ctx) => {
     if (!input) return '';
-    const safe = safePublicSourceUrl(input);
+    const safe = safeRecordedProgrammeSource(input);
     if (!safe) {
         ctx.addIssue({ code: 'custom', message: 'Enter a public HTTPS institution or admissions source, without credentials or access tokens.' });
         return z.NEVER;
@@ -61,8 +50,8 @@ export const programmeEvidenceSchema = z.object({
         }
     }
 
-    if (input.retrievedOn && input.retrievedOn > currentIndiaDate()) {
-        ctx.addIssue({ code: 'custom', path: ['retrievedOn'], message: 'The reviewed date cannot be in the future.' });
+    if (input.retrievedOn && !safeProgrammeReviewedDay(input.retrievedOn)) {
+        ctx.addIssue({ code: 'custom', path: ['retrievedOn'], message: 'Enter an actual source checked date (2000 or later), no later than today.' });
     }
 
     if (makesClaim && !input.evidenceNote) {

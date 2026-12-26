@@ -2,6 +2,10 @@ import { getNongovernmentCampusFacility, type NongovernmentCampusFacilityEvidenc
 import evidence from '../../data/verified/campus-facilities-evidence.json';
 import rankNeutral from '../../data/verified/rank-neutral-campus-facilities-1.json';
 import rankNeutral2 from '../../data/verified/rank-neutral-campus-facilities-2.json';
+import rankNeutral3 from '../../data/verified/rank-neutral-campus-facilities-3.json';
+import rankNeutral4 from '../../data/verified/rank-neutral-campus-facilities-4.json';
+import identities5 from '../../data/verified/official-institution-identities-5.json';
+import identities4 from '../../data/verified/official-institution-identities-4.json';
 import identities1 from '../../data/verified/official-institution-identities-1.json';
 import identities2 from '../../data/verified/official-institution-identities-2.json';
 import identities3 from '../../data/verified/official-institution-identities-3.json';
@@ -11,7 +15,7 @@ type RankedCampusFacilityEvidence = typeof evidence.institutions[number];
 export type RankNeutralCampusFacilityEvidence = typeof rankNeutral.institutions[number];
 export type CampusFacilityEvidence = RankedCampusFacilityEvidence | RankNeutralCampusFacilityEvidence | NongovernmentCampusFacilityEvidence;
 const rankNeutralCatalogue = [...identities1.institutions, ...identities2.institutions];
-const allRankNeutralCatalogue = [...rankNeutralCatalogue, ...identities3.institutions];
+const allRankNeutralCatalogue = [...rankNeutralCatalogue, ...identities3.institutions, ...identities4.institutions, ...identities5.institutions];
 const permittedKinds = new Set(['library', 'residence', 'sports', 'health', 'accessibility', 'support', 'learning']);
 
 function institutionSource(raw: string, base: string): boolean {
@@ -55,15 +59,26 @@ export function validateRankNeutralCampusFacilities(input: unknown): readonly Ra
 export function validateRankNeutralCampusFacilitiesCohort2(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
     return validateRankNeutralSnapshot(input, rankNeutral2, identities3.institutions, 12, 24, new Set(rankNeutral.institutions.map(r=>r.sourceId)));
 }
+export function validateRankNeutralCampusFacilitiesCohort3(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
+    return validateRankNeutralSnapshot(input, rankNeutral3, identities4.institutions, 13, 23, new Set([...rankNeutral.institutions,...rankNeutral2.institutions].map(r=>r.sourceId)));
+}
+export function validateRankNeutralCampusFacilitiesCohort4(input: unknown): readonly RankNeutralCampusFacilityEvidence[] {
+    return validateRankNeutralSnapshot(input, rankNeutral4, identities5.institutions, 15, 26, new Set([...rankNeutral.institutions,...rankNeutral2.institutions,...rankNeutral3.institutions].map(r=>r.sourceId)));
+}
+let reviewedRankNeutral4: readonly RankNeutralCampusFacilityEvidence[] = [];
+try { reviewedRankNeutral4 = validateRankNeutralCampusFacilitiesCohort4(rankNeutral4); } catch { /* fail closed */ }
+let reviewedRankNeutral3: readonly RankNeutralCampusFacilityEvidence[] = [];
+try { reviewedRankNeutral3 = validateRankNeutralCampusFacilitiesCohort3(rankNeutral3); } catch { /* fail closed */ }
 let reviewedRankNeutral: readonly RankNeutralCampusFacilityEvidence[] = [];
 let reviewedRankNeutral2: readonly RankNeutralCampusFacilityEvidence[] = [];
 try { reviewedRankNeutral = validateRankNeutralCampusFacilities(rankNeutral); } catch { /* fail closed */ }
 try { reviewedRankNeutral2 = validateRankNeutralCampusFacilitiesCohort2(rankNeutral2); } catch { /* fail closed */ }
 
 function getRankNeutralCampusFacility(college: CollegeIdentity): RankNeutralCampusFacilityEvidence | null {
-    const matches = [...reviewedRankNeutral, ...reviewedRankNeutral2].filter(row => {
+    const matches = [...reviewedRankNeutral, ...reviewedRankNeutral2, ...reviewedRankNeutral3, ...reviewedRankNeutral4].filter(row => {
         if (college.name !== row.institutionName || college.cityName !== row.city || college.stateName !== row.state
             || !sameWebsite(college.contact?.website, row.officialWebsite)) return false;
+        if ((reviewedRankNeutral3.includes(row) || reviewedRankNeutral4.includes(row)) && college.ownership !== 'Government') return false;
         const ids = allRankNeutralCatalogue.filter(i => i.sourceId === row.sourceId);
         return ids.length === 1 && college.dataSourceNote === 'Official institution identity (' + row.sourceId + '): '
             + ids[0]!.governmentSource + '. Campus: ' + ids[0]!.locationSource + '. Rank and other metrics not verified.';

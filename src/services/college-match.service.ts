@@ -3,7 +3,8 @@ import {
     loadMatchCatalogueReferences, listMatchedColleges,
     type MatchCatalogueReferences,
 } from '@/db/repositories/college-match.repository';
-import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
+import { logger } from '@/lib/logger';
+import { withHealthyReads } from '@/lib/db-read-context';
 import {
     budgetStatus, EMPTY_MATCH_OPTIONS, getVerifiedAnnualFee, MATCH_MAX_PAGE,
     MATCH_PAGE_SIZE, parseCollegeMatchQuery, validateCollegeMatchPreferences,
@@ -38,8 +39,8 @@ export async function getCollegeMatchPageData(params: MatchQueryParams): Promise
     let references: MatchCatalogueReferences;
     try {
         references = await withHealthyReads(loadMatchCatalogueReferences);
-    } catch (error) {
-        if (!(error instanceof UncacheableRead)) throw error;
+    } catch {
+        logger.warn('college_match.references_unavailable');
         return { query, options: EMPTY_MATCH_OPTIONS, issues: [], result: null, unavailable: true };
     }
     const options = toMatchOptions(references);
@@ -70,7 +71,7 @@ export async function getCollegeMatchPageData(params: MatchQueryParams): Promise
                 city: college.cityName,
                 state: college.stateName,
                 ownership: college.ownership,
-                sourceNote: college.dataSourceNote?.trim() || null,
+                sourceNote: typeof college.dataSourceNote === 'string' ? college.dataSourceNote.trim() || null : null,
                 annualFee,
                 budgetStatus: budgetStatus(annualFee, preferences.annualBudget),
             };
@@ -86,8 +87,8 @@ export async function getCollegeMatchPageData(params: MatchQueryParams): Promise
             },
             unavailable: false,
         };
-    } catch (error) {
-        if (!(error instanceof UncacheableRead)) throw error;
+    } catch {
+        logger.warn('college_match.results_unavailable');
         // Never show an outage as an empty search, which could mislead a student
         // into abandoning a real discipline or location.
         return { query, options, issues, result: null, unavailable: true };

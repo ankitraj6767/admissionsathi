@@ -16,6 +16,7 @@ const references = {
 };
 
 beforeEach(() => {
+    vi.clearAllMocks();
     vi.mocked(loadMatchCatalogueReferences).mockResolvedValue(references);
     vi.mocked(listMatchedColleges).mockResolvedValue({
         total: 1,
@@ -60,4 +61,22 @@ describe('college matcher page data', () => {
         expect(data.unavailable).toBe(true);
         expect(data.result).toBeNull();
     });
+    it('keeps raw repository exceptions separate from healthy no matches, and preserves reference options if results fail', async () => {
+        vi.mocked(loadMatchCatalogueReferences).mockRejectedValueOnce(new Error('private reference failure'));
+        expect(await getCollegeMatchPageData({ run: '1' })).toMatchObject({ unavailable: true, result: null, options: { disciplines: [] } });
+        vi.mocked(listMatchedColleges).mockRejectedValueOnce(new Error('private result failure'));
+        expect(await getCollegeMatchPageData({ run: '1' })).toMatchObject({ unavailable: true, result: null, options: { disciplines: [{ value: 'engineering' }] } });
+    });
+
+    it('does not classify an otherwise verified scalar with a legacy or malformed fee source as tuition', async () => {
+        const base = { slug: 'college-a', name: 'Example Institution', cityName: 'New Delhi', stateName: 'Delhi', ownership: 'Government', isVerified: true, feeRange: { min: 0, max: 0, currency: 'INR' } };
+        vi.mocked(listMatchedColleges).mockResolvedValueOnce({ total: 2, items: [
+            { ...base, dataSourceNote: 'Annual fee source verified: https://official.edu.in/fees' },
+            { ...base, slug: 'college-b', dataSourceNote: 'Annual tuition fee source verified: https://official.edu.in:8443/fees' },
+        ] });
+        const data = await getCollegeMatchPageData({ run: '1', budget: '0' });
+        expect(data.result?.total).toBe(2);
+        expect(data.result?.colleges.map(college => [college.annualFee, college.budgetStatus])).toEqual([[null, 'unknown'], [null, 'unknown']]);
+    });
+
 });

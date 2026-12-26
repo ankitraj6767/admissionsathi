@@ -1,3 +1,4 @@
+import { bookingActionRevision } from '@/lib/counselling/booking-action-revision';
 import { Types } from 'mongoose';
 import { describe, expect, it, vi } from 'vitest';
 import type { SessionActor } from '@/lib/auth/rbac';
@@ -63,13 +64,13 @@ describe('student booking ownership and transition guards', () => {
         const completed = await booking(owner);
         const upcoming = await booking(owner, 'confirmed');
         session.actor = actor();
-        expect(await cancelBookingAction({ bookingId: String(upcoming._id), reason: 'Cannot attend' })).toMatchObject({ ok: false, code: 'NOT_FOUND' });
+        expect(await cancelBookingAction({ bookingId: String(upcoming._id), reason: 'Cannot attend', expectedRevision: bookingActionRevision(upcoming) })).toMatchObject({ ok: false, code: 'NOT_FOUND' });
         session.actor = owner;
-        expect(await cancelBookingAction({ bookingId: String(completed._id), reason: 'Cannot attend' })).toMatchObject({ ok: false, code: 'CONFLICT' });
+        expect(await cancelBookingAction({ bookingId: String(completed._id), reason: 'Cannot attend', expectedRevision: bookingActionRevision(completed) })).toMatchObject({ ok: false, code: 'CONFLICT' });
         expect(await rescheduleBookingAction({ bookingId: String(upcoming._id), scheduledAt: new Date(Date.now() - 60_000).toISOString() })).toMatchObject({ ok: false, code: 'VALIDATION' });
-        expect(await cancelBookingAction({ bookingId: String(upcoming._id), reason: 'Cannot attend' })).toMatchObject({ ok: true });
+        expect(await cancelBookingAction({ bookingId: String(upcoming._id), reason: 'Cannot attend', expectedRevision: bookingActionRevision(upcoming) })).toMatchObject({ ok: true });
         expect((await CounsellingBooking.findById(upcoming._id).lean())?.status).toBe('cancelled');
-        expect(await cancelBookingAction({ bookingId: String(upcoming._id), reason: 'Cannot attend' })).toMatchObject({ ok: false, code: 'CONFLICT' });
+        expect(await cancelBookingAction({ bookingId: String(upcoming._id), reason: 'Cannot attend', expectedRevision: bookingActionRevision(upcoming) })).toMatchObject({ ok: false, code: 'CONFLICT' });
     });
     it('rejects a replay of another account’s booking without returning its private link', async () => {
         const owner = actor();

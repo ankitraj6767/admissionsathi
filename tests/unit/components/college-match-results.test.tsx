@@ -43,13 +43,13 @@ describe('CollegeMatchResults', () => {
         const ordered: MatchResults = {...result,total:100,page:2,totalPages:9,colleges:[
             {...result.colleges[0],slug:'within',name:'Within Example',annualFee:{min:99999,max:99999},budgetStatus:'within',sourceNote:'Annual tuition fees verified: https://official.edu/fees'},
             {...result.colleges[0],slug:'unknown',name:'Unknown Example',city:'',state:'',ownership:'',annualFee:null,budgetStatus:'unknown',sourceNote:null},
-            {...result.colleges[0],slug:'above',name:'Above Example',annualFee:{min:150000,max:200000},budgetStatus:'above'},
+            {...result.colleges[0],slug:'above',name:'Above Example',annualFee:{min:150000,max:200000},budgetStatus:'above', sourceNote:'Annual tuition fee source verified: https://official.edu/fees'},
         ]};
         render(<CollegeMatchResults result={ordered} preferences={{...EMPTY_MATCH_PREFERENCES,annualBudget:100000}} options={EMPTY_MATCH_OPTIONS} />);
         expect(screen.getAllByRole('article').map((card)=>within(card).getByRole('heading',{level:4}).textContent)).toEqual(['Within Example','Unknown Example','Above Example']);
         expect(screen.getByText('Budget group counts are for this page only.')).toBeInTheDocument();
         expect(screen.getByText('₹ 99,999 / year')).toBeInTheDocument();
-        expect(screen.getByRole('link',{name:/Recorded annual fee source/})).toHaveAttribute('href','https://official.edu/fees');
+        expect(screen.getAllByRole('link',{name:/Recorded annual fee source/})[0]).toHaveAttribute('href','https://official.edu/fees');
         const unknown = screen.getAllByRole('article')[1];
         expect(within(unknown).getAllByText('Not recorded')).toHaveLength(3);
         expect(within(unknown).getByText('Annual tuition not verified')).toBeInTheDocument();
@@ -75,10 +75,19 @@ describe('CollegeMatchResults', () => {
     });
 
 
+    it('keeps a real explicitly source-backed zero annual tuition amount', () => {
+        const valid = {...result,colleges:[{...result.colleges[0],annualFee:{min:0,max:0},budgetStatus:'within' as const,sourceNote:'Annual tuition fee source verified: https://official.edu/fees'}]};
+        render(<CollegeMatchResults result={valid} preferences={{...EMPTY_MATCH_PREFERENCES,annualBudget:0}} options={EMPTY_MATCH_OPTIONS} />);
+        expect(screen.getByText('₹ 0 / year')).toBeInTheDocument();
+        expect(screen.getByRole('link',{name:/Recorded annual fee source/})).toHaveAttribute('href','https://official.edu/fees');
+    });
+
     it('never turns a malformed or credential-bearing fee citation into a different source link', () => {
         const unsafe = {...result,colleges:[{...result.colleges[0],annualFee:{min:0,max:0},budgetStatus:'within' as const,sourceNote:'Annual tuition fees verified: https://official.edu@other.example/fees'}]};
         render(<CollegeMatchResults result={unsafe} preferences={{...EMPTY_MATCH_PREFERENCES,annualBudget:0}} options={EMPTY_MATCH_OPTIONS} />);
-        expect(screen.getByText('₹ 0 / year')).toBeInTheDocument();
+        expect(screen.getByText('Annual tuition not verified')).toBeInTheDocument();
+        expect(screen.queryByText('₹ 0 / year')).not.toBeInTheDocument();
+        expect(screen.queryByText('Recorded range within target')).not.toBeInTheDocument();
         expect(screen.queryByRole('link',{name:/Recorded annual fee source/})).toBeNull();
     });
 

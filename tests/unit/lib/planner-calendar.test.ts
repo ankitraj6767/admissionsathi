@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createPlan } from '@/lib/admission-planner';
+import { createPlan, type PlanStatus } from '@/lib/admission-planner';
 import { buildPlannerCalendar, calendarEligiblePlans, escapeCalendarText, foldCalendarLine } from '@/lib/planner-calendar';
 
 const now = new Date('2026-12-25T18:00:00.000Z');
@@ -38,6 +38,21 @@ describe('personal iCalendar export', () => {
         expect(historical).toContain('SUMMARY:[Past personal date] Personal target:');
         expect(historical).toContain('not an upcoming task');
         expect(historical).toContain('DTSTART;VALUE=DATE:20261225');
+    });
+
+    it('omits ambiguous duplicate local UIDs, invalid status and empty labels without mutating input', () => {
+        const valid = { ...dated, id: 'unique' };
+        const duplicate = { ...dated, targetDate: '2029-01-01', college: 'Other name' };
+        const invalidStatus = { ...dated, id: 'invalid-status', status: 'unrecognized' as PlanStatus };
+        const empty = { ...dated, id: 'empty', college: '   ' };
+        const items = [dated, duplicate, invalidStatus, empty, valid];
+        const before = JSON.stringify(items);
+        expect(calendarEligiblePlans(items, '2026-12-25')).toEqual([valid]);
+        const ics = buildPlannerCalendar(items, now);
+        expect(ics).not.toContain('UID:dated@');
+        expect(ics).toContain('UID:unique@');
+        expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+        expect(JSON.stringify(items)).toBe(before);
     });
 
     it('escapes newlines and delimiter characters instead of injecting calendar properties', () => {

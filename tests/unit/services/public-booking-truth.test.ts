@@ -1,16 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createBookingFromForm, rescheduleBooking } from '@/services/counselling.service';
+import { bookingActionRevision } from '@/lib/counselling/booking-action-revision';
+import { createBookingFromForm, rescheduleBooking, cancelBooking, getBookingsForUser } from '@/services/counselling.service';
 import { safeRecordedMeetingLink } from '@/lib/counselling/meeting-link';
 import type { BookingFormInput } from '@/schemas/counselling.schema';
 
 const mocks = vi.hoisted(() => ({
     find: vi.fn(), create: vi.fn(), lead: vi.fn(), activity: vi.fn(), notify: vi.fn(),
-    audit: vi.fn(), slots: vi.fn(), cancelNotices: vi.fn(), pick: vi.fn(), counsellor: vi.fn(), getById: vi.fn(), update: vi.fn(), reference: vi.fn(),
+    audit: vi.fn(), slots: vi.fn(), cancelNotices: vi.fn(), pick: vi.fn(), counsellor: vi.fn(), getById: vi.fn(), update: vi.fn(), reference: vi.fn(), listOwner: vi.fn(),
 }));
 vi.mock('@/db/repositories/counsellor.repository', () => ({
     findBookingByIdempotencyKey: mocks.find, createBooking: mocks.create, cancelQueuedBookingAppointmentNotices: mocks.cancelNotices,
     generateBookingReference: mocks.reference, pickCounsellorForAssignment: mocks.pick,
-    getCounsellorBySlug: mocks.counsellor, getBookingById: mocks.getById, updateUpcomingBooking: mocks.update,
+    getCounsellorBySlug: mocks.counsellor, getBookingById: mocks.getById, updateUpcomingBooking: mocks.update, listBookingsForUser: mocks.listOwner,
 }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (v: unknown) => v }));
 vi.mock('@/db/repositories/lead.repository', () => ({
@@ -148,17 +149,58 @@ describe('counselling request truth', () => {
         mocks.getById.mockResolvedValue(existing);
         const next = new Date(Date.now() + 5 * 86400000);
         expect(await rescheduleBooking('booking-1', next, 'Change preferred time')).toBe('requested');
-        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, undefined, expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'requested', undefined);
+        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, undefined, expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'requested', undefined, undefined);
         expect(mocks.notify).toHaveBeenCalledWith(expect.objectContaining({ event: 'booking.requested', body: expect.stringContaining('awaits confirmation') }));
     });
     it('student changes to an existing confirmed session return to requested, clear old links and queued notices', async () => {
         const existing = stored({ status: 'confirmed', user: 'owner', reservationRevision: 'a'.repeat(32), meetingLink: 'https://meet.google.com/old' });
         mocks.getById.mockResolvedValue(existing);
         const next = new Date(Date.now() + 5 * 86400000);
-        expect(await rescheduleBooking('booking-1', next, undefined, 'owner')).toBe('requested');
-        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, 'owner', expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'confirmed', 'a'.repeat(32));
+        expect(await rescheduleBooking('booking-1', next, undefined, 'owner', bookingActionRevision(existing as Parameters<typeof bookingActionRevision>[0]))).toBe('requested');
+        expect(mocks.update).toHaveBeenCalledWith('booking-1', existing.scheduledAt, 'owner', expect.objectContaining({ status: 'requested', scheduledAt: next, meetingLink: '' }), 'confirmed', 'a'.repeat(32), { updatedAt: undefined });
         expect(mocks.cancelNotices).toHaveBeenCalledWith('booking-1', 'a'.repeat(32));
         expect(mocks.notify.mock.calls.map(([v]) => v.event)).toEqual(['booking.requested', 'booking.requested']);
+    });
+});
+
+describe('unreserved request recovery and stale owner snapshot', () => {
+    function snapshot(row: ReturnType<typeof stored>) { return bookingActionRevision(row as Parameters<typeof bookingActionRevision>[0]); }
+    it('allows the owning student to update an expired preferred time and cancel an unscheduled request without creating a new lead', async () => {
+        const expired = stored({ user: 'owner', scheduledAt: new Date('2020-01-01'), updatedAt: new Date('2020-01-02') });
+        mocks.getById.mockResolvedValue(expired);
+        mocks.update.mockResolvedValue(expired);
+        const next = new Date(Date.now() + 86_400_000);
+        expect(await rescheduleBooking('booking-1', next, undefined, 'owner', snapshot(expired))).toBe('requested');
+        expect(mocks.update).toHaveBeenCalledWith('booking-1', expired.scheduledAt, 'owner', expect.objectContaining({ status: 'requested', scheduledAt: next }), 'requested', undefined, { updatedAt: expect.any(Date) });
+        expect(mocks.notify.mock.calls[0][0].body).toContain('previous preferred time');
+        expect(mocks.notify.mock.calls[0][0].body).not.toContain('previous appointment');
+        const unscheduled = stored({ user: 'owner', scheduledAt: undefined });
+        mocks.getById.mockResolvedValue(unscheduled);
+        mocks.update.mockResolvedValue(unscheduled);
+        await cancelBooking('booking-1', 'No longer needed', 'owner', snapshot(unscheduled));
+        expect(mocks.update).toHaveBeenLastCalledWith('booking-1', undefined, 'owner', { status: 'cancelled', cancellationReason: 'No longer needed' }, 'requested', undefined, { updatedAt: undefined });
+        expect(mocks.lead).not.toHaveBeenCalled();
+    });
+    it('rejects old/missing owner revision, foreign owner and a concurrent CAS loss without notifying', async () => {
+        const prior = stored({ user: 'owner', status: 'requested' });
+        const reconfirmed = stored({ user: 'owner', status: 'confirmed', reservationRevision: 'new-reservation' });
+        mocks.getById.mockResolvedValue(reconfirmed);
+        await expect(cancelBooking('booking-1', 'Cannot attend', 'owner', snapshot(prior))).rejects.toThrow('Refresh booking details');
+        await expect(cancelBooking('booking-1', 'Cannot attend', 'other', snapshot(reconfirmed))).rejects.toThrow('Booking not found');
+        await expect(cancelBooking('booking-1', 'Cannot attend', 'owner')).rejects.toThrow('Refresh booking details');
+        expect(mocks.update).not.toHaveBeenCalled();
+        mocks.update.mockResolvedValueOnce(null);
+        await expect(cancelBooking('booking-1', 'Cannot attend', 'owner', snapshot(reconfirmed))).rejects.toThrow('Refresh booking details');
+        expect(mocks.notify).not.toHaveBeenCalled();
+        expect(mocks.cancelNotices).not.toHaveBeenCalled();
+    });
+    it('projects owner history to display fields and opaque action revision without exposing operations data', async () => {
+        const row = stored({ user: 'owner', status: 'confirmed', reservationRevision: 'SECRET_REVISION', internalNotes: 'STAFF_SECRET', lead: 'LEAD_SECRET', feedback: { rating: 4, comment: 'PRIVATE_FEEDBACK' } });
+        mocks.listOwner.mockResolvedValue([row]);
+        const [view] = await getBookingsForUser('owner');
+        expect(view.actionRevision).toBe(snapshot(row));
+        expect(view).toMatchObject({ feedback: { rating: 4 }, reference: 'BK-001' });
+        expect(JSON.stringify(view)).not.toMatch(/SECRET_REVISION|STAFF_SECRET|LEAD_SECRET|PRIVATE_FEEDBACK|9876543210/);
     });
 });
 

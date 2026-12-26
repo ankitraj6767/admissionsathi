@@ -51,15 +51,15 @@ export function ProgrammeEvidenceForm({ record }: { record: ProgrammeEvidenceRow
         }} className="space-y-4 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-6">
             <fieldset disabled={pending} className="space-y-4">
                 <legend className="font-display text-lg font-extrabold text-navy-800">Edit source and admission evidence</legend>
-                <p className="text-sm leading-relaxed text-ink-soft">Use the actual public notice or institutional page. To mark admission as open or closed, or to assert a study mode, provide both source URLs, the reviewed date and a short evidence note.</p>
+                <p className="text-sm leading-relaxed text-ink-soft">Use the actual public notice or institutional page. To record an open or closed flag, or a study mode, provide both source URLs, the checked date and a short evidence note. Imported identities require a recognized issuer link.</p>
                 <div className="grid gap-4 md:grid-cols-2">
                     <label className={labelClass}>
-                        Official programme source URL
+                        Programme source URL
                         <input type="url" name="programmeSourceUrl" defaultValue={record.provenance?.programmeSourceUrl ?? ''} placeholder="https://institution.edu/programme" maxLength={1000} className={inputClass} {...fieldAccessibility('programmeSourceUrl')} />
                         {fieldError('programmeSourceUrl')}
                     </label>
                     <label className={labelClass}>
-                        Official admissions source URL
+                        Admissions source URL
                         <input type="url" name="admissionsUrl" defaultValue={record.provenance?.admissionsUrl ?? ''} placeholder="https://institution.edu/admissions" maxLength={1000} className={inputClass} {...fieldAccessibility('admissionsUrl')} />
                         {fieldError('admissionsUrl')}
                     </label>
@@ -71,7 +71,7 @@ export function ProgrammeEvidenceForm({ record }: { record: ProgrammeEvidenceRow
                     <label className={labelClass}>
                         Admission status
                         <select name="admissionStatus" defaultValue={record.admissionStatus} className={inputClass} {...fieldAccessibility('admissionStatus')}>
-                            {ADMISSION_STATES.map((state) => <option key={state} value={state}>{state === 'unknown' ? 'Unknown — not confirmed' : state === 'open' ? 'Open — confirmed by source' : 'Closed — confirmed by source'}</option>)}
+                            {ADMISSION_STATES.map((state) => <option key={state} value={state}>{state === 'unknown' ? 'Unknown — not confirmed' : state === 'open' ? 'Reported open — source cited' : 'Reported closed — source cited'}</option>)}
                         </select>
                         {fieldError('admissionStatus')}
                     </label>

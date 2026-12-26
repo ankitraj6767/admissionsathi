@@ -228,7 +228,7 @@ export const getCollegeDetail = cache(async (slug: string) =>
 
 export const getCollegeDetailCourses = cached(
     async (collegeId: string) => toPlain(await listCollegeCourses(collegeId)),
-    ['college-detail-courses'],
+    ['college-detail-courses-v2-public-provenance'],
     { tags: [CACHE_TAGS.colleges], revalidate: CACHE_TTL.long },
 );
 

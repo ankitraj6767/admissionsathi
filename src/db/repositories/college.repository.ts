@@ -14,6 +14,7 @@ import { CourseCategory } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
 import { publicRankingRow, type PublicRankingRow, type RankingScopeRow } from '@/lib/public-ranking-evidence';
+import { publicProgrammeProvenance } from '@/lib/programme-source-policy';
 import { markReadFailure } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
@@ -439,7 +440,7 @@ export async function listCollegeCourses(
     collegeId: string,
     limit = 100,
 ): Promise<CollegeCourseDoc[]> {
-    return findLean<CollegeCourseDoc>(
+    const rows=await findLean<CollegeCourseDoc>(
         CollegeCourse,
         { college: collegeId, status: 'active' },
         {
@@ -447,11 +448,13 @@ export async function listCollegeCourses(
             limit,
             projection: {
                 college: 1, collegeName: 1, collegeSlug: 1, status: 1,
-                courseName: 1, level: 1, durationLabel: 1, durationMonths: 1, studyMode: 1, totalSeats: 1, provenance: 1, feeEvidence: 1,
+                courseName: 1, level: 1, durationLabel: 1, durationMonths: 1, studyMode: 1, totalSeats: 1,
+                'provenance.sourceId': 1, 'provenance.programmeSourceUrl': 1, 'provenance.admissionsUrl': 1, 'provenance.retrievedOn': 1, feeEvidence: 1,
                 annualFee: 1, totalFee: 1, hostelFee: 1, admissionOpen: 1, applicationDeadline: 1,
             },
         },
     );
+    return rows.map(row=>({...row,provenance:publicProgrammeProvenance(row.provenance)}));
 }
 
 /** Distinguish authoritative absence from a degraded database read. No
@@ -553,6 +556,7 @@ export async function listCourseCollegeFeeOptions(courseId: string, options: { c
         } : undefined;
         return {
             ...relation,
+            provenance:publicProgrammeProvenance(relation.provenance),
             feeScheduleCount: resolveProgrammeFeeSchedules(institution, { ...relation, ...(feeEvidence === undefined ? {} : { feeEvidence }) }).schedules.length,
             ...(curriculumReference ? { curriculumReference } : {}),
         };

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { EXCLUDE_DEMO_COUNSELLORS } from '@/config/demo-counsellors';
 const reads = vi.hoisted(() => ({ find: vi.fn(), aggregate: vi.fn() }));
 vi.mock('@/db/repositories/base.repository', () => ({ findLean: reads.find, aggregateLean: reads.aggregate }));
 
@@ -13,15 +14,16 @@ describe('homepage read projections', () => {
         reads.find.mockResolvedValue([]);
         await listHomeCounsellorCards(4);
         const pipeline = reads.aggregate.mock.calls[0][1];
-        expect(pipeline[0]).toEqual({ $match: { status: 'active', isDeleted: { $ne: true } } });
+        expect(pipeline[0]).toEqual({ $match: { status: 'active', isDeleted: { $ne: true }, ...EXCLUDE_DEMO_COUNSELLORS } });
         expect(pipeline[2]).toEqual({ $sort: { homeFeatured: -1, displayOrder: 1, 'rating.average': -1 } });
         expect(pipeline[3]).toEqual({ $limit: 4 });
         expect(pipeline[4]).toEqual({ $project: HOME_COUNSELLOR_FIELDS });
+        expect(HOME_COUNSELLOR_FIELDS).toMatchObject({_id:0,status:1,isDeleted:1,isAcceptingLeads:1,sessionModes:1,freeSessionMinutes:1});
         for (const privateField of ['email', 'phone', 'meetingLinkTemplate', 'availability', 'user', 'activeLeadCount']) {
             expect(HOME_COUNSELLOR_FIELDS).not.toHaveProperty(privateField);
         }
         await listSelectedHomeCounsellors(['counsellor']);
-        expect(reads.find.mock.calls[0][1]).toMatchObject({ slug: { $in: ['counsellor'] }, isDeleted: { $ne: true } });
+        expect(reads.find.mock.calls[0][1]).toMatchObject({ slug: { $in: ['counsellor'] }, isDeleted: { $ne: true }, ...EXCLUDE_DEMO_COUNSELLORS });
         expect(reads.find.mock.calls[0][2].projection).toEqual(HOME_COUNSELLOR_FIELDS);
     });
 

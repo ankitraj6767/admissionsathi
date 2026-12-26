@@ -1,0 +1,7 @@
+// @vitest-environment jsdom
+import {render,screen,fireEvent,within} from '@testing-library/react';
+import {describe,it,expect} from 'vitest';
+import {JemscnRankExplorer} from '@/components/predictors/jemscn-rank-explorer';
+import {jemscnData} from '@/lib/jemscn-ranks';
+import {JEMSCN_SOURCE,packJemscnRows} from '@/lib/jemscn-filters';
+describe('JEMScN rank explorer',()=>{it('filters exact MSc programme and quota; NPCC has All India only',()=>{render(<JemscnRankExplorer packedRows={packJemscnRows(jemscnData.records)}/>);expect(within(screen.getByRole('table')).getAllByRole('row').length).toBeLessThanOrEqual(26);fireEvent.change(screen.getByLabelText('Published programme'),{target:{value:'MSc-Obstetrical Nursing'}});fireEvent.change(screen.getByLabelText('Published institute'),{target:{value:'International Institute of Nursing & Research, Kalyani'}});expect(within(screen.getByRole('table')).getByText('283')).toBeInTheDocument();expect(within(screen.getByRole('table')).getByRole('link',{name:/Sr.No 1 —/})).toHaveAttribute('href',JEMSCN_SOURCE+'#ORCRGridView');fireEvent.change(screen.getByLabelText('Published programme'),{target:{value:'MSc-NPCC'}});expect(screen.getByLabelText('Published quota')).toHaveValue('All India');expect(within(screen.getByLabelText('Published quota')).queryByRole('option',{name:'Home State'})).not.toBeInTheDocument();expect(screen.getByRole('status')).toHaveTextContent('1 matching published rank pair');});});

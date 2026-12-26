@@ -144,8 +144,19 @@ export function directoryHrefFromMatch(preferences: MatchPreferences): string {
  * Until structured fee provenance is added, require an explicit editor-written
  * annual fee source verification marker with an HTTPS citation.
  */
-export const ANNUAL_FEE_VERIFICATION = /\bannual (?:tuition )?fees? (?:source )?verified:\s*https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[/:?#][^\s]*)?/i;
-export const FEE_SOURCE_REJECTION = /demonstration|illustrative|synthetic|placeholder|example\.(?:com|org|net)|not verified|unverified/i;
+// This exact standalone marker and URL grammar is also used in Mongo
+// budget ordering. A hostname prefix is not a valid source URL. Do not
+// interpret generic “annual fee” markers as annual tuition.
+export const ANNUAL_FEE_VERIFICATION = /(?:^|[\r\n])[ \t]*annual tuition fees?(?: source)? verified:[ \t]*(https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.){1,10}[a-z]{2,63}(?:\/(?:[a-z0-9._~!$&'()*+,;=:-]|%[0-9a-f]{2}|\/)*)?)[ \t]*(?=$|[\r\n])/i;
+export const FEE_SOURCE_REJECTION = /demonstration|illustrative|synthetic|placeholder|example\.(?:com|org|net)|https:\/\/[^\s/]+\.(?:local|localhost|internal|invalid|test|example)(?=\/|[ \t\r\n]|$)|not verified|unverified|provisional|tentative|per semester|semester fees?|total (?:programme|program|course) (?:fees?|cost)/i;
+
+/** Use exactly the recorded token. Do not normalize a malformed URL into a
+ * different authority or expose query/fragment credentials as source links. */
+export function explicitAnnualTuitionSource(note: unknown): string | null {
+    if (typeof note !== 'string' || FEE_SOURCE_REJECTION.test(note)) return null;
+    const source = ANNUAL_FEE_VERIFICATION.exec(note)?.[1];
+    return source ?? null;
+}
 
 export interface FeeEvidence {
     isVerified?: boolean;
@@ -163,7 +174,7 @@ export type BudgetStatus = 'within' | 'partial' | 'unknown' | 'above' | 'no-targ
 export function getVerifiedAnnualFee(evidence: FeeEvidence): VerifiedAnnualFee | null {
     const note = evidence.dataSourceNote ?? '';
     const range = evidence.feeRange;
-    if (!evidence.isVerified || !ANNUAL_FEE_VERIFICATION.test(note) || FEE_SOURCE_REJECTION.test(note)
+    if (!evidence.isVerified || !explicitAnnualTuitionSource(note)
         || range?.currency !== 'INR') return null;
     if (typeof range.min !== 'number' || typeof range.max !== 'number'
         || !Number.isFinite(range.min) || !Number.isFinite(range.max)

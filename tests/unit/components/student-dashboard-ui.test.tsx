@@ -290,7 +290,7 @@ describe('student dashboard presentation', () => {
     });
 
     it('booking confirmation blocks a past new slot and clears draft text when switching modes', async () => {
-        render(<BookingActions bookingId="booking-a" canModify canReview={false} />);
+        render(<BookingActions bookingId="booking-a" expectedRevision={"a".repeat(64)} canModify canReview={false} />);
         fireEvent.click(screen.getByRole('button', { name: 'Request new time' }));
         fireEvent.change(screen.getByLabelText('Preferred new date and time'), { target: { value: '2000-01-01T10:00' } });
         fireEvent.submit(screen.getByRole('button', { name: 'Send time request' }).closest('form')!);
@@ -299,7 +299,7 @@ describe('student dashboard presentation', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Cancel booking' }));
         expect(screen.getByLabelText('Reason (optional)')).toHaveValue('');
         fireEvent.submit(screen.getByRole('button', { name: 'Confirm cancellation' }).closest('form')!);
-        await waitFor(() => expect(mocks.cancel).toHaveBeenCalledWith({ bookingId: 'booking-a', reason: 'No reason provided' }));
+        await waitFor(() => expect(mocks.cancel).toHaveBeenCalledWith({ bookingId: 'booking-a', expectedRevision: 'a'.repeat(64), reason: 'No reason provided' }));
     });
 
     it('loading panels announce the current screen without synthetic activity numbers', () => {

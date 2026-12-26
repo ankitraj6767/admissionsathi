@@ -16,6 +16,16 @@ describe('homepage active dates need a published exact parent',()=>{
         expect(pipeline[5].$project).not.toHaveProperty('publicParent');
         expect(pipeline[5].$project).not.toHaveProperty('sourceNote');
     });
+    it('includes the current calendar day in India without changing the indexed start-date query shape',async()=>{
+        vi.useFakeTimers();
+        try{
+            vi.setSystemTime(new Date('2026-12-26T06:45:00Z'));
+            read.mockClear();
+            await listHomeDateCards(4);
+            const calls=read.mock.calls as unknown as Array<[unknown,Array<Record<string,unknown>>]>;
+            expect(calls[0][1][0].$match).toMatchObject({startDate:{$gte:new Date('2026-12-25T18:30:00Z')}});
+        }finally{vi.useRealTimers();}
+    });
     it('bounds the final public result and performs no read for an invalid limit',async()=>{
         read.mockClear();
         expect(await listHomeDateCards(0)).toEqual([]);

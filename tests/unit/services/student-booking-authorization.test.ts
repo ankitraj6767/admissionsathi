@@ -53,8 +53,10 @@ describe('student booking authorization at server action boundary', () => {
     });
     it('passes the authenticated owner to mutations; creates guest bookings without asserting ownership', async () => {
         mocks.actor = owner;
-        expect(await cancelBookingAction({ bookingId, reason: 'Cannot attend' })).toMatchObject({ ok: true });
-        expect(mocks.cancel).toHaveBeenCalledWith(bookingId, 'Cannot attend', owner.id);
+        expect(await cancelBookingAction({ bookingId, reason: 'Cannot attend' })).toMatchObject({ ok: false, code: 'CONFLICT' });
+        expect(mocks.cancel).not.toHaveBeenCalled();
+        expect(await cancelBookingAction({ bookingId, reason: 'Cannot attend', expectedRevision: 'a'.repeat(64) })).toMatchObject({ ok: true });
+        expect(mocks.cancel).toHaveBeenCalledWith(bookingId, 'Cannot attend', owner.id, 'a'.repeat(64));
         mocks.actor = null;
         mocks.create.mockResolvedValue({ reference: 'GUEST', scheduledAt: new Date(Date.now() + 3600_000), status: 'requested' });
         expect(await createBookingAction({ name: 'Guest', phone: '9876543210', scheduledAt: new Date(Date.now() + 3600_000).toISOString(), consent: true, idempotencyKey: 'guest-form-1' })).toMatchObject({ ok: true, data: { status: 'requested', reference: 'GUEST' }, message: 'Request received. Your preferred time is not yet confirmed.' });

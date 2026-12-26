@@ -14,15 +14,15 @@ export function CourseProgrammeSourceExamples({ rows, courseSlug, kind }: {
     // These are the bounded recorded examples, not a complete or current intake list.
     // Show explicit reviewed source links first without altering which records were fetched.
     const available = [...rows].sort((a, b) =>
-        Number(Boolean(syllabus ? b.curriculumReference : safeRecordedProgrammeSource(b.provenance?.admissionsUrl)))
-        - Number(Boolean(syllabus ? a.curriculumReference : safeRecordedProgrammeSource(a.provenance?.admissionsUrl))),
+        Number(Boolean(syllabus ? b.curriculumReference : safeRecordedProgrammeSource(b.provenance?.admissionsUrl,b.provenance?.sourceId,'admissions')))
+        - Number(Boolean(syllabus ? a.curriculumReference : safeRecordedProgrammeSource(a.provenance?.admissionsUrl,a.provenance?.sourceId,'admissions'))),
     );
     return <SectionCard title={title} icon={syllabus ? 'BookOpenCheck' : 'FileText'} description="Up to ten linked public institution programme examples. Confirm the exact programme, campus and applicable academic cycle.">
         {available.length ? <ul className="grid gap-3 md:grid-cols-2">
             {available.map(row => {
                 const reference = syllabus ? row.curriculumReference : undefined;
-                const source = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl);
-                const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl);
+                const source = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl,row.provenance?.sourceId);
+                const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl,row.provenance?.sourceId,'admissions');
                 return <li key={String(row._id)} className="min-w-0 rounded-2xl border border-line bg-white p-4">
                     <h3 className="break-words font-bold text-ink">{row.courseName?.trim() || 'Exact programme title not recorded'}</h3>
                     <Link href={`/colleges/${row.collegeSlug}`} className="mt-1 inline-flex min-h-11 items-center break-words text-sm font-semibold text-navy-700 underline underline-offset-2">{row.collegeName}</Link>

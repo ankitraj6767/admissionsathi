@@ -21,7 +21,7 @@ import {
 } from '@/db/repositories/lead.repository';
 import { createLead, generateLeadReference } from '@/db/repositories/lead.repository';
 import {
-    getCounsellorById,
+    getAssignableCounsellorById,
     incrementCounsellorLoad,
     listCounsellors,
 } from '@/db/repositories/counsellor.repository';
@@ -229,8 +229,8 @@ export async function applyLeadWorkflow(
 
         if (nextId !== currentId) {
             if (nextId) {
-                const counsellor = await getCounsellorById(nextId);
-                if (!counsellor) throw new NotFoundError('Counsellor not found.');
+                const counsellor = await getAssignableCounsellorById(nextId);
+                if (!counsellor) throw new ConflictError('The selected counsellor is not available for assignment. Choose an available active counsellor.');
 
                 update.assignedTo = counsellor._id;
                 update.assignedToName = counsellor.name;
@@ -402,8 +402,8 @@ export async function applyBulkLeadUpdate(
     if (input.priority) update.priority = input.priority;
 
     if (input.assignedTo) {
-        const counsellor = await getCounsellorById(input.assignedTo);
-        if (!counsellor) throw new NotFoundError('Counsellor not found.');
+        const counsellor = await getAssignableCounsellorById(input.assignedTo);
+        if (!counsellor) throw new ConflictError('The selected counsellor is not available for assignment. Choose an available active counsellor.');
         update.assignedTo = counsellor._id;
         update.assignedToName = counsellor.name;
         update.assignedAt = new Date();
@@ -453,7 +453,8 @@ export async function createLeadManually(
     input: AdminLeadCreateInput,
     actor: SessionActor,
 ): Promise<{ leadId: string; reference: string }> {
-    const counsellor = input.assignedTo ? await getCounsellorById(input.assignedTo) : null;
+    const counsellor = input.assignedTo ? await getAssignableCounsellorById(input.assignedTo) : null;
+    if(input.assignedTo&&!counsellor)throw new ConflictError('The selected counsellor is not available for assignment. Choose an available active counsellor.');
     const payload: Partial<LeadDoc> = {
         name: input.name,
         phone: input.phone,

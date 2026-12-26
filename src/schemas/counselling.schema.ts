@@ -27,12 +27,14 @@ export type BookingFormValues = z.input<typeof bookingFormSchema>;
 
 export const rescheduleBookingSchema = z.object({
     bookingId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid booking ID'),
+    expectedRevision: z.string().regex(/^[a-f0-9]{64}$/).optional(),
     scheduledAt: z.string().min(8).max(40),
     reason: z.string().max(400).optional(),
 });
 
 export const cancelBookingSchema = z.object({
     bookingId: z.string().regex(/^[a-fA-F0-9]{24}$/, 'Invalid booking ID'),
+    expectedRevision: z.string().regex(/^[a-f0-9]{64}$/).optional(),
     reason: z.string().min(3, 'Tell us why so we can improve').max(400),
 });
 

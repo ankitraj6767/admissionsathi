@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
     aggregate: vi.fn(),
     states: vi.fn(),
     people: vi.fn(),
+    dates: vi.fn(),
 }));
 vi.mock('next/cache', () => ({
     unstable_cache: (loader: (...args: unknown[]) => Promise<unknown>, keys: string[], config: unknown) =>
@@ -33,6 +34,7 @@ vi.mock('@/db/repositories/home-card.repository', () => ({
     listHomeCategoryCards: mocks.categories,
     listHomeScholarshipCards: mocks.grants,
     listHomeCounsellorCards: mocks.people,
+    listHomeDateCards: mocks.dates,
 }));
 vi.mock('@/db/repositories/college.repository', () => ({}));
 vi.mock('@/db/repositories/exam.repository', () => ({}));
@@ -102,6 +104,21 @@ describe('public homepage cache', () => {
         } finally {
             vi.useRealTimers();
         }
+    });
+    it('rechecks cached exam windows on the India day boundary without another read',async()=>{
+        vi.useFakeTimers();
+        try{
+            vi.setSystemTime(new Date('2027-01-01T18:29:59Z'));
+            mocks.dates.mockResolvedValue([
+                {examShortName:'Other',examYear:2027,event:'Day event',startDate:new Date('2027-01-01')},
+                {examShortName:'Other',examYear:2027,event:'Range event',startDate:new Date('2027-01-01'),endDate:new Date('2027-01-02')},
+            ]);
+            const options={...feed,trending:null,dates:{limit:4,keyDatesOnly:false}};
+            expect((await getHomeFeed(options)).dateRows).toHaveLength(2);
+            vi.setSystemTime(new Date('2027-01-01T18:30:00Z'));
+            expect((await getHomeFeed(options)).dateRows.map(row=>row.event)).toEqual(['Range event']);
+            expect(mocks.dates).toHaveBeenCalledTimes(1);
+        }finally{vi.useRealTimers();}
     });
     it('avoids all cache/repository reads when groups are disabled, and state reads for a hidden state field', async () => {
         await getHomeCatalog({ categories: null, predictors: null, colleges: null, scholarships: null, counsellors: null, faqs: null });

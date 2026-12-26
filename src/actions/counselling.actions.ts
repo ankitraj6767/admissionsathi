@@ -89,7 +89,8 @@ export async function rescheduleBookingAction(input: unknown): Promise<ActionRes
         if (!Number.isFinite(scheduled.getTime()) || scheduled.getTime() <= Date.now()) {
             return fail('Choose a slot in the future.', 'VALIDATION', { scheduledAt: ['Pick a valid slot'] });
         }
-        await rescheduleBooking(data.bookingId, scheduled, data.reason, ownerId);
+        if (ownerId && !data.expectedRevision) return fail('Refresh booking details before changing this request.', 'CONFLICT');
+        await rescheduleBooking(data.bookingId, scheduled, data.reason, ownerId, data.expectedRevision);
         revalidatePath('/dashboard/bookings');
         revalidatePath('/admin/counselling');
         return succeed({ id: data.bookingId }, 'Preferred time updated. Request still awaits confirmation.');
@@ -108,10 +109,11 @@ export async function cancelBookingAction(input: unknown): Promise<ActionResult<
         if (booking.userId !== actor.id && !staff) throw new NotFoundError('Booking not found.');
         const ownerId = staff ? undefined : actor.id;
 
-        await cancelBooking(data.bookingId, data.reason, ownerId);
+        if (ownerId && !data.expectedRevision) return fail('Refresh booking details before cancelling this request.', 'CONFLICT');
+        await cancelBooking(data.bookingId, data.reason, ownerId, data.expectedRevision);
         revalidatePath('/dashboard/bookings');
         revalidatePath('/admin/counselling');
-        return succeed({ id: data.bookingId }, 'Session cancelled.');
+        return succeed({ id: data.bookingId }, 'Booking cancelled.');
     });
 }
 

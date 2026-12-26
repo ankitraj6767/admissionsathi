@@ -8,7 +8,7 @@ const actor={id,name:'Admin',email:'admin@example.invalid',roles:['super_admin']
 const start=new Date('2090-01-01T05:00:00Z');
 const values={studentName:'Student',phone:'9876500000',type:'general',mode:'Video Call',counsellor:owner,scheduledAt:start,durationMinutes:30,status:'confirmed',meetingLink:'https://meet.google.com/abc-defg-hij'};
 const previous={...values,_id:id,status:'requested',source:'admin_manual',meetingLink:undefined,updatedAt:new Date('2026-12-25')};
-const mocks=vi.hoisted(()=>({create:vi.fn(),read:vi.fn(),update:vi.fn(),bulk:vi.fn(),remove:vi.fn(),ref:vi.fn(),fence:vi.fn(),cancel:vi.fn(),enqueue:vi.fn()}));
+const mocks=vi.hoisted(()=>({create:vi.fn(),read:vi.fn(),update:vi.fn(),bulk:vi.fn(),remove:vi.fn(),ref:vi.fn(),fence:vi.fn(),cancel:vi.fn(),enqueue:vi.fn(),assignable:vi.fn()}));
 vi.mock('@/db/repositories/admin.repository',async(importOriginal)=>({
     ...(await importOriginal<Record<string,unknown>>()),createAdminDoc:mocks.create,findAdminDocById:mocks.read,setAdminDocValues:mocks.update,bulkSetAdminDocValues:mocks.bulk,deleteAdminDoc:mocks.remove,findAdminFieldValue:mocks.ref,
 }));
@@ -16,13 +16,14 @@ vi.mock('@/db/repositories/booking-reservation.repository',async(importOriginal)
     ...(await importOriginal<Record<string,unknown>>()),withConfirmedBookingReservation:mocks.fence,cancelLegacyAdminBookingNotices:mocks.cancel,
 }));
 vi.mock('@/db/repositories/appointment-notice.repository',()=>({enqueueReservedAppointmentNotices:mocks.enqueue}));
+vi.mock('@/db/repositories/counsellor.repository',async original=>({...await original<Record<string,unknown>>(),getAssignableCounsellorById:mocks.assignable}));
 const session={fakeTransaction:true};
 beforeEach(()=>{
     mocks.read.mockResolvedValue(previous);
     mocks.create.mockResolvedValue({_id:id,reference:'BKTEST'});
     mocks.update.mockResolvedValue(true);mocks.remove.mockResolvedValue(true);
     mocks.ref.mockResolvedValue('Legacy name');
-    mocks.cancel.mockResolvedValue(undefined);mocks.enqueue.mockResolvedValue({queued:0});
+    mocks.assignable.mockResolvedValue({_id:owner,name:'Active counsellor'});mocks.cancel.mockResolvedValue(undefined);mocks.enqueue.mockResolvedValue({queued:0});
     mocks.fence.mockImplementation(async (_reservation:unknown,_id:unknown,operation:(session:unknown,name:string)=>Promise<unknown>)=>operation(session,'Active counsellor'));
 });
 describe('actual generic admin booking reservation boundaries',()=>{
@@ -31,6 +32,16 @@ describe('actual generic admin booking reservation boundaries',()=>{
         expect(mocks.fence).toHaveBeenCalledWith(expect.objectContaining({counsellorId:owner,start}),undefined,expect.any(Function));
         expect(mocks.create).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({reference:expect.stringMatching(/^BK\d{4}[A-F0-9]{16}$/),counsellorName:'Active counsellor',source:'admin_manual',timezone:'Asia/Kolkata',status:'confirmed'}),{session});
         expect(mocks.enqueue).toHaveBeenCalledWith(id,session);
+    });
+    it('checks a new requested assignee, without blocking unrelated historical records or requiring a reservation',async()=>{
+        const next='6a647bb04a9a6303e5d22080';
+        mocks.assignable.mockResolvedValue(null);
+        await expect(createResourceDoc(ADMIN_RESOURCES.counselling,{...values,status:'requested',counsellor:next,meetingLink:undefined},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{counsellor:next},actor)).rejects.toMatchObject({code:'CONFLICT'});
+        expect(mocks.create).not.toHaveBeenCalled();expect(mocks.update).not.toHaveBeenCalled();expect(mocks.fence).not.toHaveBeenCalled();
+        mocks.assignable.mockClear();
+        await updateResourceDoc(ADMIN_RESOURCES.counselling,id,{internalNotes:'Historical note',counsellor:owner},actor);
+        expect(mocks.assignable).not.toHaveBeenCalled();expect(mocks.update).toHaveBeenCalledTimes(1);
     });
     it('refuses a false video confirmation before any booking write',async()=>{
         await expect(updateResourceDoc(ADMIN_RESOURCES.counselling,id,{status:'confirmed',meetingLink:'https://meet.example.org/demo'},actor)).rejects.toMatchObject({code:'CONFLICT'});

@@ -3,26 +3,18 @@ import { SafeLink } from '@/components/shared/safe-link';
 import { GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
 import { plannerCatalogueHref } from '@/lib/planner-catalogue';
-import { safeWebUrl } from '@/lib/url';
+import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
+export { safeRecordedProgrammeSource } from '@/lib/programme-source-policy';
 import { formatDate } from '@/lib/utils';
 import type { CourseCollegeFeeOption } from '@/db/repositories/college.repository';
 
 export const collegeProgrammeAnchor = (id: string) => `programme-${encodeURIComponent(id)}`;
 
-export function safeRecordedProgrammeSource(value?: string | null): string | null {
-    const href = safeWebUrl(value);
-    if (!href) return null;
-    try {
-        const parsed = new URL(href);
-        return !parsed.username && !parsed.password ? href : null;
-    } catch { return null; }
-}
-
 export function CourseCollegeOption({ row, showTotalFee = false }: { row: CourseCollegeFeeOption; showTotalFee?: boolean }) {
-    const programme = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl);
-    const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl);
+    const programme = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl,row.provenance?.sourceId);
+    const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl,row.provenance?.sourceId,'admissions');
     const seats = typeof row.totalSeats === 'number' && Number.isInteger(row.totalSeats) && row.totalSeats >= 0 ? row.totalSeats : undefined;
-    const sourceDate = programme || admissions ? formatDate(row.provenance?.retrievedOn) : '—';
+    const sourceDate = programme || admissions ? formatDate(safeProgrammeReviewedDay(row.provenance?.retrievedOn)) : '—';
     return (
         <article className="min-w-0 rounded-2xl border border-line bg-white p-4">
             <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Linked institution programme</p>

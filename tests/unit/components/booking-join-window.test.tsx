@@ -16,7 +16,7 @@ import DashboardOverviewPage from '@/app/(public)/dashboard/page';
 const now = Date.parse('2030-01-01T10:00:00Z');
 const row = (type: string, extra: Record<string, unknown> = {}) => ({
     _id: type, type, status: 'confirmed', reference: 'BK-'+type, scheduledAt: new Date(now).toISOString(),
-    durationMinutes: 30, mode: 'Video Call', meetingLink: 'https://meet.google.com/abc-defg-hij', ...extra,
+    durationMinutes: 30, actionRevision: 'a'.repeat(64), mode: 'Video Call', meetingLink: 'https://meet.google.com/abc-defg-hij', ...extra,
 });
 
 beforeEach(() => {
@@ -39,8 +39,13 @@ describe('student booking joins during the recorded schedule', () => {
         const group = screen.getByRole('heading', { name: 'Within your scheduled session window' });
         expect(group).toBeInTheDocument();
         expect(screen.getAllByRole('link', { name: /Join session/ })).toHaveLength(2);
-        expect(screen.queryByRole('button', { name: 'Cancel booking' })).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Request new time' })).not.toBeInTheDocument();
+        const requested = screen.getByRole('heading', { name: 'loan counselling' }).closest('li')!;
+        expect(within(requested).getByRole('button', { name: 'Cancel booking' })).toBeInTheDocument();
+        expect(within(requested).getByRole('button', { name: 'Request new time' })).toBeInTheDocument();
+        for (const type of ['career', 'college', 'course']) {
+            const confirmed = screen.getByRole('heading', { name: type + ' counselling' }).closest('li')!;
+            expect(within(confirmed).queryByRole('button', { name: 'Cancel booking' })).not.toBeInTheDocument();
+        }
         expect(screen.getByText(/Phone session recorded. No video meeting link is required/)).toBeInTheDocument();
         expect(screen.getByText(/preferred time passed without a recorded confirmation/)).toBeInTheDocument();
         const past = screen.getByRole('heading', { name: 'course counselling' }).closest('li')!;
@@ -56,12 +61,39 @@ describe('student booking joins during the recorded schedule', () => {
         expect(screen.queryByRole('link', { name: /Join session/ })).not.toBeInTheDocument();
     });
 
+    it('offers same-request recovery on unscheduled and expired requests, not on expired reserved sessions', async () => {
+        mock.bookings.mockResolvedValue([
+            row('loan', { status: 'requested', scheduledAt: undefined }),
+            row('career', { status: 'requested', scheduledAt: new Date(now - 86_400_000).toISOString() }),
+            row('college', { scheduledAt: new Date(now - 86_400_000).toISOString() }),
+            row('course', { status: 'requested', actionRevision: undefined, scheduledAt: undefined }),
+        ]);
+        render(await BookingsPage());
+        for (const type of ['loan', 'career']) {
+            const card = screen.getByRole('heading', { name: type + ' counselling' }).closest('li')!;
+            expect(within(card).getByRole('button', { name: 'Request new time' })).toBeInTheDocument();
+            expect(within(card).getByRole('button', { name: 'Cancel booking' })).toBeInTheDocument();
+        }
+        for (const type of ['college', 'course']) {
+            const card = screen.getByRole('heading', { name: type + ' counselling' }).closest('li')!;
+            expect(within(card).queryByRole('button', { name: 'Cancel booking' })).not.toBeInTheDocument();
+        }
+        expect(screen.queryByRole('link', { name: 'choose a new preferred time' })).not.toBeInTheDocument();
+    });
+
     it('overview offers the current confirmed booking instead of an empty upcoming claim', async () => {
         mock.bookings.mockResolvedValue([row('career')]);
         render(await DashboardOverviewPage());
         expect(screen.getByText(/1 confirmed session is within the recorded time window/)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Open booking and joining details' })).toHaveAttribute('href', '/dashboard/bookings');
         expect(screen.queryByText('No upcoming scheduled sessions in this list')).not.toBeInTheDocument();
+    });
+
+    it('overview directs students to an existing stale request instead of creating a duplicate', async () => {
+        mock.bookings.mockResolvedValue([row('loan', { status: 'requested', scheduledAt: undefined })]);
+        render(await DashboardOverviewPage());
+        expect(screen.getByText('1 unconfirmed request has no upcoming preferred time.')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Review the existing requests' })).toHaveAttribute('href', '/dashboard/bookings');
     });
 
     it('failed account booking read never claims there are no appointments', async () => {

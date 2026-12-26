@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Official source-only institutional financial-aid policy, historical notices and external scholarship referral references; not live award data",
+  "rows": [
+    {
+      "sourceId": "issuer-nid-haryana",
+      "institutionName": "National Institute of Design Haryana",
+      "sourceKind": "Institution merit-cum-means tuition support reference",
+      "cycleLabel": "Undated Student Zone policy listing",
+      "sourceUrl": "https://www.nidh.ac.in/copy-of-notices",
+      "reviewNote": "The Kurukshetra institute Student Zone links a merit-cum-means tuition fee support policy and a separate scholarship grant policy. Exact current intake, award conditions, amounts and application windows require the linked issuer documents."
+    },
+    {
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "institutionName": "National Institute of Design Madhya Pradesh",
+      "sourceKind": "Institution aid and external government schemes guide",
+      "cycleLabel": "Undated institutional scholarship page",
+      "sourceUrl": "https://nidmp.ac.in/scholarships/",
+      "reviewNote": "The Bhopal campus lists an institution-specific merit-cum-means tuition support scheme with separate external government scheme references. These are distinct funding routes; no automatic eligibility, award or current application window asserted."
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "sourceKind": "University merit-cum-means fellowship and fee exemption",
+      "cycleLabel": "Historical undergraduate prospectus AY 2026–27",
+      "sourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=21",
+      "reviewNote": "The Hyderabad institution UG prospectus sets out a merit-cum-means fellowship and tuition fee exemption procedure with academic and documented financial criteria. Specific historical intake guidance; no current entitlement, amount or deadline inferred."
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "institutionName": "Maulana Azad National Urdu University",
+      "sourceKind": "Externally sponsored merit-cum-means scholarship",
+      "cycleLabel": "Historical notice, 23 June 2026, AY 2026–27",
+      "sourceUrl": "https://www.manuu.edu.in/sites/default/files/Notification/2026-06/Notification_MCM%20Scholarship%202026.pdf#page=1",
+      "reviewNote": "Institution student welfare notice describes externally sponsored merit/need support for qualifying regular full-time students at headquarters and off-campus, excluding PhD in that notice. Not a university-funded universal award or currently open opportunity."
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "sourceKind": "External scholarship guidance for PG and UG students",
+      "cycleLabel": "Historical 2023 prospectus",
+      "sourceUrl": "https://www.cukerala.ac.in/cukpdfs/Admission/Prospectus%202023.pdf#page=13",
+      "reviewNote": "University prospectus provides references to national and state scholarship schemes. Historical guidance only; check current scheme issuers for terms, institutional applicability and dates. No award issued by the university is inferred."
+    },
+    {
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "sourceKind": "Historical institutional financial assistance activity",
+      "cycleLabel": "Academic year 2023–24 donor support report (historical)",
+      "sourceUrl": "https://www.iiserpune.ac.in/storage/media-library/6a61d86f-ce89-4d28-baed-e5e365e978e4.pdf#page=22",
+      "reviewNote": "Institute report documents need-based support administered through its financial assistance committee, including historical donor-backed tuition support for BS-MS students. Reported past assistance is not a current application or award guarantee."
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "sourceKind": "Institution financial aid and external scheme information",
+      "cycleLabel": "Undated Student Affairs policy guide",
+      "sourceUrl": "https://sa.iiserkol.ac.in/pages/scholarships.php",
+      "reviewNote": "Institution Student Affairs page distinguishes merit/need support, fee waiver policy and selected external funding routes. Applicable programme, category and scheme terms vary; no current award, amount or application dates asserted."
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "institutionName": "Indian Institute of Science Education and Research Mohali",
+      "sourceKind": "Institution scholarship and fee-waiver information",
+      "cycleLabel": "Undated institutional scholarship listing",
+      "sourceUrl": "https://www.iisermohali.ac.in/scholarships",
+      "reviewNote": "Issuer lists merit-cum-means support and separately scoped BS-MS/doctoral fee-waiver policies, alongside external scholarships. The institution notes awards depend on funds and sponsoring decisions. No general eligibility or currently open window inferred."
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "institutionName": "Indian Institute of Science Education and Research Bhopal",
+      "sourceKind": "Academic Affairs scholarship directory",
+      "cycleLabel": "Undated institutional listing",
+      "sourceUrl": "https://www.iiserb.ac.in/doaa/scholarship",
+      "reviewNote": "Academic Affairs lists an institutional scholarship separately from national and state scholarship schemes. The directory does not establish current terms, benefit, personal eligibility or award."
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "institutionName": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "sourceKind": "Scholarships, fellowships and need-based student support",
+      "cycleLabel": "Undated policy guide; includes 2025–26 historical material",
+      "sourceUrl": "https://academics.iisertvm.ac.in/scholarships-fellowships",
+      "reviewNote": "Academic Affairs describes need-based student support categories, including fee-focused support, and external scheme routes. Dated notices in this page do not establish a current application period. No amount or universal award inferred."
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "sourceKind": "Government scholarship opportunity reference",
+      "cycleLabel": "Undated BS-MS programme page",
+      "sourceUrl": "https://www.iisertirupati.ac.in/academics-bsms/",
+      "reviewNote": "The BS-MS programme page refers to possible government scholarships for eligible students. It does not establish an institute-funded award, personal eligibility, rates or a current application deadline. Older admission-channel information is not used."
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "institutionName": "Indian Institute of Science Education and Research Berhampur",
+      "sourceKind": "Academic Affairs scholarship enquiry route",
+      "cycleLabel": "Undated academic office listing",
+      "sourceUrl": "https://www.iiserbpr.ac.in/office-of-academic-affairs",
+      "reviewNote": "Official Academic Affairs office identifies a scholarship enquiry role separate from UG/PG academic enquiries. This is a source-only route, not proof of a particular scholarship scheme or current award"
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "sourceKind": "Student welfare scholarship facilitation",
+      "cycleLabel": "Undated Directorate of Student Welfare description",
+      "sourceUrl": "https://rlbcau.ac.in/directorate/students-welfare/",
+      "reviewNote": "The Jhansi university student welfare directorate describes scholarship facilitation and financial support activities. No specific award, rate, programme eligibility or current window is established."
+    },
+    {
+      "sourceId": "issuer-birsa-agricultural-university",
+      "institutionName": "Birsa Agricultural University",
+      "sourceKind": "External and student welfare scholarship guidance",
+      "cycleLabel": "Undated Directorate of Students Welfare description",
+      "sourceUrl": "https://new.bauranchi.org/dsw.html",
+      "reviewNote": "University welfare page describes categories of government scholarships and agricultural student support. Check the actual sponsoring authorities for current eligibility, rates and application cycle; no listed award or rate is represented as current."
+    },
+    {
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "institutionName": "Mahatma Phule Krishi Vidyapeeth",
+      "sourceKind": "Official external funding portal directory",
+      "cycleLabel": "Undated Student Welfare and Academic Services hub",
+      "sourceUrl": "https://mpkv.ac.in/students",
+      "reviewNote": "The Rahuri university student services hub lists external state, national and agricultural scholarship-related gateways. These are not university award records, and the linked scheme issuer determines applicability and timing."
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "sourceKind": "Historical institutional merit/need and research scholarship report",
+      "cycleLabel": "Academic year 2023–24 annual report (historical)",
+      "sourceUrl": "https://www.kvasu.ac.in/files/1770975086_ilovepdf_merged13_compressed.pdf#page=119",
+      "reviewNote": "The institution reports undergraduate merit and merit-cum-means scholarships separately from postgraduate and doctoral research support. Historical report evidence only; no current benefit rate, personal eligibility or application availability inferred."
+    }
+  ]
+}

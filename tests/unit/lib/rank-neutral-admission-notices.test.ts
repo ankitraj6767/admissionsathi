@@ -15,8 +15,8 @@ describe('regional admission reference notices',()=>{
         const rows=validateRankNeutralAdmissionNotices(supplemental).rows;
         expect(rows).toHaveLength(9);
         expect(rows.flatMap(row=>row.milestones)).toHaveLength(15);
-        expect(rankNeutralAdmissionNotices).toHaveLength(21);
-        expect(new Set(rankNeutralAdmissionNotices.map(row=>row.sourceId)).size).toBe(21);
+        expect(rankNeutralAdmissionNotices).toHaveLength(45);
+        expect(new Set(rankNeutralAdmissionNotices.map(row=>row.sourceId)).size).toBe(45);
         expect(rows.find(row=>row.id==='goa-mba-round1-2027')?.milestones[0]?.timing).toEqual({precision:'day',date:'2027-03-05'});
         expect(rows.find(row=>row.id==='cuk-cuet-pg-2027')?.milestones.every(m=>m.certainty==='tentative')).toBe(true);
         expect(rows.find(row=>row.id==='cujammu-pg-2027')?.milestones).toEqual([]);

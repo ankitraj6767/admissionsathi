@@ -448,8 +448,9 @@ async function HomeSections({ config, settings, data }: {
                         description={counsellorSection.description}
                         ctaLabel={counsellorSection.ctaLabel}
                         ctaUrl={counsellorSection.ctaUrl}
-                        counsellors={counsellorRows.map(({ slug, name, designation, experienceYears, specializations, photo, rating }) => ({
+                        counsellors={counsellorRows.map(({ slug, name, designation, experienceYears, specializations, photo, rating, status, isDeleted, isAcceptingLeads, sessionModes, freeSessionMinutes }) => ({
                             slug, name, designation, experienceYears, specializations: specializations?.slice(0, 2),
+                            status, isDeleted, isAcceptingLeads, sessionModes, freeSessionMinutes,
                             photo: photo?.url ? { url: photo.url, alt: photo.alt } : undefined,
                             rating: rating ? { average: rating.average, count: rating.count } : undefined,
                         }))}

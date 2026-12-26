@@ -13,6 +13,8 @@ const explorer=()=>within(screen.getByRole('region',{name:'Search all reviewed n
 describe('shared notice discovery',()=>{
     it('shows exact aggregate counts, distinct jump targets and no duplicate search inputs',()=>{
         render(<InstitutionNoticeExplorer {...props}/>);
+        expect(total).toBe(76);
+        expect(props.regional).toHaveLength(45);
         expect(explorer().getByRole('status').textContent).toBe(`Matching ${total} of ${total} reviewed references`);
         expect(screen.getAllByRole('searchbox')).toHaveLength(1);
         for(const a of within(screen.getByRole('navigation',{name:'Jump to matching notice groups'})).getAllByRole('link')){
@@ -57,6 +59,17 @@ describe('shared notice discovery',()=>{
         render(<RankNeutralAdmissionNoticeDirectory rows={[row]} variant="nongovernment" reviewedOn="2026-12-26"/>);
         expect(screen.getByText(/November 2026.*Historical scheduled date at review/)).toBeTruthy();
         expect(screen.getByText(/December 2026.*Tentative in issuer notice/)).toBeTruthy();
+    });
+    it('finds the seven common IISER test-date references under the shared regional controls',()=>{
+        render(<InstitutionNoticeExplorer {...props}/>);
+        fireEvent.change(explorer().getByLabelText('Institution group'),{target:{value:'regional'}});
+        fireEvent.change(explorer().getByRole('searchbox'),{target:{value:'IISER'}});
+        expect(explorer().getByRole('status').textContent).toContain('Matching 7 of 76');
+        const regional=within(screen.getByRole('region',{name:'Regional institution notices: 2026–27 and 2027'}));
+        expect(regional.getByRole('status').textContent).toContain('Showing 7 of 45');
+        expect(regional.getAllByText(/6 Jun 2027/)).toHaveLength(7);
+        expect(screen.getAllByRole('searchbox')).toHaveLength(1);
+        expect(screen.queryByRole('link',{name:/apply now/i})).toBeNull();
     });
     it('supports existing programme classifications without claiming they apply to other cohorts',()=>{
         render(<InstitutionNoticeExplorer {...props}/>);

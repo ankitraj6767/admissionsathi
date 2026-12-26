@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     budgetStatus, collegeMatchHref, directoryHrefFromMatch, EMPTY_MATCH_PREFERENCES,
-    getVerifiedAnnualFee, matchPreferenceLabels, parseCollegeMatchQuery,
+    getVerifiedAnnualFee, explicitAnnualTuitionSource, matchPreferenceLabels, parseCollegeMatchQuery,
     validateCollegeMatchPreferences, type MatchOptions,
 } from '@/lib/college-match';
 
@@ -37,15 +37,40 @@ describe('transparent college matcher', () => {
     });
 
     it('requires explicit fee-source verification, a valid INR range and the editor verification flag', () => {
-        const source = { isVerified: true, dataSourceNote: 'Annual fee source verified: https://university.test/admissions/fees', feeRange: { min: 0, max: 100000, currency: 'INR' } };
+        const source = { isVerified: true, dataSourceNote: 'Annual tuition fee source verified: https://university.edu.in/admissions/fees', feeRange: { min: 0, max: 100000, currency: 'INR' } };
         expect(getVerifiedAnnualFee(source)).toEqual({ min: 0, max: 100000 });
         expect(getVerifiedAnnualFee({ ...source, dataSourceNote: 'NIRF ranking 2025 verified: https://ranking.test/' })).toBeNull();
-        expect(getVerifiedAnnualFee({ ...source, dataSourceNote: 'Annual fee source verified: https://example.com/fees' })).toBeNull();
-        expect(getVerifiedAnnualFee({ ...source, dataSourceNote: 'Annual fee source verified: https://university.test/fees. Demonstration data' })).toBeNull();
+        expect(getVerifiedAnnualFee({ ...source, dataSourceNote: 'Annual tuition fee source verified: https://example.com/fees' })).toBeNull();
+        expect(getVerifiedAnnualFee({ ...source, dataSourceNote: 'Annual tuition fee source verified: https://university.edu.in/fees. Demonstration data' })).toBeNull();
         expect(getVerifiedAnnualFee({ ...source, isVerified: false })).toBeNull();
         expect(getVerifiedAnnualFee({ ...source, feeRange: { min: 0, currency: 'INR' } })).toBeNull();
         expect(getVerifiedAnnualFee({ ...source, feeRange: { min: 100000, max: 0, currency: 'INR' } })).toBeNull();
         expect(getVerifiedAnnualFee({ ...source, feeRange: { min: 0, max: 500, currency: 'USD' } })).toBeNull();
+    });
+
+    it('requires the same complete explicit tuition source token used for sorting and linking', () => {
+        const base = { isVerified: true, feeRange: { min: 0, max: 0, currency: 'INR' } };
+        const valid = 'Institution source reviewed.\nAnnual tuition fee source verified: https://official.edu.in/files/Fee%20Schedule.pdf\nOther source details.';
+        expect(explicitAnnualTuitionSource(valid)).toBe('https://official.edu.in/files/Fee%20Schedule.pdf');
+        expect(getVerifiedAnnualFee({ ...base, dataSourceNote: valid })).toEqual({ min: 0, max: 0 });
+        for (const note of [
+            'Annual fee source verified: https://official.edu.in/fees',
+            'Annual tuition fee source verified: https://official.edu.in@other.edu.in/fees',
+            'Annual tuition fee source verified: https://official.edu.in:8443/fees',
+            'Annual tuition fee source verified: https://issuer.internal/fees',
+            'Annual tuition fee source verified: https://issuer.test/fees',
+            'Annual tuition fee source verified: https://official.edu.in/fees?token=opaque',
+            'Annual tuition fee source verified: https://official.edu.in/fees#private',
+            'Annual tuition fee source verified: https://official.edu.in%40other.edu.in/fees',
+            'Annual tuition fee source verified: https://official.edu.in\\other.edu.in/fees',
+            'Annual tuition fee source verified: https://official.edu.in/fees%zz',
+            'Annual tuition fee source verified: https://official.edu.in/fees provisional',
+            'No Annual tuition fee source verified: https://official.edu.in/fees',
+            'Annual tuition fee source verified: https://official.edu.in/fees\nPer semester fees',
+        ]) {
+            expect(explicitAnnualTuitionSource(note)).toBeNull();
+            expect(getVerifiedAnnualFee({ ...base, dataSourceNote: note })).toBeNull();
+        }
     });
 
     it('never converts unverified fee ranges into budget fits or interprets no preference as a zero budget', () => {

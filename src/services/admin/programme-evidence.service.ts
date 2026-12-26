@@ -6,6 +6,7 @@ import { connectToDatabase } from '@/db/connect';
 import { AuthorizationError, canAll, isStaff, type SessionActor } from '@/lib/auth/rbac';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { escapeRegex } from '@/lib/utils';
+import { safeRecordedProgrammeSource } from '@/lib/programme-source-policy';
 import { ADMISSION_STATES, PROGRAMME_STUDY_MODES, admissionState, programmeEvidenceSchema, type AdmissionState, type ProgrammeStudyMode } from '@/schemas/programme-evidence.schema';
 
 const PAGE_SIZE = 20;
@@ -166,6 +167,11 @@ export async function updateProgrammeEvidence(actor: SessionActor, untrusted: un
     else set.studyMode = input.studyMode;
 
     if (hasNewEvidence) {
+        const sourceId=current.provenance?.sourceId;
+        if(!safeRecordedProgrammeSource(input.programmeSourceUrl,sourceId)
+            ||!safeRecordedProgrammeSource(input.admissionsUrl,sourceId,'admissions')) {
+            throw new ConflictError('An imported programme must retain a recognized institution or applicable admissions issuer source. Replace unrelated links with reviewed institutional references.');
+        }
         set.provenance = {
             ...current.provenance,
             // Preserve the import's stable source identity, or assign an editorial

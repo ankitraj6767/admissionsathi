@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
 import {
     buildReadinessNoticeCalendar, readinessCalendarChoicesForNotice, readinessCalendarSelection,
-    validateReadinessCalendarChoice, uniqueReadinessCalendarChoices,
+    validateReadinessCalendarChoice, uniqueReadinessCalendarChoices, readinessNoticeChoicePeriod,
 } from '@/lib/readiness-notice-calendar';
 
 const now = new Date('2026-12-26T12:00:00.000Z');
@@ -89,6 +89,14 @@ describe('exact reviewed notice calendar selection', () => {
         expect(ics).toContain('Issuer-indexed notice');
         expect(result.ics.split('\r\n').every(line => new TextEncoder().encode(line).length <= 75)).toBe(true);
     });
+    it('rejects malformed calendar comparison day instead of treating all dates as past or future', () => {
+        const selected = choice('bits-bpharm-first-degree', 0);
+        for (const day of ['', '2027-02-30', 'bad']) {
+            expect(readinessCalendarSelection(selected, day, true)).toMatchObject({ eligible: false, count: 0 });
+            expect(readinessNoticeChoicePeriod(selected, day)).toBe('undated');
+        }
+    });
+
     it('re-evaluates date eligibility on the export day instead of trusting a stale selected view', () => {
         const selected = choice('bits-bpharm-first-degree', 0);
         const later = new Date('2026-12-28T18:30:00Z'); // 29 December in India.

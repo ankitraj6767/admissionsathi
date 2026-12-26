@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "notes": [
+    "Issuer campus facilities only, historical or undated scope explicitly stated; no claim of current operational access, capacity, personal suitability, allotment or fee terms."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-aiims-bathinda",
+      "institutionName": "All India Institute of Medical Sciences Bathinda",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "officialWebsite": "https://aiimsbathinda.edu.in/",
+      "campusScope": "Bathinda medical college building; undated library department description and January–April 2025 newsletter (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library and electronic resources",
+          "detail": "The department page describes print and electronic academic material on the third floor of the medical college building. Current access terms are not established.",
+          "sourceUrl": "https://www.aiimsbathinda.edu.in/Central_library.aspx",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Reading and computing spaces",
+          "detail": "The 2025 newsletter describes separate reading spaces for students and other academic users, alongside computer facilities. This is historical infrastructure evidence.",
+          "sourceUrl": "https://aiimsbathinda.edu.in/Files/Library/20250625091805.pdf#page=8",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-gorakhpur",
+      "institutionName": "All India Institute of Medical Sciences Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://aiimsgorakhpur.edu.in/",
+      "campusScope": "Kunraghat, Gorakhpur campus; undated institutional library development description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library development",
+          "detail": "The library page describes an initial reference and textbook collection and plans for separate electronic and reading sections. The planned sections are not represented as completed.",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/central-library/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-bibinagar",
+      "institutionName": "All India Institute of Medical Sciences Bibinagar",
+      "city": "Bibinagar",
+      "state": "Telangana",
+      "officialWebsite": "https://aiimsbibinagar.edu.in/",
+      "campusScope": "Bibinagar campus; institutional 2025 library publication (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library learning resources",
+          "detail": "The 2025 institutional library publication describes print and digital academic resources for students, faculty and residents. It does not establish current access.",
+          "sourceUrl": "https://aiimsbibinagar.edu.in/pdf/Central_Library_2025.pdf#page=2",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-kalyani",
+      "institutionName": "All India Institute of Medical Sciences Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "officialWebsite": "https://aiimskalyani.edu.in/",
+      "campusScope": "Kalyani campus; 2026 MBBS prospectus (historical)",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Undergraduate housing rules",
+          "detail": "The 2026 MBBS prospectus identifies hostel administrative roles and the scope of rules for formally allotted undergraduate residents. No room availability or future allotment is established.",
+          "sourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/mbbs_prospectus_2026_aiims_kalyani_20260822_125746_3f1e6b3e.pdf#page=21",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-nagpur",
+      "institutionName": "All India Institute of Medical Sciences Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "officialWebsite": "https://aiimsnagpur.edu.in/",
+      "campusScope": "MIHAN campus, Nagpur; undated official campus and learning resource centre description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Learning Resource Centre",
+          "detail": "The institution describes computer-supported library services with group study and small conference spaces. Current access or operating hours are not established.",
+          "sourceUrl": "https://aiimsnagpur.edu.in/learning-resource-center",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Academic teaching spaces",
+          "detail": "The campus page describes lecture halls, seminar rooms and academic laboratory infrastructure.",
+          "sourceUrl": "https://aiimsnagpur.edu.in/campus",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Campus residential infrastructure",
+          "detail": "The campus page describes designated undergraduate and postgraduate hostel infrastructure and mess provision. Individual allocation and availability are not established.",
+          "sourceUrl": "https://aiimsnagpur.edu.in/campus",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-ahmedabad",
+      "institutionName": "National Institute of Design Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://www.nid.edu/",
+      "campusScope": "Ahmedabad main campus; multi-campus Knowledge Management Centre service description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Knowledge Management Centre",
+          "detail": "The institute describes a shared design knowledge service covering Ahmedabad, Gandhinagar and Bengaluru, with print and digital material, project archives and inter-library services. This is not a claim that every resource is available at each site.",
+          "sourceUrl": "https://www.nid.edu/academics/kmc.html",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-andhra-pradesh",
+      "institutionName": "National Institute of Design Andhra Pradesh",
+      "city": "Sakhamuru",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.nid.ac.in/",
+      "campusScope": "Sakhamuru, Amaravati institutional site; library department description and 2023–24 prospectus (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and Resource Centre",
+          "detail": "The institution describes a design-focused resource centre integrating print and electronic materials and an online catalogue. Current subscription access is not established.",
+          "sourceUrl": "https://ftp.nid.ac.in/about/facilities/library",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Design studio and workshop references",
+          "detail": "The 2023–24 admission brochure documents practical design studios and laboratories, including prototyping, computing and textile work. Historical description only.",
+          "sourceUrl": "https://cpcontacts.nid.ac.in/sites/default/files/admissions/NID-AP-Admission-Brochure-2023-24.pdf#page=11",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-assam",
+      "institutionName": "National Institute of Design Assam",
+      "city": "Jorhat",
+      "state": "Assam",
+      "officialWebsite": "https://nidj.ac.in/en/",
+      "campusScope": "Jorhat, Assam institutional campus; issuer resources and accommodation policy",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Knowledge Management Centre",
+          "detail": "The institute describes a design resource centre, campus-accessible catalogue and orientation programmes. Current access or subscription terms are not established.",
+          "sourceUrl": "https://nidj.ac.in/en/kmc/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Design laboratories and studios",
+          "detail": "The academic resource page lists studio and workshop areas for communication design, clay and ceramics, model making, textiles and physical computing.",
+          "sourceUrl": "https://nidj.ac.in/en/resources/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Hostel policy",
+          "detail": "The campus information page describes accommodation allotment criteria and explicitly limits provision to institutional capacity. No room availability or guarantee is asserted.",
+          "sourceUrl": "https://nidj.ac.in/en/campus/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Student activity organisation",
+          "detail": "The campus page describes a student activity organisation supporting social, sports and special-interest activities. This is not an assurance of individual access.",
+          "sourceUrl": "https://nidj.ac.in/en/campus/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-haryana",
+      "institutionName": "National Institute of Design Haryana",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "officialWebsite": "https://www.nidh.ac.in/",
+      "campusScope": "Kurukshetra institutional campus; resource centre department description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Resource Centre",
+          "detail": "The institution describes a design-focused resource centre combining print and electronic material with study facilities. No current opening hours or access guarantee.",
+          "sourceUrl": "https://www.nidh.ac.in/resource-centre",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "institutionName": "National Institute of Design Madhya Pradesh",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://nidmp.ac.in/",
+      "campusScope": "Acharpura, Bhopal campus; 2022–23 institutional annual report (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Design library resources",
+          "detail": "The historical report describes design, art and related print collections alongside electronic resources. No current subscription or opening hours established.",
+          "sourceUrl": "https://nidmp.ac.in/wp-content/uploads/2024/07/dated-25.06.2024-NID-MP-Annual-Report-2022-23-Amended-version-25.06.2024-Font-10-Pt-1_comp.pdf#page=113",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Workshops and laboratories",
+          "detail": "The 2022–23 report documents workshop and design studio infrastructure, practical equipment and a computing laboratory. Historical only.",
+          "sourceUrl": "https://nidmp.ac.in/wp-content/uploads/2024/07/dated-25.06.2024-NID-MP-Annual-Report-2022-23-Amended-version-25.06.2024-Font-10-Pt-1_comp.pdf#page=113",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://www.efluniversity.ac.in/",
+      "campusScope": "Hyderabad main campus, near Tarnaka; Ramesh Mohan Library description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Ramesh Mohan Library",
+          "detail": "The institution describes a catalogue, print and digital learning resources and digitised university theses with campus access. Current resource access terms may vary.",
+          "sourceUrl": "https://www.efluniversity.ac.in/RameshMohan_library.php",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "accessibility",
+          "title": "Dedicated library section",
+          "detail": "The issuer page describes a section for students with disabilities. This does not establish campus-wide accessibility or suitability for individual requirements.",
+          "sourceUrl": "https://www.efluniversity.ac.in/RameshMohan_library.php",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "institutionName": "Maulana Azad National Urdu University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://manuu.edu.in/",
+      "campusScope": "Gachibowli headquarters, Hyderabad; institution library description and 2021–22 annual report (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Saiyid Hamid Library",
+          "detail": "The university describes a central library supporting Urdu and other languages, technical and related academic subjects. Current access is not established.",
+          "sourceUrl": "https://manuu.edu.in/saiyid-hamid-library",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "accessibility",
+          "title": "Library low-vision support section",
+          "detail": "The historical 2021–22 report describes a library section for users with low vision. No current capability or wider campus accessibility guarantee is asserted.",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/2024-11/AnnualReport2021-22.pdf#page=169",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "officialWebsite": "https://www.cukerala.ac.in/",
+      "campusScope": "Periye main campus, Kasaragod; 2018 campus library consolidation described by issuer",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Main campus university library",
+          "detail": "The institutional library page describes the consolidation of library services at Periye in 2018 and interdisciplinary learning resources. Current access or capacity is not established.",
+          "sourceUrl": "https://library.cukerala.ac.in/about-the-library/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

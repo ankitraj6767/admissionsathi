@@ -1,4 +1,5 @@
 import 'server-only';
+import { EXCLUDE_DEMO_COUNSELLORS } from '@/config/demo-counsellors';
 import { connectToDatabase } from '@/db/connect';
 import { mintIntakeReference } from '@/lib/intake-reference';
 import { Notification } from '@/db/models/system.model';
@@ -38,6 +39,7 @@ export async function listCounsellors(options?: {
         {
             status: 'active',
             isDeleted: { $ne: true },
+            ...EXCLUDE_DEMO_COUNSELLORS,
             ...(options?.featuredOnly ? { isFeatured: true } : {}),
             ...(options?.acceptingOnly ? { isAcceptingLeads: true } : {}),
         },
@@ -52,7 +54,7 @@ const PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION = {
     'rating.average':1,'rating.count':1,sessionModes:1,freeSessionMinutes:1,isAcceptingLeads:1,isFeatured:1,status:1,isDeleted:1,
 } as const;
 export function listPublicCounsellorProfiles():Promise<PublicCounsellorDirectoryFields[]> {
-    return findLean<CounsellorDoc>(Counsellor,{status:'active',isDeleted:{$ne:true}},{
+    return findLean<CounsellorDoc>(Counsellor,{status:'active',isDeleted:{$ne:true},...EXCLUDE_DEMO_COUNSELLORS},{
         sort:{displayOrder:1,'rating.average':-1},limit:24,projection:PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION,
     });
 }
@@ -61,7 +63,7 @@ export function listPublicCounsellorProfiles():Promise<PublicCounsellorDirectory
  * required public presentation and scheduling inputs. Actual mutations still
  * use the staff/booking repository's full authenticated read. */
 export function getPublicCounsellorBySlug(slug:string):Promise<PublicCounsellorProfile|null> {
-    return findOneLean<CounsellorDoc>(Counsellor,{slug,status:'active',isDeleted:{$ne:true}},{
+    return findOneLean<CounsellorDoc>(Counsellor,{slug,status:'active',isDeleted:{$ne:true},...EXCLUDE_DEMO_COUNSELLORS},{
         projection:{...PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION,_id:1,availability:1,maxDailyBookings:1,qualifications:1,
             completedSessions:1,paidSessionMinutes:1,paidSessionFee:1,seo:1},
     });
@@ -70,13 +72,13 @@ export function getPublicCounsellorBySlug(slug:string):Promise<PublicCounsellorP
 export function listSelectedCounsellors(slugs: string[]): Promise<CounsellorDoc[]> {
     return findLean<CounsellorDoc>(
         Counsellor,
-        { slug: { $in: slugs }, status: 'active', isDeleted: { $ne: true } },
+        { slug: { $in: slugs }, status: 'active', isDeleted: { $ne: true }, ...EXCLUDE_DEMO_COUNSELLORS },
         { sort: {}, limit: slugs.length },
     );
 }
 
 export async function getCounsellorBySlug(slug: string): Promise<CounsellorDoc | null> {
-    return findOneLean<CounsellorDoc>(Counsellor, { slug, status: 'active', isDeleted: { $ne: true } });
+    return findOneLean<CounsellorDoc>(Counsellor, { slug, status: 'active', isDeleted: { $ne: true }, ...EXCLUDE_DEMO_COUNSELLORS });
 }
 
 export async function countCounsellors(filter: FilterQuery<CounsellorDoc> = {}): Promise<number> {
@@ -87,7 +89,7 @@ export async function countCounsellors(filter: FilterQuery<CounsellorDoc> = {}):
 export async function listCounsellorSitemapSlugs(limit: number): Promise<SlugRow[]> {
     return listSlugRows<CounsellorDoc>(
         Counsellor,
-        ACTIVE_SITEMAP_FILTER as FilterQuery<CounsellorDoc>,
+        { ...ACTIVE_SITEMAP_FILTER, ...EXCLUDE_DEMO_COUNSELLORS } as FilterQuery<CounsellorDoc>,
         { limit },
     );
 }
@@ -112,11 +114,18 @@ export async function listCounsellorsForState(
 ): Promise<CounsellorDoc[]> {
     const scoped = await findLean<CounsellorDoc>(
         Counsellor,
-        { status: 'active', isDeleted: { $ne: true }, focusStates: stateId } as FilterQuery<CounsellorDoc>,
+        { status: 'active', isDeleted: { $ne: true }, focusStates: stateId, ...EXCLUDE_DEMO_COUNSELLORS } as FilterQuery<CounsellorDoc>,
         { sort: { displayOrder: 1, 'rating.average': -1 }, limit },
     );
     if (scoped.length > 0) return scoped;
     return listCounsellors({ limit });
+}
+
+/** Operational assignment lookup. Historical staff records remain readable in
+ * admin inventory; only a new assignment needs an active non-demo target. */
+export async function getAssignableCounsellorById(id:string):Promise<Pick<CounsellorDoc,'_id'|'name'>|null>{
+    if(!/^[a-f0-9]{24}$/i.test(id))return null;
+    return findOneLean<CounsellorDoc>(Counsellor,{_id:id,status:'active',isDeleted:{$ne:true},...EXCLUDE_DEMO_COUNSELLORS},{projection:{name:1}});
 }
 
 export async function pickCounsellorForAssignment(hint?: {
@@ -130,6 +139,7 @@ export async function pickCounsellorForAssignment(hint?: {
             status: 'active',
             isDeleted: { $ne: true },
             isAcceptingLeads: true,
+            ...EXCLUDE_DEMO_COUNSELLORS,
             $or: [
                 ...(hint.categoryId ? [{ focusCategories: hint.categoryId }] : []),
                 ...(hint.stateId ? [{ focusStates: hint.stateId }] : []),
@@ -141,7 +151,7 @@ export async function pickCounsellorForAssignment(hint?: {
         if (preferred) return preferred;
     }
 
-    return Counsellor.findOne({ status: 'active', isDeleted: { $ne: true }, isAcceptingLeads: true })
+    return Counsellor.findOne({ status: 'active', isDeleted: { $ne: true }, isAcceptingLeads: true, ...EXCLUDE_DEMO_COUNSELLORS })
         .sort({ activeLeadCount: 1 })
         .lean<CounsellorDoc>()
         .exec();
@@ -207,16 +217,18 @@ export async function findBookingByIdempotencyKey(
     } as FilterQuery<CounsellingBookingDoc>);
 }
 
-/** A signed-in student's own bookings, newest session first. */
-export async function listBookingsForUser(
-    userId: string,
-    limit = 50,
-): Promise<CounsellingBookingDoc[]> {
-    return findLean<CounsellingBookingDoc>(
-        CounsellingBooking,
-        { user: userId } as FilterQuery<CounsellingBookingDoc>,
-        { sort: { scheduledAt: -1 }, limit },
-    );
+export type OwnerBookingRecord = Pick<CounsellingBookingDoc, '_id' | 'reference' | 'type' | 'mode' | 'counsellorName' | 'scheduledAt' | 'durationMinutes' | 'preferredTimeLabel' | 'status' | 'meetingLink' | 'studentSummary' | 'reservationRevision' | 'updatedAt'>
+    & { feedback?: { rating?: number } };
+
+/** Strict owner-only student view. Internal notes, contacts, CRM/lead data,
+ * reminder state and feedback comments are not needed for these controls. */
+export async function listBookingsForUser(userId: string, limit = 50): Promise<OwnerBookingRecord[]> {
+    if (!/^[a-f0-9]{24}$/i.test(userId)) throw new Error('Booking history unavailable');
+    await connectToDatabase();
+    return CounsellingBooking.find({ user: userId })
+        .select('_id reference type mode counsellorName scheduledAt durationMinutes preferredTimeLabel status meetingLink studentSummary reservationRevision updatedAt feedback.rating')
+        .sort({ scheduledAt: -1, _id: -1 }).limit(Math.max(1, Math.min(50, Number.isFinite(limit) ? Math.floor(limit) : 50)))
+        .maxTimeMS(8_000).lean<OwnerBookingRecord[]>().exec();
 }
 
 /** Owner-only, student-facing export fields, with operational notes omitted. */
@@ -260,21 +272,32 @@ export async function findBookingOwner(
 }
 
 // Compare-and-set using the actual scheduled date prevents concurrent stale changes
-// and refuses completed, cancelled, no-show or past sessions.
+// and refuses completed/cancelled/no-show or past reservations. An exact
+// owner-scoped unreserved request can be recovered even after its preference.
 export async function updateUpcomingBooking(
     id: string,
-    previousSchedule: Date | undefined,
+    previousSchedule: Date | null | undefined,
     ownerId: string | undefined,
     update: Partial<CounsellingBookingDoc>,
     previousStatus?: string,
     previousRevision?: string,
+    ownerSnapshot?: { updatedAt?: Date | null },
 ): Promise<CounsellingBookingDoc | null> {
-    if (!previousSchedule || previousSchedule.getTime() <= Date.now()) return null;
+    if (ownerId && (!ownerSnapshot || (previousStatus === 'requested' && previousRevision !== undefined))) return null;
+    const requestedRecovery = Boolean(ownerId && ownerSnapshot && previousStatus === 'requested' && previousRevision === undefined);
+    const validSchedule = previousSchedule instanceof Date && Number.isFinite(previousSchedule.getTime());
+    if (requestedRecovery ? previousSchedule != null && !validSchedule : !validSchedule || previousSchedule!.getTime() <= Date.now()) return null;
+    const expectedSchedule = requestedRecovery
+        ? previousSchedule === undefined ? { $exists: false } : previousSchedule === null ? { $type: 10 } : { $eq: previousSchedule }
+        : { $eq: previousSchedule, $gt: new Date() };
+    const updatedGuard = ownerSnapshot ? ownerSnapshot.updatedAt === undefined ? { $exists: false }
+        : ownerSnapshot.updatedAt === null ? { $type: 10 } : { $eq: ownerSnapshot.updatedAt } : undefined;
     await connectToDatabase();
     return CounsellingBooking.findOneAndUpdate({
         _id: id, ...(ownerId ? { user: ownerId } : {}),
         status: { $in: ['requested', 'confirmed', 'rescheduled'], ...(previousStatus ? { $eq: previousStatus } : {}) },
-        scheduledAt: { $eq: previousSchedule, $gt: new Date() },
+        scheduledAt: expectedSchedule,
+        ...(ownerSnapshot ? { updatedAt: updatedGuard } : {}),
         reservationRevision: previousRevision ?? { $exists: false },
     }, {
         $set: Object.fromEntries(Object.entries(update).filter(([field]) => !['reservationRevision', 'meetingLink'].includes(field))),

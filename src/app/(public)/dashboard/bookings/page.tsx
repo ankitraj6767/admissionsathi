@@ -45,6 +45,7 @@ export default async function BookingsPage() {
                             const inWindow = isWithinConfirmedBookingWindow(booking, now);
                             const canOpenConfirmation = (upcoming || inWindow) && (booking.status === 'confirmed' || booking.status === 'rescheduled');
                             const meetingUrl = canOpenConfirmation && booking.mode === 'Video Call' ? safeRecordedMeetingLink(booking.status, booking.meetingLink) : undefined;
+                            const canModify = Boolean(booking.actionRevision) && (upcoming || booking.status === 'requested');
                             const canReview = booking.status === 'completed' && !booking.feedback?.rating;
                             const preferred = bookingTimestamp(booking.scheduledAt);
                             const pastRequest = booking.status === 'requested' && preferred !== null && preferred <= now;
@@ -69,7 +70,7 @@ export default async function BookingsPage() {
                                             <p className="mt-1 whitespace-pre-wrap break-words">{booking.studentSummary}</p>
                                         </div>
                                     ) : null}
-                                    {upcoming || inWindow || canReview || pastRequest ? (
+                                    {upcoming || inWindow || canReview || booking.status === 'requested' ? (
                                         <div className="mt-3 space-y-2 border-t border-line pt-3">
                                             {meetingUrl ? (
                                                 <SafeLink href={meetingUrl} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white hover:bg-navy-800">Join session</SafeLink>
@@ -81,8 +82,10 @@ export default async function BookingsPage() {
                                                 <p className="text-xs leading-relaxed text-ink-soft">Awaiting counsellor and time confirmation. No meeting link is available yet.</p>
                                             ) : null}
                                             {inWindow && <p className="text-xs leading-relaxed text-ink-soft">The recorded time window is current. This does not confirm the session has begun or who is attending. Refresh this page for the latest booking status.</p>}
-                                            {pastRequest && <p className="text-xs leading-relaxed text-ink-soft">Your preferred time passed without a recorded confirmation. This request is not recorded as cancelled. <Link href="/contact" className="font-bold underline">Ask support about the request</Link> or <Link href="/book-counselling" className="font-bold underline">choose a new preferred time</Link>.</p>}
-                                            {upcoming || canReview ? <BookingActions bookingId={String(booking._id)} canModify={upcoming} canReview={canReview} /> : null}
+                                            {pastRequest && <p className="text-xs leading-relaxed text-ink-soft">Your preferred time passed without a recorded confirmation. This request is not recorded as cancelled. {canModify ? 'Update the same request or cancel it below.' : 'Refresh the booking or ask support to make a change.'} <Link href="/contact" className="font-bold underline">Ask support</Link>.</p>}
+                                            {booking.status === 'requested' && preferred === null ? <p className="text-xs leading-relaxed text-ink-soft">No confirmed time is recorded. {canModify ? 'Choose a preferred time for this existing request or cancel it below.' : 'Refresh the booking or contact support to make a change.'}</p> : null}
+                                            {upcoming && !canModify ? <p className="text-xs leading-relaxed text-ink-soft">Booking changes are not available for this record. Refresh or <Link href="/contact" className="font-bold underline">contact support</Link>.</p> : null}
+                                            {canModify || canReview ? <BookingActions bookingId={String(booking._id)} expectedRevision={booking.actionRevision} canModify={canModify} canReview={canReview} /> : null}
                                         </div>
                                     ) : null}
                                 </li>

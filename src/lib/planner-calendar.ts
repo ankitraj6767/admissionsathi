@@ -1,10 +1,21 @@
-import { isActivePlan, isPlanDate, todayDate, type PlanItem } from '@/lib/admission-planner';
+import { isActivePlan, isPlanDate, todayDate, PLAN_STATUSES, MAX_PLAN_TEXT, type PlanItem } from '@/lib/admission-planner';
 
 /** Export only active plans with the personal dates the student entered. */
 export function calendarEligiblePlans(items: PlanItem[], today = todayDate(), includeHistorical = false): PlanItem[] {
-    return items.filter((item) => isActivePlan(item)
+    if (!isPlanDate(today)) return [];
+    const occurrences = new Map<string, number>();
+    for (const item of items) {
+        if (typeof item.id === 'string') occurrences.set(item.id, (occurrences.get(item.id) ?? 0) + 1);
+    }
+    // An ambiguous local ID could overwrite another event on import. The
+    // actual browser store rejects duplicates; defensively omit both here
+    // rather than choosing an arbitrary winner or assigning new identity.
+    return items.filter(item => PLAN_STATUSES.some(status => status.id === item.status)
+        && isActivePlan(item) && typeof item.id === 'string' && occurrences.get(item.id) === 1
         && /^[a-zA-Z0-9_-]{1,100}$/.test(item.id)
-        && isPlanDate(item.targetDate) && isPlanDate(today)
+        && typeof item.college === 'string' && item.college.trim().length > 0 && item.college.length <= MAX_PLAN_TEXT
+        && typeof item.programme === 'string' && item.programme.length <= MAX_PLAN_TEXT
+        && typeof item.targetDate === 'string' && isPlanDate(item.targetDate)
         && (includeHistorical || item.targetDate >= today));
 }
 

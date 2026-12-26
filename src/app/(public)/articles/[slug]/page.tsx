@@ -3,8 +3,10 @@ import { cache } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
-import { CtaBanner, FaqAccordion, RichText, SectionCard } from '@/components/shared/content-blocks';
+import { CtaBanner, FaqAccordion, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
+import { ArticleReadingContent } from '@/components/articles/article-reading-content';
+import { prepareArticleDisplay } from '@/lib/html/sanitize';
 import { getArticleBySlug, listRelatedArticles } from '@/db/repositories/content.repository';
 import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { ViewCountTracker } from '@/components/analytics/view-count-tracker';
@@ -38,6 +40,7 @@ export async function generateMetadata({
     if (!article) return buildMetadata({ title: 'Article not found', path: `/articles/${slug}`, noIndex: true });
 
     const dates = structuredPublicationDates(article.publishedAt, article.updatedAt);
+    const author = typeof article.authorName === 'string' ? article.authorName.trim() : '';
     return buildMetadata({
         title: article.seo?.title ?? article.title,
         description: article.seo?.description ?? article.excerpt,
@@ -46,7 +49,7 @@ export async function generateMetadata({
         type: 'article',
         publishedTime: dates.datePublished,
         modifiedTime: dates.dateModified,
-        authors: article.authorName ? [article.authorName] : undefined,
+        authors: author ? [author] : undefined,
         keywords: article.tags,
         noIndex: article.seo?.noIndex,
         noFollow: article.seo?.noFollow,
@@ -61,8 +64,21 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
     const related = await readRelated({ _id: article._id, category: article.category, tags: article.tags });
 
     const dates = structuredPublicationDates(article.publishedAt, article.updatedAt);
-    const authorType = /^Admission Sathi(?: Editorial (?:Team|Desk))?$/i.test(article.authorName?.trim() ?? '') ? 'Organization' : article.author ? 'Person' : undefined;
+    const author = typeof article.authorName === 'string' ? article.authorName.trim() : '';
+    const authorType = /^Admission Sathi(?: Editorial (?:Team|Desk))?$/i.test(author) ? 'Organization' : author && article.author ? 'Person' : undefined;
     const faqJson = buildFaqJsonLd((article.faqs ?? []).map((f) => ({ question: f.question, answer: f.answer })));
+    const display = prepareArticleDisplay(article.contentHtml, article.tableOfContents);
+    // FAQ headings can contain authored anchors too. Allocate any collisions
+    // against the article body and prior answers, preserving safe unique IDs.
+    const reservedIds = [...display.ids];
+    const faqs = (article.faqs ?? []).map(f => {
+        const answer = prepareArticleDisplay(f.answer,undefined,reservedIds);
+        reservedIds.push(...answer.ids);
+        return {question:f.question,answer:answer.html??''};
+    });
+    const readingMinutes = Number.isInteger(article.readingTimeMinutes) && article.readingTimeMinutes > 0 ? article.readingTimeMinutes : undefined;
+    const recordedViews = Number.isInteger(article.viewCount) && article.viewCount >= 0 ? article.viewCount : undefined;
+
 
     return (
         <>
@@ -75,7 +91,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                         excerpt: article.excerpt,
                         contentHtml: article.contentHtml,
                         image: article.featuredImage?.url,
-                        authorName: article.authorName,
+                        authorName: author || undefined,
                         authorType,
                         publishedAt: dates.datePublished,
                         updatedAt: dates.dateModified,
@@ -101,18 +117,21 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
-                    <article className="space-y-4">
+                <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
+                    <article className="min-w-0 space-y-4">
                         <div className="rounded-panel border border-line bg-white p-4 shadow-card md:p-6">
-                            <p className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line pb-3 text-[11.5px] text-ink-soft">
-                                <span className="font-semibold text-ink">{article.authorName}</span>
-                                {dates.datePublished ? <span>• Published {formatDate(dates.datePublished)}</span> : null}
-                                {dates.dateModified && dates.dateModified !== dates.datePublished ? <span>• Updated {formatDate(dates.dateModified)}</span> : null}
-                                <span>• {article.readingTimeMinutes} min read</span>
-                                <span>• {article.viewCount.toLocaleString('en-IN')} views</span>
-                            </p>
+                            <div className="mb-4 border-b border-line pb-3">
+                                <p className="text-sm font-semibold text-ink">{author || 'Author not recorded'}</p>
+                                <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-soft">
+                                    {dates.datePublished ? <span>Published <time dateTime={dates.datePublished}>{formatDate(dates.datePublished)}</time></span> : <span>Publication date not recorded</span>}
+                                    {dates.dateModified && dates.dateModified !== dates.datePublished ? <span>Updated <time dateTime={dates.dateModified}>{formatDate(dates.dateModified)}</time></span> : null}
+                                    <span>{readingMinutes===undefined?'Reading time not recorded':`${readingMinutes} min read`}</span>
+                                    <span>{recordedViews===undefined?'Views not recorded':`${recordedViews.toLocaleString('en-IN')} recorded views`}</span>
+                                </p>
+                            </div>
+                            <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-xs leading-relaxed text-ink-soft">Editorial guidance. Confirm current eligibility, dates and costs with the issuing authority before applying or paying. Browse the <Link href="/institution-admission-notices" className="font-semibold text-navy-700 underline">reviewed institution notices</Link> and <Link href="/official-exam-resources" className="font-semibold text-navy-700 underline">official exam resources</Link> separately.</p>
 
-                            <RichText html={article.contentHtml} />
+                            <ArticleReadingContent html={display.html} headings={display.headings} hasFaq={faqs.length>0}/>
 
                             {article.tags?.length ? (
                                 <div className="mt-5 flex flex-wrap gap-1.5 border-t border-line pt-4">
@@ -125,46 +144,31 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
                             ) : null}
                         </div>
 
-                        {article.faqs?.length ? (
-                            <SectionCard title="FAQs" icon="CircleHelp">
-                                <FaqAccordion faqs={article.faqs.map((f) => ({ question: f.question, answer: f.answer }))} />
-                            </SectionCard>
+                        {faqs.length ? (
+                            <section id="article-faqs" tabIndex={-1} aria-label="Frequently asked questions" className="scroll-mt-10 rounded-xl focus-visible:outline [&_summary]:min-h-11">
+                                <SectionCard title="FAQs" icon="CircleHelp">
+                                    <FaqAccordion faqs={faqs} />
+                                </SectionCard>
+                            </section>
                         ) : null}
 
                         <CtaBanner
                             title="Want this reviewed for your own case?"
-                            description="Book a free counselling session and apply this guidance to your actual marks and budget."
-                            ctaLabel="Book free counselling"
+                            description="Discuss your marks and budget with a counsellor. Appointment details are confirmed separately."
+                            ctaLabel="Request counselling"
                             ctaUrl="/book-counselling"
                         />
                     </article>
 
                     <aside className="space-y-4">
-                        {article.tableOfContents?.length ? (
-                            <SectionCard title="On this page" icon="ListChecks">
-                                <ul className="space-y-1.5">
-                                    {article.tableOfContents.map((item) => (
-                                        <li key={item.id}>
-                                            <a
-                                                href={`#${item.id}`}
-                                                className="block truncate text-[12.5px] text-ink-soft hover:text-navy-700"
-                                            >
-                                                {item.label}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </SectionCard>
-                        ) : null}
-
                         {related.length > 0 ? (
                             <SectionCard title="Related articles" icon="Newspaper">
                                 <ul className="space-y-2.5">
                                     {related.map((item) => (
                                         <li key={item.slug}>
-                                            <Link href={`/articles/${item.slug}`} className="group block">
+                                            <Link href={`/articles/${item.slug}`} className="group block min-h-11 rounded-lg py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
                                                 <Badge tone="neutral">{item.category}</Badge>
-                                                <span className="mt-1 block text-[12.5px] font-semibold text-ink group-hover:text-navy-700">
+                                                <span className="mt-1 block break-words text-sm font-semibold text-ink group-hover:text-navy-700">
                                                     {item.title}
                                                 </span>
                                             </Link>

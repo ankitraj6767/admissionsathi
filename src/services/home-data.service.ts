@@ -14,6 +14,7 @@ import {
     listTrendingUpdates,
 } from '@/db/repositories/content.repository';
 import { getCollegesBySlugs, listFeaturedColleges } from '@/db/repositories/college.repository';
+import { examCalendarPhase } from '@/lib/exam-calendar-display';
 import { isHomeCalendarRowEligible, selectHomeUpcomingDates } from '@/config/home-upcoming-dates';
 import { selectHomeScholarships } from '@/config/home-scholarships';
 import { getPublicLayout } from '@/services/public-layout.service';
@@ -96,7 +97,11 @@ const loadUpcomingDates = async (args: UpcomingDatesArgs): Promise<ExamDateDoc[]
     // Over-fetch, then filter, because "key dates only" is a display choice and
     // the repository query is already sorted by date.
     const rows = await listHomeDateCards(args.limit * 3).catch(() => []);
-    return selectHomeUpcomingDates(rows, args);
+    const now=new Date();
+    return selectHomeUpcomingDates(rows.filter(row=>{
+        const phase=examCalendarPhase(row.startDate,row.endDate,now);
+        return phase==='today'||phase==='future';
+    }), args);
 };
 
 // MongoDB $in results have no editorial order. Match the slug schema's
@@ -222,7 +227,7 @@ const loadCatalog = cached(
         options.counsellors ? getHomeCounsellors(options.counsellors) : [],
         options.faqs ? getHomeFaqs(options.faqs) : [],
     ] as const),
-    ['home-catalog-v3-recorded-money'],
+    ['home-catalog-v5-demo-counsellor-guard'],
     {
         tags: [CACHE_TAGS.homepage, CACHE_TAGS.courseCategories, CACHE_TAGS.predictors,
             CACHE_TAGS.colleges, CACHE_TAGS.scholarships, CACHE_TAGS.counsellors, CACHE_TAGS.faqs],
@@ -259,7 +264,7 @@ const loadFeed = cached(
         options.reviews ? loadHomeReviews(options.reviews) : { reviews: [], aggregate: { average: 0, count: 0 } },
         options.articles ? loadHomeArticles(options.articles) : [],
     ] as const),
-    ['home-feed-v5-published-exam-parent'],
+    ['home-feed-v6-india-calendar-day'],
     {
         tags: [CACHE_TAGS.homepage, CACHE_TAGS.trending, CACHE_TAGS.news, CACHE_TAGS.exams,
             CACHE_TAGS.reviews, CACHE_TAGS.colleges, CACHE_TAGS.articles],
@@ -270,9 +275,14 @@ const loadFeed = cached(
 export async function getHomeFeed(options: FeedOptions) {
     if (!Object.values(options).some(Boolean)) return { updates: [], dateRows: [], reviewData: { reviews: [], aggregate: { average: 0, count: 0 } }, articleRows: [] };
     const [updates, dates, data, articles] = await loadFeed(options);
+    const now=new Date();
+    const currentDateRows=withDates(dates.filter(isHomeCalendarRowEligible),['startDate','endDate']).filter(row=>{
+        const phase=examCalendarPhase(row.startDate,row.endDate,now);
+        return phase==='today'||phase==='future';
+    });
     return {
         updates: withDates(updates, ['publishDate']),
-        dateRows: withDates(dates.filter(isHomeCalendarRowEligible), ['startDate', 'endDate']),
+        dateRows: currentDateRows,
         reviewData: { ...data, reviews: withDates(data.reviews, ['createdAt']) },
         articleRows: withDates(articles, ['publishedAt']),
     };

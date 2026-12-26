@@ -34,3 +34,11 @@ export function selectHomeUpcomingDates<T extends CalendarRow>(
     const keyDates = keyDatesOnly ? eligible.filter((row) => row.isKeyDate) : eligible;
     return (keyDates.length > 0 ? keyDates : eligible).slice(0, limit);
 }
+
+
+/** The indexed homepage read includes the current India calendar day, not
+ * only instants later than now. Date-only notices must not disappear at 00:00. */
+export function homeExamDayStart(now:Date):Date {
+    const day=86_400_000,offset=330*60_000;
+    return new Date(Math.floor((now.getTime()+offset)/day)*day-offset);
+}

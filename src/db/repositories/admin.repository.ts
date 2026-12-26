@@ -1,4 +1,5 @@
 import 'server-only';
+import { EXCLUDE_DEMO_COUNSELLORS } from '@/config/demo-counsellors';
 import mongoose, { type ClientSession, type FilterQuery, type Model } from 'mongoose';
 // Registers every model so a name-based lookup resolves however this module is reached.
 import '@/db/models';
@@ -98,7 +99,9 @@ export async function listAdminReferenceOptions(
     if (!model) return [];
     await connectToDatabase();
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = modelName==='Counsellor'
+        ? {status:'active',isDeleted:{$ne:true},...EXCLUDE_DEMO_COUNSELLORS}
+        : {};
     if (search) filter[labelField] = new RegExp(escapeRegex(search), 'i');
 
     return (await model

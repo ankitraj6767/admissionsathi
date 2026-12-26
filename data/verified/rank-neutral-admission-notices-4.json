@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Government medical and agricultural issuer notices; exact dated applicant actions and explicitly undated source references, not live status",
+  "rows": [
+    {
+      "id": "aiims-bathinda-academic-reference",
+      "sourceId": "issuer-aiims-bathinda",
+      "institutionName": "All India Institute of Medical Sciences Bathinda",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "officialWebsite": "https://aiimsbathinda.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "campusScope": "Bathinda academic calendar, prospective publication only",
+      "programme": "Fellowship courses",
+      "cycle": "March 2027 session (academic planning calendar)",
+      "sourceUrl": "https://www.aiimsbathinda.edu.in/PDFs/Academic_Calendar.pdf#page=1",
+      "summary": "The 2027 academic calendar includes a planned fellowship advertisement in the first week of January for the March intake.",
+      "limitation": "This is a prospective administrative publication plan, not an issued application form or applicant deadline. Direct reopening was unavailable; issuer-indexed calendar reviewed. No exact day, eligibility or open status asserted.",
+      "milestones": []
+    },
+    {
+      "id": "aiims-gorakhpur-academic-reference",
+      "sourceId": "issuer-aiims-gorakhpur",
+      "institutionName": "All India Institute of Medical Sciences Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://aiimsgorakhpur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "campusScope": "Gorakhpur post-allotment reporting instruction",
+      "programme": "MD/MS",
+      "cycle": "January 2027 session",
+      "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2026/12/Instructions-for-INICET.pdf",
+      "summary": "The campus notice addresses candidates already allotted MD/MS seats. It distinguishes document and medical verification by counselling option and identifies a scheduled academic session commencement.",
+      "limitation": "The notice says AIIMS New Delhi determines reporting dates and times; no campus application deadline or individual seat entitlement inferred. The January date is academic commencement, not an application or reporting deadline.",
+      "milestones": [
+        {
+          "label": "Scheduled academic session commencement (allotted candidates only)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-01"
+          }
+        }
+      ],
+      "noticeDate": "2026-12-05",
+      "relatedUrl": "https://aiimsgorakhpur.edu.in/instructions-for-md-ms-candidates-who-have-been-allotted-seat-at-aiims-gorakhpur-session-january-2027/"
+    },
+    {
+      "id": "aiims-raebareli-academic-reference",
+      "sourceId": "issuer-aiims-raebareli",
+      "institutionName": "All India Institute of Medical Sciences Raebareli",
+      "city": "Raebareli",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://aiimsrbl.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index4.php?font=Normal&lang=1&level=0&lid=108&linkid=81",
+      "campusScope": "Raebareli student admission information index",
+      "programme": "MBBS admissions and student information",
+      "cycle": "Historical MBBS 2023 source listing; next cycle unverified",
+      "sourceUrl": "https://aiimsrbl.edu.in/addmission",
+      "summary": "Institution admission information index includes the 2023 MBBS admission process and a student booklet.",
+      "limitation": "This listing includes historical resources and generic portal download status. That status does not establish current admissions. No 2026/2027 intake date, eligibility or open window verified.",
+      "milestones": []
+    },
+    {
+      "id": "aiims-kalyani-academic-reference",
+      "sourceId": "issuer-aiims-kalyani",
+      "institutionName": "All India Institute of Medical Sciences Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "officialWebsite": "https://aiimskalyani.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "campusScope": "Kalyani institutional fellowship admission notice",
+      "programme": "Post Doctoral Fellowship courses",
+      "cycle": "January 2027 session",
+      "sourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/pdcc_adv_january_2027_20261014_135018_f4665da4.pdf#page=1",
+      "summary": "The institutional notice dated October 14, 2026 announced applications for its January 2027 postdoctoral fellowship intake, with a November deadline.",
+      "limitation": "The published deadline is historical by review. No current availability, award, applicant eligibility or future application dates asserted. Exact clock time is not represented in the day-only milestone.",
+      "milestones": [
+        {
+          "label": "Fellowship application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-09"
+          }
+        }
+      ],
+      "noticeDate": "2026-10-14",
+      "relatedUrl": "https://aiimskalyani.edu.in/events/73"
+    },
+    {
+      "id": "aiims-nagpur-academic-reference",
+      "sourceId": "issuer-aiims-nagpur",
+      "institutionName": "All India Institute of Medical Sciences Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "officialWebsite": "https://aiimsnagpur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "campusScope": "Nagpur MIHAN academic section post-allotment instructions",
+      "programme": "MD/MS/MDS",
+      "cycle": "January 2027 session, first round",
+      "sourceUrl": "https://aiimsnagpur.edu.in/upload/student_portal/notices_circulars_mdms/b29e32c580b390b8bcab92a4591095e1.pdf#page=1",
+      "summary": "The December 18, 2026 campus notice sets out documents for candidates reporting after a first-round seat allocation, including degree and applicable internship completion evidence.",
+      "limitation": "The internship completion date in the document is a qualification-related condition, not an application or reporting deadline. Actual reporting date was not stated in the reviewed page. No individual eligibility or allocation inferred.",
+      "milestones": [],
+      "noticeDate": "2026-12-18",
+      "relatedUrl": "https://aiimsnagpur.edu.in/notices_and_circular_for_md_ms"
+    },
+    {
+      "id": "rani-lakshmi-bai-central-agricultural-university-academic-reference",
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://rlbcau.ac.in/",
+      "governmentSource": "https://icar.gov.in/index.php/hi/node/11674",
+      "campusScope": "Jhansi university counselling venue; veterinary course is associated with separate Datia college",
+      "programme": "B.V.Sc. & A.H.",
+      "cycle": "2026–27 (historical bulletin)",
+      "sourceUrl": "https://rlbcau.ac.in/wp-content/uploads/2026/10/Information-Bulletin-UG-2026-CoVAS.pdf#page=9",
+      "summary": "The university veterinary admission bulletin describes in-person counselling and verification at its Jhansi administrative block, with a separately published rank list.",
+      "limitation": "The course is associated with a different veterinary college campus (Datia); Jhansi is the counselling site, not an inferred teaching campus. This historical page does not specify a counselling date or current intake.",
+      "milestones": []
+    },
+    {
+      "id": "university-agricultural-sciences-dharwad-academic-reference",
+      "sourceId": "issuer-university-agricultural-sciences-dharwad",
+      "institutionName": "University of Agricultural Sciences Dharwad",
+      "city": "Dharwad",
+      "state": "Karnataka",
+      "officialWebsite": "https://uasd.edu/en/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "campusScope": "Dharwad university programme advertisement",
+      "programme": "M.Sc. in Molecular Biology & Biotechnology (DBT-supported)",
+      "cycle": "AY 2026–27 (historical)",
+      "sourceUrl": "https://uasd.edu/en/deadline-extended-until-05-09-2026-applications-invited-for-dbt-supported-m-sc-in-molecular-biology-biotechnology-at-uas-dharwad-for-the-academic-year-2026-27/",
+      "summary": "The issuer announcement states an extended September 5 deadline for the named DBT-supported M.Sc. intake.",
+      "limitation": "The advertised extension is historical, not a current or upcoming intake. No application-opening date, award, personal eligibility or 2027 deadline established.",
+      "milestones": [
+        {
+          "label": "Extended application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-09-05"
+          }
+        }
+      ]
+    },
+    {
+      "id": "birsa-agricultural-university-academic-reference",
+      "sourceId": "issuer-birsa-agricultural-university",
+      "institutionName": "Birsa Agricultural University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.bauranchi.org/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "campusScope": "University undergraduate admission document index",
+      "programme": "B.Tech Dairy Technology",
+      "cycle": "AY 2026–27 (historical)",
+      "sourceUrl": "https://bauranchi.org/under-graduate-programmes/",
+      "summary": "The university undergraduate page lists a document checklist for B.Tech Dairy Technology enrolment for 2026–27.",
+      "limitation": "Historical source only; no precise applicant deadline, eligibility or current availability established. Older general admission-rule descriptions on this page are not relied upon.",
+      "milestones": []
+    },
+    {
+      "id": "vasantrao-naik-marathwada-krishi-vidyapeeth-academic-reference",
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.vnmkv.ac.in/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "campusScope": "Parbhani institutional undergraduate admission index",
+      "programme": "Undergraduate agriculture degree courses",
+      "cycle": "AY 2026–27 (historical)",
+      "sourceUrl": "https://www.vnmkv.ac.in/UGAdmissions.php",
+      "summary": "The official undergraduate admissions index lists the 2026–27 UG agriculture admission prospectus and related references.",
+      "limitation": "The listing does not establish a current or 2027 application window. No date or applicant eligibility inferred from the presence of links.",
+      "milestones": []
+    },
+    {
+      "id": "mahatma-phule-krishi-vidyapeeth-academic-reference",
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "institutionName": "Mahatma Phule Krishi Vidyapeeth",
+      "city": "Rahuri",
+      "state": "Maharashtra",
+      "officialWebsite": "https://mpkv.ac.in/en",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "campusScope": "Rahuri institutional admission procedure and state/application route distinction",
+      "programme": "Agriculture degree and non-degree programme admission routes",
+      "cycle": "Undated institutional procedure reference",
+      "sourceUrl": "https://mpkv.ac.in/students/admission",
+      "summary": "The university page distinguishes Maharashtra state-level agricultural admissions from institutional routes for specified programmes and non-degree courses.",
+      "limitation": "No exact intake-specific applicant schedule established; state-level routes have separate issuer instructions. No current status or individual eligibility asserted.",
+      "milestones": []
+    },
+    {
+      "id": "jawaharlal-nehru-krishi-vishwa-vidyalaya-academic-reference",
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "institutionName": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.jnkvv.org/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "campusScope": "JNKVV Jabalpur and RVSKVV Gwalior shared joint examination",
+      "programme": "Master and PhD degree programmes",
+      "cycle": "AY 2026–27 historical revised joint exam guideline",
+      "sourceUrl": "https://www.jnkvv.org/public/imageslider/1780661639.1.pdf#page=1",
+      "summary": "The later issuer guideline gives a revised application period ending June 17 and joint examination on July 9. Earlier guidance listed a different date; this record uses the later document.",
+      "limitation": "The historical schedule applies to a shared joint entrance process, not a current campus offer. Subsequent changes are not established; no eligibility, current deadline or 2027 intake inferred.",
+      "milestones": [
+        {
+          "label": "Revised joint exam application period (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-05-25",
+            "endDate": "2026-06-17"
+          }
+        },
+        {
+          "label": "Revised joint examination date (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-07-09"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kerala-veterinary-animal-sciences-university-academic-reference",
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "officialWebsite": "https://www.kvasu.ac.in/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "campusScope": "University-wide postgraduate/doctoral admission notice; Pookode headquarters",
+      "programme": "M.V.Sc., M.Tech. and PhD",
+      "cycle": "AY 2026–27 (historical)",
+      "sourceUrl": "https://application.kvasu.ac.in/uploads/content/Content_42.pdf?v=34534#page=6",
+      "summary": "The official admissions document issued October 30, 2026 states the November 25 online application deadline for the listed postgraduate and doctoral intake.",
+      "limitation": "The deadline is historical by review. Programme delivery campuses and specific rank or quota rules are distinct; no current applications, current eligibility or programme placement inferred.",
+      "milestones": [
+        {
+          "label": "Postgraduate/doctoral application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-25"
+          }
+        }
+      ],
+      "noticeDate": "2026-10-30",
+      "relatedUrl": "https://www.kvasu.ac.in/news/readmore/3130"
+    }
+  ]
+}

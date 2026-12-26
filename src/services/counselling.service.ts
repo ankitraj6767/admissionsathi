@@ -25,6 +25,7 @@ import { INTAKE_REFERENCE_ATTEMPTS, isIntakeDuplicateKey } from '@/lib/intake-re
 import { BOOKING_STATUSES, type BookingStatus } from '@/config/constants';
 import { getAvailableSlots } from '@/services/counselling-public.service';
 import { parseExplicitBookingTime } from '@/lib/counselling/student-booking-time';
+import { bookingActionRevision, bookingAllowsOwnerActionRevision } from '@/lib/counselling/booking-action-revision';
 import { safeRecordedMeetingLink } from '@/lib/counselling/meeting-link';
 import type { CounsellingBookingDoc } from '@/db/models/counselling.model';
 import type { BookingFormInput } from '@/schemas/counselling.schema';
@@ -215,14 +216,22 @@ function replayBooking(
     };
 }
 
+function requireCurrentBookingSnapshot(booking: CounsellingBookingDoc, ownerId?: string, expectedRevision?: string) {
+    if (ownerId && (!bookingAllowsOwnerActionRevision(booking) || !expectedRevision || bookingActionRevision(booking) !== expectedRevision)) {
+        throw new ConflictError('This booking can no longer be changed or was updated. Refresh booking details to continue.');
+    }
+}
+
 export async function rescheduleBooking(
     bookingId: string,
     scheduledAt: Date,
     reason: string | undefined,
     ownerId?: string,
+    expectedRevision?: string,
 ): Promise<'requested'> {
     const booking = await getBookingById(bookingId);
     if (!booking || (ownerId && String(booking.user) !== ownerId)) throw new NotFoundError('Booking not found.');
+    requireCurrentBookingSnapshot(booking, ownerId, expectedRevision);
     if (!Number.isFinite(scheduledAt.getTime()) || scheduledAt.getTime() <= Date.now()) {
         throw new ConflictError('Choose a preferred time in the future.');
     }
@@ -238,8 +247,8 @@ export async function rescheduleBooking(
         ...(reason
             ? { internalNotes: `${booking.internalNotes ?? ''}\nReschedule requested: ${reason}`.trim() }
             : {}),
-    }, booking.status, booking.reservationRevision);
-    if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
+    }, booking.status, booking.reservationRevision, ownerId ? { updatedAt: booking.updatedAt } : undefined);
+    if (!updated) throw new ConflictError('This booking can no longer be changed or was updated. Refresh booking details to continue.');
 
     await cancelQueuedBookingAppointmentNotices(String(booking._id), booking.reservationRevision).catch(() => undefined);
 
@@ -255,7 +264,7 @@ export async function rescheduleBooking(
         counsellorName: booking.counsellorName ?? 'To be assigned',
         mode: booking.mode,
     };
-    const body = `Your preferred counselling time is now ${whenLabel} IST (reference ${booking.reference}). Your request still awaits confirmation. The previous appointment and any previous meeting link no longer apply.`;
+    const body = `Your preferred counselling time is now ${whenLabel} IST (reference ${booking.reference}). Your request still awaits confirmation. ${booking.status === 'requested' ? 'The previous preferred time no longer applies.' : 'The previous appointment and any previous meeting link no longer apply.'}`;
     await queueNotification({
         event: 'booking.requested',
         channel: 'whatsapp',
@@ -276,12 +285,13 @@ export async function rescheduleBooking(
     return 'requested';
 }
 
-export async function cancelBooking(bookingId: string, reason: string, ownerId?: string): Promise<void> {
+export async function cancelBooking(bookingId: string, reason: string, ownerId?: string, expectedRevision?: string): Promise<void> {
     const booking = await getBookingById(bookingId);
     if (!booking || (ownerId && String(booking.user) !== ownerId)) throw new NotFoundError('Booking not found.');
+    requireCurrentBookingSnapshot(booking, ownerId, expectedRevision);
 
-    const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, { status: 'cancelled', cancellationReason: reason }, booking.status, booking.reservationRevision);
-    if (!updated) throw new ConflictError('This session is no longer upcoming or was already changed. Refresh to continue.');
+    const updated = await updateUpcomingBooking(bookingId, booking.scheduledAt, ownerId, { status: 'cancelled', cancellationReason: reason }, booking.status, booking.reservationRevision, ownerId ? { updatedAt: booking.updatedAt } : undefined);
+    if (!updated) throw new ConflictError('This booking can no longer be changed or was updated. Refresh booking details to continue.');
 
     await cancelQueuedBookingAppointmentNotices(String(booking._id), booking.reservationRevision).catch(() => undefined);
 
@@ -291,8 +301,8 @@ export async function cancelBooking(bookingId: string, reason: string, ownerId?:
         event: 'booking.cancelled',
         channel: 'whatsapp',
         to: booking.phone,
-        title: 'Session cancelled',
-        body: `Your Admission Sathi counselling session (${booking.reference}) has been cancelled. Reply to rebook, or book a new slot on the site.`,
+        title: 'Counselling booking cancelled',
+        body: `Your Admission Sathi counselling booking (${booking.reference}) has been cancelled. Reply to rebook, or book a new slot on the site.`,
         variables: {
             name: booking.studentName,
             reference: booking.reference,
@@ -306,8 +316,8 @@ export async function cancelBooking(bookingId: string, reason: string, ownerId?:
             event: 'booking.cancelled',
             channel: 'email',
             to: booking.email,
-            title: 'Your counselling session has been cancelled',
-            body: `Hi ${booking.studentName}, your counselling session (${booking.reference}) has been cancelled. You can book a new slot any time.`,
+            title: 'Your counselling booking has been cancelled',
+            body: `Hi ${booking.studentName}, your counselling booking (${booking.reference}) has been cancelled. You can book a new slot any time.`,
             actionUrl: '/book-counselling',
             variables: {
                 name: booking.studentName,
@@ -356,5 +366,11 @@ export async function submitBookingFeedback(input: {
 
 export async function getBookingsForUser(userId: string) {
     const rows = await listBookingsForUser(userId, 50);
-    return toPlain(rows);
+    return toPlain(rows.map(row => ({
+        _id: row._id, reference: row.reference, type: row.type, mode: row.mode, counsellorName: row.counsellorName,
+        scheduledAt: row.scheduledAt, durationMinutes: row.durationMinutes, preferredTimeLabel: row.preferredTimeLabel,
+        status: row.status, meetingLink: safeRecordedMeetingLink(row.status, row.meetingLink), studentSummary: row.studentSummary,
+        feedback: row.feedback?.rating === undefined ? undefined : { rating: row.feedback.rating },
+        actionRevision: bookingAllowsOwnerActionRevision(row) ? bookingActionRevision(row) : undefined,
+    })));
 }

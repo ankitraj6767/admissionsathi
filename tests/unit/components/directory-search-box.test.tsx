@@ -2,17 +2,20 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { SearchBox } from '@/components/search/search-box';
+import { HeaderSearch } from '@/components/search/header-search';
 
 const router = vi.hoisted(() => ({ push: vi.fn() }));
-vi.mock('next/navigation', () => ({ useRouter: () => router }));
+vi.mock('next/navigation', () => ({ useRouter: () => router, usePathname:()=>'/home' }));
+const analytics=vi.hoisted(()=>({enabled:true,track:vi.fn()}));
 vi.mock('@/lib/analytics/client', () => ({
-    firstPartyAnalyticsEnabled: () => true,
+    firstPartyAnalyticsEnabled: () => analytics.enabled,
     getAnonymousId: () => '',
-    track: vi.fn(),
+    track: analytics.track,
 }));
 
 beforeEach(() => {
     router.push.mockReset();
+    analytics.track.mockReset();analytics.enabled=true;
     window.history.replaceState({}, '', '/');
     window.localStorage.clear();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
@@ -143,4 +146,117 @@ it('Escape closes suggestions without submitting and bounds query length', async
     expect(router.push).not.toHaveBeenCalled();
     fireEvent.keyDown(input,{key:'Enter'});
     expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q='+'a'.repeat(80)+'&type=exam');
+});
+
+
+it('aborts A→B→A requests and does not render an old same-term response in the new epoch',async()=>{
+    vi.useFakeTimers();
+    try{
+        let resolveOld!:(value:unknown)=>void;
+        let resolveNew!:(value:unknown)=>void;
+        const fetch=vi.fn().mockReturnValueOnce(new Promise(resolve=>{resolveOld=resolve;}))
+            .mockReturnValueOnce(new Promise(resolve=>{resolveNew=resolve;}));
+        vi.stubGlobal('fetch',fetch);
+        render(<SearchBox/>);
+        const input=screen.getByRole('combobox');
+        fireEvent.change(input,{target:{value:'law'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        const originalSignal=fetch.mock.calls[0][1].signal as AbortSignal;
+        fireEvent.change(input,{target:{value:'medicine'}});
+        expect(originalSignal.aborted).toBe(true);
+        fireEvent.change(input,{target:{value:'law'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        expect(fetch).toHaveBeenCalledTimes(2);
+        await act(async()=>resolveOld({ok:true,json:async()=>({groups:[{type:'course',label:'Courses',hits:[{type:'course',id:'old',label:'Old law',url:'/courses/old-law'}]}],total:1})}));
+        expect(screen.queryByRole('option',{name:'Old law'})).toBeNull();
+        expect(screen.getByText('Finding matches…')).toBeInTheDocument();
+        expect(analytics.track).not.toHaveBeenCalled();
+        await act(async()=>resolveNew({ok:true,json:async()=>({groups:[{type:'course',label:'Courses',hits:[{type:'course',id:'new',label:'New law',url:'/courses/new-law'}]}],total:1})}));
+        expect(screen.getByRole('option',{name:'New law'})).toBeInTheDocument();
+        fireEvent.keyDown(input,{key:'ArrowDown'});
+        fireEvent.keyDown(input,{key:'Enter'});
+        expect(router.push).toHaveBeenCalledExactlyOnceWith('/courses/new-law');
+    }finally{vi.useRealTimers();}
+});
+
+it('retries the same query explicitly and announces recovered suggestions without sending cookies/referrer',async()=>{
+    vi.useFakeTimers();
+    try{
+        const fetch=vi.fn().mockResolvedValueOnce({ok:false}).mockResolvedValueOnce({
+            ok:true,json:async()=>({groups:[{type:'college',label:'Colleges',hits:[{type:'college',id:'iit',label:'IIT Delhi',url:'/colleges/iit-delhi'}]}],total:1}),
+        });
+        vi.stubGlobal('fetch',fetch);
+        render(<SearchBox/>);
+        const input=screen.getByRole('combobox');
+        fireEvent.change(input,{target:{value:'IIT Delhi'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        expect(screen.getByRole('status')).toHaveTextContent('Suggestions unavailable');
+        expect(analytics.track).not.toHaveBeenCalled();
+        const retry=screen.getByRole('button',{name:'Retry suggestions'});
+        expect(retry.className).toContain('min-h-11');
+        await act(async()=>{fireEvent.click(retry);});
+        expect(fetch).toHaveBeenCalledTimes(2);
+        for(const call of fetch.mock.calls){
+            expect(call[0]).toBe('/api/search/suggest?q=IIT+Delhi');
+            expect(call[1]).toMatchObject({credentials:'omit',referrerPolicy:'no-referrer',cache:'default'});
+        }
+        expect(screen.getByRole('option',{name:'IIT Delhi'})).toBeInTheDocument();
+        expect(screen.getByRole('status')).toHaveTextContent('1 suggestion available');
+        expect(input).toHaveFocus();
+    }finally{vi.useRealTimers();}
+});
+
+it('keeps arbitrary query traffic and legacy logging requests out of browser cache and analytics free text',async()=>{
+    vi.useFakeTimers();
+    try{
+        const fetch=vi.fn().mockResolvedValue({ok:true,json:async()=>({groups:[],total:0})});
+        vi.stubGlobal('fetch',fetch);
+        render(<SearchBox/>);
+        const input=screen.getByRole('combobox');
+        fireEvent.change(input,{target:{value:'student@example.org'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        expect(fetch.mock.calls[0][1]).toMatchObject({credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+        expect(analytics.track.mock.calls[0][0]).toMatchObject({properties:{term:'Other search'}});
+        expect(JSON.stringify(analytics.track.mock.calls)).not.toContain('student@example.org');
+        analytics.enabled=false;
+        fireEvent.change(input,{target:{value:'IIT Delhi'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        expect(fetch.mock.calls[1][0]).toBe('/api/search/suggest?q=IIT+Delhi&log=1');
+        expect(fetch.mock.calls[1][1]).toMatchObject({credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});
+    }finally{vi.useRealTimers();}
+});
+
+it('renders header modal suggestions in normal flow and supports two-stage Escape and restored focus',async()=>{
+    vi.useFakeTimers();
+    try{
+        vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({groups:[{type:'course',label:'Courses',hits:[{type:'course',id:'law',label:'Law',url:'/courses/law'}]}],total:1})}));
+        render(<HeaderSearch/>);
+        const trigger=screen.getByRole('button',{name:'Search'});
+        fireEvent.click(trigger);
+        const dialog=screen.getByRole('dialog',{name:'Site search'});
+        const input=screen.getByRole('combobox');
+        expect(input).toHaveFocus();
+        fireEvent.change(input,{target:{value:'law'}});
+        await act(async()=>{await vi.advanceTimersByTimeAsync(261);});
+        const panel=screen.getByRole('listbox').closest('[data-search-panel]')!;
+        expect(panel).toHaveAttribute('data-search-panel','inline');
+        expect(panel.className).not.toContain('absolute');
+        expect(dialog.contains(panel)).toBe(true);
+        expect(screen.getByRole('button',{name:'Clear search'}).className).toContain('h-11 w-11');
+        fireEvent.keyDown(input,{key:'Escape'});
+        expect(screen.queryByRole('listbox')).toBeNull();
+        expect(screen.getByRole('dialog',{name:'Site search'})).toBeTruthy();
+        fireEvent.keyDown(input,{key:'Escape'});
+        expect(screen.queryByRole('dialog',{name:'Site search'})).toBeNull();
+        expect(trigger).toHaveFocus();
+    }finally{vi.useRealTimers();}
+});
+
+it('submits the actual native input on Search button activation, not a lagging committed value',()=>{
+    render(<SearchBox/>);
+    const input=screen.getByRole('combobox') as HTMLInputElement;
+    fireEvent.change(input,{target:{value:'law'}});
+    input.value='medicine';
+    fireEvent.click(screen.getByRole('button',{name:'Search'}));
+    expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q=medicine');
 });

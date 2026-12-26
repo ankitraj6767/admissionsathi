@@ -16,6 +16,7 @@ import {
     setAdminDocValues,
 } from '@/db/repositories/admin.repository';
 import { toPlain } from '@/db/repositories/base.repository';
+import { getAssignableCounsellorById } from '@/db/repositories/counsellor.repository';
 import { escapeRegex, slugify } from '@/lib/utils';
 import { sanitizeRichText } from '@/lib/html/sanitize';
 import { isSafeUrl } from '@/lib/html/policy';
@@ -506,6 +507,19 @@ async function mutationPermissionResolver(resource: AdminResource, records: Reco
         resolveLiveAccess(roles, extras, denied, roleRows).permissions;
 }
 
+/** A historical assignee can remain on an unchanged/cancelled record. Check
+ * only a genuinely new target; confirmed reservations also recheck atomically
+ * at the transactional counsellor-row fence. */
+async function validateNewCounsellorAssignment(resource:AdminResource,existing:Record<string,unknown>|null,payload:Record<string,unknown>):Promise<void>{
+    const field=resource.model==='Lead'?'assignedTo':resource.model==='CounsellingBooking'?'counsellor':undefined;
+    if(!field||!Object.hasOwn(payload,field))return;
+    const next=payload[field],prior=existing?.[field];
+    if(!next||String(next).toLowerCase()===String(prior??'').toLowerCase())return;
+    if(typeof next!=='string'||!await getAssignableCounsellorById(next)){
+        throw new ConflictError('The selected counsellor is not available for assignment. Choose an available active counsellor.');
+    }
+}
+
 function validateActiveRedirect(resource: AdminResource, existing: Record<string, unknown> | null, patch: Record<string, unknown>) {
     if (resource.model !== 'Redirect') return;
     const error = activeRedirectRuleError({ ...existing, ...patch });
@@ -544,6 +558,7 @@ export async function createResourceDoc(
         if (typeof source === 'string') payload[resource.slugField] = slugify(source);
     }
 
+    if(!reservation)await validateNewCounsellorAssignment(resource, null, payload);
     await applyDenormalisation(resource, payload);
 
     if (resource.model === 'Course' || resource.model === 'College') {
@@ -612,6 +627,7 @@ export async function updateResourceDoc(
         if (reservation) payload.reservationRevision = newReservationRevision();
         else if (invalidateNotices) payload.reservationRevision = undefined;
     }
+    if(!reservation)await validateNewCounsellorAssignment(resource, existing, payload);
     await applyDenormalisation(resource, payload);
 
     // Slug history is included in the same authorised/guarded write.

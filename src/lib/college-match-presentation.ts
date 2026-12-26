@@ -1,5 +1,5 @@
 import {
-    ANNUAL_FEE_VERIFICATION, BUDGET_STATUS_LABELS, collegeMatchHref,
+    BUDGET_STATUS_LABELS, collegeMatchHref, explicitAnnualTuitionSource, getVerifiedAnnualFee, budgetStatus,
     MATCH_MAX_ANNUAL_BUDGET, type BudgetStatus, type MatchCollege, type MatchPreferences,
 } from './college-match';
 
@@ -37,17 +37,21 @@ export function matchGroupLabel(status: BudgetStatus) {
 /** Link only the fee citation already present in a verified annual range. This
  * is editor-recorded provenance, not a new independent verification claim. */
 export function verifiedFeeSourceHref(college: MatchCollege): string | null {
-    if (!college.annualFee || !college.sourceNote) return null;
-    if (!ANNUAL_FEE_VERIFICATION.test(college.sourceNote)) return null;
-    // Read the whole recorded URL token, not a partial host prefix; otherwise
-    // a credential-bearing or malformed citation could be silently altered.
-    const citation = /\bannual (?:tuition )?fees? (?:source )?verified:\s*(https:\/\/[^\s]+)/i.exec(college.sourceNote)?.[1];
-    if (!citation) return null;
-    try {
-        const url = new URL(citation);
-        return url.protocol === 'https:' && !url.username && !url.password && !url.port ? url.href : null;
-    } catch { return null; }
+    if (!college.annualFee) return null;
+    return explicitAnnualTuitionSource(college.sourceNote);
 }
+
+/** Defense in depth for an inconsistent/stale serialized result: the amount
+ * cannot be treated as annual tuition if its explicit source is no longer
+ * acceptable. Keep the college visible and recompute the display status. */
+export function validateMatchCollegeFee(college: MatchCollege, target: number | null): MatchCollege {
+    const annualFee = college.annualFee ? getVerifiedAnnualFee({
+        isVerified: true, dataSourceNote: college.sourceNote ?? undefined,
+        feeRange: { ...college.annualFee, currency: 'INR' },
+    }) : null;
+    return { ...college, annualFee, budgetStatus: budgetStatus(annualFee, target) };
+}
+
 export function matchResultsHref(preferences: MatchPreferences, page = 1) {
     return collegeMatchHref(preferences, page) + '#match-results';
 }

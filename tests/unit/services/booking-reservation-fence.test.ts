@@ -1,4 +1,5 @@
 import { Types } from 'mongoose';
+import { EXCLUDE_DEMO_COUNSELLORS } from '@/config/demo-counsellors';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { overlappingBookingFilter, reserveConfirmedBookingOnConnection } from '@/db/repositories/booking-reservation.repository';
 import { istDayWindow } from '@/lib/admin/booking-time';
@@ -28,7 +29,7 @@ describe('reservation concurrency fence',()=>{
     it('writes counsellor fence and overlap/daily queries using same transaction before target write',async()=>{
         const save=vi.fn(async()=>true);
         await expect(reserveConfirmedBookingOnConnection(connection,reservation,bookingId,save)).resolves.toBe(true);
-        expect(call.fence).toHaveBeenCalledWith({_id:ownerId,status:'active',isDeleted:{$ne:true}},{$inc:{bookingAccessRevision:1}},{session,new:true,timestamps:false});
+        expect(call.fence).toHaveBeenCalledWith({_id:ownerId,status:'active',isDeleted:{$ne:true},...EXCLUDE_DEMO_COUNSELLORS},{$inc:{bookingAccessRevision:1}},{session,new:true,timestamps:false});
         expect(call.find).toHaveBeenCalledWith(overlappingBookingFilter(reservation,bookingId));
         expect(save).toHaveBeenCalledWith(session,'Counsellor');
         expect(call.end).toHaveBeenCalledOnce();

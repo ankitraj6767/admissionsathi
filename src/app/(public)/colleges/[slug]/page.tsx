@@ -6,6 +6,7 @@ import { Badge, RatingStars } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
 import { safeWebUrl } from '@/lib/url';
+import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
 import { PublicRankingTable } from '@/components/colleges/public-ranking-table';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
 import { formatCompactINR, formatDate } from '@/lib/utils';
@@ -54,7 +55,7 @@ export default async function CollegeOverviewPage({
     // Resolved once so the Contact card can decide whether to render the row at
     // all — an unsafe or empty value must not leave an empty bullet behind.
     const websiteHref = safeWebUrl(college.contact?.website);
-    const courseSourceCount = courses.filter((course) => safeWebUrl(course.provenance?.programmeSourceUrl)).length;
+    const courseSourceCount = courses.filter((course) => safeRecordedProgrammeSource(course.provenance?.programmeSourceUrl,course.provenance?.sourceId)).length;
     const hasContact = Boolean(college.contact?.phone || college.contact?.email || websiteHref || college.address);
     const placement = college.placement;
     const placementStats = [
@@ -140,8 +141,8 @@ export default async function CollegeOverviewPage({
                                         <ProgrammeFeeScheduleLink collegeSlug={college.slug} id={String(row._id)} count={resolveProgrammeFeeSchedules(college, row).schedules.length} />
                                     </div>
                                     <div className="mt-1">
-                                        <SafeLink href={safeWebUrl(row.provenance?.programmeSourceUrl)} className="min-h-9 text-xs font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="py-2 text-xs text-ink-soft">Programme source not recorded</p>}>Programme source</SafeLink>
-                                        {row.provenance?.retrievedOn ? <p className="text-xs text-ink-soft">Source reviewed {formatDate(row.provenance.retrievedOn)}</p> : null}
+                                        <SafeLink href={safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl,row.provenance?.sourceId)} className="min-h-9 text-xs font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="py-2 text-xs text-ink-soft">Programme source not recorded</p>}>Programme source</SafeLink>
+                                        {safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl,row.provenance?.sourceId) && safeProgrammeReviewedDay(row.provenance?.retrievedOn) ? <p className="text-xs text-ink-soft">Source reviewed {formatDate(safeProgrammeReviewedDay(row.provenance?.retrievedOn))}</p> : null}
                                     </div>
                                 </article>
                             ))}

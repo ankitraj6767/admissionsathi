@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Specialist government issuer admission references; exact national schedule and programme scope only, not live availability or eligibility",
+  "rows": [
+    {
+      "id": "nid-ahmedabad-2027-national",
+      "sourceId": "issuer-nid-ahmedabad",
+      "institutionName": "National Institute of Design Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://www.nid.edu/",
+      "governmentSource": "https://www.dpiit.gov.in/ministry/our-organisation",
+      "campusScope": "Ahmedabad issuer identified in common handbook; national DAT schedule",
+      "programme": "5.5-year professional Master of Design integrated pathway (handbook reference)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11",
+      "relatedUrl": "https://www.admissions.nid.edu/NIDA2027/Default.aspx",
+      "summary": "The current-cycle common handbook names this institution and gives the DAT application, prelims, certificate-edit and result schedule. The dates are shared across the listed design institutes.",
+      "limitation": "These are handbook dates for the common national design admission process, not independent campus deadlines. The dates are subject to revision; later DAT Mains dates were not specified in the reviewed table. No application-open status, eligibility, seat, allocation or new pathway commencement is established. Recheck the official amendment page.",
+      "milestones": [
+        {
+          "label": "Common DAT application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "label": "Common DAT Prelims exam (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "label": "Category certificate edit window (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-02-16",
+            "endDate": "2027-02-28"
+          }
+        },
+        {
+          "label": "Common DAT Prelims result date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-16"
+          }
+        },
+        {
+          "label": "Prelims answer booklet re-totalling (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-03-16",
+            "endDate": "2027-03-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nid-andhra-pradesh-2027-national",
+      "sourceId": "issuer-nid-andhra-pradesh",
+      "institutionName": "National Institute of Design Andhra Pradesh",
+      "city": "Sakhamuru",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.nid.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "campusScope": "Amaravati campus named in common handbook; national DAT schedule",
+      "programme": "B.Des / integrated design pathway (handbook reference)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11",
+      "relatedUrl": "https://www.nid.ac.in/sites/default/files/2026-10/nid_admissionshandbook_2027_28.pdf#page=10",
+      "summary": "The current-cycle common handbook names this institution and gives the DAT application, prelims, certificate-edit and result schedule. The dates are shared across the listed design institutes.",
+      "limitation": "These are handbook dates for the common national design admission process, not independent campus deadlines. The dates are subject to revision; later DAT Mains dates were not specified in the reviewed table. No application-open status, eligibility, seat, allocation or new pathway commencement is established. Recheck the official amendment page.",
+      "milestones": [
+        {
+          "label": "Common DAT application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "label": "Common DAT Prelims exam (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "label": "Category certificate edit window (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-02-16",
+            "endDate": "2027-02-28"
+          }
+        },
+        {
+          "label": "Common DAT Prelims result date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-16"
+          }
+        },
+        {
+          "label": "Prelims answer booklet re-totalling (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-03-16",
+            "endDate": "2027-03-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nid-assam-2027-national",
+      "sourceId": "issuer-nid-assam",
+      "institutionName": "National Institute of Design Assam",
+      "city": "Jorhat",
+      "state": "Assam",
+      "officialWebsite": "https://nidj.ac.in/en/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "campusScope": "Jorhat campus named in common handbook; national DAT schedule",
+      "programme": "B.Des / integrated design pathway (handbook reference)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11",
+      "relatedUrl": "https://nidj.ac.in/en/admissions/",
+      "summary": "The current-cycle common handbook names this institution and gives the DAT application, prelims, certificate-edit and result schedule. The dates are shared across the listed design institutes.",
+      "limitation": "These are handbook dates for the common national design admission process, not independent campus deadlines. The dates are subject to revision; later DAT Mains dates were not specified in the reviewed table. No application-open status, eligibility, seat, allocation or new pathway commencement is established. Recheck the official amendment page.",
+      "milestones": [
+        {
+          "label": "Common DAT application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "label": "Common DAT Prelims exam (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "label": "Category certificate edit window (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-02-16",
+            "endDate": "2027-02-28"
+          }
+        },
+        {
+          "label": "Common DAT Prelims result date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-16"
+          }
+        },
+        {
+          "label": "Prelims answer booklet re-totalling (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-03-16",
+            "endDate": "2027-03-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nid-haryana-2027-national",
+      "sourceId": "issuer-nid-haryana",
+      "institutionName": "National Institute of Design Haryana",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "officialWebsite": "https://www.nidh.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "campusScope": "Kurukshetra campus named in common handbook; national DAT schedule",
+      "programme": "B.Des / integrated design pathway (handbook reference)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11",
+      "relatedUrl": "https://www.nidh.ac.in/admissions27-28",
+      "summary": "The current-cycle common handbook names this institution and gives the DAT application, prelims, certificate-edit and result schedule. The dates are shared across the listed design institutes.",
+      "limitation": "These are handbook dates for the common national design admission process, not independent campus deadlines. The dates are subject to revision; later DAT Mains dates were not specified in the reviewed table. No application-open status, eligibility, seat, allocation or new pathway commencement is established. Recheck the official amendment page.",
+      "milestones": [
+        {
+          "label": "Common DAT application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "label": "Common DAT Prelims exam (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "label": "Category certificate edit window (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-02-16",
+            "endDate": "2027-02-28"
+          }
+        },
+        {
+          "label": "Common DAT Prelims result date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-16"
+          }
+        },
+        {
+          "label": "Prelims answer booklet re-totalling (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-03-16",
+            "endDate": "2027-03-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nid-madhya-pradesh-2027-national",
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "institutionName": "National Institute of Design Madhya Pradesh",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://nidmp.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "campusScope": "Bhopal campus named in common handbook; national DAT schedule",
+      "programme": "B.Des / integrated design pathway (handbook reference)",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11",
+      "relatedUrl": "https://nidmp.ac.in/admission-details/",
+      "summary": "The current-cycle common handbook names this institution and gives the DAT application, prelims, certificate-edit and result schedule. The dates are shared across the listed design institutes.",
+      "limitation": "These are handbook dates for the common national design admission process, not independent campus deadlines. The dates are subject to revision; later DAT Mains dates were not specified in the reviewed table. No application-open status, eligibility, seat, allocation or new pathway commencement is established. Recheck the official amendment page.",
+      "milestones": [
+        {
+          "label": "Common DAT application deadline (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-30"
+          }
+        },
+        {
+          "label": "Common DAT Prelims exam (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "label": "Category certificate edit window (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-02-16",
+            "endDate": "2027-02-28"
+          }
+        },
+        {
+          "label": "Common DAT Prelims result date",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-16"
+          }
+        },
+        {
+          "label": "Prelims answer booklet re-totalling (common DAT process)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-03-16",
+            "endDate": "2027-03-17"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-pune-2027-national",
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.iiserpune.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Pune campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "Five-year BS-MS dual degree",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-kolkata-2027-national",
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "officialWebsite": "https://www.iiserkol.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Mohanpur campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "BS-MS dual degree and BS-MS in Computational and Data Sciences",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-mohali-2027-national",
+      "sourceId": "issuer-iiser-mohali",
+      "institutionName": "Indian Institute of Science Education and Research Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "officialWebsite": "https://www.iisermohali.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Mohali campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "Five-year BS-MS dual degree",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-bhopal-2027-national",
+      "sourceId": "issuer-iiser-bhopal",
+      "institutionName": "Indian Institute of Science Education and Research Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.iiserb.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Bhopal campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "BS-MS, BS in Economic Sciences and listed B.Tech programmes",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-thiruvananthapuram-2027-national",
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "institutionName": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "city": "Vithura",
+      "state": "Kerala",
+      "officialWebsite": "https://www.iisertvm.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Vithura campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "Five-year BS-MS dual degree",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-tirupati-2027-national",
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.iisertirupati.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Jangalapalli campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "BS-MS dual degree and BS in Economic and Statistical Sciences",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iiser-berhampur-2027-national",
+      "sourceId": "issuer-iiser-berhampur",
+      "institutionName": "Indian Institute of Science Education and Research Berhampur",
+      "city": "Laudigam",
+      "state": "Odisha",
+      "officialWebsite": "https://www.iiserbpr.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "campusScope": "Laudigam campus listed by the common IISER admissions portal; national IAT schedule",
+      "programme": "Five-year BS-MS dual degree",
+      "cycle": "2027–28",
+      "sourceUrl": "https://www.iiseradmission.in/",
+      "relatedUrl": "https://www.iiseradmission.in/faqs",
+      "summary": "The official common IISER admissions portal lists this institute and explicitly schedules the national IISER Aptitude Test for June 6, 2027. The portal FAQ confirms the date and says test timings will be updated.",
+      "limitation": "This is a shared national test date, not a local college application deadline or admissions-opening statement. Several schedule pages were marked as forthcoming at review; registration dates and exact exam timing are not asserted. No eligibility, seat availability or personal admission guarantee.",
+      "milestones": [
+        {
+          "label": "IISER Aptitude Test (national)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-06-06"
+          }
+        }
+      ]
+    }
+  ]
+}

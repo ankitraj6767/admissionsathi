@@ -9,6 +9,7 @@ import { formatDate } from '@/lib/utils';
 import { safeWebUrl } from '@/lib/url';
 import { GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 import { collegeProgrammeAnchor, safeRecordedProgrammeSource } from '@/components/courses/course-college-option';
+import { safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
 import { plannerCatalogueHref } from '@/lib/planner-catalogue';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
 import { NongovernmentRegulatedProgrammeEvidence } from '@/components/colleges/nongovernment-regulated-programme-evidence';
@@ -39,7 +40,7 @@ export default async function CollegeCoursesPage({
         groups.set(level, rows);
     }
     const levels = Array.from(groups.entries());
-    const sourced = courses.filter((course) => safeRecordedProgrammeSource(course.provenance?.programmeSourceUrl)).length;
+    const sourced = courses.filter((course) => safeRecordedProgrammeSource(course.provenance?.programmeSourceUrl,course.provenance?.sourceId)).length;
     const websiteHref = safeWebUrl(college.contact?.website);
     const scheduleCounts = new Map(courses.map((course) => [String(course._id), resolveProgrammeFeeSchedules(college, course).schedules.length]));
     const recognition = getProgrammeRecognitionEvidence(college, courses);
@@ -100,9 +101,9 @@ export default async function CollegeCoursesPage({
                                 </h3>
                                 <div className="grid min-w-0 gap-3 xl:grid-cols-2">
                                     {rows.map((row) => {
-                                        const programme = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl);
-                                        const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl);
-                                        const reviewed = programme || admissions ? formatDate(row.provenance?.retrievedOn) : '—';
+                                        const programme = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl,row.provenance?.sourceId);
+                                        const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl,row.provenance?.sourceId,'admissions');
+                                        const reviewed = programme || admissions ? formatDate(safeProgrammeReviewedDay(row.provenance?.retrievedOn)) : '—';
                                         const deadline = formatDate(row.applicationDeadline);
                                         return (
                                             <article id={collegeProgrammeAnchor(String(row._id))} key={String(row._id)} className="min-w-0 scroll-mt-32 rounded-2xl border border-line bg-white p-4">

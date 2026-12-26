@@ -211,3 +211,117 @@ export function stripHtmlTags(value: unknown): string {
     if (typeof value !== 'string') return '';
     return sanitizeHtml(value, { allowedTags: [], allowedAttributes: {} }).trim();
 }
+
+export type ArticleHeading = {id:string; label:string; level:2|3|4};
+type EditorialHeading = {id:string;label:string;level:number};
+const articleHeadingTags = new Set(['h2','h3','h4']);
+// Preserve safe existing deep links, but never let authored content duplicate
+// the page's skip link, its own navigation/FAQ landmarks or reserved DOM names.
+const articleReservedIds = ['main-content','article-on-this-page','article-body','article-faqs','site-header','site-footer',
+    'constructor','prototype','__proto__','location','document','window','name','forms','images','attributes','children'];
+
+function articleAnchorId(id:unknown):id is string {
+    return typeof id==='string'&&/^[a-z][a-z0-9-]{0,99}$/i.test(id);
+}
+
+/** An article's navigation is derived from the exact rendered, sanitized body.
+ * Keep safe first-occurrence editorial IDs (including inbound fragments). A
+ * deterministic namespace handles missing IDs, duplicates and reserved names.
+ * The parser, not regular expressions over untrusted HTML, identifies headings,
+ * plain text and fragment links. This is display-only; CMS text stays intact. */
+export function prepareArticleDisplay(value:unknown, editorial?:readonly EditorialHeading[], reservedIds:readonly string[]=[]):{
+    html?:string; headings:ArticleHeading[]; ids:string[];
+}{
+    if(typeof value!=='string'||!value.trim())return {headings:[],ids:[]};
+    const source:{id?:string;label:string;level:2|3|4;prefix:string;nested:boolean}[]=[];
+    const open:number[]=[];
+    const plainLabel=(value:string)=>value.replace(/\s+/g,' ').trim().slice(0,300);
+    const textEntities:Record<string,string>={'&amp;':'&','&lt;':'<','&gt;':'>','&quot;':'"','&#39;':"'"};
+    const recordHeading=(tagName:string,attribs:Record<string,string>)=>{
+        const safe=transformHeading(tagName,attribs);
+        const parent=open.at(-1);
+        if(parent!==undefined)source[parent].nested=true;
+        open.push(source.length);
+        source.push({id:articleAnchorId(safe.attribs.id)?safe.attribs.id:undefined,label:'',level:Number(tagName[1]) as 2|3|4,prefix:'',nested:false});
+        return safe;
+    };
+    const first=sanitizeHtml(value,{
+        ...webDisplayOptions,
+        transformTags:{
+            ...webDisplayOptions.transformTags,
+            h2:recordHeading,h3:recordHeading,h4:recordHeading,
+            h1:(_,attrs)=>recordHeading('h2',attrs),
+            h5:(_,attrs)=>recordHeading('h4',attrs),
+            h6:(_,attrs)=>recordHeading('h4',attrs),
+        },
+        textFilter(text){
+            const position=open.at(-1);
+            if(position!==undefined&&!source[position].nested&&source[position].prefix.length<300)
+                source[position].prefix+=text.replace(/&(?:amp|lt|gt|quot|#39);/g,entity=>textEntities[entity]).slice(0,300);
+            return text;
+        },
+        exclusiveFilter(frame){
+            if(articleHeadingTags.has(frame.tag)){
+                const position=open.pop();
+                if(position!==undefined){
+                    const item=source[position];
+                    // Browsers close an outer heading when a malformed nested
+                    // heading begins. Keep navigation in opening/document
+                    // order and use the preceding text for the outer label.
+                    item.label=plainLabel(item.nested?item.prefix:frame.text);
+                }
+            }
+            return false;
+        },
+    }).trim();
+    if(isBlankHtml(first)&&!/<img\b/i.test(first))return {headings:[],ids:[]};
+    // All existing body IDs are reserved from new allocations, even if a
+    // later heading happens to use our deterministic generated prefix.
+    const originalIds=new Set(source.flatMap(row=>row.id?[row.id]:[]));
+    const fixed=new Set([...articleReservedIds,...reservedIds]);
+    const used=new Set(fixed);
+    const byOriginalId=new Map<string,string>();
+    const editorialLabels=new Map<string,string>();
+    if(Array.isArray(editorial))for(const row of editorial){
+        if(row&&articleAnchorId(row.id)&&typeof row.label==='string'&&row.label.trim()&&!editorialLabels.has(row.id))
+            editorialLabels.set(row.id,row.label.replace(/\s+/g,' ').trim().slice(0,300));
+    }
+    let nextGenerated=1;
+    const planned=source.map((row,index)=>{
+        let id=row.id;
+        if(!id||used.has(id)||articleReservedIds.includes(id.toLowerCase())){
+            let number=Math.max(index+1,nextGenerated);
+            do {id='article-heading-'+number++;} while(used.has(id)||originalIds.has(id));
+            nextGenerated=number;
+        }
+        used.add(id);
+        const isFirst=Boolean(row.id&&!byOriginalId.has(row.id));
+        if(row.id&&isFirst)byOriginalId.set(row.id,id);
+        return {id,level:row.level,label:(isFirst&&row.id?editorialLabels.get(row.id):undefined)||row.label};
+    });
+    let position=0;
+    const heading=(tagName:string,attribs:Record<string,string>)=>{
+        const row=planned[position++];
+        return {tagName,attribs:row?{id:row.id,tabindex:'-1'}:attribs};
+    };
+    const html=sanitizeHtml(first,{
+        ...webDisplayOptions,
+        allowedAttributes:{...webDisplayOptions.allowedAttributes,h2:['id','tabindex'],h3:['id','tabindex'],h4:['id','tabindex']},
+        transformTags:{
+            ...webDisplayOptions.transformTags,
+            h2:heading,h3:heading,h4:heading,
+            a:(tagName,attribs)=>{
+                const safe=transformAnchor(tagName,attribs);
+                const href=safe.attribs.href;
+                if(href?.startsWith('#')){
+                    try{
+                        const id=decodeURIComponent(href.slice(1)),target=byOriginalId.get(id);
+                        if(target)return {...safe,attribs:{...safe.attribs,href:'#'+target}};
+                    }catch{/* malformed fragment stays under the original safe link policy */}
+                }
+                return safe;
+            },
+        },
+    }).trim();
+    return {html,headings:planned.filter(row=>row.label),ids:planned.map(row=>row.id)};
+}

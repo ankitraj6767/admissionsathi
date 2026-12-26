@@ -9,13 +9,15 @@ import { rankNeutralAdmissionNotices } from '@/lib/rank-neutral-admission-notice
 import identities from '../../../data/verified/official-nongovernment-institution-identities-1.json';
 import regional1 from '../../../data/verified/official-institution-identities-1.json';
 import regional2 from '../../../data/verified/official-institution-identities-2.json';
+import regional4 from '../../../data/verified/official-institution-identities-4.json';
+import regional5 from '../../../data/verified/official-institution-identities-5.json';
 import regional3 from '../../../data/verified/official-institution-identities-3.json';
 import { DEMO_COLLEGE_SLUGS } from '@/config/demo-catalog';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
 
 const entityId = new Types.ObjectId();
 const saved: ReadinessSavedCollege = { _id: new Types.ObjectId(), entityId, entityName: 'Private previous label', note: 'My private next step' };
-const allIdentities = [...identities.institutions, ...regional1.institutions, ...regional2.institutions,...regional3.institutions];
+const allIdentities = [...identities.institutions, ...regional1.institutions, ...regional2.institutions,...regional3.institutions,...regional4.institutions,...regional5.institutions];
 const collegeFor = (sourceId: string): ReadinessLiveCollege => {
     const row = allIdentities.find(value => value.sourceId === sourceId)!;
     return {
@@ -52,8 +54,8 @@ describe('saved readiness exact issuer notice coverage', () => {
         }
     });
 
-    it('matches all 21 regional notice identities without a programme catalogue reference dependency', () => {
-        expect(rankNeutralAdmissionNotices).toHaveLength(21);
+    it('matches all 45 regional notice identities without a programme catalogue reference dependency', () => {
+        expect(rankNeutralAdmissionNotices).toHaveLength(45);
         for (const notice of rankNeutralAdmissionNotices) {
             const college = { ...collegeFor(notice.sourceId), currentProgrammes: [] };
             expect(presentReadinessCollege(saved, college, '2026-12-27')).toMatchObject({

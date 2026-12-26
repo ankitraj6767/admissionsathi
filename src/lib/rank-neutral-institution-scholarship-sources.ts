@@ -1,12 +1,15 @@
 import { z } from 'zod';
 import manifest from '../../data/verified/rank-neutral-institution-scholarship-sources-1.json';
 import manifest2 from '../../data/verified/rank-neutral-institution-scholarship-sources-2.json';
+import manifest3 from '../../data/verified/rank-neutral-institution-scholarship-sources-3.json';
+import fourth from '../../data/verified/official-institution-identities-4.json';
+import fifth from '../../data/verified/official-institution-identities-5.json';
 import first from '../../data/verified/official-institution-identities-1.json';
 import second from '../../data/verified/official-institution-identities-2.json';
 import third from '../../data/verified/official-institution-identities-3.json';
 import type { matchReviewedProgrammeInstitution } from './programme-reference-fallback';
 const catalogue=[...first.institutions,...second.institutions];
-const allCatalogue=[...catalogue,...third.institutions];
+const allCatalogue=[...catalogue,...third.institutions,...fourth.institutions,...fifth.institutions];
 const txt=(max:number)=>z.string().trim().min(1).max(max);
 const rowSchema=z.object({
     sourceId:z.string().regex(/^issuer-[a-z0-9-]+$/),institutionName:txt(220), sourceKind:txt(100),
@@ -48,15 +51,21 @@ export function validateRankNeutralInstitutionScholarshipSources(input:unknown){
 export function validateRankNeutralInstitutionScholarshipSourcesCohort2(input:unknown){
     return validateSnapshot(input,manifest2,third.institutions,12,new Set(manifest.rows.map(r=>r.sourceId)));
 }
+export function validateRankNeutralInstitutionScholarshipSourcesCohort3(input:unknown){
+    return validateSnapshot(input,manifest3,[...fourth.institutions,...fifth.institutions],16,new Set([...manifest.rows,...manifest2.rows].map(r=>r.sourceId)));
+}
+let reviewed3:ReturnType<typeof validateRankNeutralInstitutionScholarshipSourcesCohort3>|null=null;
+try{reviewed3=validateRankNeutralInstitutionScholarshipSourcesCohort3(manifest3);}catch{/* fail closed */}
 let reviewed:ReturnType<typeof validateRankNeutralInstitutionScholarshipSources>|null=null;
 let reviewed2:ReturnType<typeof validateRankNeutralInstitutionScholarshipSourcesCohort2>|null=null;
 try{reviewed=validateRankNeutralInstitutionScholarshipSources(manifest);}catch{/* fail closed */}
 try{reviewed2=validateRankNeutralInstitutionScholarshipSourcesCohort2(manifest2);}catch{/* fail closed */}
-export const rankNeutralInstitutionScholarshipSourcesReviewedOn=reviewed?.retrievedOn??reviewed2?.retrievedOn;
+export const rankNeutralInstitutionScholarshipSourcesReviewedOn=reviewed?.retrievedOn??reviewed2?.retrievedOn??reviewed3?.retrievedOn;
 type CollegeIdentity=Parameters<typeof matchReviewedProgrammeInstitution>[0];
 export function getRankNeutralInstitutionScholarshipSources(college:CollegeIdentity):RankNeutralInstitutionScholarshipSource[]{
-    if((!reviewed&&!reviewed2)||!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return [];
-    const matches=[...(reviewed?.rows??[]),...(reviewed2?.rows??[])].filter(row=>{
+    if((!reviewed&&!reviewed2&&!reviewed3)||!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return [];
+    const matches=[...(reviewed?.rows??[]),...(reviewed2?.rows??[]),...(reviewed3?.rows??[])].filter(row=>{
+        if(reviewed3?.rows.includes(row)&&college.ownership!=='Government')return false;
         const ids=allCatalogue.filter(i=>i.sourceId===row.sourceId&&i.name===row.institutionName);
         if(ids.length!==1)return false;
         const id=ids[0]!;

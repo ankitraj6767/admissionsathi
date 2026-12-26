@@ -1,11 +1,15 @@
 import { z } from 'zod';
+import medicalAgri from '../../data/verified/rank-neutral-admission-notices-4.json';
+import specialist from '../../data/verified/rank-neutral-admission-notices-3.json';
+import fourth from '../../data/verified/official-institution-identities-4.json';
+import fifth from '../../data/verified/official-institution-identities-5.json';
 import supplemental from '../../data/verified/rank-neutral-admission-notices-2.json';
 import manifest from '../../data/verified/rank-neutral-admission-notices-1.json';
 import first from '../../data/verified/official-institution-identities-1.json';
 import second from '../../data/verified/official-institution-identities-2.json';
 
 import third from '../../data/verified/official-institution-identities-3.json';
-const identities=[...first.institutions,...second.institutions,...third.institutions];
+const identities=[...first.institutions,...second.institutions,...third.institutions,...fourth.institutions,...fifth.institutions];
 const text=(max:number)=>z.string().trim().min(1).max(max);
 const day=z.string().regex(/^202[67]-\d\d-\d\d$/).refine(raw=>{
     const date=new Date(raw+'T00:00:00.000Z');
@@ -39,7 +43,7 @@ function approvedSource(raw:string,website:string){
 /** Static, exact source identity only. No DB row, admission status, rank, seat or eligibility inference. */
 export function validateRankNeutralAdmissionNotices(input:unknown){
     const decoded=schema.parse(input);
-    const reviewed=[manifest,supplemental].map(value=>schema.parse(value)).find(value=>JSON.stringify(value)===JSON.stringify(decoded));
+    const reviewed=[manifest,supplemental,specialist,medicalAgri].map(value=>schema.parse(value)).find(value=>JSON.stringify(value)===JSON.stringify(decoded));
     if(!reviewed)throw new Error('Unreviewed admission source snapshot');
     const seen=new Set<string>(),sourceIds=new Set<string>();
     for(const row of decoded.rows) {
@@ -53,17 +57,26 @@ export function validateRankNeutralAdmissionNotices(input:unknown){
             'https://docs.cukashmir.in/docs/home/1798020693193-Admission-Notificatio-24122026161139.pdf',
             'https://cukashmir.in/pages/admissions/cuet-pg-2027',
         ].includes(url);
-        if((!approvedSource(row.sourceUrl,id.website)&&!verifiedAlias(row.sourceUrl))||(row.relatedUrl&&!approvedSource(row.relatedUrl,id.website)&&!verifiedAlias(row.relatedUrl))
+        const specialistAlias = (url: string) => (
+            row.sourceId.startsWith('issuer-nid-') && [
+                'https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11',
+                'https://www.admissions.nid.edu/NIDA2027/Default.aspx',
+            ].includes(url)
+        ) || (
+            row.sourceId.startsWith('issuer-iiser-') && ['https://www.iiseradmission.in/','https://www.iiseradmission.in/faqs'].includes(url)
+        );
+        if((!approvedSource(row.sourceUrl,id.website)&&!verifiedAlias(row.sourceUrl)&&!specialistAlias(row.sourceUrl))||(row.relatedUrl&&!approvedSource(row.relatedUrl,id.website)&&!verifiedAlias(row.relatedUrl)&&!specialistAlias(row.relatedUrl))
             ||(row.noticeDate&&row.noticeDate>decoded.reviewedOn))throw new Error('Unreviewed issuer source');
     }
-    if(decoded.rows.flatMap(r=>r.milestones).length!==15)throw new Error('Incomplete source dates');
+    if(decoded.rows.flatMap(r=>r.milestones).length!==(decoded.scope===specialist.scope?32:decoded.scope===medicalAgri.scope?6:15))throw new Error('Incomplete source dates');
     return decoded;
 }
 let data:ReturnType<typeof validateRankNeutralAdmissionNotices>|null=null;
 try{
-    const base=validateRankNeutralAdmissionNotices(manifest),extra=validateRankNeutralAdmissionNotices(supplemental);
-    if(new Set([...base.rows,...extra.rows].map(r=>r.sourceId)).size!==base.rows.length+extra.rows.length)throw new Error('Duplicate cross-cohort institution');
-    data={...base,rows:[...base.rows,...extra.rows]};
+    const base=validateRankNeutralAdmissionNotices(manifest),extra=validateRankNeutralAdmissionNotices(supplemental),newRows=validateRankNeutralAdmissionNotices(specialist).rows;
+    const rows=[...base.rows,...extra.rows,...newRows,...validateRankNeutralAdmissionNotices(medicalAgri).rows];
+    if(new Set(rows.map(r=>r.sourceId)).size!==rows.length)throw new Error('Duplicate cross-cohort institution');
+    data={...base,rows};
 }catch{/* fail closed */}
 export const rankNeutralAdmissionNotices=data?.rows??[];
 export const rankNeutralAdmissionNoticesReviewedOn=data?.reviewedOn;

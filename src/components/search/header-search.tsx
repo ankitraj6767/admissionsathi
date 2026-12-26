@@ -59,7 +59,7 @@ function HeaderSearchForLocation() {
                                 <X className="h-5 w-5" aria-hidden />
                             </button>
                         </div>
-                        <SearchBox onNavigate={close} />
+                        <SearchBox onNavigate={close} panelPlacement="inline" />
                         <p className="mt-3 text-xs text-ink-soft">Tip: press <kbd className="rounded border border-line bg-muted px-1">Esc</kbd> to close,{' '}
                             <kbd className="rounded border border-line bg-muted px-1">↑</kbd>{' '}
                             <kbd className="rounded border border-line bg-muted px-1">↓</kbd> to move,{' '}

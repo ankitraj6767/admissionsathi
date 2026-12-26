@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "notes": [
+    "Issuer descriptions for exact government campuses; historical/current source scope separated from unverified access, availability, capacity, charges or operational guarantees."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.iiserpune.ac.in/",
+      "campusScope": "Pune institutional campus; undated issuer campus description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Institution library",
+          "detail": "The campus overview identifies the academic library within the academic building. Current access and hours are not asserted.",
+          "sourceUrl": "https://www.iiserpune.ac.in/institute/campus/about-campus",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Undergraduate teaching laboratories",
+          "detail": "The campus overview describes laboratories for undergraduate instruction and research in the academic buildings.",
+          "sourceUrl": "https://www.iiserpune.ac.in/institute/campus/about-campus",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Student housing and dining",
+          "detail": "The institutional page describes student hostels and central dining facilities. Individual room allocation is not established.",
+          "sourceUrl": "https://www.iiserpune.ac.in/institute/campus/about-campus",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "officialWebsite": "https://www.iiserkol.ac.in/",
+      "campusScope": "Mohanpur campus; 2026 information and welcome booklet (historical intake reference)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library services",
+          "detail": "The 2026 welcome booklet describes catalogue access, orientation, consultation and archives of question papers. Current access conditions are not established.",
+          "sourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/IISER-K_Information_Welcome_Booklet_2026.pdf#page=17",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Student Affairs Office",
+          "detail": "The 2026 welcome booklet describes institutional student affairs support and co-curricular student groups. Individual access and schedules are not established.",
+          "sourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/IISER-K_Information_Welcome_Booklet_2026.pdf#page=17",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "institutionName": "Indian Institute of Science Education and Research Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "officialWebsite": "https://www.iisermohali.ac.in/",
+      "campusScope": "Mohali campus; undated institutional facilities index",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and computer centre",
+          "detail": "The institutional campus facilities index separately identifies a library and a computer centre. No resource capacity or current hours asserted.",
+          "sourceUrl": "https://www.iisermohali.ac.in/campus-facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "support",
+          "title": "Counselling service",
+          "detail": "The facilities index identifies counselling service among listed institutional resources. Current appointments or suitability are not verified.",
+          "sourceUrl": "https://www.iisermohali.ac.in/campus-facilities",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Sports facilities",
+          "detail": "The campus index lists sports facilities, without establishing specific activity availability or access.",
+          "sourceUrl": "https://www.iisermohali.ac.in/campus-facilities",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "institutionName": "Indian Institute of Science Education and Research Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.iiserb.ac.in/",
+      "campusScope": "Bhopal campus; institutional library and international relations descriptions",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library",
+          "detail": "The issuer describes collections spanning basic sciences, engineering, humanities and economics, with curriculum materials across degree levels. Current subscription access not established.",
+          "sourceUrl": "https://library.iiserb.ac.in/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Research and instrumentation infrastructure",
+          "detail": "The campus description identifies research laboratories, lecture halls and a central instrumentation facility. Individual laboratory access is not established.",
+          "sourceUrl": "https://dair.iiserb.ac.in/aboutUs",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "institutionName": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "city": "Vithura",
+      "state": "Kerala",
+      "officialWebsite": "https://www.iisertvm.ac.in/",
+      "campusScope": "Vithura campus, Thiruvananthapuram district; 2026–27 PhD guidebook",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and computer laboratories",
+          "detail": "The 2026–27 doctoral guidebook describes computing laboratories and institutional library resources. Current access not guaranteed.",
+          "sourceUrl": "https://schoolcms.iisertvm.ac.in/cms/writable/uploads/PHD-Guidebook_-2026-27.pdf#page=2",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "health",
+          "title": "Institute health centre",
+          "detail": "The doctoral guidebook identifies an institutional health centre staffed by medical personnel. Current staffing, treatment or clinical availability is not assured.",
+          "sourceUrl": "https://schoolcms.iisertvm.ac.in/cms/writable/uploads/PHD-Guidebook_-2026-27.pdf#page=2",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.iisertirupati.ac.in/",
+      "campusScope": "Tirupati institution; issuer library and facilities descriptions do not distinguish older versus new campus access",
+      "items": [
+        {
+          "kind": "library",
+          "title": "G. N. Ramachandran Library",
+          "detail": "The institutional library page describes academic print and electronic resources, a catalogue and membership services. Building relocation or current individual access is not established.",
+          "sourceUrl": "https://www.iisertirupati.ac.in/library/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Teaching and IT facilities references",
+          "detail": "The facilities index identifies teaching and IT infrastructure as separate institutional services. Exact equipment and current site availability are not inferred.",
+          "sourceUrl": "https://www.iisertirupati.ac.in/campus-facilities/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "institutionName": "Indian Institute of Science Education and Research Berhampur",
+      "city": "Laudigam",
+      "state": "Odisha",
+      "officialWebsite": "https://www.iiserbpr.ac.in/",
+      "campusScope": "Laudigam, Ganjam permanent campus; campus computer centre and institutional library reports",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library service",
+          "detail": "The institutional report describes electronic resource access and a forthcoming shift to a permanent library. New physical library completion is not established by that report.",
+          "sourceUrl": "https://iiserbpr.ac.in/institute/reports/files/IISER_BPR_10_Years_Institutional_Report.pdf#page=53",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "learning",
+          "title": "Permanent campus computer laboratory",
+          "detail": "The computer centre page reports installation of a computer laboratory at the permanent campus. Current workstation access or numbers are not asserted.",
+          "sourceUrl": "https://www.iiserbpr.ac.in/computer-centre",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://rlbcau.ac.in/",
+      "campusScope": "Jhansi university campus; issuer facilities and library pages",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library",
+          "detail": "The campus library description identifies reading areas, individual study spaces and books, journals and digital resources. Current capacity or access not established.",
+          "sourceUrl": "https://rlbcau.ac.in/facilities/library/",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "residence",
+          "title": "Residential infrastructure",
+          "detail": "The university facilities page lists student hostels among campus facilities. Individual accommodation allotment is not guaranteed.",
+          "sourceUrl": "https://rlbcau.ac.in/facilities/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-university-agricultural-sciences-dharwad",
+      "institutionName": "University of Agricultural Sciences Dharwad",
+      "city": "Dharwad",
+      "state": "Karnataka",
+      "officialWebsite": "https://uasd.edu/en/",
+      "campusScope": "Dharwad headquarters library; multi-campus library system snapshot dated March 2026",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library and campus network",
+          "detail": "The institution identifies the Dharwad headquarters library as the lead resource centre in a system serving additional teaching campuses. It describes agricultural literature and electronic catalogues. No site-by-site current access claim.",
+          "sourceUrl": "https://uasd.edu/en/university-library-2/",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-birsa-agricultural-university",
+      "institutionName": "Birsa Agricultural University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.bauranchi.org/",
+      "campusScope": "Kanke, Ranchi university campus; central library institutional description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central library and reading resources",
+          "detail": "The issuer describes study spaces, agricultural and veterinary learning materials, research resources and digital services. Current individual access and capacity not established.",
+          "sourceUrl": "https://new.bauranchi.org/central-library.html",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.vnmkv.ac.in/",
+      "campusScope": "Parbhani institutional central university library",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library",
+          "detail": "The institutional library page describes physical and electronic academic collections and computer-supported cataloguing and circulation services. Current access and subscription terms are not established.",
+          "sourceUrl": "https://www.vnmkv.ac.in/Library.php",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "institutionName": "Mahatma Phule Krishi Vidyapeeth",
+      "city": "Rahuri",
+      "state": "Maharashtra",
+      "officialWebsite": "https://mpkv.ac.in/en",
+      "campusScope": "Rahuri central campus; institutional library history and facility descriptions",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central university library",
+          "detail": "The institute describes its central campus library, research and reference sections and student reading rooms. Current access or seating capacity is not asserted.",
+          "sourceUrl": "https://mpkv.ac.in/library/about",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "institutionName": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.pdkv.ac.in/",
+      "campusScope": "Akola central campus; institutional library historical development description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University central library",
+          "detail": "The university describes a central library supporting agricultural and related science learning and research, including archived publications and rare materials. Current resource availability not verified.",
+          "sourceUrl": "https://www.pdkv.ac.in/?page_id=1772",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "institutionName": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.jnkvv.org/",
+      "campusScope": "Jabalpur central library; issuer library services description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Agricultural learning resource centre",
+          "detail": "The university describes agricultural and allied science print resources and membership-based library access with reference computing services. Current access and outsider permission require issuer verification.",
+          "sourceUrl": "https://www.jnkvv.org/library",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "officialWebsite": "https://www.kvasu.ac.in/",
+      "campusScope": "Pookode headquarters and College of Veterinary and Animal Sciences; 2021–22 annual report and 2021 databook (historical)",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Veterinary academic library services",
+          "detail": "The historical annual report describes library information services including digital resources, inter-library loan and reader guidance. Current access terms not established.",
+          "sourceUrl": "https://www.kvasu.ac.in/files/1737527592_ANNUAL%2BREPORT%2B2021_22.pdf#page=227",
+          "reviewedOn": "2026-12-26"
+        },
+        {
+          "kind": "sports",
+          "title": "Pookode sports and recreation infrastructure",
+          "detail": "The 2021 databook records a gymnasium and equestrian training infrastructure at the Pookode site. This historical description does not establish present access or activity availability.",
+          "sourceUrl": "https://www.kvasu.ac.in/files/1747303798_Final%2Bprint%2Bversion%2BData%2BBook%2B2021.pdf#page=14",
+          "reviewedOn": "2026-12-26"
+        }
+      ]
+    }
+  ]
+}

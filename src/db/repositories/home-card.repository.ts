@@ -1,4 +1,5 @@
 import 'server-only';
+import { EXCLUDE_DEMO_COUNSELLORS } from '@/config/demo-counsellors';
 import type { FilterQuery } from 'mongoose';
 import { CourseCategory, type CourseCategoryDoc } from '@/db/models/course.model';
 import { Counsellor, type CounsellorDoc } from '@/db/models/counselling.model';
@@ -6,6 +7,7 @@ import { Predictor, type PredictorDoc } from '@/db/models/predictor.model';
 import { FAQ, type FaqDoc } from '@/db/models/content.model';
 import { Scholarship, type ScholarshipDoc } from '@/db/models/finance.model';
 import { Exam, ExamDate, type ExamDateDoc } from '@/db/models/exam.model';
+import { homeExamDayStart } from '@/config/home-upcoming-dates';
 import { homeScholarshipEligibilityFilter } from '@/config/home-scholarships';
 import { aggregateLean, findLean } from './base.repository';
 
@@ -22,11 +24,12 @@ export function listHomeCategoryCards(options: { featuredOnly?: boolean; slugs?:
 
 /** Excludes counsellor email, phone, assignment, lead, calendar and meeting details from data cache. */
 export const HOME_COUNSELLOR_FIELDS = {
-    name: 1, slug: 1, designation: 1, experienceYears: 1, specializations: 1,
+    _id: 0, name: 1, slug: 1, designation: 1, experienceYears: 1, specializations: 1,
+    status: 1, isDeleted: 1, isAcceptingLeads: 1, sessionModes: 1, freeSessionMinutes: 1,
     'photo.url': 1, 'photo.alt': 1, 'rating.average': 1, 'rating.count': 1,
 } as const;
 export function listSelectedHomeCounsellors(slugs: string[]): Promise<CounsellorDoc[]> {
-    return findLean(Counsellor, { status: 'active', isDeleted: { $ne: true }, slug: { $in: slugs } },
+    return findLean(Counsellor, { status: 'active', isDeleted: { $ne: true }, slug: { $in: slugs }, ...EXCLUDE_DEMO_COUNSELLORS },
         { sort: {}, limit: slugs.length, projection: HOME_COUNSELLOR_FIELDS });
 }
 
@@ -35,7 +38,7 @@ export function listHomeCounsellorCards(limit: number): Promise<CounsellorDoc[]>
     // for the rest (including legacy rows with an unset featured flag).
     // Mongoose's soft-delete plugin guards find, not aggregate; keep the guard explicit.
     return aggregateLean<CounsellorDoc>(Counsellor, [
-        { $match: { status: 'active', isDeleted: { $ne: true } } },
+        { $match: { status: 'active', isDeleted: { $ne: true }, ...EXCLUDE_DEMO_COUNSELLORS } },
         { $addFields: { homeFeatured: { $cond: [{ $eq: ['$isFeatured', true] }, 1, 0] } } },
         { $sort: { homeFeatured: -1, displayOrder: 1, 'rating.average': -1 } },
         { $limit: limit },
@@ -87,7 +90,7 @@ export function listHomeDateCards(limit: number): Promise<ExamDateDoc[]> {
     const bounded = Math.min(500, Math.floor(limit));
     return aggregateLean<ExamDateDoc>(ExamDate, [
         { $match: {
-            status: 'active', isDeleted: { $ne: true }, startDate: { $gte: new Date() },
+            status: 'active', isDeleted: { $ne: true }, startDate: { $gte: homeExamDayStart(new Date()) },
             examYear: { $gte: 2000, $lte: 2100 },
             $expr: { $and: [
                 { $eq: ['$status', 'active'] },

@@ -160,7 +160,7 @@ export const getCourseSection = cache(cached(
                 ? await listCourseCollegeFeeOptions(id, { curriculum: section === 'syllabus' }) : [],
         });
     },
-    ['course-section-programme-sources-v5-fee-integrity'],
+    ['course-section-programme-sources-v6-public-provenance'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));
 
@@ -181,7 +181,7 @@ const loadCourseDetail = cached(
 
         return toPlain({ course, specializations, colleges, related, articles });
     },
-    ['course-detail-programme-sources-v4-fee-integrity'],
+    ['course-detail-programme-sources-v5-public-provenance'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.articles, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 );
 

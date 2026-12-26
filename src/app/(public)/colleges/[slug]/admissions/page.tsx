@@ -5,6 +5,7 @@ import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks } from '
 import { formatDate } from '@/lib/utils';
 import { SafeLink } from '@/components/shared/safe-link';
 import { safeWebUrl } from '@/lib/url';
+import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
 import { InstitutionAdmissionContacts } from '@/components/colleges/institution-admission-contacts';
 import { getInstitutionContactEvidence } from '@/lib/institution-contact-evidence';
 import { CollegeAdmissionNotices } from '@/components/colleges/college-admission-notices';
@@ -80,7 +81,8 @@ export default async function CollegeAdmissionsPage({
                 <p className="text-sm leading-relaxed text-ink-soft">These catalogue entries may not identify the admission cycle, original deadline time or date last confirmed. An open or closed value is a recorded flag, not live status. Check the issuer for the current cycle.</p>
                 {courses.length === 0 ? <p className="mt-3 rounded-xl bg-muted/40 p-3 text-sm text-ink-soft">{courseResult.status === 'rejected' ? 'Programme application records could not be loaded.' : 'No programme application records are available in this view.'} Other deadlines may exist. Consult the institution or the <Link href="/institution-admission-notices" className="font-semibold text-navy-700 underline">reviewed admission notice directory</Link>.</p> : <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {courses.map(row => {
-                        const source = safeWebUrl(row.provenance?.admissionsUrl);
+                        const source = safeRecordedProgrammeSource(row.provenance?.admissionsUrl,row.provenance?.sourceId,'admissions');
+                        const checkedOn=source?safeProgrammeReviewedDay(row.provenance?.retrievedOn):undefined;
                         const deadline = formatDate(row.applicationDeadline);
                         return <li key={String(row._id)} className="min-w-0 rounded-xl border border-line p-4">
                             <h3 className="break-words text-sm font-bold text-ink">{row.courseName}</h3>
@@ -89,7 +91,7 @@ export default async function CollegeAdmissionsPage({
                                 <div><dt className="text-xs text-ink-soft">Recorded deadline (India date)</dt><dd className="font-semibold text-ink">{deadline === '—' ? 'Not recorded' : deadline}</dd></div>
                             </dl>
                             {source ? <SafeLink href={source} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline">Recorded programme admissions source</SafeLink> : website ? <SafeLink href={website} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline">Institution website (programme link unavailable)</SafeLink> : <p className="mt-3 text-xs text-ink-soft">Programme admissions source not recorded.</p>}
-                            {source && /^\d{4}-\d{2}-\d{2}$/.test(row.provenance?.retrievedOn ?? '') && <p className="text-xs text-ink-soft">Programme source retrieved <time dateTime={row.provenance!.retrievedOn}>{row.provenance!.retrievedOn}</time>; flag and deadline not independently confirmed here.</p>}
+                            {checkedOn && <p className="text-xs text-ink-soft">Programme source retrieved <time dateTime={checkedOn}>{checkedOn}</time>; flag and deadline not independently confirmed here.</p>}
                         </li>;
                     })}
                 </ul>}

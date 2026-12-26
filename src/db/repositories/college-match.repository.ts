@@ -129,7 +129,7 @@ interface MatchPage {
  * visible in the unknown group, rather than being filtered out or scored zero.
  */
 function budgetSortStages(target: number): PipelineStage[] {
-    const note = { $convert: { input: '$dataSourceNote', to: 'string', onError: '', onNull: '' } };
+    const note = { $cond: [{ $eq: [{ $type: '$dataSourceNote' }, 'string'] }, '$dataSourceNote', ''] };
     return [
         {
             $set: {
@@ -139,8 +139,8 @@ function budgetSortStages(target: number): PipelineStage[] {
                         { $eq: ['$feeRange.currency', 'INR'] },
                         { $regexMatch: { input: note, regex: ANNUAL_FEE_VERIFICATION } },
                         { $not: [{ $regexMatch: { input: note, regex: FEE_SOURCE_REJECTION } }] },
-                        { $isNumber: '$feeRange.min' },
-                        { $isNumber: '$feeRange.max' },
+                        { $in: [{ $type: '$feeRange.min' }, ['int', 'long', 'double']] },
+                        { $in: [{ $type: '$feeRange.max' }, ['int', 'long', 'double']] },
                         { $gte: ['$feeRange.min', 0] },
                         { $gte: ['$feeRange.max', '$feeRange.min'] },
                         { $lte: ['$feeRange.max', Number.MAX_SAFE_INTEGER] },

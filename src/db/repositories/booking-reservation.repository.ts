@@ -1,4 +1,5 @@
 import 'server-only';
+import { EXCLUDE_DEMO_COUNSELLORS } from '@/config/demo-counsellors';
 import { randomBytes } from 'node:crypto';
 import { Types, type ClientSession, type Connection, type FilterQuery } from 'mongoose';
 import { connectToDatabase, mongoose } from '@/db/connect';
@@ -68,11 +69,11 @@ export async function reserveConfirmedBookingOnConnection<T>(
     try {
         const result = await session.withTransaction(async () => {
             const counsellor = await Counsellor.findOneAndUpdate(
-                { _id: reservation.counsellorId, status: 'active', isDeleted: { $ne: true } },
+                { _id: reservation.counsellorId, status: 'active', isDeleted: { $ne: true }, ...EXCLUDE_DEMO_COUNSELLORS },
                 { $inc: { bookingAccessRevision: 1 } },
                 { session, new: true, timestamps: false },
             ).select('name availability sessionModes maxDailyBookings').lean<FencedCounsellor>().exec();
-            if (!counsellor) throw new ConflictError('The selected counsellor is not active. Choose an active counsellor.');
+            if (!counsellor) throw new ConflictError('The selected counsellor is not available for a new reservation. Choose an available active counsellor.');
             validateCounsellorWindow(reservation, counsellor);
             const conflict = await CounsellingBooking.findOne(overlappingBookingFilter(reservation, targetId))
                 .select('_id').session(session).maxTimeMS(4_000).lean().exec();

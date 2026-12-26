@@ -9,14 +9,14 @@ import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 
 export const getCounsellorDirectory = cached(
     async () => toPlain(await listPublicCounsellorProfiles()),
-    ['counsellor-directory-public-projection-v2'],
+    ['counsellor-directory-public-projection-v3-demo-guard'],
     { tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.long },
 );
 
 const loadCounsellor = cached(async (slug: string) => {
     const counsellor = await getPublicCounsellorBySlug(slug);
     return counsellor ? toPlain(counsellor) : null;
-}, ['counsellor-detail-public-projection-v2'], {
+}, ['counsellor-detail-public-projection-v3-demo-guard'], {
     tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.medium,
 });
 

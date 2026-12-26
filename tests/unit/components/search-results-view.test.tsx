@@ -68,6 +68,7 @@ describe('search results view', () => {
     it.each([
         ['WBJEE','/wbjee-historical-ranks'],
         ['JoSAA IIIT','/josaa-iiit-gfti-historical-ranks'],
+        ['IIIT ECE','/josaa-iiit-gfti-historical-ranks'],
         ['JoSAA NIT','/josaa-nit-historical-ranks'],
         ['mht   cet','/maharashtra-cap-cutoffs'],
         ['Maharashtra MBBS','/maharashtra-health-historical-cutoffs'],
@@ -81,6 +82,9 @@ describe('search results view', () => {
         ['JENPAS UG','/jenpas-ug-historical-ranks'],
         ['JECA MCA','/jeca-mca-historical-ranks'],
         ['WBJEE Pharmacy','/wbjee-pharmacy-historical-ranks'],
+        ['ANM GNM','/anm-gnm-historical-ranks'],
+        ['JEMScN','/jemscn-historical-ranks'],
+        ['JELET','/jelet-lateral-entry-historical-ranks'],
         ['Kerala AYUSH','/kerala-ayush-allied-historical-ranks'],
         ['Kerala MBBS','/kerala-medical-historical-ranks'],
         ['Odisha OJEE','/odisha-ojee-cutoffs'],

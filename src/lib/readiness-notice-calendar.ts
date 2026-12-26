@@ -5,6 +5,7 @@ import { nongovernmentAdmissionNotices, nongovernmentAdmissionNoticesReviewedOn 
 import type { InstitutionAdmissionNotice } from '@/lib/institution-admission-notices';
 import { formatInstitutionAdmissionTiming, INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
 import { indianCalendarDay, readinessMilestonePeriod } from '@/lib/application-readiness';
+import { isPlanDate } from '@/lib/admission-planner';
 import { escapeCalendarText, foldCalendarLine } from '@/lib/planner-calendar';
 
 const date = z.string().regex(/^202[67]-\d\d-\d\d$/).refine(value => {
@@ -77,8 +78,10 @@ if (privateReview) reviewedCalendarSources.push(...nongovernmentAdmissionNotices
 export function validateReadinessCalendarChoice(input: unknown): ReadinessNoticeCalendarChoice | null {
     const parsed = choiceSchema.safeParse(input);
     if (!parsed.success) return null;
-    const matching = reviewedCalendarSources.filter(row => row.notice.id === parsed.data.noticeId && row.reviewedOn === parsed.data.reviewedOn);
-    if (matching.length !== 1) return null;
+    const matching = reviewedCalendarSources.filter(row => row.notice.id === parsed.data.noticeId);
+    // The public event UID contains the notice identity. An ambiguous ID
+    // across source families must not silently collapse or overwrite events.
+    if (matching.length !== 1 || matching[0]!.reviewedOn !== parsed.data.reviewedOn) return null;
     const expected = publicChoiceFields(matching[0]!.notice, parsed.data.milestoneIndex, matching[0]!.reviewedOn);
     // Even an issuer query/fragment must exactly match its reviewed public
     // source snapshot; never pass a caller's invented link or date to ICS.
@@ -121,6 +124,7 @@ function statedBoundaries(choice: ReadinessNoticeCalendarChoice, today: string):
 }
 
 export function readinessCalendarSelection(choice: ReadinessNoticeCalendarChoice, today: string, includeHistorical: boolean) {
+    if (!isPlanDate(today)) return { eligible: false, count: 0, omittedPast: 0, reason: 'Current India calendar day could not be determined' };
     const valid = validateReadinessCalendarChoice(choice);
     if (!valid) return { eligible: false, count: 0, omittedPast: 0, reason: 'Invalid or unreviewed date scope' };
     const boundaries = statedBoundaries(valid, today);
@@ -187,8 +191,8 @@ export function buildReadinessNoticeCalendar(choices: readonly ReadinessNoticeCa
     return { ics: lines.map(foldCalendarLine).join('\r\n') + '\r\n', count };
 }
 
-export function downloadReadinessNoticeCalendar(choices: readonly ReadinessNoticeCalendarChoice[], includeHistorical: boolean): number {
-    const { ics, count } = buildReadinessNoticeCalendar(choices, { includeHistorical, now: new Date() });
+export function downloadReadinessNoticeCalendar(choices: readonly ReadinessNoticeCalendarChoice[], includeHistorical: boolean, now = new Date()): number {
+    const { ics, count } = buildReadinessNoticeCalendar(choices, { includeHistorical, now });
     if (!count) return 0;
     const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -207,5 +211,5 @@ export function downloadReadinessNoticeCalendar(choices: readonly ReadinessNotic
 
 /** Display classification by stated date precision, not application status. */
 export function readinessNoticeChoicePeriod(choice: ReadinessNoticeCalendarChoice, today: string) {
-    return validateReadinessCalendarChoice(choice) ? readinessMilestonePeriod(choice.timing, today) : 'undated' as const;
+    return isPlanDate(today) && validateReadinessCalendarChoice(choice) ? readinessMilestonePeriod(choice.timing, today) : 'undated' as const;
 }

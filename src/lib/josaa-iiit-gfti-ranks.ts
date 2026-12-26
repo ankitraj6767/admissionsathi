@@ -1,8 +1,13 @@
 import 'server-only';
+import {createHash} from 'node:crypto';
+import iiitSupplement from '../../data/verified/josaa-2026-round5-iiit-other-programmes.json';
+import gftiSupplement from '../../data/verified/josaa-2026-round5-gfti-other-programmes.json';
+import {JOSAA_IIIT_SUPPLEMENT_SOURCE_CELLS} from './josaa-iiit-supplement-source-cells';
+import {JOSAA_GFTI_SUPPLEMENT_SOURCE_CELLS} from './josaa-gfti-supplement-source-cells';
 import {z} from 'zod';
 import source from '../../data/verified/josaa-2026-round5-iiit-gfti-cse.json';
 import {JOSAA_IIIT_GFTI_SOURCE_CELLS} from './josaa-iiit-gfti-source-cells';
-import {JOSAA_IIIT_GFTI_SOURCE,JOSAA_IIIT_GFTI_PORTAL,JOSAA_IIIT_GFTI_PROGRAMME,JOSAA_IIIT_GFTI_RANK_LISTS} from './josaa-iiit-gfti-filters';
+import {JOSAA_IIIT_GFTI_SOURCE,JOSAA_IIIT_GFTI_PORTAL,JOSAA_IIIT_GFTI_PROGRAMME,JOSAA_IIIT_GFTI_RANK_LISTS,JOSAA_IIIT_GFTI_EXTRA_PROGRAMMES,type JosaaIiitGftiRow} from './josaa-iiit-gfti-filters';
 const rank=z.string().regex(/^[1-9]\d*P?$/);
 const entry=z.object({scope:z.enum(['IIIT','GFTI']),sourceTableRow:z.number().int().min(1).max(1551),institute:z.string().min(1),programme:z.literal(JOSAA_IIIT_GFTI_PROGRAMME),quota:z.enum(['AI','HS','OS']),seatType:z.enum(['OPEN','EWS','OBC-NCL','SC','ST','OPEN (PwD)','EWS (PwD)','OBC-NCL (PwD)','SC (PwD)','ST (PwD)']),genderPool:z.enum(['Gender-Neutral','Female-only (including Supernumerary)']),openingRankRaw:rank,closingRankRaw:rank,openingRankList:z.enum(JOSAA_IIIT_GFTI_RANK_LISTS),closingRankList:z.enum(JOSAA_IIIT_GFTI_RANK_LISTS)}).strict();
 
@@ -74,4 +79,20 @@ export function parseJosaaIiitGftiRanks(input:unknown){
  }
  return d;
 }
-export const josaaIiitGftiData=parseJosaaIiitGftiRanks(source);
+export const josaaIiitGftiCseData=parseJosaaIiitGftiRanks(source);
+
+const PREVIOUS_ROWS_SHA256='6b206a8120a941ca7e22e5f338a00cc8ebfa1d41862550209c8cf92ad7a4df06';
+const extraEntry=entry.extend({programme:z.enum(JOSAA_IIIT_GFTI_EXTRA_PROGRAMMES)});
+const extraSchema=schema.omit({programme:true,sources:true,records:true}).extend({previousRowsSha256:z.literal(PREVIOUS_ROWS_SHA256),sourceDescriptor:descriptor,records:z.array(extraEntry)}).strict();
+export function parseJosaaIiitGftiSupplement(inputIIIT:unknown,inputGFTI:unknown,previous:readonly JosaaIiitGftiRow[]){
+ if(previous.length!==248||createHash('sha256').update(JSON.stringify(previous)).digest('hex')!==PREVIOUS_ROWS_SHA256)throw new Error('Previous CSE rows differ from official source');
+ const seen=new Set(previous.map(r=>r.scope+':'+r.sourceTableRow));const key=(r:JosaaIiitGftiRow)=>[r.scope,r.institute,r.programme,r.quota,r.seatType,r.genderPool].join('|');const keys=new Set(previous.map(key));
+ const manifests=[extraSchema.parse(inputIIIT),extraSchema.parse(inputGFTI)];const pins=[JOSAA_IIIT_SUPPLEMENT_SOURCE_CELLS,JOSAA_GFTI_SUPPLEMENT_SOURCE_CELLS];
+ for(const [i,m] of manifests.entries()){
+  const src=m.sourceDescriptor;const pin=SOURCE_PINS[i];if(src.scope!==pin.scope||src.sourceFilter.instituteType!==pin.sourceFilter.instituteType||src.sourceTableRowCount!==pin.sourceTableRowCount||src.tableSha256!==pin.tableSha256||src.selectedInstitutes.some((name,j)=>name!==pin.selectedInstitutes[j])||m.records.length!==Object.keys(pins[i]).length)throw new Error('Unverified supplemental source scope or count');
+  for(const r of m.records){const id=r.scope+':'+r.sourceTableRow,expected=pins[i][String(r.sourceTableRow)],actual=[r.institute,r.programme,r.quota,r.seatType,r.genderPool,r.openingRankRaw,r.closingRankRaw];if(r.scope!==src.scope||!src.selectedInstitutes.includes(r.institute)||r.sourceTableRow>src.sourceTableRowCount||seen.has(id)||keys.has(key(r))||!expected||expected.some((v,j)=>v!==actual[j]))throw new Error('Unverified overlapping supplemental JoSAA row');const ordinary=r.seatType.endsWith(' (PwD)')?'PwD category rank':r.seatType==='OPEN'?'Common Rank List':'Category rank';if(r.openingRankList!==(r.openingRankRaw.endsWith('P')?'Preparatory Rank List':ordinary)||r.closingRankList!==(r.closingRankRaw.endsWith('P')?'Preparatory Rank List':ordinary))throw new Error('Incorrect JoSAA rank list');if(!r.openingRankRaw.endsWith('P')&&!r.closingRankRaw.endsWith('P')&&Number(r.openingRankRaw)>Number(r.closingRankRaw))throw new Error('Source opening rank exceeds closing rank');seen.add(id);keys.add(key(r));}
+ }
+ return manifests.flatMap(m=>m.records);
+}
+const extra=parseJosaaIiitGftiSupplement(iiitSupplement,gftiSupplement,josaaIiitGftiCseData.records);
+export const josaaIiitGftiData={...josaaIiitGftiCseData,records:[...josaaIiitGftiCseData.records,...extra]};

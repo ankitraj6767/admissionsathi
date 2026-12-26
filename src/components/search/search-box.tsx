@@ -11,7 +11,7 @@ import { Icon } from '@/components/ui/icon';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useRecentSearches } from '@/hooks/use-recent-searches';
 import { firstPartyAnalyticsEnabled, track } from '@/lib/analytics/client';
-import { searchAnalyticsTopic } from '@/lib/search-privacy';
+import { publicSearchTopic, searchAnalyticsTopic } from '@/lib/search-privacy';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
 
 const TYPE_ICONS: Record<string, string> = {
@@ -54,6 +54,8 @@ export interface SearchBoxProps {
     searchPath?: string;
     directoryParams?: Record<string, string | undefined>;
     initialQuery?: string;
+    /** Modal panels must include results in normal flow, not clip an absolute dropdown. */
+    panelPlacement?: 'dropdown' | 'inline';
 }
 
 /**
@@ -73,10 +75,12 @@ export function SearchBox({
     searchPath,
     directoryParams,
     initialQuery = '',
+    panelPlacement = 'dropdown',
 }: SearchBoxProps) {
     const router = useRouter();
     const [term, setTerm] = useState(searchTerm(initialQuery));
-    const [suggestions, setSuggestions] = useState<{ term: string; groups: SearchGroup[]; typeFilter?: string; unavailable?: boolean } | null>(null);
+    const [revision, setRevision] = useState(0);
+    const [suggestions, setSuggestions] = useState<{ term: string; revision: number; groups: SearchGroup[]; typeFilter?: string; unavailable?: boolean } | null>(null);
     const [open, setOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
     const debounced = useDebouncedValue(term, 260);
@@ -95,12 +99,13 @@ export function SearchBox({
     const cleanTerm = searchTerm(term);
     // A previous fetch can resolve while a new keyword is being debounced.
     // Tag every response so stale suggestions can never be selected or announced.
-    const groups = useMemo(() => suggestions?.term === cleanTerm && suggestions.typeFilter === typeFilter ? suggestions.groups : [], [suggestions, cleanTerm, typeFilter]);
+    const currentSuggestions = suggestions?.term === cleanTerm && suggestions.typeFilter === typeFilter && suggestions.revision === revision ? suggestions : null;
+    const groups = useMemo(() => currentSuggestions?.groups ?? [], [currentSuggestions]);
     const flatHits = useMemo(() => groups.flatMap((g) => g.hits), [groups]);
-    const awaitingResults = open && cleanTerm.length >= 2 && (suggestions?.term !== cleanTerm || suggestions.typeFilter !== typeFilter);
+    const awaitingResults = open && cleanTerm.length >= 2 && !currentSuggestions;
 
     useEffect(() => {
-        if (!open || searchTerm(debounced).length < 2) return;
+        if (!open || cleanTerm.length < 2 || searchTerm(debounced) !== cleanTerm) return;
 
         const controller = new AbortController();
 
@@ -115,7 +120,13 @@ export function SearchBox({
             params.set('log', '1');
         }
 
-        fetch(`/api/search/suggest?${params}`, { signal: controller.signal })
+        // Suggestions are public and rate-limited by network fingerprint, not
+        // by a signed-in session. Never attach cookies or a page/query referrer.
+        // Only reviewed educational topics may use the browser's public cache.
+        fetch(`/api/search/suggest?${params}`, {
+            signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+            cache: batchLog && publicSearchTopic(term) ? 'default' : 'no-store',
+        })
             .then((res) => (res.ok ? res.json() : null))
             .then((data: { groups: SearchGroup[]; total: number; unavailable?: boolean } | null) => {
                 if (controller.signal.aborted) return;
@@ -126,7 +137,7 @@ export function SearchBox({
                 });
                 const visibleCount = safeGroups.reduce((sum, group) => sum + group.hits.length, 0);
                 const unavailable = !data || data.unavailable === true || !Array.isArray(data.groups) || !Number.isInteger(data.total) || data.total < 0 || data.total > visibleCount;
-                setSuggestions({ term, groups: safeGroups, typeFilter, unavailable });
+                setSuggestions({ term, revision, groups: safeGroups, typeFilter, unavailable });
                 setActiveIndex(-1);
                 if (!data || unavailable) return;
                 track({
@@ -135,11 +146,11 @@ export function SearchBox({
                 });
             })
             .catch(() => {
-                if (!controller.signal.aborted) setSuggestions({ term, groups: [], typeFilter, unavailable: true });
+                if (!controller.signal.aborted) setSuggestions({ term, revision, groups: [], typeFilter, unavailable: true });
             });
 
         return () => controller.abort();
-    }, [debounced, typeFilter, open]);
+    }, [debounced, cleanTerm, revision, typeFilter, open]);
 
     useEffect(() => {
         const onClickOutside = (e: MouseEvent) => {
@@ -158,7 +169,7 @@ export function SearchBox({
             // A native input update can precede React committing its new
             // render. Never follow an option from the preceding DOM query.
             const currentInput = searchTerm(inputRef.current?.value ?? term);
-            if (currentInput !== cleanTerm || suggestions?.term !== cleanTerm || suggestions.typeFilter !== typeFilter) return;
+            if (currentInput !== cleanTerm || suggestions?.term !== cleanTerm || suggestions.typeFilter !== typeFilter || suggestions.revision !== revision) return;
             const href = publicSearchResultHref(hit.url);
             if (!href) return;
             push(currentInput);
@@ -170,7 +181,7 @@ export function SearchBox({
             onNavigate?.();
             router.push(href);
         },
-        [onNavigate, push, router, term, cleanTerm, suggestions, typeFilter],
+        [onNavigate, push, router, term, cleanTerm, suggestions, typeFilter, revision],
     );
 
     const submitSearch = useCallback(
@@ -210,6 +221,11 @@ export function SearchBox({
         }
     };
 
+    const retrySuggestions=()=>{
+        setActiveIndex(-1);
+        setRevision(value=>value+1);
+        inputRef.current?.focus();
+    };
     const heightClass = size === 'lg' ? 'h-12' : 'h-11';
     const showPanel = open && (term.trim().length >= 2 || (showRecent && recent.length > 0));
 
@@ -238,6 +254,7 @@ export function SearchBox({
                         placeholder={placeholder}
                         onChange={(e) => {
                             setTerm(e.target.value.slice(0, 80));
+                            setRevision(value=>value+1);
                             setActiveIndex(-1);
                             setOpen(true);
                         }}
@@ -245,7 +262,7 @@ export function SearchBox({
                         onKeyDown={onKeyDown}
                         className={cn(
                             'w-full rounded-xl border border-line bg-white pl-10 text-sm text-ink [&::-webkit-search-cancel-button]:appearance-none outline-none transition-colors placeholder:text-ink-soft/85 focus:border-navy-300 focus:ring-2 focus:ring-navy-100',
-                            term ? 'pr-16' : 'pr-3',
+                            term ? 'pr-[4.5rem]' : 'pr-3',
                             heightClass,
                         )}
                     />
@@ -256,6 +273,7 @@ export function SearchBox({
                                 type="button"
                                 onClick={() => {
                                     setTerm('');
+                                    setRevision(value=>value+1);
                                     setSuggestions(null);
                                     setActiveIndex(-1);
                                     if (searchPath && initialQuery) {
@@ -269,7 +287,7 @@ export function SearchBox({
                                     }
                                 }}
                                 aria-label="Clear search"
-                                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-soft hover:bg-muted"
+                                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-soft hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy-700"
                             >
                                 <X className="h-3.5 w-3.5" aria-hidden />
                             </button>
@@ -278,7 +296,7 @@ export function SearchBox({
                 </div>
                 <button
                     type="button"
-                    onClick={() => submitSearch(term)}
+                    onClick={() => submitSearch(inputRef.current?.value ?? term)}
                     className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-navy px-3 text-sm font-bold text-white hover:bg-navy-800"
                 >
                     Search
@@ -287,7 +305,9 @@ export function SearchBox({
 
             {showPanel ? (
                 <div
-                    className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[min(70vh,460px)] overflow-y-auto rounded-panel border border-line bg-white p-2 shadow-pop"
+                    data-search-panel={panelPlacement}
+                    className={cn('rounded-panel border border-line bg-white p-2',
+                        panelPlacement==='inline'?'relative mt-2':'absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-[min(70dvh,460px)] overflow-y-auto overscroll-contain shadow-pop')}
                 >
                     {term.trim().length < 2 && recent.length > 0 ? (
                         <div className="px-1.5 py-1">
@@ -298,7 +318,8 @@ export function SearchBox({
                                 <button
                                     type="button"
                                     onClick={clear}
-                                    className="text-[11px] font-semibold text-ink-soft hover:text-orange"
+                                    aria-label="Clear recent common searches"
+                                    className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-ink-soft hover:text-orange focus-visible:outline focus-visible:outline-2"
                                 >
                                     Clear
                                 </button>
@@ -309,9 +330,9 @@ export function SearchBox({
                                         key={r}
                                         type="button"
                                         onClick={() => {
-                                            setTerm(r); setActiveIndex(-1); inputRef.current?.focus();
+                                            setTerm(r); setRevision(value=>value+1); setActiveIndex(-1); inputRef.current?.focus();
                                         }}
-                                        className="chip"
+                                        className="chip min-h-11 px-3 focus-visible:outline focus-visible:outline-2"
                                     >
                                         {r}
                                     </button>
@@ -322,24 +343,26 @@ export function SearchBox({
 
                     {awaitingResults ? <p role="status" className="p-3 text-sm text-ink-soft">Finding matches…</p> : null}
 
-                    {term.trim().length >= 2 && groups.length === 0 && !awaitingResults ? (
-                        <div className="px-3 py-6 text-center">
-                            <p className="text-[13px] font-semibold text-ink">{suggestions?.unavailable ? "Suggestions unavailable" : `No matches for “${term.trim()}”`}</p>
-                            <p className="mt-1 text-[12px] text-ink-soft">
-                                {suggestions?.unavailable ? 'Retry shortly, or ' : 'Try an abbreviation such as IIT Delhi or a course such as B.Tech, or '}
-                                <button
-                                    type="button"
-                                    className="font-semibold text-orange hover:underline"
-                                    onClick={() => submitSearch(term)}
-                                >
-                                    {searchPath ? 'search this directory' : 'search all content'}
-                                </button>
-                                .
+                    {cleanTerm.length >= 2 && groups.length === 0 && !awaitingResults ? (
+                        <div className="px-3 py-4 text-center">
+                            <p role="status" className="text-sm font-semibold text-ink">{currentSuggestions?.unavailable ? "Suggestions unavailable" : `No matches for “${cleanTerm}”`}</p>
+                            <p className="mt-1 text-xs text-ink-soft">
+                                {currentSuggestions?.unavailable ? 'Retry suggestions or run a full search.' : 'Try an abbreviation such as IIT Delhi or a course such as B.Tech.'}
                             </p>
+                            <div className="mt-2 flex flex-wrap justify-center gap-2">
+                                {currentSuggestions?.unavailable&&<button type="button" onClick={retrySuggestions} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 focus-visible:outline focus-visible:outline-2">Retry suggestions</button>}
+                                <button type="button" className="inline-flex min-h-11 items-center rounded-xl bg-navy-50 px-3 text-xs font-bold text-navy-700 focus-visible:outline focus-visible:outline-2" onClick={() => submitSearch(inputRef.current?.value??term)}>
+                                    {searchPath && searchPath!=='/search' ? 'Search this directory' : 'Search all content'}
+                                </button>
+                            </div>
                         </div>
                     ) : null}
 
-                    {!awaitingResults && groups.length > 0 && suggestions?.unavailable && <p role="status" className="px-3 py-2 text-xs font-semibold text-amber-900">Some suggestions are unavailable. Run a full search to retry.</p>}
+                    {!awaitingResults && flatHits.length > 0 && <p role="status" className="sr-only">{flatHits.length} suggestion{flatHits.length===1?'':'s'} available</p>}
+                    {!awaitingResults && groups.length > 0 && currentSuggestions?.unavailable && <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+                        <p role="status" className="text-xs font-semibold text-amber-900">Some suggestions are unavailable.</p>
+                        <button type="button" onClick={retrySuggestions} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 focus-visible:outline focus-visible:outline-2">Retry suggestions</button>
+                    </div>}
                     <div id={listId} role="listbox" aria-label="Search suggestions" aria-busy={awaitingResults || undefined}>
                     {groups.map((group, groupIndex) => (
                         <div key={`${group.type}-${group.label}`} role="group" aria-label={group.label} className="mb-1 last:mb-0">

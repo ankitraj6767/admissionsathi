@@ -144,6 +144,9 @@ const SOURCE_GUIDES = {
     jenpasUg: { label: 'JENPAS UG historical ranks', href: '/jenpas-ug-historical-ranks' },
     jecaMca: { label: 'JECA MCA historical ranks', href: '/jeca-mca-historical-ranks' },
     wbjeePharmacy: { label: 'WBJEE Pharmacy historical ranks', href: '/wbjee-pharmacy-historical-ranks' },
+    anmGnm: { label: 'ANM/GNM historical nursing ranks', href: '/anm-gnm-historical-ranks' },
+    jemscn: { label: 'JEMScN MSc nursing historical ranks', href: '/jemscn-historical-ranks' },
+    jelet: { label: 'JELET lateral-entry historical ranks', href: '/jelet-lateral-entry-historical-ranks' },
     keralaAyushAllied: { label: 'Kerala CEE AYUSH/allied historical ranks', href: '/kerala-ayush-allied-historical-ranks' },
     keralaMedical: { label: 'Kerala CEE MBBS/BDS historical ranks', href: '/kerala-medical-historical-ranks' },
     odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
@@ -177,7 +180,7 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         : scope === 'course' ? ['notices', 'recognition'] : ['notices', 'calendar', 'funding'];
     if (!scope || ['exam', 'predictor'].includes(scope)) {
         if (topic === 'JEE Main') keys = ['josaaNit', 'josaaIiitGfti', 'josaa', 'exams', 'calendar'];
-        if (['josaa iiit','josaa gfti','iiit cse','gfti cse'].includes(exactGuideTopic)) keys = ['josaaIiitGfti','josaaNit','historical'];
+        if (['josaa iiit','josaa gfti','iiit cse','gfti cse','iiit ece','gfti ece','iiit mechanical','gfti mechanical','gfti electrical','iiit eee','gfti eee'].includes(exactGuideTopic)) keys = ['josaaIiitGfti','josaaNit','historical'];
         if (['josaa nit','nit cse','nit ece','nit historical ranks'].includes(exactGuideTopic)) keys = ['josaaNit','josaaIiitGfti','historical'];
         if (topic === 'NEET UG') keys = ['neet', 'exams', 'counselling'];
         if (exactGuideTopic === 'wbjee') keys = ['wbjee', 'exams', 'counselling'];
@@ -193,6 +196,9 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (['jenpas','jenpas ug','jenpas-ug'].includes(exactGuideTopic)) keys = ['jenpasUg','exams','counselling'];
         if (['jeca','jeca mca','wbjeca','wb jeca'].includes(exactGuideTopic)) keys = ['jecaMca','exams','counselling'];
         if (['wbjee pharmacy','wbjee b.pharm','wbjee bpharm','wbjee pharm.d','wbjee pharmd'].includes(exactGuideTopic)) keys = ['wbjeePharmacy','exams','counselling'];
+        if (['anm','gnm','anm gnm','anm/gnm','wbjee anm','wbjee gnm'].includes(exactGuideTopic)) keys = ['anmGnm','exams','counselling'];
+        if (['jemscn','jemscn msc nursing','wbjee jemscn'].includes(exactGuideTopic)) keys = ['jemscn','exams','counselling'];
+        if (['jelet','jelet lateral entry','wbjee jelet'].includes(exactGuideTopic)) keys = ['jelet','exams','counselling'];
         if (['kerala ayush','kerala allied','kerala bams','kerala bhms','kerala agriculture','keam ayush','keam allied'].includes(exactGuideTopic)) keys = ['keralaAyushAllied','exams','counselling'];
         if (['kerala mbbs','kerala bds','kerala medical','kerala neet','keam mbbs','keam bds'].includes(exactGuideTopic)) keys = ['keralaMedical','neet','counselling'];
         if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];
