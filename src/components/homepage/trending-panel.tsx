@@ -19,7 +19,7 @@ export function TrendingPanel({ section, updates }: {
     updates: Pick<NewsPostDoc, 'slug' | 'title' | 'category' | 'badge' | 'publishDate' | 'internalUrl' | 'externalUrl'>[];
 }) {
     const ctaPath = publicNewsInternalPath(section.ctaUrl, siteConfig.url);
-    const ctaSource = ctaPath ? null : publicNewsSource(section.ctaUrl);
+    const ctaSource = ctaPath ? null : publicNewsSource(section.ctaUrl, siteConfig.url);
     const ctaClass = 'flex min-h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-muted px-2 text-xs font-bold text-navy-700 transition-colors hover:bg-navy-50';
 
     return (
@@ -48,7 +48,7 @@ export function TrendingPanel({ section, updates }: {
                 <ul className="min-w-0 flex-1 divide-y divide-line">
                     {updates.map((update) => {
                         const path = publicNewsInternalPath(update.internalUrl, siteConfig.url);
-                        const source = publicNewsSource(update.externalUrl) ?? (path ? null : publicNewsSource(update.internalUrl));
+                        const source = publicNewsSource(update.externalUrl, siteConfig.url) ?? (path ? null : publicNewsSource(update.internalUrl, siteConfig.url));
                         const destination = path ?? (source ? null : `/news/${update.slug}`);
                         const rowClass = 'group block min-w-0 px-3.5 py-3 transition-colors hover:bg-navy-50/60';
                         const row = (

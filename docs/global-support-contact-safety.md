@@ -1,0 +1,7 @@
+# Global public support channel integrity
+
+Public support settings now share the safe single-mailbox/telephone parser used for institution contacts. Header, footer, mobile navigation, contact page, counselling page, homepage and sticky contact controls produce safe generated contact links rather than concatenate raw values or concatenate extension digits. Explicitly configured WhatsApp requires a valid international number (including country code, no extension). No support phone is inferred to be a WhatsApp account; malformed or legacy placeholders remain suppressed. AI retrieval reports only recorded configured channels and directs students to the contact form if unavailable, rather than reviving a blank email or guessing WhatsApp. A failed stored settings read keeps default branding but leaves direct contact channels blank; it cannot establish whether the operator has cleared a default.
+
+The settings editor validates a changed contact value and preflights the full submitted batch (including malformed JSON and nonfinite numeric values) before any upsert. An unchanged malformed legacy contact remains untouched; valid replacement or explicit clearance works. Existing permission, editable-definition filters and audit behavior remain. This prevents predictable validation-error partial writes; it does not claim transaction atomicity for a database outage during otherwise valid writes.
+
+Public support caches are versioned under existing tags. Contact destinations are links only; no automated email, call, WhatsApp message or provider action is triggered.

@@ -1,5 +1,7 @@
 import 'server-only';
 import { Schema, type Model, type Types } from 'mongoose';
+import type { OfficialResourceMetadata } from '@/lib/official-resource-reference';
+import { exactOfficialResourceStoredRecord, hasOfficialResourceMarker } from '@/lib/official-resource-integrity';
 import { RESOURCE_TYPES, TRENDING_CATEGORIES } from '@/config/constants';
 import {
     auditPlugin,
@@ -215,8 +217,10 @@ export interface ResourceDoc {
     durationMinutes?: number;
     questionCount?: number;
     difficulty?: 'Easy' | 'Moderate' | 'Hard';
-    requiresLogin: boolean;
-    isFree: boolean;
+    /** Null only for the separately reviewed issuer-reference lane. Legacy missing access remains unknown. */
+    requiresLogin: boolean | null;
+    isFree: boolean | null;
+    officialReference?: OfficialResourceMetadata;
     price?: number;
     webinarAt?: Date;
     speakerName?: string;
@@ -230,6 +234,16 @@ export interface ResourceDoc {
     createdAt: Date;
     updatedAt: Date;
 }
+
+const officialReferenceSchema = new Schema<OfficialResourceMetadata>({
+    sourceId: { type: String, required:true, match:/^[a-z0-9-]{2,140}$/ },
+    issuer: { type:String, required:true, maxlength:160 },
+    resourceKind: { type:String, required:true, enum:['syllabus','pattern','papers','mock'] },
+    periodLabel: { type:String, required:true, maxlength:80 },
+    reviewedOn: { type:String, required:true, enum:['2026-12-26'] },
+    availability: { type:String, required:true, enum:['listed','page','pdf'] },
+    accessScope: { type:String, required:true, enum:['issuer-terms-not-verified'] },
+},{_id:false,strict:'throw'});
 
 const resourceSchema = new Schema<ResourceDoc>(
     {
@@ -255,6 +269,7 @@ const resourceSchema = new Schema<ResourceDoc>(
         difficulty: { type: String, enum: ['Easy', 'Moderate', 'Hard'] },
         requiresLogin: { type: Boolean, default: false },
         isFree: { type: Boolean, default: true },
+        officialReference: { type: officialReferenceSchema, default:undefined, immutable:true },
         price: { type: Number, min: 0 },
         webinarAt: Date,
         speakerName: { type: String, trim: true },
@@ -268,6 +283,16 @@ const resourceSchema = new Schema<ResourceDoc>(
     baseSchemaOptions,
 );
 
+resourceSchema.pre('validate',function(){
+    const row=this.toObject() as unknown as Record<string,unknown>;
+    if(hasOfficialResourceMarker(row)){
+        if(!exactOfficialResourceStoredRecord(row)||(this.isNew&&this.status!=='draft')){
+            this.invalidate('officialReference','Expected exact reviewed draft metadata-only issuer reference with null access flags.');
+        }
+    }else if((this.isNew||this.isModified('isFree')||this.isModified('requiresLogin'))&&(this.isFree===null||this.requiresLogin===null)){
+        this.invalidate('isFree','Null access flags are reserved for an exact official issuer reference.');
+    }
+});
 resourceSchema.plugin(auditPlugin);
 resourceSchema.plugin(softDeletePlugin);
 resourceSchema.index({ status: 1, type: 1, publishedAt: -1 });

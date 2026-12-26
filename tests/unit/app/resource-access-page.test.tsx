@@ -27,7 +27,7 @@ describe('dynamic, signed-in-only material route',()=>{
         expect(screen.getByRole('link',{name:/Open file/}).getAttribute('href')).toBe(fixture.fileUrl);
         expect(screen.getByRole('link',{name:'Return to resource details'}).getAttribute('href')).toBe('/guides/study-material');
     });
-    it.each([{isFree:false,requiresLogin:true},{isFree:false,requiresLogin:false},{isFree:true,requiresLogin:undefined}])('does not grant paid or unknown entitlement even when signed in %#',async(flags)=>{
+    it.each([{isFree:false,requiresLogin:true},{isFree:false,requiresLogin:false},{isFree:true,requiresLogin:undefined},{isFree:true,requiresLogin:true,officialReference:{sourceId:'known'}},{isFree:true,requiresLogin:true,officialReference:null}])('does not grant paid or unknown entitlement even when signed in %#',async(flags)=>{
         mocks.actor.mockResolvedValue({id:'active-user'});mocks.read.mockResolvedValue({...fixture,...flags});
         const {container}=render(await page());
         expect(screen.getByRole('heading',{name:'Resource unavailable'})).toBeTruthy();

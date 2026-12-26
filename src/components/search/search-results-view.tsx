@@ -156,6 +156,10 @@ const SOURCE_GUIDES = {
     maharashtraBcaState: { label: 'Maharashtra BCA/integrated MCA State-seat merit cutoffs', href: '/maharashtra-bca-state-historical-merit' },
     keralaAyushAllied: { label: 'Kerala CEE AYUSH/allied historical ranks', href: '/kerala-ayush-allied-historical-ranks' },
     keralaMedical: { label: 'Kerala CEE MBBS/BDS historical ranks', href: '/kerala-medical-historical-ranks' },
+    keralaPgMedical: { label: 'Kerala CEE PG medical last ranks', href: '/kerala-pg-medical-historical-ranks' },
+    keralaPgDental: { label: 'Kerala CEE PG dental last ranks', href: '/kerala-pg-dental-historical-ranks' },
+    keralaLlm: { label: 'Kerala CEE LL.M last ranks', href: '/kerala-llm-historical-ranks' },
+    keralaPgNursing: { label: 'Kerala CEE PG nursing last ranks', href: '/kerala-pg-nursing-historical-ranks' },
     odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
     bihar: { label: 'Bihar UGEAC historical ranks', href: '/bihar-ugeac-cutoffs' },
     mp: { label: 'Madhya Pradesh DTE historical ranks', href: '/mp-dte-cutoffs' },
@@ -215,6 +219,10 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (['maharashtra bca state','maharashtra bca state quota','mah bca state','maharashtra bca home university','maharashtra integrated mca state'].includes(exactGuideTopic)) keys = ['maharashtraBcaState','maharashtraBca','counselling'];
         if (['kerala ayush','kerala allied','kerala bams','kerala bhms','kerala agriculture','keam ayush','keam allied'].includes(exactGuideTopic)) keys = ['keralaAyushAllied','exams','counselling'];
         if (['kerala mbbs','kerala bds','kerala medical','kerala neet','keam mbbs','keam bds'].includes(exactGuideTopic)) keys = ['keralaMedical','neet','counselling'];
+        if (['kerala pg medical','kerala medical pg','kerala neet pg','kerala md','kerala ms','kerala postgraduate medical'].includes(exactGuideTopic)) keys = ['keralaPgMedical','counselling'];
+        if (['kerala pg dental','kerala dental pg','kerala neet mds','kerala mds','kerala postgraduate dental'].includes(exactGuideTopic)) keys = ['keralaPgDental','counselling'];
+        if (['kerala llm','kerala ll.m','kerala master of laws','kerala cee llm'].includes(exactGuideTopic)) keys = ['keralaLlm','counselling'];
+        if (['kerala pg nursing','kerala nursing pg','kerala msc nursing','kerala m.sc nursing','kerala postgraduate nursing'].includes(exactGuideTopic)) keys = ['keralaPgNursing','counselling'];
         if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];
         if (exactGuideTopic === 'bihar ugeac' || exactGuideTopic === 'ugeac') keys = ['bihar', 'exams', 'historical'];
         if (exactGuideTopic === 'mp dte' || exactGuideTopic === 'madhya pradesh dte') keys = ['mp', 'exams', 'historical'];

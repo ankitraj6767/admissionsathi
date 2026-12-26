@@ -114,7 +114,7 @@ export async function readOwnerAccountExport(userId: string) {
         boundedRows(Review, { user: owner, isDeleted: { $ne: true } },
             'collegeName collegeSlug authorName isAnonymous courseName passingYear title reviewText pros cons ratings.overall ratings.placement ratings.faculty ratings.infrastructure ratings.campusLife ratings.valueForMoney moderationStatus createdAt updatedAt',
             ACCOUNT_EXPORT_LIMITS.reviews),
-        boundedRows(Comparison, { user: owner }, 'collegeSlugs title createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.comparisons),
+        boundedRows(Comparison, { user: owner }, 'collegeSlugs title shareExpiresAt shareRevokedAt createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.comparisons),
         // Metadata of only already-visible account inbox rows. Never export
         // freeform bodies/action links or external delivery payloads.
         boundedRows(Notification, { user: owner, audience: 'user', channel: 'in_app', state: 'sent' },

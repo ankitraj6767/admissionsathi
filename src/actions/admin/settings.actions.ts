@@ -33,13 +33,15 @@ export async function updateSettingsAction(input: unknown): Promise<ActionResult
         const result = await saveSettings(data.values, actor.id);
 
         if (!result.ok) {
+            if(result.code==='INVALID_CONTACT')return fail(result.message,'VALIDATION',{[result.key]:[result.message]});
+            if(result.code==='INVALID_NUMBER')return fail(`${result.label} must be a finite number.`,'VALIDATION',{[result.key]:['Enter a finite number']});
             return fail(`${result.label} contains invalid JSON.`, 'VALIDATION', {
                 [result.key]: ['Invalid JSON'],
             });
         }
 
         if (result.updated === 0) {
-            return fail('No editable settings were submitted.', 'VALIDATION');
+            return fail('No changes to editable settings were submitted.', 'VALIDATION');
         }
 
         await recordAudit({

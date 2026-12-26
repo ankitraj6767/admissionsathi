@@ -12,6 +12,7 @@ import {
     updateProfileAction,
 } from '@/actions/account.actions';
 import { Button } from '@/components/ui/button';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Checkbox, Field, Input, Select } from '@/components/ui/field';
 import { SectionCard } from '@/components/shared/section-views';
 import { DashboardIntro } from '@/components/dashboard/dashboard-ui';
@@ -300,6 +301,7 @@ export function ProfileForms({
                     <div className="rounded-xl border border-red-200 p-3">
                         <h3 className="text-sm font-bold text-navy-900">Close your account</h3>
                         <p className="mt-1 text-sm leading-relaxed text-ink-soft">Closing anonymises your profile, requests removal of saved items and ends access to this account. Saved-item cleanup may finish later. Linked enquiries, bookings, predictions, reviews, loan scenarios, comparisons, alert history and operational records can remain. This does not itself cancel a booking or unsubscribe a separate newsletter. Browser-local planner and decision entries are separate and are not removed or exported by these controls. Contact support for further data or retention requests.</p>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-soft">Account closure does not itself revoke previously issued comparison links. <Link href="/dashboard/comparison-shares" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Review and revoke active expiring links before closing</Link>. Direct public college URLs remain public.</p>
                         {!canCloseAccount ? <p className="mt-2 text-sm font-semibold text-navy-800">Staff accounts must be closed by another authorised administrator.</p> : confirmClose ? (
                             <div className="mt-3 space-y-2">
                                 <p className="text-sm font-bold text-red-alert">Confirm account closure? You will lose access to this account.</p>

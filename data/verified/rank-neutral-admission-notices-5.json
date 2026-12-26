@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Additional exact government regional and medical admission notices, national exams separately scoped, historical dates and unknown status",
+  "rows": [
+    {
+      "id": "dhsgsu-cuet-pg-2027",
+      "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+      "institutionName": "Dr. Harisingh Gour Vishwavidyalaya",
+      "city": "Sagar",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.dhsgsu.edu.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Sagar institution admission index, national NTA examination notice",
+      "programme": "Postgraduate programmes via CUET (PG) reference",
+      "cycle": "2027–28",
+      "sourceUrl": "https://dhsgsu.edu.in/images/admission_cell/Admission_session_2027-28/PG%202027-28/CUET-PG_Notifications/Public%20Notice%20CUET-PG%202027.pdf#page=1",
+      "summary": "The university’s 2027–28 admission index posted the NTA CUET-PG national notice on 22 December. All listed dates are tentative; the national examination is scheduled from 2 March onward. The city-intimation date is 10 February.",
+      "limitation": "National entrance-test dates, not a separate university application or admission offer. The notice does not establish exact university programme codes or personal exam date. Day-only markers omit stated clock times; check official latest NTA and university notices. Exam end date not stated.",
+      "milestones": [
+        {
+          "label": "Tentative regular NTA application period",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-12-21",
+            "endDate": "2027-01-11"
+          }
+        },
+        {
+          "label": "Tentative national late application window",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-12",
+            "endDate": "2027-01-15"
+          }
+        },
+        {
+          "label": "Tentative national correction window",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-16",
+            "endDate": "2027-01-18"
+          }
+        },
+        {
+          "label": "Tentative NTA e-admit card download",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-23"
+          }
+        },
+        {
+          "label": "Tentative examination start (onwards, no end stated)",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-03-02"
+          }
+        }
+      ],
+      "noticeDate": "2026-12-21",
+      "relatedUrl": "https://www.dhsgsu.edu.in/index.php/en/admissions/admission-2027-28"
+    },
+    {
+      "id": "aiims-mangalagiri-phd-jan-2027",
+      "sourceId": "issuer-aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "city": "Mangalagiri",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.aiimsmangalagiri.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "campusScope": "Mangalagiri institutional academic section admission notice",
+      "programme": "Ph.D. degree",
+      "cycle": "January 2027 session",
+      "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Admission-Notice-January-2027-AIIMS-Mangalagiri-1.pdf#page=1",
+      "summary": "The 14 December academic notice announces the January Ph.D. intake, application deadline, admit-card issue, entrance stage and interview. Result date is expressly tentative.",
+      "limitation": "Application instructions refer to both submission by email and an online link; follow issuer’s latest clarification regarding process. The day-only marker omits the published cutoff clock time. No individual eligibility, seat, or current application availability asserted.",
+      "milestones": [
+        {
+          "label": "Application submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-15"
+          }
+        },
+        {
+          "label": "Scheduled admit-card issue by email",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-25"
+          }
+        },
+        {
+          "label": "Scheduled entrance examination (stage 1)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-27"
+          }
+        },
+        {
+          "label": "Scheduled interview (stage 2)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-28"
+          }
+        },
+        {
+          "label": "Tentative result declaration",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day",
+            "date": "2027-01-28"
+          }
+        }
+      ],
+      "noticeDate": "2026-12-14"
+    },
+    {
+      "id": "iust-mba-external-exam-2027",
+      "sourceId": "issuer-islamic-university-science-technology",
+      "institutionName": "Islamic University of Science and Technology",
+      "city": "Awantipora",
+      "state": "Jammu and Kashmir",
+      "officialWebsite": "https://iust.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated%20List%20of%20All%20Universities.pdf#page=15",
+      "campusScope": "Awantipora MBA external entrance examination route notice",
+      "programme": "MBA and MBA – International Business",
+      "cycle": "2027 academic session",
+      "sourceUrl": "https://www.iust.ac.in/Notifications/Admissions/261217163547.pdf#page=1",
+      "summary": "The December issuer notice describes MBA and MBA-IB selection preference as CMAT, then MAT, then CUET-PG (COQP12). It identifies national examination dates and says candidates must apply separately when the IUST advertisement is issued.",
+      "limitation": "Published external-exam dates from the institution’s notice, not a university filing deadline. MAT/CMAT organisers may revise schedules; verify their latest notices. The university’s own application date and individual eligibility were not established here.",
+      "milestones": [
+        {
+          "label": "CMAT national late registration period (historical)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-12-22",
+            "endDate": "2026-12-25"
+          }
+        },
+        {
+          "label": "MAT December 2026 CBT scheduled (external exam)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-27"
+          }
+        },
+        {
+          "label": "CMAT 2027 scheduled (external exam)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-11"
+          }
+        }
+      ],
+      "noticeDate": "2026-12-17"
+    },
+    {
+      "id": "nagaland-university-biotech-phd-winter-2027",
+      "sourceId": "issuer-nagaland-university",
+      "institutionName": "Nagaland University",
+      "city": "Lumami",
+      "state": "Nagaland",
+      "officialWebsite": "https://nagalanduniversity.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "campusScope": "University-level reference: Department of Biotechnology, Kohima campus (Meriema), not Lumami headquarters admissions",
+      "programme": "Ph.D. in Biotechnology",
+      "cycle": "2026–27 winter session as notice heading",
+      "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/biotech-phd-notifwinter26.pdf#page=1",
+      "summary": "The Department of Biotechnology notice dated 17 November identifies the November application deadline and late-January admission period with February commencement after selection.",
+      "limitation": "The notice heading calls the session winter while a body sentence says autumn. The dates are from the explicit schedule table. The late-January dates are admission after selection, not fresh application. No Lumami campus applicability or current availability inferred.",
+      "milestones": [
+        {
+          "label": "Historical online application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-27"
+          }
+        },
+        {
+          "label": "Scheduled admission period for selected candidates",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2027-01-25",
+            "endDate": "2027-01-29"
+          }
+        },
+        {
+          "label": "Scheduled class commencement",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2027-02-02"
+          }
+        }
+      ],
+      "noticeDate": "2026-11-17"
+    },
+    {
+      "id": "nit-goa-phd-jan-2027",
+      "sourceId": "issuer-nit-goa",
+      "institutionName": "National Institute of Technology Goa",
+      "city": "Cuncolim",
+      "state": "Goa",
+      "officialWebsite": "https://nitgoa.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "campusScope": "Cuncolim institution Ph.D. brochure and admissions index",
+      "programme": "Ph.D. programmes",
+      "cycle": "AY 2026–27, January 2027 session",
+      "sourceUrl": "https://www.nitgoa.ac.in/uploads/phd-brochure-9oct26.pdf#page=11",
+      "summary": "The October information brochure’s schedule lists November application deadline and tentative December written examination/interview. The institute’s admissions index also identifies the January 2027 session.",
+      "limitation": "One body line in the brochure says July while the cover, forms and admissions index say January 2027. Historical dates quoted from the explicitly labelled brochure schedule; no current application, award or selection claim.",
+      "milestones": [
+        {
+          "label": "Historical application submission deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-11-15"
+          }
+        },
+        {
+          "label": "Tentative written test/interview schedule (historical)",
+          "certainty": "tentative",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-12-14",
+            "endDate": "2026-12-19"
+          }
+        }
+      ],
+      "noticeDate": "2026-10-09",
+      "relatedUrl": "https://nitgoa.ac.in/admissions/phd.html"
+    },
+    {
+      "id": "iit-tirupati-phd-jan-2027",
+      "sourceId": "issuer-iit-tirupati",
+      "institutionName": "Indian Institute of Technology Tirupati",
+      "city": "Yerpedu",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://iittp.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2042312.pdf#page=1",
+      "campusScope": "Tirupati institute Ph.D. admissions schedule page",
+      "programme": "Ph.D. admissions",
+      "cycle": "January 2027 cycle",
+      "sourceUrl": "https://sa.iittp.ac.in/ph-d-admission",
+      "summary": "The Ph.D. page labels the January 2027 cycle and provides the earlier October application deadline, December campus reporting and orientation dates.",
+      "limitation": "Historical issuer schedule; no names or candidate results are collected. The January cycle label does not establish current registration. Day-only entry omits the stated cutoff clock time.",
+      "milestones": [
+        {
+          "label": "Historical online application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-10-12"
+          }
+        },
+        {
+          "label": "Scheduled reporting to campus (selected candidates)",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-10"
+          }
+        },
+        {
+          "label": "Scheduled orientation programme",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "igntu-bsc-nursing-jan-2027",
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.igntu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Amarkantak institutional Department of Nursing notice",
+      "programme": "B.Sc. Nursing",
+      "cycle": "AY 2026–27, January 2027 session",
+      "sourceUrl": "https://igntu.ac.in/Admission/Bsc_Nursing_Fee.pdf#page=1",
+      "summary": "The 4 November institutional guideline says the B.Sc. Nursing session is scheduled to begin in January 2027.",
+      "limitation": "No exact commencement day or application deadline appears in the reviewed notice. This is a course commencement guideline, not proof of a current intake, eligibility, recognition renewal, placement or hostel availability.",
+      "milestones": [],
+      "noticeDate": "2026-11-04"
+    },
+    {
+      "id": "central-university-kerala-pg-2026",
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "officialWebsite": "https://www.cukerala.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Periye university postgraduate admissions index, check individual programme campus",
+      "programme": "Listed postgraduate programmes",
+      "cycle": "AY 2026–27 historical admission cycle",
+      "sourceUrl": "https://www.cukerala.ac.in/Admissions/Admissions_CUK_PG_2026_27",
+      "summary": "The university’s 2026–27 PG index lists the extended June application deadline, correction date, final ranking and first certificate-verification stage, with named programmes in its historical list.",
+      "limitation": "Historical institution schedule only; the 2027–28 intake was not established. The source also contains older hostel notices, excluded here. No personal selection/rank or campus-specific availability asserted. Exact clock times omitted.",
+      "milestones": [
+        {
+          "label": "Historical extended online application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-06-15"
+          }
+        },
+        {
+          "label": "Historical correction window end",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-06-16"
+          }
+        },
+        {
+          "label": "Scheduled final rank-list publication",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-06-23"
+          }
+        },
+        {
+          "label": "First phase of certificate verification and provisional admission",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-06-24",
+            "endDate": "2026-06-30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eflu-ug-pg-phd-2026-closure",
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://www.efluniversity.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Hyderabad university’s institutional announcement (includes regional campuses; verify campus separately)",
+      "programme": "UG, PG and Ph.D. academic programmes",
+      "cycle": "AY 2026–27 historical admission cycle",
+      "sourceUrl": "https://efluniversity.ac.in/",
+      "summary": "The university homepage states that UG, PG and Ph.D. admissions for the 2026–27 academic year closed on 30 September 2026.",
+      "limitation": "This is a scoped, historical issuer closure statement only. It does not establish closure or availability of the separate 2027–28 cycle or of any other institution.",
+      "milestones": [
+        {
+          "label": "Historical 2026–27 admissions closure stated by issuer",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-09-30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hpu-pg-diploma-rehabilitation-2026",
+      "sourceId": "issuer-himachal-pradesh-university",
+      "institutionName": "Himachal Pradesh University",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "officialWebsite": "https://www.hpuniv.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=6",
+      "campusScope": "Shimla institution Dean of Studies extension notice",
+      "programme": "P.G. Diploma in Rehabilitation Psychology",
+      "cycle": "AY 2026–27 historical merit-based admission notice",
+      "sourceUrl": "https://www.hpuniv.ac.in/upload/press_release/6abb9a4b375b2NewDoc0929202616.26.pdf#page=1",
+      "summary": "The 29 September notice extends the online application date for the specified merit-based postgraduate diploma.",
+      "limitation": "Historical extension only; no new intake date, regulated approval, individual eligibility, programme-wide availability or current admission status is established.",
+      "milestones": [
+        {
+          "label": "Historical extended online application deadline",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-10-03"
+          }
+        }
+      ],
+      "noticeDate": "2026-09-29"
+    },
+    {
+      "id": "mgcub-integrated-commerce-2026",
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "institutionName": "Mahatma Gandhi Central University",
+      "city": "Motihari",
+      "state": "Bihar",
+      "officialWebsite": "https://mgcub.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Motihari Department of Commerce, DDU Parisar",
+      "programme": "B.Com.–M.Com. (five-year integrated UG-PG commerce programme)",
+      "cycle": "AY 2026–27 historical open counselling round",
+      "sourceUrl": "https://mgcub.ac.in/storage/content_files/1787636963_Notice%20Admission%20against%20Vacant%20Seats%20in%20BCom%20MCom%205%20Years%20Integrated%20Programme%20%20through%20Open%20Counseling%20%202026-27.pdf#page=1",
+      "summary": "The Department of Commerce’s 24 August notice identifies the historical registration window and document-verification counselling date for the integrated programme’s specific regular-seat round.",
+      "limitation": "This was one historical round and not a current vacancy claim. No seat count, fees, admission eligibility or clock time is reproduced; later schedules may differ.",
+      "milestones": [
+        {
+          "label": "Historical registration window",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-08-24",
+            "endDate": "2026-08-25"
+          }
+        },
+        {
+          "label": "Historical counselling/document verification",
+          "certainty": "published",
+          "timing": {
+            "precision": "day",
+            "date": "2026-08-25"
+          }
+        }
+      ],
+      "noticeDate": "2026-08-24"
+    },
+    {
+      "id": "cuap-noncuet-pg-2026",
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://cuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "campusScope": "Anantapuramu university, non-CUET PG remaining-seat round",
+      "programme": "Listed postgraduate programmes via Non-CUET route",
+      "cycle": "AY 2026–27 historical registration notice",
+      "sourceUrl": "https://cuap.ac.in/wp-content/uploads/2026/07/Notification-for-Registration-of-NON-CUET-for-PG-programmes-2026.pdf#page=1",
+      "summary": "The 25 July university notice identifies registration for the historical non-CUET PG route and says an institution entrance examination would be conducted for the remaining seats.",
+      "limitation": "The notice provides no exact examination date. Historical route only; do not infer 2027 non-CUET availability, current vacancy, eligibility, or admission offer.",
+      "milestones": [
+        {
+          "label": "Historical non-CUET registration period",
+          "certainty": "published",
+          "timing": {
+            "precision": "day-range",
+            "startDate": "2026-07-25",
+            "endDate": "2026-08-10"
+          }
+        }
+      ],
+      "noticeDate": "2026-07-25"
+    }
+  ]
+}

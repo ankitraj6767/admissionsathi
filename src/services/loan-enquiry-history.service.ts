@@ -1,5 +1,5 @@
 import 'server-only';
-import { listOwnerLoanEnquiries, withdrawOwnedLoanEnquiry } from '@/db/repositories/loan-enquiry.repository';
+import { listOwnerLoanEnquiries, readOwnerLoanEnquiryPage, withdrawOwnedLoanEnquiry, type OwnerLoanEnquiryRow } from '@/db/repositories/loan-enquiry.repository';
 import { loanWithdrawalRevision, loanWithdrawalTimestamp } from '@/lib/finance/loan-withdrawal-revision';
 import { cancelQueuedLeadFollowUpReminders } from '@/db/repositories/lead-follow-up-reminder.repository';
 import { addLeadActivity } from '@/db/repositories/lead.repository';
@@ -9,9 +9,8 @@ import { loanEnquiryStage, safeLoanEnquiryReference } from '@/lib/finance/loan-e
 
 const date = (value: unknown) => value instanceof Date && Number.isFinite(value.getTime()) ? value.toISOString() : null;
 
-export async function getOwnerLoanEnquiryHistory(ownerId: string, limit = 30) {
-    const rows = await listOwnerLoanEnquiries(ownerId, limit);
-    return rows.map(row => ({
+function ownerEnquiryView(row: OwnerLoanEnquiryRow) {
+    return {
         id: String(row._id),
         reference: safeLoanEnquiryReference(row.reference),
         stage: row.ownerWithdrawnAt !== undefined && !loanWithdrawalTimestamp(row.ownerWithdrawnAt)
@@ -24,7 +23,16 @@ export async function getOwnerLoanEnquiryHistory(ownerId: string, limit = 30) {
             && !loanWithdrawalRevision(row) ? true : undefined,
         createdAt: date(row.createdAt),
         updatedAt: date(row.updatedAt),
-    }));
+    };
+}
+
+export async function getOwnerLoanEnquiryHistory(ownerId: string, limit = 30) {
+    return (await listOwnerLoanEnquiries(ownerId, limit)).map(ownerEnquiryView);
+}
+
+export async function getOwnerLoanEnquiryPage(ownerId: string, page: number) {
+    const result = await readOwnerLoanEnquiryPage(ownerId, page);
+    return { items: result.items.map(ownerEnquiryView), hasNext: result.hasNext };
 }
 
 export async function withdrawOwnerLoanEnquiry(ownerId: string, enquiryId: string, expectedRevision: string) {

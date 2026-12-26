@@ -20,7 +20,7 @@ function fixture() {
     sections.predictionRuns.push({ predictorSlug: 'jee-main', datasetVersion: 3, datasetYear: 2025, metricKind: 'rank', resultCount: 100, storedResultRows: 60, leadCaptureKey: 'LEAK_CAPTURE', guestProofHash: 'LEAK_GUEST', inputs: { metricValue: 0, category: 'General', guestProof: 'LEAK_PROOF', anonymousId: 'LEAK_ANONYMOUS', nested: { password: 'LEAK_NESTED' } }, results: [{ collegeName: 'College', collegeSlug: 'college-one', previousClosing: 1000, expectedClosing: 1200, band: 'moderate', college: 'LEAK_COLLEGE_ID', token: 'LEAK_RESULT_TOKEN' }] });
     sections.loanCalculations.push({ loanAmount: 100000, interestRate: 0, emi: 0, provider: 'LEAK_PROVIDER_ID', anonymousId: 'LEAK_LOAN_ANON' });
     sections.reviews.push({ collegeName: 'College', reviewText: 'My review', isAnonymous: true, ratings: { overall: 4, placement: 0, secret: 'LEAK_RATING' }, moderationNote: 'LEAK_MODERATION', ipHash: 'LEAK_REVIEW_IP', email: 'LEAK_REVIEW_EMAIL' });
-    sections.comparisons.push({ collegeSlugs: ['college-one', 'college-two'], title: 'My comparison', shareId: 'LEAK_SHARE', user: 'LEAK_COMPARISON_OWNER' });
+    sections.comparisons.push({ collegeSlugs: ['college-one', 'college-two'], title: 'My comparison', shareExpiresAt: new Date('2026-12-30T00:00:00Z'), shareRevokedAt: new Date('2026-12-26T00:00:00Z'), shareId: 'LEAK_SHARE', guestRevocationHash: 'LEAK_GUEST_REVOCATION', user: 'LEAK_COMPARISON_OWNER' });
     sections.inAppNotificationHistory.push({ event: 'booking.requested', title: 'LEAK_NOTICE_TITLE', actionUrl: 'LEAK_NOTICE_URL', body: 'LEAK_NOTICE_BODY', payload: { to: 'LEAK_NOTICE_PAYLOAD' } });
     return { account, sections };
 }
@@ -37,7 +37,7 @@ describe('private account export projection', () => {
         expect(data.loanCalculations[0]).toMatchObject({ loanAmount: 100000, interestRate: 0, emi: 0 });
         expect(data.reviews[0]).toMatchObject({ reviewText: 'My review', ratings: { overall: 4 } });
         expect(data.reviews[0].ratings.placement).toBeUndefined();
-        expect(data.comparisons[0]).toEqual({ title: 'My comparison', publicCollegeSlugs: ['college-one', 'college-two'] });
+        expect(data.comparisons[0]).toEqual({ title: 'My comparison', publicCollegeSlugs: ['college-one', 'college-two'], recordedShareExpiryAt: '2026-12-30T00:00:00.000Z', recordedShareRevokedAt: '2026-12-26T00:00:00.000Z' });
         expect(data.inAppNotificationHistory[0]).toEqual({ event: 'booking.requested' });
         expect(output.json).not.toContain('LEAK_');
         expect(output.partial).toBe(true);
@@ -61,6 +61,16 @@ describe('private account export projection', () => {
         for (const secret of ['RAW_RESET_PROOF','RAW_AUTH_BEARER','RAW_GUEST_PROOF']) expect(data.json).not.toContain(secret);
         expect(data.json).toContain('[redacted]');
         expect(JSON.parse(data.json).omissionsAndLimits.join(' ')).toContain('recognizable credential');
+    });
+    it('keeps legacy share dates absent and redacts pasted modern comparison capabilities from own text', () => {
+        const f = fixture();
+        const token = 'c1_' + 'x'.repeat(43), proof = 'r1_' + 'y'.repeat(43), digest = 'sha256_' + 'a'.repeat(64);
+        f.sections.comparisons.push({ title: `https://example.com?share=${token} ${proof} ${digest}`, shareExpiresAt:'bad', shareRevokedAt:null });
+        const output = formatOwnerAccountExport(f);
+        const row = JSON.parse(output.json).comparisons[1];
+        expect(row).not.toHaveProperty('recordedShareExpiryAt');
+        expect(row).not.toHaveProperty('recordedShareRevokedAt');
+        for (const secret of [token,proof,digest]) expect(output.json).not.toContain(secret);
     });
     it('reports record limits, byte-budget truncation, nested prediction limits and profile reference limits separately', () => {
         const f = fixture();

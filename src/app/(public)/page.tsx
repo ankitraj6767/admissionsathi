@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { CounsellingForm } from '@/components/forms/counselling-form';
 import { truncate } from '@/lib/utils';
-import { publicDestination } from '@/lib/public-settings';
+import { publicDestination, publicWhatsappContact } from '@/lib/public-settings';
 import { replaceLegacyHomepageCopy, replaceLegacyHomepageFaq } from '@/config/homepage-sources';
 import { HeroSection } from '@/components/homepage/hero-section';
 import { TopCoursesSection } from '@/components/homepage/top-courses-section';
@@ -167,9 +167,9 @@ export default async function HomePage() {
 
     const consentText = readString(settings, 'legal.consentText', 'I agree to be contacted.');
     const supportPhone = readString(settings, 'contact.phone', '');
-    const whatsappNumber = readString(settings, 'contact.whatsappNumber', '').replace(/\D/g, '');
-    const whatsappChatUrl = whatsappNumber
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Admission Sathi, I need admission guidance.')}`
+    const whatsappContact=publicWhatsappContact(readString(settings,'contact.whatsappNumber',''));
+    const whatsappChatUrl=whatsappContact
+        ? `${whatsappContact.href}?text=${encodeURIComponent('Hi Admission Sathi, I need admission guidance.')}`
         : undefined;
 
     return (

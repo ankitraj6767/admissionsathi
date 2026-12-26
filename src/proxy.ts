@@ -1,6 +1,7 @@
 import NextAuth from 'next-auth';
 import { NextResponse, type NextRequest } from 'next/server';
 import { authConfig } from '@/lib/auth/auth.config';
+import { safeLoginReturn } from '@/lib/auth/login-return';
 
 /**
  * Edge proxy (the Next.js 16 replacement for the deprecated `middleware` file
@@ -21,7 +22,7 @@ export default auth((request) => {
 
     if (needsAuth && !isLoggedIn) {
         const loginUrl = new URL('/login', nextUrl.origin);
-        loginUrl.searchParams.set('callbackUrl', `${nextUrl.pathname}${nextUrl.search}`);
+        loginUrl.searchParams.set('callbackUrl', safeLoginReturn(`${nextUrl.pathname}${nextUrl.search}`));
         return NextResponse.redirect(loginUrl);
     }
 

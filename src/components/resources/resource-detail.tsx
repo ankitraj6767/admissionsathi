@@ -1,4 +1,8 @@
-import { resourceAccess, resourceAccessLabel, validResourceSlug } from '@/lib/resource-access';
+import { hasOfficialReferenceMarker, resourceAccess, resourceAccessLabel, validResourceSlug } from '@/lib/resource-access';
+import { getOfficialResourceReference } from '@/lib/official-resource-reference';
+import { EXAM_RESOURCE_AVAILABILITY, EXAM_RESOURCE_KINDS, OFFICIAL_EXAM_RESOURCES, examResourceEdition } from '@/config/official-exam-resources';
+import { officialExamResourceHref } from '@/lib/official-exam-resource-links';
+import { SafeLink } from '@/components/shared/safe-link';
 import { ResourceAssetActions, ResourceContent } from './resource-content';
 import { structuredDate } from '@/lib/seo/evidence';
 import { connection } from 'next/server';
@@ -37,6 +41,9 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
     const meta = Object.hasOwn(RESOURCE_TYPE_META, resource.type) ? RESOURCE_TYPE_META[resource.type as ResourceType] : undefined;
     const related = (await getResourceLinks(resource.type)).filter((item) => item.slug !== resource.slug);
     const access = resourceAccess(resource);
+    const official = getOfficialResourceReference(resource);
+    const reviewedExamSource = official && OFFICIAL_EXAM_RESOURCES.find(row=>row.id===official.sourceId && row.exam===official.examSlug && row.url===official.externalUrl);
+    const hasReferenceMarker = hasOfficialReferenceMarker(resource);
     const detailPath = resourceDetailPath(resource.type, resource.slug);
     const listingPath = meta && !['article','news'].includes(resource.type) ? resourceListingPath(resource.type as ResourceType) : '/resources';
     const listingLabel = listingPath === '/resources' ? 'Resources' : meta?.plural ?? 'Resources';
@@ -57,7 +64,7 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
             />
 
             <PageHeader
-                eyebrow={meta?.label ?? 'Resource'}
+                eyebrow={official ? 'Official issuer reference' : meta?.label ?? 'Resource'}
                 title={resource.title}
                 description={resource.description}
                 breadcrumbs={[
@@ -65,14 +72,32 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
                     { label: listingLabel, href: listingPath },
                     { label: resource.title },
                 ]}
-                actions={access === 'public' ? <ResourceAssetActions resource={resource}/> : hasAccessPath ?
+                actions={official ? <SafeLink href={official.externalUrl} className="min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Open official issuer source</SafeLink> : access === 'public' ? <ResourceAssetActions resource={resource}/> : hasAccessPath ?
                     <Link href={accessPath} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Access free resource (sign-in required)</Link> : undefined}
             />
 
             <div className="shell py-6">
                 <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
                     <div className="min-w-0 space-y-4">
-                        <SectionCard title="Details" icon={meta?.icon ?? 'FileText'}>
+                        {official ? <SectionCard title="Official source details" icon="BookOpen">
+                            <div className="mb-4 flex flex-wrap gap-2">
+                                <Badge tone="neutral">Issuer reference only</Badge>
+                                <Badge tone="neutral">{EXAM_RESOURCE_AVAILABILITY[official.availability]}</Badge>
+                            </div>
+                            <KeyValueGrid columns={2} items={[
+                                {label:'Issuing organisation',value:official.issuer},
+                                {label:'Exam',value:official.relatedExamName},
+                                {label:'Material type',value:EXAM_RESOURCE_KINDS[official.resourceKind]},
+                                {label:'Recorded period',value:official.periodLabel},
+                                {label:'Source checked',value:official.reviewedOn},
+                                {label:'Scope',value:official.scope},
+                            ]}/>
+                            <p className="mt-4 rounded-xl border border-line bg-muted/50 p-3 text-sm leading-relaxed text-ink-soft">This is a metadata-only link to the issuing organisation. No local material, mock attempt or download is provided. The reference was reviewed on the recorded date; current access, cost, completeness and sign-in requirements are not verified. Check the issuer&apos;s own terms and the relevant exam cycle.</p>
+                            <div className="mt-4 flex flex-wrap items-center gap-2">
+                                <SafeLink href={official.externalUrl} className="min-h-11 rounded-xl bg-navy-50 px-4 text-sm font-bold text-navy-700">Visit issuer source</SafeLink>
+                                {reviewedExamSource&&<Link href={officialExamResourceHref({exam:reviewedExamSource.exam,kind:reviewedExamSource.kind,edition:examResourceEdition(reviewedExamSource)})} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Explore related reviewed exam sources</Link>}
+                            </div>
+                        </SectionCard> : <SectionCard title="Details" icon={meta?.icon ?? 'FileText'}>
                             <KeyValueGrid
                                 columns={4}
                                 items={[
@@ -88,17 +113,17 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
                             />
                             <div className="mt-3 flex flex-wrap gap-1.5">
                                 {access === 'public' || access === 'login' ? <Badge tone="green">Free</Badge> : access === 'paid' ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
-                                {resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
-                                {positive(resource.fileSizeKb) ? <Badge tone="neutral">{resource.fileSizeKb} KB</Badge> : null}
+                                {!hasReferenceMarker && resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
+                                {!hasReferenceMarker && positive(resource.fileSizeKb) ? <Badge tone="neutral">{resource.fileSizeKb} KB</Badge> : null}
                             </div>
-                        </SectionCard>
+                        </SectionCard>}
 
-                        {access === 'public' ? <ResourceContent resource={resource}/> :
+                        {official ? null : access === 'public' ? <ResourceContent resource={resource}/> :
                             <SectionCard title="Resource access" icon="BookOpen">
                                 <p className="text-sm leading-relaxed text-ink-soft">{hasAccessPath ?
                                     'This free material requires an active signed-in account. The catalogue summary is public; the material is available on the access page.' :
                                     access === 'paid' ? 'A paid access requirement is recorded. Purchase or entitlement verification is not available here; no payment or access is implied.' :
-                                    'The access terms have not been confirmed. The material is not available through this listing.'}</p>
+                                    hasReferenceMarker ? 'The recorded issuer reference could not be verified against the reviewed source. No material or external destination is available through this listing.' : 'The access terms have not been confirmed. The material is not available through this listing.'}</p>
                                 {hasAccessPath&&<Link href={accessPath} className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Continue to resource access</Link>}
                                 <Link href="/official-exam-resources" className="mt-3 block min-h-11 py-3 text-sm font-semibold text-navy-700 underline">Explore official exam resources</Link>
                             </SectionCard>}

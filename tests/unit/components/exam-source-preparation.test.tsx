@@ -24,6 +24,7 @@ describe('exam official preparation journey', () => {
         expect(screen.getByText(/No 2027-cycle resource for this section/)).toBeInTheDocument();
         expect(screen.getByRole('heading', { name: 'Earlier-cycle references' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Open official source — JEE Main 2026 question paper links/ })).toHaveAttribute('href', 'https://jeemain.nta.nic.in/2026-archive/');
+        expect(screen.getByRole('link',{name:/Browse related reviewed exam resources/})).toHaveAttribute('href','/official-exam-resources#source-filters?exam=jee-main&kind=papers');
         expect(screen.getByText('No papers uploaded to this catalogue')).toBeInTheDocument();
         expect(screen.queryByText('JEE Main 2027 syllabus')).not.toBeInTheDocument();
     });
@@ -32,6 +33,7 @@ describe('exam official preparation journey', () => {
         expect(screen.getByText('Publication pending at review')).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Check issuer for publication/ })).toHaveAttribute('href', 'https://jeeadv.ac.in/syllabus.html');
         expect(screen.queryByText('Official source lists material')).not.toBeInTheDocument();
+        expect(screen.getByRole('link',{name:/Browse related reviewed exam resources/})).toHaveAttribute('href','/official-exam-resources#source-filters?exam=jee-advanced&kind=syllabus');
     });
     it('distinguishes UG and PG materials, historical cycles and later cycles', () => {
         expect(examPreparationSources('cuet-ug', 2027, 'syllabus').earlier.map(row => row.id)).toEqual(['cuet-ug-2026-syllabus']);

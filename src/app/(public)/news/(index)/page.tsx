@@ -80,7 +80,7 @@ export default async function NewsPage({
                     <ul className="space-y-2.5">
                         {result.items.map((item) => {
                             const internalPath = publicNewsInternalPath(item.internalUrl, siteConfig.url);
-                            const source = publicNewsSource(item.externalUrl) ?? (internalPath ? null : publicNewsSource(item.internalUrl));
+                            const source = publicNewsSource(item.externalUrl, siteConfig.url) ?? (internalPath ? null : publicNewsSource(item.internalUrl, siteConfig.url));
                             const detailHref = internalPath ?? `/news/${item.slug}`;
                             return (
                                 <li key={String(item._id)}>

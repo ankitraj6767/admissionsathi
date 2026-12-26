@@ -16,7 +16,7 @@ import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './brand-logo';
 import { NewsletterForm } from '@/components/forms/newsletter-form';
 import { BrandIcon } from '@/components/ui/brand-icon';
-import { LEGACY_ADDRESS, publicDestination, publicPhone } from '@/lib/public-settings';
+import { LEGACY_ADDRESS, publicDestination, publicPhoneContact, publicEmailContact } from '@/lib/public-settings';
 import { stripHtml } from '@/lib/utils';
 import type { BrandingConfig } from '@/lib/branding';
 
@@ -50,7 +50,8 @@ export function SiteFooterView({
     columns, states, cities, legal, branding, about, phone, email, address, copyright,
     dataNotice, newsletterEnabled, newsletterAvailable, androidUrl, iosUrl, socialUrls,
 }: FooterProps) {
-    const contactPhone = publicPhone(phone);
+    const contactPhone = publicPhoneContact(phone);
+    const mailbox=publicEmailContact(email);
     const contactAddress = address.trim() === LEGACY_ADDRESS ? '' : address;
     const android = publicDestination(androidUrl);
     const ios = publicDestination(iosUrl);
@@ -70,18 +71,18 @@ export function SiteFooterView({
                             Contact support <ArrowRight className="h-4 w-4" aria-hidden />
                         </Link>
 
-                        {contactPhone || email || contactAddress ? (
+                        {contactPhone || mailbox || contactAddress ? (
                             <address className="mt-4 space-y-2 text-sm not-italic">
                                 {contactPhone ? (
-                                    <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`} className="flex min-h-9 items-center gap-2 text-white/80 hover:text-white hover:underline">
+                                    <a href={contactPhone.href} className="flex min-h-9 items-center gap-2 text-white/80 hover:text-white hover:underline">
                                         <Phone className="h-4 w-4 shrink-0 text-orange-300" aria-hidden />
-                                        {contactPhone}
+                                        {contactPhone.display}
                                     </a>
                                 ) : null}
-                                {email ? (
-                                    <a href={`mailto:${email}`} className="flex min-h-9 items-center gap-2 text-white/80 hover:text-white hover:underline">
+                                {mailbox ? (
+                                    <a href={mailbox.href} className="flex min-h-9 items-center gap-2 text-white/80 hover:text-white hover:underline">
                                         <Mail className="h-4 w-4 shrink-0 text-orange-300" aria-hidden />
-                                        <span className="min-w-0 break-words">{email}</span>
+                                        <span className="min-w-0 break-words">{mailbox.display}</span>
                                     </a>
                                 ) : null}
                                 {contactAddress ? (

@@ -18,6 +18,15 @@ describe('comparison share actions', () => {
         expect(mock.save).toHaveBeenCalledWith({ slugs: ['a','b'], title: 'Private title', userId: owner });
         expect(mock.rate).toHaveBeenCalledWith(expect.objectContaining({ identifier: owner, key: 'compare:share-create' }));
     });
+    it('explicit account-only creation cannot silently downgrade to a guest or carry a private title', async () => {
+        expect(await saveComparisonAction({ slugs:['a','b'],ownerOnly:true })).toMatchObject({ok:false,code:'UNAUTHENTICATED'});
+        expect(mock.save).not.toHaveBeenCalled();
+        expect(mock.rate).not.toHaveBeenCalled();
+        mock.actor.mockResolvedValue({id:owner});
+        mock.save.mockResolvedValue({shareId:'c1_public',expiresAt:'2027-01-25T00:00:00.000Z'});
+        expect(await saveComparisonAction({slugs:['a','b'],ownerOnly:true,title:'private note',userId:'foreign'})).toMatchObject({ok:true});
+        expect(mock.save).toHaveBeenCalledExactlyOnceWith({ slugs:['a','b'],title:undefined,userId:owner });
+    });
     it('does not create or revoke when rate limited', async () => {
         mock.rate.mockResolvedValue({ success: false });
         expect(await saveComparisonAction({ slugs: ['a','b'] })).toMatchObject({ ok: false, code: 'RATE_LIMITED' });

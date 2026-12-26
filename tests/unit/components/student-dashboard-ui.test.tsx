@@ -15,7 +15,7 @@ import { markReadFailure } from '@/lib/db-read-context';
 import { bookingDateLabel, dashboardInternalLink, dashboardWebLink, formatLoanTenure, groupDashboardBookings, predictionInputFacts } from '@/lib/dashboard-presentation';
 
 const mocks = vi.hoisted(() => ({
-    actor: vi.fn(), listSaved: vi.fn(), grouped: vi.fn(), bookings: vi.fn(), predictions: vi.fn(), loans: vi.fn(), loanEnquiries: vi.fn(), notifications: vi.fn(),
+    actor: vi.fn(), listSaved: vi.fn(), grouped: vi.fn(), bookings: vi.fn(), predictions: vi.fn(), loans: vi.fn(), loanPage: vi.fn(), loanEnquiries: vi.fn(), notifications: vi.fn(),
     removeSaved: vi.fn(), cancel: vi.fn(), reschedule: vi.fn(), feedback: vi.fn(),
     pathname: '/dashboard', refresh: vi.fn(), signOut: vi.fn(), flush: vi.fn(),
 }));
@@ -27,7 +27,9 @@ vi.mock('@/lib/auth/session', () => ({ requireAuthPage: mocks.actor }));
 vi.mock('@/services/saved.service', () => ({ listSavedItems: mocks.listSaved, listSavedItemsPage: mocks.grouped }));
 vi.mock('@/services/counselling.service', () => ({ getBookingsForUser: mocks.bookings }));
 vi.mock('@/services/predictor.service', () => ({ listUserPredictionSessions: mocks.predictions }));
-vi.mock('@/services/loan-enquiry-history.service', () => ({ getOwnerLoanEnquiryHistory: mocks.loanEnquiries }));
+vi.mock('@/services/loan-enquiry-history.service', () => ({ getOwnerLoanEnquiryPage: mocks.loanEnquiries }));
+vi.mock('@/db/repositories/owner-loan-calculation-page.repository', () => ({ readOwnerLoanCalculationPage: mocks.loanPage }));
+vi.mock('@/actions/loan-enquiry.actions', () => ({ withdrawLoanEnquiryAction: vi.fn() }));
 vi.mock('@/services/finance.service', () => ({ listUserLoanCalculations: mocks.loans }));
 vi.mock('@/db/repositories/owner-notification-page.repository', () => ({ readOwnerNotificationPage: mocks.notifications }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (data: unknown) => data }));
@@ -45,7 +47,8 @@ beforeEach(() => {
     mocks.bookings.mockResolvedValue([]);
     mocks.predictions.mockResolvedValue([]);
     mocks.loans.mockResolvedValue([]);
-    mocks.loanEnquiries.mockResolvedValue([]);
+    mocks.loanPage.mockResolvedValue({ items: [], hasNext: false });
+    mocks.loanEnquiries.mockResolvedValue({ items: [], hasNext: false });
     mocks.notifications.mockResolvedValue({ items: [], hasNext: false });
     mocks.cancel.mockResolvedValue({ ok: true, message: 'Cancelled.' });
     mocks.reschedule.mockResolvedValue({ ok: true, message: 'Rescheduled.' });
@@ -92,7 +95,8 @@ describe('student dashboard presentation', () => {
         expect(mocks.actor).toHaveBeenCalledWith('/login');
         expect(screen.getByRole('heading', { level: 1, name: 'Hi, Ankit' })).toBeInTheDocument();
         const nav = screen.getByRole('navigation', { name: 'Dashboard' });
-        expect(within(nav).getAllByRole('link')).toHaveLength(7);
+        expect(within(nav).getAllByRole('link')).toHaveLength(8);
+        expect(within(nav).getByRole('link', { name: 'Comparison shares' })).toHaveAttribute('href', '/dashboard/comparison-shares');
         expect(within(nav).getByRole('link', { name: 'Profile & privacy' })).toHaveAttribute('aria-current', 'page');
         fireEvent.click(within(nav).getByRole('button', { name: 'Sign out' }));
         expect(mocks.flush).toHaveBeenCalled();
@@ -259,9 +263,9 @@ describe('student dashboard presentation', () => {
     });
 
     it('loans and notifications use actual saved scenarios and safe owner-scoped links', async () => {
-        mocks.loans.mockResolvedValue([{ _id: 'loan-1', createdAt: '2026-12-24', loanAmount: 100000, interestRate: 8, tenureMonths: 18, moratoriumMonths: 6, emi: 6000, totalRepayment: 108000 }]);
+        mocks.loanPage.mockResolvedValue({ items: [{ _id: 'loan-1', createdAt: '2026-12-24', loanAmount: 100000, interestRate: 8, tenureMonths: 18, moratoriumMonths: 6, emi: 6000, totalRepayment: 108000 }], hasNext: false });
         const { rerender, container } = render(await LoanHistoryPage());
-        expect(mocks.loans).toHaveBeenCalledWith('owner-a', 40);
+        expect(mocks.loanPage).toHaveBeenCalledWith('owner-a', 1);
         expect(screen.getByText('1 yr 6 mo')).toBeInTheDocument();
         expect(screen.getByText(/not current lender terms or approved loan offers/)).toBeInTheDocument();
         mocks.notifications.mockResolvedValue({ items: [{ _id: 'notice', title: 'Recorded alert', body: 'Your booking notice', createdAt: '2026-12-24', actionUrl: '/dashboard/bookings' }, { _id: 'bad', title: 'Broken URL', body: 'Alert', createdAt: '2026-12-24', actionUrl: 'javascript:alert(1)' }], hasNext: false });

@@ -54,8 +54,8 @@ describe('saved readiness exact issuer notice coverage', () => {
         }
     });
 
-    it('matches all 45 regional notice identities without a programme catalogue reference dependency', () => {
-        expect(rankNeutralAdmissionNotices).toHaveLength(45);
+    it('matches all 57 regional notice identities without a programme catalogue reference dependency', () => {
+        expect(rankNeutralAdmissionNotices).toHaveLength(57);
         for (const notice of rankNeutralAdmissionNotices) {
             const college = { ...collegeFor(notice.sourceId), currentProgrammes: [] };
             expect(presentReadinessCollege(saved, college, '2026-12-27')).toMatchObject({

@@ -47,7 +47,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
     const others = toPlain(await listTrendingUpdates({ limit: 8 }));
     const relatedPath = publicNewsInternalPath(post.internalUrl, siteConfig.url);
-    const source = publicNewsSource(post.externalUrl) ?? (relatedPath ? null : publicNewsSource(post.internalUrl));
+    const source = publicNewsSource(post.externalUrl, siteConfig.url) ?? (relatedPath ? null : publicNewsSource(post.internalUrl, siteConfig.url));
 
     return (
         <>

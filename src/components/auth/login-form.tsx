@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LogIn } from 'lucide-react';
 import { loginSchema } from '@/schemas/auth.schema';
+import { safeLoginReturn } from '@/lib/auth/login-return';
 import { googleSignInAction, loginAction } from '@/actions/auth.actions';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/field';
@@ -32,7 +33,7 @@ export function LoginForm({
         formState: { errors, isSubmitting },
     } = useForm<FormValues>({
         resolver: zodResolver(loginSchema),
-        defaultValues: { email: '', password: '', callbackUrl },
+        defaultValues: { email: '', password: '', callbackUrl: safeLoginReturn(callbackUrl) },
     });
 
     const onSubmit = async (values: FormValues) => {
@@ -40,7 +41,7 @@ export function LoginForm({
         flushFirstParty();
         const result = await loginAction(values);
         if (result.ok) {
-            router.push(result.data.redirectTo);
+            router.push(safeLoginReturn(result.data.redirectTo));
             router.refresh();
             return;
         }
@@ -109,6 +110,7 @@ export function LoginForm({
                     </div>
 
                     <form action={googleSignInAction} onSubmit={flushFirstParty}>
+                        <input type="hidden" name="callbackUrl" value={safeLoginReturn(callbackUrl)} />
                         <Button type="submit" variant="outline" size="lg" full>
                             <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
                                 <path

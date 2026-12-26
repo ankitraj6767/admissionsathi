@@ -6,6 +6,7 @@ import { signIn, signOut } from '@/lib/auth';
 import { createUser, emailExists } from '@/db/repositories/user.repository';
 import { hashPassword } from '@/lib/auth/password';
 import { loginSchema, signUpSchema } from '@/schemas/auth.schema';
+import { safeLoginReturn } from '@/lib/auth/login-return';
 import { RATE_LIMITS, clientFingerprint, rateLimit } from '@/lib/rate-limit';
 import { logger, newRequestId } from '@/lib/logger';
 import { runAction, succeed, fail } from '@/lib/action-helpers';
@@ -121,14 +122,15 @@ export async function loginAction(input: unknown): Promise<ActionResult<{ redire
             throw error;
         }
 
-        return succeed({ redirectTo: data.callbackUrl || '/account' }, 'Signed in successfully.');
+        return succeed({ redirectTo: safeLoginReturn(data.callbackUrl) }, 'Signed in successfully.');
     });
 }
 
-export async function googleSignInAction(): Promise<void> {
-    await signIn('google', { redirectTo: '/account' });
+export async function googleSignInAction(formData?: FormData): Promise<void> {
+    const callback = formData instanceof FormData ? formData.get('callbackUrl') : undefined;
+    await signIn('google', { redirectTo: safeLoginReturn(callback) });
 }
 
 export async function requireLoginRedirect(path: string): Promise<never> {
-    redirect(`/login?callbackUrl=${encodeURIComponent(path)}`);
+    redirect(`/login?callbackUrl=${encodeURIComponent(safeLoginReturn(path))}`);
 }

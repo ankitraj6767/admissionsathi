@@ -10,6 +10,7 @@ import { ResourceListing } from '@/components/resources/resource-listing';
 import { TrendingPanel } from '@/components/homepage/trending-panel';
 import { DiscoverySearchForm } from '@/components/shared/discovery-search-form';
 import { ListPageSkeleton } from '@/components/shared/list-page-skeleton';
+import { siteConfig } from '@/config/site';
 import { publicNewsInternalPath, publicNewsSource } from '@/lib/news-destination';
 
 const mocks = vi.hoisted(() => ({
@@ -57,6 +58,42 @@ describe('resource and editorial discovery', () => {
         expect(publicNewsInternalPath('https://external.example/notice', 'https://site.example')).toBeNull();
         expect(publicNewsInternalPath('//external.example')).toBeNull();
         expect(publicNewsInternalPath('/\\external.example')).toBeNull();
+    });
+
+    it('blocks private/capability destinations and same-site absolute source fallback without breaking public issuer links',()=>{
+        const canonical='https://site.example';
+        for(const path of ['/dashboard','/account/close','/newsletter/confirm?token=canary','/resource-access/study-guide','/%64ashboard','/colleges/../newsletter/unsubscribe','/verify-email','/directory-view/1','/compare-colleges?share=canary','/news/fixture?%74oken=canary','/colleges?q=good&callbackUrl=%2Fdashboard','/search?x=canary','/search?q=biology#access_token=canary']) {
+            expect(publicNewsInternalPath(path,canonical)).toBeNull();
+            expect(publicNewsInternalPath(canonical+path,canonical)).toBeNull();
+            expect(publicNewsSource(canonical+path,canonical)).toBeNull();
+            expect(publicNewsSource('http://www.site.example'+path,canonical)).toBeNull();
+        }
+        expect(publicNewsSource('https://issuer.example/notice.pdf?access_token=canary',canonical)).toBeNull();
+        expect(publicNewsSource('https://issuer.example/notice.pdf#access_token=canary',canonical)).toBeNull();
+        expect(publicNewsSource('https://issuer.example/notice.pdf?year=2027#page=3',canonical)).toBe('https://issuer.example/notice.pdf?year=2027#page=3');
+        expect(publicNewsInternalPath('/colleges?state=bihar&sort=rank',canonical)).toBe('/colleges?state=bihar&sort=rank');
+        expect(publicNewsInternalPath('/compare-colleges?colleges=one,two',canonical)).toBe('/compare-colleges?colleges=one,two');
+        expect(publicNewsInternalPath('/exams/jee-main/application#registration',canonical)).toBe('/exams/jee-main/application#registration');
+        expect(publicNewsInternalPath('https://www.site.example/official-exam-resources',canonical)).toBe('/official-exam-resources');
+    });
+
+    it('never exposes capability URL canaries across news list, detail, and homepage trending',async()=>{
+        const unsafe={...news,title:'Private capability fixture',slug:'private-capability-fixture',internalUrl:siteConfig.url+'/newsletter/confirm?token=PUBLIC-LEAK-CANARY',externalUrl:siteConfig.url+'/resource-access/PRIVATE-CANARY'};
+        mocks.searchNews.mockResolvedValue(result([unsafe]));
+        const list=render(await NewsPage({searchParams:Promise.resolve({})}));
+        expect(screen.getByRole('link',{name:unsafe.title})).toHaveAttribute('href','/news/private-capability-fixture');
+        expect(list.container.innerHTML).not.toContain('CANARY');
+        list.unmount();
+        mocks.getNewsBySlug.mockResolvedValue({...unsafe,contentHtml:'<p>Public notice body.</p>'});
+        const detail=render(await NewsDetailPage({params:Promise.resolve({slug:unsafe.slug})}));
+        expect(screen.getByText('Public notice body.')).toBeTruthy();
+        expect(screen.queryByRole('link',{name:/Open linked source/})).toBeNull();
+        expect(detail.container.innerHTML).not.toContain('CANARY');
+        detail.unmount();
+        const home=render(<TrendingPanel section={{heading:'Published news',ctaLabel:'Private CTA',ctaUrl:unsafe.internalUrl}} updates={[unsafe]}/>);
+        expect(screen.getByRole('link',{name:new RegExp(unsafe.title)})).toHaveAttribute('href','/news/private-capability-fixture');
+        expect(screen.queryByRole('link',{name:'Private CTA'})).toBeNull();
+        expect(home.container.innerHTML).not.toContain('CANARY');
     });
 
     it('native search preserves active type and year without preserving stale pagination', () => {

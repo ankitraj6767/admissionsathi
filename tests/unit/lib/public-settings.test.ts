@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SETTING_DEFAULTS } from '@/config/settings-schema';
-import { DEFAULT_UTILITY_MESSAGE, LEGACY_ADDRESS, LEGACY_TRUST_MESSAGE, publicDestination, publicPhone, sanitizePublicSettings } from '@/lib/public-settings';
+import { DEFAULT_UTILITY_MESSAGE, LEGACY_ADDRESS, LEGACY_TRUST_MESSAGE, publicDestination, publicPhone, publicPhoneContact, publicEmailContact, publicWhatsappContact, publicWhatsappUrl, sanitizePublicSettings } from '@/lib/public-settings';
 import { buildOrganizationJsonLd } from '@/lib/seo/json-ld';
 
 describe('public contact/link settings', () => {
@@ -59,6 +59,18 @@ describe('public contact/link settings', () => {
         }
     });
 
+    it('keeps one safe callable and mailbox, independently validates explicit WhatsApp and suppresses injected settings',()=>{
+        expect(publicPhoneContact('+91 (11) 2659-1234 ext 23')).toEqual({display:'+91 (11) 2659-1234 ext 23',href:'tel:+911126591234;ext=23'});
+        expect(publicEmailContact('support+admissions@college.edu')?.href).toBe('mailto:support%2Badmissions@college.edu');
+        expect(publicWhatsappContact('+91 98765 43210')?.href).toBe('https://wa.me/919876543210');
+        expect(publicWhatsappContact('919876543210')?.href).toBe('https://wa.me/919876543210');
+        expect(publicWhatsappContact('9876543210')).toBeNull();
+        expect(publicWhatsappContact('+91 98765 43210 ext 23')).toBeNull();
+        expect(publicWhatsappUrl('https://wa.me/919876543210?text=hello')).toBe('https://wa.me/919876543210?text=hello');
+        expect(publicWhatsappUrl('https://wa.me/919876543210?token=private')).toBe('');
+        expect(publicWhatsappUrl('https://unrelated.edu/919876543210')).toBe('');
+        expect(sanitizePublicSettings({'contact.phone':'*123#','contact.email':'office@college.edu?bcc=other','contact.whatsappNumber':'9876543210'})).toEqual({'contact.phone':'','contact.email':'','contact.whatsappNumber':''});
+    });
     it('keeps placeholders out of organization structured data', () => {
         const json = buildOrganizationJsonLd({
             'contact.phone': '+91 91555 55555',
@@ -68,10 +80,10 @@ describe('public contact/link settings', () => {
         expect(json.sameAs).toEqual([]);
         const genuine = buildOrganizationJsonLd({
             'contact.phone': '+91 91234 56789',
-            'contact.email': 'help@example.com',
+            'contact.email': 'help@example.edu',
             'social.facebook': 'https://facebook.com/examplepage',
         });
         expect(genuine.sameAs).toEqual(['https://facebook.com/examplepage']);
-        expect(genuine.contactPoint).toEqual([expect.objectContaining({ telephone: '+91 91234 56789', email: 'help@example.com' })]);
+        expect(genuine.contactPoint).toEqual([expect.objectContaining({ telephone: '+91 91234 56789', email: 'help@example.edu' })]);
     });
 });

@@ -22,6 +22,7 @@ function text(value: unknown, max: number): string | undefined {
     return value
         .replace(/((?:[?#&]|%23|%3f|%26)(?:token|guestproof|access[_-]?token|refresh[_-]?token|session[_-]?token|password|secret|api[_-]?key|authorization|code)(?:=|%3d))[^\s&#]+/gi, '$1[redacted]')
         .replace(/\bBearer\s+[A-Za-z0-9._~+\/=-]{8,}/gi, 'Bearer [redacted]')
+        .replace(/(?:\b[cr]1_[A-Za-z0-9_-]{43}(?![A-Za-z0-9_-])|\bsha256_[a-f0-9]{64}(?![a-f0-9]))/g, '[redacted]')
         .slice(0, max);
 }
 const number = (value: unknown): number | undefined => typeof value === 'number' && Number.isFinite(value) ? value : undefined;
@@ -179,6 +180,8 @@ function review(row: Row) {
 function comparison(row: Row) {
     return {
         title: text(row.title, 200),
+        recordedShareExpiryAt: date(row.shareExpiresAt),
+        recordedShareRevokedAt: date(row.shareRevokedAt),
         publicCollegeSlugs: Array.isArray(row.collegeSlugs) ? row.collegeSlugs.slice(0, 4).flatMap(value => {
             const slug = catalogueSlug(value);
             return slug ? [slug] : [];

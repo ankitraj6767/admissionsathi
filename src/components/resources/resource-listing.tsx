@@ -8,7 +8,9 @@ import { findResourceExamOptionBySlug, listPublishedExamOptions } from '@/db/rep
 import { toPlain } from '@/db/repositories/base.repository';
 import { RESOURCE_TYPES, type ResourceType } from '@/config/constants';
 import { formatDate } from '@/lib/utils';
-import { resourceAccess } from '@/lib/resource-access';
+import { getOfficialResourceCandidate } from '@/lib/official-resource-reference';
+import { EXAM_RESOURCE_KINDS } from '@/config/official-exam-resources';
+import { hasOfficialReferenceMarker, resourceAccess } from '@/lib/resource-access';
 import { normalizeResourceDirectory, RESOURCE_FILTER_LABELS } from '@/lib/resource-directory-query';
 import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { structuredDate } from '@/lib/seo/evidence';
@@ -112,7 +114,7 @@ async function readAvailable<T>(load:()=>Promise<T>):Promise<{ready:true;value:T
 // Limit shared cache keys to the default directory and known resource types.
 const getFirstPage = cached(
     async (type: ResourceType | null) => toPlain(await listResources({ type: type ?? undefined, page: 1, pageSize: 15 })),
-    ['resource-directory-v2-public-metadata'],
+    ['resource-directory-v3-issuer-metadata'],
     { tags: [CACHE_TAGS.resources], revalidate: CACHE_TTL.medium },
 );
 
@@ -231,6 +233,8 @@ export async function ResourceListing({
                         {result.items.map((resource) => {
                             const meta = Object.hasOwn(RESOURCE_TYPE_META,resource.type)?RESOURCE_TYPE_META[resource.type as ResourceType]:undefined;
                             const access = resourceAccess(resource);
+                            const hasReferenceMarker = hasOfficialReferenceMarker(resource);
+                            const reference = getOfficialResourceCandidate(resource);
                             return (
                                 <li key={String(resource._id)}>
                                     <article className="group flex h-full min-w-0 flex-col rounded-[20px] border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200 sm:p-5">
@@ -243,9 +247,9 @@ export async function ResourceListing({
                                                     </Link>
                                                 </h2>
                                                 <p className="mt-1 text-xs text-ink-soft">
-                                                    {meta?.label ?? 'Resource'}
+                                                    {reference ? EXAM_RESOURCE_KINDS[reference.resourceKind] : meta?.label ?? 'Resource'}
                                                     {resource.relatedExamName ? ` • ${resource.relatedExamName}` : ''}
-                                                    {positiveInteger(resource.year) ? ` • ${resource.year}` : ''}
+                                                    {reference ? ` • ${reference.periodLabel}` : positiveInteger(resource.year) ? ` • ${resource.year}` : ''}
                                                 </p>
                                             </div>
                                         </div>
@@ -255,24 +259,24 @@ export async function ResourceListing({
                                         ) : null}
 
                                         <div className="mb-3 mt-3 flex flex-wrap gap-1.5">
-                                            {access === 'public' || access === 'login' ? <Badge tone="green">Free</Badge> : access === 'paid' ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
-                                            {resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
-                                            {positiveInteger(resource.durationMinutes) ? (
+                                            {hasReferenceMarker ? <Badge tone="neutral">Issuer reference · verify details</Badge> : access === 'public' || access === 'login' ? <Badge tone="green">Free</Badge> : access === 'paid' ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
+                                            {!hasReferenceMarker && resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
+                                            {!hasReferenceMarker && positiveInteger(resource.durationMinutes) ? (
                                                 <Badge tone="neutral">{resource.durationMinutes} min</Badge>
                                             ) : null}
-                                            {positiveInteger(resource.questionCount) ? (
+                                            {!hasReferenceMarker && positiveInteger(resource.questionCount) ? (
                                                 <Badge tone="neutral">{resource.questionCount} Qs</Badge>
                                             ) : null}
                                         </div>
 
                                         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-soft">
-                                            <span>{structuredDate(resource.publishedAt) ? `Published ${formatDate(resource.publishedAt)}` : 'Publication date not recorded'}</span>
+                                            <span>{reference ? `Issuer: ${reference.issuer}` : structuredDate(resource.publishedAt) ? `Published ${formatDate(resource.publishedAt)}` : 'Publication date not recorded'}</span>
                                             <Link
                                                 href={resourceDetailPath(resource.type, resource.slug)}
                                                 className="inline-flex min-h-11 items-center rounded-xl bg-navy-50 px-3 font-bold text-navy-700 hover:bg-navy-100"
                                                 aria-label={`View resource: ${resource.title}`}
                                             >
-                                                View resource →
+                                                {hasReferenceMarker ? 'Verify reference →' : 'View resource →'}
                                             </Link>
                                         </div>
                                     </article>

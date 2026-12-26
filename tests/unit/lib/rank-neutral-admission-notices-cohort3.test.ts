@@ -10,7 +10,7 @@ describe('specialist national test schedule references',()=>{
   expect(nid).toHaveLength(5);expect(iiser).toHaveLength(7);
   for(const r of nid){expect(r.milestones[0]?.timing).toEqual({precision:'day',date:'2026-11-30'});expect(rankNeutralTimingLabel(r.milestones[1]!)).toContain('Historical');expect(r.limitation).toContain('subject to revision');}
   for(const r of iiser){expect(r.milestones).toEqual([{label:'IISER Aptitude Test (national)',certainty:'published',timing:{precision:'day',date:'2027-06-06'}}]);expect(r.limitation).toContain('not a local college application deadline');}
-  expect(rankNeutralAdmissionNotices).toHaveLength(45);expect(filterRankNeutralAdmissionNotices(rankNeutralAdmissionNotices,'IISER','')).toHaveLength(7);
+  expect(rankNeutralAdmissionNotices).toHaveLength(57);expect(filterRankNeutralAdmissionNotices(rankNeutralAdmissionNotices,'IISER','')).toHaveLength(7);
  });
  it('fails closed on unsupported dates, shared portal spoof, or changed institutional ownership marker',()=>{
   for(const change of [{sourceUrl:'https://unverified.iiseradmission.in/'},{city:'Unreviewed city'},{cycle:'2028'},{ownership:'Private'}]){

@@ -12,7 +12,7 @@ import { Portal } from '@/components/ui/portal';
 import { BrandLogo } from './brand-logo';
 import type { NavNode } from '@/types/navigation';
 import type { BrandingConfig } from '@/lib/branding';
-import { publicPhone } from '@/lib/public-settings';
+import { publicPhoneContact } from '@/lib/public-settings';
 import { flushFirstParty } from '@/lib/analytics/client';
 import { groupNavChildren, isActiveNavSection, isCurrentNavPage, navBranchItems, navigationHref } from './navigation-presentation';
 import { NavBranch } from './nav-branch';
@@ -70,7 +70,7 @@ function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessio
     const triggerRef = useRef<HTMLButtonElement>(null);
     const menuId = useId();
     const close = useCallback(() => setOpen(false), []);
-    const contactPhone = publicPhone(phone);
+    const contactPhone = publicPhoneContact(phone);
     useHeaderOverlayFocus(panel, triggerRef, '[data-drawer-close]', close);
 
     useEffect(() => {
@@ -163,9 +163,9 @@ function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessio
                                         <Icon name="LogOut" className="h-4 w-4" /> Sign out
                                     </button>
                                 </> : <Button asChild variant="outline" full size="md"><Link href="/login" onClick={navigate}>Login / Sign up</Link></Button>}
-                                {contactPhone && <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`}
+                                {contactPhone && <a href={contactPhone.href}
                                     className="flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl bg-green-50 p-2 text-sm font-bold text-green">
-                                    <Phone className="h-4 w-4 shrink-0" aria-hidden /><span className="min-w-0 break-words">{contactPhone}</span>
+                                    <Phone className="h-4 w-4 shrink-0" aria-hidden /><span className="min-w-0 break-words">{contactPhone.display}</span>
                                 </a>}
                             </div>
                         </nav>

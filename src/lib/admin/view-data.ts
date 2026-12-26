@@ -1,5 +1,6 @@
 import type { AdminField, AdminResource } from '@/config/admin-resources';
 import { isClosedAccountTombstone } from '@/lib/auth/closed-account';
+import { hasOfficialResourceMarker, reviewedOfficialResourceMetadata } from '@/lib/official-resource-integrity';
 import { canonicalHistoricalRanking } from '@/lib/admin/historical-nirf-integrity';
 
 type Doc = Record<string, unknown>;
@@ -53,7 +54,7 @@ function editorValue(field: AdminField, value: unknown): unknown {
 /** Positive projection only: list columns, title and id. Not search/sort-only
  * fields, hidden detail fields or whole documents. */
 export function adminListProjection(resource: AdminResource): Projection {
-    return pathsProjection(['_id', resource.titleField, ...resource.columns.map(column => column.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : []), ...(resource.model === 'Ranking' ? ['college','sourceUrl'] : [])]);
+    return pathsProjection(['_id', resource.titleField, ...resource.columns.map(column => column.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : []), ...(resource.model === 'Ranking' ? ['college','sourceUrl'] : []), ...(resource.model==='Resource'?['officialReference']:[])]);
 }
 export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
     const result: Doc = {};
@@ -62,12 +63,14 @@ export function adminListViewRow(resource: AdminResource, plain: Doc): Doc {
         if (scalar(value)) set(result, path, value);
     }
     for (const column of resource.columns) {
-        const value = read(plain, column.name);
+        const value = resource.model==='Resource'&&column.name.startsWith('officialReference.')
+            ?read({officialReference:reviewedOfficialResourceMetadata(plain.officialReference)},column.name):read(plain,column.name);
         if (scalar(value)) set(result, column.name, value);
         else if (column.type === 'badge' && Array.isArray(value)) set(result, column.name, value.filter(scalar));
     }
     if (resource.model === 'User' && isClosedAccountTombstone(plain)) result.closedAccount = true;
     if(resource.model==='Ranking'&&canonicalHistoricalRanking(plain))result.historicalRankingLocked=true;
+    if(resource.model==='Resource'&&hasOfficialResourceMarker(plain))result.officialResourceLocked=true;
     return result;
 }
 function detailMetadata(resource: AdminResource): string[] {
@@ -79,12 +82,16 @@ function detailMetadata(resource: AdminResource): string[] {
 /** Detail header and declared editor fields only. Mutation authorization reads
  * continue to use their independent server-only snapshots. */
 export function adminDetailProjection(resource: AdminResource): Projection {
-    return pathsProjection([...detailMetadata(resource), ...resource.fields.map(field => field.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : [])]);
+    return pathsProjection([...detailMetadata(resource), ...resource.fields.map(field => field.name), ...(resource.model === 'User' ? ['selfClosedAt', 'email'] : []), ...(resource.model==='Resource'?['officialReference']:[])]);
 }
 
 export function adminFormViewSnapshot(resource: AdminResource, plain: Doc): Doc {
     const result: Doc = {};
-    for (const field of resource.fields) set(result, field.name, editorValue(field, read(plain, field.name)));
+    for (const field of resource.fields) {
+        const value=resource.model==='Resource'&&field.name.startsWith('officialReference.')
+            ?read({officialReference:reviewedOfficialResourceMetadata(plain.officialReference)},field.name):read(plain,field.name);
+        set(result, field.name, editorValue(field, value));
+    }
     return result;
 }
 export function adminDetailViewSnapshot(resource: AdminResource, plain: Doc): Doc {
@@ -94,5 +101,6 @@ export function adminDetailViewSnapshot(resource: AdminResource, plain: Doc): Do
         if (scalar(value)) set(result, path, value);
     }
     if (resource.model === 'User' && isClosedAccountTombstone(plain)) result.closedAccount = true;
+    if(resource.model==='Resource'&&hasOfficialResourceMarker(plain))result.officialResourceLocked=true;
     return result;
 }

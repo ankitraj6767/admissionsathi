@@ -1,3 +1,4 @@
+import { publicPhoneContact, publicEmailContact, publicWhatsappContact } from '@/lib/public-settings';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
@@ -20,17 +21,12 @@ export const metadata: Metadata = buildMetadata({
 
 const BREADCRUMBS: BreadcrumbItem[] = [{ label: 'Home', href: '/' }, { label: 'Contact us' }];
 
-/** Strips spaces and dashes so a display number is safe inside tel:/wa.me links. */
-function dialable(value: string): string {
-    return value.replace(/[^\d+]/g, '');
-}
-
 export default async function ContactPage() {
     const settings = await getLayoutSettings();
 
-    const phone = readString(settings, 'contact.phone', '');
-    const email = readString(settings, 'contact.email', '');
-    const whatsapp = readString(settings, 'contact.whatsappNumber', '');
+    const phone = publicPhoneContact(readString(settings,'contact.phone',''));
+    const email = publicEmailContact(readString(settings,'contact.email',''));
+    const whatsapp = publicWhatsappContact(readString(settings,'contact.whatsappNumber',''));
     const address = readString(settings, 'contact.address', '');
     const hours = readString(settings, 'contact.workingHours', '');
     const consentText = readString(
@@ -74,10 +70,10 @@ export default async function ContactPage() {
                                                 Phone
                                             </span>
                                             <a
-                                                href={`tel:${dialable(phone)}`}
+                                                href={phone.href}
                                                 className="block break-words text-[14px] font-extrabold text-navy-700 hover:text-orange"
                                             >
-                                                {phone}
+                                                {phone.display}
                                             </a>
                                         </span>
                                 </li>
@@ -91,7 +87,7 @@ export default async function ContactPage() {
                                                 WhatsApp
                                             </span>
                                             <a
-                                                href={`https://wa.me/${dialable(whatsapp).replace(/^\+/, '')}`}
+                                                href={whatsapp.href}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="block break-words text-[13.5px] font-bold text-navy-700 hover:text-orange"
@@ -110,10 +106,10 @@ export default async function ContactPage() {
                                                 Email
                                             </span>
                                             <a
-                                                href={`mailto:${email}`}
+                                                href={email.href}
                                                 className="block break-words text-[13.5px] font-bold text-navy-700 hover:text-orange"
                                             >
-                                                {email}
+                                                {email.display}
                                             </a>
                                         </span>
                                 </li>

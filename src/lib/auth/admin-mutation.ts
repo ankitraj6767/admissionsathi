@@ -69,6 +69,7 @@ export function authorizeAdminMutation(
     resolveEffective = resolvePermissions,
 ): void {
     ensureAdminStaff(actor);
+    if(resource.model==='Resource'&&!can(actor,'resource.manage'))throw new AuthorizationError('Managing resources requires resource.manage.');
     if (Object.hasOwn(values, 'status') && typeof values.status === 'string') {
         validateBulkAdminStatus(resource, values.status);
     }

@@ -13,8 +13,8 @@ const explorer=()=>within(screen.getByRole('region',{name:'Search all reviewed n
 describe('shared notice discovery',()=>{
     it('shows exact aggregate counts, distinct jump targets and no duplicate search inputs',()=>{
         render(<InstitutionNoticeExplorer {...props}/>);
-        expect(total).toBe(76);
-        expect(props.regional).toHaveLength(45);
+        expect(total).toBe(88);
+        expect(props.regional).toHaveLength(57);
         expect(explorer().getByRole('status').textContent).toBe(`Matching ${total} of ${total} reviewed references`);
         expect(screen.getAllByRole('searchbox')).toHaveLength(1);
         for(const a of within(screen.getByRole('navigation',{name:'Jump to matching notice groups'})).getAllByRole('link')){
@@ -64,9 +64,9 @@ describe('shared notice discovery',()=>{
         render(<InstitutionNoticeExplorer {...props}/>);
         fireEvent.change(explorer().getByLabelText('Institution group'),{target:{value:'regional'}});
         fireEvent.change(explorer().getByRole('searchbox'),{target:{value:'IISER'}});
-        expect(explorer().getByRole('status').textContent).toContain('Matching 7 of 76');
+        expect(explorer().getByRole('status').textContent).toContain('Matching 7 of 88');
         const regional=within(screen.getByRole('region',{name:'Regional institution notices: 2026–27 and 2027'}));
-        expect(regional.getByRole('status').textContent).toContain('Showing 7 of 45');
+        expect(regional.getByRole('status').textContent).toContain('Showing 7 of 57');
         expect(regional.getAllByText(/6 Jun 2027/)).toHaveLength(7);
         expect(screen.getAllByRole('searchbox')).toHaveLength(1);
         expect(screen.queryByRole('link',{name:/apply now/i})).toBeNull();

@@ -73,5 +73,7 @@ describe('account export self-closure defense', () => {
         expect(result.account).toMatchObject({ email: initial.email, credentialVersion: 3 });
         expect(Object.keys(result.sections)).toHaveLength(8);
         expect(mock.find.mock.calls.every(([query]) => String(query.user) === id)).toBe(true);
+        expect(mock.find.mock.calls.some(([,projection]) => projection === 'collegeSlugs title shareExpiresAt shareRevokedAt createdAt updatedAt')).toBe(true);
+        expect(JSON.stringify(mock.find.mock.calls)).not.toContain('guestRevocationHash');
     });
 });

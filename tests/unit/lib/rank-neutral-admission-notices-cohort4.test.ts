@@ -4,7 +4,7 @@ import {rankNeutralAdmissionNotices,validateRankNeutralAdmissionNotices,rankNeut
 describe('medical and agricultural official admission references',()=>{
  it('matches 12 new campuses and six dated milestones, maintaining source-only scope',()=>{
    const rows=validateRankNeutralAdmissionNotices(data).rows;
-   expect(rows).toHaveLength(12);expect(rows.flatMap(r=>r.milestones)).toHaveLength(6);expect(rankNeutralAdmissionNotices).toHaveLength(45);
+   expect(rows).toHaveLength(12);expect(rows.flatMap(r=>r.milestones)).toHaveLength(6);expect(rankNeutralAdmissionNotices).toHaveLength(57);
    const find=(id:string)=>rows.find(row=>row.sourceId===id)!;
    expect(find('issuer-aiims-nagpur').milestones).toEqual([]);
    expect(find('issuer-aiims-bathinda').milestones).toEqual([]);

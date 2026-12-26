@@ -5,7 +5,7 @@ import { getResourceBySlug, searchResourcePassages } from '@/db/repositories/con
 it('AI retrieval requires exact public, free scalar access flags before reading protected body fields',async()=>{
     await searchResourcePassages(['paper'],3);
     const [,filter,options]=mocks.read.mock.calls[0];
-    expect(filter).toMatchObject({status:'published',isDeleted:false,isFree:true,requiresLogin:false,$expr:{$and:[{$eq:['$isFree',true]},{$eq:['$requiresLogin',false]}]}});
+    expect(filter).toMatchObject({status:'published',isDeleted:false,isFree:true,requiresLogin:false,officialReference:{$exists:false},$expr:{$and:[{$eq:['$isFree',true]},{$eq:['$requiresLogin',false]}]}});
     expect(options.projection).toMatchObject({contentHtml:1,title:1,description:1});
     expect(options.projection).not.toHaveProperty('fileUrl');
     expect(options.projection).not.toHaveProperty('videoUrl');

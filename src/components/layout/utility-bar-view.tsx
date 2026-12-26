@@ -2,7 +2,7 @@
 
 import { Compass, Mail, Phone, Smartphone } from 'lucide-react';
 import { LiveClock } from './live-clock';
-import { publicDestination, publicPhone } from '@/lib/public-settings';
+import { publicDestination, publicPhoneContact, publicEmailContact } from '@/lib/public-settings';
 
 interface UtilityBarProps {
     message: string;
@@ -17,7 +17,8 @@ interface UtilityBarProps {
 export function UtilityBarView({ message, showApp, androidUrl, iosUrl, email, phone }: UtilityBarProps) {
     const android = showApp ? publicDestination(androidUrl) : '';
     const ios = showApp ? publicDestination(iosUrl) : '';
-    const contact = publicPhone(phone);
+    const contact = publicPhoneContact(phone);
+    const mailbox=publicEmailContact(email);
 
     return (
         <div className="border-b border-line bg-navy-50">
@@ -30,7 +31,7 @@ export function UtilityBarView({ message, showApp, androidUrl, iosUrl, email, ph
                 ) : null}
                 <LiveClock className="hidden items-center justify-center gap-1.5 whitespace-nowrap xl:flex" />
 
-                {(android || ios || email || contact) ? (
+                {(android || ios || mailbox || contact) ? (
                     <div className="hidden min-w-0 flex-wrap items-center gap-x-3 gap-y-1 md:flex xl:gap-x-4">
                         {android || ios ? (
                             <div className="flex items-center gap-2">
@@ -39,16 +40,16 @@ export function UtilityBarView({ message, showApp, androidUrl, iosUrl, email, ph
                                 {ios ? <a href={ios} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-800 hover:underline">iOS app</a> : null}
                             </div>
                         ) : null}
-                        {email ? (
-                            <a href={`mailto:${email}`} className="flex min-w-0 items-center gap-1.5 hover:underline">
+                        {mailbox ? (
+                            <a href={mailbox.href} className="flex min-w-0 items-center gap-1.5 hover:underline">
                                 <Mail className="h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />
-                                <span className="min-w-0 break-words">{email}</span>
+                                <span className="min-w-0 break-words">{mailbox.display}</span>
                             </a>
                         ) : null}
                         {contact ? (
-                            <a href={`tel:${contact.replace(/[^+\d]/g, '')}`} className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-navy-800 hover:underline" data-analytics="phone_click">
+                            <a href={contact.href} className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-navy-800 hover:underline" data-analytics="phone_click">
                                 <Phone className="h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />
-                                <span>{contact}</span>
+                                <span>{contact.display}</span>
                             </a>
                         ) : null}
                     </div>

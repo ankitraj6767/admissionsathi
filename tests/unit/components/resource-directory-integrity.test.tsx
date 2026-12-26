@@ -6,6 +6,8 @@ vi.mock('@/db/repositories/content.repository',()=>({listResources:mocks.list}))
 vi.mock('@/db/repositories/exam.repository',()=>({listPublishedExamOptions:mocks.options,findResourceExamOptionBySlug:mocks.exam}));
 vi.mock('@/db/repositories/base.repository',()=>({toPlain:(value:unknown)=>value}));
 vi.mock('@/lib/cache',()=>({cached:(fn:unknown)=>fn,CACHE_TAGS:{exams:'exams',resources:'resources'},CACHE_TTL:{long:60,medium:60}}));
+import catalogue from '../../../data/verified/official-exam-resource-catalogue.json';
+import {officialResourceMetadata} from '@/lib/official-resource-reference';
 import {ResourceListing} from '@/components/resources/resource-listing';
 import {markReadFailure} from '@/lib/db-read-context';
 const result=(items:unknown[]=[],total=items.length,page=1)=>({items,total,page,pageSize:15,totalPages:Math.max(1,Math.ceil(total/15))});
@@ -30,6 +32,23 @@ describe('exact resource directory discovery',()=>{
         expect(container.innerHTML).not.toContain('share=token');
         expect(container.querySelector('input[name="exam"]')).toHaveValue('jee-main');
         expect(screen.getByRole('link',{name:/Remove Linked exam filter: JEE Main/}).getAttribute('href')).not.toContain('exam=');
+    });
+    it('shows issuer provenance only as a candidate; no source URL or access claim before live detail verification',async()=>{
+        const source=catalogue.records[0] as Parameters<typeof officialResourceMetadata>[0];
+        mocks.list.mockResolvedValue(result([
+            {_id:'one',...source,status:'published',isDeleted:false,isFree:null,requiresLogin:null,officialReference:officialResourceMetadata(source)},
+            {_id:'two',slug:'conflicting-reference',title:'Conflicting marker',type:'guide',isFree:true,requiresLogin:true,officialReference:{sourceId:'wrong'},questionCount:10},
+            {_id:'three',slug:'null-reference',title:'Null marker',type:'guide',isFree:true,requiresLogin:false,officialReference:null},
+        ]));
+        const {container}=render(await ResourceListing({...props,searchParams:{}}));
+        expect(screen.getAllByText('Issuer reference · verify details')).toHaveLength(3);
+        expect(screen.getByText(`Issuer: ${source.issuer}`)).toBeTruthy();
+        expect(screen.getByText(new RegExp(source.periodLabel))).toBeTruthy();
+        expect(screen.queryByText('Free')).toBeNull();
+        expect(screen.queryByText('Login required')).toBeNull();
+        expect(screen.queryByText('10 Qs')).toBeNull();
+        expect(container.innerHTML).not.toContain(source.externalUrl);
+        expect(screen.getByRole('link',{name:`View resource: ${source.title}`})).toHaveAttribute('href',`/guides/${source.slug}`);
     });
     it('fails closed on repeated, invalid or conflicting typed route filters without querying broad results',async()=>{
         render(await ResourceListing({...props,basePath:'/guides',type:'guide',searchParams:{type:'ebook',year:['2026','2027'],q:'application'}}));

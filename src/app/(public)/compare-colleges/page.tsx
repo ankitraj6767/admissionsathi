@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { randomUUID } from 'node:crypto';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -6,6 +7,8 @@ import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState } from '@/components/ui/primitives';
 import { ComparisonToolbar } from '@/components/colleges/comparison-toolbar';
+import { OwnerExpiringShare, type OwnerShareAccountStatus } from '@/components/colleges/owner-expiring-share';
+import { getCurrentActor } from '@/lib/auth/session';
 import { ComparisonMatrix } from '@/components/colleges/comparison-matrix';
 import { ComparisonSpreadsheetDownload } from '@/components/colleges/comparison-spreadsheet-download';
 import { buildPublicComparisonSpreadsheet } from '@/lib/public-comparison-spreadsheet';
@@ -67,6 +70,11 @@ export default async function CompareCollegesPage({
     const selected = comparison?.colleges ?? [];
     const failedCatalogue = comparison?.catalogueAvailable === false || comparison?.availability === 'unavailable';
     const partial = comparison?.availability === 'partial';
+    const shareAccountStatus: OwnerShareAccountStatus | null = selected.length >= 2 && !failedCatalogue
+        ? await getCurrentActor().then(actor => actor ? 'signed-in' as const : 'guest' as const).catch(() => 'unavailable' as const)
+        : null;
+    // A fresh server render must not retain a one-time token across account or page refreshes.
+    const shareRenderKey = shareAccountStatus ? randomUUID() : '';
     const suggestions = selected.length === 0 && !failedCatalogue ? await withHealthyReads(async()=>toPlain(await listFeaturedColleges(6))).catch(error=>{if(error instanceof UncacheableRead)return null;throw error;}) : [];
     const missing = sharedUnavailable + slugs.length - selected.length;
 
@@ -93,6 +101,12 @@ export default async function CompareCollegesPage({
                     names={Object.fromEntries(selected.map((college) => [college.slug, college.shortName ?? college.name]))}
                     canRestore={!explicit}
                 />
+                {shareAccountStatus && <OwnerExpiringShare
+                    key={shareRenderKey}
+                    slugs={selected.map(college=>college.slug)}
+                    names={Object.fromEntries(selected.map(college=>[college.slug,college.shortName??college.name]))}
+                    accountStatus={shareAccountStatus}
+                />}
 
                 {(failedCatalogue || partial) && <p role="status" className="print:hidden rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm font-medium text-orange-700">{failedCatalogue ? 'Comparison catalogue temporarily unavailable. We cannot determine whether the selected colleges are still available.' : 'Some evidence reads are temporarily unavailable. Values that could not be retrieved are unknown, not zero.'}</p>}
                 {explicit && !failedCatalogue && (missing > 0 || slugs.length === 0) && (

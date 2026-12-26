@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import further from '../../data/verified/rank-neutral-admission-notices-5.json';
 import medicalAgri from '../../data/verified/rank-neutral-admission-notices-4.json';
 import specialist from '../../data/verified/rank-neutral-admission-notices-3.json';
 import fourth from '../../data/verified/official-institution-identities-4.json';
@@ -43,7 +44,7 @@ function approvedSource(raw:string,website:string){
 /** Static, exact source identity only. No DB row, admission status, rank, seat or eligibility inference. */
 export function validateRankNeutralAdmissionNotices(input:unknown){
     const decoded=schema.parse(input);
-    const reviewed=[manifest,supplemental,specialist,medicalAgri].map(value=>schema.parse(value)).find(value=>JSON.stringify(value)===JSON.stringify(decoded));
+    const reviewed=[manifest,supplemental,specialist,medicalAgri,further].map(value=>schema.parse(value)).find(value=>JSON.stringify(value)===JSON.stringify(decoded));
     if(!reviewed)throw new Error('Unreviewed admission source snapshot');
     const seen=new Set<string>(),sourceIds=new Set<string>();
     for(const row of decoded.rows) {
@@ -68,13 +69,13 @@ export function validateRankNeutralAdmissionNotices(input:unknown){
         if((!approvedSource(row.sourceUrl,id.website)&&!verifiedAlias(row.sourceUrl)&&!specialistAlias(row.sourceUrl))||(row.relatedUrl&&!approvedSource(row.relatedUrl,id.website)&&!verifiedAlias(row.relatedUrl)&&!specialistAlias(row.relatedUrl))
             ||(row.noticeDate&&row.noticeDate>decoded.reviewedOn))throw new Error('Unreviewed issuer source');
     }
-    if(decoded.rows.flatMap(r=>r.milestones).length!==(decoded.scope===specialist.scope?32:decoded.scope===medicalAgri.scope?6:15))throw new Error('Incomplete source dates');
+    if(decoded.rows.flatMap(r=>r.milestones).length!==(decoded.scope===further.scope?30:decoded.scope===specialist.scope?32:decoded.scope===medicalAgri.scope?6:15))throw new Error('Incomplete source dates');
     return decoded;
 }
 let data:ReturnType<typeof validateRankNeutralAdmissionNotices>|null=null;
 try{
     const base=validateRankNeutralAdmissionNotices(manifest),extra=validateRankNeutralAdmissionNotices(supplemental),newRows=validateRankNeutralAdmissionNotices(specialist).rows;
-    const rows=[...base.rows,...extra.rows,...newRows,...validateRankNeutralAdmissionNotices(medicalAgri).rows];
+    const rows=[...base.rows,...extra.rows,...newRows,...validateRankNeutralAdmissionNotices(medicalAgri).rows,...validateRankNeutralAdmissionNotices(further).rows];
     if(new Set(rows.map(r=>r.sourceId)).size!==rows.length)throw new Error('Duplicate cross-cohort institution');
     data={...base,rows};
 }catch{/* fail closed */}

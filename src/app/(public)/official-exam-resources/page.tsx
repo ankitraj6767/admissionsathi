@@ -27,7 +27,7 @@ export default function OfficialExamResourcesPage() {
                 <aside aria-labelledby="official-resource-policy" className="rounded-2xl border border-line bg-white p-5 shadow-card">
                     <h2 id="official-resource-policy" className="font-extrabold text-ink">Verified links, not copied test content</h2>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                        Source pages reviewed <time dateTime={OFFICIAL_EXAM_RESOURCES_REVIEWED_ON}>26 December 2026</time>. This directory links to official issuers; it does not host their question papers or create mock exams. A listed source may require navigating an archive, following the issuer’s link or checking for publication. Availability can change and not every individual file or linked practice interface has been tested.
+                        Source pages reviewed <time dateTime={OFFICIAL_EXAM_RESOURCES_REVIEWED_ON}>26 December 2026</time>. This directory links to official issuers; it does not host their question papers or create mock exams. A listed source may require navigating an archive, following the issuer’s link or checking for publication. Availability can change and not every individual file or linked practice interface has been tested. Free access, costs and sign-in requirements are not verified; check each issuer’s terms.
                     </p>
                     <p className="mt-2 text-sm leading-relaxed text-ink-soft">Historical material is not a confirmed current syllabus or pattern. For exams named by admission cycle, the examination may already have occurred in the previous calendar year.</p>
                 </aside>

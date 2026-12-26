@@ -2,6 +2,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SafeLink } from '@/components/shared/safe-link';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { EXAM_RESOURCE_AVAILABILITY, EXAM_RESOURCE_KINDS, examResourceYearLabel, type ExamResource } from '@/config/official-exam-resources';
+import { officialExamResourceHref } from '@/lib/official-exam-resource-links';
 import { examPreparationSources, type ExamPreparationSection } from '@/lib/exam-preparation-sources';
 
 function SourceCards({ rows }: { rows: readonly ExamResource[] }) {
@@ -44,7 +45,8 @@ export function ExamPreparationSources({ slug, examYear, section, officialPortal
             {other.length > 0 && <SourceCards rows={other}/>}
             <div className="flex flex-wrap gap-2">
                 <SafeLink href={officialPortal} className="min-h-11 rounded-xl bg-navy px-3 py-2 text-sm font-bold text-white hover:bg-navy-800" fallback={<p className="text-xs text-ink-soft">Official exam portal not recorded.</p>}>Check conducting body updates</SafeLink>
-                <Link href="/official-exam-resources" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700">Browse all reviewed exam resources →</Link>
+                <Link href={officialExamResourceHref({exam:slug,kind:section})} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700">Browse related reviewed exam resources →</Link>
+                {section==='papers'&&[...cycle,...earlier,...other].some(row=>row.kind==='mock')&&<Link href={officialExamResourceHref({exam:slug,kind:'mock'})} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700">Browse reviewed mock references →</Link>}
                 <Link href="/admission-planner" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700">Plan my preparation →</Link>
             </div>
         </div>

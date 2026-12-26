@@ -913,6 +913,7 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
         columns: [
             { name: 'title', label: 'Resource' },
             { name: 'type', label: 'Type', type: 'badge' },
+            { name: 'officialReference.sourceId', label: 'Reviewed issuer reference' },
             { name: 'relatedExamName', label: 'Exam' },
             { name: 'year', label: 'Year', type: 'number' },
             { name: 'downloadCount', label: 'Downloads', type: 'number' },
@@ -920,6 +921,13 @@ export const ADMIN_RESOURCES: Record<string, AdminResource> = {
         ],
         fields: [
             { name: 'title', label: 'Title', type: 'text', required: true, group: 'Basics', colSpan: 2 },
+            { name: 'officialReference.sourceId', label: 'Reviewed source ID', type: 'text', readOnly: true, group: 'Issuer reference', help: 'Source-only metadata; no local material or price/entitlement. Publish individually after exact source review.' },
+            { name: 'officialReference.issuer', label: 'Issuer', type: 'text', readOnly: true, group: 'Issuer reference' },
+            { name: 'officialReference.resourceKind', label: 'Resource reference kind', type: 'text', readOnly: true, group: 'Issuer reference' },
+            { name: 'officialReference.periodLabel', label: 'Source period', type: 'text', readOnly: true, group: 'Issuer reference' },
+            { name: 'officialReference.reviewedOn', label: 'Source reviewed on', type: 'text', readOnly: true, group: 'Issuer reference' },
+            { name: 'officialReference.availability', label: 'Issuer source format', type: 'text', readOnly: true, group: 'Issuer reference' },
+            { name: 'officialReference.accessScope', label: 'Issuer access terms', type: 'text', readOnly: true, group: 'Issuer reference' },
             { name: 'slug', label: 'Slug', type: 'slug', required: true, group: 'Basics' },
             { name: 'type', label: 'Type', type: 'select', options: RESOURCE_TYPES, required: true, group: 'Basics' },
             { name: 'relatedExam', label: 'Related exam', type: 'reference', refModel: 'Exam', refLabelField: 'shortName', group: 'Basics' },

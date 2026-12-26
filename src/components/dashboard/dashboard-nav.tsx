@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 const LINKS = [
     { href: '/dashboard', label: 'Overview', icon: 'LayoutDashboard' },
     { href: '/dashboard/saved', label: 'Saved items', icon: 'Bookmark' },
+    { href: '/dashboard/comparison-shares', label: 'Comparison shares', icon: 'Share2' },
     { href: '/dashboard/bookings', label: 'My bookings', icon: 'CalendarCheck' },
     { href: '/dashboard/predictions', label: 'Predictor history', icon: 'Target' },
     { href: '/dashboard/loans', label: 'Loan calculations', icon: 'Calculator' },

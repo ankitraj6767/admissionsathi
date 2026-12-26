@@ -1,6 +1,7 @@
 import type { NextAuthConfig } from 'next-auth';
 import { credentialVersion } from './credential-version';
 import { safeAuthLogger } from './safe-logging';
+import { safeAuthCallbackRedirect } from './login-return';
 import { isUnsafeProductionAuthSecret } from './secret-safety';
 
 /**
@@ -33,6 +34,7 @@ export const authConfig = {
     logger: safeAuthLogger,
     providers: [],
     callbacks: {
+        redirect({ url, baseUrl }) { return safeAuthCallbackRedirect(url, baseUrl); },
         /**
          * Coarse route protection. Fine-grained permission checks always run again
          * inside Server Actions / services — never rely on this alone.

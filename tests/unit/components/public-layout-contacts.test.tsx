@@ -38,12 +38,12 @@ describe('public contact controls', () => {
 
     it('retains configured contact channels and genuine social profile icons', () => {
         const html = renderToStaticMarkup(<SiteFooterView {...footer}
-            phone="+91 91234 56789" email="help@example.com" address="Configured office"
+            phone="+91 91234 56789" email="help@example.edu" address="Configured office"
             androidUrl="https://play.google.com/store/apps/details?id=org.example.app"
             socialUrls={{ 'social.instagram': 'https://instagram.com/example', 'social.youtube': 'https://youtube.com/@example' }}
         />);
         expect(html).toContain('href="tel:+919123456789"');
-        expect(html).toContain('href="mailto:help@example.com"');
+        expect(html).toContain('href="mailto:help@example.edu"');
         expect(html).toContain('Configured office');
         expect(html).toContain('data-brand-icon="instagram"');
         expect(html).toContain('href="https://instagram.com/example"');
@@ -51,6 +51,15 @@ describe('public contact controls', () => {
         expect(html).toContain('href="https://play.google.com/store/apps/details?id=org.example.app"');
     });
 
+    it('uses generated contact URIs (not extension concatenation or raw mail headers) and hides invalid direct props',()=>{
+        const genuine=renderToStaticMarkup(<UtilityBarView message="Explore" showApp={false} androidUrl="" iosUrl="" email="help+ug@college.edu" phone="+91 (11) 2659-1234 ext 23"/>);
+        expect(genuine).toContain('href="tel:+911126591234;ext=23"');
+        expect(genuine).toContain('href="mailto:help%2Bug@college.edu"');
+        const invalid=renderToStaticMarkup(<SiteFooterView {...footer} phone="*123#" email="office@college.edu?bcc=private"/>);
+        expect(invalid).not.toContain('tel:');expect(invalid).not.toContain('mailto:');expect(invalid).not.toContain('bcc=private');
+        const wrongChat=renderToStaticMarkup(<StickyCta {...sticky} whatsappUrl="https://unrelated.edu/919876543210"/>);
+        expect(wrongChat).not.toContain('unrelated.edu');
+    });
     it('does not render generic app destinations in the utility bar', () => {
         const html = renderToStaticMarkup(<UtilityBarView message="Explore" showApp
             androidUrl="https://play.google.com/" iosUrl="https://www.apple.com/app-store/"

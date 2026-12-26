@@ -13,6 +13,14 @@ describe('resource access policy',()=>{
         expect(resourceAccessLabel({isFree:false})).toBe('Paid · price not confirmed');
         expect(resourceAccessLabel({isFree:false,price:550})).toBe('Paid · recorded price ₹550');
     });
+    it('treats any issuer marker as non-entitled even with contradictory legacy access flags',()=>{
+        expect(resourceAccess({isFree:true,requiresLogin:false,officialReference:undefined})).toBe('public');
+        for(const officialReference of [{sourceId:'known'}, {}, false, 'bad', null]) {
+            expect(resourceAccess({isFree:true,requiresLogin:false,officialReference})).toBe('unknown');
+            expect(resourceAccess({isFree:true,requiresLogin:true,officialReference})).toBe('unknown');
+            expect(resourceAccessLabel({isFree:false,price:500,officialReference})).toBe('Access terms not recorded');
+        }
+    });
     it('accepts HTTPS and explicitly local files only, rejects credentials and non-web schemes',()=>{
         expect(resourceAssetHref('/uploads/paper.pdf',true)).toBe('/uploads/paper.pdf');
         expect(resourceAssetHref('/uploads/paper.pdf')).toBeNull();

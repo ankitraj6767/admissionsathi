@@ -1,5 +1,6 @@
 import { BOOKING_STUDENT_FIELDS, bookingStudentFieldsLocked } from '@/lib/admin/booking-confirmation';
 import { importedCollegeAttribution, COLLEGE_HISTORICAL_LOCK_FIELDS, canonicalHistoricalRanking, exactCanonicalHistoricalRanking, CANONICAL_RANKING_FIELDS } from '@/lib/admin/historical-nirf-integrity';
+import { OFFICIAL_RESOURCE_LOCK_FIELDS } from '@/lib/official-resource-integrity';
 import { ResourceForm } from './resource-form';
 import { lockedReferenceFields } from '@/lib/admin/reference-access';
 import type { SessionActor } from '@/lib/auth/rbac';
@@ -32,7 +33,9 @@ export async function ResourceFormLoader({
   const historicalCollege = resource.model === 'College' && mode === 'edit' && importedCollegeAttribution(initialValues);
   const historicalRanking = resource.model === 'Ranking' && mode === 'edit' ? canonicalHistoricalRanking(initialValues) : undefined;
   const exactRanking = historicalRanking && exactCanonicalHistoricalRanking(initialValues,historicalRanking);
-  const fields = resource.fields.map(field => {
+  const officialResource=resource.model==='Resource'&&mode==='edit'&&initialValues.officialResourceLocked===true;
+  const fields = resource.fields.filter(field=>resource.model!=='Resource'||officialResource||field.group!=='Issuer reference').map(field => {
+    if(officialResource&&(OFFICIAL_RESOURCE_LOCK_FIELDS as readonly string[]).includes(field.name))return {...field,readOnly:true,required:false,help:'Reviewed issuer-source reference. Local material, access flags and source identity cannot be edited here.'};
     const submittedBooking = resource.model === 'CounsellingBooking' && mode === 'edit' && bookingStudentFieldsLocked(initialValues) && (BOOKING_STUDENT_FIELDS as readonly string[]).includes(field.name);
     const importedIdentity = historicalCollege && (COLLEGE_HISTORICAL_LOCK_FIELDS as readonly string[]).includes(field.name);
     const pinnedRank = historicalRanking && ((exactRanking && (CANONICAL_RANKING_FIELDS as readonly string[]).includes(field.name)) || (field.name === 'status' && initialValues.status === 'active'));

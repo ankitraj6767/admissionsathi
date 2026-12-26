@@ -5,7 +5,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { CalendarCheck, ChevronDown, ChevronUp, MessageCircle, Phone } from 'lucide-react';
 import { track } from '@/lib/analytics/client';
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events';
-import { publicDestination, publicPhone } from '@/lib/public-settings';
+import { publicDestination, publicPhoneContact, publicWhatsappUrl } from '@/lib/public-settings';
 import { cn } from '@/lib/utils';
 
 function safeAction(value?: string): string {
@@ -29,8 +29,8 @@ export function StickyCta({
     whatsappLabel: string;
     whatsappSubLabel: string;
 }) {
-    const contactPhone = publicPhone(phone);
-    const contactWhatsapp = safeAction(whatsappUrl);
+    const contactPhone = publicPhoneContact(phone);
+    const contactWhatsapp = publicWhatsappUrl(whatsappUrl);
     const configuredCta = safeAction(ctaUrl);
     const [expanded, setExpanded] = useState(false);
     const [formInView, setFormInView] = useState(false);
@@ -84,11 +84,11 @@ export function StickyCta({
                 )}
                 <div id={controlsId} hidden={!expanded} className={cn('min-w-0 flex-1 flex-wrap items-center gap-1.5 sm:gap-2 md:flex-none', expanded ? 'flex' : 'hidden')}>
                     {showCall && contactPhone ? (
-                        <a href={`tel:${contactPhone.replace(/[^+\d]/g, '')}`} aria-label={callLabel + ': ' + contactPhone}
+                        <a href={contactPhone.href} aria-label={callLabel + ': ' + contactPhone.display}
                             onClick={() => track({ name: ANALYTICS_EVENTS.phoneClick, properties: { placement: 'sticky_cta' } })}
                             className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white/10 px-2 text-white focus-visible:outline-2 focus-visible:outline-white">
                             <Phone className="h-4 w-4 shrink-0" aria-hidden />
-                            <span className="hidden max-w-[8rem] break-words text-xs leading-tight lg:block">{callLabel}<span className="block font-bold">{contactPhone}</span></span>
+                            <span className="hidden max-w-[8rem] break-words text-xs leading-tight lg:block">{callLabel}<span className="block font-bold">{contactPhone.display}</span></span>
                         </a>
                     ) : null}
                     {showWhatsapp && contactWhatsapp ? (

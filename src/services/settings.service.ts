@@ -6,31 +6,33 @@ import {
     upsertSetting,
 } from '@/db/repositories/settings.repository';
 import { SETTING_DEFAULTS } from '@/config/settings-schema';
-import { sanitizePublicSettings } from '@/lib/public-settings';
+import { sanitizePublicSettings, publicPhoneContact, publicEmailContact, publicWhatsappContact } from '@/lib/public-settings';
 import { readSubmittedSettingValue } from '@/lib/settings-payload';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
-import { markReadFailure } from '@/lib/db-read-context';
+import { markReadFailure, withHealthyReads } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 
 export type PublicSettings = Record<string, unknown>;
 
 export async function readPublicSettings(): Promise<PublicSettings> {
     try {
-        const stored = await getPublicSettings();
+        const stored = await withHealthyReads(getPublicSettings);
         return sanitizePublicSettings({ ...SETTING_DEFAULTS, ...stored });
     } catch (error) {
         markReadFailure();
         logger.error('settings.load_failed', {
             error: error instanceof Error ? error.message : String(error),
         });
-        return sanitizePublicSettings(SETTING_DEFAULTS);
+        // An unavailable stored map may have explicitly cleared a channel;
+        // default branding/content remain useful, direct contact claims do not.
+        return sanitizePublicSettings({ ...SETTING_DEFAULTS, 'contact.phone':'', 'contact.email':'', 'contact.whatsappNumber':'' });
     }
 }
 
 // Settings-only consumers include the manifest, auth screens and admin area.
 const loadPublicSettings = cached(
     readPublicSettings,
-    ['public-settings-v2'],
+    ['public-settings-v3-safe-contact-channels'],
     { tags: [CACHE_TAGS.settings], revalidate: CACHE_TTL.long },
 );
 
@@ -75,7 +77,8 @@ export type SaveSettingsResult =
         previous: Record<string, unknown>;
         next: Record<string, unknown>;
     }
-    | { ok: false; code: 'INVALID_JSON'; key: string; label: string };
+    | { ok: false; code: 'INVALID_JSON' | 'INVALID_NUMBER'; key: string; label: string }
+    | { ok: false; code: 'INVALID_CONTACT'; key: string; label: string; message: string };
 
 /**
  * Persists a batch of settings.
@@ -90,7 +93,7 @@ export async function saveSettings(
 ): Promise<SaveSettingsResult> {
     const definitions = await listEditableSettings();
 
-    let updated = 0;
+    const pending: {key:string;value:unknown}[] = [];
     const previous: Record<string, unknown> = {};
     const next: Record<string, unknown> = {};
 
@@ -103,7 +106,10 @@ export async function saveSettings(
 
         let value: unknown = raw;
         if (definition.valueType === 'boolean') value = raw === true || raw === 'true' || raw === 'on';
-        else if (definition.valueType === 'number') value = Number(raw);
+        else if (definition.valueType === 'number') {
+            value = Number(raw);
+            if(typeof value!=='number'||!Number.isFinite(value))return {ok:false,code:'INVALID_NUMBER',key,label:definition.label};
+        }
         else if (definition.valueType === 'json' && typeof raw === 'string') {
             try {
                 value = JSON.parse(raw) as unknown;
@@ -117,12 +123,24 @@ export async function saveSettings(
             value = sanitizeRichText(raw) ?? '';
         } else value = typeof raw === 'string' ? raw : String(raw ?? '');
 
+        const contactValidator=key==='contact.phone'?publicPhoneContact:key==='contact.email'?publicEmailContact:key==='contact.whatsappNumber'?publicWhatsappContact:null;
+        if(contactValidator){
+            // Do not rewrite or reject a legacy unchanged contact when editing
+            // unrelated settings; cleared contacts intentionally stay blank.
+            if(value===definition.value)continue;
+            if(typeof value==='string'&&!value.trim())value='';
+            else if(!contactValidator(value)){
+                const message=key==='contact.whatsappNumber'?'Enter an explicitly configured international WhatsApp number (including country code; no extension).':key==='contact.email'?'Enter one public mailbox without recipient or message parameters.':'Enter one callable support phone number, with an optional explicit extension.';
+                return {ok:false,code:'INVALID_CONTACT',key,label:definition.label,message};
+            }
+        }
         previous[key] = definition.value;
         next[key] = value;
-
-        await upsertSetting(key, value, actorId);
-        updated += 1;
+        pending.push({key,value});
     }
 
-    return { ok: true, updated, previous, next };
+    // Validate the complete requested batch before the first upsert. A later
+    // invalid JSON/contact field must not leave earlier settings changed.
+    for(const setting of pending)await upsertSetting(setting.key,setting.value,actorId);
+    return { ok: true, updated:pending.length, previous, next };
 }

@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, UserPlus } from 'lucide-react';
 import { signUpSchema } from '@/schemas/auth.schema';
+import { safeLoginReturn } from '@/lib/auth/login-return';
 import { loginAction, signUpAction } from '@/actions/auth.actions';
 import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input } from '@/components/ui/field';
@@ -23,7 +24,6 @@ export function SignupForm() {
     const {
         register,
         handleSubmit,
-        getValues,
         setError,
         formState: { errors, isSubmitting },
     } = useForm<FormValues>({
@@ -63,7 +63,7 @@ export function SignupForm() {
             callbackUrl: '/dashboard',
         });
         if (login.ok) {
-            router.push(login.data.redirectTo);
+            router.push(safeLoginReturn(login.data.redirectTo));
             router.refresh();
         }
     };

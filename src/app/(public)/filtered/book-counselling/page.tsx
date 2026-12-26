@@ -7,7 +7,7 @@ import { ReferredBookingForm } from '@/components/counselling/booking-form';
 import { NamedCounsellorUnavailable } from '@/components/counselling/named-counsellor-unavailable';
 import { counsellorRequestState, namedCounsellorParam, recordedCounsellorExperience, recordedCounsellorRating, supportedCounsellorModes } from '@/lib/counselling/public-profile';
 import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
-import { publicPhone } from '@/lib/public-settings';
+import { publicPhoneContact } from '@/lib/public-settings';
 import { COUNSELLING_TYPES } from '@/schemas/counselling.schema';
 import { getAvailableSlots, getPreferredCounsellor, getCounsellorDirectory } from '@/services/counselling-public.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
@@ -56,7 +56,7 @@ export default async function BookCounsellingPage({
     const slots=counsellor&&state==='request-preferences'?await getAvailableSlots(counsellor):undefined;
     const namedUnavailable=preferred.requested&&(!counsellor||state!=='request-preferences'||!slots?.length);
     const formOptions=namedUnavailable?null:await getLeadFormOptions();
-    const supportPhone=publicPhone(readString(settings,'contact.phone',''));
+    const supportPhone=publicPhoneContact(readString(settings,'contact.phone',''));
 
     return (
         <>
@@ -145,7 +145,7 @@ export default async function BookCounsellingPage({
 
                         <SectionCard title="Need more help?" icon="Phone">
                             {supportPhone ? (
-                                <a href={`tel:${supportPhone.replace(/[^+\d]/g, '')}`} className="block text-base font-extrabold text-navy-700">{supportPhone}</a>
+                                <a href={supportPhone.href} className="block text-base font-extrabold text-navy-700">{supportPhone.display}</a>
                             ) : null}
                             <Link href="/contact" className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-muted">
                                 Contact the team

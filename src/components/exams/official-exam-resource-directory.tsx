@@ -1,24 +1,41 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { EMPTY_OFFICIAL_RESOURCE_SELECTION, officialResourceSelectionHash, parseOfficialResourceSelection, type OfficialResourceSelection } from '@/lib/official-exam-resource-links';
 import {
     EXAM_RESOURCE_AVAILABILITY, EXAM_RESOURCE_EXAMS, EXAM_RESOURCE_KINDS,
     OFFICIAL_EXAM_RESOURCES, examResourceYearLabel, filterOfficialExamResources,
     type ExamResourceExam, type ExamResourceKind, type ExamResourceEdition,
 } from '@/config/official-exam-resources';
 
+const subscribe=(listener:()=>void)=>{
+    window.addEventListener('hashchange',listener);window.addEventListener('popstate',listener);
+    return ()=>{window.removeEventListener('hashchange',listener);window.removeEventListener('popstate',listener);};
+};
+const readHash=()=>window.location.hash;
+const serverHash=()=>'';
+
 const inputClass = 'mt-1 block min-h-11 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700';
 
 export function OfficialExamResourceDirectory() {
     const [query, setQuery] = useState('');
-    const [exam, setExam] = useState<ExamResourceExam | ''>('');
-    const [kind, setKind] = useState<ExamResourceKind | ''>('');
-    const [edition, setEdition] = useState<ExamResourceEdition | ''>('');
-    const resources = filterOfficialExamResources({ query, exam, kind, edition });
-    const hasFilters = Boolean(query || exam || kind || edition);
+    const searchRef=useRef<HTMLInputElement>(null);
+    const hash=useSyncExternalStore(subscribe,readHash,serverHash);
+    const {filters,invalid}=parseOfficialResourceSelection(hash);
+    const {exam,kind,edition}=filters;
+    const resources=invalid?[]:filterOfficialExamResources({query,exam,kind,edition});
+    const hasFilters=Boolean(query||exam||kind||edition||invalid);
 
-    function reset() {
-        setQuery(''); setExam(''); setKind(''); setEdition('');
+    function select(next:OfficialResourceSelection){
+        const target=officialResourceSelectionHash(next);
+        if(target===window.location.hash)return;
+        // Only reviewed enum choices enter the share URL. The typed search is
+        // kept in component memory and never included in browser history.
+        window.history.pushState(window.history.state,'',window.location.pathname+target);
+        window.dispatchEvent(new Event('hashchange'));
+    }
+    function reset(){
+        setQuery('');select(EMPTY_OFFICIAL_RESOURCE_SELECTION);searchRef.current?.focus();
     }
 
     return (
@@ -28,25 +45,25 @@ export function OfficialExamResourceDirectory() {
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))]">
                     <label className="min-w-0 text-xs font-bold text-ink">
                         Search title, exam or year
-                        <input type="search" value={query} maxLength={160} placeholder="e.g. GATE 2027 mock" onChange={(e) => setQuery(e.target.value)} className={inputClass} />
+                        <input ref={searchRef} type="search" value={query} maxLength={160} placeholder="e.g. GATE 2027 mock" onChange={(e) => setQuery(e.target.value)} className={inputClass} />
                     </label>
                     <label className="min-w-0 text-xs font-bold text-ink">
                         Exam
-                        <select value={exam} onChange={(e) => setExam(e.target.value as ExamResourceExam | '')} className={inputClass}>
+                        <select value={exam} onChange={(e) => select({...filters,exam:e.target.value as ExamResourceExam|''})} className={inputClass}>
                             <option value="">All exams</option>
                             {Object.entries(EXAM_RESOURCE_EXAMS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
                         </select>
                     </label>
                     <label className="min-w-0 text-xs font-bold text-ink">
                         Resource type
-                        <select value={kind} onChange={(e) => setKind(e.target.value as ExamResourceKind | '')} className={inputClass}>
+                        <select value={kind} onChange={(e) => select({...filters,kind:e.target.value as ExamResourceKind|''})} className={inputClass}>
                             <option value="">All types</option>
                             {Object.entries(EXAM_RESOURCE_KINDS).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
                         </select>
                     </label>
                     <label className="min-w-0 text-xs font-bold text-ink">
                         Cycle
-                        <select value={edition} onChange={(e) => setEdition(e.target.value as ExamResourceEdition | '')} className={inputClass}>
+                        <select value={edition} onChange={(e) => select({...filters,edition:e.target.value as ExamResourceEdition|''})} className={inputClass}>
                             <option value="">All cycles</option>
                             <option value="2027">2027 cycle</option>
                             <option value="historical">2026 and earlier</option>
@@ -55,17 +72,18 @@ export function OfficialExamResourceDirectory() {
                 </div>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <p role="status" aria-live="polite" className="text-sm text-ink-soft">
-                        Showing {resources.length} of {OFFICIAL_EXAM_RESOURCES.length} reviewed sources
+                        {invalid ? 'Some linked filters are invalid. Choose valid filters or clear them.' : `Showing ${resources.length} of ${OFFICIAL_EXAM_RESOURCES.length} reviewed sources`}
                     </p>
-                    {hasFilters ? <button type="button" onClick={reset} className="min-h-10 rounded-xl border border-line px-4 text-sm font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Clear filters</button> : null}
+                    {hasFilters ? <button type="button" onClick={reset} className="min-h-11 rounded-xl border border-line px-4 text-sm font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Clear filters</button> : null}
                 </div>
+                <p className="mt-3 text-xs leading-relaxed text-ink-soft">Exam, resource type and cycle can be shared in the page link. Typed search stays in this page only.</p>
             </div>
 
             {resources.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-line bg-white p-7 text-center">
-                    <h3 className="font-bold text-ink">No matching official resources reviewed</h3>
-                    <p className="mt-2 text-sm text-ink-soft">Try a different exam, year or resource type. This does not mean the issuer has no resources.</p>
-                    <button type="button" onClick={reset} className="mt-4 rounded-xl border border-line px-4 py-2 text-sm font-bold text-navy-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Show all resources</button>
+                    <h3 className="font-bold text-ink">{invalid?'Linked source filters need checking':'No matching official resources reviewed'}</h3>
+                    <p className="mt-2 text-sm text-ink-soft">{invalid?'The shared selection is not supported. No wider source search has been substituted.':'Try a different exam, year or resource type. This does not mean the issuer has no resources.'}</p>
+                    <button type="button" onClick={reset} className="mt-4 min-h-11 rounded-xl border border-line px-4 py-2 text-sm font-bold text-navy-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">Show all resources</button>
                 </div>
             ) : (
                 <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -84,8 +102,8 @@ export function OfficialExamResourceDirectory() {
                                 <p className={'rounded-xl border px-3 py-2 text-xs font-semibold ' + (resource.availability === 'pending' ? 'border-orange-200 bg-orange-50 text-ink' : 'border-line bg-muted/30 text-ink-soft')}>
                                     {EXAM_RESOURCE_AVAILABILITY[resource.availability]}
                                 </p>
-                                <a href={resource.url} className="mt-3 inline-block min-h-11 break-words rounded-xl bg-navy px-4 py-3 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`Open official source: ${resource.title}`}>
-                                    Open official source
+                                <a href={resource.url} referrerPolicy="no-referrer" className="mt-3 inline-block min-h-11 break-words rounded-xl bg-navy px-4 py-3 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" aria-label={`${resource.availability==='pending'?'Check issuer for publication':'Open official source'}: ${resource.title}`}>
+                                    {resource.availability==='pending'?'Check issuer for publication':'Open official source'}
                                 </a>
                                 <p className="mt-3 text-xs text-ink-soft">Reviewed <time dateTime={resource.checkedOn}>{resource.checkedOn}</time></p>
                             </div>

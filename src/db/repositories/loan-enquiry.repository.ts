@@ -2,6 +2,7 @@ import 'server-only';
 import { CounsellingBooking } from '@/db/models/counselling.model';
 import { Lead, type LeadDoc } from '@/db/models/lead.model';
 import { connectToDatabase } from '@/db/connect';
+import { isLoanHistoryPage, LOAN_ENQUIRY_PAGE_SIZE } from '@/lib/owner-loan-pagination';
 import { loanWithdrawalRevision, loanWithdrawalTimestamp } from '@/lib/finance/loan-withdrawal-revision';
 
 export type OwnerLoanEnquiryRow = Pick<LeadDoc, '_id' | 'reference' | 'status' | 'createdAt' | 'updatedAt' | 'ownerWithdrawnAt' | 'followUpAt' | 'bookings' | 'convertedAt' | 'predictionSession'> & { hasLinkedBooking?: boolean };
@@ -13,12 +14,15 @@ const exact = (value: unknown) => value === undefined ? { $exists: false } : val
 
 /** Exact account ownership, never matching guest email/phone or a reference
  * supplied by a caller. No CRM notes, contacts, score, assigned staff or keys. */
-export async function listOwnerLoanEnquiries(ownerId: string, limit = 30): Promise<OwnerLoanEnquiryRow[]> {
-    if (!/^[a-f0-9]{24}$/i.test(ownerId)) throw new Error('Account enquiries are unavailable.');
-    const bounded = Number.isFinite(limit) ? Math.max(1, Math.min(50, Math.floor(limit))) : 30;
+async function readEnquiryRows(ownerId: string, limit: number, offset?: number): Promise<OwnerLoanEnquiryRow[]> {
+    if (!validId(ownerId)) throw new Error('Account enquiries are unavailable.');
     await connectToDatabase();
-    const rows = await Lead.find(ownerFilter(ownerId)).select(projection).slice('bookings', 1).sort({ createdAt: -1, _id: -1 })
-        .limit(bounded).maxTimeMS(8000).lean<OwnerLoanEnquiryRow[]>().exec();
+    const query = Lead.find(ownerFilter(ownerId)).select(projection).slice('bookings', 1).sort({ createdAt: -1, _id: -1 });
+    if (offset !== undefined) query.skip(offset);
+    return query.limit(limit).maxTimeMS(8000).lean<OwnerLoanEnquiryRow[]>().exec();
+}
+
+async function withBookingLinks(rows: OwnerLoanEnquiryRow[]): Promise<OwnerLoanEnquiryRow[]> {
     // Some legacy bookings have only the reverse link. One bounded indexed
     // distinct check avoids offering withdrawal for those records as well.
     const candidates = rows.filter(row => loanWithdrawalRevision(row)).map(row => row._id);
@@ -26,6 +30,18 @@ export async function listOwnerLoanEnquiries(ownerId: string, limit = 30): Promi
         ? await CounsellingBooking.distinct('lead', { lead: { $in: candidates } }).maxTimeMS(4000).exec() : [];
     const linkedIds = new Set(linked.map(String));
     return rows.map(row => ({ ...row, hasLinkedBooking: linkedIds.has(String(row._id)) }));
+}
+
+export async function listOwnerLoanEnquiries(ownerId: string, limit = 30): Promise<OwnerLoanEnquiryRow[]> {
+    const bounded = Number.isFinite(limit) ? Math.max(1, Math.min(50, Math.floor(limit))) : 30;
+    return withBookingLinks(await readEnquiryRows(ownerId, bounded));
+}
+
+export async function readOwnerLoanEnquiryPage(ownerId: string, page: number): Promise<{ items: OwnerLoanEnquiryRow[]; hasNext: boolean }> {
+    if (!isLoanHistoryPage(page)) throw new Error('Invalid enquiry history scope');
+    const rows = await readEnquiryRows(ownerId, LOAN_ENQUIRY_PAGE_SIZE + 1, (page - 1) * LOAN_ENQUIRY_PAGE_SIZE);
+    // Do not derive or expose the lookahead row's withdrawal state.
+    return { items: await withBookingLinks(rows.slice(0, LOAN_ENQUIRY_PAGE_SIZE)), hasNext: rows.length > LOAN_ENQUIRY_PAGE_SIZE };
 }
 
 export type LoanWithdrawalOutcome = { withdrawnAt: Date; changed: boolean; priorFollowUp?: Date; priorStatus?: string };

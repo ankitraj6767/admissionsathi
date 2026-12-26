@@ -7,7 +7,7 @@ import { engineering2027Schedule } from '@/config/engineering-2027';
 import { examScheduleDay, getBaseExamScheduleEvidence, hasBaseExamDates } from '@/lib/exam-base-schedule';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, matDecember2026, pending2027Schedule } from '@/config/exam-calendar-2027';
 import { randomUUID } from 'node:crypto';
-import { siteConfig } from '@/config/site';
+import { publicPhoneContact, publicEmailContact, publicWhatsappContact } from '@/lib/public-settings';
 import {
     searchArticlePassages,
     searchFaqPassages,
@@ -287,29 +287,29 @@ async function retrieveOperationalFacts(question: string): Promise<RetrievedPass
     if (/\b(phone|mobile|helpline|help\s*line|contact|call|whatsapp|support\s+(number|team))\b/.test(normalized)) {
         try {
             const settings = await getSettings();
-            const phone = readString(settings, 'contact.phone', siteConfig.defaults.supportPhone);
-            const whatsapp = readString(settings, 'contact.whatsappNumber', phone);
-            const email = readString(settings, 'contact.email', siteConfig.defaults.supportEmail);
+            const phone = publicPhoneContact(readString(settings,'contact.phone',''));
+            const whatsapp = publicWhatsappContact(readString(settings,'contact.whatsappNumber',''));
+            const email = publicEmailContact(readString(settings,'contact.email',''));
             const hours = readString(settings, 'contact.workingHours', '');
             passages.push({
                 label: 'Contact Admission Sathi',
                 url: '/contact',
                 kind: 'contact',
                 text: compactFacts([
-                    `Support phone: ${phone}`,
-                    `WhatsApp: ${whatsapp}`,
-                    `Email: ${email}`,
+                    phone?`Support phone: ${phone.display}`:null,
+                    whatsapp?`WhatsApp: ${whatsapp.display}`:null,
+                    email?`Email: ${email.display}`:null,
+                    !phone&&!whatsapp&&!email?'No configured public direct contact channel recorded. Use the contact form.':null,
                     hours ? `Working hours: ${hours}` : null,
                 ], 1_200),
             });
         } catch {
-            // The public defaults still make the contact answer useful if the
-            // settings collection is temporarily unavailable.
+            // Do not invent a support channel when current settings are unavailable.
             passages.push({
                 label: 'Contact Admission Sathi',
                 url: '/contact',
                 kind: 'contact',
-                text: `Support phone: ${siteConfig.defaults.supportPhone}\nEmail: ${siteConfig.defaults.supportEmail}`,
+                text: 'Current configured support channels could not be loaded. Use the contact form.',
             });
         }
     }

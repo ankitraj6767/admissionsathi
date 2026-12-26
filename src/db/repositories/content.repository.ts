@@ -324,6 +324,7 @@ export async function listResources(filters: {
         projection: {
             title: 1, slug: 1, type: 1, relatedExamName: 1, year: 1, description: 1,
             isFree: 1, requiresLogin: 1, durationMinutes: 1, questionCount: 1, publishedAt: 1,
+            officialReference: 1, status: 1, isDeleted: 1,
         },
     });
 }
@@ -361,6 +362,8 @@ export async function searchResourcePassages(
             // AI retrieval may read the body; only explicitly public free material qualifies.
             isFree: true,
             requiresLogin: false,
+            // Any marker, even explicit null or malformed data, is not ordinary material.
+            officialReference: { $exists: false },
             $expr: { $and: [{ $eq: ['$isFree', true] }, { $eq: ['$requiresLogin', false] }] },
             $or: [{ title: rx }, { description: rx }, { contentHtml: rx }, { relatedExamName: rx }, { subject: rx }],
         },

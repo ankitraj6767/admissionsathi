@@ -1,0 +1,7 @@
+# Kerala postgraduate dental last-rank explorer
+
+Route /kerala-pg-dental-historical-ranks. Official CEE archive https://cee.kerala.gov.in/mds2026/last_rank (crawler verified Phase 2 hyperlink; direct archive curl gave transient HTTP 500, PDF directly validated), official aggregate final PDF https://cee.kerala.gov.in/mds2026/list/lastrank-p2.pdf . Seven pages titled Admission to Post Graduation in Dental Courses -2026, Second Phase Allotment, LAST RANK TABLE, dated 25/09/2026. PDF SHA256 cd560bcd5e5bf0570ca38caf985924e996a423c19a8943a84c5ffbc2eae6fa8f.
+
+All 202 numeric values in thirteen named category columns, 27 Type G and 175 Type S cells, twenty printed college codes, nine exact dental speciality headings. Source table page/grid row/column coordinates; heading continuity across page breaks as published. Excludes Other Categories and dashes (never zero). Rank-list kind not stated in aggregate table; no NEET MDS AIR or score assumption, no candidate records, no predictions or current eligibility/availability claims. Server-only typed exact source pins and strict schema, unknown per-file declaration, compact dictionary transport and 25-row page limit. Dataset 64,244 bytes.
+
+4/4 source/UI tests and lint passed. Registry patch registry-patches-r31-r36-cost-rebased/r43-kerala-pg-dental-registry.patch after R42, normal git apply check and 71/71 assistant guide plus 5/5 smoke tests passed. No DB or remote writes.
