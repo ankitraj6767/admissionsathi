@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const mock = vi.hoisted(() => ({ read: vi.fn(), update: vi.fn(), activity: vi.fn(), audit: vi.fn(), queue: vi.fn(), cancel: vi.fn() }));
+const mock = vi.hoisted(() => ({ read: vi.fn(), update: vi.fn(), bulk: vi.fn(), activity: vi.fn(), audit: vi.fn(), queue: vi.fn(), cancel: vi.fn() }));
 vi.mock('@/db/repositories/lead.repository', async (importOriginal) => ({
-    ...(await importOriginal<Record<string, unknown>>()), getLeadById: mock.read, updateLead: mock.update, addLeadActivity: mock.activity,
+    ...(await importOriginal<Record<string, unknown>>()), getLeadById: mock.read, updateLead: mock.update, bulkUpdateLeads: mock.bulk, addLeadActivity: mock.activity,
 }));
 vi.mock('@/services/audit.service', () => ({ recordAudit: mock.audit, recordRequiredAudit: vi.fn() }));
 vi.mock('@/services/notification.service', () => ({ queueNotification: mock.queue }));
 vi.mock('@/db/repositories/lead-follow-up-reminder.repository', () => ({ cancelQueuedLeadFollowUpReminders: mock.cancel }));
-import { applyLeadWorkflow } from '@/services/admin/lead-admin.service';
+import { applyLeadWorkflow, applyBulkLeadUpdate } from '@/services/admin/lead-admin.service';
 import type { SessionActor } from '@/lib/auth/rbac';
 
 const id = '507f1f77bcf86cd799439011';
@@ -58,4 +58,29 @@ describe('follow-up changes preserve workflow semantics', () => {
         expect(mock.queue).toHaveBeenCalledTimes(2);
         expect(mock.queue.mock.calls[1][0].dedupeKey).not.toBe(first.dedupeKey);
     });
+    it('rejects owner-withdrawn staff edits and never queues contact/follow-up or writes activity', async () => {
+        lead.ownerWithdrawnAt = new Date();
+        await expect(applyLeadWorkflow({ id, status: 'contacted', followUpAt: '2099-12-26T00:05' }, actor)).rejects.toThrow('withdrawn');
+        expect(mock.update).not.toHaveBeenCalled();
+        expect(mock.queue).not.toHaveBeenCalled();
+        expect(mock.activity).not.toHaveBeenCalled();
+    });
+    it('does not emit activity or queue if owner withdrawal wins the conditional workflow write', async () => {
+        mock.update.mockResolvedValueOnce(null);
+        await expect(applyLeadWorkflow({ id, status: 'contacted', followUpAt: '2099-12-26T00:05' }, actor)).rejects.toThrow('withdrawn or changed');
+        expect(mock.queue).not.toHaveBeenCalled();
+        expect(mock.activity).not.toHaveBeenCalled();
+    });
+
+    it('bulk workflow audits only actually modified eligible IDs, never a concurrent withdrawn skip', async () => {
+        const skipped = '507f1f77bcf86cd799439013';
+        await expect(applyBulkLeadUpdate({ ids: [id, skipped], status: 'contacted' }, { ...actor, permissions: [] })).rejects.toThrow();
+        expect(mock.bulk).not.toHaveBeenCalled();
+        mock.bulk.mockResolvedValueOnce([id]);
+        expect(await applyBulkLeadUpdate({ ids: [id, skipped], status: 'contacted' }, actor)).toBe(1);
+        expect(mock.activity).toHaveBeenCalledTimes(1);
+        expect(String(mock.activity.mock.calls[0][0].lead)).toBe(id);
+        expect(mock.audit).toHaveBeenCalledWith(expect.objectContaining({ newValues: expect.objectContaining({ count: 1 }) }));
+    });
+
 });

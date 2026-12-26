@@ -15,7 +15,7 @@ function fixture() {
         image: 'LEAK_PRIVATE_IMAGE',
     };
     sections.savedItems.push({ _id: 'LEAK_SAVED_ID', user: 'LEAK_OWNER_ID', entityType: 'college', entityName: 'My saved college', entitySlug: 'college-one', note: 'My personal note' });
-    sections.enquiries.push({ reference: 'AS-OWN', message: 'Check course', source: 'homepage_counselling_form', status: 'new', lostReason: 'LEAK_STAFF_REASON', assignedTo: 'LEAK_STAFF_ID', consent: { given: true, ipHash: 'LEAK_CONSENT_HASH' } });
+    sections.enquiries.push({ reference: 'AS-OWN', message: 'Check course', source: 'loan_enquiry', status: 'closed', ownerWithdrawnAt: new Date('2026-12-25T00:00:00Z'), lostReason: 'LEAK_STAFF_REASON', assignedTo: 'LEAK_STAFF_ID', consent: { given: true, ipHash: 'LEAK_CONSENT_HASH' } });
     sections.counsellingBookings.push({ reference: 'BK-OWN', studentName: 'Owner', status: 'requested', counsellorName: 'Counsellor', meetingLink: 'LEAK_MEETING', studentSummary: 'LEAK_SUMMARY', internalNotes: 'LEAK_INTERNAL', cancellationReason: 'LEAK_CANCEL', idempotencyKey: 'LEAK_IDEMPOTENCY', feedback: { rating: 4, comment: 'Useful', hidden: 'LEAK_FEEDBACK' } });
     sections.predictionRuns.push({ predictorSlug: 'jee-main', datasetVersion: 3, datasetYear: 2025, metricKind: 'rank', resultCount: 100, storedResultRows: 60, leadCaptureKey: 'LEAK_CAPTURE', guestProofHash: 'LEAK_GUEST', inputs: { metricValue: 0, category: 'General', guestProof: 'LEAK_PROOF', anonymousId: 'LEAK_ANONYMOUS', nested: { password: 'LEAK_NESTED' } }, results: [{ collegeName: 'College', collegeSlug: 'college-one', previousClosing: 1000, expectedClosing: 1200, band: 'moderate', college: 'LEAK_COLLEGE_ID', token: 'LEAK_RESULT_TOKEN' }] });
     sections.loanCalculations.push({ loanAmount: 100000, interestRate: 0, emi: 0, provider: 'LEAK_PROVIDER_ID', anonymousId: 'LEAK_LOAN_ANON' });
@@ -30,7 +30,7 @@ describe('private account export projection', () => {
         const data = JSON.parse(output.json);
         expect(data.account).toMatchObject({ name: 'My Student', email: 'owner@example.invalid', profile: { currentQualification: 'Class 12' }, notificationPreferences: { channels: ['email'], marketing: false } });
         expect(data.savedItems[0]).toMatchObject({ privateNote: 'My personal note', publicSlug: 'college-one' });
-        expect(data.enquiries[0]).toMatchObject({ reference: 'AS-OWN', submittedMessage: 'Check course', consent: { given: true } });
+        expect(data.enquiries[0]).toMatchObject({ reference: 'AS-OWN', submittedMessage: 'Check course', status: 'closed', ownerWithdrawnAt: '2026-12-25T00:00:00.000Z', consent: { given: true } });
         expect(data.counsellingBookings[0]).toMatchObject({ reference: 'BK-OWN', feedback: { rating: 4, comment: 'Useful' } });
         expect(data.predictionRuns[0]).toMatchObject({ inputs: { metricValue: 0, category: 'General' }, datasetVersion: 3, datasetYear: 2025, metricKind: 'rank', resultCountAtRun: 100, storedResultRows: 60, includedResultRows: 1, moreStoredResultRows: true });
         expect(data.predictionRuns[0].results[0]).toMatchObject({ collegeName: 'College', previousClosing: 1000, band: 'moderate' });

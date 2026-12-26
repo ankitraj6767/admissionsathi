@@ -126,7 +126,7 @@ describe('new reviewed source routes remain hub-accessible', () => {
         const header=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.header),'header'));
         const footer=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.footer),'footer'));
         const disabledHub=allLinks(studentToolNavigation(legacy(FALLBACK_MENUS.footer),'footer',['/historical-admission-ranks']));
-        for(const path of ['/kerala-medical-historical-ranks', '/kerala-ayush-allied-historical-ranks', '/kerala-architecture-historical-ranks', '/kerala-pharmacy-historical-ranks', '/jenpas-ug-historical-ranks', '/jeca-mca-historical-ranks', '/wbjee-pharmacy-historical-ranks', '/anm-gnm-historical-ranks', '/jemscn-historical-ranks', '/jelet-lateral-entry-historical-ranks']) {
+        for(const path of ['/kerala-medical-historical-ranks', '/kerala-ayush-allied-historical-ranks', '/kerala-architecture-historical-ranks', '/kerala-pharmacy-historical-ranks', '/jenpas-ug-historical-ranks', '/jeca-mca-historical-ranks', '/wbjee-pharmacy-historical-ranks', '/anm-gnm-historical-ranks', '/jemscn-historical-ranks', '/jelet-lateral-entry-historical-ranks', '/tamil-nadu-mba-historical-ranks', '/tamil-nadu-mca-historical-ranks', '/tamil-nadu-mca-historical-marks', '/maharashtra-ug-management-historical-merit', '/maharashtra-bca-historical-merit', '/maharashtra-ug-management-state-historical-merit', '/maharashtra-bca-state-historical-merit']) {
             expect(header).toContain(path);expect(historicalPaths.has(path)).toBe(true);
             expect(footer).not.toContain(path);expect(disabledHub).toContain(path);
         }

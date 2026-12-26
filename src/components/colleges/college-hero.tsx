@@ -4,7 +4,7 @@ import { ArrowRight, Award, Building2, CalendarDays, CalendarCheck, Download, Gl
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { Breadcrumbs } from '@/components/shared/page-header';
 import { SafeLink } from '@/components/shared/safe-link';
-import { safeWebUrl } from '@/lib/url';
+import { safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { collegeProfileImage } from '@/lib/media/college-gallery-source';
 import { gallerySourceLabel, publicImageMode } from '@/lib/media/public-gallery-media';
 import { CollegeCardActions } from './college-card-actions';
@@ -18,7 +18,7 @@ const metric = (value?: number) => typeof value === 'number' && Number.isFinite(
 
 export function CollegeHero({ college }: { college: CollegeDoc }) {
     const base = `/colleges/${college.slug}`;
-    const websiteHref = safeWebUrl(college.contact?.website);
+    const websiteHref = safeCollegeWebsite(college.contact?.website);
     const banner = collegeProfileImage(college, 'banner');
     const logo = collegeProfileImage(college, 'logo');
     const bannerMode = banner ? publicImageMode(banner) : 'source-only';
@@ -120,7 +120,7 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                             <CollegeCardActions slug={college.slug} name={college.name} id={String(college._id)} className="[&_button]:min-h-11 [&_button]:focus-visible:outline-navy-500" />
                             <div className="flex flex-wrap gap-x-4 gap-y-2">
                                 <SafeLink href={college.brochureUrl} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline" data-analytics="brochure_download"><Download className="h-4 w-4" aria-hidden />Brochure</SafeLink>
-                                <SafeLink href={websiteHref} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline"><Globe className="h-4 w-4" aria-hidden />Institution website</SafeLink>
+                                <SafeLink href={websiteHref} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline"><Globe className="h-4 w-4" aria-hidden />Institution website (recorded)</SafeLink>
                             </div>
                             {!websiteHref ? <p className="text-xs text-ink-soft">Institution website not recorded.</p> : null}
                             <Link href="/college-match" className="inline-flex min-h-9 items-center text-xs font-bold text-navy-700 hover:underline">Explore matching colleges <ArrowRight className="ml-1 h-4 w-4" aria-hidden /></Link>

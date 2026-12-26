@@ -1,4 +1,5 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { LoanEnquiryWithdrawal } from '@/components/dashboard/loan-enquiry-withdrawal';
 import { DashboardReadUnavailable } from '@/components/dashboard/dashboard-read-unavailable';
 import { readDashboardSection } from '@/lib/dashboard-read-health';
 import { getOwnerLoanEnquiryHistory } from '@/services/loan-enquiry-history.service';
@@ -64,7 +65,8 @@ export default async function LoanHistoryPage() {
                                 <h3 className="break-words text-sm font-bold text-navy-900">Reference {enquiry.reference ?? 'not recorded'}</h3>
                                 <p className="mt-1 text-sm font-semibold text-ink">{enquiry.stage.label}</p>
                                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">{enquiry.stage.detail}</p>
-                                <p className="mt-1 text-xs text-ink-soft">Recorded {formatDate(enquiry.createdAt ?? undefined)} · Record updated {formatDate(enquiry.updatedAt ?? undefined)}</p>
+                                <p className="mt-1 text-xs text-ink-soft">Recorded {formatDate(enquiry.createdAt ?? undefined)} · Record updated {formatDate(enquiry.updatedAt ?? undefined)}{enquiry.withdrawnAt ? ' · Withdrawn ' + formatDate(enquiry.withdrawnAt) : ''}</p>
+                                {enquiry.withdrawalRevision ? <LoanEnquiryWithdrawal enquiryId={enquiry.id} revision={enquiry.withdrawalRevision} /> : enquiry.withdrawalRequiresSupport ? <p className="mt-2 text-xs leading-relaxed text-ink-soft">Online withdrawal is not available for this record. <Link href="/contact" className="font-bold underline">Contact support</Link> with your reference to review the request. Manage any counselling bookings separately.</p> : null}
                             </li>)}
                         </ul>
                         <div className="mt-3 flex flex-wrap gap-2">

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { siteConfig } from '@/config/site';
+import { configuredPublicExportOrigin } from '@/lib/configured-public-export-origin';
 import { normalizeComparisonSlugs, formatComparisonValue } from '@/lib/college-comparison';
 import { renderTablePdf, type PdfTableSection } from '@/lib/pdf/table-pdf';
 import { rateLimit } from '@/lib/rate-limit';
@@ -25,11 +26,11 @@ export const dynamic = 'force-dynamic';
 
 /** Use the same exact allowlisted public projection as CSV; never the raw
  * catalogue/admin note rows, private share metadata or raw database IDs. */
-function toSections(snapshot:PublicComparisonSpreadsheet):PdfTableSection[] {
+function toSections(snapshot:PublicComparisonSpreadsheet,origin:string|null):PdfTableSection[] {
     const sections:PdfTableSection[]=[{heading:'Selected public institutions',rows:[
         ['Institution',...snapshot.colleges.map(c=>c.name)],
-        ['Public profile',...snapshot.colleges.map(c=>publicComparisonProfileLink(siteConfig.url,c.slug))],
-        ...['courses','fees','placements','reviews'].map(section=>[section+' profile',...snapshot.colleges.map(c=>publicComparisonProfileLink(siteConfig.url,c.slug,section))]),
+        [origin?'Public profile':'Public profile path',...snapshot.colleges.map(c=>publicComparisonProfileLink(origin,c.slug))],
+        ...['courses','fees','placements','reviews'].map(section=>[section+(origin?' profile':' profile path'),...snapshot.colleges.map(c=>publicComparisonProfileLink(origin,c.slug,section))]),
         ['Profile source status',...snapshot.colleges.map(c=>c.sourceStatus==='source-recorded'?'Profile source recorded; separate metric evidence required':c.sourceStatus==='demonstration'?'Demonstration figures hidden':'Source not confirmed')],
         ...(snapshot.contexts??[]).map(row=>[row.label,...row.values.map(value=>value??'Not reported')]),
     ]}];
@@ -85,16 +86,17 @@ export async function GET(request: NextRequest) {
             return NextResponse.json({ error: 'No published colleges matched.' }, { status: 404, headers: responseHeaders });
         }
 
+        const exportOrigin = configuredPublicExportOrigin();
         const pdf = renderTablePdf({
             title: 'College Comparison',
             subtitle: `${snapshot.colleges.length} loaded public institutions | Generated ${formatDate(new Date())}`,
             columns: ['Metric', ...snapshot.colleges.map((_college,index) => 'College '+(index+1))],
             columnWidths: [1.7, ...snapshot.colleges.map(() => 1)],
             wrapCells:true,
-            sections: toSections(snapshot),
-            footerNote: `${siteConfig.name} — ${siteConfig.tagline} · ${siteConfig.url}`,
+            sections: toSections(snapshot,exportOrigin),
+            footerNote: `${siteConfig.name} — ${siteConfig.tagline}${exportOrigin ? ` · ${exportOrigin}` : ''}`,
             disclaimer:
-                (snapshot.availability==='partial'?'Some catalogue evidence was temporarily unavailable; missing values are not zero. ':'')+'Not reported is not zero. Profile sources and exact rank edition links are not independent validation of every metric. INR amounts require recorded currency where applicable; verify fee schedules, years, periods and placement cohorts. Demonstration figures, free-form notes and private IDs are excluded.',
+                (!exportOrigin?'Internal profile paths are relative; open them on the verified Admission Sathi site you used. ':'')+(snapshot.availability==='partial'?'Some catalogue evidence was temporarily unavailable; missing values are not zero. ':'')+'Not reported is not zero. Profile sources and exact rank edition links are not independent validation of every metric. INR amounts require recorded currency where applicable; verify fee schedules, years, periods and placement cohorts. Demonstration figures, free-form notes and private IDs are excluded.',
         });
 
         const fileName = `admission-sathi-comparison-${snapshot.colleges

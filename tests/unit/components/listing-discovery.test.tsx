@@ -13,11 +13,11 @@ import { ListPageSkeleton } from '@/components/shared/list-page-skeleton';
 import { publicNewsInternalPath, publicNewsSource } from '@/lib/news-destination';
 
 const mocks = vi.hoisted(() => ({
-    searchNews: vi.fn(), searchArticles: vi.fn(), listResources: vi.fn(), listFeaturedExams: vi.fn(), getNewsBySlug: vi.fn(), listTrendingUpdates: vi.fn(), reportClientError: vi.fn(),
+    searchNews: vi.fn(), searchArticles: vi.fn(), articleCategories: vi.fn(), listResources: vi.fn(), listPublishedExamOptions: vi.fn(), findResourceExamOptionBySlug: vi.fn(), getNewsBySlug: vi.fn(), listTrendingUpdates: vi.fn(), reportClientError: vi.fn(),
 }));
-vi.mock('@/services/editorial.service', () => ({ searchNews: mocks.searchNews, searchArticles: mocks.searchArticles }));
+vi.mock('@/services/editorial.service', () => ({ searchNews: mocks.searchNews, searchArticles: mocks.searchArticles, getArticleCategoryOptions:mocks.articleCategories }));
 vi.mock('@/db/repositories/content.repository', () => ({ listResources: mocks.listResources, getNewsBySlug: mocks.getNewsBySlug, listTrendingUpdates: mocks.listTrendingUpdates }));
-vi.mock('@/db/repositories/exam.repository', () => ({ listFeaturedExams: mocks.listFeaturedExams }));
+vi.mock('@/db/repositories/exam.repository', () => ({ listPublishedExamOptions: mocks.listPublishedExamOptions, findResourceExamOptionBySlug: mocks.findResourceExamOptionBySlug }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (value: unknown) => value }));
 vi.mock('@/lib/cache', () => ({ cached: (fn: unknown) => fn, CACHE_TAGS: { exams: 'exams', resources: 'resources' }, CACHE_TTL: { long: 60, medium: 60 } }));
 vi.mock('@/lib/observability/report-client', () => ({ reportClientError: mocks.reportClientError }));
@@ -38,8 +38,10 @@ const malformed = {
 beforeEach(() => {
     mocks.searchNews.mockResolvedValue(result([]));
     mocks.searchArticles.mockResolvedValue(result([]));
+    mocks.articleCategories.mockResolvedValue(['Exam Preparation','Admission Guidance']);
     mocks.listResources.mockResolvedValue(result([]));
-    mocks.listFeaturedExams.mockResolvedValue([{ _id: 'exam', shortName: 'Fixture exam' }]);
+    mocks.listPublishedExamOptions.mockResolvedValue([{ slug:'fixture-exam', shortName: 'Fixture exam' }]);
+    mocks.findResourceExamOptionBySlug.mockResolvedValue(null);
     mocks.listTrendingUpdates.mockResolvedValue([]);
     mocks.getNewsBySlug.mockResolvedValue({ ...malformed, contentHtml: '<p>Previously published notice text.</p>' });
 });

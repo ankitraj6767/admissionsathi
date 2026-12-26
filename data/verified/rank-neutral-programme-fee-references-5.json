@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "State government agricultural prospectus and dated university medical/veterinary source-only fee components; no computed or present future-cost claim",
+  "rows": [
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "programmeName": "B.Sc. (Hons.) Agriculture",
+      "programmeSourceUrl": "https://coap.vnmkv.ac.in/Content/Home/assets/pdf/DepAgriEngineer/Courses_Agri_Engg.pdf#page=1",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Government College of Agriculture, Parbhani; state admission code 11109; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 13. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "programmeName": "B.Sc. (Hons.) Horticulture",
+      "programmeSourceUrl": "https://coh.vnmkv.ac.in/page.php?slug=admission",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Government College of Horticulture, Parbhani; state admission code 12117; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 15. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "programmeName": "B.Tech. (Agricultural Engineering)",
+      "programmeSourceUrl": "https://caet.vnmkv.ac.in/page.php?slug=about_us",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Government College of Agricultural Engineering and Technology, Parbhani; state admission code 15126; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 16. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "institutionName": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "programmeName": "B.Sc. (Honours) Agriculture",
+      "programmeSourceUrl": "https://www.pdkv.ac.in/?page_id=3772",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Government College of Agriculture, Akola; state admission code 11104; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 12. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "institutionName": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "programmeName": "B.Sc. (Honours) Forestry",
+      "programmeSourceUrl": "https://www.pdkv.ac.in/?page_id=141",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Government College of Forestry, Akola; state admission code 13119; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 15. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "institutionName": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "programmeName": "B.Tech. (Agricultural Engineering)",
+      "programmeSourceUrl": "https://www.pdkv.ac.in/Circulars/Alumnimeet_Brochure-21.pdf#page=2",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Government College of Agricultural Engineering and Technology, Akola; state admission code 15125; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 16. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "institutionName": "Mahatma Phule Krishi Vidyapeeth",
+      "city": "Rahuri",
+      "state": "Maharashtra",
+      "programmeName": "B.Tech. (Agricultural Engineering)",
+      "programmeSourceUrl": "https://mpkv.ac.in/education/educoursebachlor",
+      "academicCycle": "AY 2026–27 state centralised admission prospectus",
+      "sourceScope": "Dr. Annasaheb Shinde Government College of Agricultural Engineering and Technology, Rahuri; state admission code 15124; fee table section 18.1",
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/admissions/UG_Prospectus26_27_english.pdf#page=63",
+      "sourceNotes": [
+        "The Maharashtra State CET Cell prospectus, published 10 July 2026 and hosted on the VNMKV institutional website, explicitly lists the named government campus and degree on PDF page 15. Section 18.1 (PDF pages 63–64) is a statewide government/aided college fee table, not a separately issued campus invoice.",
+        "The table uses I and II Term columns, not a whole-programme or annual total. Refundable symbol on college caution money is defined on the next page. Possible concessions for girls/reserved categories depend on applicable state rules; no personalised eligibility or current intake price inferred. Hostel, mess and totals excluded."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "College caution money",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term only",
+          "category": "Government/government-aided UG programme, standard published term components",
+          "refundable": true,
+          "notes": "Refundable when the student leaves the college, per symbol note on PDF page 64."
+        },
+        {
+          "label": "Library fees",
+          "amount": 1200,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "I term and II term, each as listed",
+          "category": "Government/government-aided UG programme, standard published term components"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "programmeName": "Bachelor of Veterinary Science and Animal Husbandry (B.V.Sc. & A.H.)",
+      "programmeSourceUrl": "https://www.kvasu.ac.in/bvscah",
+      "academicCycle": "2023–24 veterinary admission fee schedule (historical)",
+      "sourceScope": "University-wide B.V.Sc. & A.H. professional-year rows; no campus-specific inferred charges",
+      "sourceUrl": "https://www.kvasu.ac.in/files/Course-Fee-Structure-2023-24.pdf#page=1",
+      "sourceNotes": [
+        "The university-wide historical schedule lists veterinary professional-year rows, including Years I, II, III and IV. It applies at programme level rather than proving the same current fees at each constituent campus. No total or semester split inferred; no hostel or personal qualification claim."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 20790,
+          "currency": "INR",
+          "period": "Professional Year I, II and III (each listed)",
+          "category": "2023–24 BVSc & AH cohort, category not separately indicated"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 31185,
+          "currency": "INR",
+          "period": "Professional Year IV",
+          "category": "2023–24 BVSc & AH cohort, category not separately indicated"
+        },
+        {
+          "label": "Admission fee",
+          "amount": 315,
+          "currency": "INR",
+          "period": "Professional Year I only",
+          "category": "2023–24 BVSc & AH cohort, category not separately indicated"
+        },
+        {
+          "label": "College caution deposit",
+          "amount": 1050,
+          "currency": "INR",
+          "period": "Professional Year I only",
+          "category": "2023–24 BVSc & AH cohort, category not separately indicated",
+          "notes": "Refundability not stated in the reviewed table."
+        },
+        {
+          "label": "Library fee",
+          "amount": 420,
+          "currency": "INR",
+          "period": "Professional Year I, II and III (each listed)",
+          "category": "2023–24 BVSc & AH cohort, category not separately indicated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "programmeName": "B.Tech. Dairy Technology",
+      "programmeSourceUrl": "https://www.kvasu.ac.in/college/more/11",
+      "academicCycle": "2023–24 B.Tech admission schedule (historical)",
+      "sourceScope": "University-wide shared Dairy Technology/Food Technology semester rows",
+      "sourceUrl": "https://www.kvasu.ac.in/files/Course-Fee-Structure-2023-24.pdf#page=1",
+      "sourceNotes": [
+        "The historical fee document groups B.Tech Dairy Technology and Food Technology together. Selected semester components from the group, not a current Pookode-specific invoice or complete degree total. Refundability of caution deposit not separately stated in the reviewed table."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 4200,
+          "currency": "INR",
+          "period": "Semesters I–VIII, each listed",
+          "category": "2023–24 B.Tech DT/FT shared fee schedule; category not separately indicated"
+        },
+        {
+          "label": "Admission fee",
+          "amount": 315,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "2023–24 B.Tech DT/FT shared fee schedule; category not separately indicated"
+        },
+        {
+          "label": "College caution deposit",
+          "amount": 1050,
+          "currency": "INR",
+          "period": "Semester I only",
+          "category": "2023–24 B.Tech DT/FT shared fee schedule; category not separately indicated",
+          "notes": "Refundability not stated in the reviewed table."
+        },
+        {
+          "label": "Library fee",
+          "amount": 210,
+          "currency": "INR",
+          "period": "Semesters I–VIII, each listed",
+          "category": "2023–24 B.Tech DT/FT shared fee schedule; category not separately indicated"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 263,
+          "currency": "INR",
+          "period": "Semesters I–VIII, each listed",
+          "category": "2023–24 B.Tech DT/FT shared fee schedule; category not separately indicated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-gorakhpur",
+      "institutionName": "All India Institute of Medical Sciences Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "programmeName": "MBBS",
+      "programmeSourceUrl": "https://aiimsgorakhpur.edu.in/medical-courses/",
+      "academicCycle": "2025 MBBS prospectus (historical)",
+      "sourceScope": "Gorakhpur admissions prospectus 2025, section J admission fee",
+      "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2025/07/AIIMS-Gorakhpur-Notice-regarding-MBBS-2025-admission_26-07-2025_merge.pdf#page=7",
+      "sourceNotes": [
+        "Historical section J describes dues for candidates confirming an allotted MBBS seat. Selected academic components only; no fee cadence inferred beyond payment on reporting. Hostel, pot fund, recreation/electricity, departure penalty and overall amount excluded."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fees",
+          "amount": 25,
+          "currency": "INR",
+          "period": "Admission payment on reporting; recurrence not separately stated",
+          "category": "2025 MBBS Gorakhpur prospectus, seat-confirming candidates"
+        },
+        {
+          "label": "Caution money",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Admission payment on reporting; recurrence not separately stated",
+          "category": "2025 MBBS Gorakhpur prospectus, seat-confirming candidates",
+          "notes": "The academic caution row does not specify refundability."
+        },
+        {
+          "label": "Tuition fees",
+          "amount": 1350,
+          "currency": "INR",
+          "period": "Admission payment on reporting; recurrence not separately stated",
+          "category": "2025 MBBS Gorakhpur prospectus, seat-confirming candidates"
+        },
+        {
+          "label": "Laboratory charges",
+          "amount": 90,
+          "currency": "INR",
+          "period": "Admission payment on reporting; recurrence not separately stated",
+          "category": "2025 MBBS Gorakhpur prospectus, seat-confirming candidates"
+        }
+      ]
+    }
+  ]
+}

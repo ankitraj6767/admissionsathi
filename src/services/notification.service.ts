@@ -13,6 +13,7 @@ import {
     notificationStateCounts,
     paginateNotifications,
 } from '@/db/repositories/system.repository';
+import { isCurrentLeadFollowUpReminder } from '@/db/repositories/lead-follow-up-delivery.repository';
 import { notificationDeliveryDecision } from '@/lib/notification-preference-policy';
 import { appointmentConfirmationClaimTarget, isAppointmentNoticeEvent, type AppointmentDispatchTicket } from '@/lib/counselling/appointment-notice';
 import { claimAppointmentConfirmationNotice, resolveCurrentAppointmentNotice } from '@/db/repositories/appointment-notice.repository';
@@ -449,6 +450,11 @@ async function processClaimedNotifications(due: NotificationDoc[]): Promise<Queu
                 continue;
             }
             if (notification.channel === 'in_app') {
+                if (notification.event === 'lead.follow_up_reminder' && !await isCurrentLeadFollowUpReminder(notification)) {
+                    await markNotificationCancelled(notification._id, 'Lead follow-up is no longer current.');
+                    cancelled += 1;
+                    continue;
+                }
                 if (appointment?.allowed) await markNotificationSent(notification._id, undefined, {
                     title: appointment.title, body: appointment.body, actionUrl: appointment.actionUrl,
                 });

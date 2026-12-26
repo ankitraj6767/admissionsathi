@@ -182,12 +182,14 @@ export async function applyLeadWorkflow(
     if (followUpInput.kind === 'invalid') throw new ConflictError('Enter a valid follow-up date and time (IST).');
     const lead = await getLeadById(input.id);
     if (!lead) throw new NotFoundError('Lead not found.');
+    if (lead.ownerWithdrawnAt !== undefined) throw new ConflictError('This loan guidance enquiry was withdrawn by its owner and is read-only.');
 
     const update: Partial<LeadDoc> = {};
     /** Fields that must be removed rather than set — see `updateLead`. */
     const unset: (keyof LeadDoc)[] = [];
     const activities: Parameters<typeof addLeadActivity>[0][] = [];
     const auditNew: Record<string, unknown> = {};
+    let assignmentChange: { from?: string; to?: string; counsellorName?: string } | undefined;
 
     if (input.status && input.status !== lead.status) {
         update.status = input.status;
@@ -236,9 +238,7 @@ export async function applyLeadWorkflow(
                 update.assignedToName = counsellor.name;
                 update.assignedAt = new Date();
 
-                // Keep the round-robin load counter honest on reassignment.
-                await incrementCounsellorLoad(nextId, 1);
-                if (currentId) await incrementCounsellorLoad(currentId, -1);
+                assignmentChange = { from: currentId || undefined, to: nextId, counsellorName: counsellor.name };
 
                 activities.push({
                     lead: lead._id,
@@ -251,18 +251,10 @@ export async function applyLeadWorkflow(
                 });
                 auditNew.assignedTo = counsellor.name;
 
-                await queueNotification({
-                    event: 'lead.assigned',
-                    channel: 'in_app',
-                    audience: 'staff',
-                    title: `Lead assigned: ${lead.name}`,
-                    body: `${lead.reference} • ${lead.phone} • now with ${counsellor.name}`,
-                    actionUrl: `/admin/leads/${lead._id}`,
-                    dedupeKey: `lead-assign-${lead._id}-${nextId}`,
-                });
+
             } else {
                 unset.push('assignedTo', 'assignedToName', 'assignedAt');
-                if (currentId) await incrementCounsellorLoad(currentId, -1);
+                assignmentChange = { from: currentId || undefined };
                 activities.push({
                     lead: lead._id,
                     type: 'assignment',
@@ -334,7 +326,21 @@ export async function applyLeadWorkflow(
 
     if (Object.keys(update).length > 0 || unset.length > 0) {
         const stored = await updateLead(input.id, update, unset);
-        if (!stored) throw new NotFoundError('Lead not found.');
+        if (!stored) throw new ConflictError('The lead was withdrawn or changed. Refresh before editing.');
+    }
+    // Do not change counters or queue assignment activity before the
+    // conditional workflow write succeeds.
+    if (assignmentChange) {
+        if (assignmentChange.to) await incrementCounsellorLoad(assignmentChange.to, 1).catch(() => logger.warn('lead.assignment_counter_failed'));
+        if (assignmentChange.from) await incrementCounsellorLoad(assignmentChange.from, -1).catch(() => logger.warn('lead.assignment_counter_failed'));
+        const latest = await getLeadById(input.id).catch(() => null);
+        if (assignmentChange.to && latest && latest.ownerWithdrawnAt === undefined && String(latest.assignedTo) === assignmentChange.to) {
+            await queueNotification({
+                event: 'lead.assigned', channel: 'in_app', audience: 'staff',
+                title: 'Lead assigned', body: 'Review the current lead and assignment before taking action.',
+                actionUrl: `/admin/leads/${lead._id}`, dedupeKey: `lead-assign-${lead._id}-${assignmentChange.to}`,
+            });
+        }
     }
     // Queue operations happen only after persistence. Cancellation is best
     // effort for the old queued staff reminder; already claimed/sent rows
@@ -347,7 +353,7 @@ export async function applyLeadWorkflow(
         if (followUpInput.kind === 'set') {
             const followUpAt = followUpInput.date;
             const latest = await getLeadById(input.id).catch(() => null);
-            if (recordedLeadFollowUpDate(latest?.followUpAt)?.getTime() === followUpAt.getTime()) {
+            if (latest && latest.ownerWithdrawnAt === undefined && recordedLeadFollowUpDate(latest.followUpAt)?.getTime() === followUpAt.getTime()) {
                 await queueNotification({
                     event: 'lead.follow_up_reminder',
                     channel: 'in_app',
@@ -360,6 +366,10 @@ export async function applyLeadWorkflow(
                     // Re-opening the same instant after a clear is a new intent.
                     dedupeKey: `lead-followup-${lead._id}-${followUpAt.toISOString()}-${randomUUID()}`,
                 });
+                const checked = await getLeadById(input.id).catch(() => null);
+                if (checked?.ownerWithdrawnAt !== undefined) {
+                    await cancelQueuedLeadFollowUpReminders(input.id, followUpAt).catch(() => logger.warn('lead.follow_up_cancel_failed'));
+                }
             }
         }
     }
@@ -396,6 +406,7 @@ export async function applyBulkLeadUpdate(
     input: BulkLeadUpdateInput,
     actor: SessionActor,
 ): Promise<number> {
+    if (!isStaff(actor) || !can(actor, 'lead.update') || (input.assignedTo !== undefined && !can(actor, 'lead.assign'))) throw new AuthorizationError();
     const update: Partial<LeadDoc> = {};
 
     if (input.status) update.status = input.status;
@@ -411,10 +422,11 @@ export async function applyBulkLeadUpdate(
 
     if (Object.keys(update).length === 0) return 0;
 
-    const modified = await bulkUpdateLeads(input.ids, update);
+    const modifiedIds = await bulkUpdateLeads(input.ids, update);
+    const modified = modifiedIds.length;
 
     // One timeline entry per lead keeps the audit story intact for bulk edits too.
-    for (const id of input.ids) {
+    for (const id of modifiedIds) {
         if (!Types.ObjectId.isValid(id)) continue;
         await addLeadActivity({
             lead: new Types.ObjectId(id),
@@ -526,6 +538,7 @@ const EXPORT_COLUMNS: { key: string; label: string; get: (lead: LeadDoc) => stri
     { key: 'utmSource', label: 'UTM source', get: (l) => l.utm?.source ?? '' },
     { key: 'utmMedium', label: 'UTM medium', get: (l) => l.utm?.medium ?? '' },
     { key: 'status', label: 'Status', get: (l) => l.status },
+    { key: 'ownerWithdrawnAt', label: 'Owner withdrawal (internal guidance only)', get: l => l.ownerWithdrawnAt ? formatDate(l.ownerWithdrawnAt) : '' },
     { key: 'priority', label: 'Priority', get: (l) => l.priority },
     { key: 'score', label: 'Score', get: (l) => String(l.score ?? 0) },
     { key: 'assignedToName', label: 'Counsellor', get: (l) => l.assignedToName ?? '' },

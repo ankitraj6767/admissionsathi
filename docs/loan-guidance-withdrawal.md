@@ -1,0 +1,7 @@
+# Account-owned loan guidance enquiry withdrawal
+
+This action applies only to the student's own recorded Admission Sathi loan guidance request, not a lender application, loan agreement, counselling appointment, other lead, or account contact preference. The student explicitly confirms the withdrawal. The current owner, source, eligible open internal stage, absence of a linked booking or conversion and exact opaque revision are rechecked server-side. Historical reverse-linked counselling bookings also make a request ineligible for automatic withdrawal.
+
+The same atomic update records the immutable owner withdrawal timestamp, closes that internal record and clears its existing follow-up time. Do not infer lender approval/rejection or delete historical records from this marker. A new guidance request requires a new explicit student submission; retrying the previously withdrawn receipt cannot reopen it.
+
+The owner view labels an actual owner withdrawal separately from an ordinary team closure. Staff retain read-only history and see the owner-withdrawn label; dedicated and generic workflow writes refuse to reopen or repurpose that record, including a concurrent stale edit. The existing exact queued internal follow-up reminder is cancelled where possible. A claimed reminder receives a final current lead/time/withdrawal check before visibility. Previously sent notices and external communications cannot be recalled, and the action sends no new message. No migration or bulk retrospective withdrawal is performed.

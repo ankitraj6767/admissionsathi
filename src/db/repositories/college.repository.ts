@@ -15,6 +15,7 @@ import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
 import { publicRankingRow, type PublicRankingRow, type RankingScopeRow } from '@/lib/public-ranking-evidence';
 import { publicProgrammeProvenance } from '@/lib/programme-source-policy';
+import { publicCollegeContact } from '@/lib/college-contact-safety';
 import { markReadFailure } from '@/lib/db-read-context';
 import { logger } from '@/lib/logger';
 import { law2027DemoColleges } from '@/config/law-2027-colleges';
@@ -195,7 +196,7 @@ export async function getCollegeBySlug(
     slug: string,
     { populateReferences = true } = {},
 ): Promise<CollegeDoc | null> {
-    return findOneLean<CollegeDoc>(
+    const college=await findOneLean<CollegeDoc>(
         College,
         { slug, ...PUBLISHED },
         {
@@ -205,6 +206,7 @@ export async function getCollegeBySlug(
             ] : undefined,
         },
     );
+    return college?{...college,contact:publicCollegeContact(college.contact)}:null;
 }
 
 export async function getCollegeBySlugHistory(slug: string): Promise<CollegeDoc | null> {

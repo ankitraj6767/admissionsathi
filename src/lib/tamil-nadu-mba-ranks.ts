@@ -1,0 +1,9 @@
+import 'server-only';
+import {z} from 'zod';
+import source from '../../data/verified/tamil-nadu-2025-mba-rank-cutoffs.json';
+import {TAMIL_NADU_MBA_SOURCE_CELLS} from './tamil-nadu-mba-source-cells';
+import {TAMIL_NADU_MBA_SOURCE,TAMIL_NADU_MBA_PORTAL,TAMIL_NADU_MBA_CATEGORIES,TAMIL_NADU_MBA_PROGRAMMES} from './tamil-nadu-mba-filters';
+const entry=z.object({id:z.string(),collegeCode:z.string().min(1),collegeName:z.string().min(1),programme:z.enum(TAMIL_NADU_MBA_PROGRAMMES),category:z.enum(TAMIL_NADU_MBA_CATEGORIES),rankRaw:z.string().regex(/^[1-9]\d*$/),page:z.number().int().min(1).max(19),tableRow:z.number().int().min(2).max(16),tableColumn:z.number().int().min(4).max(10)}).strict();
+const schema=z.object({year:z.literal(2025),publicationCycle:z.literal(2026),issuer:z.literal('Directorate of Technical Education, Chennai - 25; Government College of Technology, Coimbatore - 13'),metric:z.literal('MBA - RANK CUT OFF - 2025'),scope:z.literal('All numeric cells in 7 printed category columns; no numbered round or named rank list stated'),reviewedOn:z.literal('2026-12-26'),source:z.literal(TAMIL_NADU_MBA_SOURCE),portal:z.literal(TAMIL_NADU_MBA_PORTAL),sourceSha256:z.literal('1480afe70d65e96daad0a7c5e1b2d2f3f22c79643fcb92762bfecf75b27a9011'),records:z.array(entry).length(Object.keys(TAMIL_NADU_MBA_SOURCE_CELLS).length)}).strict();
+export function parseTamilNaduMbaRanks(input:unknown){const d=schema.parse(input),seen=new Set<string>();for(const r of d.records){const expected=TAMIL_NADU_MBA_SOURCE_CELLS[r.id],actual=[r.collegeCode,r.collegeName,r.programme,r.category,r.rankRaw,r.page,r.tableRow,r.tableColumn];if(seen.has(r.id)||!expected||expected.some((v,i)=>v!==actual[i])||r.id!==[r.page,r.tableRow,r.tableColumn].join(':'))throw new Error('Unverified Tamil Nadu MBA cutoff source cell');seen.add(r.id);}return d;}
+export const tamilNaduMbaData=parseTamilNaduMbaRanks(source);

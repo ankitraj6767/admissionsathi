@@ -29,7 +29,7 @@ vi.mock('@/services/counselling.service', () => ({ getBookingsForUser: mocks.boo
 vi.mock('@/services/predictor.service', () => ({ listUserPredictionSessions: mocks.predictions }));
 vi.mock('@/services/loan-enquiry-history.service', () => ({ getOwnerLoanEnquiryHistory: mocks.loanEnquiries }));
 vi.mock('@/services/finance.service', () => ({ listUserLoanCalculations: mocks.loans }));
-vi.mock('@/services/notification.service', () => ({ listUserNotifications: mocks.notifications }));
+vi.mock('@/db/repositories/owner-notification-page.repository', () => ({ readOwnerNotificationPage: mocks.notifications }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (data: unknown) => data }));
 vi.mock('@/actions/saved.actions', () => ({ removeSavedItemAction: mocks.removeSaved }));
 vi.mock('@/actions/counselling.actions', () => ({ cancelBookingAction: mocks.cancel, rescheduleBookingAction: mocks.reschedule, submitBookingFeedbackAction: mocks.feedback }));
@@ -46,7 +46,7 @@ beforeEach(() => {
     mocks.predictions.mockResolvedValue([]);
     mocks.loans.mockResolvedValue([]);
     mocks.loanEnquiries.mockResolvedValue([]);
-    mocks.notifications.mockResolvedValue([]);
+    mocks.notifications.mockResolvedValue({ items: [], hasNext: false });
     mocks.cancel.mockResolvedValue({ ok: true, message: 'Cancelled.' });
     mocks.reschedule.mockResolvedValue({ ok: true, message: 'Rescheduled.' });
     mocks.feedback.mockResolvedValue({ ok: true, message: 'Thanks.' });
@@ -264,20 +264,46 @@ describe('student dashboard presentation', () => {
         expect(mocks.loans).toHaveBeenCalledWith('owner-a', 40);
         expect(screen.getByText('1 yr 6 mo')).toBeInTheDocument();
         expect(screen.getByText(/not current lender terms or approved loan offers/)).toBeInTheDocument();
-        mocks.notifications.mockResolvedValue([{ _id: 'notice', title: 'Recorded alert', body: 'Your booking notice', createdAt: '2026-12-24', actionUrl: '/dashboard/bookings' }, { _id: 'bad', title: 'Broken URL', body: 'Alert', createdAt: '2026-12-24', actionUrl: 'javascript:alert(1)' }]);
+        mocks.notifications.mockResolvedValue({ items: [{ _id: 'notice', title: 'Recorded alert', body: 'Your booking notice', createdAt: '2026-12-24', actionUrl: '/dashboard/bookings' }, { _id: 'bad', title: 'Broken URL', body: 'Alert', createdAt: '2026-12-24', actionUrl: 'javascript:alert(1)' }], hasNext: false });
         rerender(await NotificationsPage());
-        expect(mocks.notifications).toHaveBeenCalledWith('owner-a', 40);
+        expect(mocks.notifications).toHaveBeenCalledWith('owner-a', 1, 'all');
         expect(screen.getByRole('link', { name: 'Open related page →' })).toHaveAttribute('href', '/dashboard/bookings');
         expect(screen.getAllByText('Unread')).toHaveLength(2);
         expect(container.innerHTML).not.toContain('javascript:');
     });
 
     it('does not imply an empty inbox when a database read fails', async () => {
-        mocks.notifications.mockImplementationOnce(async () => { markReadFailure(); return []; });
+        mocks.notifications.mockImplementationOnce(async () => { markReadFailure(); return { items: [], hasNext: false }; });
         render(await NotificationsPage());
         expect(screen.getByRole('status')).toHaveTextContent('Could not load notifications');
         expect(screen.queryByText('No notifications yet')).not.toBeInTheDocument();
-        expect(screen.getByRole('link', { name: 'Retry inbox' })).toHaveAttribute('href', '/dashboard/notifications');
+        mocks.refresh.mockClear();
+        fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+        expect(mocks.refresh).toHaveBeenCalledOnce();
+    });
+
+    it('paginates the actual unread inbox independently and preserves failed-page scope', async () => {
+        mocks.notifications.mockResolvedValueOnce({ items: [{ _id: 'older', title: 'Older unread alert', body: 'Recorded', createdAt: '2026-12-24' }], hasNext: true });
+        const { rerender } = render(await NotificationsPage({ searchParams: Promise.resolve({ view: 'unread', page: '2' }) }));
+        expect(mocks.notifications).toHaveBeenCalledWith('owner-a', 2, 'unread');
+        expect(screen.getByText('Older unread alert')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Older page' })).toHaveAttribute('href', '/dashboard/notifications?view=unread&page=3');
+        expect(screen.getByRole('link', { name: 'Newer page' })).toHaveAttribute('href', '/dashboard/notifications?view=unread');
+        expect(screen.getByRole('link', { name: 'All alerts' })).toHaveAttribute('href', '/dashboard/notifications');
+        mocks.notifications.mockRejectedValueOnce(new Error('private error'));
+        rerender(await NotificationsPage({ searchParams: Promise.resolve({ view: 'unread', page: '3' }) }));
+        mocks.refresh.mockClear();
+        fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+        expect(mocks.refresh).toHaveBeenCalledOnce();
+        expect(screen.queryByText('No unread in-app alerts')).not.toBeInTheDocument();
+    });
+
+    it('distinguishes a healthy empty unread inbox from an emptied later page', async () => {
+        const { rerender } = render(await NotificationsPage({ searchParams: Promise.resolve({ view: 'unread' }) }));
+        expect(screen.getByText('No unread in-app alerts')).toBeInTheDocument();
+        rerender(await NotificationsPage({ searchParams: Promise.resolve({ view: 'unread', page: '2' }) }));
+        expect(screen.getByText('No alerts on this page')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Newer page' })).toHaveAttribute('href', '/dashboard/notifications?view=unread');
     });
 
     it('failed saved-item removal is announced and does not refresh as if successful', async () => {

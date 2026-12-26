@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// @vitest-environment-options {"url":"https://admissionsathi.example.com/compare-colleges?share=PRIVATE_TOKEN"}
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ComparisonToolbar } from '@/components/colleges/comparison-toolbar';
@@ -110,7 +111,8 @@ describe('ComparisonToolbar URL selection', () => {
         try {
             const { rerender } = render(<ComparisonToolbar initialSlugs={['first']} canRestore={false} />);
             fireEvent.click(screen.getByRole('button', { name: 'Share' }));
-            expect(screen.getByLabelText('Comparison share URL')).toBeInTheDocument();
+            expect(screen.getByLabelText('Comparison share URL')).toHaveValue('https://admissionsathi.example.com/compare-colleges?colleges=first');
+            expect(clipboard.writeText).toHaveBeenCalledWith('https://admissionsathi.example.com/compare-colleges?colleges=first');
             rerender(<ComparisonToolbar initialSlugs={['second']} canRestore={false} />);
             rerender(<ComparisonToolbar initialSlugs={['first']} canRestore={false} />);
             await act(async () => { resolve(); });

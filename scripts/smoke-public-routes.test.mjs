@@ -14,7 +14,7 @@ test('protected redirect must remain on same origin and expected login page', ()
 test('checks public HTML markers and never reads response data for protected routes', async () => {
     let secretBodyRead=false;
     const requests=[];
-    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification MCC Maharashtra WBJEE Institution MBA Law Medical and dental Teacher education Design Telangana Gujarat Vocational Karnataka Kerala Odisha Bihar Madhya Pradesh Andhra Pradesh Chhattisgarh Punjab Haryana Himachal Delhi NIFT UCEED CCMT CCMN Historical admission ranks NIT historical engineering ranks IIIT and GFTI NIFT postgraduate Kerala medical and dental last ranks Kerala AYUSH and allied last ranks Kerala architecture last ranks Kerala B.Pharm last ranks JENPAS UG nursing and allied health ranks JECA MCA historical ranks WBJEE Pharmacy historical ranks ANM/GNM historical nursing ranks JEMScN MSc nursing historical ranks JELET lateral-entry historical ranks Maharashtra medical and AYUSH historical admission ranges Verify account email password subscription unsubscribe <meta name="robots" content="noindex, nofollow">';
+    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification MCC Maharashtra WBJEE Institution MBA Law Medical and dental Teacher education Design Telangana Gujarat Vocational Karnataka Kerala Odisha Bihar Madhya Pradesh Andhra Pradesh Chhattisgarh Punjab Haryana Himachal Delhi NIFT UCEED CCMT CCMN Historical admission ranks NIT historical engineering ranks IIIT and GFTI NIFT postgraduate Kerala medical and dental last ranks Kerala AYUSH and allied last ranks Kerala architecture last ranks Kerala B.Pharm last ranks JENPAS UG nursing and allied health ranks JECA MCA historical ranks WBJEE Pharmacy historical ranks ANM/GNM historical nursing ranks JEMScN MSc nursing historical ranks JELET lateral-entry historical ranks Tamil Nadu MBA historical rank cutoffs Tamil Nadu MCA historical rank cutoffs Tamil Nadu MCA historical TANCET mark cutoffs Maharashtra undergraduate management merit cutoffs Maharashtra BCA and integrated MCA merit cutoffs Maharashtra management State-seat merit cutoffs Maharashtra BCA/integrated MCA State-seat merit cutoffs Maharashtra medical and AYUSH historical admission ranges Verify account email password subscription unsubscribe <meta name="robots" content="noindex, nofollow">';
     const results=await smokePublicRoutes('https://example.invalid',async (url,options)=>{
         requests.push({path:url.pathname,options});
         if(['/dashboard','/dashboard/application-readiness','/admin','/admin/catalogue-quality/freshness','/admin/audit-logs/editorial','/admin/follow-ups','/admin/integrations/readiness','/admin/catalogue-quality/coverage','/admin/programmes/coverage'].includes(url.pathname))return {
@@ -35,6 +35,13 @@ test('checks public HTML markers and never reads response data for protected rou
     assert.ok(results.some(x=>x.path==='/anm-gnm-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/jemscn-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/jelet-lateral-entry-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/tamil-nadu-mba-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/tamil-nadu-mca-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/tamil-nadu-mca-historical-marks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/maharashtra-ug-management-historical-merit'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/maharashtra-bca-historical-merit'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/maharashtra-ug-management-state-historical-merit'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/maharashtra-bca-state-historical-merit'&&x.passed));
     assert.ok(results.some(x=>x.path==='/josaa-nit-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/josaa-iiit-gfti-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/nift-pg-historical-ranks'&&x.passed));

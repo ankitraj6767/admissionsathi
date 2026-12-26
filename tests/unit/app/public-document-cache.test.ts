@@ -1,6 +1,10 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { afterAll, beforeAll, expect, it, vi } from 'vitest';
 import nextConfig from '../../../next.config';
+import { parse as parseUrl } from 'node:url';
+import { prepareDestination } from 'next/dist/shared/lib/router/utils/prepare-destination';
+import { normalizeEditorialDirectory } from '@/lib/editorial-directory-query';
+import { normalizeResourceDirectory } from '@/lib/resource-directory-query';
 
 beforeAll(() => { vi.stubGlobal('AsyncLocalStorage', AsyncLocalStorage); });
 afterAll(() => vi.unstubAllGlobals());
@@ -39,7 +43,7 @@ it('sets route-specific CDN lifetimes and publication tags for public documents'
 it('bypasses personal, live, search and framework requests', async () => {
     for (const path of ['/admin', '/dashboard', '/account', '/login', '/api/auth/session', '/api/analytics/collect',
         '/search', '/colleges?q=delhi', '/exams?page=2', '/courses?sort=name', '/book-counselling?counsellor=a',
-        '/articles?_rsc=abc']) {
+        '/articles?_rsc=abc', '/articles?category=Fees+%26+Finance', '/articles?tag=engineering', '/news?category=registration']) {
         expect((await route(path)).headers.has(cdn), path).toBe(false);
     }
     for (const name of ['authorization', 'next-action', 'rsc', 'next-router-prefetch', 'next-router-state-tree']) {
@@ -73,7 +77,7 @@ it('routes only live filters and named availability away from static files', asy
     }
     for (const path of ['/colleges?q=delhi', '/colleges?placement=1', '/colleges/course/llb?page=2',
         '/colleges/state/bihar?sort=ranking', '/courses?level=ug', '/exams?year=2027',
-        '/resources?type=guide', '/scholarships/course/b-tech?level=Diploma', '/previous-year-papers?year=2026',
+        '/resources?type=guide', '/resources?exam=jee-main', '/previous-year-papers?exam=neet-ug', '/scholarships/course/b-tech?level=Diploma', '/previous-year-papers?year=2026',
         '/courses/level/undergraduate?sort=fee-low', '/exams/category/engineering?page=2', '/articles?tag=test', '/book-counselling?counsellor=example']) {
         const target = (await route(path)).headers.get('x-middleware-rewrite');
         expect(target, path).toContain('/filtered' + path.split('?')[0]);
@@ -92,4 +96,23 @@ it('does not cache access-controlled resource material or expose protected route
     expect(protectedResult.headers.get(cdn)).toBe('private, no-store');
     expect(protectedResult.headers.get('referrer-policy')).toBe('no-referrer');
     expect(protectedResult.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+});
+
+it('routes actual article query values before representative snapshots and preserves repeated values for rejection',async()=>{
+    for(const path of ['/articles?category=Fees+%26+Finance','/articles?tag=engineering','/articles?category=Exam+Preparation&category=Other','/articles?sort=invalid','/articles?page=999999']){
+        const result=await route(path);
+        const target=result.headers.get('x-middleware-rewrite');
+        expect(target,path).toContain('/filtered/articles');
+        expect(result.headers.has(cdn),path).toBe(false);
+    }
+    // Next's experimental response helper stringifies a query array in its
+    // informational rewrite header. The real server router passes the
+    // parsedDestination.query object (including arrays) through to rendering.
+    const repeated=prepareDestination({appendParamsToQuery:true,destination:'/filtered/articles',params:{},query:parseUrl('/articles?category=Exam+Preparation&category=Other',true).query});
+    expect(repeated.parsedDestination.query.category).toEqual(['Exam Preparation','Other']);
+    expect(normalizeEditorialDirectory(repeated.parsedDestination.query,'article').invalid).toContain('category');
+    const resources=prepareDestination({appendParamsToQuery:true,destination:'/filtered/resources',params:{},query:parseUrl('/resources?exam=jee-main&exam=neet-ug',true).query});
+    expect(normalizeResourceDirectory(resources.parsedDestination.query).invalid).toContain('exam');
+    expect((await route('/articles')).headers.has('x-middleware-rewrite')).toBe(false);
+    expect((await route('/articles')).headers.get(cdn)).toBe('public, max-age=7200');
 });

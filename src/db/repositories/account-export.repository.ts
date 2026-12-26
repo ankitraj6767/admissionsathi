@@ -100,7 +100,7 @@ export async function readOwnerAccountExport(userId: string) {
     const [savedItems, enquiries, counsellingBookings, predictionRuns, loanCalculations, reviews, comparisons, inAppNotificationHistory] = await Promise.all([
         boundedRows(SavedItem, { user: owner }, 'entityType entityName entitySlug note createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.savedItems),
         boundedRows(Lead, { user: owner, isDeleted: { $ne: true } },
-            'reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName message preferredTimeLabel source status consent.given consent.givenAt consent.textVersion createdAt updatedAt',
+            'reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName message preferredTimeLabel source status ownerWithdrawnAt consent.given consent.givenAt consent.textVersion createdAt updatedAt',
             ACCOUNT_EXPORT_LIMITS.enquiries),
         // No meeting/access URL, staff notes, staff-authored summary/reason,
         // lead/counsellor internal IDs, idempotency key or delivery payload.

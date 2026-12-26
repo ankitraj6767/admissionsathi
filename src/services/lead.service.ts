@@ -91,6 +91,9 @@ export async function createLeadFromForm(
             || (existing.email ?? '').trim().toLowerCase() !== (input.email ?? '').trim().toLowerCase()) {
             throw new ConflictError('Unable to reuse this enquiry request. Please start a new enquiry.');
         }
+        if (existing.source === 'loan_enquiry' && existing.ownerWithdrawnAt !== undefined) {
+            throw new ConflictError('This earlier loan guidance enquiry was withdrawn. Start a new enquiry only if you want guidance again.');
+        }
         return { lead: existing, isDuplicate: Boolean(existing.isDuplicate), assignedCounsellorName: existing.assignedToName };
     };
     const existing = await readReplay();

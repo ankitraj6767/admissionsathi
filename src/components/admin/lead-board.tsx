@@ -26,6 +26,7 @@ export interface BoardLead {
     score?: number;
     assignedToName?: string;
     followUpAt?: string;
+    ownerWithdrawnAt?: string | null;
     isDuplicate?: boolean;
     createdAt: string;
 }
@@ -151,8 +152,8 @@ export function LeadBoard({
                                     column.items.map((lead) => (
                                         <article
                                             key={lead._id}
-                                            draggable={canUpdate}
-                                            onDragStart={() => setDragging(lead)}
+                                            draggable={canUpdate && lead.ownerWithdrawnAt == null}
+                                            onDragStart={() => { if (lead.ownerWithdrawnAt == null) setDragging(lead); }}
                                             onDragEnd={() => {
                                                 setDragging(null);
                                                 setHoverStatus(null);
@@ -172,12 +173,12 @@ export function LeadBoard({
                                                 <Badge tone={PRIORITY_TONES[lead.priority] ?? 'neutral'}>{lead.priority}</Badge>
                                             </div>
 
-                                            <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-ink-soft">
+                                            {lead.ownerWithdrawnAt == null ? <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-ink-soft">
                                                 <Phone className="h-3 w-3" aria-hidden />
                                                 <a href={`tel:${lead.phone}`} className="hover:text-navy-700">
                                                     {lead.phone}
                                                 </a>
-                                            </p>
+                                            </p> : <p className="mt-1.5 text-xs font-semibold text-navy-700">Withdrawn by owner — read-only</p>}
 
                                             {lead.courseInterestName || lead.collegeInterestName ? (
                                                 <p className="mt-1 line-clamp-1 text-[11px] text-ink-soft">
@@ -191,7 +192,7 @@ export function LeadBoard({
                                                 {lead.score ? <Badge tone="navy">{lead.score}</Badge> : null}
                                             </div>
 
-                                            {canUpdate ? (
+                                            {canUpdate && lead.ownerWithdrawnAt == null ? (
                                                 <div className="mt-2 space-y-1.5 border-t border-line pt-2">
                                                     <label className="sr-only" htmlFor={`stage-${lead._id}`}>
                                                         Stage for {lead.name}

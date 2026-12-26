@@ -5,7 +5,7 @@ import { SafeLink } from '@/components/shared/safe-link';
 import { GalleryView } from '@/components/colleges/gallery-view';
 import { getCollegeDetail } from '@/services/college.service';
 import { collegeGalleryMedia } from '@/lib/media/college-gallery-source';
-import { safeWebUrl } from '@/lib/url';
+import { safeCollegeWebsite } from '@/lib/college-contact-safety';
 
 export default async function CollegeGalleryPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -19,7 +19,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
         photoCount ? `${photoCount} photo${photoCount === 1 ? '' : 's'}` : null,
         videoCount ? `${videoCount} video${videoCount === 1 ? '' : 's'}` : null,
     ].filter(Boolean).join(' • ');
-    const website = safeWebUrl(college.contact?.website);
+    const website = safeCollegeWebsite(college.contact?.website);
 
     return (
         <div className="min-w-0 space-y-4">

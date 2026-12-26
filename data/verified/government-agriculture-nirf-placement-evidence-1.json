@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Government agricultural university-level historic NIRF submission programme-group counts only: no ranking, campus attribution, or inferred salary period",
+  "institutions": [
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "ownership": "Government",
+      "officialWebsite": "https://www.kvasu.ac.in/",
+      "submissionInstituteId": "IR-O-U-0261",
+      "sourceCategory": "Overall",
+      "sourceScope": "University-level programme-duration groups in the stated submitted NIRF category, not campus-specific results. The catalogue location is the university headquarters; the disclosure does not establish an individual campus, constituent-college or degree-specific breakdown.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://www.kvasu.ac.in/files/1775196901_NIRF%2BOverall%2B2026.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 18,
+          "placed": 15,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 3,
+          "placementSharePercent": 83.33,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 3 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        },
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 131,
+          "placed": 94,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 37,
+          "placementSharePercent": 71.76,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 2, Placement & Higher Studies, UG 4 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 176,
+          "placed": 101,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 75,
+          "placementSharePercent": 57.39,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 2, Placement & Higher Studies, UG 5 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 155,
+          "placed": 140,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 15,
+          "placementSharePercent": 90.32,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 2, Placement & Higher Studies, PG 2 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "officialWebsite": "https://www.vnmkv.ac.in/",
+      "submissionInstituteId": "IR-G-U-0316",
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "sourceScope": "University-level programme-duration groups in the stated submitted NIRF category, not campus-specific results. The catalogue location is the university headquarters; the disclosure does not establish an individual campus, constituent-college or degree-specific breakdown.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://vnmkv.ac.in/static/documents/NIRF/NIRF_Ranking-2026.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 732,
+          "placed": 382,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 276,
+          "placementSharePercent": 52.19,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 4 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 315,
+          "placed": 247,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 47,
+          "placementSharePercent": 78.41,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 2, Placement & Higher Studies, PG 2 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://rlbcau.ac.in/",
+      "submissionInstituteId": "IR-O-U-1198",
+      "sourceCategory": "Overall",
+      "sourceScope": "University-level programme-duration groups in the stated submitted NIRF category, not campus-specific results. The catalogue location is the university headquarters; the disclosure does not establish an individual campus, constituent-college or degree-specific breakdown. The Agriculture and Allied Sectors submission has different outcome counts; only the Overall-category disclosure is shown here, not combined with that separate submission.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://rlbcau.ac.in/wp-content/uploads/2026/07/NIRF_Overall_2026_compressed.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 71,
+          "placed": 4,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 39,
+          "placementSharePercent": 5.63,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 4 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 66,
+          "placed": 2,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 34,
+          "placementSharePercent": 3.03,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 2, Placement & Higher Studies, PG 2 years, graduating academic year 2024-25",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "institutionName": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "officialWebsite": "https://www.pdkv.ac.in/",
+      "submissionInstituteId": "IR-O-U-0302",
+      "sourceCategory": "Overall",
+      "sourceScope": "University-level programme-duration groups in the stated submitted NIRF category, not campus-specific results. The catalogue location is the university headquarters; the disclosure does not establish an individual campus, constituent-college or degree-specific breakdown. The 2023 disclosure is historical; the final PG row has no graduates reported, so the latest nonzero graduate group from that source is shown instead.",
+      "submissionEdition": 2023,
+      "sourceUrl": "https://www.pdkv.ac.in/RegEducation/DrPDKV-overall-NIRF-2023.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2021-22",
+          "graduatingInMinimumTime": 578,
+          "placed": 14,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 83,
+          "placementSharePercent": 2.42,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 4 years, graduating academic year 2021-22",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2020-21",
+          "graduatingInMinimumTime": 364,
+          "placed": 3,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 33,
+          "placementSharePercent": 0.82,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1–2, Placement & Higher Studies, PG 2 years, graduating academic year 2020-21",
+          "notes": "The salary table gives a rupee median without an explicit annual period. Annual median therefore withheld."
+        }
+      ]
+    }
+  ]
+}

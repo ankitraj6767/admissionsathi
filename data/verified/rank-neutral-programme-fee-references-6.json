@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Selected exact historical and shared postgraduate/undergraduate programme fee references; no inferred current price, scope expansion or course totals",
+  "rows": [
+    {
+      "sourceId": "issuer-nid-ahmedabad",
+      "institutionName": "National Institute of Design Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "programmeName": "Bachelor of Design (B.Des.)",
+      "programmeSourceUrl": "https://www.nid.edu/academics/programmes/bachelor-of-design-bdes.html",
+      "academicCycle": "2025–26 B.Des user-charge report (historical)",
+      "sourceScope": "Ahmedabad B.Des 2025–26 per-student fee column of Annexure A, not 2027 integrated pathway",
+      "sourceUrl": "https://nid.edu/Userfiles/usercharges.pdf#page=2",
+      "sourceNotes": [
+        "The institutional report lists a B.Des per-student fee column for AY 2025–26, not a joining invoice. The individual collection cadence is not expressly stated for each selected row, so no semester split or annual-total interpretation. This must not be applied to the separate 2027 integrated design pathway."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fees",
+          "amount": 421000,
+          "currency": "INR",
+          "period": "2025–26 per-student fee column; collection cadence not separately stated",
+          "category": "Ahmedabad B.Des, category not separately labelled"
+        },
+        {
+          "label": "SAC / Film Club / Insurance (combined)",
+          "amount": 1400,
+          "currency": "INR",
+          "period": "2025–26 per-student fee column; collection cadence not separately stated",
+          "category": "Ahmedabad B.Des, category not separately labelled"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "programmeName": "Master of Social Work (MSW)",
+      "programmeSourceUrl": "https://schools.cukerala.ac.in/pdfs/DSW/1.1.1.DSW.001.pdf#page=1",
+      "academicCycle": "AY 2023–24 PG fee notification (historical)",
+      "sourceScope": "Annexure I, shared MA/MSW/M.Ed./M.Sc. Mathematics Indian-national fee table at Periye",
+      "sourceUrl": "https://cukerala.ac.in/cukpdfs/Admission/j1812-Fees%20PG-2023.pdf#page=3",
+      "sourceNotes": [
+        "The 31 July 2023 university notification groups MA, MSW, M.Ed and M.Sc Mathematics. These are selected historical components, not the 2026–27 schedule; the current fee link was inaccessible in the reviewed source. Tuition/course registration/library explicitly per semester; library caution expressly refundable. No current eligibility or total."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Application fee",
+          "amount": 360,
+          "currency": "INR",
+          "period": "Application fee row, Semester I column",
+          "category": "Indian General/OBC-NCL, 2023–24"
+        },
+        {
+          "label": "Application fee",
+          "amount": 190,
+          "currency": "INR",
+          "period": "Application fee row, Semester I column",
+          "category": "Indian SC/ST, 2023–24"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1070,
+          "currency": "INR",
+          "period": "Per semester 2023–24, each listed semester",
+          "category": "Indian nationals, shared PG table"
+        },
+        {
+          "label": "Course registration fee",
+          "amount": 190,
+          "currency": "INR",
+          "period": "Per semester 2023–24, each listed semester",
+          "category": "Indian nationals, shared PG table"
+        },
+        {
+          "label": "Library caution deposit",
+          "amount": 1770,
+          "currency": "INR",
+          "period": "Semester I column only",
+          "category": "Indian nationals, shared PG table",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "programmeName": "M.A. Public Administration & Policy Studies",
+      "programmeSourceUrl": "https://schools.cukerala.ac.in/Dept/Dept_PAPS",
+      "academicCycle": "AY 2023–24 PG fee notification (historical)",
+      "sourceScope": "Annexure I, shared MA/MSW/M.Ed./M.Sc. Mathematics Indian-national fee table at Periye",
+      "sourceUrl": "https://cukerala.ac.in/cukpdfs/Admission/j1812-Fees%20PG-2023.pdf#page=3",
+      "sourceNotes": [
+        "The 31 July 2023 university notification groups MA, MSW, M.Ed and M.Sc Mathematics. These are selected historical components, not the 2026–27 schedule; the current fee link was inaccessible in the reviewed source. Tuition/course registration/library explicitly per semester; library caution expressly refundable. No current eligibility or total."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Application fee",
+          "amount": 360,
+          "currency": "INR",
+          "period": "Application fee row, Semester I column",
+          "category": "Indian General/OBC-NCL, 2023–24"
+        },
+        {
+          "label": "Application fee",
+          "amount": 190,
+          "currency": "INR",
+          "period": "Application fee row, Semester I column",
+          "category": "Indian SC/ST, 2023–24"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1070,
+          "currency": "INR",
+          "period": "Per semester 2023–24, each listed semester",
+          "category": "Indian nationals, shared PG table"
+        },
+        {
+          "label": "Course registration fee",
+          "amount": 190,
+          "currency": "INR",
+          "period": "Per semester 2023–24, each listed semester",
+          "category": "Indian nationals, shared PG table"
+        },
+        {
+          "label": "Library caution deposit",
+          "amount": 1770,
+          "currency": "INR",
+          "period": "Semester I column only",
+          "category": "Indian nationals, shared PG table",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "programmeName": "Master of Education (M.Ed.)",
+      "programmeSourceUrl": "https://schools.cukerala.ac.in/Dept/Dept_Education",
+      "academicCycle": "AY 2023–24 PG fee notification (historical)",
+      "sourceScope": "Annexure I, shared MA/MSW/M.Ed./M.Sc. Mathematics Indian-national fee table at Periye",
+      "sourceUrl": "https://cukerala.ac.in/cukpdfs/Admission/j1812-Fees%20PG-2023.pdf#page=3",
+      "sourceNotes": [
+        "The 31 July 2023 university notification groups MA, MSW, M.Ed and M.Sc Mathematics. These are selected historical components, not the 2026–27 schedule; the current fee link was inaccessible in the reviewed source. Tuition/course registration/library explicitly per semester; library caution expressly refundable. No current eligibility or total."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Application fee",
+          "amount": 360,
+          "currency": "INR",
+          "period": "Application fee row, Semester I column",
+          "category": "Indian General/OBC-NCL, 2023–24"
+        },
+        {
+          "label": "Application fee",
+          "amount": 190,
+          "currency": "INR",
+          "period": "Application fee row, Semester I column",
+          "category": "Indian SC/ST, 2023–24"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1070,
+          "currency": "INR",
+          "period": "Per semester 2023–24, each listed semester",
+          "category": "Indian nationals, shared PG table"
+        },
+        {
+          "label": "Course registration fee",
+          "amount": 190,
+          "currency": "INR",
+          "period": "Per semester 2023–24, each listed semester",
+          "category": "Indian nationals, shared PG table"
+        },
+        {
+          "label": "Library caution deposit",
+          "amount": 1770,
+          "currency": "INR",
+          "period": "Semester I column only",
+          "category": "Indian nationals, shared PG table",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "programmeName": "BS – Economics & Statistical Science (ESS)",
+      "programmeSourceUrl": "https://www.iisertirupati.ac.in/programme/",
+      "academicCycle": "January 2026, BS ESS semester 2 (historical)",
+      "sourceScope": "Registrar notice specifically covers BS ESS semester 2; 2025 cohort column",
+      "sourceUrl": "https://www.iisertirupati.ac.in/wp-content/uploads/2025/12/BS-MS-January-2026_-246810-BS-ESS-2-semester-fee-structure-.pdf#page=1",
+      "sourceNotes": [
+        "The issuer document explicitly includes BS ESS semester 2 alongside BS-MS semesters 2/4/6/8/10. Selected component values from semester 2 (2025 cohort) column only; historical January 2026, not entry or future fee. The SC/ST/PD tuition row is dashed, not a numeric zero."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 53700,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "GEN/OBC/EWS/KM, BS ESS semester 2"
+        },
+        {
+          "label": "Semester registration",
+          "amount": 200,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "Both published category columns, BS ESS"
+        },
+        {
+          "label": "Library usage",
+          "amount": 400,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "Both published category columns, BS ESS"
+        },
+        {
+          "label": "Lab and computer facilities",
+          "amount": 500,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "Both published category columns, BS ESS"
+        },
+        {
+          "label": "Examination fee and grade card",
+          "amount": 800,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "Both published category columns, BS ESS"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "programmeName": "Master of Science (MS) Programme",
+      "programmeSourceUrl": "https://www.iiserkol.ac.in/web/acedemic/programmes",
+      "academicCycle": "Autumn 2026 new admission (historical)",
+      "sourceScope": "Student Affairs table, Master Programme (MP) and MS in Sustainability column",
+      "sourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/1775034514_fees_new_autumn_2026.pdf#page=1",
+      "sourceNotes": [
+        "The document title names the Master of Science Programme and Master of Science in Sustainability; it groups them in the MP/MS Sustainability column. These are selected shared new-intake semester charges, not a subject-specific standalone quote or latest fee. Tuition waiver stated for SC/ST/PD. Hostel, mess, payment instructions and total not included."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration at admission",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Admission fee section, Autumn 2026",
+          "category": "MP/MS in Sustainability shared column, both fee categories"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 48901,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "GE/OBC-NCL/EWS/KM, MP/MS Sustainability column"
+        },
+        {
+          "label": "Semester registration",
+          "amount": 200,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "MP/MS in Sustainability shared column, both fee categories"
+        },
+        {
+          "label": "Lab and computer facilities",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "MP/MS in Sustainability shared column, both fee categories"
+        },
+        {
+          "label": "Examination fee and grade card",
+          "amount": 350,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "MP/MS in Sustainability shared column, both fee categories"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "institutionName": "Indian Institute of Science Education and Research Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "programmeName": "Bachelor of Science (BS) in Economic Sciences",
+      "programmeSourceUrl": "https://www.iiserb.ac.in/doaa/programmes",
+      "academicCycle": "AY 2025–26 provisional BS schedule (historical)",
+      "sourceScope": "Issuer table explicitly covers BS programmes including the reviewed Economic Sciences BS degree",
+      "sourceUrl": "https://acad.iiserb.ac.in/bs-bsms-btech-fee-2025.pdf#page=1",
+      "sourceNotes": [
+        "The historical issuer schedule groups BS, BTech and BS-MS students; reviewed BS Economic Sciences is the institutional BS degree. Fees are explicitly provisional and yearly changes occur; no current 2026/27 fee or specialisation-specific quote inferred. Seat acceptance offsets and totals omitted."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "One-time fee",
+          "amount": 15000,
+          "currency": "INR",
+          "period": "At joining; one-time",
+          "category": "GEN/OBC and SC/ST, shared BS table",
+          "provisional": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 40400,
+          "currency": "INR",
+          "period": "At joining and from second semester onward in historical table",
+          "category": "GEN/OBC, shared BS table",
+          "provisional": true
+        },
+        {
+          "label": "User charges",
+          "amount": 17400,
+          "currency": "INR",
+          "period": "At joining and from second semester onward in historical table",
+          "category": "GEN/OBC and SC/ST, shared BS table",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "institutionName": "Maulana Azad National Urdu University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.Com. B.Ed. (Secondary) – ITEP",
+      "programmeSourceUrl": "https://manuu.edu.in/index.php/node/13862",
+      "academicCycle": "AY 2026–27 ITEP prospectus (historical)",
+      "sourceScope": "Hyderabad-only first-semester table section 5.1; B.Com.B.Ed. individual programme row",
+      "sourceUrl": "https://www.manuu.edu.in/sites/default/files/MoreNotifications/2026-02/NCET_ITEP_2026_PROSPECTUS_18-2-26.pdf#page=22",
+      "sourceNotes": [
+        "Hyderabad first-semester fee table contains separate aggregate columns for boys, girls and PWD; these listed standard components are explicitly scoped to ordinary boys schedule context and not the reduced girls/PWD total breakdown. Insurance actuals separately collected, deposit reimbursable on no-dues. Fees may be revised; no personal eligibility or current rate."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Admission",
+          "amount": 200,
+          "currency": "INR",
+          "period": "First semester Hyderabad prospectus; issuer marks fee per semester",
+          "category": "Published standard boys schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Tuition",
+          "amount": 4050,
+          "currency": "INR",
+          "period": "First semester Hyderabad prospectus; issuer marks fee per semester",
+          "category": "Published standard boys schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Exams / evaluation",
+          "amount": 300,
+          "currency": "INR",
+          "period": "First semester Hyderabad prospectus; issuer marks fee per semester",
+          "category": "Published standard boys schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 200,
+          "currency": "INR",
+          "period": "One time at admission",
+          "category": "Hyderabad ITEP table, reimbursement conditional on no-dues",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "programmeName": "Master of Science (MS) in Quantum Technology",
+      "programmeSourceUrl": "https://www.iiserpune.ac.in/education/programmes/masters-programmes",
+      "academicCycle": "August 2026 semester, MSc 2026 batch (historical)",
+      "sourceScope": "Registrar 3 June 2026 MSc fee sheet; institution admissions page places Quantum Technology in MSc programme list",
+      "sourceUrl": "https://www.iiserpune.ac.in/storage/media-library/ad671f35-0fd3-42ef-aa62-4f7df6ae1796.pdf#page=1",
+      "sourceNotes": [
+        "The official Masters admissions page explicitly lists Quantum Technology among the 2026–27 MSc academic programmes. The registrar sheet is a shared MSc intake fee schedule, not a subject-specific fee quote. Insurance is as applicable; hostel and total excluded. SC/ST/PwBD tuition row dashed, not numeric zero. No 2027 fee claimed."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "One time, August 2026 MSc batch",
+          "category": "Both published MSc category columns"
+        },
+        {
+          "label": "Caution deposits",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "One time, August 2026 MSc batch",
+          "category": "Both published MSc category columns",
+          "refundable": true
+        },
+        {
+          "label": "Tuition / studentship fee",
+          "amount": 51346,
+          "currency": "INR",
+          "period": "August 2026 semester",
+          "category": "GEN/OBC/KM/EWS, shared MSc schedule"
+        },
+        {
+          "label": "Facilities fees",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "August 2026 semester",
+          "category": "Both published MSc category columns"
+        },
+        {
+          "label": "Examination fees and grade card",
+          "amount": 800,
+          "currency": "INR",
+          "period": "August 2026 semester",
+          "category": "Both published MSc category columns"
+        }
+      ]
+    }
+  ]
+}

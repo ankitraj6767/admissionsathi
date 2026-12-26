@@ -11,6 +11,7 @@ import { JsonLd, buildBreadcrumbJsonLd, buildCollegeJsonLd } from '@/lib/seo/jso
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { comparisonSourceStatus } from '@/lib/college-comparison';
 import { readString } from '@/services/settings.service';
+import { safeCollegePhone, safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { collegeProfileImage } from '@/lib/media/college-gallery-source';
 
 interface LayoutProps {
@@ -84,8 +85,8 @@ export default async function CollegeLayout({ children, params }: LayoutProps) {
                         cityName: college.cityName,
                         stateName: college.stateName,
                         address: college.address,
-                        phone: college.contact?.phone,
-                        website: college.contact?.website,
+                        phone: safeCollegePhone(college.contact?.phone)?.display,
+                        website: safeCollegeWebsite(college.contact?.website)??undefined,
                         foundingDate: college.establishedYear,
                         rating: college.rating,
                         // getCollegeDetail replaces catalogue ratings with public approved-review aggregation.

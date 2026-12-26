@@ -147,6 +147,13 @@ const SOURCE_GUIDES = {
     anmGnm: { label: 'ANM/GNM historical nursing ranks', href: '/anm-gnm-historical-ranks' },
     jemscn: { label: 'JEMScN MSc nursing historical ranks', href: '/jemscn-historical-ranks' },
     jelet: { label: 'JELET lateral-entry historical ranks', href: '/jelet-lateral-entry-historical-ranks' },
+    tamilNaduMba: { label: 'Tamil Nadu MBA historical rank cutoffs', href: '/tamil-nadu-mba-historical-ranks' },
+    tamilNaduMca: { label: 'Tamil Nadu MCA historical rank cutoffs', href: '/tamil-nadu-mca-historical-ranks' },
+    tamilNaduMcaMarks: { label: 'Tamil Nadu MCA TANCET mark cutoffs', href: '/tamil-nadu-mca-historical-marks' },
+    maharashtraUgManagement: { label: 'Maharashtra UG management historical merit cutoffs', href: '/maharashtra-ug-management-historical-merit' },
+    maharashtraBca: { label: 'Maharashtra BCA/integrated MCA historical merit cutoffs', href: '/maharashtra-bca-historical-merit' },
+    maharashtraUgManagementState: { label: 'Maharashtra management State-seat merit cutoffs', href: '/maharashtra-ug-management-state-historical-merit' },
+    maharashtraBcaState: { label: 'Maharashtra BCA/integrated MCA State-seat merit cutoffs', href: '/maharashtra-bca-state-historical-merit' },
     keralaAyushAllied: { label: 'Kerala CEE AYUSH/allied historical ranks', href: '/kerala-ayush-allied-historical-ranks' },
     keralaMedical: { label: 'Kerala CEE MBBS/BDS historical ranks', href: '/kerala-medical-historical-ranks' },
     odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
@@ -199,6 +206,13 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (['anm','gnm','anm gnm','anm/gnm','wbjee anm','wbjee gnm'].includes(exactGuideTopic)) keys = ['anmGnm','exams','counselling'];
         if (['jemscn','jemscn msc nursing','wbjee jemscn'].includes(exactGuideTopic)) keys = ['jemscn','exams','counselling'];
         if (['jelet','jelet lateral entry','wbjee jelet'].includes(exactGuideTopic)) keys = ['jelet','exams','counselling'];
+        if (['tamil nadu mba','tn mba','tamil nadu mba cutoff'].includes(exactGuideTopic)) keys = ['tamilNaduMba','mba','counselling'];
+        if (['tamil nadu mca','tn mca','tamil nadu mca cutoff'].includes(exactGuideTopic)) keys = ['tamilNaduMca','exams','counselling'];
+        if (['tamil nadu mca marks','tn mca marks','tancet mca marks','tamil nadu mca mark cutoff','tancet mca mark cutoff'].includes(exactGuideTopic)) keys = ['tamilNaduMcaMarks','tamilNaduMca','exams'];
+        if (['maharashtra bba','maharashtra bms','maharashtra bbm','maharashtra integrated mba','mah bba','mah bms'].includes(exactGuideTopic)) keys = ['maharashtraUgManagement','exams','counselling'];
+        if (['maharashtra bca','maharashtra integrated mca','mah bca','mah integrated mca'].includes(exactGuideTopic)) keys = ['maharashtraBca','exams','counselling'];
+        if (['maharashtra bba state','maharashtra bms state','maharashtra bba state quota','mah bba state','maharashtra bba home university','maharashtra integrated mba state'].includes(exactGuideTopic)) keys = ['maharashtraUgManagementState','maharashtraUgManagement','counselling'];
+        if (['maharashtra bca state','maharashtra bca state quota','mah bca state','maharashtra bca home university','maharashtra integrated mca state'].includes(exactGuideTopic)) keys = ['maharashtraBcaState','maharashtraBca','counselling'];
         if (['kerala ayush','kerala allied','kerala bams','kerala bhms','kerala agriculture','keam ayush','keam allied'].includes(exactGuideTopic)) keys = ['keralaAyushAllied','exams','counselling'];
         if (['kerala mbbs','kerala bds','kerala medical','kerala neet','keam mbbs','keam bds'].includes(exactGuideTopic)) keys = ['keralaMedical','neet','counselling'];
         if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];

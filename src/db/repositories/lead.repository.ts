@@ -123,13 +123,25 @@ export async function updateLead(
     }
     if (Object.keys(operations).length === 0) return getLeadById(id);
 
-    return Lead.findByIdAndUpdate(id, operations, { new: true }).lean<LeadDoc>().exec();
+    if (Object.hasOwn(update, 'ownerWithdrawnAt') || unset.includes('ownerWithdrawnAt')) throw new Error('Withdrawal marker is not editable.');
+    return Lead.findOneAndUpdate({ _id: id, ownerWithdrawnAt: { $exists: false }, isDeleted: { $ne: true } }, operations, { new: true }).lean<LeadDoc>().exec();
 }
 
-export async function bulkUpdateLeads(ids: string[], update: Partial<LeadDoc>): Promise<number> {
+export async function bulkUpdateLeads(ids: string[], update: Partial<LeadDoc>): Promise<string[]> {
+    if (Object.hasOwn(update, 'ownerWithdrawnAt')) throw new Error('Withdrawal marker is not editable.');
     await connectToDatabase();
-    const res = await Lead.updateMany({ _id: { $in: ids } }, { $set: update }).exec();
-    return res.modifiedCount;
+    const candidates = [...new Set(ids.filter(id => /^[a-f0-9]{24}$/i.test(id)).map(id => id.toLowerCase()))].slice(0, 200);
+    const modified: string[] = [];
+    // Exact conditional writes ensure a concurrent owner withdrawal cannot
+    // be reopened. Return only real modified IDs for accurate activity rows.
+    for (let i = 0; i < candidates.length; i += 10) {
+        const outcomes = await Promise.all(candidates.slice(i, i + 10).map(async id => {
+            const result = await Lead.updateOne({ _id: id, ownerWithdrawnAt: { $exists: false }, isDeleted: { $ne: true } }, { $set: update }).exec();
+            return result.modifiedCount === 1 ? id : null;
+        }));
+        modified.push(...outcomes.filter((id): id is string => id !== null));
+    }
+    return modified;
 }
 
 /** One column of the CRM board: the newest leads in a single status. */
@@ -177,6 +189,7 @@ export async function leadBoardColumns(
                         assignedTo: '$assignedTo',
                         assignedToName: '$assignedToName',
                         followUpAt: '$followUpAt',
+                        ownerWithdrawnAt: '$ownerWithdrawnAt',
                         isDuplicate: '$isDuplicate',
                         createdAt: '$createdAt',
                     },
@@ -201,7 +214,7 @@ export async function listLeadsForExport(query: LeadQuery, limit = 5_001): Promi
     return Lead.find({ ...buildLeadFilter(query), isDeleted: { $ne: true } })
         .sort({ createdAt: -1, _id: -1 })
         .limit(Math.max(1, Math.min(5_001, Math.floor(limit))))
-        .select('reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName source campaign status priority score assignedToName followUpAt contactAttempts isDuplicate lostReason createdAt utm.source utm.medium')
+        .select('reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName source campaign status priority score assignedToName followUpAt ownerWithdrawnAt contactAttempts isDuplicate lostReason createdAt utm.source utm.medium')
         .maxTimeMS(8_000)
         .lean<LeadDoc[]>()
         .exec();

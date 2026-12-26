@@ -260,3 +260,14 @@ it('submits the actual native input on Search button activation, not a lagging c
     fireEvent.click(screen.getByRole('button',{name:'Search'}));
     expect(router.push).toHaveBeenCalledExactlyOnceWith('/search?q=medicine');
 });
+
+
+it('article directory search retains only recognized actual public filters and drops unrelated URL baggage',()=>{
+    window.history.replaceState({},'', '/articles?category=Custom+topic&tag=careers&sort=popular&page=4&token=private&email=person%40example.invalid');
+    render(<SearchBox searchPath="/articles" directoryParams={{category:'Representative'}}/>);
+    const input=screen.getByRole('combobox');
+    fireEvent.change(input,{target:{value:'application'}});
+    fireEvent.keyDown(input,{key:'Enter'});
+    const href=router.push.mock.calls[0][0];
+    expect(Object.fromEntries(new URL(href,'https://site.invalid').searchParams)).toEqual({category:'Custom topic',tag:'careers',sort:'popular',q:'application'});
+});

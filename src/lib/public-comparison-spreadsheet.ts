@@ -1,3 +1,4 @@
+import { publicArtifactOrigin } from '@/lib/public-artifact-origin';
 import { safeComparisonRankSource } from '@/lib/comparison-rank-evidence';
 import type { ComparisonPayload } from '@/services/comparison.service';
 import { comparisonValueMissing, reportedYear, type ComparisonSourceStatus, type ComparisonValue } from '@/lib/college-comparison';
@@ -164,14 +165,11 @@ export function publicSpreadsheetCsvCell(value: string | number): string {
     return '"' + cell.replace(/"/g, '""') + '"';
 }
 
-export function publicComparisonProfileLink(origin: string, slug: string, section = ''): string {
+export function publicComparisonProfileLink(origin: string | null, slug: string, section = ''): string {
+    if (typeof slug !== 'string' || !SLUG.test(slug) || !['', 'courses', 'fees', 'placements', 'reviews'].includes(section)) return 'Not reported';
     const path = `/colleges/${slug}${section ? '/' + section : ''}`;
-    try {
-        const root = new URL(origin);
-        if ((root.protocol === 'https:' || root.protocol === 'http:') && !root.username && !root.password
-            && root.pathname === '/' && !root.search && !root.hash) return new URL(path, root.origin).toString();
-    } catch { /* Relative public link is still safe. */ }
-    return path;
+    const safeOrigin = publicArtifactOrigin(origin);
+    return safeOrigin ? safeOrigin + path : path;
 }
 const sourceLabel: Record<ComparisonSourceStatus, string> = {
     'source-recorded': 'Source recorded in catalogue (not independent verification)',
@@ -184,16 +182,18 @@ export function summarizePublicSpreadsheet(snapshot: PublicComparisonSpreadsheet
     return { fields: snapshot.metrics.length, partial };
 }
 
-export function buildPublicComparisonCsv(snapshot: PublicComparisonSpreadsheet, origin: string, exportedAt: Date): string {
+export function buildPublicComparisonCsv(snapshot: PublicComparisonSpreadsheet, origin: string | null, exportedAt: Date): string {
     const { colleges, metrics } = snapshot;
+    const linkOrigin = publicArtifactOrigin(origin);
+    const linkUnit = linkOrigin ? 'URL' : 'Relative path (open on the verified site)';
     const stamp = Number.isFinite(exportedAt.getTime()) ? exportedAt.toISOString() : 'Export time not available';
     const rows: (string | number)[][] = [
         ['Topic', 'Metric', 'Unit / scope', 'Interpretation / research caution', ...colleges.map(c => `${c.name} [${c.slug}]`)],
         ['Snapshot', 'Exported at (UTC)', 'Timestamp', 'Browser download of a previously loaded catalogue snapshot, not a source retrieval or verification date.', ...colleges.map(() => stamp)],
-        ['Source context', 'Public college profile', 'URL', 'Check the current public profile and issuer evidence. No private notes, IDs or share records are included.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug))],
-        ['Source context', 'Public programme listing', 'URL', 'Confirm the exact course, campus and intake.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug, 'courses'))],
-        ['Source context', 'Public fees listing', 'URL', 'Confirm the official programme fee and what is included.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug, 'fees'))],
-        ['Source context', 'Public placements listing', 'URL', 'Inspect the original placement cohort and year evidence.', ...colleges.map(c => publicComparisonProfileLink(origin, c.slug, 'placements'))],
+        ['Source context', 'Public college profile', linkUnit, 'Check the current public profile and issuer evidence. No private notes, IDs or share records are included.', ...colleges.map(c => publicComparisonProfileLink(linkOrigin, c.slug))],
+        ['Source context', 'Public programme listing', linkUnit, 'Confirm the exact course, campus and intake.', ...colleges.map(c => publicComparisonProfileLink(linkOrigin, c.slug, 'courses'))],
+        ['Source context', 'Public fees listing', linkUnit, 'Confirm the official programme fee and what is included.', ...colleges.map(c => publicComparisonProfileLink(linkOrigin, c.slug, 'fees'))],
+        ['Source context', 'Public placements listing', linkUnit, 'Inspect the original placement cohort and year evidence.', ...colleges.map(c => publicComparisonProfileLink(linkOrigin, c.slug, 'placements'))],
         ['Snapshot', 'Read health', 'Status', 'Unavailable reads are not missing facts or zero; check the current profile.', ...colleges.map(() => snapshot.availability === 'partial' ? 'Partial catalogue read' : 'Loaded catalogue snapshot')],
         ['Source context', 'Catalogue source status', 'Recorded status', 'Source labels describe the catalogue, not independent verification. Free-form source notes are excluded; open the live profile for context.', ...colleges.map(c => sourceLabel[c.sourceStatus])],
         ['Data coverage', 'Reported supported fields', `Count out of ${metrics.length}`, 'Coverage describes recorded values, not institution quality, likelihood of admission or source reliability.', ...colleges.map((_c, index) => metrics.filter(m => m.values[index] !== null).length)],

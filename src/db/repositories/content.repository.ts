@@ -90,8 +90,22 @@ export async function listArticles(filters: ArticleFilters): Promise<Paginated<A
         page: filters.page,
         pageSize: filters.pageSize,
         sort: filters.sort === 'popular' ? { viewCount: -1 } : { publishedAt: -1 },
-        projection: ARTICLE_CARD_PROJECTION,
+        projection: {title:1,slug:1,excerpt:1,category:1,tags:1,authorName:1,readingTimeMinutes:1,publishedAt:1},
     });
+}
+
+/** Actual published article topics, bounded and without loading article bodies.
+ * Article categories are editor-authored text, not a fixed synthetic taxonomy. */
+export async function listPublishedArticleCategories(limit=24):Promise<string[]> {
+    if(!Number.isFinite(limit)||limit<1)return [];
+    const rows=await aggregateLean<{_id:string}>(Article,[
+        {$match:articlePublishedFilter()},
+        {$match:{category:{$type:'string',$ne:''},$expr:{$eq:[{$type:'$category'},'string']}}},
+        {$group:{_id:'$category'}},
+        {$sort:{_id:1}},
+        {$limit:Math.max(1,Math.min(50,Math.floor(limit)))},
+    ]);
+    return rows.map(row=>row._id).filter(value=>typeof value==='string'&&value.trim()===value&&value.length>0&&value.length<=80&&!/[\u0000-\u001f\u007f]/.test(value));
 }
 
 export async function getArticleBySlug(slug: string): Promise<ArticleDoc | null> {
@@ -220,7 +234,7 @@ export async function listNews(filters: {
     const filter: FilterQuery<NewsPostDoc> = { ...editorialPublishedFilter('publishDate'), ...EXCLUDE_DEMO_NEWS };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
-        filter.$or = [{ title: rx }, { summary: rx }];
+        filter.$or = [{ title: rx }, { summary: rx }, { targetExamName: rx }, { targetStateName: rx }];
     }
     if (filters.category) filter.category = filters.category;
 
@@ -229,6 +243,9 @@ export async function listNews(filters: {
         page: filters.page,
         pageSize: filters.pageSize,
         sort: { publishDate: -1 },
+        // The exact demo exclusion runs before paging/projection. List cards do
+        // not need full notice bodies, audit fields or referenced database IDs.
+        projection: {title:1,slug:1,summary:1,category:1,badge:1,publishDate:1,expiryDate:1,externalUrl:1,internalUrl:1,targetExamName:1,targetStateName:1},
     });
 }
 
@@ -289,10 +306,11 @@ export async function listResources(filters: {
     page?: number;
     pageSize?: number;
 }): Promise<Paginated<ResourceDoc>> {
-    const filter = publicResourceFilter();
+    const filter: FilterQuery<ResourceDoc> = { ...publicResourceFilter(), isDeleted: { $ne: true } };
     if (filters.q) {
         const rx = new RegExp(escapeRegex(filters.q), 'i');
-        filter.$or = [{ title: rx }, { description: rx }];
+        // Keyword discovery includes recorded metadata only, never gated material bodies.
+        filter.$or = [{ title: rx }, { description: rx }, { relatedExamName: rx }, { subject: rx }];
     }
     if (filters.type) filter.type = filters.type;
     if (filters.examId) filter.relatedExam = filters.examId;

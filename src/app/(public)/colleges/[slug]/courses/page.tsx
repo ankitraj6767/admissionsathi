@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, checkCollegeProgrammeRelations } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
-import { safeWebUrl } from '@/lib/url';
+import { safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { GuideFacts, recordedGuideAmount } from '@/components/shared/guide-content';
 import { collegeProgrammeAnchor, safeRecordedProgrammeSource } from '@/components/courses/course-college-option';
 import { safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
@@ -41,7 +41,7 @@ export default async function CollegeCoursesPage({
     }
     const levels = Array.from(groups.entries());
     const sourced = courses.filter((course) => safeRecordedProgrammeSource(course.provenance?.programmeSourceUrl,course.provenance?.sourceId)).length;
-    const websiteHref = safeWebUrl(college.contact?.website);
+    const websiteHref = safeCollegeWebsite(college.contact?.website);
     const scheduleCounts = new Map(courses.map((course) => [String(course._id), resolveProgrammeFeeSchedules(college, course).schedules.length]));
     const recognition = getProgrammeRecognitionEvidence(college, courses);
     const programmeReferences = await resolveProgrammeReferences(college, courses, (id) => checkCollegeProgrammeRelations(id));
@@ -78,7 +78,7 @@ export default async function CollegeCoursesPage({
                         <p className="font-extrabold text-navy-900">No published programmes yet</p>
                         <p className="mt-1 leading-relaxed text-ink-soft">{programmeReferences.length ? 'No stored catalogue programme records are available, but exact institution-linked official programme references are shown below. Check the current admission cycle; these references are not active application records.' : 'This is a gap in our catalogue, not evidence the college has no courses. Check the institution for its complete offer.'}</p>
                         {programmeReferences.length ? <a href="#programme-references" className="mt-3 inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-2">Explore official programme references →</a> : null}
-                        {websiteHref ? <SafeLink href={websiteHref} className="mt-3 min-h-11 font-semibold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
+                        {websiteHref ? <SafeLink href={websiteHref} className="mt-3 min-h-11 font-semibold text-navy-700 underline underline-offset-2">Institution website (recorded)</SafeLink> : null}
                     </div>
                 ) : (
                     <div className="min-w-0 space-y-6">

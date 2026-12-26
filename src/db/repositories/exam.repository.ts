@@ -180,7 +180,7 @@ export interface ExamOptionRow {
 export async function listPublishedExamOptions(
     options: { limit?: number; sort?: Record<string, 1 | -1> } = {},
 ): Promise<ExamOptionRow[]> {
-    const rows = await findLean<ExamDoc>(Exam, PUBLISHED, {
+    const rows = await findLean<ExamDoc>(Exam, { ...PUBLISHED, isDeleted: { $ne: true } }, {
         sort: options.sort ?? { displayOrder: 1 },
         limit: options.limit ?? 20,
         projection: { shortName: 1, slug: 1 },
@@ -220,6 +220,16 @@ export async function listExamDirectoryRows(limit = 80): Promise<ExamDirectoryRo
 export async function findExamIdBySlug(slug: string): Promise<string | null> {
     const exam = await findOneLean<ExamDoc>(Exam, { slug, status: 'published', isDeleted: { $ne: true } }, { projection: { _id: 1 } });
     return exam ? String(exam._id) : null;
+}
+
+/** Exact public exam identity for a resource relation facet. Do not turn a
+ * hidden, deleted or unresolved exam into an unfiltered material catalogue. */
+export async function findResourceExamOptionBySlug(slug: string): Promise<(ExamOptionRow & { id:string }) | null> {
+    const exam=await findOneLean<ExamDoc>(Exam,{slug,status:'published',isDeleted:{$ne:true}},{
+        projection:{_id:1,slug:1,shortName:1},
+    });
+    return exam&&exam.slug===slug&&typeof exam.shortName==='string'&&exam.shortName.trim()&&exam._id?
+        {id:String(exam._id),slug:exam.slug,shortName:exam.shortName}:null;
 }
 
 /** Denormalised name for a slug, for the CRM fields on a lead. */

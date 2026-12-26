@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { useComparison } from '@/hooks/use-comparison';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { normalizeComparisonSlugs } from '@/lib/college-comparison';
+import { publicComparisonShareUrl } from '@/lib/public-artifact-origin';
 
 interface SuggestHit {
     id: string;
@@ -122,8 +123,13 @@ export function ComparisonToolbar({
     async function onShare() {
         const selected=normalizeComparisonSlugs(slugs);
         if(busy||!selected.length)return;
-        const url=window.location.origin+'/compare-colleges?colleges='+selected.map(encodeURIComponent).join(',');
+        const url=publicComparisonShareUrl(window.location.origin,selected);
         const request=++requestSequence.current;
+        if(!url){
+            setShare(null);
+            setMessage({key:scope,text:'An absolute share link is unavailable on this browser origin. Open the verified HTTPS Admission Sathi site to share.'});
+            return;
+        }
         setShare({key:scope,url});
         setMessage(null);
         try{
@@ -232,7 +238,7 @@ export function ComparisonToolbar({
             {shareUrl && (
                 <div className="mt-2 min-w-0">
                     <label htmlFor={shareInputId} className="mb-1 block text-xs font-semibold text-ink-soft">Comparison share URL</label>
-                    <p id={`${shareInputId}-help`} className="mb-1 text-xs text-ink-soft">Anyone with this direct public link can view the selected college pages. It does not include personal notes or account details, and is not an expiring saved link.</p>
+                    <p id={`${shareInputId}-help`} className="mb-1 text-xs text-ink-soft">Anyone with this direct public link can view the selected college pages on the site you are currently using. It does not include personal notes or account details, and is not an expiring saved link.</p>
                     <input id={shareInputId} aria-describedby={`${shareInputId}-help`} readOnly value={shareUrl} onFocus={(event) => event.target.select()}
                         className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 text-sm text-navy-700" />
                 </div>

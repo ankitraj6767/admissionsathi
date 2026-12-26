@@ -46,11 +46,10 @@ export function LeadTable({
     const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
     const [pending, startTransition] = useTransition();
 
-    const selectedIds = Object.entries(selected)
-        .filter(([, value]) => value)
-        .map(([id]) => id);
+    const editableRows = rows.filter(row => row.ownerWithdrawnAt == null);
+    const selectedIds = editableRows.filter(row => selected[row._id]).map(row => row._id);
 
-    const allSelected = rows.length > 0 && rows.every((row) => selected[row._id]);
+    const allSelected = editableRows.length > 0 && editableRows.every((row) => selected[row._id]);
 
     const applyBulk = (patch: { status?: string; priority?: string; assignedTo?: string }) => {
         startTransition(async () => {
@@ -148,7 +147,7 @@ export function LeadTable({
                                     onChange={(event) =>
                                         setSelected(
                                             event.target.checked
-                                                ? Object.fromEntries(rows.map((row) => [row._id, true]))
+                                                ? Object.fromEntries(editableRows.map((row) => [row._id, true]))
                                                 : {},
                                         )
                                     }
@@ -182,7 +181,8 @@ export function LeadTable({
                                         <input
                                             type="checkbox"
                                             aria-label={`Select ${lead.name}`}
-                                            checked={Boolean(selected[lead._id])}
+                                            disabled={lead.ownerWithdrawnAt != null}
+                                            checked={lead.ownerWithdrawnAt == null && Boolean(selected[lead._id])}
                                             onChange={(event) =>
                                                 setSelected((prev) => ({ ...prev, [lead._id]: event.target.checked }))
                                             }
@@ -211,7 +211,7 @@ export function LeadTable({
                                     <td className="px-3 py-2.5">{lead.assignedToName ?? '—'}</td>
                                     <td className="px-3 py-2.5">
                                         <Badge tone={LEAD_STATUS_TONES[lead.status] ?? 'neutral'}>
-                                            {LEAD_STATUS_LABELS[lead.status] ?? lead.status}
+                                            {lead.ownerWithdrawnAt != null ? 'Withdrawn by owner' : LEAD_STATUS_LABELS[lead.status] ?? lead.status}
                                         </Badge>
                                     </td>
                                     <td className="whitespace-nowrap px-3 py-2.5 text-ink-soft">

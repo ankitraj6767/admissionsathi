@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { siteConfig } from '@/config/site';
+import { configuredPublicExportOrigin } from '@/lib/configured-public-export-origin';
 import { calculateEmi } from '@/lib/finance/emi';
 import { renderTablePdf, type PdfTableSection } from '@/lib/pdf/table-pdf';
 import { rateLimit } from '@/lib/rate-limit';
@@ -116,13 +117,14 @@ export async function GET(request: NextRequest) {
             ],
         };
 
+        const exportOrigin = configuredPublicExportOrigin();
         const pdf = renderTablePdf({
             title: 'Hypothetical Education Loan Summary',
             subtitle: `${loanScenarioMoney(amount)} at ${rate}% over ${tenure} months   |   Generated ${formatDate(new Date())}`,
             columns: ['Item / month', 'Amount/open INR', 'EMI INR', 'Interest INR', 'Principal INR', 'Closing INR'],
             columnWidths: [1.2, 1.20, 0.98, 1, 1, 1.15],
             sections: [summary, ...scheduleSections(result.schedule)],
-            footerNote: `${siteConfig.name} — ${siteConfig.tagline} · ${siteConfig.url}`,
+            footerNote: `${siteConfig.name} — ${siteConfig.tagline}${exportOrigin ? ` · ${exportOrigin}` : ''}`,
             disclaimer:
                 'Hypothetical only, not a loan offer. Assumes full upfront disbursal, fixed annual rate, simple moratorium interest, and monthly repayment. All money cells are INR; total cash outflow includes the selected separate fee. Taxes, insurance, staged disbursal and rate changes are excluded. Final instalment may differ by rounding. Confirm the lender’s written schedule.',
         });

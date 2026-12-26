@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Official institute-submitted historical aggregate placement and higher-study rows; no ranking, campus allocation, individual outcomes, or annual salary inference",
+  "institutions": [
+    {
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iiserpune.ac.in/",
+      "submissionInstituteId": "IR-O-U-0305",
+      "sourceCategory": "Overall",
+      "sourceScope": "Institution-wide aggregate for the named IISER in its official data submission. No campus-specific or subject-specific split is reported in these tables.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://www.iiserpune.ac.in/storage/media-library/0ad003de-9d4d-4587-967e-2095fbf739bf.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 223,
+          "placed": 15,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 80,
+          "placementSharePercent": 6.73,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 5 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 17,
+          "placed": 0,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 7,
+          "placementSharePercent": 0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "not-applicable-zero-placed",
+          "tableLocator": "PDF page 1–2, Placement & Higher Studies, PG 2 years, final graduating year row",
+          "notes": "The issuer reports zero placed; this does not establish zero higher studies or zero earnings."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iiserkol.ac.in/",
+      "submissionInstituteId": "IR-O-U-0572",
+      "sourceCategory": "Overall",
+      "sourceScope": "Institution-wide aggregate for the named IISER in its official data submission. No campus-specific or subject-specific split is reported in these tables.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/1776418238_nifr_2026.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 194,
+          "placed": 13,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 83,
+          "placementSharePercent": 6.7,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 5 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 32,
+          "placed": 9,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 23,
+          "placementSharePercent": 28.13,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1–2, Placement & Higher Studies, PG 2 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 6 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 8,
+          "placed": 3,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 5,
+          "placementSharePercent": 37.5,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 2, Placement & Higher Studies, PG 6 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "institutionName": "Indian Institute of Science Education and Research Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iisermohali.ac.in/",
+      "submissionInstituteId": "IR-O-U-0377",
+      "sourceCategory": "Overall",
+      "sourceScope": "Institution-wide aggregate for the named IISER in its official data submission. No campus-specific or subject-specific split is reported in these tables.",
+      "submissionEdition": 2025,
+      "sourceUrl": "https://www.iisermohali.ac.in/files/pdf/NIRF/2025-IR-O-U-0377.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 157,
+          "placed": 3,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 115,
+          "placementSharePercent": 1.91,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 5 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "institutionName": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "city": "Vithura",
+      "state": "Kerala",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iisertvm.ac.in/",
+      "submissionInstituteId": "IR-O-U-0254",
+      "sourceCategory": "Overall",
+      "sourceScope": "Institution-wide aggregate for the named IISER in its official data submission. No campus-specific or subject-specific split is reported in these tables.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://www.iisertvm.ac.in/files/read/iisertvm_nirf_2026_overall_20260216",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 253,
+          "placed": 5,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 178,
+          "placementSharePercent": 1.98,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 5 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 73,
+          "placed": 0,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 29,
+          "placementSharePercent": 0,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "not-applicable-zero-placed",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, PG 2 years, final graduating year row",
+          "notes": "The issuer reports zero placed; this does not establish zero higher studies or zero earnings."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iisertirupati.ac.in/",
+      "submissionInstituteId": "IR-O-U-0827",
+      "sourceCategory": "Overall",
+      "sourceScope": "Institution-wide aggregate for the named IISER in its official data submission. No campus-specific or subject-specific split is reported in these tables.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://www.iisertirupati.ac.in/wp-content/uploads/2026/04/Indian-Institute-of-Science-Education-Research-IISER-Tirupati20260424-.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 153,
+          "placed": 22,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 89,
+          "placementSharePercent": 14.38,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 5 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        },
+        {
+          "programmeGroup": "PG 1 year",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 63,
+          "placed": 16,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 21,
+          "placementSharePercent": 25.4,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1–2, Placement & Higher Studies, PG 1 year, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "institutionName": "Indian Institute of Science Education and Research Berhampur",
+      "city": "Laudigam",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iiserbpr.ac.in/",
+      "submissionInstituteId": "IR-O-U-0828",
+      "sourceCategory": "Overall",
+      "sourceScope": "Institution-wide aggregate for the named IISER in its official data submission. No campus-specific or subject-specific split is reported in these tables.",
+      "submissionEdition": 2026,
+      "sourceUrl": "https://www.iiserbpr.ac.in/webcontrol/uploads/file_upload/NIRF_2026_-_Overall_Category_datetime_2026-04-06_10-34-47.pdf",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 135,
+          "placed": 4,
+          "medianAnnualSalaryInr": null,
+          "selectedForHigherStudies": 43,
+          "placementSharePercent": 2.96,
+          "placementShareDenominator": "graduates in minimum stipulated time (same NIRF programme group and graduating academic year)",
+          "medianStatus": "withheld-period-not-stated",
+          "tableLocator": "PDF page 1, Placement & Higher Studies, UG 5 years, final graduating year row",
+          "notes": "The table gives a median amount in rupees but does not explicitly state annual salary for this programme group. Annual salary is therefore withheld."
+        }
+      ]
+    }
+  ]
+}

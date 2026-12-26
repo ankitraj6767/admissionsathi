@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Specialist government source-only selected exact published fee components; not current cost, inferred totals or stored programme fees",
+  "rows": [
+    {
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "programmeName": "BS-MS Dual Degree Programme",
+      "programmeSourceUrl": "https://www.iiserpune.ac.in/institute/about",
+      "academicCycle": "August 2026 semester, 2026 batch",
+      "sourceScope": "Registrar signed fee sheet dated 6 July 2026; January 2027/next intake not inferred",
+      "sourceUrl": "https://www.iiserpune.ac.in/storage/media-library/3773e73a-df4d-490a-8609-8ca73b6a6468.pdf#page=1",
+      "sourceNotes": [
+        "The source labels one-time, annual and semester components distinctly; selected academic components only. The tuition row is dashed in the SC/ST/PwBD column; no numeric zero is supplied. Hostel charges and overall total excluded."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "One time",
+          "category": "August 2026 BS-MS batch, both published category columns"
+        },
+        {
+          "label": "Caution deposits",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "One time",
+          "category": "August 2026 BS-MS batch, both published category columns",
+          "refundable": true
+        },
+        {
+          "label": "Medical insurance premium",
+          "amount": 3547,
+          "currency": "INR",
+          "period": "Annual, August 2026–July 2027",
+          "category": "August 2026 BS-MS batch, both published category columns"
+        },
+        {
+          "label": "Tuition / studentship fee",
+          "amount": 51346,
+          "currency": "INR",
+          "period": "August 2026 semester",
+          "category": "GEN/OBC/KM/EWS, August 2026 BS-MS batch"
+        },
+        {
+          "label": "Facilities fees",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "August 2026 semester",
+          "category": "August 2026 BS-MS batch, both published category columns"
+        },
+        {
+          "label": "Examination fees and grade card",
+          "amount": 800,
+          "currency": "INR",
+          "period": "August 2026 semester",
+          "category": "August 2026 BS-MS batch, both published category columns"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "programmeName": "BS-MS Dual Degree Programme",
+      "programmeSourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/1789447650_Academic_guidelines.pdf#page=23",
+      "academicCycle": "Autumn 2026 new intake, AY 2026–27",
+      "sourceScope": "Student Affairs fee table signed 18 March 2026; shared programme column",
+      "sourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/1775034514_fees_new_autumn_2026.pdf#page=1",
+      "sourceNotes": [
+        "The BS-MS column is shared with other named programmes in the issuer table. SC/ST/PD have a tuition waiver under that dated table; other components still apply. Hostels, food, total and deposits with uncertain refund status excluded. No next semester or 2027 intake claim."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration at admission",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Admission fee section, Autumn 2026",
+          "category": "Autumn 2026 new admission, shared BS-MS/BS-MS-CDS/MR/IP column, both fee categories"
+        },
+        {
+          "label": "Semester registration",
+          "amount": 200,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "Autumn 2026 new admission, shared BS-MS/BS-MS-CDS/MR/IP column, both fee categories"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 53791,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "GE/OBC-NCL/EWS/KM, shared BS-MS column"
+        },
+        {
+          "label": "Student welfare and recreation fee",
+          "amount": 650,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "Autumn 2026 new admission, shared BS-MS/BS-MS-CDS/MR/IP column, both fee categories"
+        },
+        {
+          "label": "Lab and computer facilities",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "Autumn 2026 new admission, shared BS-MS/BS-MS-CDS/MR/IP column, both fee categories"
+        },
+        {
+          "label": "Examination fee and grade card",
+          "amount": 350,
+          "currency": "INR",
+          "period": "Autumn 2026 semester",
+          "category": "Autumn 2026 new admission, shared BS-MS/BS-MS-CDS/MR/IP column, both fee categories"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "institutionName": "Indian Institute of Science Education and Research Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "programmeName": "BS-MS Dual Degree Programme",
+      "programmeSourceUrl": "https://web.iisermohali.ac.in/web/oppcell/about/",
+      "academicCycle": "AY 2025–26 (historical)",
+      "sourceScope": "Historical fee document; newer AY 2026–27 table linked by issuer but amounts could not be reopened",
+      "sourceUrl": "https://www.iisermohali.ac.in/files/archive/2025/deanoffice/FeeStructure2025-26/fee_structure_BS-MS_25-26.pdf#page=1",
+      "sourceNotes": [
+        "This is the older AY 2025–26 table, not the current 2026–27 fee. SC/ST/PD tuition exemption stated in the historical source. Mess charges excluded; no total or hostel amounts reproduced."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 48800,
+          "currency": "INR",
+          "period": "Per semester in AY 2025–26",
+          "category": "Tuition-paying BS-MS students; SC/ST/PD exempt"
+        },
+        {
+          "label": "Registration fee",
+          "amount": 524,
+          "currency": "INR",
+          "period": "Sem I and odd semester column (III/V/VII/IX)",
+          "category": "BS-MS AY 2025–26, published table"
+        },
+        {
+          "label": "Examination fee",
+          "amount": 872,
+          "currency": "INR",
+          "period": "Per semester in AY 2025–26",
+          "category": "BS-MS AY 2025–26, published table"
+        },
+        {
+          "label": "Laboratory contingency",
+          "amount": 698,
+          "currency": "INR",
+          "period": "Per semester in AY 2025–26",
+          "category": "BS-MS AY 2025–26, published table"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "institutionName": "Indian Institute of Science Education and Research Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "programmeName": "Bachelor of Science – Master of Science (BS-MS) Dual Degree",
+      "programmeSourceUrl": "https://www.iiserb.ac.in/doaa/programmes",
+      "academicCycle": "AY 2025–26 (historical provisional schedule)",
+      "sourceScope": "Shared BS/BTech/BS-MS fee table; older schedule only",
+      "sourceUrl": "https://acad.iiserb.ac.in/bs-bsms-btech-fee-2025.pdf#page=1",
+      "sourceNotes": [
+        "The issuer explicitly marks these amounts provisional and states yearly changes occur. New AY 2026–27 index exists but exact component PDF was not confirmed. Only historical component rows, excluding seat-acceptance offsets, totals and unconfirmed subcomponents."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "One-time fee",
+          "amount": 15000,
+          "currency": "INR",
+          "period": "At joining; one-time",
+          "category": "GEN/OBC and SC/ST",
+          "provisional": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 40400,
+          "currency": "INR",
+          "period": "At joining and from second semester onward, historical table",
+          "category": "GEN/OBC",
+          "provisional": true
+        },
+        {
+          "label": "User charges",
+          "amount": 17400,
+          "currency": "INR",
+          "period": "At joining and from second semester onward, historical table",
+          "category": "GEN/OBC and SC/ST",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "institutionName": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "city": "Vithura",
+      "state": "Kerala",
+      "programmeName": "BS-MS Programme",
+      "programmeSourceUrl": "https://www.iisertvm.ac.in/pages/institute",
+      "academicCycle": "Vasanth 2027 semester (2026 BS-MS batch)",
+      "sourceScope": "Academic Affairs published Vasanth 2027 table for already enrolled 2026 batch",
+      "sourceUrl": "https://academics.iisertvm.ac.in/fees",
+      "sourceNotes": [
+        "Published 2027 semester schedule for the existing 2026 batch, not 2027 new-admission fee. SC/ST tuition exemption stated; mess excluded. No extrapolation to later semesters or programme total."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Registration",
+          "amount": 1000,
+          "currency": "INR",
+          "period": "Vasanth 2027 semester",
+          "category": "BS-MS 2026 entry batch; published GEN/OBC and SC/ST fee columns"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 53800,
+          "currency": "INR",
+          "period": "Vasanth 2027 semester",
+          "category": "GEN/OBC, 2026 batch"
+        },
+        {
+          "label": "Examination fee and grade card",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Vasanth 2027 semester",
+          "category": "BS-MS 2026 entry batch; published GEN/OBC and SC/ST fee columns"
+        },
+        {
+          "label": "Lab, library and computer facilities",
+          "amount": 1100,
+          "currency": "INR",
+          "period": "Vasanth 2027 semester",
+          "category": "BS-MS 2026 entry batch; published GEN/OBC and SC/ST fee columns"
+        },
+        {
+          "label": "Students Friendship Fund",
+          "amount": 250,
+          "currency": "INR",
+          "period": "Vasanth 2027 semester",
+          "category": "BS-MS 2026 entry batch; published GEN/OBC and SC/ST fee columns"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "programmeName": "BS-MS Degree Programme",
+      "programmeSourceUrl": "https://www.iisertirupati.ac.in/academics-bsms/",
+      "academicCycle": "January 2026 semester, 2025 entry batch (historical)",
+      "sourceScope": "Registrar document 3 December 2025; specifically semester 2 column",
+      "sourceUrl": "https://www.iisertirupati.ac.in/wp-content/uploads/2025/12/BS-MS-January-2026_-246810-BS-ESS-2-semester-fee-structure-.pdf#page=1",
+      "sourceNotes": [
+        "The issuer explicitly limits its schedule to January 2026 and has separate columns by batch and category. Only BS-MS semester 2 of 2025 batch; not the latest fee or a first-semester joining quote. Tuition dashed in SC/ST/PD column; not treated as numeric zero."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 53700,
+          "currency": "INR",
+          "period": "January 2026 semester 2 (2025 entry)",
+          "category": "GEN/OBC/EWS/KM"
+        },
+        {
+          "label": "Semester registration",
+          "amount": 200,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "BS-MS 2025 batch, semester 2; both published category columns"
+        },
+        {
+          "label": "Library usage",
+          "amount": 400,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "BS-MS 2025 batch, semester 2; both published category columns"
+        },
+        {
+          "label": "Lab and computer facilities",
+          "amount": 500,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "BS-MS 2025 batch, semester 2; both published category columns"
+        },
+        {
+          "label": "Examination fee and grade card",
+          "amount": 800,
+          "currency": "INR",
+          "period": "January 2026 semester 2",
+          "category": "BS-MS 2025 batch, semester 2; both published category columns"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "institutionName": "Indian Institute of Science Education and Research Berhampur",
+      "city": "Laudigam",
+      "state": "Odisha",
+      "programmeName": "Bachelor of Science – Master of Science (BS-MS Dual Degree)",
+      "programmeSourceUrl": "https://sac.iiserbpr.ac.in/BSMS%20Manual%20_Feb%202026%20copy.pdf#page=4",
+      "academicCycle": "AY 2026–27 BS-MS schedule",
+      "sourceScope": "Academic Affairs document dated 7 May 2026, first-semester and per-semester rows",
+      "sourceUrl": "https://www.iiserbpr.ac.in/academics/files/BS_MS_2026_27_Fee_Structure.pdf#page=1",
+      "sourceNotes": [
+        "The source separates first-semester one-time fees from per-semester fees; SC/ST/PwD are tuition-exempt. Health insurance and mess are actuals, so neither is assigned an amount. Hostel and overall totals excluded. No 2027 new-entry extrapolation."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Admission fee",
+          "amount": 3000,
+          "currency": "INR",
+          "period": "First semester only; one time",
+          "category": "BS-MS AY 2026–27, both published categories"
+        },
+        {
+          "label": "Caution money",
+          "amount": 5000,
+          "currency": "INR",
+          "period": "First semester only; one time",
+          "category": "BS-MS AY 2026–27, both published categories",
+          "refundable": true
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 48800,
+          "currency": "INR",
+          "period": "Per semester in AY 2026–27",
+          "category": "GEN/OBC/KM/EWS"
+        },
+        {
+          "label": "Semester registration",
+          "amount": 1500,
+          "currency": "INR",
+          "period": "Per semester in AY 2026–27",
+          "category": "BS-MS AY 2026–27, both published categories"
+        },
+        {
+          "label": "Academic evaluation and grade card",
+          "amount": 2000,
+          "currency": "INR",
+          "period": "Per semester in AY 2026–27",
+          "category": "BS-MS AY 2026–27, both published categories"
+        },
+        {
+          "label": "Library usage",
+          "amount": 1500,
+          "currency": "INR",
+          "period": "Per semester in AY 2026–27",
+          "category": "BS-MS AY 2026–27, both published categories"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-andhra-pradesh",
+      "institutionName": "National Institute of Design Andhra Pradesh",
+      "city": "Sakhamuru",
+      "state": "Andhra Pradesh",
+      "programmeName": "Bachelor of Design (B.Des.)",
+      "programmeSourceUrl": "https://www.nid.ac.in/sites/default/files/2023-03/Academic%20Regulations%20January%202023%20v1.pdf#page=12",
+      "academicCycle": "B.Des batch 2025–29 historical joining schedule",
+      "sourceScope": "Annexure B, Indian national column, semesters 1–8",
+      "sourceUrl": "https://cpanel.nid.ac.in/sites/default/files/2025-07/public_notice_1.pdf#page=4",
+      "sourceNotes": [
+        "This is the batch-specific table attached to the historical special-round notice. Tuition repeated as an explicit per-semester component. Insurance is estimate subject to actual quote; overseas USD columns, housing and mess fees omitted. No 2026/2027 joining rate inferred."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 114500,
+          "currency": "INR",
+          "period": "Each listed semester 1–8, batch 2025–29",
+          "category": "Indian national students, B.Des batch 2025–29"
+        },
+        {
+          "label": "Student activity fee",
+          "amount": 500,
+          "currency": "INR",
+          "period": "Listed semesters 1, 3, 5 and 7",
+          "category": "Indian national students, B.Des batch 2025–29"
+        },
+        {
+          "label": "Insurance",
+          "amount": 200,
+          "currency": "INR",
+          "period": "Listed semesters 1, 3, 5 and 7",
+          "category": "Indian national students, B.Des batch 2025–29",
+          "provisional": true
+        },
+        {
+          "label": "Security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "Semester 1 only",
+          "category": "Indian national students, B.Des batch 2025–29",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-assam",
+      "institutionName": "National Institute of Design Assam",
+      "city": "Jorhat",
+      "state": "Assam",
+      "programmeName": "Bachelor of Design (B.Des.)",
+      "programmeSourceUrl": "https://nidj.ac.in/wp-content/uploads/2026/07/FAQs_NIDAssam.pdf#page=1",
+      "academicCycle": "AY 2024–25 first-year schedule (historical)",
+      "sourceScope": "Official Assam prospectus fee table; first-year two-semester context",
+      "sourceUrl": "https://nidj.ac.in/wp-content/uploads/2023/09/NIDAssamFee202425.pdf#page=1",
+      "sourceNotes": [
+        "The historical prospectus groups tuition and refundable security in the first-year two-semester table. No semester division is inferred; fee subject to periodic revision. Hostel and mess charges excluded. No current fee claimed."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fees",
+          "amount": 229400,
+          "currency": "INR",
+          "period": "First-year two-semester fee table; no individual semester split",
+          "category": "2024–25 NID Assam programme schedule; category not separately labelled"
+        },
+        {
+          "label": "Security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "First-year fee table; recurrence not separately stated",
+          "category": "2024–25 NID Assam programme schedule; category not separately labelled",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-haryana",
+      "institutionName": "National Institute of Design Haryana",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "programmeName": "Bachelor of Design (B.Des.)",
+      "programmeSourceUrl": "https://www.nidh.ac.in/institute",
+      "academicCycle": "B.Des joining batch 2025–26 (historical)",
+      "sourceScope": "Issuer prospectus semester-column table for 2025 joining batch",
+      "sourceUrl": "https://www.nidh.ac.in/_files/ugd/f0c2c3_8a8e591ed712467188dfb4a8661865eb.pdf#page=47",
+      "sourceNotes": [
+        "Historical batch-specific published academic components only. The source has incomplete and internally inconsistent residence and mess rows, which are excluded entirely. No annual or programme total or current new-batch fee inferred."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Tuition fees",
+          "amount": 146500,
+          "currency": "INR",
+          "period": "Each listed semester 1–8 for 2025 joining batch",
+          "category": "Indian national students, B.Des joining batch 2025–26"
+        },
+        {
+          "label": "Student security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "Semester 1 only",
+          "category": "Indian national students, B.Des joining batch 2025–26",
+          "refundable": true
+        },
+        {
+          "label": "Accidental insurance annual premium",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Semesters 1, 3, 5 and 7 (annual premium)",
+          "category": "Indian national students, B.Des joining batch 2025–26",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "institutionName": "National Institute of Design Madhya Pradesh",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "programmeName": "Bachelor of Design (B.Des.)",
+      "programmeSourceUrl": "https://nidmp.ac.in/wp-content/uploads/2026/10/Frequently-Asked-Questions_-ADMISSIONS_R.pdf#page=1",
+      "academicCycle": "B.Des batch 2026–30 schedule",
+      "sourceScope": "Institute fee table, Indian national column, 2026 joining batch",
+      "sourceUrl": "https://nidmp.ac.in/wp-content/uploads/2025/10/Fee-Structure-Batch-2026-30.pdf#page=1",
+      "sourceNotes": [
+        "The tuition and deposit rows are published for a specific 2026–30 batch; not a new 2027 joining quotation. Insurance is explicitly tentative and varies by supplier. No USD conversion, hostel or mess charges or computed annual/course total."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee",
+          "amount": 156010,
+          "currency": "INR",
+          "period": "Each listed semester 1–8, batch 2026–30",
+          "category": "Indian national students, B.Des batch 2026–30"
+        },
+        {
+          "label": "Security deposit",
+          "amount": 10000,
+          "currency": "INR",
+          "period": "First year only, semester 1; one time",
+          "category": "Indian national students, B.Des batch 2026–30",
+          "refundable": true
+        },
+        {
+          "label": "Student activity fee",
+          "amount": 400,
+          "currency": "INR",
+          "period": "Semesters 1, 3, 5 and 7",
+          "category": "Indian national students, B.Des batch 2026–30"
+        },
+        {
+          "label": "Film club",
+          "amount": 200,
+          "currency": "INR",
+          "period": "Semesters 1, 3, 5 and 7",
+          "category": "Indian national students, B.Des batch 2026–30"
+        },
+        {
+          "label": "Medical insurance fee",
+          "amount": 4000,
+          "currency": "INR",
+          "period": "Semester 1, indicative",
+          "category": "Indian national students, B.Des batch 2026–30",
+          "provisional": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-kalyani",
+      "institutionName": "All India Institute of Medical Sciences Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "programmeName": "MBBS",
+      "programmeSourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/mbbs_prospectus_2026_aiims_kalyani_20260822_125746_3f1e6b3e.pdf#page=4",
+      "academicCycle": "2026 MBBS prospectus (historical)",
+      "sourceScope": "Academic and other fee items at joining; table subject to revision",
+      "sourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/mbbs_prospectus_2026_aiims_kalyani_20260822_125746_3f1e6b3e.pdf#page=7",
+      "sourceNotes": [
+        "The dated prospectus labels amounts as dues at joining after medical fitness; recurrence is not stated for individual academic items. Do not interpret tuition as annual or entire course. Hostel/mess/electricity and total excluded. The source says fees are subject to revision."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 25,
+          "currency": "INR",
+          "period": "Joining payment after medical fitness; recurrence not separately stated",
+          "category": "2026 MBBS admission prospectus; category not separately labelled"
+        },
+        {
+          "label": "Caution money",
+          "amount": 100,
+          "currency": "INR",
+          "period": "Joining payment after medical fitness; recurrence not separately stated",
+          "category": "2026 MBBS admission prospectus; category not separately labelled",
+          "notes": "Refundability not stated for this academic row."
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1350,
+          "currency": "INR",
+          "period": "Joining payment after medical fitness; recurrence not separately stated",
+          "category": "2026 MBBS admission prospectus; category not separately labelled"
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 90,
+          "currency": "INR",
+          "period": "Joining payment after medical fitness; recurrence not separately stated",
+          "category": "2026 MBBS admission prospectus; category not separately labelled"
+        },
+        {
+          "label": "Student union fee",
+          "amount": 63,
+          "currency": "INR",
+          "period": "Joining payment after medical fitness; recurrence not separately stated",
+          "category": "2026 MBBS admission prospectus; category not separately labelled"
+        }
+      ]
+    }
+  ]
+}

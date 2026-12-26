@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { parseSearchScope, publicSearchResultHref, searchResultsHref, searchTerm, visibleSearchGroups } from '@/lib/search-results-presentation';
 import type { SearchGroup, SearchHit } from '@/services/search.service';
 import { directoryHref } from '@/lib/directory-query';
+import { normalizeEditorialDirectory } from '@/lib/editorial-directory-query';
 import { Icon } from '@/components/ui/icon';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useRecentSearches } from '@/hooks/use-recent-searches';
@@ -94,8 +95,11 @@ export function SearchBox({
     // representative build-time query embedded in the page.
     // Full-site search accepts only its sanitized q/type from the page, unlike
     // static directory rewrites that need to preserve the actual facet URL.
-    const directoryQuery = useCallback(() => searchPath && searchPath !== '/search' && typeof window !== 'undefined' && window.location.pathname === searchPath
-        ? new URLSearchParams(window.location.search) : directoryParams ?? {}, [searchPath, directoryParams]);
+    const directoryQuery = useCallback(() => {
+        const current=searchPath&&searchPath!=='/search'&&typeof window!=='undefined'&&window.location.pathname===searchPath
+            ?new URLSearchParams(window.location.search):directoryParams??{};
+        return searchPath==='/articles'?normalizeEditorialDirectory(current,'article').params:current;
+    },[searchPath,directoryParams]);
     const cleanTerm = searchTerm(term);
     // A previous fetch can resolve while a new keyword is being debounced.
     // Tag every response so stale suggestions can never be selected or announced.

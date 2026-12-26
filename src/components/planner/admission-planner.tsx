@@ -4,6 +4,7 @@ import { Suspense, useEffect, useId, useRef, useState, useSyncExternalStore, typ
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PlannerCatalogueImportFromLocation, type PlannerAddResult } from '@/components/planner/planner-catalogue-import';
 import { PlannerBackupPanel } from '@/components/planner/planner-backup-panel';
+import { PlannerChecklistSummary } from '@/components/planner/planner-checklist-summary';
 import { mergePlannerBackup, type PlannerBackupMerge } from '@/lib/planner-backup';
 import { createPlannerLocalStore } from '@/lib/planner-local-store';
 import { calendarEligiblePlans, downloadPlannerCalendar } from '@/lib/planner-calendar';
@@ -363,6 +364,8 @@ export function AdmissionPlanner() {
                     onClick={onExportCalendar}>Download calendar (.ics)</button>
                 <p role="status" className={calendarNotice ? 'mt-3 w-full text-sm font-semibold text-navy-700' : 'sr-only'}>{calendarNotice}</p>
             </section>
+
+            <PlannerChecklistSummary items={items} getLatest={store.refresh} />
 
             <PlannerBackupPanel items={items} storageAvailable={storageAvailable} getLatest={store.refresh} onRestore={restoreBackup} />
 

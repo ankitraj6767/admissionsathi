@@ -8,7 +8,10 @@ describe('CCMT official historical score evidence',()=>{
   expect(loadCcmtGateRound12(manifest,CCMT_GATE_ROUND12_CHUNKS)).toEqual(ccmtGateRound12Data);
   expect(()=>loadCcmtGateRound12(manifest,CCMT_GATE_ROUND12_CHUNKS.slice(1))).toThrow();
   expect(()=>loadCcmtGateRound12(manifest,[CCMT_GATE_ROUND12_CHUNKS[1],CCMT_GATE_ROUND12_CHUNKS[0],...CCMT_GATE_ROUND12_CHUNKS.slice(2)])).toThrow();
-  const modified=structuredClone(CCMT_GATE_ROUND12_CHUNKS);modified[0][0].minGateScore+=1;
+  const firstChunk=structuredClone(ccmtGateRound12Data.records.slice(0,manifest.chunks[0].recordCount));
+  expect(firstChunk).toEqual(CCMT_GATE_ROUND12_CHUNKS[0]);
+  firstChunk[0].minGateScore+=1;
+  const modified=[firstChunk,...CCMT_GATE_ROUND12_CHUNKS.slice(1)];
   expect(()=>loadCcmtGateRound12(manifest,modified)).toThrow();
   const m=structuredClone(manifest);m.chunks[0].sha256='a'.repeat(64);
   expect(()=>loadCcmtGateRound12(m,CCMT_GATE_ROUND12_CHUNKS)).toThrow();

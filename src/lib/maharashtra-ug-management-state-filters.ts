@@ -1,0 +1,18 @@
+export const MAHARASHTRA_UG_MANAGEMENT_STATE_PATH='/maharashtra-ug-management-state-historical-merit';
+export const MAHARASHTRA_UG_MANAGEMENT_STATE_SOURCE='https://130004store02.blob.core.windows.net/130004-2021/bbabca24/BBA_CAPRound1/MHCutOOff_1.pdf';
+export const MAHARASHTRA_UG_MANAGEMENT_STATE_PORTAL='https://bbabcacap24.mahacet.org/Public/Home.aspx';
+export const MAHARASHTRA_UG_MANAGEMENT_STATE_PROGRAMMES=["B.B.A. (Design and Innovation)", "BBA", "BMS", "BMS (E-Commerce Operation)", "Bachelor of Business Administration in Computer Application", "Bachelor of Business Administration in International Business"] as const;
+export const MAHARASHTRA_UG_MANAGEMENT_STATE_POOLS=["Home University Seats Allotted to Home University Candidates", "Home University Seats Allotted to Other Than Home University Candidates", "Other Than Home University Seats Allotted to Home University Candidates", "Other Than Home University Seats Allotted to Other Than Home University Candidates", "State Level"] as const;
+export const MAHARASHTRA_UG_MANAGEMENT_STATE_CATEGORIES=["DEFOBCS", "DEFOPENS", "DEFRNTCS", "DEFROBCS", "DEFRSCS", "DEFRSEBCS", "EWS", "GNTAH", "GNTAO", "GNTAS", "GNTBH", "GNTBO", "GNTBS", "GNTCH", "GNTCS", "GNTDS", "GOBCH", "GOBCO", "GOBCS", "GOPENH", "GOPENO", "GOPENS", "GSCH", "GSCO", "GSCS", "GSEBCH", "GSEBCO", "GSEBCS", "GSTS", "LNTAH", "LNTAO", "LNTAS", "LNTBH", "LNTBS", "LNTCH", "LNTCS", "LNTDS", "LOBCH", "LOBCO", "LOBCS", "LOPENH", "LOPENO", "LOPENS", "LSCH", "LSCO", "LSCS", "LSEBCO", "LSEBCS", "LSTS", "ORPHAN", "PWDOPENH", "PWDOPENS", "PWDRSCS", "TFWS"] as const;
+export type MgmtProgramme=(typeof MAHARASHTRA_UG_MANAGEMENT_STATE_PROGRAMMES)[number];
+export type MgmtPool=(typeof MAHARASHTRA_UG_MANAGEMENT_STATE_POOLS)[number];
+export type MgmtStage='Stage-I'|'Stage-II';
+export type MgmtRow={id:string;instituteCode:string;choiceCode:string;institute:string;programme:MgmtProgramme;status:string;homeUniversity:string;pool:MgmtPool;stage:MgmtStage;category:string;meritRaw:string;scoreRaw:string;page:number;section:number;tableRow:number;tableColumn:number};
+export type MgmtFilters={programme:MgmtProgramme;pool:MgmtPool;stage:MgmtStage;category:string;choiceCode:string};
+export const DEFAULT_MGMT_FILTERS:MgmtFilters={programme:'BBA',pool:'State Level',stage:'Stage-I',category:'GOPENS',choiceCode:'all'};
+export function filterMgmtRows(rows:MgmtRow[],f:MgmtFilters){return rows.filter(r=>r.programme===f.programme&&r.pool===f.pool&&r.stage===f.stage&&r.category===f.category&&(f.choiceCode==='all'||r.choiceCode===f.choiceCode)).sort((a,b)=>a.institute.localeCompare(b.institute));}
+export function mgmtOptions(rows:MgmtRow[],key:'programme'|'pool'|'stage'|'category'){return [...new Set(rows.map(r=>r[key]))].sort();}
+export function mgmtChoices(rows:MgmtRow[]){return [...new Map(rows.map(r=>[r.choiceCode,r.institute])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));}
+export type MgmtPackedRow=[string,string,string,string,MgmtProgramme,string,string,MgmtPool,MgmtStage,string,string,string,number,number,number,number];
+export function packMgmtRows(rows:MgmtRow[]):MgmtPackedRow[]{return rows.map(r=>[r.id,r.instituteCode,r.choiceCode,r.institute,r.programme,r.status,r.homeUniversity,r.pool,r.stage,r.category,r.meritRaw,r.scoreRaw,r.page,r.section,r.tableRow,r.tableColumn]);}
+export function unpackMgmtRows(rows:MgmtPackedRow[]):MgmtRow[]{return rows.map(([id,instituteCode,choiceCode,institute,programme,status,homeUniversity,pool,stage,category,meritRaw,scoreRaw,page,section,tableRow,tableColumn])=>({id,instituteCode,choiceCode,institute,programme,status,homeUniversity,pool,stage,category,meritRaw,scoreRaw,page,section,tableRow,tableColumn}));}

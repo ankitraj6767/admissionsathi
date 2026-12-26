@@ -1,25 +1,32 @@
 import 'server-only';
 import { isSeededDemoNews } from '@/config/demo-news';
-import { listArticles, listNews } from '@/db/repositories/content.repository';
+import { listArticles, listNews, listPublishedArticleCategories } from '@/db/repositories/content.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { cachePublicFirstPage, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
+import { cached, cachePublicFirstPage, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 
 export const searchArticles = cachePublicFirstPage(
     async (filters: Parameters<typeof listArticles>[0]) => toPlain(await listArticles(filters)),
-    'article-search',
+    'article-search-v2-public-card-only',
     { tags: [CACHE_TAGS.articles], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'latest' },
+);
+
+export const getArticleCategoryOptions=cached(
+    ()=>listPublishedArticleCategories(24),
+    ['published-article-category-options-v1'],
+    {tags:[CACHE_TAGS.articles],revalidate:CACHE_TTL.medium},
 );
 
 const loadNews = cachePublicFirstPage(
     async (filters: Parameters<typeof listNews>[0]) => toPlain(await listNews(filters)),
-    'news-search',
+    'news-search-v2-public-card-only',
     { tags: [CACHE_TAGS.news], revalidate: CACHE_TTL.short, firstPage: { page: 1, pageSize: 15 } },
 );
 
 export async function searchNews(filters: Parameters<typeof listNews>[0]) {
     const result = await loadNews(filters);
-    // An old first-page entry still has the full body, so hide proven demos
-    // even while the normal cache turns over. Never assume off-page matches.
+    // The current v2 cache contains only public card projections. Preserve
+    // defensive filtering if a legacy full row is supplied; the authoritative
+    // exact demo predicate is applied by the repository before pagination.
     const items = result.items.filter((item) => !isSeededDemoNews(item));
     if (items.length === result.items.length) return result;
     if (result.page === 1 && result.total === result.items.length) {

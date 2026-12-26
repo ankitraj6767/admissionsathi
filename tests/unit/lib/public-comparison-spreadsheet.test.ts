@@ -102,13 +102,13 @@ describe('portable CSV', () => {
         expect(publicSpreadsheetCsvCell(123456.78)).toBe('"123456.78"');
     });
     it('preserves source snapshot distinctions, absolute public links and missing marker without leaking private context', () => {
-        const file = buildPublicComparisonCsv(buildPublicComparisonSpreadsheet(comparison), 'https://admissionsathi.example', new Date('2026-12-26T00:00:00Z'));
+        const file = buildPublicComparisonCsv(buildPublicComparisonSpreadsheet(comparison), 'https://admissionsathi.example.com', new Date('2026-12-26T00:00:00Z'));
         expect(file).toContain('"\'=FORMULA() [first-college]"');
         expect(file).toContain('"Second, ""College"" [second-college]"');
         expect(file).toContain('"0","123456.78","Not reported"');
         expect(file).toContain('2026-12-26T00:00:00.000Z');
         expect(file).toContain('Browser download of a previously loaded catalogue snapshot');
-        expect(file).toContain('https://admissionsathi.example/colleges/first-college/fees');
+        expect(file).toContain('https://admissionsathi.example.com/colleges/first-college/fees');
         expect(file).toContain('Demonstration entry — institutional figures hidden');
         expect(file).toContain('Different or unconfirmed ranking year/category scopes');
         for (const excluded of ['PRIVATE-DB-ID', 'PRIVATE-SHARE-ID', 'MY PRIVATE WORKSHEET NOTE', 'user@email.example', 'Private freeform source note', '999999']) expect(file).not.toContain(excluded);
@@ -116,9 +116,10 @@ describe('portable CSV', () => {
     });
     it('uses only a safe public profile path if supplied origin includes private query or credentials', () => {
         const snapshot = buildPublicComparisonSpreadsheet(comparison);
-        const file = buildPublicComparisonCsv(snapshot, 'https://user:password@admissionsathi.example/?share=private', new Date());
+        const file = buildPublicComparisonCsv(snapshot, 'https://user:password@admissionsathi.example.com/?share=private', new Date());
         expect(file).toContain('"/colleges/first-college"');
         expect(file).not.toContain('password@');
         expect(file).not.toContain('share=private');
+        expect(file).toContain('Relative path (open on the verified site)');
     });
 });

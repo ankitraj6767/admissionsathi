@@ -102,6 +102,19 @@ describe('college profile', () => {
         expect(screen.getByRole('link', { name: 'Organise my deadlines →' })).toHaveAttribute('href', '/admission-planner');
     });
 
+    it('renders one safely encoded recorded phone and mailbox, then withholds injected contacts and private website URLs', async () => {
+        selections.profileOverride={contact:{phone:'+91 (11) 2659-1234 ext 123',email:'office+ug@college.edu',website:'http://college.edu/notice'}};
+        const {rerender,container}=render(await CollegeOverviewPage({params:Promise.resolve({slug:'example'})}));
+        expect(screen.getByRole('heading',{name:'Recorded institution contact'})).toBeInTheDocument();
+        expect(screen.getByRole('link',{name:'+91 (11) 2659-1234 ext 123'})).toHaveAttribute('href','tel:+911126591234;ext=123');
+        expect(screen.getByRole('link',{name:'office+ug@college.edu'})).toHaveAttribute('href','mailto:office%2Bug@college.edu');
+        expect(container.querySelector('a[href="http://college.edu/notice"]')).not.toBeNull();
+        selections.profileOverride={contact:{phone:'*123#',email:'office@college.edu?bcc=private',website:'https://college.edu?token=private'}};
+        rerender(await CollegeOverviewPage({params:Promise.resolve({slug:'example'})}));
+        expect(container.innerHTML).not.toMatch(/bcc=private|token=private|tel:\*123#/);
+        expect(screen.getByText('Contact details are not recorded.')).toBeInTheDocument();
+    });
+
     function exactEvidenceIdentity(): Partial<CollegeDoc> {
         const fixture = facilitiesEvidence.institutions.find((institution) =>
             placementEvidence.institutions.some((row) => row.sourceId === institution.sourceId && row.rankingSource === institution.rankingSource)

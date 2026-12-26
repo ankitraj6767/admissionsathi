@@ -23,6 +23,7 @@ import { isSafeUrl } from '@/lib/html/policy';
 import { parseVideoUrl, toEmbedUrl } from '@/lib/media/video';
 import { safeInternalPath, safeWebUrl } from '@/lib/url';
 import { activeRedirectRuleError } from '@/lib/redirect-pattern';
+import { COLLEGE_CONTACT_FIELDS, validateCollegeContactMutation } from '@/lib/admin/college-contact-mutation';
 import { ConflictError, NotFoundError, StaleDataError } from '@/lib/action-helpers';
 import { authorizeAdminMutation, ensureAdminStaff, validateBulkAdminStatus } from '@/lib/auth/admin-mutation';
 import { AuthorizationError, can, isStaff, resolvePermissions, type SessionActor } from '@/lib/auth/rbac';
@@ -272,7 +273,11 @@ export function buildResourceSchema(resource: AdminResource, mode: 'create' | 'u
     resource.fields
         .filter((field) => !field.readOnly)
         .forEach((field) => {
-            shape[field.name] = resource.model === 'Redirect' && field.name === 'destination'
+            shape[field.name] = mode==='update' && resource.model==='College' && field.name==='contact.website'
+                // The server compares the exact existing value before checking a
+                // changed site; unrelated edits need not rewrite legacy URLs.
+                ? z.string().max(2000).optional()
+                : resource.model === 'Redirect' && field.name === 'destination'
                 ? z.string().trim().min(1).max(2000).refine((value) => safeInternalPath(value) !== null, 'Use a same-site destination path beginning with one slash.')
                 : mode === 'update' && ((resource.model === 'CounsellingBooking' && (BOOKING_STUDENT_FIELDS as readonly string[]).includes(field.name)) || historicalEditableFields(resource.model).includes(field.name))
                     ? fieldSchema(field).optional()
@@ -416,13 +421,19 @@ function requireGenericMutationWorkflow(resource: AdminResource): void {
 }
 
 
+function requireLeadNotWithdrawn(resource: AdminResource, existing: Record<string, unknown>): void {
+    if (resource.model === 'Lead' && existing.ownerWithdrawnAt !== undefined) {
+        throw new ConflictError('This loan guidance enquiry was withdrawn by its owner and is read-only.');
+    }
+}
+
 /**
  * Security-sensitive records are updated conditionally against the authorization
  * snapshot. A simultaneous publisher or role-manager change cannot make an
  * ordinary editor's previously authorised write affect newly protected content.
  */
 function needsMutationGuard(resource: AdminResource): boolean {
-    return ['College', 'Article', 'User', 'CounsellingBooking', 'Redirect', 'Exam'].includes(resource.model) || Boolean(editorialPublicationDateField(resource.model)) || hasSourceClaimPolicy(resource.model);
+    return ['College', 'Article', 'User', 'CounsellingBooking', 'Redirect', 'Exam', 'Lead'].includes(resource.model) || Boolean(editorialPublicationDateField(resource.model)) || hasSourceClaimPolicy(resource.model);
 }
 
 function mutationGuard(resource: AdminResource, existing: Record<string, unknown>): FilterQuery<Record<string, unknown>> | undefined {
@@ -433,7 +444,8 @@ function mutationGuard(resource: AdminResource, existing: Record<string, unknown
         ? ['updatedAt', 'status', 'roles', 'extraPermissions', 'deniedPermissions', 'email', 'phone', 'isDeleted', 'adminAccessRevision', 'credentialVersion', 'selfClosedAt']
         : resource.model === 'CounsellingBooking' ? ['updatedAt', 'status', 'reservationRevision', 'user', 'lead', 'source', 'idempotencyKey', 'studentName', 'email', 'phone', 'courseInterest', ...BOOKING_SLOT_FIELDS]
         : resource.model === 'Redirect' ? ['updatedAt', 'status', 'source', 'destination', 'isRegex']
-        : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model), ...examScheduleGuardFields(resource.model), ...(resource.model === 'College' ? COLLEGE_HISTORICAL_LOCK_FIELDS : [])];
+        : resource.model === 'Lead' ? ['updatedAt', 'status', 'source', 'user', 'isDeleted', 'ownerWithdrawnAt']
+        : ['updatedAt', 'status', 'isVerified', 'isDeleted', ...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model), ...examScheduleGuardFields(resource.model), ...(resource.model === 'College' ? [...COLLEGE_HISTORICAL_LOCK_FIELDS,...COLLEGE_CONTACT_FIELDS] : [])];
     return Object.fromEntries(fields.map((field) => { const value=historicalValue(existing,field); return [field,value===undefined?{$exists:false}:value]; }));
 }
 
@@ -538,6 +550,7 @@ export async function createResourceDoc(
     if(resource.model==='College')protectHistoricalCollege(null,payload);
     authorizeReferenceChanges(actor, resource, null, payload);
     authorizeAdminMutation(actor, resource, null, payload, 'create', await mutationPermissionResolver(resource, [payload]));
+    if(resource.model==='College')validateCollegeContactMutation(null,payload);
     if(resource.model==='Ranking')protectHistoricalRanking(null,payload,'create');
     validateSourceClaimMutation(resource.model, null, payload);
     prepareEditorialPublicationDate(resource.model, null, payload, 'create');
@@ -595,6 +608,8 @@ export async function updateResourceDoc(
     if(resource.model==='College')protectHistoricalCollege(existing,payload);
     authorizeReferenceChanges(actor, resource, existing, payload);
     authorizeAdminMutation(actor, resource, existing, payload, 'update', await mutationPermissionResolver(resource, [existing, payload]));
+    requireLeadNotWithdrawn(resource, existing);
+    if(resource.model==='College')validateCollegeContactMutation(existing,payload);
     if(resource.model==='Ranking')protectHistoricalRanking(existing,payload,'update');
     validateSourceClaimMutation(resource.model, existing, payload);
     prepareEditorialPublicationDate(resource.model, existing, payload, 'update');
@@ -686,6 +701,7 @@ export async function deleteResourceDoc(
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
 
     authorizeAdminMutation(actor, resource, existing, {}, 'delete', await mutationPermissionResolver(resource, [existing]));
+    requireLeadNotWithdrawn(resource, existing);
     if(resource.model==='Ranking')protectHistoricalRanking(existing,{},'delete');
     const label = String(existing[resource.titleField] ?? id);
 
@@ -723,6 +739,7 @@ export async function restoreResourceDoc(
     const existing = await findAdminDocById(model, id, true);
     if (!existing) throw new NotFoundError(`${resource.labelSingular} not found.`);
     authorizeAdminMutation(actor, resource, existing, {}, 'restore', await mutationPermissionResolver(resource, [existing]));
+    requireLeadNotWithdrawn(resource, existing);
     if(resource.model==='Ranking')protectHistoricalRanking(existing,{},'restore');
     validateSourceClaimMutation(resource.model, existing, {}, { restore: true });
     const restoredSchedule:Record<string,unknown>={};
@@ -756,11 +773,12 @@ export async function bulkUpdateStatus(
     // authorization snapshot has not changed. No protected target is partially
     // mutated when any selected record fails authorization.
     const unique = [...new Set(ids)];
-    const existing = await findAdminMutationDocs(model, unique, resource.model === 'Redirect' ? ['source', 'destination', 'isRegex'] : [...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model), ...examScheduleGuardFields(resource.model), ...(resource.model==='College'?COLLEGE_HISTORICAL_LOCK_FIELDS:[])]);
+    const existing = await findAdminMutationDocs(model, unique, resource.model === 'Redirect' ? ['source', 'destination', 'isRegex'] : resource.model === 'Lead' ? ['source', 'user', 'ownerWithdrawnAt'] : [...sourceClaimGuardFields(resource.model), ...editorialPublicationDateFields(resource.model), ...examScheduleGuardFields(resource.model), ...(resource.model==='College'?[...COLLEGE_HISTORICAL_LOCK_FIELDS,...COLLEGE_CONTACT_FIELDS]:[])]);
     if (existing.length !== unique.length) throw new NotFoundError('One or more selected records no longer exist.');
     const resolveEffective = await mutationPermissionResolver(resource, existing);
     for (const record of existing) {
         authorizeAdminMutation(actor, resource, record, { status }, 'update', resolveEffective);
+        requireLeadNotWithdrawn(resource, record);
         if(resource.model==='Ranking')protectHistoricalRanking(record,{status},'bulk');
         validateSourceClaimMutation(resource.model, record, { status });
         prepareEditorialPublicationDate(resource.model, record, { status }, 'bulk');

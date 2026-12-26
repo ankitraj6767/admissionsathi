@@ -218,7 +218,7 @@ const loadCollegeDetail = cached(
         };
         return toPlain({ college: { ...college, rating } });
     },
-    ['college-detail-core-v2-review-integrity'],
+    ['college-detail-core-v3-safe-recorded-contact'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.reviews], revalidate: CACHE_TTL.long },
 );
 

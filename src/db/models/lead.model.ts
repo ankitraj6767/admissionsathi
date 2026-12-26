@@ -55,6 +55,8 @@ export interface LeadDoc {
     bookings: Types.ObjectId[];
     predictionSession?: Types.ObjectId;
     convertedAt?: Date;
+    /** Immutable marker for an explicit account-owner loan enquiry withdrawal. */
+    ownerWithdrawnAt?: Date;
     lostReason?: string;
     idempotencyKey?: string;
     userAgent?: string;
@@ -123,6 +125,7 @@ const leadSchema = new Schema<LeadDoc>(
         bookings: [{ type: Schema.Types.ObjectId, ref: 'CounsellingBooking' }],
         predictionSession: { type: Schema.Types.ObjectId, ref: 'PredictionSession' },
         convertedAt: Date,
+        ownerWithdrawnAt: Date,
         lostReason: { type: String, trim: true, maxlength: 400 },
         idempotencyKey: { type: String, trim: true },
         userAgent: { type: String, trim: true, maxlength: 400 },

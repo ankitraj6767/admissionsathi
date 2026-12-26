@@ -5,7 +5,7 @@ import { CtaBanner, DataNotice, FaqAccordion, RichText, SectionCard } from '@/co
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
-import { safeWebUrl } from '@/lib/url';
+import { safeCollegePhone, safeCollegeMailbox, safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
 import { PublicRankingTable } from '@/components/colleges/public-ranking-table';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
@@ -54,9 +54,11 @@ export default async function CollegeOverviewPage({
 
     // Resolved once so the Contact card can decide whether to render the row at
     // all — an unsafe or empty value must not leave an empty bullet behind.
-    const websiteHref = safeWebUrl(college.contact?.website);
+    const websiteHref = safeCollegeWebsite(college.contact?.website);
+    const phoneContact=safeCollegePhone(college.contact?.phone);
+    const emailContact=safeCollegeMailbox(college.contact?.email);
     const courseSourceCount = courses.filter((course) => safeRecordedProgrammeSource(course.provenance?.programmeSourceUrl,course.provenance?.sourceId)).length;
-    const hasContact = Boolean(college.contact?.phone || college.contact?.email || websiteHref || college.address);
+    const hasContact = Boolean(phoneContact || emailContact || websiteHref || college.address);
     const placement = college.placement;
     const placementStats = [
         { label: 'Highest package', value: recorded(placement?.highestPackage) },
@@ -301,20 +303,20 @@ export default async function CollegeOverviewPage({
                     <p className="mt-3 text-xs leading-relaxed text-ink-soft">These are catalogue records, not a current fee quote. Confirm inclusions and hostel availability with the institution.</p>
                 </SectionCard>
 
-                <SectionCard id="college-contact" title="Contact" icon="Phone">
+                <SectionCard id="college-contact" title="Recorded institution contact" icon="Phone" description="Catalogue contact fields are not independently verified. Use the reviewed office references on the Admissions page before sharing documents or payments.">
                     {!hasContact ? <p className="text-sm text-ink-soft">Contact details are not recorded.</p> : null}
                     <ul className="space-y-2 text-[12.5px]">
-                        {college.contact?.phone ? (
+                        {phoneContact ? (
                             <li>
-                                <a href={`tel:${college.contact.phone}`} className="font-semibold text-navy-700">
-                                    {college.contact.phone}
+                                <a href={phoneContact.href} className="font-semibold text-navy-700">
+                                    {phoneContact.display}
                                 </a>
                             </li>
                         ) : null}
-                        {college.contact?.email ? (
+                        {emailContact ? (
                             <li className="break-all">
-                                <a href={`mailto:${college.contact.email}`} className="text-ink-soft hover:text-navy-700">
-                                    {college.contact.email}
+                                <a href={emailContact.href} className="text-ink-soft hover:text-navy-700">
+                                    {emailContact.display}
                                 </a>
                             </li>
                         ) : null}

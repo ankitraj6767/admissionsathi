@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({ build: vi.fn(), share: vi.fn(), rate: vi.fn(), log: vi.fn() }));
+vi.mock('@/config/site', () => ({ siteConfig: { name: 'Admission Sathi', tagline: 'Career guidance', url: 'https://wrong-canonical.example.com', compare: { maxColleges: 4 } } }));
 vi.mock('@/services/comparison.service', () => ({
     buildComparison: mocks.build, getComparisonByShareId: mocks.share,
     formatComparisonValue: (_label: string, value: unknown) => String(value ?? 'Not reported'),
@@ -11,10 +12,34 @@ import { GET } from '@/app/api/compare/pdf/route';
 
 beforeEach(() => {
     vi.resetAllMocks();
+    vi.stubEnv('PUBLIC_EXPORT_ORIGIN', '');
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'unverified-preview.vercel.app');
     mocks.rate.mockResolvedValue({ success: true });
     mocks.build.mockResolvedValue({ colleges: [{ name: 'Public College', slug: 'public-college', id: 'PRIVATE_CATALOGUE_ID' }], rows: [{ label: 'Location', group: 'Basics', values: ['Delhi'] }] });
 });
+afterEach(() => vi.unstubAllEnvs());
 describe('comparison public PDF export', () => {
+    it('uses only explicitly configured origin for PDF profiles and leaves official source evidence untouched', async () => {
+        vi.stubEnv('PUBLIC_EXPORT_ORIGIN','https://as.example.com/');
+        mocks.build.mockResolvedValue({colleges:[{name:'Public College',slug:'public-college',sourceStatus:'source-recorded'}],rows:[
+            {group:'Ranking & rating', label:'NIRF category rank',values:[2],comparisonKeys:['2025:engineering'],sourceUrls:['https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html']},
+        ]});
+        const response = await GET(new NextRequest('https://attacker.example.com/api/compare/pdf?slugs=public-college',{headers:{'host':'attacker.example.com','x-forwarded-host':'spoof.example.com'}}));
+        expect(response.status).toBe(200);
+        const pdf = Buffer.from(await response.arrayBuffer()).toString('latin1');
+        expect(pdf).toContain('https://as.example.com/colleges/public-college');
+        expect(pdf).toContain('nirfindia.org');
+        for (const host of ['attacker.example.com','spoof.example.com','wrong-canonical.example.com','unverified-preview.vercel.app']) expect(pdf).not.toContain(host);
+    });
+    it.each(['', 'https://export.example.com:443', 'https://user:pw@example.com', 'https://example.com/?share=secret'])('falls back to labelled relative profile paths when export origin %j is not valid', async (origin) => {
+        vi.stubEnv('PUBLIC_EXPORT_ORIGIN',origin);
+        const response = await GET(new NextRequest('https://attacker.example.com/api/compare/pdf?slugs=public-college',{headers:{'x-forwarded-host':'spoof.example.com'}}));
+        expect(response.status).toBe(200);
+        const pdf = Buffer.from(await response.arrayBuffer()).toString('latin1');
+        expect(pdf).toContain('(/colleges/public-college)');
+        expect(pdf).toContain('Public profile path');
+        for (const host of ['wrong-canonical.example.com','unverified-preview.vercel.app','attacker.example.com','spoof.example.com','share=secret','user:pw']) expect(pdf).not.toContain(host);
+    });
     it('derives PDF only from selected published slugs; does not embed share token, record title or owner identifier', async () => {
         mocks.share.mockResolvedValue({ collegeSlugs: ['public-college'], title: 'PRIVATE_TITLE', user: 'PRIVATE_OWNER', shareId: 'PRIVATE_SHARE_TOKEN', anonymousId: 'PRIVATE_ANON' });
         const response = await GET(new NextRequest('https://admissionsathi.test/api/compare/pdf?share=PRIVATE_SHARE_TOKEN'));

@@ -46,6 +46,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
     if (!data) notFound();
 
     const { lead, activities, counsellors } = data;
+    const ownerWithdrawn = lead.ownerWithdrawnAt !== undefined;
     const auditTrail = can(actor, 'audit.view') ? await getEntityAuditTrail('Lead', id, actor, 10) : [];
 
     return (
@@ -64,13 +65,14 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
                 actions={
                     <>
                         <Badge tone={LEAD_STATUS_TONES[lead.status] ?? 'neutral'} size="lg">
-                            {LEAD_STATUS_LABELS[lead.status] ?? lead.status}
+                            {ownerWithdrawn ? 'Withdrawn by owner' : LEAD_STATUS_LABELS[lead.status] ?? lead.status}
                         </Badge>
                         {lead.isDuplicate ? (
                             <Badge tone="amber" size="lg">
                                 Duplicate
                             </Badge>
                         ) : null}
+                        {!ownerWithdrawn && <>
                         <a
                             href={`tel:${lead.phone}`}
                             className="inline-flex h-10 items-center gap-2 rounded-[10px] border border-line bg-white px-4 text-[13px] font-bold text-ink hover:border-navy-200"
@@ -85,6 +87,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
                         >
                             WhatsApp
                         </a>
+                        </>}
                     </>
                 }
             />
@@ -204,7 +207,9 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
 
                 <div className="space-y-4">
                     <SectionCard title="Workflow" icon="Workflow">
-                        {can(actor, 'lead.update') ? (
+                        {ownerWithdrawn ? (
+                            <p className="rounded-xl border border-line bg-muted p-3 text-sm text-ink">Owner withdrew this internal loan guidance enquiry. Keep its history read-only and do not follow up on this withdrawn request. Separate bookings and other enquiries are unaffected.</p>
+                        ) : can(actor, 'lead.update') ? (
                             <LeadWorkflowForm
                                 lead={{
                                     id: String(lead._id),

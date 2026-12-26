@@ -20,19 +20,17 @@ async function collect(): Promise<DirectoryView[]> {
     const { Course, CourseCategory } = await import('@/db/models/course.model');
     const { City, State } = await import('@/db/models/geo.model');
     const { Exam } = await import('@/db/models/exam.model');
-    const { Article } = await import('@/db/models/content.model');
     await connectToDatabase();
     try {
         const published = { status: 'published', isDeleted: { $ne: true } };
         const active = { ...published, status: 'active' };
-        const [colleges, courses, exams, states, cities, categories, articles] = await Promise.all([
+        const [colleges, courses, exams, states, cities, categories] = await Promise.all([
             College.find({ ...published, ...PUBLIC_COLLEGE_FILTER }).select('state city categories courses examsAccepted').lean(),
             Course.find(published).select('slug name shortName').lean(),
             Exam.find(published).select('slug').lean(),
             State.find(active).select('slug isFeatured').sort({ displayOrder: 1, name: 1 }).lean(),
             City.find(active).select('slug').lean(),
             CourseCategory.find(active).select('slug').sort({ displayOrder: 1 }).lean(),
-            Article.find(published).select('tags category').lean(),
         ]);
         const views: DirectoryView[] = [];
         function single(area: Directory, key: string, values: string[]) {
@@ -42,13 +40,13 @@ async function collect(): Promise<DirectoryView[]> {
         }
         single('courses', 'q', courses.map(row => row.shortName || row.name));
         single('courses', 'level', [...COURSE_LEVELS]);
-        single('articles', 'category', articles.map(row => row.category));
-        single('articles', 'tag', articles.flatMap(row => row.tags ?? []));
+        // Article filters are resolved from their actual URL at runtime so
+        // repeated/invalid selections cannot match a representative snapshot.
         single('colleges', 'ownership', [...OWNERSHIP_TYPES]);
         for (const [key, rows] of Object.entries({ category: categories, state: states, course: courses, exam: exams })) {
             single('colleges', key, rows.map(row => row.slug));
         }
-        for (const [area, count] of Object.entries({ courses: courses.length, articles: articles.length, colleges: colleges.length })) {
+        for (const [area, count] of Object.entries({ courses: courses.length, colleges: colleges.length })) {
             for (let page = 2; page <= Math.ceil(count / 12) && page <= 20; page++) single(area as Directory, 'page', [String(page)]);
         }
 

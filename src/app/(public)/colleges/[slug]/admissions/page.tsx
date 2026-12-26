@@ -4,7 +4,7 @@ import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-bl
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks } from '@/services/college.service';
 import { formatDate } from '@/lib/utils';
 import { SafeLink } from '@/components/shared/safe-link';
-import { safeWebUrl } from '@/lib/url';
+import { safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
 import { InstitutionAdmissionContacts } from '@/components/colleges/institution-admission-contacts';
 import { getInstitutionContactEvidence } from '@/lib/institution-contact-evidence';
@@ -32,7 +32,7 @@ export default async function CollegeAdmissionsPage({
     const courses = courseResult.status === 'fulfilled' ? courseResult.value : [];
     const exams = examResult.status === 'fulfilled' ? examResult.value : [];
     const base = `/colleges/${college.slug}`;
-    const website = safeWebUrl(college.contact?.website);
+    const website = safeCollegeWebsite(college.contact?.website);
 
     return (
         <div className="min-w-0 space-y-4">
@@ -46,7 +46,7 @@ export default async function CollegeAdmissionsPage({
                     <Link href="/admission-calendar" className={actionClass}>Exam & scholarship calendar →</Link>
                     <Link href="/admission-planner" className={actionClass}>Organise my deadlines →</Link>
                 </nav>
-                <SafeLink href={website} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="mt-3 text-xs text-ink-soft">Institution website not recorded. Check the reviewed sources below or search the institution directly.</p>}>Institution website</SafeLink>
+                <SafeLink href={website} className="mt-3 min-h-11 text-sm font-semibold text-navy-700 underline underline-offset-2" fallback={<p className="mt-3 text-xs text-ink-soft">Institution website not recorded. Check the reviewed sources below or search the institution directly.</p>}>Institution website (recorded)</SafeLink>
             </section>
 
             <SectionCard title="Admission process" icon="Route">

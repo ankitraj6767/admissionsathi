@@ -1,3 +1,5 @@
+import { getGovernmentAgriculturePlacementFallback, type GovernmentAgriculturePlacementEvidence } from './government-agriculture-placement-evidence';
+import { getGovernmentSpecialistPlacementFallback, type GovernmentSpecialistPlacementEvidence } from './government-specialist-placement-evidence';
 import { getNongovernmentPlacementFallback, type NongovernmentPlacementEvidence } from './nongovernment-placement-evidence';
 import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
 import supplemental from '../../data/verified/nirf-2025-placement-evidence-cohort2.json';
@@ -6,7 +8,7 @@ import cohort4 from '../../data/verified/nirf-2025-placement-evidence-cohort4.js
 
 export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number] | typeof cohort4.institutions[number];
 const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions, ...cohort4.institutions];
-export type PlacementDisplayEvidence = NirfPlacementEvidence | NongovernmentPlacementEvidence;
+export type PlacementDisplayEvidence = NirfPlacementEvidence | NongovernmentPlacementEvidence | GovernmentSpecialistPlacementEvidence | GovernmentAgriculturePlacementEvidence;
 export type NirfPlacementCohort = PlacementDisplayEvidence['cohorts'][number];
 
 type PlacementFields = {
@@ -70,7 +72,7 @@ export function getNirfPlacementFallback(college: CollegeIdentity): PlacementDis
             return index >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(profileNote.slice(index + marker.length));
         });
     });
-    return candidates.length === 1 ? candidates[0] : candidates.length === 0 ? getNongovernmentPlacementFallback(college) : null;
+    return candidates.length === 1 ? candidates[0] : candidates.length === 0 ? (getNongovernmentPlacementFallback(college) ?? getGovernmentSpecialistPlacementFallback(college) ?? getGovernmentAgriculturePlacementFallback(college)) : null;
 }
 
 export const placementEvidenceReviewedOn = evidence.retrievedOn;

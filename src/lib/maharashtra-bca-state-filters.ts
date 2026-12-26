@@ -1,0 +1,18 @@
+export const MAHARASHTRA_BCA_STATE_PATH='/maharashtra-bca-state-historical-merit';
+export const MAHARASHTRA_BCA_STATE_SOURCE='https://130004store02.blob.core.windows.net/130004-2021/bbabca24/BCA_CAPRound1/MHCutOff_1.pdf';
+export const MAHARASHTRA_BCA_STATE_PORTAL='https://bbabcacap24.mahacet.org/Public/Home.aspx';
+export const MAHARASHTRA_BCA_STATE_PROGRAMMES=["B.C.A. (Visual Arts)", "BCA", "Bachelor of Computer Application (BCA)", "MASTER OF COMPUTER APPLICATIONS (INTEGRATED)"] as const;
+export const MAHARASHTRA_BCA_STATE_POOLS=["Home University Seats Allotted to Home University Candidates", "Home University Seats Allotted to Other Than Home University Candidates", "Other Than Home University Seats Allotted to Home University Candidates", "Other Than Home University Seats Allotted to Other Than Home University Candidates", "State Level"] as const;
+export const MAHARASHTRA_BCA_STATE_CATEGORIES=["DEFOPENS", "DEFROBCS", "DEFRSEBCS", "EWS", "GNTAH", "GNTAO", "GNTAS", "GNTBH", "GNTBS", "GNTCH", "GNTCO", "GNTCS", "GNTDH", "GNTDS", "GOBCH", "GOBCO", "GOBCS", "GOPENH", "GOPENO", "GOPENS", "GSCH", "GSCO", "GSCS", "GSEBCH", "GSEBCO", "GSEBCS", "GSTH", "GSTO", "GSTS", "LNTAH", "LNTAO", "LNTAS", "LNTBH", "LNTBO", "LNTBS", "LNTCH", "LNTCS", "LNTDO", "LNTDS", "LOBCH", "LOBCO", "LOBCS", "LOPENH", "LOPENO", "LOPENS", "LSCH", "LSCO", "LSCS", "LSEBCH", "LSEBCS", "LSTH", "LSTS", "ORPHAN", "PWDOPENS", "TFWS"] as const;
+export type BcaStateProgramme=(typeof MAHARASHTRA_BCA_STATE_PROGRAMMES)[number];
+export type BcaStatePool=(typeof MAHARASHTRA_BCA_STATE_POOLS)[number];
+export type BcaStateStage='Stage-I'|'Stage-II';
+export type BcaStateRow={id:string;instituteCode:string;choiceCode:string;institute:string;programme:BcaStateProgramme;status:string;homeUniversity:string;pool:BcaStatePool;stage:BcaStateStage;category:string;meritRaw:string;scoreRaw:string;page:number;section:number;tableRow:number;tableColumn:number};
+export type BcaStateFilters={programme:BcaStateProgramme;pool:BcaStatePool;stage:BcaStateStage;category:string;choiceCode:string};
+export const DEFAULT_MGMT_FILTERS:BcaStateFilters={programme:'BCA',pool:'State Level',stage:'Stage-I',category:'GOPENS',choiceCode:'all'};
+export function filterBcaStateRows(rows:BcaStateRow[],f:BcaStateFilters){return rows.filter(r=>r.programme===f.programme&&r.pool===f.pool&&r.stage===f.stage&&r.category===f.category&&(f.choiceCode==='all'||r.choiceCode===f.choiceCode)).sort((a,b)=>a.institute.localeCompare(b.institute));}
+export function mgmtOptions(rows:BcaStateRow[],key:'programme'|'pool'|'stage'|'category'){return [...new Set(rows.map(r=>r[key]))].sort();}
+export function mgmtChoices(rows:BcaStateRow[]){return [...new Map(rows.map(r=>[r.choiceCode,r.institute])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));}
+export type BcaStatePackedRow=[string,string,string,string,BcaStateProgramme,string,string,BcaStatePool,BcaStateStage,string,string,string,number,number,number,number];
+export function packBcaStateRows(rows:BcaStateRow[]):BcaStatePackedRow[]{return rows.map(r=>[r.id,r.instituteCode,r.choiceCode,r.institute,r.programme,r.status,r.homeUniversity,r.pool,r.stage,r.category,r.meritRaw,r.scoreRaw,r.page,r.section,r.tableRow,r.tableColumn]);}
+export function unpackBcaStateRows(rows:BcaStatePackedRow[]):BcaStateRow[]{return rows.map(([id,instituteCode,choiceCode,institute,programme,status,homeUniversity,pool,stage,category,meritRaw,scoreRaw,page,section,tableRow,tableColumn])=>({id,instituteCode,choiceCode,institute,programme,status,homeUniversity,pool,stage,category,meritRaw,scoreRaw,page,section,tableRow,tableColumn}));}

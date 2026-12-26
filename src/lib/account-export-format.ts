@@ -101,6 +101,7 @@ function enquiry(row: Row) {
         courseInterestName: text(row.courseInterestName, 240), collegeInterestName: text(row.collegeInterestName, 240),
         examInterestName: text(row.examInterestName, 180), submittedMessage: text(row.message, 2000),
         preferredTimeLabel: text(row.preferredTimeLabel, 60), source: text(row.source, 80), status: text(row.status, 80),
+        ownerWithdrawnAt: date(row.ownerWithdrawnAt),
         consent: { given: bool(consent.given), givenAt: date(consent.givenAt), textVersion: text(consent.textVersion, 40) },
         ...dates(row),
     };

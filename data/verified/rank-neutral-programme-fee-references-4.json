@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Selected agricultural, medical, humanities and teacher education issuer fee components from exact programme/batch sources; no computed or current universal cost",
+  "rows": [
+    {
+      "sourceId": "issuer-aiims-bathinda",
+      "institutionName": "All India Institute of Medical Sciences Bathinda",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "programmeName": "MBBS",
+      "programmeSourceUrl": "https://aiimsbathinda.edu.in/images/Downloads/20251215102915.pdf#page=34",
+      "academicCycle": "2025 MBBS admission materials (historical)",
+      "sourceScope": "Annexure L for selected MBBS joiners; combined academic fee component",
+      "sourceUrl": "https://aiimsbathinda.edu.in/images/Circular/Academic-20250802113021.pdf#page=28",
+      "sourceNotes": [
+        "The 2025 academic admission annexure groups all academic charges into a single academic fee line. The nine-semester course description does not establish cadence of this amount, and no tuition breakdown is disclosed. Hostel/mess/security and overall total excluded. Fees subject to revision."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Academic fee (combined)",
+          "amount": 1628,
+          "currency": "INR",
+          "period": "Published admission payable component; recurrence not separately stated",
+          "category": "2025 MBBS selected candidates; category not separately stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-bibinagar",
+      "institutionName": "All India Institute of Medical Sciences Bibinagar",
+      "city": "Bibinagar",
+      "state": "Telangana",
+      "programmeName": "MBBS",
+      "programmeSourceUrl": "https://aiimsbibinagar.edu.in/pdf/AIIMS_BBN_MBBS%20HANDBBOK%202022.pdf#page=28",
+      "academicCycle": "2024 MBBS handbook (historical)",
+      "sourceScope": "Fee structure certificate expressly applicable to 2024 MBBS cohort; one-time joining academic dues",
+      "sourceUrl": "https://aiimsbibinagar.edu.in/pdf/MBBS%20HANDBOOK%20BATCH%202024.pdf#page=18",
+      "sourceNotes": [
+        "The handbook explicitly groups the named academic and hostel amounts as a one-time admission payment; only academic components retained. Examination fee is a separate per-paper charge. Optional books, estimates, mess and bank/payment instructions excluded. Fees subject to revision."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 25,
+          "currency": "INR",
+          "period": "At admission; one-time joining payment",
+          "category": "2024 MBBS cohort"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 1350,
+          "currency": "INR",
+          "period": "At admission; one-time joining payment",
+          "category": "2024 MBBS cohort"
+        },
+        {
+          "label": "Laboratory fee",
+          "amount": 90,
+          "currency": "INR",
+          "period": "At admission; one-time joining payment",
+          "category": "2024 MBBS cohort"
+        },
+        {
+          "label": "Student union fee",
+          "amount": 63,
+          "currency": "INR",
+          "period": "At admission; one-time joining payment",
+          "category": "2024 MBBS cohort"
+        },
+        {
+          "label": "Caution money",
+          "amount": 100,
+          "currency": "INR",
+          "period": "At admission; one-time joining payment",
+          "category": "2024 MBBS cohort",
+          "notes": "Academic caution refundability not stated."
+        },
+        {
+          "label": "Examination fee",
+          "amount": 50,
+          "currency": "INR",
+          "period": "Per paper, professional annual or supplementary examination",
+          "category": "2024 MBBS cohort"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-kalyani",
+      "institutionName": "All India Institute of Medical Sciences Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "programmeName": "B.Sc. (Hons.) Nursing",
+      "programmeSourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/bsc_nursing_prospectus_2026_20260905_142933_47ec421f.pdf#page=7",
+      "academicCycle": "2026 B.Sc. (Hons.) Nursing prospectus (historical)",
+      "sourceScope": "Academic fees payable at joining after medical fitness; exact nursing programme",
+      "sourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/bsc_nursing_prospectus_2026_20260905_142933_47ec421f.pdf#page=10",
+      "sourceNotes": [
+        "The nursing prospectus specifies selected candidates pay dues upon being declared medically fit; individual recurring cadence is not stated. The academic table has only registration and tuition rows. Residence fees and total excluded; fees subject to revision."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 25,
+          "currency": "INR",
+          "period": "Joining after medical fitness; recurring cadence not separately stated",
+          "category": "2026 B.Sc. (Hons.) Nursing prospectus"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 600,
+          "currency": "INR",
+          "period": "Joining after medical fitness; recurring cadence not separately stated",
+          "category": "2026 B.Sc. (Hons.) Nursing prospectus"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "programmeName": "B.Sc. (Hons.) Agriculture",
+      "programmeSourceUrl": "https://rlbcau.ac.in/admission/academic-programmes/",
+      "academicCycle": "AY 2026–27 new admission batch",
+      "sourceScope": "Registrar notification 4 April 2026; shared undergraduate column expressly covers Agriculture/Horticulture/Forestry/Fisheries",
+      "sourceUrl": "https://rlbcau.ac.in/wp-content/uploads/2026/04/22585-notification.pdf#page=1",
+      "sourceNotes": [
+        "The signed notice lists these fields together in the UG column. Page 2 states A+B+C at admission and Part A at the beginning of remaining semesters. Part B caution money expressly refundable and one-time; Part C one-time. Figures not extended to other batches, veterinary programme, yearly totals, or room/mess charges."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 4800,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG Agriculture/Horticulture/Forestry/Fisheries, new batch AY 2026–27"
+        },
+        {
+          "label": "Laboratory",
+          "amount": 432,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG shared column, new batch AY 2026–27"
+        },
+        {
+          "label": "Library",
+          "amount": 264,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG shared column, new batch AY 2026–27"
+        },
+        {
+          "label": "Caution money (college + library + laboratory)",
+          "amount": 720,
+          "currency": "INR",
+          "period": "Part B, one time at admission",
+          "category": "UG shared column, new batch AY 2026–27",
+          "refundable": true
+        },
+        {
+          "label": "Identity card",
+          "amount": 240,
+          "currency": "INR",
+          "period": "Part C, one-time programme fee",
+          "category": "UG shared column, new batch AY 2026–27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "programmeName": "B.Sc. (Hons.) Horticulture",
+      "programmeSourceUrl": "https://rlbcau.ac.in/admission/academic-programmes/",
+      "academicCycle": "AY 2026–27 new admission batch",
+      "sourceScope": "Registrar notification 4 April 2026; shared undergraduate column expressly covers Agriculture/Horticulture/Forestry/Fisheries",
+      "sourceUrl": "https://rlbcau.ac.in/wp-content/uploads/2026/04/22585-notification.pdf#page=1",
+      "sourceNotes": [
+        "The signed notice lists these fields together in the UG column. Page 2 states A+B+C at admission and Part A at the beginning of remaining semesters. Part B caution money expressly refundable and one-time; Part C one-time. Figures not extended to other batches, veterinary programme, yearly totals, or room/mess charges."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 4800,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG Agriculture/Horticulture/Forestry/Fisheries, new batch AY 2026–27"
+        },
+        {
+          "label": "Laboratory",
+          "amount": 432,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG shared column, new batch AY 2026–27"
+        },
+        {
+          "label": "Library",
+          "amount": 264,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG shared column, new batch AY 2026–27"
+        },
+        {
+          "label": "Caution money (college + library + laboratory)",
+          "amount": 720,
+          "currency": "INR",
+          "period": "Part B, one time at admission",
+          "category": "UG shared column, new batch AY 2026–27",
+          "refundable": true
+        },
+        {
+          "label": "Identity card",
+          "amount": 240,
+          "currency": "INR",
+          "period": "Part C, one-time programme fee",
+          "category": "UG shared column, new batch AY 2026–27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "programmeName": "B.Sc. (Hons.) Forestry",
+      "programmeSourceUrl": "https://rlbcau.ac.in/admission/academic-programmes/",
+      "academicCycle": "AY 2026–27 new admission batch",
+      "sourceScope": "Registrar notification 4 April 2026; shared undergraduate column expressly covers Agriculture/Horticulture/Forestry/Fisheries",
+      "sourceUrl": "https://rlbcau.ac.in/wp-content/uploads/2026/04/22585-notification.pdf#page=1",
+      "sourceNotes": [
+        "The signed notice lists these fields together in the UG column. Page 2 states A+B+C at admission and Part A at the beginning of remaining semesters. Part B caution money expressly refundable and one-time; Part C one-time. Figures not extended to other batches, veterinary programme, yearly totals, or room/mess charges."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition",
+          "amount": 4800,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG Agriculture/Horticulture/Forestry/Fisheries, new batch AY 2026–27"
+        },
+        {
+          "label": "Laboratory",
+          "amount": 432,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG shared column, new batch AY 2026–27"
+        },
+        {
+          "label": "Library",
+          "amount": 264,
+          "currency": "INR",
+          "period": "Part A at admission and beginning of remaining semesters",
+          "category": "UG shared column, new batch AY 2026–27"
+        },
+        {
+          "label": "Caution money (college + library + laboratory)",
+          "amount": 720,
+          "currency": "INR",
+          "period": "Part B, one time at admission",
+          "category": "UG shared column, new batch AY 2026–27",
+          "refundable": true
+        },
+        {
+          "label": "Identity card",
+          "amount": 240,
+          "currency": "INR",
+          "period": "Part C, one-time programme fee",
+          "category": "UG shared column, new batch AY 2026–27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "institutionName": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "programmeName": "B.Sc. (Hons.) Agriculture",
+      "programmeSourceUrl": "https://www.jnkvv.org/upload/tender_notice/Digitalevl_WjG1771566776.pdf#page=8",
+      "academicCycle": "AY 2026–27 new admission batch",
+      "sourceScope": "Registrar notification dated 9 Dec 2025; university programme column, free/payment seat distinction",
+      "sourceUrl": "https://dev.jnkvv.org/upload/latestupdate/fee_4Du1780903293.pdf#page=1",
+      "sourceNotes": [
+        "The source is the signed government university notification for new students in AY 2026–27. Part A applies per semester to hostellers and non-hostellers, Part D at admission only, Part E annually. The issuer labels free-seat and payment-seat tuition separately; free seat does not mean zero fee. NRI USD, hostel and totals excluded. Noncanonical institutional subdomain publishes the exact signed notice."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee (free seat)",
+          "amount": 10470,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "University-labelled free seat, new batch AY 2026–27"
+        },
+        {
+          "label": "Tuition fee (payment seat)",
+          "amount": 39270,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "University-labelled payment seat, new batch AY 2026–27"
+        },
+        {
+          "label": "Examination",
+          "amount": 895,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        },
+        {
+          "label": "Laboratory",
+          "amount": 535,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        },
+        {
+          "label": "Enrolment fees",
+          "amount": 590,
+          "currency": "INR",
+          "period": "Part D, one time at admission",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        },
+        {
+          "label": "Student aid",
+          "amount": 230,
+          "currency": "INR",
+          "period": "Part E, annual",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "institutionName": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "programmeName": "B.Tech. (Agricultural Engineering)",
+      "programmeSourceUrl": "https://www.jnkvv.org/upload/tender_notice/Digitalevl_WjG1771566776.pdf#page=8",
+      "academicCycle": "AY 2026–27 new admission batch",
+      "sourceScope": "Registrar notification dated 9 Dec 2025; university programme column, free/payment seat distinction",
+      "sourceUrl": "https://dev.jnkvv.org/upload/latestupdate/fee_4Du1780903293.pdf#page=1",
+      "sourceNotes": [
+        "The source is the signed government university notification for new students in AY 2026–27. Part A applies per semester to hostellers and non-hostellers, Part D at admission only, Part E annually. The issuer labels free-seat and payment-seat tuition separately; free seat does not mean zero fee. NRI USD, hostel and totals excluded. Noncanonical institutional subdomain publishes the exact signed notice."
+      ],
+      "historical": false,
+      "facts": [
+        {
+          "label": "Tuition fee (free seat)",
+          "amount": 13050,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "University-labelled free seat, new batch AY 2026–27"
+        },
+        {
+          "label": "Tuition fee (payment seat)",
+          "amount": 52350,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "University-labelled payment seat, new batch AY 2026–27"
+        },
+        {
+          "label": "Examination",
+          "amount": 895,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        },
+        {
+          "label": "Laboratory",
+          "amount": 535,
+          "currency": "INR",
+          "period": "Part A, per semester",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        },
+        {
+          "label": "Enrolment fees",
+          "amount": 590,
+          "currency": "INR",
+          "period": "Part D, one time at admission",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        },
+        {
+          "label": "Student aid",
+          "amount": 230,
+          "currency": "INR",
+          "period": "Part E, annual",
+          "category": "Hostellers and non-hostellers, 2026–27 new batch"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.A. (Hons./Research) English",
+      "programmeSourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=10",
+      "academicCycle": "AY 2026–27 UG prospectus (historical)",
+      "sourceScope": "Indians fee table shared by English, foreign languages and named communication degrees; Hyderabad programme reference",
+      "sourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=23",
+      "sourceNotes": [
+        "The 2026–27 undergraduate prospectus table expressly groups English, foreign languages, Hindi and communication degrees. The amounts are categorized by general/OBC, SC/ST and VHC/PHC. VHC/PHC tuition appears as a dash rather than a numeric zero; no zero inferred. Deposit explicitly refundable. This is a past intake prospectus, not a new intake fee quotation."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 226,
+          "currency": "INR",
+          "period": "At time of joining",
+          "category": "General/OBC, SC/ST and VHC/PHC, Indian students"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 407,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "General/OBC and SC/ST, Indian students"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 1177,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "General/OBC, Indian students"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 171,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "SC/ST and VHC/PHC, Indian students"
+        },
+        {
+          "label": "Medical fees",
+          "amount": 534,
+          "currency": "INR",
+          "period": "Per year, at beginning of academic year",
+          "category": "All three published Indian student category columns"
+        },
+        {
+          "label": "Library deposit",
+          "amount": 880,
+          "currency": "INR",
+          "period": "At time of joining",
+          "category": "All three published Indian student category columns",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.A. (Hons./Research) Digital Communication",
+      "programmeSourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=10",
+      "academicCycle": "AY 2026–27 UG prospectus (historical)",
+      "sourceScope": "Indians fee table shared by English, foreign languages and named communication degrees; Hyderabad programme reference",
+      "sourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=23",
+      "sourceNotes": [
+        "The 2026–27 undergraduate prospectus table expressly groups English, foreign languages, Hindi and communication degrees. The amounts are categorized by general/OBC, SC/ST and VHC/PHC. VHC/PHC tuition appears as a dash rather than a numeric zero; no zero inferred. Deposit explicitly refundable. This is a past intake prospectus, not a new intake fee quotation."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 226,
+          "currency": "INR",
+          "period": "At time of joining",
+          "category": "General/OBC, SC/ST and VHC/PHC, Indian students"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 407,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "General/OBC and SC/ST, Indian students"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 1177,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "General/OBC, Indian students"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 171,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "SC/ST and VHC/PHC, Indian students"
+        },
+        {
+          "label": "Medical fees",
+          "amount": 534,
+          "currency": "INR",
+          "period": "Per year, at beginning of academic year",
+          "category": "All three published Indian student category columns"
+        },
+        {
+          "label": "Library deposit",
+          "amount": 880,
+          "currency": "INR",
+          "period": "At time of joining",
+          "category": "All three published Indian student category columns",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.A. (Hons./Research) French",
+      "programmeSourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=10",
+      "academicCycle": "AY 2026–27 UG prospectus (historical)",
+      "sourceScope": "Indians fee table shared by English, foreign languages and named communication degrees; Hyderabad programme reference",
+      "sourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=23",
+      "sourceNotes": [
+        "The 2026–27 undergraduate prospectus table expressly groups English, foreign languages, Hindi and communication degrees. The amounts are categorized by general/OBC, SC/ST and VHC/PHC. VHC/PHC tuition appears as a dash rather than a numeric zero; no zero inferred. Deposit explicitly refundable. This is a past intake prospectus, not a new intake fee quotation."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Registration fee",
+          "amount": 226,
+          "currency": "INR",
+          "period": "At time of joining",
+          "category": "General/OBC, SC/ST and VHC/PHC, Indian students"
+        },
+        {
+          "label": "Tuition fee",
+          "amount": 407,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "General/OBC and SC/ST, Indian students"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 1177,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "General/OBC, Indian students"
+        },
+        {
+          "label": "Student welfare fund",
+          "amount": 171,
+          "currency": "INR",
+          "period": "Per semester",
+          "category": "SC/ST and VHC/PHC, Indian students"
+        },
+        {
+          "label": "Medical fees",
+          "amount": 534,
+          "currency": "INR",
+          "period": "Per year, at beginning of academic year",
+          "category": "All three published Indian student category columns"
+        },
+        {
+          "label": "Library deposit",
+          "amount": 880,
+          "currency": "INR",
+          "period": "At time of joining",
+          "category": "All three published Indian student category columns",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "institutionName": "Maulana Azad National Urdu University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.A. B.Ed. (Secondary) – ITEP",
+      "programmeSourceUrl": "https://manuu.edu.in/index.php/node/13862",
+      "academicCycle": "AY 2026–27 ITEP prospectus (historical)",
+      "sourceScope": "Hyderabad-only first-semester table section 5.1; B.A.B.Ed. and B.Sc.B.Ed. individual programme rows",
+      "sourceUrl": "https://www.manuu.edu.in/sites/default/files/MoreNotifications/2026-02/NCET_ITEP_2026_PROSPECTUS_18-2-26.pdf#page=22",
+      "sourceNotes": [
+        "Hyderabad first-semester fee table contains separate aggregate columns for boys, girls and PWD; use the underlying listed component amounts only for the ordinary boys fee column context, without inferring the individual components of the reduced girls/PWD totals. Recheck applicable fee concession; no personalised eligibility. Insurance actuals separately collected and not priced; deposit reimbursable subject to no-dues."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Admission",
+          "amount": 200,
+          "currency": "INR",
+          "period": "First semester, Hyderabad prospectus row; fee per semester marked by issuer",
+          "category": "Published standard boys fee schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Tuition",
+          "amount": 4050,
+          "currency": "INR",
+          "period": "First semester, Hyderabad prospectus row; fee per semester marked by issuer",
+          "category": "Published standard boys fee schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Exams / evaluation",
+          "amount": 300,
+          "currency": "INR",
+          "period": "First semester, Hyderabad prospectus row; fee per semester marked by issuer",
+          "category": "Published standard boys fee schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 200,
+          "currency": "INR",
+          "period": "One time at admission",
+          "category": "Hyderabad ITEP table; reimbursement on no-dues",
+          "refundable": true
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "institutionName": "Maulana Azad National Urdu University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "programmeName": "B.Sc. B.Ed. (Secondary) – ITEP",
+      "programmeSourceUrl": "https://manuu.edu.in/index.php/node/13862",
+      "academicCycle": "AY 2026–27 ITEP prospectus (historical)",
+      "sourceScope": "Hyderabad-only first-semester table section 5.1; B.A.B.Ed. and B.Sc.B.Ed. individual programme rows",
+      "sourceUrl": "https://www.manuu.edu.in/sites/default/files/MoreNotifications/2026-02/NCET_ITEP_2026_PROSPECTUS_18-2-26.pdf#page=22",
+      "sourceNotes": [
+        "Hyderabad first-semester fee table contains separate aggregate columns for boys, girls and PWD; use the underlying listed component amounts only for the ordinary boys fee column context, without inferring the individual components of the reduced girls/PWD totals. Recheck applicable fee concession; no personalised eligibility. Insurance actuals separately collected and not priced; deposit reimbursable subject to no-dues."
+      ],
+      "historical": true,
+      "facts": [
+        {
+          "label": "Admission",
+          "amount": 200,
+          "currency": "INR",
+          "period": "First semester, Hyderabad prospectus row; fee per semester marked by issuer",
+          "category": "Published standard boys fee schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Tuition",
+          "amount": 4050,
+          "currency": "INR",
+          "period": "First semester, Hyderabad prospectus row; fee per semester marked by issuer",
+          "category": "Published standard boys fee schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Exams / evaluation",
+          "amount": 300,
+          "currency": "INR",
+          "period": "First semester, Hyderabad prospectus row; fee per semester marked by issuer",
+          "category": "Published standard boys fee schedule context; girls/PWD separate totals"
+        },
+        {
+          "label": "Caution deposit",
+          "amount": 200,
+          "currency": "INR",
+          "period": "One time at admission",
+          "category": "Hyderabad ITEP table; reimbursement on no-dues",
+          "refundable": true
+        }
+      ]
+    }
+  ]
+}

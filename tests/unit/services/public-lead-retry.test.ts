@@ -74,6 +74,14 @@ describe('lead intake retries', () => {
         await expect(createLeadFromForm(form({ userId: owner, source: 'college_enquiry' }))).rejects.toThrow('Unable to reuse');
         expect(mocks.create).not.toHaveBeenCalled();
     });
+    it('does not replay a withdrawn owner loan guidance enquiry as a new or open receipt', async () => {
+        mocks.find.mockResolvedValue(row({ user: owner, source: 'loan_enquiry', ownerWithdrawnAt: new Date() }));
+        await expect(createLeadFromForm(form({ userId: owner, source: 'loan_enquiry' }), { scope: 'loan' })).rejects.toThrow('was withdrawn');
+        await expect(createLeadFromForm(form({ userId: '507f1f77bcf86cd799439012', source: 'loan_enquiry' }), { scope: 'loan' })).rejects.toThrow('Unable to reuse');
+        expect(mocks.create).not.toHaveBeenCalled();
+        expect(mocks.notify).not.toHaveBeenCalled();
+    });
+
     it('preserves the independently bound predictor capture key and rejects forged source/session combinations', async () => {
         const captureKey = 'pred1_' + 'a'.repeat(48);
         const predictionSessionId = '507f1f77bcf86cd799439013';

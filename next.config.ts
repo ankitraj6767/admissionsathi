@@ -53,10 +53,10 @@ const excludeFromDocumentCache = [
     { type: 'header' as const, key: 'cookie', value: '.*(?:authjs\\.session-token|__prerender_bypass).*' },
 ];
 
-function publicDocument(source: string, seconds: number, tags: string[]) {
+function publicDocument(source: string, seconds: number, tags: string[], additionalQueryKeys:string[]=[]) {
     return {
         source,
-        missing: excludeFromDocumentCache,
+        missing: [...excludeFromDocumentCache,...additionalQueryKeys.map(key=>({type:'query' as const,key}))],
         headers: [
             { key: 'Vercel-CDN-Cache-Control', value: 'public, max-age=' + seconds },
             { key: 'Vercel-Cache-Tag', value: ['settings', 'navigation', 'geo', ...tags]
@@ -80,9 +80,9 @@ const publicDocuments = [
     publicDocument('/exams', hour, catalog),
     publicDocument('/exams/:slug([a-z0-9-]+)', 3 * hour, [...catalog, 'resources', 'news']),
     publicDocument('/exams/:slug([a-z0-9-]+)/:section([a-z0-9-]+)', 3 * hour, [...catalog, 'resources', 'news']),
-    publicDocument('/articles', 2 * hour, ['articles']),
+    publicDocument('/articles', 2 * hour, ['articles'], ['category','tag']),
     publicDocument('/articles/:slug([a-z0-9-]+)', 6 * hour, ['articles']),
-    publicDocument('/news', 900, ['news']),
+    publicDocument('/news', 900, ['news'], ['category']),
     publicDocument('/news/:slug([a-z0-9-]+)', 900, ['news']),
     publicDocument('/book-counselling', hour, ['counsellors', 'courses']),
     publicDocument('/:page(counselling|career-counselling|college-counselling|course-counselling|counsellors)',
@@ -145,6 +145,7 @@ const nextConfig: NextConfig = {
                 },
                 // Route unsupported keys first so the snapshot conditions stay below Vercel's limit.
                 ...filtered('/colleges', collegeKeys.filter(key => !directoryKeys.colleges.includes(key))),
+                ...filtered('/articles', directoryKeys.articles),
                 ...viewRules(isProd && existsSync('.directory-views.json')
                     ? JSON.parse(readFileSync('.directory-views.json', 'utf8')) : []),
                 ...filtered('/colleges', directoryKeys.colleges),
@@ -156,9 +157,8 @@ const nextConfig: NextConfig = {
                 ...filtered('/scholarships', scholarshipKeys),
                 ...filtered('/scholarships/course/:slug', scholarshipKeys),
                 ...filtered('/:section(resources|mock-tests|previous-year-papers|guides|ebooks|webinars)',
-                    ['q', 'page', 'year', 'type'], '/filtered/:section'),
+                    ['q', 'page', 'year', 'type', 'exam'], '/filtered/:section'),
                 ...filtered('/book-counselling', ['counsellor']),
-                ...filtered('/articles', directoryKeys.articles),
             ],
             afterFiles: [],
             fallback: [],

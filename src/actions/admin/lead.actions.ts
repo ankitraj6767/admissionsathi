@@ -59,7 +59,7 @@ export async function bulkUpdateLeadsAction(
         if (data.assignedTo) await requirePermission('lead.assign');
 
         const modified = await applyBulkLeadUpdate(data, actor);
-        if (modified === 0) return fail('Choose at least one field to update.', 'VALIDATION');
+        if (modified === 0) return fail('No eligible lead changes were applied. Refresh the list and review your selection.', 'CONFLICT');
 
         refreshLeadScreens();
         return succeed({ modified }, `${modified} lead(s) updated.`);

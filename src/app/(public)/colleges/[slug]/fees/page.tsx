@@ -9,7 +9,7 @@ import { ProgrammeFeeSchedules } from '@/components/colleges/programme-fee-sched
 import { HostelCostEvidence } from '@/components/colleges/hostel-cost-evidence';
 import { getHostelCostEvidence } from '@/lib/hostel-cost-evidence';
 import { SafeLink } from '@/components/shared/safe-link';
-import { safeWebUrl } from '@/lib/url';
+import { safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { resolveRankNeutralFeeReferences, rankNeutralFeeReviewedOn } from '@/lib/rank-neutral-programme-fee-references';
 import { resolveNongovernmentFeeReferences, nongovernmentFeeReviewedOn } from '@/lib/nongovernment-programme-fee-references';
 import { RankNeutralProgrammeFeeReferences } from '@/components/colleges/rank-neutral-programme-fee-references';
@@ -35,7 +35,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
             {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Source-linked programme fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · recorded amounts retain their stated academic cycle, category, currency and fee basis. Check the cited notice for current costs.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />
-                {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
+                {scheduleCount === 0 ? <SafeLink href={safeCollegeWebsite(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website (recorded)</SafeLink> : null}
             </SectionCard> : null}
 
             <RankNeutralProgrammeFeeReferences rows={feeReferences} reviewedOn={nongovernmentFeeReferences.length ? nongovernmentFeeReviewedOn : rankNeutralFeeReviewedOn}/>
