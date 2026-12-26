@@ -118,7 +118,7 @@ it('routes actual article query values before representative snapshots and prese
 });
 
 it('never forwards matcher preference URLs as a document referrer', async () => {
-    for (const path of ['/college-match', '/college-match?run=1&budget=123456', '/filtered/college-match?refresh=1']) {
+    for (const path of ['/college-match', '/college-match?run=1&budget=123456', '/filtered/college-match?refresh=1', '/compare-programmes?ids=public-id']) {
         const response = await route(path);
         expect(response.headers.get('referrer-policy'),path).toBe('no-referrer');
         expect(response.headers.has(cdn),path).toBe(false);

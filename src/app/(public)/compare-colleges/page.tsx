@@ -96,6 +96,7 @@ export default async function CompareCollegesPage({
             /></div>
 
             <div className="shell min-w-0 space-y-5 py-6 print:max-w-none print:space-y-2 print:p-0">
+                <Link href="/compare-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Compare exact programmes and their fee evidence →</Link>
                 <ComparisonToolbar
                     initialSlugs={selected.map((college) => college.slug)}
                     names={Object.fromEntries(selected.map((college) => [college.slug, college.shortName ?? college.name]))}

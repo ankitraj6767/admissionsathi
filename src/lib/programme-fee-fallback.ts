@@ -17,6 +17,7 @@ export interface FeeInstitution {
     slug: string;
     cityName?: string;
     stateName?: string;
+    ownership?: string | null;
     dataSourceNote?: string;
     status?: string;
     isDeleted?: boolean;

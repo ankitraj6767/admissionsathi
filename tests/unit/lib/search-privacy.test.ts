@@ -17,7 +17,7 @@ describe('privacy-safe search reporting', () => {
         expect(safeSearchAnalyticsProperties('search_result_click', { term: 'secret', type: 'secret' })).toEqual({ term: 'Other search' });
     });
     it('rejects private routes and malformed paths, but preserves public route boundaries', () => {
-        for (const path of ['/admin/users/id', '/ADMIN', '/dashboard/', '/college-match?budget=123456', '/filtered/college-match?budget=123456', '/newsletter/confirm/token', '/resource-access/id', '/education-loans/calculator', '/education-loans/COMPARE/fixture', '/%61dmin', '/%2561dmin', '/foo/../admin', '/foo//bar', '/foo\n', '/K', '/', '/' + 'x'.repeat(400)]) {
+        for (const path of ['/admin/users/id', '/ADMIN', '/dashboard/', '/compare-programmes?ids=public-id', '/college-match?budget=123456', '/filtered/college-match?budget=123456', '/newsletter/confirm/token', '/resource-access/id', '/education-loans/calculator', '/education-loans/COMPARE/fixture', '/%61dmin', '/%2561dmin', '/foo/../admin', '/foo//bar', '/foo\n', '/K', '/', '/' + 'x'.repeat(400)]) {
             if (path === '/') expect(safeAnalyticsPath(path)).toBe('/');
             else expect(safeAnalyticsPath(path)).toBeUndefined();
         }

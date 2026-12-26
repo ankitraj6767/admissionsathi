@@ -1,3 +1,4 @@
+import { hasReviewedSourceMarker, matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import reviewed from '../../data/verified/programme-fee-evidence-3.json';
 import first from '../../data/verified/programme-fee-evidence-1.json';
 import second from '../../data/verified/programme-fee-evidence-2.json';
@@ -66,7 +67,7 @@ function sameWebsite(a:string|null|undefined,b:string): boolean {
             && x.pathname.replace(/\/$/,'')===y.pathname.replace(/\/$/,'')&&x.search===y.search;
     } catch { return false; }
 }
-type Profile = {name:string;slug:string;cityName?:string;stateName?:string;status?:string;isDeleted?:boolean;contact?:{website?:string|null};dataSourceNote?:string};
+type Profile = {name:string;slug:string;cityName?:string;stateName?:string;ownership?:string|null;status?:string;isDeleted?:boolean;contact?:{website?:string|null};dataSourceNote?:string};
 type Relation = {courseName:string;collegeSlug?:string;collegeName?:string;status?:string;provenance?:{sourceId?:string;programmeSourceUrl?:string;admissionsUrl?:string}};
 /** Stored fee evidence can cover a newer independently recorded cycle, but
  * the institution identifier must still resolve to exactly the reviewed
@@ -76,30 +77,25 @@ export function matchesReviewedFeeInstitution(college:Profile,row:ProgrammeFeeSc
     const matches=catalogue.filter(i=>i.sourceId===row.sourceId && i.name===row.institutionName
         && i.city===row.city && i.state===row.state && i.rankingYear===2025);
     const reviewedWebsite=matches[0]?.website;
+    if(row.sourceId==='IR-D-C-45654'){
+        return matches.length===1&&college.status==='published'&&college.isDeleted===false&&
+            matchesReviewedInstitutionIdentity(college,matches[0]!,rankedSourceMarker(row.sourceId,matches[0]!.rankingSource));
+    }
     const matchingWebsite=Boolean(reviewedWebsite&&(sameWebsite(college.contact?.website,reviewedWebsite)||[mapping2.websiteMigrationReview,mapping3.websiteMigrationReview].some(review=>review.sourceId===row.sourceId&&review.existingImportedWebsite===reviewedWebsite&&sameWebsite(college.contact?.website,review.currentOfficialWebsite))));
     if(matches.length!==1||college.name!==row.institutionName||college.cityName!==row.city||college.stateName!==row.state
         ||(college.status!==undefined&&college.status!=='published')||college.isDeleted===true
         ||!matchingWebsite||typeof college.dataSourceNote!=='string')return false;
     const rankingSource=matches[0]!.rankingSource;
-    const note=college.dataSourceNote;
-    return [': ', ', '].some(delimiter=>{
-        const marker='('+row.sourceId+')'+delimiter+rankingSource;
-        const i=note.indexOf(marker);
-        return i>=0&&/^(?:$|\s|[.;](?:\s|$))/.test(note.slice(i+marker.length));
-    });
+    return hasReviewedSourceMarker(college.dataSourceNote,row.sourceId,rankedSourceMarker(row.sourceId,rankingSource));
 }
 export function matchesFeeCohort3Profile(college:Profile,relation:Relation,row: ProgrammeFeeSchedule): boolean {
     const id=identity(row);
-    if(!id||college.name!==row.institutionName||college.cityName!==row.city||college.stateName!==row.state
-        ||(college.status!==undefined&&college.status!=='published')||college.isDeleted===true
-        ||!sameWebsite(college.contact?.website,id.website)||typeof college.dataSourceNote!=='string'
-        ||relation.status!=='active'||relation.collegeSlug!==college.slug||relation.collegeName!==college.name
+    if(!id||relation.status!=='active'||relation.collegeSlug!==college.slug||relation.collegeName!==college.name
         ||relation.courseName!==row.programmeName||relation.provenance?.sourceId!==row.sourceId
         ||relation.provenance.programmeSourceUrl!==row.programmeSourceUrl||relation.provenance.admissionsUrl!==id.admissionsUrl) return false;
-    const note=college.dataSourceNote;
-    return [': ', ', '].some(delimiter=>{
-        const marker='('+row.sourceId+')'+delimiter+id.rankingSource;
-        const i=note.indexOf(marker);
-        return i>=0&&/^(?:$|\s|[.;](?:\s|$))/.test(note.slice(i+marker.length));
-    });
+    if(row.sourceId==='IR-D-C-45654')return matchesReviewedFeeInstitution(college,row);
+    if(college.name!==row.institutionName||college.cityName!==row.city||college.stateName!==row.state
+        ||(college.status!==undefined&&college.status!=='published')||college.isDeleted===true
+        ||!sameWebsite(college.contact?.website,id.website)||typeof college.dataSourceNote!=='string')return false;
+    return hasReviewedSourceMarker(college.dataSourceNote,row.sourceId,rankedSourceMarker(row.sourceId,id.rankingSource));
 }

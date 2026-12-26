@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/clat-2027-programme-prospectus-evidence.json';
@@ -56,9 +57,12 @@ export function validateClatProgrammeProspectus(value:unknown){
 }
 export const clatProgrammeProspectus=validateClatProgrammeProspectus(raw);
 export type ClatProgrammeGroup=(typeof clatProgrammeProspectus.institutions)[number];
-type CollegeIdentity={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
+type CollegeIdentity={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;ownership?:string|null;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function matchClatProgrammeProspectus(college:CollegeIdentity):ClatProgrammeGroup|null {
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const matches=clatProgrammeProspectus.institutions.filter(({identity:i})=>college.name===i.name&&college.cityName===i.city&&college.stateName===i.state&&college.contact?.website===i.website&&college.dataSourceNote!.includes('('+i.sourceId+'): '+i.rankingSource+'.'));
+    const matches=clatProgrammeProspectus.institutions.filter(({identity:i})=>{
+        const canonical=[...ranked2.institutions,...ranked4.institutions,...ranked5.institutions].find(r=>r.sourceId===i.sourceId);
+        return !!canonical&&matchesReviewedInstitutionIdentity(college,{...i,ownership:canonical.ownership},rankedSourceMarker(i.sourceId,i.rankingSource));
+    });
     return matches.length===1?matches[0]:null;
 }

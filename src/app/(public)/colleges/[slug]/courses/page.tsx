@@ -1,3 +1,5 @@
+import { PharmacyAlliedProgrammeEvidence } from '@/components/colleges/pharmacy-allied-programme-evidence';
+import { CompareProgrammeButton } from '@/components/colleges/programme-comparison-selection';
 import { LawProgrammeEvidenceCohort2 } from '@/components/colleges/law-programme-evidence-cohort2';
 import { ManagementProgrammeEvidence } from '@/components/colleges/management-programme-evidence';
 import { JoSaaBTechProgrammeEvidence } from '@/components/colleges/josaa-btech-programme-evidence';
@@ -23,7 +25,7 @@ import { getNongovernmentRegulatedProgrammeEvidence } from '@/lib/nongovernment-
 import { ProgrammeRecognitionEvidence } from '@/components/colleges/programme-recognition-evidence';
 import { getProgrammeRecognitionEvidence } from '@/lib/programme-recognition-evidence';
 import { OfficialProgrammeReferences } from '@/components/colleges/official-programme-references';
-import { resolveProgrammeReferences } from '@/lib/programme-reference-fallback';
+import { resolveProgrammeReferences, matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
 import { ProgrammeCurriculumSources } from '@/components/colleges/programme-curriculum-sources';
 import { getProgrammeCurriculumSources } from '@/lib/programme-curriculum-sources';
 
@@ -50,6 +52,7 @@ export default async function CollegeCoursesPage({
     const websiteHref = safeCollegeWebsite(college.contact?.website);
     const scheduleCounts = new Map(courses.map((course) => [String(course._id), resolveProgrammeFeeSchedules(college, course).schedules.length]));
     const recognition = getProgrammeRecognitionEvidence(college, courses);
+    const comparisonInstitution = matchReviewedProgrammeInstitution(college);
     const programmeReferences = await resolveProgrammeReferences(college, courses, (id) => checkCollegeProgrammeRelations(id));
     const regulatedProgrammeSources = getNongovernmentRegulatedProgrammeEvidence(college,courses,programmeReferences);
     const curriculumSources = getProgrammeCurriculumSources(college, courses, programmeReferences);
@@ -61,6 +64,7 @@ export default async function CollegeCoursesPage({
             <NmcPgProgrammeEvidence college={college} view="courses" />
             <ManagementProgrammeEvidence college={college} view="courses" />
             <LawProgrammeEvidenceCohort2 college={college} view="courses" />
+            <PharmacyAlliedProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>
@@ -114,6 +118,9 @@ export default async function CollegeCoursesPage({
                                 <div className="grid min-w-0 gap-3 xl:grid-cols-2">
                                     {rows.map((row) => {
                                         const programme = safeRecordedProgrammeSource(row.provenance?.programmeSourceUrl,row.provenance?.sourceId);
+                                        const comparisonEligible = comparisonInstitution && comparisonInstitution.sourceId === row.provenance?.sourceId
+                                            && comparisonInstitution.programmes.some(p => p.programmeName === row.courseName && p.programmeSourceUrl === row.provenance?.programmeSourceUrl
+                                                && p.admissionsUrl === row.provenance?.admissionsUrl && p.retrievedOn === row.provenance?.retrievedOn);
                                         const admissions = safeRecordedProgrammeSource(row.provenance?.admissionsUrl,row.provenance?.sourceId,'admissions');
                                         const reviewed = programme || admissions ? formatDate(safeProgrammeReviewedDay(row.provenance?.retrievedOn)) : '—';
                                         const deadline = formatDate(row.applicationDeadline);
@@ -134,6 +141,7 @@ export default async function CollegeCoursesPage({
                                                     <SafeLink href={programme} className="min-h-11 rounded-xl border border-line px-3 text-sm font-semibold text-navy-700" fallback={<span className="text-xs text-ink-soft">Programme source not recorded</span>}>Programme source</SafeLink>
                                                     <SafeLink href={admissions} className="min-h-11 rounded-xl bg-navy px-3 text-sm font-semibold text-white" fallback={<span className="text-xs text-ink-soft">Admissions source not recorded</span>}>Admissions source</SafeLink>
                                                 </div>
+                                                {comparisonEligible && programme && reviewed !== '—' ? <div className="mt-2"><CompareProgrammeButton id={String(row._id)} /></div> : null}
                                                 {reviewed !== '—' && <p className="mt-2 text-xs text-ink-soft">Source reviewed {reviewed}</p>}
                                             </article>
                                         );

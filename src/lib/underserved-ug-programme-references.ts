@@ -1,3 +1,4 @@
+import { hasReviewedSourceMarker, rankedSourceMarker } from './reviewed-institution-identity';
 import { z } from 'zod';
 import snapshot from '../../data/verified/underserved-ug-programme-references-1.json';
 import p1 from '../../data/verified/programmes-1.json';
@@ -83,13 +84,8 @@ function sameWebsite(actual: string | null | undefined, expected: string): boole
 }
 export function matchReviewedUnderservedProgrammeInstitution(c: CollegeIdentity): ProgrammeReferenceInstitution | null {
     if (!c._id || c.status !== 'published' || c.isDeleted !== false || typeof c.dataSourceNote !== 'string') return null;
-    const note = c.dataSourceNote;
     const matches = reviewed.filter(i => c.name === i.institutionName && c.cityName === i.city && c.stateName === i.state
         && sameWebsite(c.contact?.website,i.officialWebsite)
-        && [': ', ', '].some(delimiter => {
-            const marker = '(' + i.sourceId + ')' + delimiter + i.rankingSource;
-            const start = note.indexOf(marker);
-            return start >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(note.slice(start + marker.length));
-        }));
+        && hasReviewedSourceMarker(c.dataSourceNote,i.sourceId,rankedSourceMarker(i.sourceId,i.rankingSource)));
     return matches.length === 1 ? matches[0]! : null;
 }

@@ -42,7 +42,7 @@ const PRIVATE_ANALYTICS_ROOTS = new Set([
     'admin', 'dashboard', 'account', 'auth', 'login', 'signup', 'register',
     'logout', 'sign-in', 'sign-out', 'forgot-password', 'reset-password',
     'verify-email', 'password-reset', '403', 'resource-access', 'newsletter',
-    'compare', 'compare-colleges', 'share', 'shares', 'admission-planner',
+    'compare', 'compare-colleges', 'compare-programmes', 'share', 'shares', 'admission-planner',
     'college-match', 'college-decision', 'education-cost-planner', 'ai-assistant', 'api',
     'directory-view', 'profile', 'settings',
 ]);

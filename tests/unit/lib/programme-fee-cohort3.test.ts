@@ -14,7 +14,7 @@ const rows=validateFeeCohort3(data);
 function identity(row: typeof rows[number]) {
  const i=[...c1.institutions,...c2.institutions,...c3.institutions,...c4.institutions,...c5.institutions].find(i=>i.sourceId===row.sourceId)!;
  const p=[...p1.institutions,...p2.institutions,...p3.institutions].find(i=>i.sourceId===row.sourceId)!.programmes.find(p=>p.programmeName===row.programmeName)!;
- const college={name:i.name,slug:'exact-profile',status:'published',isDeleted:false,cityName:i.city,stateName:i.state,contact:{website:i.website},dataSourceNote:'NIRF ('+i.sourceId+'): '+i.rankingSource+'.'};
+ const college={name:i.name,ownership:i.ownership,slug:'exact-profile',status:'published',isDeleted:false,cityName:i.city,stateName:i.state,contact:{website:i.website},dataSourceNote:'NIRF ('+i.sourceId+'): '+i.rankingSource+'.'};
  const relation={courseName:row.programmeName,collegeName:i.name,collegeSlug:college.slug,status:'active',provenance:{sourceId:i.sourceId,programmeSourceUrl:row.programmeSourceUrl,admissionsUrl:p.admissionsUrl}};
  return {college,relation};
 }
@@ -46,6 +46,18 @@ describe('source-only cohort 3 programme fees',()=>{
      resolveProgrammeFeeSchedules(college,{...relation,provenance:{...relation.provenance,admissionsUrl:'https://bits-pilani.ac.in/other'}}),
    ];
    expect(invalid.every(x=>x.schedules.length===0&&!x.snapshot)).toBe(true);
+ });
+ it('renders exact CMC source schedules for reviewed original display alias only with matching relation and Private ownership',()=>{
+   for(const row of rows.filter(r=>r.sourceId==='IR-D-C-45654')){
+     const {college,relation}=identity(row);
+     const c={...college,name:'Christian Medical College, Vellore',dataSourceNote:college.dataSourceNote.replace('): ', '), ')};
+     const r={...relation,collegeName:c.name};
+     expect(resolveProgrammeFeeSchedules(c,r).schedules).toHaveLength(1);
+     expect(resolveProgrammeFeeSchedules(c,{...r,collegeName:college.name}).schedules).toHaveLength(0);
+     for(const patch of [{ownership:'Government'},{ownership:undefined},{contact:{website:'https://cmch-vellore.edu/'}},{name:'Christian Medical College Vellore'},{dataSourceNote:c.dataSourceNote+' Demo seeded information'}]){
+       expect(resolveProgrammeFeeSchedules({...c,...patch},r).schedules).toHaveLength(0);
+     }
+   }
  });
  it('never overrides explicit existing editor fee evidence or malformed/empty values',()=>{
    for(const row of rows) {

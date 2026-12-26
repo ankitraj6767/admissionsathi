@@ -5,7 +5,7 @@ import { College, CollegeCourse } from '@/db/models/college.model';
 import { Course } from '@/db/models/course.model';
 import { distinctOfferedCourseIds, listColleges } from '@/db/repositories/college.repository';
 import { listDegreeFamilyDirectoryCounts } from '@/db/repositories/course-directory-membership.repository';
-import { getVerifiedBTechMembershipCandidates } from '@/lib/josaa-btech-programme-membership';
+import { getVerifiedBTechMembershipCandidates, matchJoSaaBTechProgrammes } from '@/lib/josaa-btech-programme-membership';
 import { DEGREE_FAMILIES } from '@/lib/course-degree-family';
 
 const engineering=DEGREE_FAMILIES.find(f=>f.root.slug==='b-tech')!;
@@ -84,6 +84,39 @@ describe('degree-family directory memberships — real MongoDB',()=>{
         const offered=(await distinctOfferedCourseIds()).map(String);
         expect(offered).toContain(String(root._id));expect(offered).toContain(String(cse._id));
         expect(offered).not.toContain(String(deleted._id));
+    });
+    it('matches the exact historical importer comma marker in list, card and counts without weakening provenance',async()=>{
+        const root=await course(engineering.root);
+        const candidates=getVerifiedBTechMembershipCandidates();
+        const ranked=candidates.filter(c=>c.exactSourceMarker.startsWith('('+c.sourceId+'): '));
+        const government=candidates.filter(c=>c.exactSourceMarker.startsWith('Official institution identity'));
+        const legacy=ranked.find(c=>c.sourceId==='IR-E-U-0306')!;
+        const [modern,embedded,spoof,demo,badWebsite,badCity,badOwner,badName,badArray]=ranked.filter(c=>c!==legacy);
+        const [issuer,issuerSpoof]=government;
+        const legacyNote='Identity and website reviewed; NIRF 2025 Engineering rank #3 ('+legacy.sourceId+'), '+legacy!.exactSourceMarker.split(': ')[1]+' Other profile metrics not verified.';
+        const current=await exactSourceCollege(legacy!,'legacy-comma',{dataSourceNote:legacyNote});
+        const modernRow=await exactSourceCollege(modern!,'modern-colon');
+        const official=await exactSourceCollege(issuer!,'issuer-exact');
+        const negatives=await Promise.all([
+            exactSourceCollege(embedded!,'embedded-marker',{dataSourceNote:'Spoof'+embedded!.exactSourceMarker}),
+            exactSourceCollege(spoof!,'spoof-url',{dataSourceNote:'Reviewed '+spoof!.exactSourceMarker+'evil.example'}),
+            exactSourceCollege(demo!,'demo-source',{dataSourceNote:'Illustrative sample '+demo!.exactSourceMarker}),
+            exactSourceCollege(badWebsite!,'legacy-wrong-website',{contact:{website:'https://wrong.example/'}}),
+            exactSourceCollege(badCity!,'legacy-wrong-city',{cityName:'Other campus'}),
+            exactSourceCollege(badOwner!,'legacy-wrong-owner',{ownership:'Private'}),
+            exactSourceCollege(badName!,'legacy-wrong-name',{name:badName!.name+' Campus'}),
+            exactSourceCollege(issuerSpoof!,'issuer-comma',{dataSourceNote:issuerSpoof!.exactSourceMarker.replace('): ', '), ')}),
+        ]);
+        const malformed=await exactSourceCollege(badArray!,'malformed-array');
+        await College.collection.updateOne({_id:malformed._id},{$set:{dataSourceNote:[malformed.dataSourceNote]} as never});
+        expect(matchJoSaaBTechProgrammes({...malformed.toObject(),dataSourceNote:[malformed.dataSourceNote] as unknown as string})).toBeNull();
+        for(const row of [current,modernRow,official])expect(matchJoSaaBTechProgrammes(row.toObject())).not.toBeNull();
+        for(const row of negatives)expect(matchJoSaaBTechProgrammes(row.toObject())).toBeNull();
+        const result=await listColleges({courseId:String(root._id),sort:'name-asc'});
+        expect(result.total).toBe(3);
+        expect(result.items.map(r=>r.slug).sort()).toEqual(['issuer-exact','legacy-comma','modern-colon']);
+        expect(result.items.find(r=>r.slug==='legacy-comma')?.courseDirectoryEvidence).toEqual({kind:'official-josaa-reference',sourceUrl:legacy!.sourceUrl,programmeCount:legacy!.programmeCount,cycle:'2026–27'});
+        expect((await listDegreeFamilyDirectoryCounts()).find(c=>c.rootId===String(root._id))).toMatchObject({total:3,active:0,officialReferences:3});
     });
     it('keeps MBA, PGDM and plain PGP distinct, and refuses a mislabeled generic parent',async()=>{
         const root=await course(mba.root);

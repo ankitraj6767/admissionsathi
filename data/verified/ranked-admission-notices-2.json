@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "notes": [
+    "Official institution-issued programme/round-specific schedules and historical notices; not live availability, eligibility, results, or personal applicant records. Published, revised, tentative or conditional dates as labelled. Unknown institutional dates not replaced with central examination dates."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0053",
+      "institutionName": "Indian Institute of Technology Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitg.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitg.ac.in/acad/admission/pg_admission/Jul_2027/MBA_Admission_Jul_27.pdf#page=2",
+      "programme": "Full-time MBA",
+      "cycle": "July 2027",
+      "noticeState": "Published schedule",
+      "sourceScope": "Official brochure p2. March selection and third/fourth week July classes are approximate.",
+      "events": [
+        {
+          "label": "Application portal opening",
+          "date": "2027-01-08",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Application portal closing (5:00 PM as printed)",
+          "date": "2027-02-20",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0467",
+      "institutionName": "National Institute of Technology Tiruchirappalli",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitt.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://www.nitt.edu/home/admissions/phd/Information_brochure_Ph.D._January_2027_Session_%28Updated_on_13.11.2026%29.pdf#page=29",
+      "programme": "Ph.D.",
+      "cycle": "January 2027",
+      "noticeState": "Historical application deadline",
+      "sourceScope": "Updated 13 Nov brochure p29 supersedes 13 Nov deadline; tentative selection dates omitted.",
+      "events": [
+        {
+          "label": "Application opening (5:00 PM)",
+          "date": "2026-10-19",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Extended application deadline (11:59 PM)",
+          "date": "2026-11-20",
+          "endDate": null,
+          "qualifier": "revised"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0701",
+      "institutionName": "Indian Institute of Technology (Banaras Hindu University) Varanasi",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitbhu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitbhu.ac.in/dean/doaa/admission/pg",
+      "programme": "Ph.D.",
+      "cycle": "Even semester AY 2026–27",
+      "noticeState": "Historical application window",
+      "sourceScope": "IIT (BHU) Varanasi, not general BHU admissions.",
+      "events": [
+        {
+          "label": "Application opening (12 noon)",
+          "date": "2026-10-23",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Application closing (5:00 PM)",
+          "date": "2026-11-09",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0273",
+      "institutionName": "Indian Institute of Technology Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iiti.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://hss.iiti.ac.in/PHD_Program.php",
+      "programme": "School of Humanities and Social Sciences Ph.D.",
+      "cycle": "November 2026 round",
+      "noticeState": "Historical departmental round",
+      "sourceScope": "Specific HSS round. 6 Nov is shortlist intimation, not application deadline.",
+      "events": [
+        {
+          "label": "Application due",
+          "date": "2026-11-04",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Shortlist intimation scheduled",
+          "date": "2026-11-06",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Written exam and interview scheduled",
+          "date": "2026-11-23",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0357",
+      "institutionName": "National Institute of Technology Rourkela",
+      "city": "Rourkela",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitrkl.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://www.nitrkl.ac.in/docs/AdvtNotice/16112026172527808.pdf#page=11",
+      "programme": "Ph.D.",
+      "cycle": "Spring AY 2026–27 / January 2027",
+      "noticeState": "Historical tentative advertisement",
+      "sourceScope": "Original advertisement p11 labels all events tentative. Later registration dates may differ and are omitted.",
+      "events": [
+        {
+          "label": "Application deadline in original notice",
+          "date": "2026-11-30",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Offline test/interview in original notice",
+          "date": "2026-12-17",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0205",
+      "institutionName": "Indian Institute of Technology (Indian School of Mines)",
+      "city": "Dhanbad",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitism.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitism.ac.in/home-mba",
+      "programme": "MBA and MBA (Business Analytics)",
+      "cycle": "Admission session 2027–2028 (issuer wording)",
+      "noticeState": "Published schedule",
+      "sourceScope": "Dhanbad website cycle wording retained. Result week tentative; reporting and commencement not yet notified.",
+      "events": [
+        {
+          "label": "Online application begins as scheduled",
+          "date": "2026-12-24",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Application deadline",
+          "date": "2027-01-31",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Online personal interviews scheduled from",
+          "date": "2027-02-13",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0064",
+      "institutionName": "Indian Institute of Technology Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://academics.iitp.ac.in/index.php?Itemid=244&id=125&layout=edit&option=com_content&view=article",
+      "programme": "Regular Ph.D.",
+      "cycle": "January 2027, Spring AY 2026–27",
+      "noticeState": "Historical application window",
+      "sourceScope": "Official regular Ph.D. notice separate from special schemes and postdoctoral intake.",
+      "events": [
+        {
+          "label": "Application start",
+          "date": "2026-10-22",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Application end (11:59 PM)",
+          "date": "2026-11-18",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0237",
+      "institutionName": "National Institute of Technology Karnataka, Surathkal",
+      "city": "Surathkal",
+      "state": "Karnataka",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitk.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://www.l1.nitk.ac.in/admission-tomtechr--phd--winter-session-2026-27",
+      "programme": "M.Tech. (Research) and Ph.D.",
+      "cycle": "Winter AY 2026–27",
+      "noticeState": "Rescheduled selected-candidate reporting",
+      "sourceScope": "Official notice reschedules physical admission for selected candidates; not new applications. Check individual offer instructions.",
+      "events": [
+        {
+          "label": "Rescheduled physical admission (selected candidates only)",
+          "date": "2026-12-31",
+          "endDate": "2027-01-01",
+          "qualifier": "revised"
+        },
+        {
+          "label": "Classes scheduled to begin",
+          "date": "2027-01-04",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0139",
+      "institutionName": "Indian Institute of Technology Gandhinagar",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitgn.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitgn.ac.in/admissions/visvesvaraya-phd",
+      "programme": "Visvesvaraya Ph.D. scheme (Electronics and IT)",
+      "cycle": "Semester II AY 2026–27",
+      "noticeState": "Published scheme-specific schedule",
+      "sourceScope": "Scheme-specific notice, not general Ph.D. intake. Interview and shortlist dates tentative; exact interview timing communicated separately.",
+      "events": [
+        {
+          "label": "Application opening (3:00 PM IST)",
+          "date": "2026-12-14",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Application deadline (5:00 PM IST)",
+          "date": "2026-12-29",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Shortlist announcement",
+          "date": "2026-12-30",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Interview and/or written test",
+          "date": "2026-12-31",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0184",
+      "institutionName": "Indian Institute of Technology Mandi",
+      "city": "Mandi",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://iitmandi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitmandi.ac.in/phdadmissions",
+      "programme": "SCENE Ph.D., M.Tech. (Research) and Dual Degree",
+      "cycle": "Round II, even semester AY 2026–27",
+      "noticeState": "Historical departmental window",
+      "sourceScope": "Dates for School of Civil and Environmental Engineering Round II only.",
+      "events": [
+        {
+          "label": "Round II opening (5:00 PM)",
+          "date": "2026-12-22",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Round II deadline (5:00 PM)",
+          "date": "2026-12-24",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0395",
+      "institutionName": "Indian Institute of Technology Jodhpur",
+      "city": "Jodhpur",
+      "state": "Rajasthan",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitj.ac.in/PageImages/Gallery/11-2026/Schedule-of-Written-Test-and-Interview-639301668743157711.pdf#page=1",
+      "programme": "Department of Computer Science and Engineering Ph.D. (CSE / AI)",
+      "cycle": "Semester II AY 2026–27",
+      "noticeState": "Historical shortlisted-candidate test",
+      "sourceScope": "Official test schedule p1 for provisionally shortlisted candidates only; interview time tentative.",
+      "events": [
+        {
+          "label": "Offline written test and conditional interview date",
+          "date": "2026-11-20",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0378",
+      "institutionName": "Indian Institute of Technology Ropar",
+      "city": "Rupnagar",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitrpr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitrpr.ac.in/api/admission-file/PhD%20Poster.pdf#page=1",
+      "programme": "Centre for Applied Research in Data Science (CARDS) Ph.D.",
+      "cycle": "December 2026 notice, semester II AY 2026–27",
+      "noticeState": "Historical centre-specific round",
+      "sourceScope": "Poster p1 and notice p2 identify CARDS. Interview tentative per p2, not other departments.",
+      "events": [
+        {
+          "label": "Application deadline",
+          "date": "2026-11-30",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Interview for shortlisted candidates",
+          "date": "2026-12-11",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0355",
+      "institutionName": "Indian Institute of Technology Bhubaneswar",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitbbs.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://www.iitbbs.ac.in/wp-content/uploads/2026/01/Ph.D-Advertisement-Around-the-Year-2026-27-02-11-2026.pdf#page=1",
+      "programme": "Ph.D. application Window 4",
+      "cycle": "Spring AY 2026–27",
+      "noticeState": "Conditional department-specific consideration",
+      "sourceScope": "Advertisement dated 1 Nov 2026 p1. Window 4 is optional; if department does not consider applications they carry to Window 1. No seat or offer guarantee.",
+      "events": [
+        {
+          "label": "Window 4 application consideration period",
+          "date": "2026-11-01",
+          "endDate": "2027-01-31",
+          "qualifier": "conditional"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0410",
+      "institutionName": "Malaviya National Institute of Technology",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "ownership": "Government",
+      "officialWebsite": "https://www.mnit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://mnit.ac.in/cms/uploads/2026/11/Ph.D_._Admission_Brochure_January_2026-27_.pdf#page=2",
+      "programme": "Ph.D.",
+      "cycle": "January AY 2026–27",
+      "noticeState": "Historical schedule",
+      "sourceScope": "Brochure p2, dates as published, not confirmation of results.",
+      "events": [
+        {
+          "label": "Online application starts",
+          "date": "2026-11-04",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Online application deadline (5:00 PM)",
+          "date": "2026-11-23",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Written test/interview scheduled",
+          "date": "2026-12-14",
+          "endDate": "2026-12-15",
+          "qualifier": "published"
+        },
+        {
+          "label": "Final result scheduled",
+          "date": "2026-12-22",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0577",
+      "institutionName": "National Institute of Technology Durgapur",
+      "city": "Durgapur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitdgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://nitdgp.ac.in/uploads/75fe7a1ac56c7c9d478a4e0b02135515.pdf#page=3",
+      "programme": "Ph.D.",
+      "cycle": "Even semester AY 2026–27",
+      "noticeState": "Published selected-candidate milestones",
+      "sourceScope": "Schedule p3. Reporting only for selected candidates, waitlist steps explicitly conditional.",
+      "events": [
+        {
+          "label": "Application closing date",
+          "date": "2026-12-05",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Selected candidates physical reporting scheduled",
+          "date": "2027-01-01",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Waitlist publication if any",
+          "date": "2027-01-04",
+          "endDate": null,
+          "qualifier": "conditional"
+        },
+        {
+          "label": "Waitlist admission if required",
+          "date": "2027-01-09",
+          "endDate": null,
+          "qualifier": "conditional"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0055",
+      "institutionName": "National Institute of Technology Silchar",
+      "city": "Silchar",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nits.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://maths.nits.ac.in/storage/notice-documents/notice_6b180cf18901b1796738289.pdf#page=1",
+      "programme": "Department of Mathematics Ph.D.",
+      "cycle": "January–June 2027",
+      "noticeState": "Historical shortlisted-candidate test",
+      "sourceScope": "Notice dated 8 Dec 2026 p1. Institute portal marked session closed; struck-out original application deadline omitted.",
+      "events": [
+        {
+          "label": "Document verification, written test and interview (shortlisted only)",
+          "date": "2026-12-09",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0374",
+      "institutionName": "Dr. B R Ambedkar National Institute of Technology, Jalandhar",
+      "city": "Jalandhar",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://nitj.ac.in/files/1796208261020-PhD_Advertisement_Jan_2027_U.pdf#page=2",
+      "programme": "Ph.D. full-time and part-time",
+      "cycle": "January 2027, AY 2026–27",
+      "noticeState": "Historical application deadline",
+      "sourceScope": "Updated advertisement p2; separate joint doctoral programme schedule not included.",
+      "events": [
+        {
+          "label": "Application last date",
+          "date": "2026-12-14",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0490",
+      "institutionName": "Vellore Institute of Technology",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "ownership": "Deemed",
+      "officialWebsite": "https://vit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://vit.ac.in/files/prospectus/VITREE_Information_Brochure.pdf#page=34",
+      "programme": "VITREE research admission",
+      "cycle": "January 2027",
+      "noticeState": "Tentative original schedule",
+      "sourceScope": "Research brochure p34 labels dates tentative. Vellore reporting month only. Fee milestone for admission offer holders, not all applicants.",
+      "events": [
+        {
+          "label": "Application issue date",
+          "date": "2026-08-17",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Application submission deadline",
+          "date": "2026-11-20",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "VITREE computer-based test",
+          "date": "2026-12-06",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Tuition payment deadline as scheduled (admission offer holders)",
+          "date": "2026-12-31",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0379",
+      "institutionName": "Lovely Professional University",
+      "city": "Phagwara",
+      "state": "Punjab",
+      "ownership": "Private",
+      "officialWebsite": "https://www.lpu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://www.lpu.in/nest/btech/important-dates.php",
+      "programme": "B.Tech. LPUNEST and counselling",
+      "cycle": "2027–28",
+      "noticeState": "Tentative university schedule",
+      "sourceScope": "Programme page labels schedule tentative. Specialised CSE interview/final admission dates not generalised.",
+      "events": [
+        {
+          "label": "Application and exam slot deadline",
+          "date": "2027-01-15",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Test-centre examination interval",
+          "date": "2027-01-20",
+          "endDate": "2027-02-05",
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Remotely proctored examination interval",
+          "date": "2027-01-10",
+          "endDate": "2027-02-05",
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Online counselling and allocation scheduled from",
+          "date": "2027-02-08",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-C-19328",
+      "institutionName": "Symbiosis Law School, Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "ownership": "Private",
+      "officialWebsite": "https://www.symlaw.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "sourceUrl": "https://www.symlaw.ac.in/five-year-process.php",
+      "programme": "Five-year B.A./B.B.A./B.Com. LL.B. (Honours)",
+      "cycle": "AY 2027–28",
+      "noticeState": "Published campus admission milestones",
+      "sourceScope": "SLS Pune specific calendar: programme payment deadline does not reopen SLAT registration. First-list weekday conflict omitted; older fees not reused.",
+      "events": [
+        {
+          "label": "SLAT registration/payment closing",
+          "date": "2026-12-04",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "SLS Pune programme payment closes (previously registered candidates)",
+          "date": "2027-01-07",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "SLS Pune PI shortlist scheduled",
+          "date": "2027-01-18",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "SLS Pune PI slot booking",
+          "date": "2027-01-18",
+          "endDate": "2027-01-20",
+          "qualifier": "published"
+        },
+        {
+          "label": "Online PI for shortlisted candidates",
+          "date": "2027-01-28",
+          "endDate": "2027-02-06",
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://nalsar.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "sourceUrl": "https://nalsar.ac.in/news/admission-notification-for-2-year-mba-programme-2027-2029-batch/",
+      "programme": "Two-year MBA",
+      "cycle": "2027–29 batch",
+      "noticeState": "Tentative first-round endpoint",
+      "sourceScope": "Official notice text states a possible extra round if too few eligible candidates. Date is round endpoint, NOT application deadline. Detailed timetable image not transcribed.",
+      "events": [
+        {
+          "label": "First admission round tentatively ends by",
+          "date": "2027-02-28",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0263",
+      "institutionName": "National Institute of Technology Calicut",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "ownership": "Government",
+      "officialWebsite": "https://nitc.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "sourceUrl": "https://nitc.ac.in/imgserver/uploads/attachments/Ed__21a73c72-9df6-406d-88eb-354311eb633d_.pdf#page=1",
+      "programme": "Ph.D. selection – selected department examples",
+      "cycle": "Winter (December) AY 2026–27",
+      "noticeState": "Historical revised tentative schedule",
+      "sourceScope": "Official revised notice dated 5 Nov 2026 p1 supersedes earlier schedule. Department-specific exact timings communicated separately; examples only, not all departments.",
+      "events": [
+        {
+          "label": "Architecture and Planning test/interview",
+          "date": "2026-11-23",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Computer Science and Engineering test/interview",
+          "date": "2026-11-26",
+          "endDate": "2026-11-27",
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Chemical Engineering test/interview",
+          "date": "2026-11-27",
+          "endDate": null,
+          "qualifier": "tentative"
+        },
+        {
+          "label": "Electronics and Communication Engineering test/interview",
+          "date": "2026-11-23",
+          "endDate": null,
+          "qualifier": "tentative"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8904",
+      "institutionName": "Indian Institute of Management Ranchi",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimranchi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "sourceUrl": "https://iimranchi.ac.in/announcement/2026/04/22213/",
+      "programme": "Five-year Integrated Programme in Management (IPM)",
+      "cycle": "2026–31 batch",
+      "noticeState": "Historical closed application notice",
+      "sourceScope": "Announcement dated 13 Apr 2026 explicitly says this domestic IPM round closed; no 2027 date inferred.",
+      "events": [
+        {
+          "label": "Application closed (11:00 PM IST)",
+          "date": "2026-04-12",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "institutionName": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nujs.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "sourceUrl": "https://www.nujs.edu/wp-content/uploads/2026/07/admission-notice-against-vacant-seat.pdf#page=2",
+      "programme": "B.A. LL.B. (Hons.), B.Sc. LL.B. (Hons.) and one-year LL.M.",
+      "cycle": "AY 2026–27 historical vacant-seat round",
+      "noticeState": "Historical counselling notice",
+      "sourceScope": "Notice 20 Jul 2026 p2, only waitlisted applicants under that round. Not current vacancies or future CLAT schedule.",
+      "events": [
+        {
+          "label": "Online counselling scheduled",
+          "date": "2026-07-24",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Admission fee deadline for provisionally selected candidates (4:00 PM)",
+          "date": "2026-07-27",
+          "endDate": null,
+          "qualifier": "published"
+        },
+        {
+          "label": "Physical verification/joining by",
+          "date": "2026-07-31",
+          "endDate": null,
+          "qualifier": "published"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-A-U-0127",
+      "institutionName": "Centre for Environmental Planning and Technology University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Private",
+      "officialWebsite": "https://cept.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "sourceUrl": "https://aspirants.cept.ac.in/bdes-hons.html",
+      "programme": "Bachelor’s in Design (Honours)",
+      "cycle": "2027 cycle",
+      "noticeState": "Application schedule not announced",
+      "sourceScope": "CEPT page explicitly states institutional application dates to be announced separately. Central UCEED/NID DAT dates omitted as not CEPT admissions.",
+      "events": []
+    }
+  ]
+}

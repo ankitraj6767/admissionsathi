@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { MongoClient, BSON } from 'mongodb';
 import profileLib from '../src/lib/nmc-pg-profile-evidence.ts';
 import matrixLib from '../src/lib/nmc-pg-programme-matrix.ts';
+import identityLib from '../src/lib/reviewed-institution-identity.ts';
+const {reviewedInstitutionNames,matchesReviewedInstitutionIdentity}=identityLib;
 const { validateNmcPgProfileEvidence }=profileLib;
 const { validateNmcPgMatrix }=matrixLib;
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -53,12 +55,10 @@ const reviewed=validateReviewedReferences(rawProfile,rawMatrix);
 export const reviewedProfiles=structuredClone(reviewed.profiles);
 function candidateCollege(colleges,i){
  // Exact source marker or normalized exact name/state catches duplicate stale/archived options.
- const options=colleges.filter(c=>(norm(c.name)===norm(i.name)&&norm(c.stateName)===norm(i.state))||
+ const options=colleges.filter(c=>(reviewedInstitutionNames(i).some(name=>norm(c.name)===norm(name))&&norm(c.stateName)===norm(i.state))||
   (typeof c.dataSourceNote==='string'&&c.dataSourceNote.includes('('+i.sourceId+')')));
  if(options.length!==1)return {reason:options.length?'Ambiguous institutional identity':'Exact institutional identity missing'};
- const c=options[0];if(!c._id||c.status!=='published'||c.isDeleted!==false||c.name!==i.name||c.cityName!==i.city||
-  c.stateName!==i.state||c.ownership!==i.ownership||c.contact?.website!==i.website||
-  typeof c.dataSourceNote!=='string'||!c.dataSourceNote.includes(i.exactSourceMarker))return {reason:'Published source fingerprint differs'};
+ const c=options[0];if(!c._id||c.status!=='published'||c.isDeleted!==false||!matchesReviewedInstitutionIdentity(c,i,i.exactSourceMarker))return {reason:'Published source fingerprint differs'};
  return {college:c};
 }
 function courseReviewCandidate(docs,r,college){

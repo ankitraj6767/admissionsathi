@@ -510,7 +510,7 @@ export type CourseCollegeFeeOption = Pick<CollegeCourseDoc,
 export async function listCourseCollegeFeeOptions(courseId: string, options: { curriculum?: boolean } = {}): Promise<CourseCollegeFeeOption[]> {
     if (!/^[a-f0-9]{24}$/i.test(courseId)) return [];
     type Joined = Omit<CourseCollegeFeeOption, 'feeScheduleCount' | 'curriculumReference'> & {
-        institution: Pick<CollegeDoc, '_id' | 'name' | 'slug' | 'cityName' | 'stateName' | 'dataSourceNote' | 'contact' | 'status' | 'isDeleted'>;
+        institution: Pick<CollegeDoc, '_id' | 'name' | 'slug' | 'cityName' | 'stateName' | 'ownership' | 'dataSourceNote' | 'contact' | 'status' | 'isDeleted'>;
         feeEvidence?: CollegeCourseDoc['feeEvidence'];
     };
     const rows = await aggregateLean<Joined>(CollegeCourse, [
@@ -520,7 +520,7 @@ export async function listCourseCollegeFeeOptions(courseId: string, options: { c
             from: College.collection.name, localField: 'college', foreignField: '_id', as: 'institution',
             pipeline: [
                 { $match: { ...PUBLISHED, isDeleted: { $ne: true } } },
-                { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, status: 1, isDeleted: 1, dataSourceNote: 1, 'contact.website': 1 } },
+                { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, ownership: 1, status: 1, isDeleted: 1, dataSourceNote: 1, 'contact.website': 1 } },
             ],
         } },
         { $unwind: '$institution' },

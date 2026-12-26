@@ -503,6 +503,132 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
     ],
     "GU Entrance Exam": [
         "www.galgotiasuniversity.edu.in"
+    ],
+    "CG PPT": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG PET": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG Pre-M.Sc Nursing": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG PPHT": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG Post Basic Nursing": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG Pre-MCA": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG Pre-B.Sc Nursing": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "CG PAT/PVPT": [
+        "cgssb.cgstate.gov.in"
+    ],
+    "JCECEB B.Sc Nursing": [
+        "jceceb.jharkhand.gov.in"
+    ],
+    "JCECEB GNM": [
+        "jceceb.jharkhand.gov.in"
+    ],
+    "JCECEB ANM": [
+        "jceceb.jharkhand.gov.in"
+    ],
+    "JCECEB Engineering LE": [
+        "jceceb.jharkhand.gov.in"
+    ],
+    "JCECEB Diploma LE": [
+        "jceceb.jharkhand.gov.in"
+    ],
+    "OUAT UG CEE": [
+        "ouat.ac.in"
+    ],
+    "OUAT PG CEE": [
+        "ouat.ac.in"
+    ],
+    "OUAT M.V.Sc Entrance": [
+        "ouat.ac.in"
+    ],
+    "OUAT Veterinary PhD Entrance": [
+        "ouat.ac.in"
+    ],
+    "OUAT Agro-polytechnic UG Entrance": [
+        "ouat.ac.in"
+    ],
+    "GBPUAT Entrance": [
+        "www.gbpuat.ac.in"
+    ],
+    "SSUHS CEE": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS GNM": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS ANM": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS Post Basic Nursing": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS M.Sc Nursing": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS PG Allied Health Entrance": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS MRTT Entrance": [
+        "www.ssuhs.ac.in"
+    ],
+    "SSUHS PhD Entrance": [
+        "www.ssuhs.ac.in"
+    ],
+    "NERIST NEE": [
+        "nerist.ac.in"
+    ],
+    "NERIST NEPGET": [
+        "nerist.ac.in"
+    ],
+    "MZUEEE": [
+        "mzu.edu.in"
+    ],
+    "DUAT": [
+        "www.dibru.ac.in"
+    ],
+    "Dibrugarh B.Ed CET": [
+        "www.dibru.ac.in"
+    ],
+    "DURAT": [
+        "www.dibru.ac.in"
+    ],
+    "GUPGET": [
+        "admissions.gauhati.ac.in"
+    ],
+    "Gauhati Integrated Law Entrance": [
+        "admissions.gauhati.ac.in"
+    ],
+    "IIIT Delhi PGCAT": [
+        "iiitd.ac.in"
+    ],
+    "IGNOU Post Basic Nursing": [
+        "studentservices.ignou.ac.in"
+    ],
+    "FDDI AIST": [
+        "fddiindia.com"
+    ],
+    "Pearl Academy Entrance": [
+        "www.pearlacademy.com"
+    ],
+    "IICD Entrance": [
+        "www.iicd.ac.in"
+    ],
+    "UID DAT": [
+        "karnavatiuniversity.edu.in"
+    ],
+    "KUAT": [
+        "karnavatiuniversity.edu.in"
     ]
 };
 
@@ -739,5 +865,47 @@ export const expandedExamIssuerBySlug: Record<string,string> = {
     "cusat-dat": "CUSAT DAT",
     "bits-baat": "BITS BAAT",
     "chitkara-cut": "Chitkara CUT",
-    "galgotias-entrance": "GU Entrance Exam"
+    "galgotias-entrance": "GU Entrance Exam",
+    "cg-ppt": "CG PPT",
+    "cg-pet": "CG PET",
+    "cg-pre-msc-nursing": "CG Pre-M.Sc Nursing",
+    "cg-ppht": "CG PPHT",
+    "cg-post-basic-nursing": "CG Post Basic Nursing",
+    "cg-pre-mca": "CG Pre-MCA",
+    "cg-pre-bsc-nursing": "CG Pre-B.Sc Nursing",
+    "cg-pat-pvpt": "CG PAT/PVPT",
+    "jceceb-bsc-nursing": "JCECEB B.Sc Nursing",
+    "jceceb-gnm": "JCECEB GNM",
+    "jceceb-anm": "JCECEB ANM",
+    "jceceb-engineering-le": "JCECEB Engineering LE",
+    "jceceb-diploma-le": "JCECEB Diploma LE",
+    "ouat-ug-cee": "OUAT UG CEE",
+    "ouat-pg-cee": "OUAT PG CEE",
+    "ouat-mvsc-entrance": "OUAT M.V.Sc Entrance",
+    "ouat-veterinary-phd-entrance": "OUAT Veterinary PhD Entrance",
+    "ouat-agropolytechnic-ug-entrance": "OUAT Agro-polytechnic UG Entrance",
+    "gbpuat-entrance": "GBPUAT Entrance",
+    "ssuhs-cee": "SSUHS CEE",
+    "ssuhs-gnm": "SSUHS GNM",
+    "ssuhs-anm": "SSUHS ANM",
+    "ssuhs-post-basic-nursing": "SSUHS Post Basic Nursing",
+    "ssuhs-msc-nursing": "SSUHS M.Sc Nursing",
+    "ssuhs-pg-allied": "SSUHS PG Allied Health Entrance",
+    "ssuhs-mrtt": "SSUHS MRTT Entrance",
+    "ssuhs-phd": "SSUHS PhD Entrance",
+    "nerist-nee": "NERIST NEE",
+    "nerist-nepget": "NERIST NEPGET",
+    "mzu-mzueee": "MZUEEE",
+    "dibrugarh-duat": "DUAT",
+    "dibrugarh-bed-cet": "Dibrugarh B.Ed CET",
+    "dibrugarh-durat": "DURAT",
+    "gauhati-gupget": "GUPGET",
+    "gauhati-integrated-law-entrance": "Gauhati Integrated Law Entrance",
+    "iiitd-pgcat": "IIIT Delhi PGCAT",
+    "ignou-post-basic-nursing": "IGNOU Post Basic Nursing",
+    "fddi-aist": "FDDI AIST",
+    "pearl-entrance": "Pearl Academy Entrance",
+    "iicd-entrance": "IICD Entrance",
+    "uid-dat": "UID DAT",
+    "kuat": "KUAT"
 };

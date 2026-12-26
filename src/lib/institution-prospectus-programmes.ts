@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/institution-prospectus-programmes-2026-27.json';
@@ -92,17 +93,16 @@ export const institutionProspectusReviewedOn=reviewed.retrievedOn;
 export const institutionProspectusGroups=reviewed.institutions;
 export const INSTITUTION_PROSPECTUS_ROUTE='/official-distance-programme-prospectus';
 type CollegeIdentity={
-    _id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;
+    _id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;ownership?:string|null;
     contact?:{website?:string|null}|null;dataSourceNote?:string|null;
 };
 /** Exact published canonical profile fingerprint; no name-only/fuzzy association. */
 export function matchInstitutionProspectus(college:CollegeIdentity):InstitutionProspectusGroup|null{
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const note=college.dataSourceNote;
-    const matches=reviewed.institutions.filter(({identity:i})=>
-        college.name===i.name&&college.cityName===i.city&&college.stateName===i.state&&
-        college.contact?.website===i.website&&
-        note.includes(i.exactSourceMarker));
+    const matches=reviewed.institutions.filter(({identity:i})=>{
+        const ownership=i.sourceId==='issuer-ignou-new-delhi'?'Government':reviewedRanked.find(r=>r.sourceId===i.sourceId)?.ownership;
+        return !!ownership&&matchesReviewedInstitutionIdentity(college,{...i,ownership},i.exactSourceMarker);
+    });
     return matches.length===1?matches[0]:null;
 }
 export function programmeProspectusKey(row:InstitutionProspectusProgramme){

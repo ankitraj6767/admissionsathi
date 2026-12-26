@@ -4,7 +4,7 @@ import { institutionProspectusGroups, matchInstitutionProspectus, programmeProsp
     validateInstitutionProspectus } from '@/lib/institution-prospectus-programmes';
 function exactProfile(group=raw.institutions[0]){
     const i=group.identity;
-    return {_id:'fixture',name:i.name,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,
+    return {_id:'fixture',name:i.name,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,ownership:'Government',
         contact:{website:i.website},dataSourceNote:i.exactSourceMarker};
 }
 describe('exact institution prospectus programme evidence',()=>{

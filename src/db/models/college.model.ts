@@ -287,6 +287,8 @@ collegeSchema.index({ 'placement.averagePackage': -1 });
 // Directory default sort and explicit ranking order are different index shapes.
 collegeSchema.index({ status: 1, isFeatured: -1, 'ranking.nirfOverall': 1, 'rating.overall': -1 }, { name: 'directory_relevance_v1' });
 collegeSchema.index({ status: 1, 'ranking.nirfOverall': 1 }, { name: 'directory_rank_v1' });
+// Admin default order + stable _id tie break across all visible statuses; additive.
+collegeSchema.index({ updatedAt: -1, _id: 1 }, { name: 'admin_college_default_order_v1' });
 
 collegeSchema.virtual('locationLabel').get(function (this: CollegeDoc) {
     return [this.cityName, this.stateName].filter(Boolean).join(', ');

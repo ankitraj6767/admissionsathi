@@ -1,0 +1,1761 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official issuer-sourced Indian admission examination identity cohort 6; use exact revised calendar dates and separate historical intake scope.",
+  "notes": [
+    "Chhattisgarh revised calendar groups PAT/PVPT in one row; eight newly represented test families. Existing CG teacher training identities not duplicated.",
+    "Historical 2026 notices are evidence, not active 2027 applications. Dates omitted where revisions were not confirmed.",
+    "Joint exam families, subject papers, test sittings and counselling rounds are not inflated into separate counts. Course associations are candidates only. No production DB changes."
+  ],
+  "exams": [
+    {
+      "slug": "cg-ppt",
+      "name": "Chhattisgarh Pre Polytechnic Test",
+      "shortName": "CG PPT",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-05-06",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-pet",
+      "name": "Chhattisgarh Pre Engineering Test",
+      "shortName": "CG PET",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-05-13",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-pre-msc-nursing",
+      "name": "Chhattisgarh Pre M.Sc Nursing Entrance Examination",
+      "shortName": "CG Pre-M.Sc Nursing",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-05-13",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-ppht",
+      "name": "Chhattisgarh Pre Pharmacy Test",
+      "shortName": "CG PPHT",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Pharmacy",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-05-27",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-post-basic-nursing",
+      "name": "Chhattisgarh Post Basic Nursing Entrance Examination",
+      "shortName": "CG Post Basic Nursing",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-05-27",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-pre-mca",
+      "name": "Chhattisgarh Pre MCA Entrance Examination",
+      "shortName": "CG Pre-MCA",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-06-10",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-pre-bsc-nursing",
+      "name": "Chhattisgarh Pre B.Sc Nursing Entrance Examination",
+      "shortName": "CG Pre-B.Sc Nursing",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date; no application window stated. Confirm with the separate admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-06-10",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cg-pat-pvpt",
+      "name": "Chhattisgarh PAT/PVPT Entrance Examination",
+      "shortName": "CG PAT/PVPT",
+      "examYear": 2027,
+      "conductingBody": "Chhattisgarh Staff Selection Board",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://cgssb.cgstate.gov.in/",
+      "identitySource": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+      "purpose": "Revised issuer calendar dated 12 November 2026 lists a tentative test date. No application window stated; confirm with the separate admission notice. PAT/PVPT are retained together where listed in one calendar row.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-06-20",
+          "sourceUrl": "https://cgssb.cgstate.gov.in/uploads/pdfs/1794995351403-632675730.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "jceceb-bsc-nursing",
+      "name": "Jharkhand B.Sc Nursing Entrance Competitive Examination",
+      "shortName": "JCECEB B.Sc Nursing",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/",
+      "identitySource": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2",
+      "purpose": "One joint entrance notice for Basic and Post Basic B.Sc Nursing; separate sitting times are not separate exam-family entries.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2"
+        },
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-07-16",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-08-02"
+        },
+        {
+          "key": "edit",
+          "event": "Correction date",
+          "date": "2026-08-03",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "basic",
+          "event": "Basic nursing examination",
+          "date": "2026-08-16T10:00:00+05:30",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-08-16T12:30:00+05:30"
+        },
+        {
+          "key": "post-basic",
+          "event": "Post Basic nursing examination",
+          "date": "2026-08-16T14:00:00+05:30",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/192.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-08-16T16:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "jceceb-gnm",
+      "name": "Jharkhand GNM Entrance Competitive Examination",
+      "shortName": "JCECEB GNM",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/",
+      "identitySource": "https://jceceb.jharkhand.gov.in/exm_notice/190.pdf#page=2",
+      "purpose": "Historical distinct GNM admission entrance notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "gnm",
+          "name": "GNM (General Nursing & Midwifery)",
+          "level": "Diploma",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/190.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-07-16",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/190.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-08-09"
+        },
+        {
+          "key": "edit",
+          "event": "Correction period",
+          "date": "2026-08-10",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/190.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-08-11"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-08-23",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/190.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "jceceb-anm",
+      "name": "Jharkhand ANM Entrance Competitive Examination",
+      "shortName": "JCECEB ANM",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/",
+      "identitySource": "https://jceceb.jharkhand.gov.in/exm_notice/189.pdf#page=2",
+      "purpose": "Historical distinct ANM admission entrance notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "edit",
+          "event": "Correction period",
+          "date": "2026-08-10",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/189.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-08-11"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-08-23",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/189.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "jceceb-engineering-le",
+      "name": "Jharkhand Engineering Entrance Competitive Examination (Lateral Entry)",
+      "shortName": "JCECEB Engineering LE",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/",
+      "identitySource": "https://jceceb.jharkhand.gov.in/exm_notice/180.pdf#page=2",
+      "purpose": "Historical OMR lateral-entry admission examination under its separate issuer notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-05-19",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/180.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-12"
+        },
+        {
+          "key": "edit",
+          "event": "Correction period",
+          "date": "2026-06-13",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/180.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-14"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-06-28T10:00:00+05:30",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/180.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-28T12:30:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "jceceb-diploma-le",
+      "name": "Jharkhand Diploma Entrance Competitive Examination (Lateral Entry)",
+      "shortName": "JCECEB Diploma LE",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/",
+      "identitySource": "https://jceceb.jharkhand.gov.in/exm_notice/181.pdf#page=2",
+      "purpose": "Historical OMR lateral-entry admission examination under its separate issuer notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-05-19",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/181.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-12"
+        },
+        {
+          "key": "edit",
+          "event": "Correction period",
+          "date": "2026-06-13",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/181.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-14"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-06-28T14:30:00+05:30",
+          "sourceUrl": "https://jceceb.jharkhand.gov.in/exm_notice/181.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-28T16:30:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "ouat-ug-cee",
+      "name": "OUAT Undergraduate Common Entrance Examination",
+      "shortName": "OUAT UG CEE",
+      "examYear": 2026,
+      "conductingBody": "Odisha University of Agriculture and Technology",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://ouat.ac.in/",
+      "identitySource": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+      "purpose": "Revised 2026 schedule supersedes earlier exam dates; undergraduate agricultural and allied admissions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Odisha University of Agriculture and Technology",
+          "programmes": "UG agriculture and allied programmes",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit card",
+          "date": "2026-06-24",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised examination",
+          "date": "2026-07-01",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-07-02"
+        },
+        {
+          "key": "form-b",
+          "event": "Form B availability",
+          "date": "2026-07-06",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "challenge",
+          "event": "Answer challenge",
+          "date": "2026-07-11",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-07-13"
+        },
+        {
+          "key": "percentile",
+          "event": "Percentile publication",
+          "date": "2026-07-30",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "rank",
+          "event": "Rank publication",
+          "date": "2026-08-04",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "rank-card",
+          "event": "Rank card and intimation",
+          "date": "2026-08-06",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/05/Revised-scheduled-for-UG-CEE-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ouat-pg-cee",
+      "name": "OUAT Postgraduate Common Entrance Examination",
+      "shortName": "OUAT PG CEE",
+      "examYear": 2026,
+      "conductingBody": "Odisha University of Agriculture and Technology",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://ouat.ac.in/",
+      "identitySource": "https://ouat.ac.in/wp-content/uploads/2026/06/PG-Admission-Notice-2026-27.pdf#page=1",
+      "purpose": "Historical combined masters and doctoral agricultural/allied admission route except veterinary sciences; original application notice, not a claim of final exam dates.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Odisha University of Agriculture and Technology",
+          "programmes": "Masters and doctoral agriculture/allied programmes except veterinary",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/06/PG-Admission-Notice-2026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Original application period",
+          "date": "2026-06-05",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/06/PG-Admission-Notice-2026-27.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-29"
+        },
+        {
+          "key": "payment-last",
+          "event": "Original fee payment deadline",
+          "date": "2026-06-30",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/06/PG-Admission-Notice-2026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ouat-mvsc-entrance",
+      "name": "OUAT Master of Veterinary Science Entrance Examination",
+      "shortName": "OUAT M.V.Sc Entrance",
+      "examYear": 2026,
+      "conductingBody": "Odisha University of Agriculture and Technology",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://ouat.ac.in/",
+      "identitySource": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+      "purpose": "Issuer revised notice separates CBT M.V.Sc and offline doctoral veterinary entrance routes. Schedule is historical, not the 2027 intake.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Odisha University of Agriculture and Technology",
+          "programmes": "M.V.Sc",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-11-08",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised examination",
+          "date": "2026-11-14",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "ogpa-last",
+          "event": "OGPA submission deadline",
+          "date": "2026-11-25",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "challenge",
+          "event": "Response challenge",
+          "date": "2026-11-26",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-11-30"
+        },
+        {
+          "key": "score",
+          "event": "Score publication",
+          "date": "2026-12-14",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "rank",
+          "event": "Rank publication",
+          "date": "2026-12-16",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "rank-card",
+          "event": "Rank card",
+          "date": "2026-12-21",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Counselling",
+          "date": "2026-12-29",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ouat-veterinary-phd-entrance",
+      "name": "OUAT Veterinary Science Doctoral Entrance Examination",
+      "shortName": "OUAT Veterinary PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Odisha University of Agriculture and Technology",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://ouat.ac.in/",
+      "identitySource": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+      "purpose": "Issuer revised notice separates CBT M.V.Sc and offline doctoral veterinary entrance routes. Schedule is historical, not the 2027 intake.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Odisha University of Agriculture and Technology",
+          "programmes": "Veterinary Ph.D.",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-11-08",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised examination",
+          "date": "2026-11-14",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "ogpa-last",
+          "event": "OGPA submission deadline",
+          "date": "2026-11-25",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "score",
+          "event": "Score publication",
+          "date": "2026-12-14",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "rank",
+          "event": "Rank publication",
+          "date": "2026-12-16",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "rank-card",
+          "event": "Rank card",
+          "date": "2026-12-21",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Counselling",
+          "date": "2026-12-29",
+          "sourceUrl": "https://ouat.ac.in/wp-content/uploads/2026/10/Extension-MVSc-and-Ph.D-programe-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ouat-agropolytechnic-ug-entrance",
+      "name": "OUAT UG Entrance Examination for Agro-polytechnic Students",
+      "shortName": "OUAT Agro-polytechnic UG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Odisha University of Agriculture and Technology",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://ouat.ac.in/",
+      "identitySource": "https://ouat.ac.in/admissions/",
+      "purpose": "Official admission index names the separate UG entrance route for OUAT Agro-polytechnic students in 2026–27. No exact exam day inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Odisha University of Agriculture and Technology",
+          "programmes": "UG route for OUAT Agro-polytechnic students",
+          "sourceUrl": "https://ouat.ac.in/admissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gbpuat-entrance",
+      "name": "Pantnagar University Entrance Examination",
+      "shortName": "GBPUAT Entrance",
+      "examYear": 2026,
+      "conductingBody": "Govind Ballabh Pant University of Agriculture and Technology",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://www.gbpuat.ac.in/",
+      "identitySource": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+      "purpose": "One university entrance family, covering applicable UG, postgraduate, MCA and doctoral routes. Programme-specific external tests remain possible.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Govind Ballabh Pant University of Agriculture and Technology",
+          "programmes": "Applicable undergraduate, postgraduate, MCA and doctoral routes",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-03-23",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-04-30"
+        },
+        {
+          "key": "edit",
+          "event": "Correction period",
+          "date": "2026-05-01",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-03"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-05-25",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "pg-phd",
+          "event": "Masters and doctoral examination",
+          "date": "2026-06-06T10:00:00+05:30",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-06T13:00:00+05:30"
+        },
+        {
+          "key": "ug-mca",
+          "event": "UG and MCA examination",
+          "date": "2026-06-07T10:00:00+05:30",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-07T13:00:00+05:30"
+        },
+        {
+          "key": "result",
+          "event": "Result by this date",
+          "date": "2026-06-22",
+          "sourceUrl": "https://www.gbpuat.ac.in/academics/admissions/24-03-26Admission%20Notice%202026.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ssuhs-cee",
+      "name": "SSUHS Common Entrance Examination",
+      "shortName": "SSUHS CEE",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1777461238.pdf#page=1",
+      "purpose": "Common undergraduate examination for B.Sc Nursing, pharmacy and allied health admissions; one shared family, not separate stream exams. Revised notice extends application date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.ssuhs.ac.in/uploads/ums/1773313269.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1777461238.pdf#page=1"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1777461238.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Extended application deadline",
+          "date": "2026-05-12",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1777461238.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-05-25",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1777461238.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-06-07",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1777461238.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ssuhs-gnm",
+      "name": "SSUHS General Nursing and Midwifery Entrance Examination",
+      "shortName": "SSUHS GNM",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1774863476.pdf#page=1",
+      "purpose": "Separate GNM entrance examination under the 2026 issuer notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "gnm",
+          "name": "GNM (General Nursing & Midwifery)",
+          "level": "Diploma",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1774863476.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-04-10",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1774863476.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-30"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-06-14",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1774863476.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-06-28T10:00:00+05:30",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1774863476.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-28T12:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "ssuhs-anm",
+      "name": "SSUHS Auxiliary Nursing and Midwifery Entrance Examination",
+      "shortName": "SSUHS ANM",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1788868800.pdf#page=1",
+      "purpose": "Separate ANM entrance examination in the issuer’s 2026 notice. Subsequent amendments may supersede its original schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ssuhs-post-basic-nursing",
+      "name": "SSUHS Post Basic B.Sc Nursing Entrance Examination",
+      "shortName": "SSUHS Post Basic Nursing",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1785319913.pdf#page=1",
+      "purpose": "Separate Post Basic nursing examination with revised issuer schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1785319913.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-07-30",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1785319913.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised examination",
+          "date": "2026-08-09",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1785319913.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ssuhs-msc-nursing",
+      "name": "SSUHS M.Sc Nursing Entrance Examination",
+      "shortName": "SSUHS M.Sc Nursing",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1781176398.pdf#page=1",
+      "purpose": "Separate postgraduate nursing admission examination.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1781176398.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-06-14",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1781176398.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ssuhs-pg-allied",
+      "name": "SSUHS Postgraduate Allied Health Entrance Examination",
+      "shortName": "SSUHS PG Allied Health Entrance",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1782815715.pdf#page=1",
+      "purpose": "Separate postgraduate allied health entrance family covering named allied health masters programmes. Original dates omitted because issuer published extensions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ssuhs-mrtt",
+      "name": "SSUHS Master of Radiation Therapy Technology Entrance Examination",
+      "shortName": "SSUHS MRTT Entrance",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1785843566.jpg",
+      "purpose": "Separate MRTT admission examination; issuer also issued an extension, so original dates are not asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.ssuhs.ac.in/uploads/ums/1787140063.jpg"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ssuhs-phd",
+      "name": "SSUHS Ph.D. Written Entrance Examination",
+      "shortName": "SSUHS PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Srimanta Sankaradeva University of Health Sciences",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ssuhs.ac.in/",
+      "identitySource": "https://www.ssuhs.ac.in/uploads/ums/1796123059.pdf#page=1",
+      "purpose": "Revised December issuer notice for doctoral written entrance examination.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Srimanta Sankaradeva University of Health Sciences",
+          "programmes": "Doctoral programmes",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1796123059.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-12-01",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1796123059.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised written examination",
+          "date": "2026-12-05T13:00:00+05:30",
+          "sourceUrl": "https://www.ssuhs.ac.in/uploads/ums/1796123059.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-05T16:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "nerist-nee",
+      "name": "NERIST Entrance Examination",
+      "shortName": "NERIST NEE",
+      "examYear": 2026,
+      "conductingBody": "North Eastern Regional Institute of Science and Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://nerist.ac.in/",
+      "identitySource": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1",
+      "purpose": "NEE I, II and III are components of one entrance family, covering applicable engineering, forestry and business routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1"
+        },
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "North Eastern Regional Institute of Science and Technology",
+          "programmes": "Applicable engineering, forestry, science and business programmes",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-01-09",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-03-31"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-04-14",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "nee-ii-iii",
+          "event": "NEE II engineering/forestry and NEE III",
+          "date": "2026-04-25T10:00:00+05:30",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-25T13:00:00+05:30"
+        },
+        {
+          "key": "nee-i-ii",
+          "event": "NEE I and NEE II science/BBA",
+          "date": "2026-04-26T10:00:00+05:30",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/01/Admission-Notification_NEE-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-26T13:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "nerist-nepget",
+      "name": "NERIST Postgraduate Entrance Test",
+      "shortName": "NERIST NEPGET",
+      "examYear": 2026,
+      "conductingBody": "North Eastern Regional Institute of Science and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nerist.ac.in/",
+      "identitySource": "https://nerist.ac.in/wp-content/uploads/2026/06/Notification-dtd-10.06.2026_Answer-Key-Challenge_NEPGET-2026.pdf#page=1",
+      "purpose": "Separate postgraduate and doctoral examination family; official answer key challenge notice.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nerist.ac.in/notifications/annexure-i-pg-phd-programme-eligibility/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "North Eastern Regional Institute of Science and Technology",
+          "programmes": "Applicable postgraduate and doctoral programmes",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/06/Notification-dtd-10.06.2026_Answer-Key-Challenge_NEPGET-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2026-06-13",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/06/Notification-dtd-10.06.2026_Answer-Key-Challenge_NEPGET-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "challenge",
+          "event": "Answer key challenge",
+          "date": "2026-06-13T18:00:00+05:30",
+          "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/06/Notification-dtd-10.06.2026_Answer-Key-Challenge_NEPGET-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-15T06:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "mzu-mzueee",
+      "name": "Mizoram University Engineering Entrance Examination",
+      "shortName": "MZUEEE",
+      "examYear": 2026,
+      "conductingBody": "Mizoram University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://mzu.edu.in/",
+      "identitySource": "https://mzu.edu.in/mzueee2026/",
+      "purpose": "2026 engineering entrance for applicable direct and lateral B.Tech entry, counted once.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://mzu.edu.in/mzueee2026/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Mizoram University",
+          "programmes": "B.Tech direct and lateral entry routes",
+          "sourceUrl": "https://mzu.edu.in/mzueee2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2026-05-21T23:55:00+05:30",
+          "sourceUrl": "https://mzu.edu.in/mzueee2026/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2026-06-02T11:00:00+05:30",
+          "sourceUrl": "https://mzu.edu.in/mzueee2026/",
+          "tentative": false,
+          "endDate": "2026-06-02T13:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "dibrugarh-duat",
+      "name": "Dibrugarh University Admission Test",
+      "shortName": "DUAT",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/admission-2026",
+      "purpose": "Official 2026 admission portal lists PG and fourth-year integrated lateral entry route; admit card notice issued in June.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.dibru.ac.in/posts/download-admit-card-for-duat-2026"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "Applicable PG and integrated lateral entry programmes",
+          "sourceUrl": "https://www.dibru.ac.in/admission-2026"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dibrugarh-bed-cet",
+      "name": "Dibrugarh University B.Ed Common Entrance Test",
+      "shortName": "Dibrugarh B.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/posts/apply-for-b-ed-cet-2026",
+      "purpose": "Separate B.Ed admission common entrance test; exact dates not inferred from notice publication.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.dibru.ac.in/posts/apply-for-b-ed-cet-2026"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "B.Ed programme",
+          "sourceUrl": "https://www.dibru.ac.in/posts/apply-for-b-ed-cet-2026"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dibrugarh-durat",
+      "name": "Dibrugarh University Research Admission Test",
+      "shortName": "DURAT",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/posts/admit-card-for-durat-2026-2027-is-available-now",
+      "purpose": "Separate 2026–27 research admission test; exact exam day not inferred from admit card availability.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.dibru.ac.in/research-programmes"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "Research programmes",
+          "sourceUrl": "https://www.dibru.ac.in/posts/admit-card-for-durat-2026-2027-is-available-now"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gauhati-gupget",
+      "name": "Gauhati University Postgraduate Entrance Test",
+      "shortName": "GUPGET",
+      "examYear": 2026,
+      "conductingBody": "Gauhati University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.gauhati.ac.in/",
+      "identitySource": "https://admissions.gauhati.ac.in/timeline/",
+      "purpose": "Official admission timeline and FAQ name GUPGET, not CUET PG; separate postgraduate route.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.gauhati.ac.in/faq/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gauhati University",
+          "programmes": "Postgraduate programmes",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-06-06",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false,
+          "endDate": "2026-06-16"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-06-30",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2026-07-08",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false,
+          "endDate": "2026-07-10"
+        },
+        {
+          "key": "rank",
+          "event": "Provisional rank list",
+          "date": "2026-07-23",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gauhati-integrated-law-entrance",
+      "name": "Gauhati University Five-Year Integrated Law Entrance Examination",
+      "shortName": "Gauhati Integrated Law Entrance",
+      "examYear": 2026,
+      "conductingBody": "Gauhati University",
+      "level": "University",
+      "category": "Law",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://admissions.gauhati.ac.in/",
+      "identitySource": "https://admissions.gauhati.ac.in/timeline/",
+      "purpose": "Official timeline lists distinct five-year integrated law admission entrance, not general PG entrance.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gauhati University",
+          "programmes": "Five-year integrated law programme",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-05-08",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false,
+          "endDate": "2026-05-20"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2026-06-02",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2026-06-07",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false
+        },
+        {
+          "key": "merit",
+          "event": "Merit list",
+          "date": "2026-06-16",
+          "sourceUrl": "https://admissions.gauhati.ac.in/timeline/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iiitd-pgcat",
+      "name": "IIIT Delhi Postgraduate Computer Aptitude Test",
+      "shortName": "IIIT Delhi PGCAT",
+      "examYear": 2026,
+      "conductingBody": "Indraprastha Institute of Information Technology Delhi",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://iiitd.ac.in/",
+      "identitySource": "https://iiitd.ac.in/admission/mtech/2026/cse-research-details",
+      "purpose": "Official 2026 CSE research admission route specifies institutional PGCAT; distinct from GATE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://iiitd.ac.in/admission/mtech/2026/cse-research-details"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indraprastha Institute of Information Technology Delhi",
+          "programmes": "M.Tech CSE research route",
+          "sourceUrl": "https://iiitd.ac.in/admission/mtech/2026/cse-research-details"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ignou-post-basic-nursing",
+      "name": "IGNOU Post Basic B.Sc Nursing Entrance Examination",
+      "shortName": "IGNOU Post Basic Nursing",
+      "examYear": 2026,
+      "conductingBody": "Indira Gandhi National Open University",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://studentservices.ignou.ac.in/BSCN_RESULT/",
+      "identitySource": "https://studentservices.ignou.ac.in/BSCN_RESULT/",
+      "purpose": "Official 2026 entrance result portal identifies the institutional Post Basic B.Sc Nursing admission route. No candidate records reproduced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://studentservices.ignou.ac.in/BSCN_RESULT/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indira Gandhi National Open University",
+          "programmes": "Post Basic B.Sc Nursing programme",
+          "sourceUrl": "https://studentservices.ignou.ac.in/BSCN_RESULT/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "fddi-aist",
+      "name": "FDDI All India Selection Test",
+      "shortName": "FDDI AIST",
+      "examYear": 2027,
+      "conductingBody": "Footwear Design and Development Institute",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://fddiindia.com/",
+      "identitySource": "https://fddiindia.com/pdf/AdmissionNotification2027-28.pdf#page=3",
+      "purpose": "One UG/PG/lateral selection examination; official fee ₹600 general/OBC NCL/EWS, ₹300 SC/ST/PwD. Confirm programme eligibility from issuer.",
+      "aliases": [],
+      "additionalSources": [
+        "https://fddiindia.com/admission-process"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Footwear Design and Development Institute",
+          "programmes": "Applicable UG, PG and lateral programmes",
+          "sourceUrl": "https://fddiindia.com/pdf/AdmissionNotification2027-28.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-11-16",
+          "sourceUrl": "https://fddiindia.com/pdf/AdmissionNotification2027-28.pdf#page=3",
+          "tentative": false,
+          "endDate": "2027-04-20"
+        },
+        {
+          "key": "edit",
+          "event": "Correction period",
+          "date": "2027-04-21",
+          "sourceUrl": "https://fddiindia.com/pdf/AdmissionNotification2027-28.pdf#page=3",
+          "tentative": false,
+          "endDate": "2027-04-22"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability",
+          "date": "2027-05-03",
+          "sourceUrl": "https://fddiindia.com/pdf/AdmissionNotification2027-28.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Selection test",
+          "date": "2027-05-09",
+          "sourceUrl": "https://fddiindia.com/pdf/AdmissionNotification2027-28.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pearl-entrance",
+      "name": "Pearl Academy Entrance Examination",
+      "shortName": "Pearl Academy Entrance",
+      "examYear": 2027,
+      "conductingBody": "Pearl Academy",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.pearlacademy.com/",
+      "identitySource": "https://www.pearlacademy.com/admissions/dates-and-guidelines",
+      "purpose": "One entrance family with written and interview stages; programme-specific test components are not counted as separate examinations.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.pearlacademy.com/admissions/entrance-exam"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pearl Academy",
+          "programmes": "Applicable design and other admissions",
+          "sourceUrl": "https://www.pearlacademy.com/admissions/dates-and-guidelines"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2027-01-18",
+          "sourceUrl": "https://www.pearlacademy.com/admissions/dates-and-guidelines",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Written test admit card",
+          "date": "2027-01-19",
+          "sourceUrl": "https://www.pearlacademy.com/admissions/dates-and-guidelines",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Written test",
+          "date": "2027-01-22",
+          "sourceUrl": "https://www.pearlacademy.com/admissions/dates-and-guidelines",
+          "tentative": false,
+          "endDate": "2027-01-24"
+        },
+        {
+          "key": "pi-admit",
+          "event": "Interview admit card",
+          "date": "2027-01-25",
+          "sourceUrl": "https://www.pearlacademy.com/admissions/dates-and-guidelines",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Personal interview",
+          "date": "2027-01-28",
+          "sourceUrl": "https://www.pearlacademy.com/admissions/dates-and-guidelines",
+          "tentative": false,
+          "endDate": "2027-01-31"
+        }
+      ]
+    },
+    {
+      "slug": "iicd-entrance",
+      "name": "IICD Entrance Examination",
+      "shortName": "IICD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Crafts and Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.iicd.ac.in/",
+      "identitySource": "https://www.iicd.ac.in/new-admissions-2027/",
+      "purpose": "Proposed 2027 UG/PG design admissions schedule; entrance day not yet asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iicd.ac.in/application-procedure/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Crafts and Design",
+          "programmes": "Applicable UG and PG craft and design programmes",
+          "sourceUrl": "https://www.iicd.ac.in/new-admissions-2027/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Proposed registration period",
+          "date": "2026-10-12",
+          "sourceUrl": "https://www.iicd.ac.in/new-admissions-2027/",
+          "tentative": true,
+          "endDate": "2027-03-31"
+        },
+        {
+          "key": "admit",
+          "event": "Proposed admit card availability",
+          "date": "2027-04-10",
+          "sourceUrl": "https://www.iicd.ac.in/new-admissions-2027/",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "uid-dat",
+      "name": "Unitedworld Institute of Design Design Aptitude Test",
+      "shortName": "UID DAT",
+      "examYear": 2026,
+      "conductingBody": "Karnavati University, Unitedworld Institute of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://karnavatiuniversity.edu.in/",
+      "identitySource": "https://karnavatiuniversity.edu.in/wp-content/uploads/2026/04/UID_MAIN-BROCHURE_MARCH-2026_9.0.pdf#page=12",
+      "purpose": "2026 official design institute brochure identifies UID DAT as a distinct design aptitude route; 2027 timetable not inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Karnavati University, Unitedworld Institute of Design",
+          "programmes": "Applicable design programmes",
+          "sourceUrl": "https://karnavatiuniversity.edu.in/wp-content/uploads/2026/04/UID_MAIN-BROCHURE_MARCH-2026_9.0.pdf#page=12"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kuat",
+      "name": "Karnavati University Admission Test",
+      "shortName": "KUAT",
+      "examYear": 2026,
+      "conductingBody": "Karnavati University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://karnavatiuniversity.edu.in/",
+      "identitySource": "https://karnavatiuniversity.edu.in/application/",
+      "purpose": "Official university application portal identifies KUAT distinct from UID DAT. No exact date asserted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Karnavati University",
+          "programmes": "Applicable university admission routes",
+          "sourceUrl": "https://karnavatiuniversity.edu.in/application/"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+import { RankedAdmissionNoticesPanel } from '@/components/colleges/ranked-admission-notices';
+import { getRankedAdmissionNotices } from '@/lib/ranked-admission-notices';
+import { PharmacyAlliedProgrammeEvidence } from '@/components/colleges/pharmacy-allied-programme-evidence';
 import { RankedContactReferencesPanel } from '@/components/colleges/ranked-contact-references';
 import { getRankedContactReferences } from '@/lib/ranked-contact-references';
 import { LawProgrammeEvidenceCohort2 } from '@/components/colleges/law-programme-evidence-cohort2';
@@ -53,6 +56,7 @@ export default async function CollegeAdmissionsPage({
             <NmcPgProgrammeEvidence college={college} view="admissions" />
             <ManagementProgrammeEvidence college={college} view="admissions" />
             <LawProgrammeEvidenceCohort2 college={college} view="admissions" />
+            <PharmacyAlliedProgrammeEvidence college={college} view="admissions" />
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>
@@ -72,6 +76,7 @@ export default async function CollegeAdmissionsPage({
             </SectionCard>
 
             <CollegeAdmissionNotices notices={notices} />
+            <RankedAdmissionNoticesPanel rows={getRankedAdmissionNotices(college)} />
             <InstitutionAdmissionContacts rows={institutionContacts} />
             <RankedContactReferencesPanel rows={getRankedContactReferences(college)} />
 

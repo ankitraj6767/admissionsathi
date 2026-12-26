@@ -3,6 +3,7 @@ import { ArrowUpRight, CalendarDays, Search } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { buildMetadata } from '@/lib/seo/metadata';
+import {officialExamDetailHref} from '@/lib/official-exam-detail';
 import {
     EXAM_LEVELS, OFFICIAL_EXAM_COUNTS, OFFICIAL_EXAM_ROUTE, OFFICIAL_EXAM_SORTED_CATEGORIES, OFFICIAL_EXAM_YEARS,
     examEditionLabel, formatOfficialExamDate, officialExamPageHref, parseOfficialExamFilters, searchOfficialExamCatalogue,
@@ -23,6 +24,7 @@ function SourceLink({href,children}:{href:string;children:React.ReactNode}){
 }
 function ExamCard({row}:{row:OfficialExamRecord}){
     const dates=[...row.events].sort((a,b)=>a.date.localeCompare(b.date));
+    const detailHref=officialExamDetailHref(row.slug);
     return <li className="min-w-0 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
         <p className="flex flex-wrap gap-2 text-xs font-semibold text-navy-700">
             <span className="rounded-full bg-navy-50 px-2 py-1">{row.examYear} edition</span>
@@ -34,6 +36,7 @@ function ExamCard({row}:{row:OfficialExamRecord}){
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{row.purpose}</p>
         {row.mode.length>0&&<p className="mt-2 text-xs text-ink-soft">Issuer-reported mode: {row.mode.join(', ')}</p>}
         <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
+            {detailHref&&<Link href={detailHref} className="inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-4">View source record <span className="sr-only">for {row.shortName}</span></Link>}
             <SourceLink href={row.identitySource}>Read issuer evidence</SourceLink>
             {row.officialWebsite!==row.identitySource&&<SourceLink href={row.officialWebsite}>Issuer portal</SourceLink>}
         </div>

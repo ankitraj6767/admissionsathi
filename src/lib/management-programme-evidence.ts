@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/management-programme-evidence-2026-29.json';
@@ -57,7 +58,6 @@ export const MANAGEMENT_PROGRAMME_REVIEWED_ON=reviewed.retrievedOn;
 type College={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;ownership?:string|null;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function matchManagementProgrammeEvidence(college:College){
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const g=reviewed.institutions.filter(({identity:i})=>college.name===i.name&&college.cityName===i.city&&college.stateName===i.state&&
-        college.contact?.website===i.website&&college.ownership===i.ownership&&college.dataSourceNote!.includes('('+i.sourceId+'): '+i.rankingSource+'.'));
+    const g=reviewed.institutions.filter(({identity:i})=>matchesReviewedInstitutionIdentity(college,i,rankedSourceMarker(i.sourceId,i.rankingSource)));
     return g.length===1?structuredClone(g[0]):null;
 }

@@ -2,12 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import p1 from '../../../data/verified/programmes-1.json';
 import p2 from '../../../data/verified/programmes-2.json';
 import p3 from '../../../data/verified/programmes-3.json';
-import { programmeReferenceCandidate, resolveProgrammeReferences, validateProgrammeReferences, type ProgrammeReferenceInstitution } from '@/lib/programme-reference-fallback';
+import { matchReviewedProgrammeInstitution, programmeReferenceCandidate, resolveProgrammeReferences, validateProgrammeReferences, type ProgrammeReferenceInstitution } from '@/lib/programme-reference-fallback';
 
 const reviewed = validateProgrammeReferences([p1,p2,p3]);
 function profile(row: ProgrammeReferenceInstitution) {
     return { _id: 'real-college-id', name: row.institutionName, cityName: row.city, stateName: row.state,
-        status: 'published', isDeleted: false, contact: { website: row.officialWebsite }, courses: [],
+        status: 'published', isDeleted: false, ownership:row.sourceId==='IR-D-C-45654'?'Private':undefined, contact: { website: row.officialWebsite }, courses: [],
         dataSourceNote: 'Source (' + row.sourceId + '): ' + row.rankingSource + '. Identity reviewed.' };
 }
 describe('official programme references, no stored relation fallback', () => {
@@ -54,6 +54,15 @@ describe('official programme references, no stored relation fallback', () => {
         const check = vi.fn(async () => false);
         for (const x of invalid) expect(await resolveProgrammeReferences(x, [], check)).toEqual([]);
         expect(check).not.toHaveBeenCalled();
+    });
+    it('matches exact reviewed original CMC display name for active programme comparison, rejecting wrong ownership or campus',()=>{
+        const row=reviewed.find(i=>i.sourceId==='IR-D-C-45654')!;
+        const c={...profile(row),name:'Christian Medical College, Vellore',dataSourceNote:'Identity and website reviewed; NIRF 2025 Medical rank #3 (IR-D-C-45654), '+row.rankingSource+'. Ownership: reviewed.'};
+        expect(matchReviewedProgrammeInstitution(c)?.sourceId).toBe(row.sourceId);
+        expect(matchReviewedProgrammeInstitution(c)?.programmes).toEqual(row.programmes);
+        for(const patch of [{ownership:'Government'},{ownership:undefined},{name:'Christian Medical College Vellore'},{cityName:'Ludhiana'},{contact:{website:'https://cmch-vellore.edu/'}},{dataSourceNote:c.dataSourceNote.replace('.html.','.html.fake')}]) {
+            expect(matchReviewedProgrammeInstitution({...c,...patch})).toBeNull();
+        }
     });
     it('fails validation for forged sources, unsupported fields, duplicate identities, or substituted source identity', () => {
         for (const mutate of [

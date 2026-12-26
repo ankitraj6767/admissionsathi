@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/josaa-2026-btech-programme-membership.json';
@@ -80,7 +81,7 @@ export type JoSaaBTechGroup=z.infer<typeof groupSchema>;
 type CollegeIdentity={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;ownership?:string|null;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function matchJoSaaBTechProgrammes(college:CollegeIdentity):JoSaaBTechGroup|null {
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const matches=reviewed.institutions.filter(({identity:i})=>college.name===i.name&&college.cityName===i.city&&college.stateName===i.state&&college.contact?.website===i.officialWebsite&&college.ownership===i.ownership&&college.dataSourceNote!.includes(i.exactSourceMarker));
+    const matches=reviewed.institutions.filter(({identity:i})=>matchesReviewedInstitutionIdentity(college,{...i,website:i.officialWebsite},i.exactSourceMarker));
     return matches.length===1?structuredClone(matches[0]):null;
 }
 /** Bounded, immutable candidates for exact canonical public profile matching. Historical issuer evidence only. */

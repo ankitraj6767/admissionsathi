@@ -169,6 +169,8 @@ examSchema.index(
 examSchema.index({ status: 1, category: 1, level: 1 });
 examSchema.index({ status: 1, isFeatured: -1, displayOrder: 1 });
 examSchema.index({ registrationEnd: 1 });
+// Admin default order + stable _id tie break across all visible statuses; additive.
+examSchema.index({ displayOrder: 1, _id: 1 }, { name: 'admin_exam_default_order_v1' });
 
 export const Exam = registerModel<ExamDoc, Model<ExamDoc>>('Exam', examSchema);
 

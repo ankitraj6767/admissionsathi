@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/law-programme-evidence-cohort2-2025-28.json';
@@ -59,7 +60,6 @@ type College={_id:unknown;name:string;cityName?:string|null;stateName?:string|nu
     contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function matchLawProgrammeCohort2(college:College){
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const m=reviewed.institutions.filter(({identity:i})=>college.name===i.name&&college.cityName===i.city&&college.stateName===i.state&&
-        college.ownership===i.ownership&&college.contact?.website===i.website&&college.dataSourceNote!.includes('('+i.sourceId+'): '+i.rankingSource+'.'));
+    const m=reviewed.institutions.filter(({identity:i})=>matchesReviewedInstitutionIdentity(college,i,rankedSourceMarker(i.sourceId,i.rankingSource)));
     return m.length===1?structuredClone(m[0]):null;
 }

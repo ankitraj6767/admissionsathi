@@ -1,3 +1,4 @@
+import { hasReviewedSourceMarker, matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { z } from 'zod';
 import { programmeIssuerHosts, programmeAdmissionsPortalHosts } from './programme-source-policy';
 import { matchReviewedUnderservedProgrammeInstitution } from './underserved-ug-programme-references';
@@ -129,15 +130,15 @@ function matchesWebsite(actual: string | null | undefined, candidate: ProgrammeR
         && sameWebsite(actual, review.currentOfficialWebsite));
 }
 function matchesCollege(c: CollegeIdentity, i: ProgrammeReferenceInstitution): boolean {
-    if (!c._id || c.status !== 'published' || c.isDeleted !== false || c.name !== i.institutionName
-        || c.cityName !== i.city || c.stateName !== i.state || !matchesWebsite(c.contact?.website,i)
-        || typeof c.dataSourceNote !== 'string') return false;
-    const note = c.dataSourceNote;
-    return [': ', ', '].some(delimiter => {
-        const marker = '(' + i.sourceId + ')' + delimiter + i.rankingSource;
-        const start = note.indexOf(marker);
-        return start >= 0 && /^(?:$|\s|[.;](?:\s|$))/.test(note.slice(start + marker.length));
-    });
+    if (!c._id || c.status !== 'published' || c.isDeleted !== false || typeof c.dataSourceNote !== 'string') return false;
+    const marker=rankedSourceMarker(i.sourceId,i.rankingSource);
+    // The original imported CMC display name is a reviewed exact alias, not a fuzzy campus match.
+    if(i.sourceId==='IR-D-C-45654'){
+        return matchesReviewedInstitutionIdentity(c,{sourceId:i.sourceId,name:i.institutionName,city:i.city,state:i.state,
+            website:i.officialWebsite,ownership:'Private'},marker);
+    }
+    if(c.name !== i.institutionName || c.cityName !== i.city || c.stateName !== i.state || !matchesWebsite(c.contact?.website,i)) return false;
+    return hasReviewedSourceMarker(c.dataSourceNote,i.sourceId,marker);
 }
 export function matchReviewedProgrammeInstitution(college: CollegeIdentity): ProgrammeReferenceInstitution | null {
     const candidates = reviewed.filter(row => matchesCollege(college, row));

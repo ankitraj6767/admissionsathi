@@ -139,7 +139,7 @@ describe('first-party navigation collection', () => {
         expect(mocks.increment).toHaveBeenCalledTimes(2);
     });
 
-    it.each(['/admin/users/private-id', '/%61dmin', '/%2561dmin', '/ADMIN/users', '/account', '/dashboard/saved', '/compare-colleges', '/college-match?budget=123456', '/filtered/college-match?budget=123456', '/articles/../admin', '/articles//example', '/articles/example\n', 'https://elsewhere.example/public'])('drops %s before actor or counters', async (path) => {
+    it.each(['/admin/users/private-id', '/%61dmin', '/%2561dmin', '/ADMIN/users', '/account', '/dashboard/saved', '/compare-colleges', '/compare-programmes?ids=public-id', '/college-match?budget=123456', '/filtered/college-match?budget=123456', '/articles/../admin', '/articles//example', '/articles/example\n', 'https://elsewhere.example/public'])('drops %s before actor or counters', async (path) => {
         await send({ events: [{ ...content, path }, { name: 'search', path }, { name: 'page_view' }] });
         expect(mocks.actor).not.toHaveBeenCalled();
         expect(mocks.record).not.toHaveBeenCalled();
@@ -148,7 +148,7 @@ describe('first-party navigation collection', () => {
         expect(mocks.autocomplete).not.toHaveBeenCalled();
     });
 
-    it.each(['/admin/users/private-id', '/dashboard/saved', '/%61dmin', '/newsletter/confirm', '/college-match?budget=123456', '/filtered/college-match?budget=123456'])('rejects same-origin private referer %s even with public-looking event', async (path) => {
+    it.each(['/admin/users/private-id', '/dashboard/saved', '/%61dmin', '/newsletter/confirm', '/compare-programmes?ids=public-id', '/college-match?budget=123456', '/filtered/college-match?budget=123456'])('rejects same-origin private referer %s even with public-looking event', async (path) => {
         await send(content, 'authjs.session-token=fixture', 'http://localhost' + path);
         expect(mocks.actor).not.toHaveBeenCalled();
         expect(mocks.record).not.toHaveBeenCalled();

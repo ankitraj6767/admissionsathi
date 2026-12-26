@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/nmc-pg-profile-evidence-2026-27.json';
@@ -25,8 +26,7 @@ type College={_id:unknown;name:string;cityName?:string|null;stateName?:string|nu
     contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function matchNmcPgProgrammes(college:College){
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const matches=reviewed.profiles.filter(({identity:p})=>college.name===p.name&&college.cityName===p.city&&college.stateName===p.state&&
-        college.contact?.website===p.website&&college.ownership===p.ownership&&college.dataSourceNote!.includes(p.exactSourceMarker));
+    const matches=reviewed.profiles.filter(({identity:p})=>matchesReviewedInstitutionIdentity(college,p,p.exactSourceMarker));
     if(matches.length!==1)return null;
     const {identity:p,sourceInstitution,rows}=matches[0];
     return {code:p.code,sourceInstitution,rows:rows.map(r=>({...r,collegeCode:p.code})),

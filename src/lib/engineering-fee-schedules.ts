@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity } from './reviewed-institution-identity';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import raw from '../../data/verified/engineering-fee-schedules-2026-27.json';
@@ -67,7 +68,7 @@ export type EngineeringFeeSchedule=z.infer<typeof scheduleSchema>;
 type College={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;ownership?:string|null;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function matchEngineeringFeeSchedule(college:College):EngineeringFeeSchedule|null{
     if(!college._id||college.status!=='published'||college.isDeleted!==false||typeof college.dataSourceNote!=='string')return null;
-    const candidates=getVerifiedBTechMembershipCandidates().filter(i=>college.name===i.name&&college.cityName===i.city&&college.stateName===i.state&&college.contact?.website===i.officialWebsite&&college.ownership===i.ownership&&college.dataSourceNote!.includes(i.exactSourceMarker));
+    const candidates=getVerifiedBTechMembershipCandidates().filter(i=>matchesReviewedInstitutionIdentity(college,{...i,website:i.officialWebsite},i.exactSourceMarker));
     if(candidates.length!==1)return null;
     const schedule=reviewed.institutions.find(g=>g.sourceId===candidates[0].sourceId);
     return schedule?structuredClone(schedule):null;

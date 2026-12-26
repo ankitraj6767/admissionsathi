@@ -21,7 +21,7 @@ describe('CLAT brochure programme references',()=>{
     });
     it('requires exact canonical source marker, campus identity and publication',()=>{
         const g=clatProgrammeProspectus.institutions[0]; const i=g.identity;
-        const c={_id:'1',name:i.name,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,contact:{website:i.website},dataSourceNote:'NIRF ('+i.sourceId+'): '+i.rankingSource+'.'};
+        const c={_id:'1',name:i.name,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,ownership:'Government',contact:{website:i.website},dataSourceNote:'NIRF ('+i.sourceId+'): '+i.rankingSource+'.'};
         expect(matchClatProgrammeProspectus(c)).toBe(g);
         expect(matchClatProgrammeProspectus({...c,cityName:'Silvassa'})).toBeNull();
         expect(matchClatProgrammeProspectus({...c,status:'draft'})).toBeNull();

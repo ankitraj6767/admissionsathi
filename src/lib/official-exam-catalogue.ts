@@ -5,6 +5,7 @@ import cohort2 from '../../data/verified/exam-identities-cohort-2.json';
 import cohort3 from '../../data/verified/exam-identities-cohort-3.json';
 import cohort4 from '../../data/verified/exam-identities-cohort-4.json';
 import cohort5 from '../../data/verified/exam-identities-cohort-5.json';
+import cohort6 from '../../data/verified/exam-identities-cohort-6.json';
 import { expandedExamIssuerHosts, expandedExamIssuerBySlug } from './exam-identity-issuer-hosts';
 
 export const OFFICIAL_EXAM_ROUTE = '/official-exam-catalogue';
@@ -75,7 +76,7 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
         });
     });
 }
-const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5]);
+const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6]);
 export function getOfficialExamCatalogueRecords(): readonly OfficialExamRecord[] { return catalogue; }
 export const OFFICIAL_EXAM_COUNTS={
     identities:catalogue.length,events:catalogue.reduce((n,e)=>n+e.events.length,0),

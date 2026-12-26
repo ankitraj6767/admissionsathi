@@ -8,7 +8,7 @@ import { InstitutionProspectusEvidence } from '@/components/colleges/institution
 import { institutionProspectusGroups } from '@/lib/institution-prospectus-programmes';
 function profile(sourceId:string){
     const i=institutionProspectusGroups.find(g=>g.identity.sourceId===sourceId)!.identity;
-    return {_id:'fixture',name:i.name,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,
+    return {_id:'fixture',name:i.name,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,ownership:'Government',
         contact:{website:i.website},dataSourceNote:i.exactSourceMarker};
 }
 describe('institution prospectus evidence panel',()=>{
@@ -40,5 +40,6 @@ describe('institution prospectus evidence panel',()=>{
     it('unmatched canonical profiles cannot see another institution prospectus panel',()=>{
         const markup=renderToStaticMarkup(<InstitutionProspectusEvidence college={{...profile('IR-O-U-0120'),cityName:'Different city'}}/>);
         expect(markup).toBe('');
+        expect(renderToStaticMarkup(<InstitutionProspectusEvidence college={{...profile('IR-O-U-0120'),ownership:'Private'}}/>)).toBe('');
     });
 });

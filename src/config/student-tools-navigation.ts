@@ -3,6 +3,7 @@ import { HISTORICAL_RANK_GUIDES } from '@/config/historical-rank-guides';
 
 export const STUDENT_TOOL_LINKS = [
     { url: '/admission-planner', headerGroup: 'Planning & career', label: 'Admission planner', icon: 'CalendarDays', description: 'Plan applications and deadlines', headerParent: '/counselling', footerParent: '/predictors' },
+    { url: '/compare-programmes', headerGroup: 'Tools', label: 'Compare exact programmes', icon: 'BookOpenCheck', description: 'Compare source-linked programme fee evidence and scope', headerParent: '/colleges', footerParent: '/colleges' },
     { url: '/college-match', headerGroup: 'Tools', label: 'Find my college match', icon: 'Target', description: 'Shortlist by your preferences', headerParent: '/colleges', footerParent: '/predictors' },
     { url: '/cat-minimum-percentile-criteria', headerGroup: 'Official rank evidence', label: 'CAT IIM minimum criteria', icon: 'BarChart3', description: 'Official programme and category percentile criteria', headerParent: '/predictors', footerParent: '/predictors' },
     { url: '/jee-main-historical-rank-match', headerGroup: 'Historical rank evidence', label: 'JEE Main historical rank match', icon: 'BarChart3', description: 'Exact JoSAA 2026 seat-pool and rank-list comparison', headerParent: '/predictors', footerParent: '/predictors' },

@@ -446,6 +446,7 @@ export const RESERVED_PAGE_SLUGS = [
     'college-reviews',
     'colleges',
     'compare-colleges',
+    'compare-programmes',
     'counselling',
     'counsellors',
     'course-counselling',

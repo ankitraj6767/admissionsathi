@@ -105,3 +105,14 @@ test('dry-run aborts; mismatched digest and blocked profile never insert; apply 
   assert.equal(blocked.calls.includes('insert'),false);
  }finally{rmSync(parent,{recursive:true,force:true});}
 });
+test('reviewed original CMC display alias and comma marker work identically in importer; spoof and duplicate fail closed',()=>{
+ const docs=completeDocs(),c=docs.colleges[0];
+ c.name='Christian Medical College, Vellore';
+ c.dataSourceNote='Identity and website reviewed; NIRF 2025 Medical rank #3 (IR-D-C-45654), https://www.nirfindia.org/Rankings/2025/MedicalRanking.html. Ownership: reviewed.';
+ assert.equal(planNmcPgReferences(docs).summary.ready,true);
+ for(const changed of [{name:'Christian Medical College Vellore'},{dataSourceNote:c.dataSourceNote.replace('.html.','.html.evil')},{dataSourceNote:c.dataSourceNote+' Demo seeded content'},{ownership:'Government'}]){
+  assert.equal(planNmcPgReferences({...docs,colleges:[{...c,...changed},...docs.colleges.slice(1)]}).summary.ready,false);
+ }
+ const aliasDuplicate={...c,_id:new ObjectId(),dataSourceNote:'unverified'};
+ assert.equal(planNmcPgReferences({...docs,colleges:[...docs.colleges,aliasDuplicate]}).summary.ready,false);
+});

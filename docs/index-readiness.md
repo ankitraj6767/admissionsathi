@@ -1,6 +1,6 @@
 # Additive database index readiness
 
-**Status:** reviewed against current repository query shapes; no live database inventory, profiling, index creation, or measured speedup. This wave adds nine ordinary, explicitly named, non-unique B-tree indexes. Existing indexes, including unique and TTL indexes, remain untouched.
+**Status:** reviewed against current repository query shapes; no live database inventory, production profiling, or index creation. The first wave adds nine ordinary, explicitly named, non-unique B-tree indexes. A second wave proposes three more for measured admin list query shapes. Existing indexes, including unique and TTL indexes, remain untouched.
 
 ## Why these keys?
 
@@ -16,13 +16,29 @@
 | CounsellingBooking / counsellor_reservation_window_v1 | Booking reservation filters counsellor, reserving status and scheduledAt range; daily capacity uses the same equality/range structure. Existing counsellor/schedule index is still useful for all-status schedules. |
 | CounsellingBooking / student_booking_history_v1 | Student booking list and private export filter by verified account user and sort by scheduledAt; existing user index does not provide date order. |
 
+| Model / admin default-order proposal | Query path |
+| --- | --- |
+| College / admin_college_default_order_v1 | Admin list uses `{ updatedAt: -1, _id: 1 }` across visible statuses. |
+| Course / admin_course_default_order_v1 | Admin list uses `{ displayOrder: 1, _id: 1 }` across visible statuses. |
+| Exam / admin_exam_default_order_v1 | Admin list uses `{ displayOrder: 1, _id: 1 }` across visible statuses. |
+
+**Synthetic admin list query benchmark:** disposable MongoDB 7.0.14, 3,200 documents per collection, exact existing model index declarations, 20-row projected results, mixed soft-deleted and legacy missing flags. Each proposed default-order index removed a blocking SORT. Seven warmed query timings (median, before → after):
+
+| Query | Documents examined | Find latency |
+| --- | ---: | ---: |
+| College default | 2,976 → 22 | 15.5 → 1.7 ms |
+| Course default | 2,976 → 21 | 26.1 → 3.8 ms |
+| Exam default | 2,976 → 21 | 14.5 → 3.7 ms |
+
+Exact ordered result IDs were identical before and after for all 12 scenarios: default, status filter, page 10 and a representative escaped substring filter across the three collections. The status filter and generic regex may still require residual FETCH and can scan many keys; arbitrary sorts, rare/no matches and deep offsets have separate costs. This isolates the find query only, not exact count, auth, networking, rendering, or production page latency. No production query or write was performed.
+
 These are candidates for narrower scans, fewer blocking sorts and shorter reservations, not a performance guarantee. Additional predicates (soft-delete, demo exclusions, residual expressions, optional filters) can require FETCH and change plans. The booking overlap expression and very long legacy durations can still scan more keys. An index does not enforce non-overlap; the transaction fence remains responsible for that.
 
 ### Deliberately not indexed
 
 - College, course, exam and CRM substring searches currently use escaped, case-insensitive regex or ranking across aliases; conventional B-tree or existing text indexes cannot magically accelerate unanchored regex. Do not change search semantics or claim text index coverage. Search architecture warrants separate benchmark work.
 - Exam default sort already has most of its key order covered; avoid a new largely redundant index for the short-name tie-break without measurement.
-- Generic admin table arbitrary sort columns, free-text filters, and broad count/analytics aggregations are not a reason to index everything. Lead board aggregation still groups all matching records before slicing. A result cap does not cap internal aggregation memory.
+- Beyond the three measured default-order proposals, generic admin table arbitrary sort columns, free-text filters, and broad count/analytics aggregations are not a reason to index everything. Lead board aggregation still groups all matching records before slicing. A result cap does not cap internal aggregation memory.
 - The exact count and deep offset for paginated reads can be expensive even when supporting indexes exist. Do not promise constant-time pagination.
 - Prefix-redundant single-field or older compound indexes may be useful for other queries, constraints, collation, or workloads. No drops or syncIndexes.
 

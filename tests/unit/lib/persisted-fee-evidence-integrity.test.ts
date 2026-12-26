@@ -32,7 +32,7 @@ describe('persisted ranked programme fee evidence integrity',()=>{
         for(const batch of [first,second,third])for(const row of batch.rows as ProgrammeFeeSchedule[]){
             const i=catalogue.find(i=>i.sourceId===row.sourceId)!;
             const p=programmes.find(i=>i.sourceId===row.sourceId)!.programmes.find(p=>p.programmeName===row.programmeName&&p.programmeSourceUrl===row.programmeSourceUrl)!;
-            const profile={name:i.name,slug:'exact-profile',cityName:i.city,stateName:i.state,status:'published',isDeleted:false,contact:{website:i.website},dataSourceNote:'NIRF ('+i.sourceId+'): '+i.rankingSource+'.'};
+            const profile={name:i.name,ownership:i.ownership,slug:'exact-profile',cityName:i.city,stateName:i.state,status:'published',isDeleted:false,contact:{website:i.website},dataSourceNote:'NIRF ('+i.sourceId+'): '+i.rankingSource+'.'};
             const linked={courseName:row.programmeName,collegeName:profile.name,collegeSlug:profile.slug,status:'active',provenance:{sourceId:row.sourceId,programmeSourceUrl:row.programmeSourceUrl,admissionsUrl:p.admissionsUrl}};
             const schedule=storedProgrammeFeeEvidence(row);
             expect(resolveProgrammeFeeSchedules(profile,linked).schedules,row.sourceId+' '+row.programmeName).toContainEqual(schedule);

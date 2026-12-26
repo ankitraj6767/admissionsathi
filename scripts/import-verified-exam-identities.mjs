@@ -10,7 +10,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { MongoClient, BSON, ObjectId } from 'mongodb';
 import { z } from 'zod';
 
-const manifests = new Map([1,2,3,4,5].map(cohort=>[cohort,JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+cohort+'.json', import.meta.url),'utf8'))]));
+const manifests = new Map([1,2,3,4,5,6].map(cohort=>[cohort,JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+cohort+'.json', import.meta.url),'utf8'))]));
 function reviewedManifest(cohort=1){const manifest=manifests.get(cohort);if(!manifest)throw new Error('Unknown reviewed exam cohort');return manifest;}
 const approved = reviewedManifest();
 const sha = (value) => createHash('sha256').update(value).digest('hex');
@@ -19,6 +19,7 @@ const same = (a,b) => isDeepStrictEqual(a,b);
 const id = (value) => value instanceof ObjectId;
 const normalize = value => typeof value === 'string' ? value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'') : '';
 const officialHosts = new Set([
+ 'admissions.gauhati.ac.in','cgssb.cgstate.gov.in','fddiindia.com','iiitd.ac.in','jceceb.jharkhand.gov.in','karnavatiuniversity.edu.in','mzu.edu.in','nerist.ac.in','ouat.ac.in','studentservices.ignou.ac.in','www.dibru.ac.in','www.gbpuat.ac.in','www.iicd.ac.in','www.pearlacademy.com','www.ssuhs.ac.in',
  'admission.bfuhs.ac.in','admissions.cusat.ac.in','admissions.ruhsraj.org','admissions.sharda.ac.in','amruhp.ac.in','applyug.amrita.edu','astu.ac.in','bschool.vit.ac.in','chitkara.edu.in','himtu.ac.in','jkbopee.gov.in','vit.ac.in','webstor.srmist.edu.in','www.amrita.edu','www.bitsadmission.com','www.chitkara.edu.in','www.galgotiasuniversity.edu.in','www.gitam.edu','www.jammuuniversity.ac.in','www.sharda.ac.in','www.srmist.edu.in',
  'admissions.puchd.ac.in','apply.atmaaims.com','apps.aima.in','cetonline.karnataka.gov.in','cetpg.puchd.ac.in','cetug.puchd.ac.in','hnbumu.ac.in','kmatindia.com','lbscentre.in','met.puchd.ac.in','mitwpu.edu.in','pgeta.in','pglaw.puchd.ac.in','puleet.puchd.ac.in','puthat.puchd.ac.in','ubter.in','uglaw.puchd.ac.in','vmou.ac.in','www.aima.in','www.atmaaims.com','www.bvuniversity.edu.in','www.mba.com','www.pgeta.in','www.ubter.in','www.vmou.ac.in',
  'acad.uohyd.ac.in','admission.jmi.ac.in','admissions.cusat.ac.in','aiimsexams.ac.in','amucontrollerexams.com','astu.ac.in','cee.kerala.gov.in','christuniversity.in','dbe.iimb.ac.in','exams.nta.nic.in','gujacpc.admissions.nic.in','gujcet.gseb.org','iimidr.ac.in','jetskrau2026.com','jipmer.edu.in','nta.ac.in','nucat.nitte.edu.in','raubikaner.org','snu.edu.in','srishtimanipalinstitute.in','tancet.annauniv.edu','vyapamcg.cgstate.gov.in','www.aiimsexams.ac.in','www.allduniv.ac.in','www.amucontrollerexams.com','www.ashoka.edu.in','www.bitsadmission.com','www.cee.kerala.gov.in','www.gseb.org','www.iimrohtak.ac.in','www.imu.edu.in','www.ipu.ac.in','www.jest.org.in','www.jetskrau2026.com','www.lkouniv.ac.in','www.manipal.edu','www.mitid.edu.in','www.nmims.edu','www.tifr.res.in','www.upes.ac.in','www.vmou.ac.in',
@@ -159,7 +160,7 @@ async function main(){
   if(['--offline','--apply'].includes(key)){opts.set(key,true);continue;}
   const value=args[++i];if(!value||value.startsWith('--'))throw new Error('Missing option value: '+key);opts.set(key,value);
  }
- if(opts.has('--cohort')&&!['1','2','3','4','5'].includes(opts.get('--cohort')))throw new Error('Unknown reviewed exam cohort');
+ if(opts.has('--cohort')&&!['1','2','3','4','5','6'].includes(opts.get('--cohort')))throw new Error('Unknown reviewed exam cohort');
  const cohort=opts.has('--cohort')?Number(opts.get('--cohort')):1;
  const manifest=reviewedManifest(cohort);
  if(opts.has('--offline')){

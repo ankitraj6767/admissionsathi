@@ -31,7 +31,7 @@ describe('bounded course programme examples', () => {
         expect(String(pipeline[0].$match.course)).toBe(id);
         expect(pipeline[2].$lookup).toMatchObject({ localField: 'college', foreignField: '_id', pipeline: [
             { $match: { status: 'published', isDeleted: { $ne: true }, $nor: expect.any(Array) } },
-            { $project: { 'contact.website': 1 } },
+            { $project: { 'contact.website': 1, ownership: 1 } },
         ] });
         expect(pipeline[4].$match.$expr.$and).toEqual([
             { $eq: ['$collegeName', '$institution.name'] },

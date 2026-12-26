@@ -1,6 +1,6 @@
 import { College, CollegeCourse } from '@/db/models/college.model';
 import { Course } from '@/db/models/course.model';
-import { ExamDate } from '@/db/models/exam.model';
+import { Exam, ExamDate } from '@/db/models/exam.model';
 import { Lead } from '@/db/models/lead.model';
 import { CounsellingBooking } from '@/db/models/counselling.model';
 
@@ -8,9 +8,12 @@ import { CounsellingBooking } from '@/db/models/counselling.model';
 const plan = [
     [College, 'directory_relevance_v1', 'college.repository:listColleges (relevance)'],
     [College, 'directory_rank_v1', 'college.repository:listColleges (ranking), listRankedCollegeLinks'],
+    [College, 'admin_college_default_order_v1', 'admin.repository:paginateAdminDocs (college default order)'],
     [CollegeCourse, 'college_programmes_active_v1', 'college.repository:listCollegeCourses, countActiveCollegeCourses'],
     [Course, 'directory_default_v1', 'course.repository:listCourses (default)'],
+    [Course, 'admin_course_default_order_v1', 'admin.repository:paginateAdminDocs (course default order)'],
     [ExamDate, 'upcoming_exam_dates_v1', 'exam.repository:listUpcomingExamDates'],
+    [Exam, 'admin_exam_default_order_v1', 'admin.repository:paginateAdminDocs (exam default order)'],
     [Lead, 'recent_phone_duplicate_v1', 'lead.repository:findRecentDuplicate'],
     [Lead, 'crm_recent_stable_v1', 'lead.repository:listLeads, listLeadsForExport, leadBoardColumns'],
     [CounsellingBooking, 'counsellor_reservation_window_v1', 'booking-reservation.repository:overlappingBookingFilter and daily capacity'],

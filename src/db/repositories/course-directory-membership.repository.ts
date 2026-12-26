@@ -7,6 +7,7 @@ import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import { siteConfig } from '@/config/site';
 import { DEGREE_FAMILIES, degreeFamilyMember, degreeFamilyRoot, type DegreeFamily } from '@/lib/course-degree-family';
 import { getVerifiedBTechMembershipCandidates } from '@/lib/josaa-btech-programme-membership';
+import { reviewedInstitutionNames, reviewedSourceMarkerPattern, REVIEWED_SOURCE_DEMO_PATTERN } from '@/lib/reviewed-institution-identity';
 import { aggregateLean, findLean, findOneLean } from './base.repository';
 import type { Paginated } from '@/types/common';
 
@@ -27,12 +28,13 @@ export type DegreeFamilyDirectoryCount={rootId:string;label:string;active:number
 const allFamilySlugs=DEGREE_FAMILIES.flatMap(f=>[f.root.slug,...f.members.map(m=>m.slug)]);
 const candidates=getVerifiedBTechMembershipCandidates();
 const candidateKey=(c:{name:string;city:string;state:string;ownership:string})=>JSON.stringify([c.name,c.city,c.state,c.ownership]);
-const candidateByIdentity=new Map(candidates.map(c=>[candidateKey(c),c]));
-// Require unique identity fingerprints even before matching the stored exact source marker.
-const sourceCandidates=candidateByIdentity.size===candidates.length&&candidates.length<=100?candidates:[];
+const identityKeys=candidates.flatMap(candidate=>reviewedInstitutionNames({...candidate,website:candidate.officialWebsite}).map(name=>[candidateKey({...candidate,name}),candidate] as const));
+const candidateByIdentity=new Map(identityKeys);
+// Every reviewed alias must retain a unique identity fingerprint; the source
+// matcher additionally checks canonical website and exact source marker.
+const sourceCandidates=candidateByIdentity.size===identityKeys.length&&identityKeys.length<=100?candidates:[];
 /** Version public cache keys on reviewed maps, including same-day source revisions. */
-export const directoryMembershipVersion=createHash('sha256').update(JSON.stringify([DEGREE_FAMILIES,sourceCandidates])).digest('hex');
-function escapeRegex(s:string){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+export const directoryMembershipVersion=createHash('sha256').update(JSON.stringify([DEGREE_FAMILIES,sourceCandidates,identityKeys,'reviewed-marker-compatibility-v2'])).digest('hex');
 
 function scopeFromCourse(course:CourseIdentity, related:CourseIdentity[]):Scope {
     const family=degreeFamilyRoot(course);
@@ -79,14 +81,21 @@ function identityJoin(filter:FilterQuery<CollegeDoc>,projection:Record<string,un
 
 function sourceCandidateMatch(){
     return sourceCandidates.map(candidate=>({
-        name:candidate.name,cityName:candidate.city,stateName:candidate.state,ownership:candidate.ownership,
-        'contact.website':candidate.officialWebsite,dataSourceNote:new RegExp(escapeRegex(candidate.exactSourceMarker)),
+        name:{$in:reviewedInstitutionNames({...candidate,website:candidate.officialWebsite})},cityName:candidate.city,stateName:candidate.state,ownership:candidate.ownership,
+        'contact.website':candidate.officialWebsite,
+        dataSourceNote:{$regex:reviewedSourceMarkerPattern(candidate.sourceId,candidate.exactSourceMarker),$not:REVIEWED_SOURCE_DEMO_PATTERN},
     }));
 }
 function sourceOnlyStages(scope:Scope,filter:FilterQuery<CollegeDoc>,projection:Record<string,unknown>):PipelineStage[]{
     if(scope.family?.root.slug!=='b-tech'||!sourceCandidates.length)return [];
     return [
-        {$match:{$and:[filter,{isDeleted:false,$or:sourceCandidateMatch()}]}},
+        {$match:{$and:[filter,{isDeleted:false,$or:sourceCandidateMatch(),
+            // Mongo query equality/regex can also match array elements. A
+            // malformed stored fingerprint must fail the same scalar checks
+            // as the public profile's exact TypeScript identity matcher.
+            $expr:{$and:[{$eq:['$status','published']},{$eq:['$isDeleted',false]},
+                ...['name','cityName','stateName','ownership','contact.website','dataSourceNote'].map(key=>({$eq:[{$type:'$'+key},'string']}))]},
+        }]}},
         {$lookup:{from:CollegeCourse.collection.name,localField:'_id',foreignField:'college',as:'storedFamilyRelation',pipeline:[
             {$match:{course:{$in:scope.suppressionIds}}},{$limit:1},{$project:{_id:1}},
         ]}},

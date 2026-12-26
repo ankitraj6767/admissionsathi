@@ -207,10 +207,10 @@ const nextConfig: NextConfig = {
                     { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
                 ],
             },
-            // Match preferences, including the optional tuition budget, are
+            // Match or comparison preferences, including the optional tuition budget, are
             // URL-visible by student choice. Do not forward that URL to any
             // destination as a browser document referrer.
-            ...['/college-match', '/filtered/college-match'].map(source => ({
+            ...['/college-match', '/filtered/college-match', '/compare-programmes'].map(source => ({
                 source,
                 headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }],
             })),
