@@ -61,6 +61,7 @@ describe('explicit source-guide navigation', () => {
         ['Punjab PTU historical cutoffs', '/punjab-ptu-cutoffs'],
         ['Haryana HSTES historical ranks', '/haryana-hstes-cutoffs'],
         ['HPCET historical cutoff values', '/himachal-hpcet-cutoffs'],
+        ['GGSIPU B.Tech historical rank', '/ipu-btech-historical-ranks'],
         ['JAC Delhi historical ranks', '/jac-delhi-cutoffs'],
         ['NIFT UG opening rank', '/nift-ug-historical-ranks'],
         ['NIFT PG historical opening rank', '/nift-pg-historical-ranks'],

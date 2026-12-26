@@ -1,3 +1,6 @@
+import { getNonrankedAdmissionHandbookReference } from '@/lib/nonranked-admission-handbook-references';
+import { NonrankedAdmissionHandbookReferencePanel } from '@/components/colleges/nonranked-admission-handbook-reference';
+import { SpecializedFoodProgrammeEvidence } from '@/components/colleges/specialized-food-programme-evidence';
 import { ActiveClinicalProgrammeEvidence } from '@/components/colleges/active-clinical-programme-evidence';
 import { VocationalProgrammeEvidence } from '@/components/colleges/vocational-programme-evidence';
 import { TeacherSocialProgrammeEvidence } from '@/components/colleges/teacher-social-programme-evidence';
@@ -42,6 +45,7 @@ export default async function CollegeAdmissionsPage({
     if (!detail || 'redirectTo' in detail) notFound();
 
     const { college } = detail;
+    const handbookReference = getNonrankedAdmissionHandbookReference(college);
     const institutionContacts = getInstitutionContactEvidence(college);
     const notices = collegeAdmissionNotices(college);
     const [courseResult, examResult] = await Promise.allSettled([
@@ -67,6 +71,8 @@ export default async function CollegeAdmissionsPage({
             <TeacherSocialProgrammeEvidence college={college} view="admissions" />
             <VocationalProgrammeEvidence college={college} view="admissions" />
             <ActiveClinicalProgrammeEvidence college={college} view="admissions" />
+            <SpecializedFoodProgrammeEvidence college={college} view="admissions" />
+            {handbookReference && <NonrankedAdmissionHandbookReferencePanel reference={handbookReference} />}
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>

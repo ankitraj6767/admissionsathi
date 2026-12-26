@@ -107,6 +107,7 @@ describe('search results view', () => {
         ['Punjab PTU','/punjab-ptu-cutoffs'],
         ['Haryana HSTES','/haryana-hstes-cutoffs'],
         ['Himachal HPCET','/himachal-hpcet-cutoffs'],
+        ['GGSIPU B.Tech','/ipu-btech-historical-ranks'],
         ['JAC Delhi','/jac-delhi-cutoffs'],
         ['NIFT UG','/nift-ug-historical-ranks'],
         ['NIFT PG','/nift-pg-historical-ranks'],

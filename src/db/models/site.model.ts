@@ -430,6 +430,7 @@ export const RESERVED_PAGE_SLUGS = [
     'punjab-ptu-cutoffs',
     'haryana-hstes-cutoffs',
     'himachal-hpcet-cutoffs',
+    'ipu-btech-historical-ranks',
     'jac-delhi-cutoffs',
     'nift-ug-historical-ranks',
     'nift-pg-historical-ranks',

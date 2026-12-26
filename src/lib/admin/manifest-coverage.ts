@@ -78,29 +78,44 @@ function rankedCoverage(source: Extract<ManifestSource, { kind: 'ranked' }>, col
     } else if (matched.state === 'existing') { state = 'conflict'; reasons.push('Matching record identifier is invalid or ambiguous.'); }
     return { source, state, reasons, matches, matchedCount: matched.matched.length };
 }
-function neutralCoverage(source: Extract<ManifestSource, { kind: 'neutral' }>, colleges: CoverageCollege[], rankings: CoverageRanking[]): CoverageRow {
+type NeutralCollegeFacts = { college: CoverageCollege; names: string[]; website: string; id: string | null };
+type NeutralRankingFacts = { rank: CoverageRanking; name: string };
+/** Pure per-snapshot normalization only. Keep every row in its original
+ * order, including invalid, duplicate, archived and deleted identities. Do
+ * not change ID normalization, merge records, alter evidence or cache across reads. */
+function neutralSnapshotFacts(colleges: CoverageCollege[], rankings: CoverageRanking[]) {
+    const collegeFacts: NeutralCollegeFacts[] = colleges.map(college => ({
+        college,
+        names: [college.name, college.shortName, ...(Array.isArray(college.aliases) ? college.aliases : [])].map(normal),
+        website: host(college.contact?.website),
+        id: idOf(college._id),
+    }));
+    const rankingFacts: NeutralRankingFacts[] = rankings.map(rank => ({ rank, name: normal(rank.collegeName) }));
+    return { collegeFacts, rankingFacts };
+}
+function neutralCoverage(source: Extract<ManifestSource, { kind: 'neutral' }>, colleges: NeutralCollegeFacts[], rankings: NeutralRankingFacts[]): CoverageRow {
     const row = source.institution;
     const names = new Set([row.name, ...row.aliases].map(normal));
     const canonicalDomain = host(row.website);
     const domains = [canonicalDomain, ...row.legacyDomains];
     const slug = neutralSlug(row);
     const expectedId = expectedImportId('college:' + row.sourceId);
-    const hits = colleges.flatMap(college => {
-        const website = host(college.contact?.website);
+    const marker = neutralMarker(row);
+    const hits = colleges.flatMap(({ college, names: storedNames, website, id }) => {
         const evidence = [
             ...(college.slug === slug ? ['Exact expected slug'] : []),
-            ...([college.name, college.shortName, ...(Array.isArray(college.aliases) ? college.aliases : [])].some(value => names.has(normal(value))) ? ['Exact reviewed name or alias'] : []),
+            ...(storedNames.some(value => names.has(value)) ? ['Exact reviewed name or alias'] : []),
             ...(domains.some(domain => domainMatch(website, domain)) ? ['Exact reviewed domain or subdomain'] : []),
-            ...(typeof college.dataSourceNote === 'string' && college.dataSourceNote.includes(neutralMarker(row)) ? ['Exact issuer source marker'] : []),
+            ...(typeof college.dataSourceNote === 'string' && college.dataSourceNote.includes(marker) ? ['Exact issuer source marker'] : []),
         ];
-        if (idOf(college._id) === expectedId) evidence.push('Expected import document ID');
+        if (id === expectedId) evidence.push('Expected import document ID');
         return evidence.length ? [{ college, evidence }] : [];
     });
     const matches = hits.flatMap(({ college, evidence }) => {
         const result = matchRecord(college, row.sourceId, evidence);
         return result ? [result] : [];
     });
-    const relatedRanks = rankings.filter(rank => names.has(normal(rank.collegeName)));
+    const relatedRanks = rankings.filter(value => names.has(value.name)).map(value => value.rank);
     const reasons: string[] = [];
     let state: CoverageState = hits.length ? 'protected' : 'missing';
     if (hits.length > 1 || hits.length !== matches.length) {
@@ -110,7 +125,7 @@ function neutralCoverage(source: Extract<ManifestSource, { kind: 'neutral' }>, c
         const sourceNote = college.dataSourceNote ?? '';
         const recordedMarkers = [...new Set((sourceNote.match(/\((?:issuer-[a-z0-9-]+|IR-[A-Z]+-[A-Z]+-\d+)\)/g) ?? []).map(token => token.slice(1, -1)))];
         const exactIdentity = names.has(normal(college.name)) && college.cityName === row.city && college.stateName === row.state;
-        const sourceLinked = sourceNote.includes(neutralMarker(row) + row.governmentSource + '. Campus: ' + row.locationSource + '.');
+        const sourceLinked = sourceNote.includes(marker + row.governmentSource + '. Campus: ' + row.locationSource + '.');
         const domainLinked = domainMatch(host(safeCatalogueEvidenceUrl(college.contact?.website)), canonicalDomain);
         if (!exactIdentity || recordedMarkers.some(marker => marker !== row.sourceId) || college.dataSourceNote === DEMO_DATA_NOTICE
             || (college.ownership && college.ownership !== row.ownership) || evidence.every(item => item === 'Expected import document ID')) {
@@ -129,8 +144,9 @@ function neutralCoverage(source: Extract<ManifestSource, { kind: 'neutral' }>, c
 
 /** Complete bounded projections only; classify exact collisions across cohorts too. */
 export function buildManifestCoverage(colleges: CoverageCollege[], rankings: CoverageRanking[]): CoverageReport {
+    const { collegeFacts, rankingFacts } = neutralSnapshotFacts(colleges, rankings);
     const cohorts = MANIFEST_COHORTS.map(cohort => ({
-        key: cohort.key, counts: EMPTY_COUNTS(), rows: cohort.sources.map(source => source.kind === 'ranked' ? rankedCoverage(source, colleges, rankings) : neutralCoverage(source, colleges, rankings)),
+        key: cohort.key, counts: EMPTY_COUNTS(), rows: cohort.sources.map(source => source.kind === 'ranked' ? rankedCoverage(source, colleges, rankings) : neutralCoverage(source, collegeFacts, rankingFacts)),
     }));
     const matchedById = new Map<string, CoverageRow[]>();
     for (const cohort of cohorts) for (const row of cohort.rows) for (const match of row.matches) {

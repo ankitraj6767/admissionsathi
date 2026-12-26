@@ -1,0 +1,899 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "BTech (Food Technology)",
+          "title": "BTech (Food Technology)",
+          "unit": "Thanjavur campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper 1 rank, JoSAA/CSAB 2026 counselling; separate sports quota rules in prospectus.",
+          "eligibility": "75% in class 12 or board top 20 percentile; 65% for SC/ST/PwD, as specified for standard admission.",
+          "admissionSources": [
+            {
+              "url": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf",
+              "sha256": "5caf70cf38c92b5fb0c0727d62c6579430ceeba7d2ef7bcd2f9ce0302a6c9fd2",
+              "method": "pdf",
+              "pages": [
+                15,
+                16
+              ]
+            }
+          ],
+          "curriculum": "Prospectus describes one semester experiential learning, alongside education in food processing and practical training.",
+          "curriculumSources": [
+            {
+              "url": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf",
+              "sha256": "5caf70cf38c92b5fb0c0727d62c6579430ceeba7d2ef7bcd2f9ce0302a6c9fd2",
+              "method": "pdf",
+              "pages": [
+                22
+              ]
+            }
+          ],
+          "reportedIntake": 90,
+          "note": "90 in standard counselling matrix; 2 sports quota seats listed separately on p16, not added to the standard matrix."
+        },
+        {
+          "catalogueProgrammeName": "M.Tech (Food Technology) in Food Process Engineering",
+          "title": "M.Tech (Food Technology) in Food Process Engineering",
+          "unit": "Thanjavur campus",
+          "duration": "2 years (4 semesters)",
+          "admissionCycle": "Official course listing (not cycle-specific)",
+          "route": "Undated academic overview describes institute entrance test and undergraduate merit weighting. Check current cycle prospectus; 2026 route not established by selected source.",
+          "eligibility": "Undated academic overview states 70% aggregate or stated equivalent OGPA, SC/ST qualifying degree pass; confirm current qualifying degree and selection criteria.",
+          "admissionSources": [
+            {
+              "url": "https://www.niftem-t.ac.in/academic.php?action=academic",
+              "sha256": "3e940450ab2592fa885844e7a1a14d86d4c646a4b6311ebb3fc7c6079a4b0236",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://niftem-t.ac.in/academic_programs.php",
+              "sha256": "82487a2247557eee6b23ad0e400761cb141e7541f68002c31b8ccf452f495942",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Academic pages list inconsistent undated seat figures. No intake, current entrance weighting or fee inferred."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "B.Tech food technology academic fees",
+          "catalogueProgrammeNames": [
+            "BTech (Food Technology)"
+          ],
+          "scope": "2026–27 Thanjavur academic charges, regular B.Tech",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf",
+            "sha256": "5caf70cf38c92b5fb0c0727d62c6579430ceeba7d2ef7bcd2f9ce0302a6c9fd2",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fee",
+              "amount": 15480,
+              "currency": "INR",
+              "basis": "One-time"
+            },
+            {
+              "label": "ID card",
+              "amount": 400,
+              "currency": "INR",
+              "basis": "One-time"
+            },
+            {
+              "label": "Seminar/thesis fee",
+              "amount": 1620,
+              "currency": "INR",
+              "basis": "One-time"
+            },
+            {
+              "label": "Alumni membership",
+              "amount": 2000,
+              "currency": "INR",
+              "basis": "One-time"
+            },
+            {
+              "label": "Caution deposit",
+              "amount": 4350,
+              "currency": "INR",
+              "basis": "One-time refundable"
+            },
+            {
+              "label": "Library deposit",
+              "amount": 650,
+              "currency": "INR",
+              "basis": "One-time refundable"
+            },
+            {
+              "label": "Tuition",
+              "amount": 46170,
+              "currency": "INR",
+              "basis": "Per semester"
+            },
+            {
+              "label": "Lab support",
+              "amount": 7260,
+              "currency": "INR",
+              "basis": "Per semester"
+            },
+            {
+              "label": "Library fee",
+              "amount": 2300,
+              "currency": "INR",
+              "basis": "Per semester"
+            },
+            {
+              "label": "Examination fee",
+              "amount": 6670,
+              "currency": "INR",
+              "basis": "Per semester"
+            },
+            {
+              "label": "Student activities",
+              "amount": 6300,
+              "currency": "INR",
+              "basis": "Per semester"
+            },
+            {
+              "label": "IT support",
+              "amount": 5700,
+              "currency": "INR",
+              "basis": "Per semester"
+            },
+            {
+              "label": "Medical and insurance",
+              "amount": 600,
+              "currency": "INR",
+              "basis": "Per semester, subject to actual premium revision"
+            }
+          ],
+          "note": "Full tuition waiver for SC/ST; some other students may qualify based on family income subject to the prospectus limit. No hostel costs included."
+        },
+        {
+          "name": "B.Tech food technology hostel and mess",
+          "catalogueProgrammeNames": [
+            "BTech (Food Technology)"
+          ],
+          "scope": "2026–27 Thanjavur hostel and mess, separate from academic tuition",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://niftem-t.ac.in/docs/btech-prospectus-2627.pdf",
+            "sha256": "5caf70cf38c92b5fb0c0727d62c6579430ceeba7d2ef7bcd2f9ce0302a6c9fd2",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Hostel admission",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "One-time"
+            },
+            {
+              "label": "Hostel deposit",
+              "amount": 3500,
+              "currency": "INR",
+              "basis": "One-time refundable"
+            },
+            {
+              "label": "Establishment charges",
+              "amount": 15000,
+              "currency": "INR",
+              "basis": "Per semester, includes room rent, electricity and water"
+            },
+            {
+              "label": "Mess advance",
+              "amount": 25000,
+              "currency": "INR",
+              "basis": "Per semester adjustable, subject to revision"
+            }
+          ],
+          "note": "Hostel and mess charges are separate and subject to revision."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-G-C-45375",
+        "name": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+        "city": "Thanjavur",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "website": "https://niftem-t.ac.in/",
+        "exactSourceMarker": "(IR-G-C-45375): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech. (Food Technology and Management)",
+          "title": "B.Tech. (Food Technology and Management)",
+          "unit": "Kundli, Sonipat campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JoSAA/CSAB JEE Main or direct NIFTEM-K JEE Main/NEET/CUET 2026, each with separately scoped merit and counselling rules.",
+          "eligibility": "Direct route: at least 3 of Physics, Chemistry, Maths, Biology; class XII specified five-subject aggregate 60% general/OBC-NCL/EWS or 55% SC/ST/PwD; JEE CRL <5 lakh/<7 lakh, NEET AIR <7 lakh/<9 lakh or CUET prescribed domains 40%/35% respectively.",
+          "admissionSources": [
+            {
+              "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+              "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+              "method": "pdf",
+              "pages": [
+                26,
+                27
+              ]
+            }
+          ],
+          "curriculum": "Technology and management curriculum includes food engineering, fruit and vegetable processing, food business and a major project.",
+          "curriculumSources": [
+            {
+              "url": "https://www.niftem.ac.in/academics/programmes/btech",
+              "sha256": "c9f20f4966c34690c97ce83dd9867b33184fb26cda9683a8af9c492b7b28940f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 200,
+          "note": "Direct admission qualifying thresholds are not closing ranks; 90 JoSAA seats and 110 direct seats as printed, separate supernumerary scope."
+        },
+        {
+          "catalogueProgrammeName": "M.Tech. Food Plant Operations and Management (FPOM)",
+          "title": "M.Tech. Food Plant Operations and Management (FPOM)",
+          "unit": "Kundli, Sonipat campus",
+          "duration": "2 years (4 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "GATE 2026 or CUET-PG 2026; institute test only for remaining seats per prospectus. Separate applications for each route.",
+          "eligibility": "Relevant four-year bachelor or master, aggregate 60% with 5 percentage-point reserved-category relaxation. FPOM accepts specified engineering degrees or related food-science MSc, potentially with deficiency coursework. CUET relevant domain minimum 40% general/OBC-NCL, 35% reserved.",
+          "admissionSources": [
+            {
+              "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+              "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+              "method": "pdf",
+              "pages": [
+                43,
+                44,
+                45
+              ]
+            }
+          ],
+          "curriculum": "Operations strategy, plant layout, scheduling, inventory, lean manufacturing, case studies and industrial training; issuer programme curriculum overview.",
+          "curriculumSources": [
+            {
+              "url": "https://www.niftem.ac.in/academics/programmes/mtech",
+              "sha256": "d501340c9a81ddd796a6cf6b7aca77b0a6ffc4d700e6939350c177a4c0073665",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 20,
+          "note": "FPOM matrix 12 GATE + 8 CUET. Other M.Tech specialties and foreign supernumerary seats are not included."
+        },
+        {
+          "catalogueProgrammeName": "BBA (Honours) in Data & Business Analytics",
+          "title": "BBA (Honours) in Data & Business Analytics",
+          "unit": "Kundli, Sonipat campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026; English 25%, General Aptitude 25%, two eligible domain subjects combined 50%.",
+          "eligibility": "Class XII 60% general/OBC-NCL/EWS or 55% SC/ST/PwD; qualifying CUET two eligible domains and English plus general aptitude, minimum aggregate 40%/35% respectively.",
+          "admissionSources": [
+            {
+              "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+              "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+              "method": "pdf",
+              "pages": [
+                32,
+                33
+              ]
+            }
+          ],
+          "curriculum": "Four-year analytics-focused management degree for food and agribusiness; course and exit framework printed in prospectus.",
+          "curriculumSources": [
+            {
+              "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+              "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+              "method": "pdf",
+              "pages": [
+                32
+              ]
+            }
+          ],
+          "reportedIntake": 30,
+          "note": null
+        },
+        {
+          "catalogueProgrammeName": "B.Tech (Food Technology) + MBA (Food & Agribusiness Management)",
+          "title": "B.Tech (Food Technology) + MBA (Food & Agribusiness Management)",
+          "unit": "Kundli, Sonipat campus",
+          "duration": "5 years (10 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "Direct NIFTEM-K admission via JEE Main 2026 as specified in integrated programme prospectus.",
+          "eligibility": "Specified five-subject class XII aggregate 60% general/OBC-NCL/EWS or 55% SC/ST/PwD; JEE Main CRL less than 5 lakh or 7 lakh respectively.",
+          "admissionSources": [
+            {
+              "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+              "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+              "method": "pdf",
+              "pages": [
+                38
+              ]
+            }
+          ],
+          "curriculum": "Semesters 1–6 engineering, food science and foundational management; 7–8 management, 9–10 Food & Agribusiness Management plus finance, marketing or international business option.",
+          "curriculumSources": [
+            {
+              "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+              "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+              "method": "pdf",
+              "pages": [
+                38,
+                39
+              ]
+            }
+          ],
+          "reportedIntake": 30,
+          "note": "Three Study in India supernumerary seats are separate. Integrated degree is distinct from standalone B.Tech and MBA."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "B.Tech FTM first semester",
+          "catalogueProgrammeNames": [
+            "B.Tech. (Food Technology and Management)"
+          ],
+          "scope": "2026–27 first-semester fee table, domestic general/OBC-NCL/EWS and SC/ST/PwD categories",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+            "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+            "method": "pdf",
+            "pages": [
+              28
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, general/OBC-NCL/EWS",
+              "amount": 51650,
+              "currency": "INR",
+              "basis": "First semester, specified category"
+            },
+            {
+              "label": "Enrolment and registration",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester, both fee categories"
+            },
+            {
+              "label": "Laboratory charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Library charges",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Institutional development",
+              "amount": 8000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Examination charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Outreach",
+              "amount": 4000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Student activity",
+              "amount": 3300,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Medical including insurance",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Hostel room rent and utilities",
+              "amount": 9000,
+              "currency": "INR",
+              "basis": "First semester, specified accommodation"
+            },
+            {
+              "label": "Amenities",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Security deposit",
+              "amount": 15000,
+              "currency": "INR",
+              "basis": "One-time refundable for institution/library/mess"
+            },
+            {
+              "label": "Alumni membership and identity card",
+              "amount": 11650,
+              "currency": "INR",
+              "basis": "One-time nonrefundable"
+            }
+          ],
+          "note": "SC/ST/PwD tuition printed as zero; other category-specific and income-based waiver rules in source. First-semester charges, not full-course cost. "
+        },
+        {
+          "name": "M.Tech FPOM first semester",
+          "catalogueProgrammeNames": [
+            "M.Tech. Food Plant Operations and Management (FPOM)"
+          ],
+          "scope": "2026–27 first-semester fee table, domestic general/OBC-NCL/EWS and SC/ST/PwD categories",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+            "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+            "method": "pdf",
+            "pages": [
+              48
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, general/OBC-NCL/EWS",
+              "amount": 25850,
+              "currency": "INR",
+              "basis": "First semester, specified category"
+            },
+            {
+              "label": "Enrolment and registration",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester, both fee categories"
+            },
+            {
+              "label": "Laboratory charges",
+              "amount": 10500,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Library charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Institutional development",
+              "amount": 16355,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Examination charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Outreach",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Student activity",
+              "amount": 3300,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Medical including insurance",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Hostel room rent and utilities",
+              "amount": 12000,
+              "currency": "INR",
+              "basis": "First semester, specified accommodation"
+            },
+            {
+              "label": "Amenities",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Security deposit",
+              "amount": 15000,
+              "currency": "INR",
+              "basis": "One-time refundable for institution/library/mess"
+            },
+            {
+              "label": "Alumni membership and identity card",
+              "amount": 11650,
+              "currency": "INR",
+              "basis": "One-time nonrefundable"
+            },
+            {
+              "label": "Mess advance",
+              "amount": 27000,
+              "currency": "INR",
+              "basis": "Per semester advance when joining hostel"
+            }
+          ],
+          "note": "SC/ST/PwD tuition printed as zero; other category-specific and income-based waiver rules in source. First-semester charges, not full-course cost. Scope is the common M.Tech table, including FPOM; not a programme-wide total."
+        },
+        {
+          "name": "BBA Honours first semester",
+          "catalogueProgrammeNames": [
+            "BBA (Honours) in Data & Business Analytics"
+          ],
+          "scope": "2026–27 first-semester fee table, domestic general/OBC-NCL/EWS and SC/ST/PwD categories",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+            "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+            "method": "pdf",
+            "pages": [
+              34
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, general/OBC-NCL/EWS",
+              "amount": 51650,
+              "currency": "INR",
+              "basis": "First semester, specified category"
+            },
+            {
+              "label": "Enrolment and registration",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester, both fee categories"
+            },
+            {
+              "label": "Laboratory charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Library charges",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Institutional development",
+              "amount": 8000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Examination charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Outreach",
+              "amount": 4000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Student activity",
+              "amount": 3300,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Medical including insurance",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Hostel room rent and utilities",
+              "amount": 9000,
+              "currency": "INR",
+              "basis": "First semester, specified accommodation"
+            },
+            {
+              "label": "Amenities",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Security deposit",
+              "amount": 15000,
+              "currency": "INR",
+              "basis": "One-time refundable for institution/library/mess"
+            },
+            {
+              "label": "Alumni membership and identity card",
+              "amount": 11650,
+              "currency": "INR",
+              "basis": "One-time nonrefundable"
+            }
+          ],
+          "note": "SC/ST/PwD tuition printed as zero; other category-specific and income-based waiver rules in source. First-semester charges, not full-course cost. Source total label says excluding tuition despite the listed figures; total deliberately not reproduced."
+        },
+        {
+          "name": "Integrated B.Tech + MBA first semester",
+          "catalogueProgrammeNames": [
+            "B.Tech (Food Technology) + MBA (Food & Agribusiness Management)"
+          ],
+          "scope": "2026–27 first-semester fee table, domestic general/OBC-NCL/EWS and SC/ST/PwD categories",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.niftem.ac.in/storage/updates/1779434382_ADMISSION%20PROSPECTUS%20Academic%20Session%202026%E2%80%9327%20Programmes%20for%20Admission%20%E2%80%A2%20B.Tech%20%28FTM%29%20%E2%80%A2%20Integrate...%28FT%29%20%2B%20MBA%20%E2%80%A2%20BBA%20%28Hons%29%20%E2%80%A2%20M.Tech%20%E2%80%A2%20M.Sc%20%E2%80%A2%20MBA%20%E2%80%A2%20Executive%20MBA%20%E2%80%A2%20Ph.D.%20%28Regular%20Early%20Ph.D.%29-compressed-compressed.pdf",
+            "sha256": "ac58b621b2dda297066b061573676dc19d7254118b265ed3d29aa99e99479edc",
+            "method": "pdf",
+            "pages": [
+              40
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, general/OBC-NCL/EWS",
+              "amount": 51650,
+              "currency": "INR",
+              "basis": "First semester, specified category"
+            },
+            {
+              "label": "Enrolment and registration",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester, both fee categories"
+            },
+            {
+              "label": "Laboratory charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Library charges",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Institutional development",
+              "amount": 8000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Examination charges",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Outreach",
+              "amount": 4000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Student activity",
+              "amount": 3300,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Medical including insurance",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Hostel room rent and utilities",
+              "amount": 9000,
+              "currency": "INR",
+              "basis": "First semester, specified accommodation"
+            },
+            {
+              "label": "Amenities",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Security deposit",
+              "amount": 15000,
+              "currency": "INR",
+              "basis": "One-time refundable for institution/library/mess"
+            },
+            {
+              "label": "Alumni membership and identity card",
+              "amount": 11650,
+              "currency": "INR",
+              "basis": "One-time nonrefundable"
+            }
+          ],
+          "note": "SC/ST/PwD tuition printed as zero; other category-specific and income-based waiver rules in source. First-semester charges, not full-course cost. Semesters 1–6 follow B.Tech FTM; semesters 7–10 charged at 25% concession on prevailing regular MBA fees; future amounts not inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-G-S-8898",
+        "name": "National Institute of Food Technology, Enterprenurship & Management",
+        "city": "Sonipat",
+        "state": "Haryana",
+        "ownership": "Government",
+        "website": "https://www.niftem.ac.in/",
+        "exactSourceMarker": "(IR-G-S-8898): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech. (Dairy Technology)",
+          "title": "B.Tech. (Dairy Technology)",
+          "unit": "NDRI Karnal campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "Academic rules describe CUET (ICAR-UG) by NTA and ICAR counselling. Verify 2026-specific admission bulletin and counselling schedule.",
+          "eligibility": "10+2 or equivalent with PCM or PCB and English; 50% aggregate or equivalent (40% SC/ST/PH in issuer rules). Minimum age 16 in admission year in rules.",
+          "admissionSources": [
+            {
+              "url": "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf",
+              "sha256": "67e201c1d5c673a00009f03fd699a29b4699d26034db79b7a1a38dcff054ee83",
+              "method": "pdf",
+              "pages": [
+                37,
+                38
+              ]
+            },
+            {
+              "url": "https://ndri.res.in/sites/default/files/Proceedings%20of%2056th%20meting%20of%20Academic%20Council%207.4.2026.pdf",
+              "sha256": "a4b648ce08b0772d091a5916f884139c3001104dcd9b899c94a16544d011b972",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "curriculum": "Milk processing, preservation, packaging and quality control; dairy plant engineering and management.",
+          "curriculumSources": [
+            {
+              "url": "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf",
+              "sha256": "67e201c1d5c673a00009f03fd699a29b4699d26034db79b7a1a38dcff054ee83",
+              "method": "pdf",
+              "pages": [
+                63,
+                64
+              ]
+            }
+          ],
+          "reportedIntake": 40,
+          "note": "April 2026 Academic Council approved Karnal 2026–27 intake. Separate SRS Bangalore Dairy Technology intake not included; not current vacancies. Rules may retain earlier-cycle references."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. (Biotechnology)",
+          "title": "B.Tech. (Biotechnology)",
+          "unit": "NDRI Karnal campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "Academic rules describe CUET (ICAR-UG) by NTA and ICAR counselling. Verify 2026-specific admission bulletin and counselling schedule.",
+          "eligibility": "10+2 or equivalent with PCM or PCB and English; 50% aggregate or equivalent (40% SC/ST/PH in issuer rules). Minimum age 16 in admission year in rules.",
+          "admissionSources": [
+            {
+              "url": "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf",
+              "sha256": "67e201c1d5c673a00009f03fd699a29b4699d26034db79b7a1a38dcff054ee83",
+              "method": "pdf",
+              "pages": [
+                37,
+                38
+              ]
+            },
+            {
+              "url": "https://ndri.res.in/sites/default/files/Proceedings%20of%2056th%20meting%20of%20Academic%20Council%207.4.2026.pdf",
+              "sha256": "a4b648ce08b0772d091a5916f884139c3001104dcd9b899c94a16544d011b972",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "curriculum": "Genetic engineering, microbiology, biochemistry, molecular biology and industrial biotechnology.",
+          "curriculumSources": [
+            {
+              "url": "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf",
+              "sha256": "67e201c1d5c673a00009f03fd699a29b4699d26034db79b7a1a38dcff054ee83",
+              "method": "pdf",
+              "pages": [
+                63,
+                64
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "April 2026 Academic Council approved Karnal 2026–27 intake. Separate SRS Bangalore Dairy Technology intake not included; not current vacancies. Rules may retain earlier-cycle references."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. (Food Technology)",
+          "title": "B.Tech. (Food Technology)",
+          "unit": "NDRI Karnal campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "Academic rules describe CUET (ICAR-UG) by NTA and ICAR counselling. Verify 2026-specific admission bulletin and counselling schedule.",
+          "eligibility": "10+2 or equivalent with PCM or PCB and English; 50% aggregate or equivalent (40% SC/ST/PH in issuer rules). Minimum age 16 in admission year in rules.",
+          "admissionSources": [
+            {
+              "url": "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf",
+              "sha256": "67e201c1d5c673a00009f03fd699a29b4699d26034db79b7a1a38dcff054ee83",
+              "method": "pdf",
+              "pages": [
+                37,
+                38
+              ]
+            },
+            {
+              "url": "https://ndri.res.in/sites/default/files/Proceedings%20of%2056th%20meting%20of%20Academic%20Council%207.4.2026.pdf",
+              "sha256": "a4b648ce08b0772d091a5916f884139c3001104dcd9b899c94a16544d011b972",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "curriculum": "Food processing, preservation, packaging, safety, quality control, engineering, food safety rules and product development.",
+          "curriculumSources": [
+            {
+              "url": "https://www.ndri.res.in/sites/default/files/2026-07/NDRI%20Academic%20Rules%20and%20Regulations.pdf",
+              "sha256": "67e201c1d5c673a00009f03fd699a29b4699d26034db79b7a1a38dcff054ee83",
+              "method": "pdf",
+              "pages": [
+                63,
+                64
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "April 2026 Academic Council approved Karnal 2026–27 intake. Separate SRS Bangalore Dairy Technology intake not included; not current vacancies. Rules may retain earlier-cycle references."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-G-U-0171",
+        "name": "ICAR - National Dairy Research Institute",
+        "city": "Karnal",
+        "state": "Haryana",
+        "ownership": "Government",
+        "website": "https://www.ndri.res.in/",
+        "exactSourceMarker": "(IR-G-U-0171): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html."
+      }
+    }
+  ]
+}

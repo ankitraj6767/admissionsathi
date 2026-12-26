@@ -169,6 +169,7 @@ const SOURCE_GUIDES = {
     punjab: { label: 'Punjab PTU historical ranks', href: '/punjab-ptu-cutoffs' },
     haryana: { label: 'Haryana HSTES historical ranks', href: '/haryana-hstes-cutoffs' },
     himachal: { label: 'Himachal HPCET historical cutoff values', href: '/himachal-hpcet-cutoffs' },
+    ipuBtech: { label: 'GGSIPU B.Tech historical ranks', href: '/ipu-btech-historical-ranks' },
     delhi: { label: 'JAC Delhi historical ranks', href: '/jac-delhi-cutoffs' },
     nift: { label: 'NIFT UG historical ranks', href: '/nift-ug-historical-ranks' },
     niftPg: { label: 'NIFT PG historical ranks', href: '/nift-pg-historical-ranks' },
@@ -233,6 +234,7 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'punjab ptu' || exactGuideTopic === 'ikgptu') keys = ['punjab', 'exams', 'historical'];
         if (exactGuideTopic === 'haryana hstes' || exactGuideTopic === 'hstes') keys = ['haryana', 'exams', 'historical'];
         if (exactGuideTopic === 'himachal hpcet' || exactGuideTopic === 'hpcet') keys = ['himachal', 'exams', 'historical'];
+        if (['ggsipu b.tech','ggsipu btech','ipu b.tech','ipu btech','ggsipu engineering','ipu engineering'].includes(exactGuideTopic)) keys = ['ipuBtech','exams','historical'];
         if (exactGuideTopic === 'jac delhi') keys = ['delhi', 'exams', 'historical'];
         if (exactGuideTopic === 'nift ug') keys = ['nift', 'exams', 'historical'];
         if (['nift pg','nift postgraduate'].includes(exactGuideTopic)) keys = ['niftPg','nift','historical'];
