@@ -137,6 +137,7 @@ const SOURCE_GUIDES = {
     telangana: { label: 'Telangana EAPCET historical cutoffs', href: '/telangana-eapcet-cutoffs' },
     gujarat: { label: 'Gujarat ACPC historical cutoffs', href: '/gujarat-acpc-cutoffs' },
     tnea: { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs' },
+    karnatakaPgcet: { label: 'Karnataka PGCET MBA/MCA historical ranks', href: '/karnataka-pgcet-historical-ranks' },
     karnataka: { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs' },
     kerala: { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs' },
     keralaArchitecture: { label: 'Kerala CEE architecture historical ranks', href: '/kerala-architecture-historical-ranks' },
@@ -200,6 +201,7 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (exactGuideTopic === 'telangana eapcet') keys = ['telangana', 'exams', 'counselling'];
         if (exactGuideTopic === 'gujarat acpc') keys = ['gujarat', 'exams', 'counselling'];
         if (exactGuideTopic === 'tnea vocational') keys = ['tnea', 'exams', 'counselling'];
+        if (['karnataka pgcet','kea pgcet','karnataka pgcet mba','karnataka pgcet mca'].includes(exactGuideTopic)) keys = ['karnatakaPgcet','exams','counselling'];
         if (exactGuideTopic === 'karnataka kcet' || exactGuideTopic === 'kcet') keys = ['karnataka', 'exams', 'counselling'];
         if (exactGuideTopic === 'kerala keam' || exactGuideTopic === 'keam') keys = ['kerala', 'exams', 'counselling'];
         if (['kerala architecture','kerala b.arch','kerala barch','keam architecture','keam b.arch'].includes(exactGuideTopic)) keys = ['keralaArchitecture','exams','counselling'];

@@ -10,7 +10,7 @@ const PUBLIC_ROUTES = new Set([
     '/josaa-iiit-gfti-historical-ranks',
     '/josaa-nit-historical-ranks',
     '/wbjee-historical-ranks', '/telangana-eapcet-cutoffs', '/gujarat-acpc-cutoffs',
-    '/karnataka-kcet-cutoffs', '/kerala-keam-cutoffs', '/odisha-ojee-cutoffs',
+    '/karnataka-pgcet-historical-ranks', '/karnataka-kcet-cutoffs', '/kerala-keam-cutoffs', '/odisha-ojee-cutoffs',
     '/kerala-architecture-historical-ranks',
     '/kerala-pharmacy-historical-ranks',
     '/jenpas-ug-historical-ranks',

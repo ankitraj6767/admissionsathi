@@ -76,6 +76,7 @@ describe('search results view', () => {
         ['Gujarat ACPC','/gujarat-acpc-cutoffs'],
         ['TNEA vocational','/tnea-vocational-cutoffs'],
         ['Karnataka KCET','/karnataka-kcet-cutoffs'],
+        ['Karnataka PGCET MBA','/karnataka-pgcet-historical-ranks'],
         ['Kerala KEAM','/kerala-keam-cutoffs'],
         ['Kerala architecture','/kerala-architecture-historical-ranks'],
         ['Kerala B.Pharm','/kerala-pharmacy-historical-ranks'],

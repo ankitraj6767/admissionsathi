@@ -21,7 +21,7 @@ test('checks public HTML markers and never reads response data for protected rou
             status:307,headers:new Headers({location:'/login'}),
             body:{cancel:async()=>{}},text:async()=>{secretBodyRead=true;return 'not expected';}
         };
-        return new Response(allMarkers+' Exam source calendar',{status:200,headers:{'content-type':'text/html'}});
+        return new Response(allMarkers+' Exam source calendar Karnataka PGCET MBA',{status:200,headers:{'content-type':'text/html'}});
     });
     assert.ok(results.length>=16);
     assert.ok(results.some(x=>x.path==='/maharashtra-health-historical-cutoffs'&&x.passed));
@@ -51,6 +51,7 @@ test('checks public HTML markers and never reads response data for protected rou
     assert.ok(results.some(x=>x.path==='/nift-pg-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/official-exam-catalogue'&&x.passed));
     assert.ok(results.some(x=>x.path==='/official-exam-calendar'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/karnataka-pgcet-historical-ranks'&&x.passed));
     for(const path of ['/neet-ug-score-evidence','/official-medical-pg-programmes','/clat-pg-historical-ranks']) assert.ok(results.some(x=>x.path===path&&x.passed));
     assert.ok(results.some(x=>x.path==='/admin/programmes/coverage/nmc-pg'&&x.passed));
     assert.ok(results.every(x=>x.passed));

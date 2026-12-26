@@ -15,8 +15,9 @@ describe('historical rank guide hub',()=>{
         render(<HistoricalRankGuideHub/>);
         expect(screen.getByRole('status')).toHaveTextContent(`${HISTORICAL_RANK_GUIDES.length} of ${HISTORICAL_RANK_GUIDES.length} source guides shown`);
         fireEvent.change(screen.getByLabelText('Region'),{target:{value:'Karnataka'}});
-        expect(screen.getByRole('status')).toHaveTextContent(`1 of ${HISTORICAL_RANK_GUIDES.length}`);
+        expect(screen.getByRole('status')).toHaveTextContent(`2 of ${HISTORICAL_RANK_GUIDES.length}`);
         expect(screen.getByRole('link',{name:/Open Karnataka KCET guide/})).toHaveAttribute('href','/karnataka-kcet-cutoffs');
+        expect(screen.getByRole('link',{name:/Open Karnataka PGCET MBA/})).toHaveAttribute('href','/karnataka-pgcet-historical-ranks');
         fireEvent.change(screen.getByLabelText('Exam, source or state'),{target:{value:'unknown'}});
         expect(screen.getByText('No source guide matches these filters')).toBeInTheDocument();
         expect(screen.getByRole('link',{name:/Browse official counselling authorities/})).toHaveAttribute('href','/counselling-authorities');

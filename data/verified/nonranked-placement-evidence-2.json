@@ -1,0 +1,823 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "scope": "Institution-submitted historical NIRF programme-duration aggregates; not rankings, placement guarantees or current campus-level metrics.",
+  "rows": [
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://cuap.ac.in/",
+      "sourceNote": "Official institution identity (issuer-central-university-andhra-pradesh): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://cuap.ac.in/contact/. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0976",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://cuap.ac.in/assets/docs/notification/NIRF/NIRF%20Submitted%20data.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG3",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 111,
+          "placed": 12,
+          "selectedForHigherStudies": 99,
+          "medianSourceAmountInr": 350000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 112,
+          "placed": 90,
+          "selectedForHigherStudies": 8,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://cuo.ac.in/",
+      "sourceNote": "Official institution identity (issuer-central-university-odisha): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=2. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0352",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://cuo.ac.in/CUO-NIRF-2025/CUO_NIRF_2025_Overall.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 263,
+          "placed": 72,
+          "selectedForHigherStudies": 20,
+          "medianSourceAmountInr": 200000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PGIntegrated5",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 16,
+          "placed": 3,
+          "selectedForHigherStudies": 2,
+          "medianSourceAmountInr": 250000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://cuj.ac.in/",
+      "sourceNote": "Official institution identity (issuer-central-university-jharkhand): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://cuj.ac.in/contact-us.php. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0204",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.cuj.ac.in/NIRF%202026/1_Overall_NIRF_2026.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 424,
+          "placed": 117,
+          "selectedForHigherStudies": 91,
+          "medianSourceAmountInr": 400000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-himachal-pradesh",
+      "institutionName": "Central University of Himachal Pradesh",
+      "city": "Dharamshala",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cuhimachal.ac.in/",
+      "sourceNote": "Official institution identity (issuer-central-university-himachal-pradesh): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://www.cuhimachal.ac.in/index.php/Home/contact. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0178",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://cuhimachal.ac.in/admin/assets/uploads/docs/2026031414283140e07d38f3.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG3",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 20,
+          "placed": 5,
+          "selectedForHigherStudies": 15,
+          "medianSourceAmountInr": null,
+          "medianStatus": "withheld-scope-not-stated"
+        },
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 18,
+          "placed": 4,
+          "selectedForHigherStudies": 14,
+          "medianSourceAmountInr": 285000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG1",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 79,
+          "placed": 6,
+          "selectedForHigherStudies": 67,
+          "medianSourceAmountInr": 252000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 536,
+          "placed": 97,
+          "selectedForHigherStudies": 298,
+          "medianSourceAmountInr": 306000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-hnb-garhwal-university",
+      "institutionName": "Hemvati Nandan Bahuguna Garhwal University",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://hnbgu.ac.in/",
+      "sourceNote": "Official institution identity (issuer-hnb-garhwal-university): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://hnbgu.ac.in/sites/default/files/2023-09/RTI%20Manuals%20under%20Section%204%281%29%28b%29_0_0.pdf#page=12. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0557",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://hnbgu.ac.in/sites/default/files/2026-02/Overall%20HNBGU_NIRF2026.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 312,
+          "placed": 137,
+          "selectedForHigherStudies": 170,
+          "medianSourceAmountInr": 542000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 2818,
+          "placed": 1872,
+          "selectedForHigherStudies": 546,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PGIntegrated5",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 8,
+          "placed": 5,
+          "selectedForHigherStudies": 3,
+          "medianSourceAmountInr": null,
+          "medianStatus": "withheld-scope-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "institutionName": "National Institute of Technology Andhra Pradesh",
+      "city": "Tadepalligudem",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://nitandhra.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-andhra-pradesh): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24. Campus: https://nitandhra.ac.in/main/contact.php. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0855",
+      "submissionEdition": 2026,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://nitandhra.ac.in/main/nirf/NATIONAL%20INSTITUTE%20OF%20TECHNOLOGY%2C%20ANDHRA%20PRADESH%20ENGINEERING.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 641,
+          "placed": 395,
+          "selectedForHigherStudies": 110,
+          "medianSourceAmountInr": 641000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-uttarakhand",
+      "institutionName": "National Institute of Technology Uttarakhand",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nituk.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-uttarakhand): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24. Campus: https://nituk.ac.in/uploads/topics/17779540264695.pdf#page=1. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0616",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://nituk.ac.in/uploads/topics/NIRF%202026%20-Overall.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 145,
+          "placed": 90,
+          "selectedForHigherStudies": 12,
+          "medianSourceAmountInr": 750000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 12,
+          "placed": 3,
+          "selectedForHigherStudies": 6,
+          "medianSourceAmountInr": 650000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "institutionName": "Indian Institute of Technology Tirupati",
+      "city": "Yerpedu",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://iittp.ac.in/",
+      "sourceNote": "Official institution identity (issuer-iit-tirupati): https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2042312.pdf#page=1. Campus: https://www.iittp.ac.in/hostel/contact.php. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0844",
+      "submissionEdition": 2026,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://files.iittp.ac.in/pdfs/nirf/2026/NIRF_Engineering_2026.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 222,
+          "placed": 128,
+          "selectedForHigherStudies": 69,
+          "medianSourceAmountInr": 1500000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 105,
+          "placed": 70,
+          "selectedForHigherStudies": 17,
+          "medianSourceAmountInr": 900000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiitdm-kurnool",
+      "institutionName": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "city": "Kurnool",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://iiitk.ac.in/",
+      "sourceNote": "Official institution identity (issuer-iiitdm-kurnool): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf. Campus: https://iiitk.ac.in/Contact-Us/page. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0863",
+      "submissionEdition": 2026,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://files.iiitk.ac.in/uploads/nirf/IIITDMK_2026_Engineering.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 140,
+          "placed": 98,
+          "selectedForHigherStudies": 16,
+          "medianSourceAmountInr": 650000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 19,
+          "placed": 8,
+          "selectedForHigherStudies": 4,
+          "medianSourceAmountInr": 450000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nerist",
+      "institutionName": "North Eastern Regional Institute of Science and Technology",
+      "city": "Nirjuli",
+      "state": "Arunachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://nerist.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nerist): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://nerist.ac.in/about-us/. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0046",
+      "submissionEdition": 2026,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://nerist.ac.in/wp-content/uploads/2026/04/NIRF_Engineering_2026.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 330,
+          "placed": 221,
+          "selectedForHigherStudies": 80,
+          "medianSourceAmountInr": 750000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 51,
+          "placed": 21,
+          "selectedForHigherStudies": 23,
+          "medianSourceAmountInr": 770000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-pandit-ravishankar-shukla-university",
+      "institutionName": "Pandit Ravishankar Shukla University",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.prsu.ac.in/",
+      "sourceNote": "Official institution identity (issuer-pandit-ravishankar-shukla-university): https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3. Campus: https://www.prsu.ac.in/frontend/web/theme/files/CGUNGN10085_4.7.2025_SSR_After_DVV.pdf#page=12. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0093",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.prsu.ac.in/admin/theme/nirf_data/NIRF_2025_Over%20All_Pt.%20Ravishankar%20Shukla%20University%C2%A0Raipur/13022025193620.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG3",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 8,
+          "placed": 3,
+          "selectedForHigherStudies": 3,
+          "medianSourceAmountInr": 260000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 52,
+          "placed": 16,
+          "selectedForHigherStudies": 19,
+          "medianSourceAmountInr": 300000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "UG5",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 75,
+          "placed": 0,
+          "selectedForHigherStudies": 24,
+          "medianSourceAmountInr": null,
+          "medianStatus": "not-applicable-zero-placed"
+        },
+        {
+          "programmeGroup": "PG1",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 203,
+          "placed": 40,
+          "selectedForHigherStudies": 12,
+          "medianSourceAmountInr": 250000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 793,
+          "placed": 74,
+          "selectedForHigherStudies": 31,
+          "medianSourceAmountInr": 455000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PGIntegrated5",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 24,
+          "placed": 2,
+          "selectedForHigherStudies": 1,
+          "medianSourceAmountInr": 325000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rama-devi-womens-university",
+      "institutionName": "Rama Devi Women's University",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://rdwu.ac.in/",
+      "sourceNote": "Official institution identity (issuer-rama-devi-womens-university): https://dhe.odisha.gov.in/en/universities/list-of-univerisities-in-odisha. Campus: https://rdwu.ac.in/AboutusLocation.aspx. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0838",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://rdwu.ac.in/Pdf/NIRF_2025.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG3",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 790,
+          "placed": 18,
+          "selectedForHigherStudies": 628,
+          "medianSourceAmountInr": 200000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 489,
+          "placed": 33,
+          "selectedForHigherStudies": 376,
+          "medianSourceAmountInr": 350000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-nagaland",
+      "institutionName": "National Institute of Technology Nagaland",
+      "city": "Chumukedima",
+      "state": "Nagaland",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitnagaland.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-nagaland): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://www.nitnagaland.ac.in/. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0618",
+      "submissionEdition": 2026,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://www.nitnagaland.ac.in/templates/g5_helium/PDF/OTHERS/National%20Institute%20of%20Technology%20Nagaland20260306-.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 153,
+          "placed": 123,
+          "selectedForHigherStudies": 23,
+          "medianSourceAmountInr": 1675000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 19,
+          "placed": 7,
+          "selectedForHigherStudies": 11,
+          "medianSourceAmountInr": 1550000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-sikkim",
+      "institutionName": "National Institute of Technology Sikkim",
+      "city": "Ravangla",
+      "state": "Sikkim",
+      "ownership": "Government",
+      "officialWebsite": "https://nitsikkim.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-sikkim): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitsikkim.ac.in/institute/about/campus.php. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0614",
+      "submissionEdition": 2025,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://nitsikkim.ac.in/documents/Informations/NIRF/2023-24/NITSKM_NIRF_2023-24.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 126,
+          "placed": 101,
+          "selectedForHigherStudies": 17,
+          "medianSourceAmountInr": 793000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 1,
+          "placed": 1,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": 1170000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-mizoram",
+      "institutionName": "National Institute of Technology Mizoram",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "ownership": "Government",
+      "officialWebsite": "https://nitmz.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-mizoram): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitmz.ac.in/the-institute/campus-details/. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0617",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://nitmz.ac.in/wp-content/uploads/2026/04/DCS_NIRF2026-Data_Overall.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 137,
+          "placed": 126,
+          "selectedForHigherStudies": 7,
+          "medianSourceAmountInr": 840000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 15,
+          "placed": 12,
+          "selectedForHigherStudies": 3,
+          "medianSourceAmountInr": 790000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-manipur",
+      "institutionName": "National Institute of Technology Manipur",
+      "city": "Imphal",
+      "state": "Manipur",
+      "ownership": "Government",
+      "officialWebsite": "https://nitmanipur.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-manipur): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitmanipur.ac.in/DisplayPage.aspx?page=ckaeeq. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0613",
+      "submissionEdition": 2024,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://nitmanipur.ac.in/LatestUpdate/NIRF-2024.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 161,
+          "placed": 147,
+          "selectedForHigherStudies": 14,
+          "medianSourceAmountInr": 875000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 49,
+          "placed": 5,
+          "selectedForHigherStudies": 6,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-goa",
+      "institutionName": "National Institute of Technology Goa",
+      "city": "Cuncolim",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://nitgoa.ac.in/",
+      "sourceNote": "Official institution identity (issuer-nit-goa): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitgoa.ac.in/about.html. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0620",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.nitgoa.ac.in/uploads/National%20Institute%20of%20Technology%20Goa2026%20Overall.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 156,
+          "placed": 74,
+          "selectedForHigherStudies": 21,
+          "medianSourceAmountInr": 810000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 30,
+          "placed": 10,
+          "selectedForHigherStudies": 2,
+          "medianSourceAmountInr": 1835000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-goa",
+      "institutionName": "Indian Institute of Technology Goa",
+      "city": "Ponda",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://iitgoa.ac.in/",
+      "sourceNote": "Official institution identity (issuer-iit-goa): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf. Campus: https://iitgoa.ac.in/contact/. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-E-U-0907",
+      "submissionEdition": 2025,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://iitgoa.ac.in/wp-content/uploads/Indian-Institute-of-Technology-Goa20250214-.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 136,
+          "placed": 102,
+          "selectedForHigherStudies": 3,
+          "medianSourceAmountInr": 1300000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 20,
+          "placed": 20,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": 800000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-sikkim-university",
+      "institutionName": "Sikkim University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cus.ac.in/index.php/en/",
+      "sourceNote": "Official institution identity (issuer-sikkim-university): https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402. Campus: https://www.cus.ac.in/index.php/en/. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0430",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://cus.ac.in/images/content/dynamic/noti/2026/Mar/NIRF-2026-Submitted-Sikkim%20University20260308-.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 504,
+          "placed": 31,
+          "selectedForHigherStudies": 13,
+          "medianSourceAmountInr": 240000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-tripura-university",
+      "institutionName": "Tripura University",
+      "city": "Suryamaninagar",
+      "state": "Tripura",
+      "ownership": "Government",
+      "officialWebsite": "https://www.tripurauniv.ac.in/site/index.php/en/",
+      "sourceNote": "Official institution identity (issuer-tripura-university): https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402. Campus: https://www.tripurauniv.ac.in/site/index.php/en/tu-contact-us-en/tu-contact-information-en. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0495",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.tripurauniv.ac.in/site/images/pdf/Tripura_University_20250131-.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG3",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 41,
+          "placed": 0,
+          "selectedForHigherStudies": 3,
+          "medianSourceAmountInr": null,
+          "medianStatus": "not-applicable-zero-placed"
+        },
+        {
+          "programmeGroup": "PG1",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 32,
+          "placed": 15,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 943,
+          "placed": 87,
+          "selectedForHigherStudies": 70,
+          "medianSourceAmountInr": 720000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PGIntegrated5",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 57,
+          "placed": 0,
+          "selectedForHigherStudies": 5,
+          "medianSourceAmountInr": null,
+          "medianStatus": "not-applicable-zero-placed"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-north-eastern-hill-university",
+      "institutionName": "North-Eastern Hill University",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Government",
+      "officialWebsite": "https://nehu.ac.in/",
+      "sourceNote": "Official institution identity (issuer-north-eastern-hill-university): https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402. Campus: https://nehu.ac.in/contact-us. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0341",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://nehu.ac.in/public/uploads/9a6a7638c116a82b347250a3b28be936.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG4",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 120,
+          "placed": 15,
+          "selectedForHigherStudies": 10,
+          "medianSourceAmountInr": 458000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "UG5",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 98,
+          "placed": 0,
+          "selectedForHigherStudies": 25,
+          "medianSourceAmountInr": null,
+          "medianStatus": "not-applicable-zero-placed"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 1204,
+          "placed": 100,
+          "selectedForHigherStudies": 82,
+          "medianSourceAmountInr": 710000,
+          "medianStatus": "reported-period-not-stated"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-goa-university",
+      "institutionName": "Goa University",
+      "city": "Taleigao",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://unigoa.ac.in/",
+      "sourceNote": "Official institution identity (issuer-goa-university): https://www.goa.gov.in/department/goa-university/. Campus: https://unigoa.ac.in/goa-university-contact-us.php. Rank and other metrics not verified.",
+      "submissionInstituteId": "IR-O-U-0121",
+      "submissionEdition": 2026,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://unigoa.ac.in/nirf/Goa_University2026_Overall.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG3",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 15,
+          "placed": 10,
+          "selectedForHigherStudies": 5,
+          "medianSourceAmountInr": 650000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG1",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 25,
+          "placed": 21,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": 156000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG2",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 954,
+          "placed": 581,
+          "selectedForHigherStudies": 165,
+          "medianSourceAmountInr": 300000,
+          "medianStatus": "reported-period-not-stated"
+        },
+        {
+          "programmeGroup": "PG3",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 9,
+          "placed": 0,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": null,
+          "medianStatus": "not-applicable-zero-placed"
+        },
+        {
+          "programmeGroup": "PGIntegrated5",
+          "graduationAcademicYear": "2024-25",
+          "graduatingInMinimumTime": 7,
+          "placed": 0,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": null,
+          "medianStatus": "not-applicable-zero-placed"
+        }
+      ]
+    }
+  ]
+}

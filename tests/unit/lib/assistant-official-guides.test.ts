@@ -14,6 +14,8 @@ describe('explicit source-guide navigation', () => {
         ['GUJCET last admitted rank', '/gujarat-acpc-cutoffs'],
         ['TNEA vocational cutoff archive', '/tnea-vocational-cutoffs'],
         ['Karnataka KCET historical cutoffs', '/karnataka-kcet-cutoffs'],
+        ['Karnataka PGCET MBA historical cutoffs', '/karnataka-pgcet-historical-ranks'],
+        ['KEA PGCET MCA historical rank', '/karnataka-pgcet-historical-ranks'],
         ['KEAM last rank', '/kerala-keam-cutoffs'],
         ['Kerala architecture historical last rank', '/kerala-architecture-historical-ranks'],
         ['Kerala B.Pharm historical last rank', '/kerala-pharmacy-historical-ranks'],

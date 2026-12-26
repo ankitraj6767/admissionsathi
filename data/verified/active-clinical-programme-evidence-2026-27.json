@@ -1,0 +1,1190 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Dental Surgery (BDS)",
+          "title": "Bachelor of Dental Surgery (BDS)",
+          "unit": "Dental programmes",
+          "duration": "5 years including one-year internship",
+          "admissionCycle": "2026–27",
+          "route": "NEET UG 2026 counselling; official admission procedure describes Delhi and all-India quotas.",
+          "eligibility": "2026 reporting checklist requires NEET UG admit/score cards and qualifying school documents. See current counselling authority for individual eligibility.",
+          "admissionSources": [
+            {
+              "url": "https://maids.delhi.gov.in/maids/admission-procedure",
+              "sha256": "8e5a76943046738402d27e90aa0d7c0a778ebaa219c5d32cf4b2470302100a18",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://maids.delhi.gov.in/sites/default/files/maids/marquee-files/bds.pdf",
+              "sha256": "2d53d9773142543da2e042de845c993c038c8c0e9c49eacacea6cc32eec9846f",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "curriculum": "First and second year foundations include anatomy, physiology, pathology, pharmacology and preclinical dentistry; later examinations cover clinical dentistry and a one-year internship.",
+          "curriculumSources": [
+            {
+              "url": "https://maids.delhi.gov.in/maids/bds-course",
+              "sha256": "08eb6d5717acef80fcf1797e895653128420209581d96b734637e77064f8a4fe",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": null
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "Master of Dental Surgery (MDS)",
+          "unit": "Dental programmes",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026 counselling; official freeze-candidate document checklist.",
+          "eligibility": "BDS certificate/provisional certificate, NEET admit/rank, registration and internship completion by 31 July 2026 stated in reporting checklist.",
+          "admissionSources": [
+            {
+              "url": "https://maids.delhi.gov.in/maids/admission-procedure",
+              "sha256": "8e5a76943046738402d27e90aa0d7c0a778ebaa219c5d32cf4b2470302100a18",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://maids.delhi.gov.in/sites/default/files/maids/marquee-files/documents_mds-freeze.pdf",
+              "sha256": "45237f82084218a4e0d2710a79ef2470ab0f91a1a065dbdc495fadd4b674c805",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": "Institutional catalogue lists prosthodontics, conservative dentistry, orthodontics, periodontology, oral surgery, oral pathology, pediatric dentistry, oral medicine and public health dentistry.",
+          "curriculumSources": [
+            {
+              "url": "https://maids.delhi.gov.in/maids/mds-course",
+              "sha256": "ad18da93442edfee4bf598eac07f7a31446e141d515965feb3be384b8163b84d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Specialty list is undated; no cycle-specific vacancy count or tuition inferred."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "BDS round-3 physical reporting fee",
+          "catalogueProgrammeNames": [
+            "Bachelor of Dental Surgery (BDS)"
+          ],
+          "scope": "Float candidates not upgraded from rounds 1 or 2, physical reporting only",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://maids.delhi.gov.in/sites/default/files/maids/marquee-files/bds.pdf",
+            "sha256": "2d53d9773142543da2e042de845c993c038c8c0e9c49eacacea6cc32eec9846f",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Reporting fee",
+              "amount": 5395,
+              "currency": "INR",
+              "basis": "Cash at physical reporting, specified float-candidate group"
+            }
+          ],
+          "note": "Not a tuition amount or a universal BDS fee."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-N-C-28507",
+        "name": "Maulana Azad Institute of Dental Sciences",
+        "city": "Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://maids.delhi.gov.in/",
+        "exactSourceMarker": "(IR-N-C-28507): https://www.nirfindia.org/Rankings/2025/DentalRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Dental Surgery (BDS)",
+          "title": "Bachelor of Dental Surgery (BDS)",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": "5 years including internship",
+          "admissionCycle": "2026–27",
+          "route": "NEET UG 2026, MCC/DGHS counselling; see 2026 reporting documents.",
+          "eligibility": "English and Physics, Chemistry and Biology qualifying subjects; brochure specifies PCB aggregate 50% open, 40% reserved and 45% general PwBD.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 100,
+          "note": "The brochure has a stale NEET-year mention in one eligibility paragraph; 2026 reporting documents establish the referenced admission cycle. Published split: 95 general and 5 NRI/OCI/PIO/FN."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Oral and Maxillofacial Surgery",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 8,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Prosthodontics and Crown & Bridge",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 6,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Conservative Dentistry and Endodontics",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 8,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Orthodontics and Dentofacial Orthopedics",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 6,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Pediatric and Preventive Dentistry",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 6,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Periodontology",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 5,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Oral Medicine and Radiology",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 4,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Oral and Maxillofacial Pathology and Oral Microbiology",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 4,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        },
+        {
+          "catalogueProgrammeName": "Master of Dental Surgery (MDS)",
+          "title": "MDS — Public Health Dentistry",
+          "unit": "Dental College and Hospital, Pimpri",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "NEET MDS 2026, MCC counselling; see reporting checklist and verify round matrix.",
+          "eligibility": "BDS degree/provisional certificate, registration and internship documents specified by issuer.",
+          "admissionSources": [
+            {
+              "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+              "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+              "method": "pdf",
+              "pages": [
+                23,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 2,
+          "note": "Dated prospectus intake; confirm official MCC seat matrix."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "BDS fees",
+          "catalogueProgrammeNames": [
+            "Bachelor of Dental Surgery (BDS)"
+          ],
+          "scope": "BDS general and NRI categories; programme tuition and specified charges",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              21
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 750000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 112500,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            },
+            {
+              "label": "NRI tuition",
+              "amount": 17500,
+              "currency": "USD",
+              "basis": "Annual, NRI"
+            },
+            {
+              "label": "NRI eligibility fee",
+              "amount": 2625,
+              "currency": "USD",
+              "basis": "One-time, first year, NRI"
+            },
+            {
+              "label": "Examination charge",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "Per subject, subject to change"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no unlisted hostel or living costs inferred."
+        },
+        {
+          "name": "MDS — Oral and Maxillofacial Surgery fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Oral and Maxillofacial Surgery",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 1750000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 262500,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            },
+            {
+              "label": "NRI tuition",
+              "amount": 35000,
+              "currency": "USD",
+              "basis": "Annual, NRI"
+            },
+            {
+              "label": "NRI eligibility fee",
+              "amount": 5250,
+              "currency": "USD",
+              "basis": "One-time, first year, NRI"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Prosthodontics and Crown & Bridge fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Prosthodontics and Crown & Bridge",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 1750000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 262500,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            },
+            {
+              "label": "NRI tuition",
+              "amount": 35000,
+              "currency": "USD",
+              "basis": "Annual, NRI"
+            },
+            {
+              "label": "NRI eligibility fee",
+              "amount": 5250,
+              "currency": "USD",
+              "basis": "One-time, first year, NRI"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Conservative Dentistry and Endodontics fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Conservative Dentistry and Endodontics",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 1750000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 262500,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            },
+            {
+              "label": "NRI tuition",
+              "amount": 35000,
+              "currency": "USD",
+              "basis": "Annual, NRI"
+            },
+            {
+              "label": "NRI eligibility fee",
+              "amount": 5250,
+              "currency": "USD",
+              "basis": "One-time, first year, NRI"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Orthodontics and Dentofacial Orthopedics fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Orthodontics and Dentofacial Orthopedics",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 1750000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 262500,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            },
+            {
+              "label": "NRI tuition",
+              "amount": 35000,
+              "currency": "USD",
+              "basis": "Annual, NRI"
+            },
+            {
+              "label": "NRI eligibility fee",
+              "amount": 5250,
+              "currency": "USD",
+              "basis": "One-time, first year, NRI"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Pediatric and Preventive Dentistry fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Pediatric and Preventive Dentistry",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 1550000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 232500,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Periodontology fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Periodontology",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 1000000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 150000,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Oral Medicine and Radiology fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Oral Medicine and Radiology",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 600000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 90000,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Oral and Maxillofacial Pathology and Oral Microbiology fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Oral and Maxillofacial Pathology and Oral Microbiology",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 400000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 60000,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS — Public Health Dentistry fees",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "Public Health Dentistry",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "General tuition",
+              "amount": 400000,
+              "currency": "INR",
+              "basis": "Annual, general category"
+            },
+            {
+              "label": "General eligibility fee",
+              "amount": 60000,
+              "currency": "INR",
+              "basis": "One-time, first year"
+            }
+          ],
+          "note": "Annual tuition increases by 3% as printed; no NRI price inferred where not stated."
+        },
+        {
+          "name": "MDS examination charge",
+          "catalogueProgrammeNames": [
+            "Master of Dental Surgery (MDS)"
+          ],
+          "scope": "MDS examination charge, not tuition",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://dental.dpu.edu.in/documents/Information-brochure-for-admissions-to-bds-mds-programs-2026-27.pdf",
+            "sha256": "e63ef0395361f869440aa8b7371f9bb58c00d58926b7ed3a739171fe6f8906da",
+            "method": "pdf",
+            "pages": [
+              24
+            ]
+          },
+          "fees": [
+            {
+              "label": "Examination charge",
+              "amount": 25000,
+              "currency": "INR",
+              "basis": "Per subject, subject to change"
+            }
+          ],
+          "note": "Separate charge; not included in the listed annual tuition."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-N-I-1110",
+        "name": "Dr. D. Y. Patil Vidyapeeth",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "ownership": "Deemed",
+        "website": "https://dpu.edu.in/",
+        "exactSourceMarker": "(IR-N-I-1110): https://www.nirfindia.org/Rankings/2025/DentalRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Pharmacy (B. Pharm.)",
+          "title": "Bachelor of Pharmacy (B. Pharm.)",
+          "unit": "School of Pharmaceutical Education and Research",
+          "duration": "4 years",
+          "admissionCycle": "2026–27",
+          "route": "NEET 2026 or JEE Main Paper 1 2026 preferred; qualifying merit fallback if insufficient eligible exam candidates, subject to prospectus conditions.",
+          "eligibility": "10+2 PCB or PCM, 50% aggregate in PCB/M. Minimum age 17 by 31 December 2025 as printed, an unusual date in this 2026–27 prospectus; confirm with issuer.",
+          "admissionSources": [
+            {
+              "url": "https://www.jamiahamdard.ac.in/uploads/files/prospectus_2026-2027_@_2-July.pdf",
+              "sha256": "8d3dd7a90994c7254c552e91743b6222c305cfb5f7bd379505edf02e774c6820",
+              "method": "pdf",
+              "pages": [
+                17
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Prospectus lists general and self-financing intake with conditional PCI additions; no guaranteed total inferred."
+        },
+        {
+          "catalogueProgrammeName": "M. Pharm. (Pharmaceutics)",
+          "title": "M. Pharm. (Pharmaceutics)",
+          "unit": "School of Pharmaceutical Education and Research",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "GPAT merit preferred; B.Pharm percentage if insufficient GPAT candidates, according to prospectus.",
+          "eligibility": "55% aggregate in B.Pharm theory and practical, from recognised and PCI-approved institution; sponsored category has separate experience conditions.",
+          "admissionSources": [
+            {
+              "url": "https://www.jamiahamdard.ac.in/uploads/files/prospectus_2026-2027_@_2-July.pdf",
+              "sha256": "8d3dd7a90994c7254c552e91743b6222c305cfb5f7bd379505edf02e774c6820",
+              "method": "pdf",
+              "pages": [
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 15,
+          "note": null
+        },
+        {
+          "catalogueProgrammeName": "M. Pharm. (Pharmacology)",
+          "title": "M. Pharm. (Pharmacology)",
+          "unit": "School of Pharmaceutical Education and Research",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "GPAT merit preferred; B.Pharm percentage if insufficient GPAT candidates, according to prospectus.",
+          "eligibility": "55% aggregate in B.Pharm theory and practical, from recognised and PCI-approved institution; sponsored category has separate experience conditions.",
+          "admissionSources": [
+            {
+              "url": "https://www.jamiahamdard.ac.in/uploads/files/prospectus_2026-2027_@_2-July.pdf",
+              "sha256": "8d3dd7a90994c7254c552e91743b6222c305cfb5f7bd379505edf02e774c6820",
+              "method": "pdf",
+              "pages": [
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 15,
+          "note": null
+        }
+      ],
+      "schedules": [
+        {
+          "name": "B.Pharm semester fees",
+          "catalogueProgrammeNames": [
+            "Bachelor of Pharmacy (B. Pharm.)"
+          ],
+          "scope": "Indian students, general and self-financing categories",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.jamiahamdard.ac.in/uploads/files/prospectus_2026-2027_@_2-July.pdf",
+            "sha256": "8d3dd7a90994c7254c552e91743b6222c305cfb5f7bd379505edf02e774c6820",
+            "method": "pdf",
+            "pages": [
+              17,
+              153
+            ]
+          },
+          "fees": [
+            {
+              "label": "General first semester",
+              "amount": 120250,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "General subsequent semester",
+              "amount": 100750,
+              "currency": "INR",
+              "basis": "Each subsequent semester"
+            },
+            {
+              "label": "Self-financing first semester",
+              "amount": 165250,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Self-financing subsequent semester",
+              "amount": 145750,
+              "currency": "INR",
+              "basis": "Each subsequent semester"
+            }
+          ],
+          "note": "Do not add general and self-financing categories; alternative fee scopes."
+        },
+        {
+          "name": "M.Pharm semester fees",
+          "catalogueProgrammeNames": [
+            "M. Pharm. (Pharmaceutics)",
+            "M. Pharm. (Pharmacology)"
+          ],
+          "scope": "Pharmaceutics and Pharmacology; Indian students, each programme",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.jamiahamdard.ac.in/uploads/files/prospectus_2026-2027_@_2-July.pdf",
+            "sha256": "8d3dd7a90994c7254c552e91743b6222c305cfb5f7bd379505edf02e774c6820",
+            "method": "pdf",
+            "pages": [
+              18,
+              153
+            ]
+          },
+          "fees": [
+            {
+              "label": "First semester",
+              "amount": 151250,
+              "currency": "INR",
+              "basis": "First semester per programme"
+            },
+            {
+              "label": "Subsequent semester",
+              "amount": 131750,
+              "currency": "INR",
+              "basis": "Each subsequent semester per programme"
+            }
+          ],
+          "note": "Same amounts published for each listed programme; not a summed amount."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-P-U-0107",
+        "name": "Jamia Hamdard",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Deemed",
+        "website": "https://www.jamiahamdard.edu/",
+        "exactSourceMarker": "(IR-P-U-0107): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Pharm. (Pharmacy)",
+          "title": "B.Pharm. (Pharmacy)",
+          "unit": "Pilani campus",
+          "duration": "4 years",
+          "admissionCycle": "2026–27",
+          "route": "BITSAT 2026 first-degree admission route.",
+          "eligibility": "Recognised 10+2 with at least five subjects including Physics, Chemistry, Biology/Maths, language and another subject; 75% aggregate PCB/M and 60% in each, theory and practical included.",
+          "admissionSources": [
+            {
+              "url": "https://www.bitsadmission.com/FD/downloads/BITSAT-2026_Brochure.pdf",
+              "sha256": "1f7c856dccbe696f29f028ef005dd4d1a8aa15109df43f1a00471ad4b9b699bd",
+              "method": "pdf",
+              "pages": [
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Existing first-degree 2026 fee evidence is separate; no duplicated schedule."
+        },
+        {
+          "catalogueProgrammeName": "M.Pharm. with specialization in Pharmaceutics",
+          "title": "M.Pharm. with specialization in Pharmaceutics",
+          "unit": "Pilani campus",
+          "duration": "Normally four semesters",
+          "admissionCycle": "2026–27",
+          "route": "GPAT valid 2024–26 or BITS HD entrance test per 2026–27 brochure.",
+          "eligibility": "Integrated first degree in pharmacy or equivalent; minimum 60% qualifying marks, programme-specific rules apply.",
+          "admissionSources": [
+            {
+              "url": "https://www.bitsadmission.com/HD/downloads/HD_Brochure_2026_27.pdf",
+              "sha256": "7988efd1f5b86a98a29fc27010a4f9d4daaa24b0868f837f614c70debab9b00a",
+              "method": "pdf",
+              "pages": [
+                5,
+                6,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Pilani campus explicitly listed; no other campus equivalence inferred."
+        },
+        {
+          "catalogueProgrammeName": "M.Pharm. with specialization in Pharmacology",
+          "title": "M.Pharm. with specialization in Pharmacology",
+          "unit": "Pilani campus",
+          "duration": "Normally four semesters",
+          "admissionCycle": "2026–27",
+          "route": "GPAT valid 2024–26 or BITS HD entrance test per 2026–27 brochure.",
+          "eligibility": "Integrated first degree in pharmacy or equivalent; minimum 60% qualifying marks, programme-specific rules apply.",
+          "admissionSources": [
+            {
+              "url": "https://www.bitsadmission.com/HD/downloads/HD_Brochure_2026_27.pdf",
+              "sha256": "7988efd1f5b86a98a29fc27010a4f9d4daaa24b0868f837f614c70debab9b00a",
+              "method": "pdf",
+              "pages": [
+                5,
+                6,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Pilani campus explicitly listed; no other campus equivalence inferred."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Pilani higher-degree fee schedule",
+          "catalogueProgrammeNames": [
+            "M.Pharm. with specialization in Pharmaceutics",
+            "M.Pharm. with specialization in Pharmacology"
+          ],
+          "scope": "Pilani campus, higher-degree students admitted in 2026–27",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.bitsadmission.com/HD/downloads/Fee_Structure_AY_2026-27.pdf?23052026",
+            "sha256": "53f9698fac5ef6fd65f03315d727b91ccc8a951df6f449c01ec19a892079df96",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fee",
+              "amount": 64100,
+              "currency": "INR",
+              "basis": "One-time admission"
+            },
+            {
+              "label": "Tuition semester 1",
+              "amount": 291500,
+              "currency": "INR",
+              "basis": "First semester"
+            },
+            {
+              "label": "Tuition semester 2",
+              "amount": 291500,
+              "currency": "INR",
+              "basis": "Second semester"
+            },
+            {
+              "label": "Summer tuition if applicable",
+              "amount": 102000,
+              "currency": "INR",
+              "basis": "Summer term, conditional"
+            },
+            {
+              "label": "Hostel semester 1",
+              "amount": 36000,
+              "currency": "INR",
+              "basis": "First semester, if residing"
+            },
+            {
+              "label": "Hostel semester 2",
+              "amount": 36000,
+              "currency": "INR",
+              "basis": "Second semester, if residing"
+            },
+            {
+              "label": "Summer hostel",
+              "amount": 18000,
+              "currency": "INR",
+              "basis": "Summer term, if residing"
+            },
+            {
+              "label": "Mess and electricity advance",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "Each first and second semester; adjustable"
+            },
+            {
+              "label": "Summer mess and electricity advance",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "Summer term; adjustable"
+            },
+            {
+              "label": "Other advances",
+              "amount": 12000,
+              "currency": "INR",
+              "basis": "Each first and second semester; adjustable"
+            },
+            {
+              "label": "Caution deposit",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "One-time deposit"
+            }
+          ],
+          "note": "Tuition escalates by 5% annually for the 2026 batch. Advances, lodging and tuition are distinct; not an all-inclusive total."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-P-U-0391",
+        "name": "Birla Institute of Technology  & Science -Pilani",
+        "city": "Pilani",
+        "state": "Rajasthan",
+        "ownership": "Deemed",
+        "website": "https://www.bits-pilani.ac.in/",
+        "exactSourceMarker": "(IR-P-U-0391): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelors in Pharmacy",
+          "title": "Bachelors in Pharmacy",
+          "unit": "University Institute of Pharmaceutical Sciences",
+          "duration": "4 years",
+          "admissionCycle": "2026–27",
+          "route": "P.U. CET (UG) 2026 as listed by UIPS.",
+          "eligibility": "10+2 with English and Physics, Chemistry plus Biology/Biotechnology/Mathematics, at least 50% as printed in course listing.",
+          "admissionSources": [
+            {
+              "url": "https://pharma.puchd.ac.in/show-courses.php",
+              "sha256": "ffa20cf5100978bcb8413ea86d6c1e4e0ab88a17ae22b81c88ac53eb84430ace",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "UIPS course page has older approximate fee figures. No new 2026 fee amounts asserted without a directly retrieved issuer schedule."
+        },
+        {
+          "catalogueProgrammeName": "Masters of Pharmacy in Pharmaceutics",
+          "title": "Masters of Pharmacy in Pharmaceutics",
+          "unit": "University Institute of Pharmaceutical Sciences",
+          "duration": "2 years",
+          "admissionCycle": "Official course listing (not cycle-specific)",
+          "route": "GPAT; issuer course listing specifies 70% GPAT and 30% B.Pharm marks.",
+          "eligibility": "B.Pharm from approved institution, minimum 55% with valid GPAT; UIPS states categories for PU and outside university graduates.",
+          "admissionSources": [
+            {
+              "url": "https://pharma.puchd.ac.in/show-courses.php",
+              "sha256": "ffa20cf5100978bcb8413ea86d6c1e4e0ab88a17ae22b81c88ac53eb84430ace",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Published course-page figures are not 2026-confirmed vacancies. Older fee schedule not repeated."
+        },
+        {
+          "catalogueProgrammeName": "Masters of Pharmacy in Pharmacology",
+          "title": "Masters of Pharmacy in Pharmacology",
+          "unit": "University Institute of Pharmaceutical Sciences",
+          "duration": "2 years",
+          "admissionCycle": "Official course listing (not cycle-specific)",
+          "route": "GPAT; issuer course listing specifies 70% GPAT and 30% B.Pharm marks.",
+          "eligibility": "B.Pharm from approved institution, minimum 55% with valid GPAT; UIPS states categories for PU and outside university graduates.",
+          "admissionSources": [
+            {
+              "url": "https://pharma.puchd.ac.in/show-courses.php",
+              "sha256": "ffa20cf5100978bcb8413ea86d6c1e4e0ab88a17ae22b81c88ac53eb84430ace",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Published course-page figures are not 2026-confirmed vacancies. Older fee schedule not repeated."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-P-U-0078",
+        "name": "Panjab University",
+        "city": "Chandigarh",
+        "state": "Chandigarh",
+        "ownership": "Government",
+        "website": "https://www.puchd.ac.in/",
+        "exactSourceMarker": "(IR-P-U-0078): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html."
+      }
+    }
+  ]
+}

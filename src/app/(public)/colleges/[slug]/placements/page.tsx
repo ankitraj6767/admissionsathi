@@ -1,3 +1,5 @@
+import { NonrankedPlacementEvidencePanel } from '@/components/colleges/nonranked-placement-evidence';
+import { getNonrankedPlacementEvidence } from '@/lib/nonranked-placement-evidence';
 import { RankedPlacementGapEvidencePanel } from '@/components/colleges/ranked-placement-gap-evidence';
 import { getRankedPlacementGapEvidence } from '@/lib/ranked-placement-gap-evidence';
 import { notFound } from 'next/navigation';
@@ -22,6 +24,7 @@ export default async function CollegePlacementsPage({
     const hasPlacement = hasPublishedPlacementData(placement);
     const historicalEvidence = getNirfPlacementFallback(college);
     const gapEvidence = hasPlacement || historicalEvidence ? null : getRankedPlacementGapEvidence(college);
+    const nonrankedEvidence = hasPlacement || historicalEvidence || gapEvidence ? null : getNonrankedPlacementEvidence(college);
 
     return (
         <div className="space-y-4">
@@ -52,6 +55,11 @@ export default async function CollegePlacementsPage({
             ) : gapEvidence ? (
                 <>
                     <RankedPlacementGapEvidencePanel evidence={gapEvidence} />
+                    <DataNotice note={college.dataSourceNote} />
+                </>
+            ) : nonrankedEvidence ? (
+                <>
+                    <NonrankedPlacementEvidencePanel evidence={nonrankedEvidence} />
                     <DataNotice note={college.dataSourceNote} />
                 </>
             ) : (

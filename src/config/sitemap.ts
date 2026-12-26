@@ -99,6 +99,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/telangana-eapcet-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/gujarat-acpc-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/tnea-vocational-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/karnataka-pgcet-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/karnataka-kcet-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/kerala-keam-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/kerala-architecture-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },

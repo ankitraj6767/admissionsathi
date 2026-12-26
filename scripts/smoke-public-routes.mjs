@@ -51,6 +51,7 @@ const publicChecks = [
     ['/telangana-eapcet-cutoffs', 'Telangana'],
     ['/gujarat-acpc-cutoffs', 'Gujarat'],
     ['/tnea-vocational-cutoffs', 'Vocational'],
+    ['/karnataka-pgcet-historical-ranks', 'Karnataka PGCET MBA'],
     ['/karnataka-kcet-cutoffs', 'Karnataka'],
     ['/kerala-keam-cutoffs', 'Kerala'],
     ['/kerala-architecture-historical-ranks', 'Kerala architecture last ranks'],
