@@ -7,24 +7,33 @@ import {CAT_PERCENTILE_FIELDS,compareCatPercentiles,percentileHundredths,type Ca
 const labels:Record<CatField,string>={overall:'Overall percentile',varc:'VARC percentile',dilr:'DILR percentile',qa:'QA percentile'};
 const inputStyle='mt-1 min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink focus-visible:ring-2 focus-visible:ring-navy-500';
 const blank:CatPercentiles={overall:'',varc:'',dilr:'',qa:''};
-export function CatMinimumCriteriaChecker({policies}:{policies:CatPolicy[]}){
+export function CatMinimumCriteriaChecker({policies,historicalPolicies=[]}:{policies:CatPolicy[];historicalPolicies?:CatPolicy[]}){
+    const [year,setYear]=useState<2025|2026>(2026);
     const [scores,setScores]=useState<CatPercentiles>(blank);
     const [selection,setSelection]=useState<Record<string,string>>({});
     const [query,setQuery]=useState('');
     const anyInput=CAT_PERCENTILE_FIELDS.some(field=>scores[field]!=='');
-    const valid=CAT_PERCENTILE_FIELDS.every(field=>percentileHundredths(scores[field].trim())!==null);
-    const shown=policies.filter(p=>(p.institution+' '+p.programme).toLowerCase().includes(query.trim().toLowerCase()));
+    const invalidEntered=CAT_PERCENTILE_FIELDS.some(field=>scores[field]!==''&&percentileHundredths(scores[field].trim())===null);
+    const shown=(year===2026?policies:historicalPolicies).filter(p=>(p.institution+' '+p.programme).toLowerCase().includes(query.trim().toLowerCase()));
     return <section aria-labelledby="cat-numeric-title" className="space-y-4">
         <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
-            <h2 id="cat-numeric-title" className="text-xl font-extrabold text-ink">Check your CAT 2026 numerical thresholds</h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Use the actual overall and sectional percentiles from your CAT 2026 scorecard. For a policy publishing an overall-only threshold, only the overall value is compared. Choose the exact official category row separately for each programme; category or academic-group eligibility is not inferred. The checker only applies the listed numerical limits, not additional academic, degree, raw/scaled-score, work-experience or shortlist criteria.</p>
+            <h2 id="cat-numeric-title" className="text-xl font-extrabold text-ink">Check your CAT {year} numerical thresholds</h2>
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Use the actual percentiles from your CAT {year} scorecard. The checker compares only fields explicitly listed by each policy, including overall-only and sectional-only tables. Choose the exact official category row separately for each programme; category or academic-group eligibility is not inferred. The checker only applies the listed numerical limits, not additional academic, degree, raw/scaled-score, work-experience or shortlist criteria.</p>
+            {historicalPolicies.length>0&&<div className="mt-4 rounded-xl bg-muted p-3">
+                <label htmlFor="cat-policy-edition" className="text-sm font-bold text-ink">Scorecard year / admission cycle</label>
+                <select id="cat-policy-edition" value={year} onChange={e=>{setYear(e.target.value==='2025'?2025:2026);setScores(blank);setSelection({});setQuery('');}} className={inputStyle}>
+                    <option value="2026">CAT 2026 · 2027–29 current cycle</option>
+                    <option value="2025">CAT 2025 · 2026–28 historical policies</option>
+                </select>
+                {year===2025&&<p className="mt-2 text-sm font-semibold text-amber-900">Historical reference only. Do not use these CAT 2025 figures to evaluate your CAT 2026 scorecard or predict current admission.</p>}
+            </div>}
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {CAT_PERCENTILE_FIELDS.map(field=><label key={field} htmlFor={'cat-percentile-'+field} className="text-sm font-bold text-ink">{labels[field]}
                     <input id={'cat-percentile-'+field} value={scores[field]} inputMode="decimal" autoComplete="off" maxLength={6}
                         onChange={e=>setScores(previous=>({...previous,[field]:e.target.value.slice(0,6)}))} placeholder="0–100" className={inputStyle}/>
                 </label>)}
             </div>
-            {anyInput&&!valid&&<p role="status" className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">Enter valid percentiles from 0 to 100 with up to two decimal places. Usually all four are needed; overall-only policies require only overall. A blank is not zero.</p>}
+            {invalidEntered&&<p role="status" className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">Enter valid percentiles from 0 to 100 with up to two decimal places. Only the fields listed in the selected source row are required. A blank is not zero.</p>}
             <p className="mt-3 text-xs text-ink-soft">Scores and selected categories stay in browser memory. Nothing is submitted and no marks-to-rank estimate is calculated.</p>
             <button type="button" onClick={()=>{setScores(blank);setSelection({});}} className="mt-3 min-h-11 rounded-xl border border-line px-3 text-sm font-bold text-navy-700">Clear personal inputs</button>
         </div>
@@ -40,8 +49,9 @@ export function CatMinimumCriteriaChecker({policies}:{policies:CatPolicy[]}){
                     const row=index>=0?p.rows[index]:undefined;
                     const result=row&&anyInput?compareCatPercentiles(scores,row,p.minimumWording):null;
                     const overallOnly=row?.varc===null&&row?.dilr===null&&row?.qa===null;
+                    const sectionsOnly=row?.overall===null;
                     return <li key={p.id} className="flex min-w-0 flex-col rounded-2xl border border-line bg-card p-4">
-                        <p className="text-xs font-bold text-navy-700">2027–29 · CAT 2026 · official policy</p>
+                        <p className="text-xs font-bold text-navy-700">{p.academicCycle.replace('-','–')} · CAT {p.examYear} · {p.examYear===2025?'historical official policy':'official policy'}</p>
                         <h3 className="mt-1 text-lg font-extrabold text-ink">{p.institution}</h3>
                         <p className="text-sm font-semibold text-ink">{p.programme}</p>
                         <p className="mt-1 text-xs text-ink-soft">{p.stage}</p>
@@ -58,8 +68,8 @@ export function CatMinimumCriteriaChecker({policies}:{policies:CatPolicy[]}){
                             {row.class10Minimum!==undefined&&row.class12Minimum!==undefined&&<p className="mt-2 text-xs text-ink-soft">Also listed: Class X {row.class10Minimum}% and XII {row.class12Minimum}% minimums (not checked here; consult exceptions).</p>}
                         </div>:<p className="mt-3 text-xs text-ink-soft">Select a source row to see its published thresholds.</p>}
                         <div aria-live="polite">
-                            {result?.status==='numerical-minimums-reached'&&<p className="mt-3 rounded-lg bg-green-50 p-2 text-sm font-bold text-green-800">{overallOnly?'Listed overall numerical minimum reached; sectional thresholds are not listed in this table.':'All four listed numerical minimums reached.'} This is not an eligibility, shortlist or admission result.</p>}
-                            {result?.status==='invalid-input'&&<p className="mt-3 text-xs text-ink-soft">Enter {overallOnly?'the overall percentile':'all four percentiles'} to check this row.</p>}
+                            {result?.status==='numerical-minimums-reached'&&<p className="mt-3 rounded-lg bg-green-50 p-2 text-sm font-bold text-green-800">{overallOnly?'Listed overall numerical minimum reached; sectional thresholds are not listed in this table.':sectionsOnly?'Listed sectional numerical minimums reached; an overall threshold is not listed in this table.':'All four listed numerical minimums reached.'} This is not an eligibility, shortlist or admission result.</p>}
+                            {result?.status==='invalid-input'&&<p className="mt-3 text-xs text-ink-soft">Enter {overallOnly?'the overall percentile':sectionsOnly?'all three sectional percentiles':'all four percentiles'} to check this row.</p>}
                             {result?.status==='below-listed-minimum'&&<p className="mt-3 rounded-lg bg-amber-50 p-2 text-sm font-bold text-amber-900">Below listed minimum: {result.below.map(field=>labels[field]).join(', ')}.</p>}
                             {result?.status==='at-source-boundary'&&<p className="mt-3 rounded-lg bg-amber-50 p-2 text-sm font-bold text-amber-900">At a listed boundary ({result.equal.map(field=>labels[field]).join(', ')}). The source says “above”; verify the exact rule with the issuer.</p>}
                         </div>

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "scope": "Official institutional or ministry source references for campus support and learning facilities, historical and scope limitations stated; no current access or availability claims.",
+  "institutions": [
+    {
+      "sourceId": "issuer-aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "city": "Mangalagiri",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiimsmangalagiri.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsmangalagiri.edu.in/service-opd/",
+      "campusScope": "Institute-issued Hostel Committee order dated 20 November 2025, PDF p2; role and remit only, not room allotment",
+      "items": [
+        {
+          "kind": "residence",
+          "title": "Hostel committee remit",
+          "detail": "The office order assigns the committee responsibility for accommodation oversight, dining arrangements, room allocation records and student hostel grievances. Existing room availability, eligibility and fees are unverified.",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/02/Office-Order-Reconstitution-of-Hostel-Committee.pdf#page=2",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-pandit-ravishankar-shukla-university",
+      "institutionName": "Pandit Ravishankar Shukla University",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.prsu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3",
+      "locationSource": "https://www.prsu.ac.in/frontend/web/theme/files/CGUNGN10085_4.7.2025_SSR_After_DVV.pdf#page=12",
+      "campusScope": "Historical university AQAR report page 40/114, timestamp 1 February 2025; full PDF link opened but page rendering unavailable, indexed exact page text reviewed",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and accessibility resources",
+          "detail": "The institution's historical report describes an online public catalogue, circulation system, digitised theses and assistive reading equipment. The current equipment, access and subscriptions are not verified.",
+          "sourceUrl": "https://www.prsu.ac.in/backend/web/theme/iqac_uploads/05022025123936.pdf#page=40",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-raebareli",
+      "institutionName": "All India Institute of Medical Sciences Raebareli",
+      "city": "Raebareli",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsrbl.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index4.php?font=Normal&lang=1&level=0&lid=108&linkid=81",
+      "locationSource": "https://recruitment.aiimsrbl.edu.in/",
+      "campusScope": "Official AIIMSRBL general support and grievance portal; student-specific categories and remit not independently established",
+      "items": [
+        {
+          "kind": "support",
+          "title": "Institution support and grievance portal",
+          "detail": "The institute's support website provides a ticket submission form. The eligible user groups, response time and issue categories are not asserted. No ticket was submitted.",
+          "sourceUrl": "https://www.support.aiimsrbl.edu.in/home",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-rajkot",
+      "institutionName": "All India Institute of Medical Sciences Rajkot",
+      "city": "Khandheri",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsrajkot.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://recruite.aiimsrajkot.edu.in/contact",
+      "campusScope": "Historical Ministry of Health and Family Welfare press release, 10 August 2024, visit to AIIMS Rajkot at Para Pipaliya; no inference about current Khandheri campus access",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "Institutional research facility reference",
+          "detail": "The ministry report documents the inauguration of a research and diagnostic laboratory during a campus visit. Current academic student access, operation and clinical services are not established.",
+          "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2044135&lang=2&reg=3",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kashmir",
+      "institutionName": "Central University of Kashmir",
+      "city": "Ganderbal",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://cukashmir.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cukashmir.ac.in/",
+      "campusScope": "Institution-level official journal platform; not a physical library or individual access claim",
+      "items": [
+        {
+          "kind": "learning",
+          "title": "University journals platform",
+          "detail": "The university portal provides references to its Law Review and Department of Education research journal. No campus-specific library holdings or student publishing entitlement are inferred.",
+          "sourceUrl": "https://publications.cukashmir.ac.in/index.php/index/index",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vinoba-bhave-university",
+      "institutionName": "Vinoba Bhave University",
+      "city": "Hazaribag",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.vbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_State_University_List.pdf#page=7",
+      "locationSource": "https://www.vbu.ac.in/about_us",
+      "campusScope": "Institution-level electronic resources portal; off-campus service is expressly for faculty, not a student entitlement",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University electronic-resource directory",
+          "detail": "The official library-domain portal lists electronic publications and describes remote access for faculty members. Current access to any particular subscription or entitlement is unverified.",
+          "sourceUrl": "https://library.vbu.ac.in/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-assam-kaziranga-university",
+      "institutionName": "The Assam Kaziranga University",
+      "city": "Jorhat",
+      "state": "Assam",
+      "ownership": "Private",
+      "officialWebsite": "https://www.kazirangauniversity.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+      "locationSource": "https://www.kazirangauniversity.in/",
+      "campusScope": "Institution-issued alternate domain kzu.ac.in, independently confirmed exact university and Koraikhowa, NH-37, Jorhat campus via official contact page; undated library description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library and digital catalogue",
+          "detail": "The university library page describes academic resources and links to a public catalogue and digital library. Historical calendar and opening hours are not represented as current.",
+          "sourceUrl": "https://kzu.ac.in/library",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

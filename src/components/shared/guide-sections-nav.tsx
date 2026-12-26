@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { IntentPrefetchLink } from '@/components/ui/intent-prefetch-link';
+import { publicPrefetchMode } from '@/lib/public-link-prefetch';
 
 export function GuideSectionsNav({ label, links }: { label: string; links: readonly { label: string; href: string }[] }) {
     const pathname = usePathname() ?? '';
@@ -28,18 +30,14 @@ export function GuideSectionsNav({ label, links }: { label: string; links: reado
                 <ul className="flex min-w-max items-center gap-1">
                     {links.map((item) => {
                         const active = pathname === item.href;
-                        return (
-                            <li key={item.href}>
-                                <Link
-                                    href={item.href}
-                                    prefetch={false}
-                                    aria-current={active ? 'page' : undefined}
-                                    className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-navy-500 ${active ? 'bg-navy text-white' : 'text-ink-soft hover:bg-navy-50 hover:text-navy-700'}`}
-                                >
-                                    {item.label}
-                                </Link>
-                            </li>
-                        );
+                        const eligible = /^(?:\/courses\/|\/exams\/|\/colleges\/course\/)/.test(item.href)
+                            && publicPrefetchMode(item.href) === 'intent';
+                        const props = { href: item.href, 'aria-current': active ? 'page' as const : undefined,
+                            className: `inline-flex min-h-11 items-center whitespace-nowrap rounded-xl px-3 text-[13px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-navy-500 ${active ? 'bg-navy text-white' : 'text-ink-soft hover:bg-navy-50 hover:text-navy-700'}`,
+                            children: item.label };
+                        return <li key={item.href}>{eligible
+                            ? <IntentPrefetchLink {...props} intentEnabled={!active} />
+                            : <Link {...props} prefetch={false} />}</li>;
                     })}
                 </ul>
             </div>

@@ -33,6 +33,12 @@ describe('strict login route resume',()=>{
         expect(safeLoginReturn('/admin/exams/source-review?check=1&q=PRIVATE&page=2')).toBe('/admin/exams/source-review?page=2');
         expect(safeLoginReturn('/admin/exams/source-review/anything')).toBe('/account');
     });
+    it('resumes NMC reference review only at the exact source-only route',()=>{
+        expect(safeLoginReturn('/admin/programmes/coverage/nmc-pg?check=1&profile=private')).toBe('/admin/programmes/coverage/nmc-pg');
+        expect(safeLoginReturn('/admin/programmes/coverage/nmc-pg/other')).toBe('/account');
+        expect(safeLoginReturn('/admin/catalogue-quality/evidence-requests?college=public-college&token=private')).toBe('/admin/catalogue-quality/evidence-requests');
+        expect(safeLoginReturn('/admin/catalogue-quality/evidence-requests/other')).toBe('/account');
+    });
     it('Auth.js post-auth callback rejects external/ambiguous origins and preserves explicit logout home',()=>{
         const base='https://actual-app.example.com';
         for(const input of ['https://evil.example.com/dashboard','//evil.example.com','/\\evil.example.com','javascript:alert(1)',base+'.evil.com/dashboard',base+'@evil.example.com/dashboard',base+'/dashboard/../api/auth/signout'])expect(safeAuthCallbackRedirect(input,base)).toBe(base+'/account');

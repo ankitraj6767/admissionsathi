@@ -23,6 +23,7 @@ urls={
 'iimam-ba':'https://iimamritsar.ac.in/academics/mba-ba/admission-process',
 'iimam-hr':'https://www.iimamritsar.ac.in/academics/mba-hr/admission-process',
 'iimr':'https://www.iimrohtak.ac.in/panel/assets/images/prospectus/17982697367201.pdf',
+'iimk-finance':'https://iimk.ac.in/uploads/programsmenu/PGP-Finance%20Admissions%20Policy_2027-2029%20Batch_20261208041642.pdf',
 }
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def extract_pdf(key,page,title,labels,columns,stop):
@@ -122,8 +123,14 @@ data,h=extract_pdf('iimr',6,'Table-1: Minimum eligibility criteria based on CAT 
 policy('iimr-pgp','IIM Rohtak','PGP','iimr',6,h,'Stage I aggregate percentile registration minimum (Table 1)',
  'The source lists overall percentile only in Table 1. It explicitly states that reaching this registration threshold does not ensure a PI shortlist. Separate application, interview, diversity and final selection rules apply.',
  [row(label,None,None,None,v[0]) for label,v in data])
-assert len(policies)==14
-assert sum(len(p['rows']) for p in policies)==98
+data,h=extract_pdf('iimk-finance',1,'Table 1: Minimum Eligibility Criteria',['GEN','OBC-NCL/EWS','SC','ST/PwD'],5,'*The percentage')
+finance_text=subprocess.run(['pdftotext','-layout','-f','1','-l','1',str(root/'iimk-finance.pdf'),'-'],capture_output=True,text=True,check=True).stdout
+assert 'PGP-Finance Admissions Policy and Procedure for 2027-2029 Batch' in finance_text and 'CAT 2026' in finance_text and 'higher than the minimum specified' in finance_text
+policy('iimk-pgp-finance','IIM Kozhikode','PGP-Finance','iimk-finance',1,h,'Stage 1 registration sectional eligibility (Table 1 and footnote)',
+ 'All sectional percentiles must be higher than the listed minimums (footnote 2); the table has no overall percentile minimum. Positive scaled scores, Class X/XII minimums, degree or professional-qualification criteria and pre-interview registration also apply. Only the CAT route is compared here; no interview call is inferred.',
+ [row(label,v[2],v[1],v[0],None,class10=v[3],class12=v[4]) for label,v in data],True)
+assert len(policies)==15
+assert sum(len(p['rows']) for p in policies)==102
 result=dict(schemaVersion=1,reviewedOn='2026-12-27',exam='CAT 2026',academicCycle='2027-29',policies=policies)
 args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
 print('Institutions',len({p['institution'] for p in policies}),'programme policies',len(policies),'exact minimum criteria rows',sum(len(p['rows']) for p in policies))

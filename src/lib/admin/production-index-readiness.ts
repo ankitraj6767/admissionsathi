@@ -1,3 +1,4 @@
+import { EVIDENCE_REQUEST_INDEX, EVIDENCE_REQUEST_PARTIAL } from '@/lib/evidence-requests';
 import { AuthorizationError, can, isStaff, type SessionActor } from '@/lib/auth/rbac';
 
 export type IndexReadinessActor = Pick<SessionActor, 'roles' | 'permissions'>;
@@ -60,6 +61,7 @@ export const INDEX_READINESS_GROUPS = [
             spec('CounsellingBooking', { user: 1, scheduledAt: -1 }, 'Account booking history', { name: 'student_booking_history_v1' }),
             spec('SavedItem', { user: 1, entityType: 1, entityId: 1 }, 'Unique account saved item', unique),
             spec('SavedItem', { user: 1, createdAt: -1 }, 'Account saved item history'),
+            spec('SavedItem', { entityType: 1, entityId: 1 }, 'Bounded aggregate evidence-request queue by college', { name: EVIDENCE_REQUEST_INDEX, partialFilterExpression: EVIDENCE_REQUEST_PARTIAL }),
             spec('PredictionSession', { user: 1 }, 'Account predictor history'),
             spec('ReviewSubmissionGuard', { expiresAt: 1 }, 'Expired review lease cleanup', { name: 'review_guard_expiry', expireAfterSeconds: 0 }),
         ],

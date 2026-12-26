@@ -31,8 +31,8 @@ const ENTRIES = {
     'cat-college-predictor': {
         exam: 'CAT',
         href: '/cat-minimum-percentile-criteria',
-        source: 'Eight IIM admission policies • 2027–29 intake',
-        scope: 'Check officially published overall and, where published, sectional percentile requirements for selected programmes. Meeting minimum requirements does not establish shortlist or admission eligibility.',
+        source: 'Eight IIMs • current 2027–29 policy evidence',
+        scope: 'Check officially published overall and/or sectional percentile requirements for selected programmes. Separate historical policies are labelled by CAT year. Meeting minimum requirements does not establish shortlist or admission eligibility.',
         action: 'Check IIM minimum percentile criteria',
     },
     'clat-college-predictor': {

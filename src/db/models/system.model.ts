@@ -1,5 +1,6 @@
 import 'server-only';
 import { Schema, type Model, type Types } from 'mongoose';
+import { evidenceRequestsSchema, EVIDENCE_REQUEST_INDEX, EVIDENCE_REQUEST_PARTIAL, type EvidenceRequests } from '@/lib/evidence-requests';
 import { applicationProgressSchema, type ApplicationProgress } from '@/lib/application-progress';
 import { NOTIFICATION_CHANNELS, SEARCH_ENTITY_TYPES } from '@/config/constants';
 import { auditPlugin, baseSchemaOptions, registerModel, statusField } from './shared/base';
@@ -235,6 +236,7 @@ export interface SavedItemDoc {
     entitySlug: string;
     note?: string;
     applicationProgress?: ApplicationProgress;
+    evidenceRequests?: EvidenceRequests;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -252,12 +254,14 @@ const savedItemSchema = new Schema<SavedItemDoc>(
         entitySlug: { type: String, required: true, trim: true },
         note: { type: String, trim: true, maxlength: 600 },
         applicationProgress: { type: Schema.Types.Mixed, default: undefined, select: false, validate: (value: unknown) => applicationProgressSchema.safeParse(value).success },
+        evidenceRequests: { type: Schema.Types.Mixed, default: undefined, select: false, validate: (value: unknown) => evidenceRequestsSchema.safeParse(value).success },
     },
     baseSchemaOptions,
 );
 
 savedItemSchema.index({ user: 1, entityType: 1, entityId: 1 }, { unique: true });
 savedItemSchema.index({ user: 1, createdAt: -1 });
+savedItemSchema.index({ entityType: 1, entityId: 1 }, { name: EVIDENCE_REQUEST_INDEX, partialFilterExpression: EVIDENCE_REQUEST_PARTIAL });
 
 export const SavedItem = registerModel<SavedItemDoc, Model<SavedItemDoc>>(
     'SavedItem',

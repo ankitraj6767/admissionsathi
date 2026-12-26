@@ -11,6 +11,7 @@ import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
 import { formatReadinessNoticeTiming, readinessCalendarChoicesForNotice, uniqueReadinessCalendarChoices } from '@/lib/readiness-notice-calendar';
 import { readinessNoteRevision } from '@/lib/readiness-note';
+import { parseStoredEvidenceRequests } from '@/lib/evidence-requests';
 import { parseStoredApplicationProgress } from '@/lib/application-progress';
 import { matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
 import { safeRecordedProgrammeSource } from '@/lib/programme-source-policy';
@@ -18,7 +19,7 @@ import { logger } from '@/lib/logger';
 
 export function presentReadinessCollege(saved: ReadinessSavedCollege, college: ReadinessLiveCollege | undefined, today: string) {
     const note = typeof saved.note === 'string' ? saved.note : '';
-    const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note), applicationProgress: parseStoredApplicationProgress(saved.applicationProgress) };
+    const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note), applicationProgress: parseStoredApplicationProgress(saved.applicationProgress), evidenceRequests: parseStoredEvidenceRequests(saved.evidenceRequests) };
     const slug = readinessCollegeSlug(college?.slug);
     if (!college || !slug || String(college._id) !== String(saved.entityId) || college.status !== 'published' || college.isDeleted === true
         || (DEMO_COLLEGE_SLUGS.includes(slug) && college.dataSourceNote === DEMO_DATA_NOTICE)) {

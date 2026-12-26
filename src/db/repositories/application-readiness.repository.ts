@@ -15,6 +15,7 @@ export interface ReadinessSavedCollege {
     entityName: string;
     note?: string | null;
     applicationProgress?: unknown;
+    evidenceRequests?: unknown;
 }
 export interface ReadinessLiveProgramme {
     _id: Types.ObjectId;
@@ -42,7 +43,7 @@ export interface ReadinessLiveCollege {
 export async function readSavedReadinessPage(userId: string, page: number) {
     await connectToDatabase();
     const rows = await SavedItem.find({ user: userId, entityType: 'college' })
-        .select('_id entityId entityName note +applicationProgress')
+        .select('_id entityId entityName note +applicationProgress +evidenceRequests')
         .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * READINESS_PAGE_SIZE).limit(READINESS_PAGE_SIZE + 1)
         .maxTimeMS(8_000).lean<ReadinessSavedCollege[]>().exec();

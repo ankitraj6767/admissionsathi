@@ -1,0 +1,1218 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official issuer-sourced Indian admission exam identity cohort 7; actual distinct admission families, exact calendar scope and no duplicate subject papers.",
+  "notes": [
+    "NLSAT, JAIN JET, Chandigarh CUCET and design tests are each one family despite subject papers, cycles, phases and interviews.",
+    "IIMB UG admission test is distinct from IIMB DBE. Calicut CU-CET is distinct from Chandigarh and NTA CUET. Historical TISS Non-CUET exam was for notified vacant seats only.",
+    "No invented 2027 recurrence, eligibility, ranking, fee or deadline. Course candidates and institution references require exact canonical matching before production publication. No DB writes."
+  ],
+  "exams": [
+    {
+      "slug": "nlsat",
+      "name": "National Law School Admissions Test",
+      "shortName": "NLSAT",
+      "examYear": 2027,
+      "conductingBody": "National Law School of India University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.nls.ac.in/",
+      "identitySource": "https://www.nls.ac.in/news-events/nlsat-2027-admissions-notification/",
+      "purpose": "Issuer groups separate programme components into one NLSAT family for BA (Hons), three-year LLB (Hons), MPP and PhD. Not CLAT or NLSAT International.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.nls.ac.in/news-events/nlsat-2027-admissions-notification/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "National Law School of India University",
+          "programmes": "BA (Hons), three-year LLB (Hons), MPP and Ph.D.",
+          "sourceUrl": "https://www.nls.ac.in/news-events/nlsat-2027-admissions-notification/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2027-03-23T23:59:00+05:30",
+          "sourceUrl": "https://www.nls.ac.in/news-events/nlsat-2027-admissions-notification/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2027-04-25",
+          "sourceUrl": "https://www.nls.ac.in/news-events/nlsat-2027-admissions-notification/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iimb-ug-admission-test",
+      "name": "IIM Bangalore Undergraduate Admission Test",
+      "shortName": "IIMB UG Admission Test",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Bangalore",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ug.iimb.ac.in/",
+      "identitySource": "https://ug.iimb.ac.in/ug-admissions-2027/",
+      "purpose": "Domestic on-campus undergraduate route for B.Sc. Honours Data Sciences and Economics, distinct from IIMB DBE entrance. Interviews are tentatively in the second and third weeks of January 2027; offers/waitlist tentatively third week of February, with no exact dates inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Bangalore",
+          "programmes": "B.Sc. Honours Data Sciences and Economics",
+          "sourceUrl": "https://ug.iimb.ac.in/ug-admissions-2027/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Domestic application window",
+          "date": "2026-08-17",
+          "sourceUrl": "https://ug.iimb.ac.in/ug-admissions-2027/",
+          "tentative": false,
+          "endDate": "2026-10-17"
+        },
+        {
+          "key": "exam",
+          "event": "UG admission test for 2027 intake",
+          "date": "2026-11-15",
+          "sourceUrl": "https://ug.iimb.ac.in/ug-admissions-2027/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "udit-udat",
+      "name": "UDIT Design Aptitude Test",
+      "shortName": "UDIT uDAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Art and Design (now UDIT)",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.iiad.edu.in/",
+      "identitySource": "https://www.iiad.edu.in/ADMISSIONS/",
+      "purpose": "Official 2027–28 IIAD/UDIT admissions schedule; written aptitude assessment and portfolio/interview screening, not separate tests per round.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Art and Design (now UDIT)",
+          "programmes": "B.Des and M.Des applicants",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply1-last",
+          "event": "Round 1 application deadline",
+          "date": "2026-11-30",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false
+        },
+        {
+          "key": "exam1",
+          "event": "Round 1 examination",
+          "date": "2026-12-05",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false,
+          "endDate": "2026-12-06"
+        },
+        {
+          "key": "apply2-last",
+          "event": "Round 2 application deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false
+        },
+        {
+          "key": "exam2",
+          "event": "Round 2 examination",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "apply3-last",
+          "event": "Round 3 application deadline",
+          "date": "2027-03-25",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false
+        },
+        {
+          "key": "exam3a",
+          "event": "Round 3 first test day",
+          "date": "2027-04-02",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false
+        },
+        {
+          "key": "exam3b",
+          "event": "Round 3 second test day",
+          "date": "2027-04-04",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false
+        },
+        {
+          "key": "apply4-last",
+          "event": "Round 4 UG application deadline",
+          "date": "2027-05-20",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false
+        },
+        {
+          "key": "exam4",
+          "event": "Round 4 UG examination",
+          "date": "2027-05-22",
+          "sourceUrl": "https://www.iiad.edu.in/ADMISSIONS/",
+          "tentative": false,
+          "endDate": "2027-05-23"
+        }
+      ]
+    },
+    {
+      "slug": "wudat",
+      "name": "World University of Design Aptitude Test",
+      "shortName": "WUDAT",
+      "examYear": 2027,
+      "conductingBody": "World University of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://worlduniversityofdesign.ac.in/",
+      "identitySource": "https://worlduniversityofdesign.ac.in/blog/design-entrance-exams-in-india/",
+      "purpose": "Issuer identifies WUDAT 2027 as online aptitude test for applicable UG/PG routes. Art/design/general papers are one family; recognized external scores may substitute in selected routes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://worlduniversityofdesign.ac.in/faq-admissions.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "World University of Design",
+          "programmes": "Applicable undergraduate and postgraduate programmes",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/blog/design-entrance-exams-in-india/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Registration deadline",
+          "date": "2026-12-26",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/blog/design-entrance-exams-in-india/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online aptitude test",
+          "date": "2027-01-02",
+          "sourceUrl": "https://worlduniversityofdesign.ac.in/blog/design-entrance-exams-in-india/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "parul-pudat",
+      "name": "Parul University Design Aptitude Test",
+      "shortName": "PU-DAT",
+      "examYear": 2027,
+      "conductingBody": "Parul University, Parul Institute of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.paruluniversity.ac.in/",
+      "identitySource": "https://www.paruluniversity.ac.in/pid/admissions/",
+      "purpose": "Single design aptitude selection family with two advertised examination dates, not separate exam identities.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Parul University, Parul Institute of Design",
+          "programmes": "Design institute admission route",
+          "sourceUrl": "https://www.paruluniversity.ac.in/pid/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2027-01-15",
+          "sourceUrl": "https://www.paruluniversity.ac.in/pid/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "exam1",
+          "event": "First examination date",
+          "date": "2027-01-23",
+          "sourceUrl": "https://www.paruluniversity.ac.in/pid/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "exam2",
+          "event": "Second examination date",
+          "date": "2027-01-26",
+          "sourceUrl": "https://www.paruluniversity.ac.in/pid/admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "chandigarh-cucet",
+      "name": "Chandigarh University Common Entrance Test",
+      "shortName": "Chandigarh CUCET",
+      "examYear": 2027,
+      "conductingBody": "Chandigarh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cucet.cuchd.in/",
+      "identitySource": "https://cucet.cuchd.in/",
+      "purpose": "Institutional entrance-cum-scholarship examination, not NTA CUET or Calicut CU-CET. Exam slots and phases remain one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cucet.cuchd.in/application-process.php",
+        "https://cucet.cuchd.in/faq.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chandigarh University",
+          "programmes": "Applicable UG and PG programmes",
+          "sourceUrl": "https://cucet.cuchd.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jain-jet",
+      "name": "JAIN Entrance Test",
+      "shortName": "JAIN JET",
+      "examYear": 2027,
+      "conductingBody": "JAIN (Deemed-to-be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.jainuniversity.ac.in/",
+      "identitySource": "https://www.jainuniversity.ac.in/jet-ug",
+      "purpose": "One university JET family for UG, PG and MBA admissions, with distinct programme-specific question patterns and alternatives. Dates below are for the PG route excluding MBA and M.Tech.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.jainuniversity.ac.in/jet-pg",
+        "https://www.jainuniversity.ac.in/jet-mba"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.jainuniversity.ac.in/jet-ug"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.jainuniversity.ac.in/jet-ug"
+        },
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.jainuniversity.ac.in/jet-ug"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "JAIN (Deemed-to-be University)",
+          "programmes": "Applicable UG and PG programmes",
+          "sourceUrl": "https://www.jainuniversity.ac.in/jet-ug"
+        }
+      ],
+      "events": [
+        {
+          "key": "pg-exam",
+          "event": "PG written test (excluding MBA and M.Tech)",
+          "date": "2027-02-03",
+          "sourceUrl": "https://www.jainuniversity.ac.in/jet-pg",
+          "tentative": false
+        },
+        {
+          "key": "pg-interview",
+          "event": "PG interview (excluding MBA and M.Tech)",
+          "date": "2027-02-04",
+          "sourceUrl": "https://www.jainuniversity.ac.in/jet-pg",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "soa-saat",
+      "name": "Siksha O Anusandhan Admission Test",
+      "shortName": "SAAT",
+      "examYear": 2027,
+      "conductingBody": "Siksha O Anusandhan (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.admission.soa.ac.in/",
+      "identitySource": "https://www.admission.soa.ac.in/saat",
+      "purpose": "Issuer describes institutional multiple-choice admission test including eligible lateral-entry routes. Not a substitute for regulated national medical admission tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Siksha O Anusandhan (Deemed to be University)",
+          "programmes": "Applicable university and lateral-entry programmes",
+          "sourceUrl": "https://www.admission.soa.ac.in/saat"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "shobhit-sunet",
+      "name": "Shobhit University National Entrance and Scholarship Test",
+      "shortName": "SUNET",
+      "examYear": 2027,
+      "conductingBody": "Shobhit University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.shobhituniversity.ac.in/",
+      "identitySource": "https://www.shobhituniversity.ac.in/sunet.php",
+      "purpose": "Official unified 2027–28 admission and merit-linked scholarship test; recognized national/state exam routes may also be accepted. Scholarship is first-year tuition only as specified by issuer.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/sunet.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Shobhit University",
+          "programmes": "Applicable engineering and other admission programmes",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/sunet.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "graphic-era-gecet",
+      "name": "Graphic Era Common Entrance Test",
+      "shortName": "GECET",
+      "examYear": 2027,
+      "conductingBody": "Graphic Era (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://geu.ac.in/",
+      "identitySource": "https://geu.ac.in/admissions/btech",
+      "purpose": "Official 2027 B.Tech admission states GECET as alternative to qualifying merit or applicable national exam scores. Do not carry older 2026 test dates into 2027.",
+      "aliases": [],
+      "additionalSources": [
+        "https://geu.ac.in/admissions/gecet",
+        "https://apply.geu.ac.in/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://geu.ac.in/admissions/btech"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Graphic Era (Deemed to be University)",
+          "programmes": "Applicable undergraduate and postgraduate programmes",
+          "sourceUrl": "https://geu.ac.in/admissions/btech"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "invertis-iucet",
+      "name": "Invertis University Common Entrance Test",
+      "shortName": "IUCET",
+      "examYear": 2027,
+      "conductingBody": "Invertis University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.invertisuniversity.ac.in/",
+      "identitySource": "https://www.invertisuniversity.ac.in/Admission/entrance-examinations",
+      "purpose": "University names its 2027 common online entrance and scholarship test for applicable UG, PG and diploma programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.invertisuniversity.ac.in/Admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Invertis University",
+          "programmes": "Applicable undergraduate, postgraduate and diploma programmes",
+          "sourceUrl": "https://www.invertisuniversity.ac.in/Admission/entrance-examinations"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "aifset",
+      "name": "All India Forensic Science Entrance Test",
+      "shortName": "AIFSET",
+      "examYear": 2027,
+      "conductingBody": "All India Forensic Science Entrance Test organizer",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.aifset.com/",
+      "identitySource": "https://www.aifset.com/",
+      "purpose": "Private multi-institution forensic science admission test for B.Sc./M.Sc. programmes; not the NFSU admission test. Invertis confirms acceptance for B.Sc. Forensic Science. Rolling exam attempts are not separate families; current dates omitted because different portal snapshots differ.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.invertisuniversity.ac.in/Admission/entrance-examinations"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Invertis University",
+          "programmes": "B.Sc. Forensic Science",
+          "sourceUrl": "https://www.invertisuniversity.ac.in/Admission/entrance-examinations"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "tiss-non-cuet-pg-entrance",
+      "name": "TISS Non-CUET Postgraduate Entrance Test",
+      "shortName": "TISS Non-CUET PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Tata Institute of Social Sciences",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admissions.tiss.ac.in/",
+      "identitySource": "https://admissions.tiss.ac.in/view/5/admissions/ma-admissions/admissions-to-masters-programmes-non-cuet-route-fo/",
+      "purpose": "Historical separate online proctored examination for specifically notified vacant postgraduate seats, not general TISS admissions or a promise of recurrence.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tata Institute of Social Sciences",
+          "programmes": "Selected vacant PG seats under non-CUET route",
+          "sourceUrl": "https://admissions.tiss.ac.in/view/5/admissions/ma-admissions/admissions-to-masters-programmes-non-cuet-route-fo/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2026-07-27",
+          "sourceUrl": "https://admissions.tiss.ac.in/view/5/admissions/ma-admissions/admissions-to-masters-programmes-non-cuet-route-fo/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online proctored examination",
+          "date": "2026-07-30T14:00:00+05:30",
+          "sourceUrl": "https://admissions.tiss.ac.in/view/5/admissions/ma-admissions/admissions-to-masters-programmes-non-cuet-route-fo/",
+          "tentative": false,
+          "endDate": "2026-07-30T15:15:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "up-get",
+      "name": "Uttar Pradesh GNM Entrance Test",
+      "shortName": "UPGET",
+      "examYear": 2026,
+      "conductingBody": "Atal Bihari Vajpayee Medical University, Uttar Pradesh",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://abvmuup.edu.in/",
+      "identitySource": "https://abvmuup.edu.in/downloads/UPGET-2026.pdf#page=1",
+      "purpose": "State centralized GNM training admission route in official 2026–27 notice; distinct from B.Sc Nursing CNET. No exact test date asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://abvmuup.edu.in/news-updates.php"
+      ],
+      "courseLinks": [
+        {
+          "slug": "gnm",
+          "name": "GNM (General Nursing & Midwifery)",
+          "level": "Diploma",
+          "sourceUrl": "https://abvmuup.edu.in/downloads/UPGET-2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ignou-bed-entrance",
+      "name": "IGNOU Bachelor of Education Entrance Test",
+      "shortName": "IGNOU B.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indira Gandhi National Open University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ignou.ac.in/",
+      "identitySource": "https://studentservices.ignou.ac.in/BED_result/BEd_Entrance_Res2026.asp",
+      "purpose": "Official 2026 entrance-result page identifies the separate B.Ed admission test for January 2026 session. Counselling depends on region/cluster merit and seat availability; no individual data retained.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://studentservices.ignou.ac.in/BED_result/BEd_Entrance_Res2026.asp"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indira Gandhi National Open University",
+          "programmes": "B.Ed January 2026 admission route",
+          "sourceUrl": "https://studentservices.ignou.ac.in/BED_result/BEd_Entrance_Res2026.asp"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kerala-university-css-fyugp-entrance",
+      "name": "University of Kerala CSS Four-Year Undergraduate Entrance Examination",
+      "shortName": "Kerala University CSS FYUGP Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Kerala",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.keralauniversity.ac.in/",
+      "identitySource": "https://admissions.keralauniversity.ac.in/cssug2026/pdfs/fyugp_entrance_exam_timetable_2026.pdf#page=1",
+      "purpose": "Separate teaching-departments entrance route, not the general qualifying-mark affiliated college allotment. All subject papers in the issuer timetable are one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.keralauniversity.ac.in/cssug2026/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/cssug2026/pdfs/fyugp_entrance_exam_timetable_2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "University of Kerala",
+          "programmes": "Four-year undergraduate teaching department programmes",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/cssug2026/pdfs/fyugp_entrance_exam_timetable_2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Teaching department exam schedule",
+          "date": "2026-05-18",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/cssug2026/pdfs/fyugp_entrance_exam_timetable_2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-21"
+        },
+        {
+          "key": "rank",
+          "event": "Provisional rank list published",
+          "date": "2026-06-16",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/cssug2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-university-css-pg-entrance",
+      "name": "University of Kerala CSS Postgraduate Entrance Examination",
+      "shortName": "Kerala University CSS PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Kerala",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.keralauniversity.ac.in/",
+      "identitySource": "https://admissions.keralauniversity.ac.in/css2026/pdfs/pgcssprospectus2026.pdf#page=4",
+      "purpose": "Distinct postgraduate teaching-department entrance route under 2026–27 prospectus; general affiliated college allotment is separate. Original published calendar and category-specific registration fee are in the issuer prospectus.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.keralauniversity.ac.in/css2026/pdfs/pgcssprospectus2026.pdf#page=21"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Kerala",
+          "programmes": "Postgraduate teaching department programmes",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/css2026/pdfs/pgcssprospectus2026.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Original application deadline",
+          "date": "2026-04-30",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/css2026/pdfs/pgcssprospectus2026.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original entrance examination window",
+          "date": "2026-05-18",
+          "sourceUrl": "https://admissions.keralauniversity.ac.in/css2026/pdfs/pgcssprospectus2026.pdf#page=4",
+          "tentative": false,
+          "endDate": "2026-05-24"
+        }
+      ]
+    },
+    {
+      "slug": "calicut-cu-cet",
+      "name": "Calicut University Centralized Entrance Test",
+      "shortName": "Calicut CU-CET",
+      "examYear": 2026,
+      "conductingBody": "University of Calicut",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admission.uoc.ac.in/",
+      "identitySource": "https://admission.uoc.ac.in/downloads/1774265657_Notifications_entrance5721.pdf#page=1",
+      "purpose": "2026–27 entrance for applicable PG, integrated PG, physical education and LLM programmes. Not NTA CUET or Chandigarh CUCET. Certain quota routes are exempt under issuer notice.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admission.uoc.ac.in/downloads/CUCET%202026%20Prospectus.pdf#page=3"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-com",
+          "name": "Master of Commerce (M.Com)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admission.uoc.ac.in/downloads/1774265657_Notifications_entrance5721.pdf#page=1"
+        },
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admission.uoc.ac.in/downloads/1774265657_Notifications_entrance5721.pdf#page=1"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admission.uoc.ac.in/downloads/1774265657_Notifications_entrance5721.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "University of Calicut",
+          "programmes": "Applicable PG, integrated PG and physical education admission routes",
+          "sourceUrl": "https://admission.uoc.ac.in/downloads/1774265657_Notifications_entrance5721.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mgu-cat",
+      "name": "Mahatma Gandhi University Common Admission Test",
+      "shortName": "CAT-MGU",
+      "examYear": 2026,
+      "conductingBody": "Mahatma Gandhi University, Kerala",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cat.mgu.ac.in/",
+      "identitySource": "https://cat.mgu.ac.in/tentative/prospectus-2026#page=19",
+      "purpose": "Official 2026 university school/department entrance family, separate from affiliated-college CAP and IIM CAT. MBA admission uses external specified scores instead; 90-minute test as described in prospectus.",
+      "aliases": [],
+      "additionalSources": [
+        "https://socs.mgu.ac.in/admission/",
+        "https://admission.mgu.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mahatma Gandhi University, Kerala",
+          "programmes": "Applicable postgraduate teaching school programmes",
+          "sourceUrl": "https://cat.mgu.ac.in/tentative/prospectus-2026#page=19"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gu-pg-allied-health-entrance",
+      "name": "Gujarat University PG Allied Health Entrance Examination",
+      "shortName": "Gujarat University PG Allied Health",
+      "examYear": 2026,
+      "conductingBody": "Gujarat University",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.gujaratuniversity.ac.in/",
+      "identitySource": "https://beta.gujaratuniversity.ac.in/data/pdfs/admissionseatmetrix/PG%20Physiotherapy%2C%20PG%20Nursing%20and%20PG%20Optometry%202026%20-%20Entrance%20Examination%20Notice.pdf#page=1",
+      "purpose": "One joint issuer notice for PG physiotherapy, nursing and optometry entrance; separate papers are not inflated into new families. GCAS registration additionally required for counselling.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gujarat University",
+          "programmes": "PG Physiotherapy, PG Nursing and PG Optometry",
+          "sourceUrl": "https://beta.gujaratuniversity.ac.in/data/pdfs/admissionseatmetrix/PG%20Physiotherapy%2C%20PG%20Nursing%20and%20PG%20Optometry%202026%20-%20Entrance%20Examination%20Notice.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "skuast-j-cet",
+      "name": "SKUAST Jammu Common Entrance Test",
+      "shortName": "SKUAST-J CET",
+      "examYear": 2026,
+      "conductingBody": "Sher-e-Kashmir University of Agricultural Sciences and Technology of Jammu",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://skuastjammu.ac.in/",
+      "identitySource": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2",
+      "purpose": "One common UG and Masters entrance family per official brochure; original schedule, not presumed final revisions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sher-e-Kashmir University of Agricultural Sciences and Technology of Jammu",
+          "programmes": "Undergraduate and Masters agricultural and allied programmes",
+          "sourceUrl": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Original application period",
+          "date": "2026-04-27",
+          "sourceUrl": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-26"
+        },
+        {
+          "key": "late",
+          "event": "Original late-fee application period",
+          "date": "2026-05-27",
+          "sourceUrl": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-31"
+        },
+        {
+          "key": "edit",
+          "event": "Original correction period",
+          "date": "2026-06-01",
+          "sourceUrl": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-02"
+        },
+        {
+          "key": "ug",
+          "event": "Original undergraduate exam date",
+          "date": "2026-06-28",
+          "sourceUrl": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "masters",
+          "event": "Original Masters exam date",
+          "date": "2026-07-07",
+          "sourceUrl": "https://skuastjammu.ac.in/admin/backend/news/1777030389Information%20Brochure%20CET%202026%20UG%20PG%2022.04.26%20%283%29_compressed%20%281%29.pdf.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tmi-entrance",
+      "name": "Tolani Maritime Institute Entrance Test",
+      "shortName": "TMI Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Tolani Maritime Institute",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://tmi.tolani.edu/",
+      "identitySource": "https://tmi.tolani.edu/admission/b-tech-marine-engineering/selection-procedure/",
+      "purpose": "Institute specifies its online entrance exam in addition to IMU-CET rank, Class 12 marks, interview and required medical assessment. 2026 batch eligibility notice, no separate 2027 date asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://tmi.tolani.edu/admission/b-tech-marine-engineering/eligibility/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://tmi.tolani.edu/admission/b-tech-marine-engineering/selection-procedure/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Tolani Maritime Institute",
+          "programmes": "B.Tech Marine Engineering selection context",
+          "sourceUrl": "https://tmi.tolani.edu/admission/b-tech-marine-engineering/selection-procedure/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "amrita-phd-entrance",
+      "name": "Amrita Doctoral Entrance Test",
+      "shortName": "Amrita PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Amrita Vishwa Vidyapeetham",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.amrita.edu/",
+      "identitySource": "https://www.amrita.edu/admissions/doctoral/",
+      "purpose": "January 2027 PhD entrance selection route; valid external qualifying scores may exempt written test, with interview still applicable.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Amrita Vishwa Vidyapeetham",
+          "programmes": "Applicable doctoral programmes",
+          "sourceUrl": "https://www.amrita.edu/admissions/doctoral/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2026-12-15",
+          "sourceUrl": "https://www.amrita.edu/admissions/doctoral/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kaziranga-kuest-research",
+      "name": "Kaziranga University Eligibility and Scholastic Test for Research",
+      "shortName": "KUEST Research",
+      "examYear": 2027,
+      "conductingBody": "Kaziranga University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Hybrid"
+      ],
+      "officialWebsite": "https://kzu.ac.in/",
+      "identitySource": "https://kzu.ac.in/course/phd-set",
+      "purpose": "January 2027 research entrance selection. Offline for Assam candidates, online for candidates outside Assam and international applicants; exempt qualifying candidates still attend interview.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.kzu.ac.in/course/phd-sbs"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kaziranga University",
+          "programmes": "Applicable Ph.D. programmes",
+          "sourceUrl": "https://kzu.ac.in/course/phd-set"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-11-26",
+          "sourceUrl": "https://kzu.ac.in/course/phd-set",
+          "tentative": false,
+          "endDate": "2027-01-11"
+        },
+        {
+          "key": "exam",
+          "event": "Research entrance test",
+          "date": "2027-01-22",
+          "sourceUrl": "https://kzu.ac.in/course/phd-set",
+          "tentative": false
+        },
+        {
+          "key": "written-result",
+          "event": "Written result",
+          "date": "2027-01-27",
+          "sourceUrl": "https://kzu.ac.in/course/phd-set",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Interview period",
+          "date": "2027-01-29",
+          "sourceUrl": "https://kzu.ac.in/course/phd-set",
+          "tentative": false,
+          "endDate": "2027-01-30"
+        },
+        {
+          "key": "final-result",
+          "event": "Final result",
+          "date": "2027-02-02",
+          "sourceUrl": "https://kzu.ac.in/course/phd-set",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "silicon-suat",
+      "name": "Silicon University Admission Test",
+      "shortName": "Silicon SUAT",
+      "examYear": 2027,
+      "conductingBody": "Silicon University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://silicon.ac.in/",
+      "identitySource": "https://silicon.ac.in/wp-content/uploads/2026/10/Jan-2027-Ph.D.-Admission-Notice.pdf#page=2",
+      "purpose": "Doctoral SUAT January 2027 intake, distinct from Sharda SUAT. Written examination and interview comprise selection; specified national/state scores can exempt written examination. Issuer reserves right to amend dates.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Silicon University",
+          "programmes": "Applicable doctoral programmes",
+          "sourceUrl": "https://silicon.ac.in/wp-content/uploads/2026/10/Jan-2027-Ph.D.-Admission-Notice.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application period",
+          "date": "2026-10-30",
+          "sourceUrl": "https://silicon.ac.in/wp-content/uploads/2026/10/Jan-2027-Ph.D.-Admission-Notice.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-11-21"
+        },
+        {
+          "key": "shortlist",
+          "event": "Shortlist publication",
+          "date": "2026-11-25",
+          "sourceUrl": "https://silicon.ac.in/wp-content/uploads/2026/10/Jan-2027-Ph.D.-Admission-Notice.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination for January intake",
+          "date": "2026-12-05",
+          "sourceUrl": "https://silicon.ac.in/wp-content/uploads/2026/10/Jan-2027-Ph.D.-Admission-Notice.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result declaration",
+          "date": "2026-12-10",
+          "sourceUrl": "https://silicon.ac.in/wp-content/uploads/2026/10/Jan-2027-Ph.D.-Admission-Notice.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mody-phd-entrance",
+      "name": "Mody University Doctoral Entrance Test",
+      "shortName": "Mody PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Mody University of Science and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.modyuniversity.ac.in/",
+      "identitySource": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/",
+      "purpose": "Official December 18 doctoral admission calendar for the January 2027 exam; selection and eligibility remain issuer-controlled.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mody University of Science and Technology",
+          "programmes": "Applicable doctoral programmes",
+          "sourceUrl": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/",
+          "tentative": false
+        },
+        {
+          "key": "hardcopy-last",
+          "event": "Hard copy submission deadline",
+          "date": "2027-01-03",
+          "sourceUrl": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2027-01-07",
+          "sourceUrl": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Interview period",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/",
+          "tentative": false,
+          "endDate": "2027-01-09"
+        },
+        {
+          "key": "provisional",
+          "event": "Provisional eligibility list",
+          "date": "2027-01-12",
+          "sourceUrl": "https://www.modyuniversity.ac.in/admissions/ph-d-admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pkdas-phd-entrance",
+      "name": "P K Das University Doctoral Entrance Examination",
+      "shortName": "P K Das PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "P K DAS Deemed to be University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pkdasuniversity.ac.in/",
+      "identitySource": "https://pkdasuniversity.ac.in/phd-admission-notification",
+      "purpose": "Official 2027–28 PhD notification names written entrance and subsequent selection stages where applicable; detailed discipline eligibility remains with university.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "P K DAS Deemed to be University",
+          "programmes": "Applicable doctoral programmes",
+          "sourceUrl": "https://pkdasuniversity.ac.in/phd-admission-notification"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2027-01-25",
+          "sourceUrl": "https://pkdasuniversity.ac.in/phd-admission-notification",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sru-pet",
+      "name": "Shri Rawatpura Sarkar University Ph.D. Entrance Test",
+      "shortName": "SRU-PET",
+      "examYear": 2027,
+      "conductingBody": "Shri Rawatpura Sarkar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sruraipur.ac.in/",
+      "identitySource": "https://sruraipur.ac.in/sru/images/news/1796457219_6b13c30363fa8_Notification%20Ph.D.%20Entrance%20-%2003.12.2026.pdf#page=1",
+      "purpose": "January 2027 doctoral entrance notice; research methodology and subject component in one test. No separate subject-paper identities.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shri Rawatpura Sarkar University",
+          "programmes": "Applicable doctoral programmes",
+          "sourceUrl": "https://sruraipur.ac.in/sru/images/news/1796457219_6b13c30363fa8_Notification%20Ph.D.%20Entrance%20-%2003.12.2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-last",
+          "event": "Application deadline",
+          "date": "2026-12-18",
+          "sourceUrl": "https://sruraipur.ac.in/sru/images/news/1796457219_6b13c30363fa8_Notification%20Ph.D.%20Entrance%20-%2003.12.2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "msdsu-phd-entrance",
+      "name": "Major S.D. Singh University Doctoral Entrance Test",
+      "shortName": "MSDSU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Major S.D. Singh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://msds.ac.in/",
+      "identitySource": "https://msds.ac.in/wp-content/uploads/2026/12/Advertisement-for-Phd-Admission.pdf#page=1",
+      "purpose": "Official January 2027 doctoral admission advertisement; applicable NET/GATE/equivalent qualified candidates follow university regulations.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Major S.D. Singh University",
+          "programmes": "Applicable doctoral programmes",
+          "sourceUrl": "https://msds.ac.in/wp-content/uploads/2026/12/Advertisement-for-Phd-Admission.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2027-02-01",
+          "sourceUrl": "https://msds.ac.in/wp-content/uploads/2026/12/Advertisement-for-Phd-Admission.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

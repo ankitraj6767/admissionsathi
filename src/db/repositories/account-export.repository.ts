@@ -98,7 +98,7 @@ export async function readOwnerAccountExport(userId: string) {
     if (!account || typeof account.email !== 'string' || version === null) throw new Error('Account unavailable for export.');
 
     const [savedItems, enquiries, counsellingBookings, predictionRuns, loanCalculations, reviews, comparisons, inAppNotificationHistory] = await Promise.all([
-        boundedRows(SavedItem, { user: owner }, 'entityType entityName entitySlug note applicationProgress.entries.programmeId applicationProgress.entries.programmeName applicationProgress.entries.status applicationProgress.entries.submittedOn applicationProgress.entries.followUpOn createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.savedItems),
+        boundedRows(SavedItem, { user: owner }, 'entityType entityName entitySlug note applicationProgress.entries.programmeId applicationProgress.entries.programmeName applicationProgress.entries.status applicationProgress.entries.submittedOn applicationProgress.entries.followUpOn evidenceRequests.entries.scope evidenceRequests.entries.programmeId evidenceRequests.entries.programmeName evidenceRequests.entries.topic createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.savedItems),
         boundedRows(Lead, { user: owner, isDeleted: { $ne: true } },
             'reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName message preferredTimeLabel source status ownerWithdrawnAt consent.given consent.givenAt consent.textVersion createdAt updatedAt',
             ACCOUNT_EXPORT_LIMITS.enquiries),

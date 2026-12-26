@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import Link from 'next/link';
 
-type Props = Omit<ComponentProps<typeof Link>, 'prefetch' | 'href' | 'unstable_dynamicOnHover'> & { href: string };
+type Props = Omit<ComponentProps<typeof Link>, 'prefetch' | 'href' | 'unstable_dynamicOnHover'> & { href: string; intentEnabled?: boolean };
 const HOVER_INTENT_MS = 120;
 
 function permitsSpeculation() {
@@ -20,6 +20,7 @@ function permitsSpeculation() {
  */
 export function IntentPrefetchLink({
     href,
+    intentEnabled = true,
     onMouseEnter,
     onMouseLeave,
     onFocus,
@@ -29,27 +30,30 @@ export function IntentPrefetchLink({
 }: Props) {
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const [intentHref, setIntentHref] = useState<string | null>(null);
+    // Keep the same anchor when a persistent section rail becomes current,
+    // but never re-arm it automatically on leaving that section later.
+    if (!intentEnabled && intentHref !== null) setIntentHref(null);
     const clear = () => {
         if (timer.current !== null) clearTimeout(timer.current);
         timer.current = null;
     };
     useEffect(() => () => {
         if (timer.current !== null) clearTimeout(timer.current);
-    }, [href]);
+    }, [href, intentEnabled]);
 
     const enable = () => {
         clear();
-        if (permitsSpeculation()) setIntentHref(href);
+        if (intentEnabled && permitsSpeculation()) setIntentHref(href);
     };
 
     return (
         <Link
             {...props}
             href={href}
-            prefetch={intentHref === href ? 'auto' : false}
+            prefetch={intentEnabled && intentHref === href ? 'auto' : false}
             onMouseEnter={(event) => {
                 onMouseEnter?.(event);
-                if (!event.defaultPrevented && intentHref !== href && permitsSpeculation()) {
+                if (intentEnabled && !event.defaultPrevented && intentHref !== href && permitsSpeculation()) {
                     clear();
                     timer.current = setTimeout(enable, HOVER_INTENT_MS);
                 }

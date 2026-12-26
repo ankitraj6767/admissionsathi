@@ -629,6 +629,100 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
     ],
     "KUAT": [
         "karnavatiuniversity.edu.in"
+    ],
+    "NLSAT": [
+        "www.nls.ac.in"
+    ],
+    "IIMB UG Admission Test": [
+        "ug.iimb.ac.in"
+    ],
+    "UDIT uDAT": [
+        "www.iiad.edu.in"
+    ],
+    "WUDAT": [
+        "worlduniversityofdesign.ac.in"
+    ],
+    "PU-DAT": [
+        "www.paruluniversity.ac.in"
+    ],
+    "Chandigarh CUCET": [
+        "cucet.cuchd.in"
+    ],
+    "JAIN JET": [
+        "www.jainuniversity.ac.in"
+    ],
+    "SAAT": [
+        "www.admission.soa.ac.in"
+    ],
+    "SUNET": [
+        "www.shobhituniversity.ac.in"
+    ],
+    "GECET": [
+        "apply.geu.ac.in",
+        "geu.ac.in"
+    ],
+    "IUCET": [
+        "www.invertisuniversity.ac.in"
+    ],
+    "AIFSET": [
+        "www.aifset.com",
+        "www.invertisuniversity.ac.in"
+    ],
+    "TISS Non-CUET PG Entrance": [
+        "admissions.tiss.ac.in"
+    ],
+    "UPGET": [
+        "abvmuup.edu.in"
+    ],
+    "IGNOU B.Ed Entrance": [
+        "studentservices.ignou.ac.in",
+        "www.ignou.ac.in"
+    ],
+    "Kerala University CSS FYUGP Entrance": [
+        "admissions.keralauniversity.ac.in"
+    ],
+    "Kerala University CSS PG Entrance": [
+        "admissions.keralauniversity.ac.in"
+    ],
+    "Calicut CU-CET": [
+        "admission.uoc.ac.in"
+    ],
+    "CAT-MGU": [
+        "admission.mgu.ac.in",
+        "cat.mgu.ac.in",
+        "socs.mgu.ac.in"
+    ],
+    "Gujarat University PG Allied Health": [
+        "beta.gujaratuniversity.ac.in",
+        "www.gujaratuniversity.ac.in"
+    ],
+    "SKUAST-J CET": [
+        "skuastjammu.ac.in"
+    ],
+    "TMI Entrance Test": [
+        "tmi.tolani.edu"
+    ],
+    "Amrita PhD Entrance": [
+        "www.amrita.edu"
+    ],
+    "KUEST Research": [
+        "kzu.ac.in",
+        "www.kzu.ac.in"
+    ],
+    "Silicon SUAT": [
+        "silicon.ac.in"
+    ],
+    "Mody PhD Entrance": [
+        "www.modyuniversity.ac.in"
+    ],
+    "P K Das PhD Entrance": [
+        "pkdasuniversity.ac.in"
+    ],
+    "SRU-PET": [
+        "sruraipur.ac.in"
+    ],
+    "MSDSU PhD Entrance": [
+        "msds.ac.in"
     ]
 };
 
@@ -907,5 +1001,34 @@ export const expandedExamIssuerBySlug: Record<string,string> = {
     "pearl-entrance": "Pearl Academy Entrance",
     "iicd-entrance": "IICD Entrance",
     "uid-dat": "UID DAT",
-    "kuat": "KUAT"
+    "kuat": "KUAT",
+    "nlsat": "NLSAT",
+    "iimb-ug-admission-test": "IIMB UG Admission Test",
+    "udit-udat": "UDIT uDAT",
+    "wudat": "WUDAT",
+    "parul-pudat": "PU-DAT",
+    "chandigarh-cucet": "Chandigarh CUCET",
+    "jain-jet": "JAIN JET",
+    "soa-saat": "SAAT",
+    "shobhit-sunet": "SUNET",
+    "graphic-era-gecet": "GECET",
+    "invertis-iucet": "IUCET",
+    "aifset": "AIFSET",
+    "tiss-non-cuet-pg-entrance": "TISS Non-CUET PG Entrance",
+    "up-get": "UPGET",
+    "ignou-bed-entrance": "IGNOU B.Ed Entrance",
+    "kerala-university-css-fyugp-entrance": "Kerala University CSS FYUGP Entrance",
+    "kerala-university-css-pg-entrance": "Kerala University CSS PG Entrance",
+    "calicut-cu-cet": "Calicut CU-CET",
+    "mgu-cat": "CAT-MGU",
+    "gu-pg-allied-health-entrance": "Gujarat University PG Allied Health",
+    "skuast-j-cet": "SKUAST-J CET",
+    "tmi-entrance": "TMI Entrance Test",
+    "amrita-phd-entrance": "Amrita PhD Entrance",
+    "kaziranga-kuest-research": "KUEST Research",
+    "silicon-suat": "Silicon SUAT",
+    "mody-phd-entrance": "Mody PhD Entrance",
+    "pkdas-phd-entrance": "P K Das PhD Entrance",
+    "sru-pet": "SRU-PET",
+    "msdsu-phd-entrance": "MSDSU PhD Entrance"
 };

@@ -84,7 +84,7 @@ describe('source-first guide journeys', () => {
         expect(screen.getByRole('heading', { level: 1, name: 'Fixture programme' })).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Open admission planner' })).toHaveAttribute('href', '/admission-planner');
         expect(screen.getByText(/Eligibility requirements are not recorded/)).toBeInTheDocument();
-        expect(screen.getByText(/No college programme records are linked/)).toBeInTheDocument();
+        expect(screen.getByText(/No exact programme examples are linked to this particular course record/)).toBeInTheDocument();
         expect(screen.getByText('Recorded catalogue figure')).toBeInTheDocument();
         expect(screen.getByText(/US\$2,500|\$2,500/)).toBeInTheDocument();
         expect(screen.getAllByText('Not recorded').length).toBeGreaterThan(1);

@@ -29,7 +29,7 @@ vi.mock('@/components/search/search-box', () => ({
 const result = (items: unknown[], total = items.length, page = 1) => ({ items, total, page, pageSize: 15, totalPages: Math.max(1, Math.ceil(total / 15)) });
 const publication = new Date('2026-12-20T12:00:00Z');
 const news = {
-    _id: 'news-1', title: 'Fixture application notice', slug: 'fixture-notice', category: 'registration', badge: 'Closing Soon',
+    _id: 'news-1', title: 'Fixture application notice', slug: 'fixture-notice', category: 'registration', badge: 'Closing Soon' as const,
     publishDate: publication, externalUrl: 'https://issuer.example/notices/notice.pdf', summary: 'Read the notice.',
 };
 const malformed = {

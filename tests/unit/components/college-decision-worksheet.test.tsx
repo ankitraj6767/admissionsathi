@@ -200,8 +200,8 @@ describe('private choice worksheet', () => {
         render(<CollegeDecisionWorksheet/>);
         const first=await screen.findByRole('button',{name:'Remove First college'});
         fireEvent.click(first);
-        expect(screen.getByRole('button',{name:'Cancel',exact:true})).toHaveFocus();
-        fireEvent.click(screen.getByRole('button',{name:'Cancel',exact:true}));
+        expect(screen.getByRole('button',{name:/^Cancel$/})).toHaveFocus();
+        fireEvent.click(screen.getByRole('button',{name:/^Cancel$/}));
         expect(screen.getByRole('button',{name:'Remove First college'})).toHaveFocus();
         fireEvent.click(screen.getByRole('button',{name:'Remove First college'}));
         fireEvent.click(screen.getByRole('button',{name:'Confirm removal'}));

@@ -1,6 +1,6 @@
 # Source-only official exam catalogue
 
-Route `/official-exam-catalogue` shows the six reviewed expansion manifests, **275 distinct exam/selection-test identities, 448 separately counted milestones, 149 course association candidates and 145 contextual institution references**. These figures are source-only and do not represent published canonical exams, successful imports, institutional eligibility or active admissions. Initial national exam seed records are separate. Source references do not create canonical exam pages, live course links or acceptance counts.
+Route `/official-exam-catalogue` shows the seven reviewed expansion manifests, **304 distinct exam/selection-test identities, 497 separately counted milestones, 163 course association candidates and 173 contextual institution references**. These figures are source-only and do not represent published canonical exams, successful imports, institutional eligibility or active admissions. Initial national exam seed records are separate. Source references do not create canonical exam pages, live course links or acceptance counts.
 
 The read-only route validates manifest schemas, unique cross-cohort identity/alias keys, exact per-exam issuer hosts, strict HTTPS/no credentials or query parameters, source-pinned relationships, exact calendar date/time precision, ordering and edition windows. CUET PG uses the pre-existing explicit core issuer mapping, not an arbitrary fallback. It imports no database repository or importer code. There is no user-controlled source payload.
 

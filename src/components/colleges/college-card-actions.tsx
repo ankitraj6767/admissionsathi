@@ -87,6 +87,7 @@ export function CollegeCardActions({
                 </Link>
             )}
             {ready && storageAvailable === false && (inComparison || notice?.text.includes('comparison tray')) && <p className="basis-full text-xs text-ink-soft">Comparison storage unavailable; changes remain in this session only.</p>}
+            {saved === true ? <p className="basis-full text-xs text-ink-soft">Removing this saved college also removes its evidence review requests.</p> : null}
             {notice && <div className="basis-full min-w-0 text-xs font-semibold text-ink-soft">
                 <p role="status">{notice.text}</p>
                 {notice.signIn ? <Link href="/login" className="inline-flex min-h-11 items-center text-navy-700 underline">Sign in to save college →</Link> : saved === true ? <Link href="/dashboard/saved" className="inline-flex min-h-11 items-center text-navy-700 underline">View saved items →</Link> : null}

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { COLLEGE_TABS } from '@/config/constants';
+import { IntentPrefetchLink } from '@/components/ui/intent-prefetch-link';
+import { publicPrefetchMode } from '@/lib/public-link-prefetch';
 
 export { COLLEGE_TABS };
 
@@ -98,14 +100,16 @@ export function CollegeTabs({ base }: { base: string }) {
                         {COLLEGE_TABS.map((tab) => {
                             const href = tab.segment ? `${base}/${tab.segment}` : base;
                             const isActive = active === tab.segment;
-                            return (
-                                <li key={tab.label}>
-                                    <Link href={href + '#college-section-content'} prefetch={false} aria-current={isActive ? 'page' : undefined}
-                                        className={`inline-flex min-h-11 items-center whitespace-nowrap border-b-[3px] px-3 text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-navy-500 ${isActive ? 'border-navy bg-navy-50 text-navy-800' : 'border-transparent text-ink-soft hover:bg-muted hover:text-navy-700'}`}>
-                                        {tab.label}
-                                    </Link>
-                                </li>
-                            );
+                            // Exactly this application-owned content anchor is safe. Never
+                            // broaden the generic fragment policy or prefetch Reviews.
+                            const eligible = /^\/colleges\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(base)
+                                && publicPrefetchMode(href) === 'intent';
+                            const props = { href: href + '#college-section-content', 'aria-current': isActive ? 'page' as const : undefined,
+                                className: `inline-flex min-h-11 items-center whitespace-nowrap border-b-[3px] px-3 text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-navy-500 ${isActive ? 'border-navy bg-navy-50 text-navy-800' : 'border-transparent text-ink-soft hover:bg-muted hover:text-navy-700'}`,
+                                children: tab.label };
+                            return <li key={tab.label}>{eligible
+                                ? <IntentPrefetchLink {...props} intentEnabled={!isActive} />
+                                : <Link {...props} prefetch={false} />}</li>;
                         })}
                     </ul>
                 </div>

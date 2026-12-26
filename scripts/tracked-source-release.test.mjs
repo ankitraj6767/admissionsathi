@@ -8,6 +8,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const coverageRoutes = [
     'src/app/admin/catalogue-quality/coverage/page.tsx',
     'src/app/admin/programmes/coverage/page.tsx',
+    'src/app/admin/programmes/coverage/nmc-pg/page.tsx',
+    'src/app/admin/catalogue-quality/evidence-requests/page.tsx',
 ];
 
 test('admin coverage routes exist and cannot silently disappear from a Git release', () => {

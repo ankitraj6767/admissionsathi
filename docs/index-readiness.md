@@ -52,3 +52,10 @@ These are candidates for narrower scans, fewer blocking sorts and shorter reserv
 6. Capture post-rollout listIndexes and measured plan/latency evidence, with no sensitive records. Additional indexes use disk and increase insert/update cost. If a candidate underperforms, leave it for separately reviewed rollback instead of dropping indexes automatically.
 
 No production action is performed by this package.
+
+
+### Evidence-request aggregate index (R38)
+
+The private evidence-request feature declares a separate **partial, nonunique** index on the SavedItem collection: { entityType: 1, entityId: 1 }, named saved_evidence_request_scope_v1, with partialFilterExpression { 'evidenceRequests.entries.0': { $exists: true } }. It is not one of the ordinary wave-one B-tree proposals. The admin aggregate requires this exact named index; until present, the queue reports unavailable rather than scanning all saved items or reporting a false zero. Owner submission/removal and export remain bounded and owner-only.
+
+Use the actual model-resolved collection name, compare live metadata/options, and only after separate reviewed operator authorization create this one index with SavedItem.collection.createIndex({ entityType: 1, entityId: 1 }, { name: 'saved_evidence_request_scope_v1', partialFilterExpression: { 'evidenceRequests.entries.0': { $exists: true } } }). Verify the readiness inventory and bounded aggregate on a disposable or approved staging copy before any production maintenance window. Do not enable autoIndex, drop existing indexes, expose saved-item IDs or infer a request count from a missing index. No index was created on the live database by this code release.

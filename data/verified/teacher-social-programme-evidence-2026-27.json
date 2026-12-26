@@ -1,0 +1,1600 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "title": "M.A. (Educational Planning and Administration)",
+          "unit": "Educational Studies",
+          "duration": "4 semesters",
+          "admissionCycle": "2026–27",
+          "route": "JMI 2026 entrance test, programme M17.",
+          "eligibility": "Bachelor’s degree of Jamia or equivalent recognised university examination with 50%.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                80
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 10,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        },
+        {
+          "title": "M.Ed.",
+          "unit": "Educational Studies",
+          "duration": "4 semesters",
+          "admissionCycle": "2026–27",
+          "route": "JMI 2026 entrance test, programme M36.",
+          "eligibility": "At least 50% or equivalent in B.Ed./BA B.Ed./BSc B.Ed./B.El.Ed., or D.El.Ed. with undergraduate degree and 50% in each.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                86
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 50,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        },
+        {
+          "title": "M.A. (Early Childhood Development)",
+          "unit": "Educational Studies",
+          "duration": "4 semesters",
+          "admissionCycle": "2026–27",
+          "route": "JMI 2026 entrance and interview/group discussion route, M24.",
+          "eligibility": "Three-year bachelor’s in specified Child Development/Home Science/Education/Social Work/Nutrition/Psychology/Sociology at 50%, or any three-year bachelor’s with 55%.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                82
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 25,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        },
+        {
+          "title": "P.G. Diploma in Educational Management",
+          "unit": "Educational Studies · self-financed",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "JMI 2026 entrance test, G05.",
+          "eligibility": "Graduation in any discipline with 50% or post-graduation.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                106
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 10,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        },
+        {
+          "title": "M.A. (Education)",
+          "unit": "Teacher Training and Non-formal Education (IASE)",
+          "duration": "1 or 2 years per qualifying degree",
+          "admissionCycle": "2026–27",
+          "route": "JMI 2026 entrance and interview/group discussion, M16.",
+          "eligibility": "Bachelor’s degree in any subject with at least 50%; four-year bachelor’s (160 credits) with Education studied at least four semesters qualifies for one-year MA; three-year bachelor’s (120 credits) qualifies for two-year MA.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                80
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 15,
+          "note": "Prospectus intake, not vacancies. MA Education seat count listed once across the programme, not separate one-/two-year capacities."
+        },
+        {
+          "title": "B.Ed.",
+          "unit": "Teacher Training and Non-formal Education (IASE)",
+          "duration": "4 semesters",
+          "admissionCycle": "2026–27",
+          "route": "JMI 2026 entrance and interview/group discussion, B22.",
+          "eligibility": "Bachelor’s in school teaching subject with 50%, or 45% bachelor’s and 50% master’s in same subject; main subject at least four semesters and at least two school teaching subjects at bachelor’s level. List, exclusions and commerce rules in Annexure II/I.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                119
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 200,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        },
+        {
+          "title": "ITEP B.Sc. B.Ed. (Secondary)",
+          "unit": "Teacher Training and Non-formal Education (IASE)",
+          "duration": "8 semesters",
+          "admissionCycle": "2026–27",
+          "route": "NCET 2026 and separate university application, B31; rank list by NCET rank and JMI policy.",
+          "eligibility": "Class XII or equivalent with at least 50% aggregate. Language choices for NCET specified by JMI.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                120
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 50,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        },
+        {
+          "title": "ITEP B.A. B.Ed. (Secondary)",
+          "unit": "Teacher Training and Non-formal Education (IASE)",
+          "duration": "8 semesters",
+          "admissionCycle": "2026–27",
+          "route": "NCET 2026 and separate university application, B32; rank list by NCET rank and JMI policy.",
+          "eligibility": "Class XII or equivalent with at least 50% aggregate. Language choices for NCET specified by JMI.",
+          "admissionSources": [
+            {
+              "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+              "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+              "method": "pdf",
+              "pages": [
+                37,
+                120
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 50,
+          "note": "Prospectus intake, not vacancies. Subject/category break-up in prospectus where applicable."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "M.A. (Educational Planning and Administration)",
+          "scope": [
+            "M.A. (Educational Planning and Administration)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 13975,
+              "basis": "Per year, 2026–27 prospectus"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        },
+        {
+          "name": "M.Ed.",
+          "scope": [
+            "M.Ed."
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 14105,
+              "basis": "Per year, 2026–27 prospectus"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        },
+        {
+          "name": "M.A. (Early Childhood Development)",
+          "scope": [
+            "M.A. (Early Childhood Development)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 14325,
+              "basis": "Per year, 2026–27 prospectus"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        },
+        {
+          "name": "P.G. Diploma in Educational Management",
+          "scope": [
+            "P.G. Diploma in Educational Management"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 12040,
+              "basis": "Per year, 2026–27 prospectus"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        },
+        {
+          "name": "M.A. (Education)",
+          "scope": [
+            "M.A. (Education)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 11105,
+              "basis": "Per year, 2026–27 prospectus"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified. The source fee row is printed for the 4-semester MA Education; separate one-year programme fee not established."
+        },
+        {
+          "name": "B.Ed.",
+          "scope": [
+            "B.Ed."
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 13325,
+              "basis": "Per year, 2026–27 prospectus"
+            },
+            {
+              "label": "Additional curricular fee",
+              "amountINR": 1000,
+              "basis": "Second year only"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        },
+        {
+          "name": "ITEP B.Sc. B.Ed. (Secondary)",
+          "scope": [
+            "ITEP B.Sc. B.Ed. (Secondary)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 40300,
+              "basis": "Per year, 2026–27 prospectus"
+            },
+            {
+              "label": "Annual internship fee",
+              "amountINR": 2000,
+              "basis": "Third year only"
+            },
+            {
+              "label": "Annual internship fee",
+              "amountINR": 3000,
+              "basis": "Fourth year only"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        },
+        {
+          "name": "ITEP B.A. B.Ed. (Secondary)",
+          "scope": [
+            "ITEP B.A. B.Ed. (Secondary)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/UniversityProspectus/University_Prospectus_2026_2027.pdf",
+            "sha256": "7691a6e5cf8a4ee3b318064e2eb11b7dd6a9bc9780a72b1ee538aba4f9c9a357",
+            "method": "pdf",
+            "pages": [
+              37
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published total payable",
+              "amountINR": 40300,
+              "basis": "Per year, 2026–27 prospectus"
+            },
+            {
+              "label": "Annual internship fee",
+              "amountINR": 2000,
+              "basis": "Third year only"
+            },
+            {
+              "label": "Annual internship fee",
+              "amountINR": 3000,
+              "basis": "Fourth year only"
+            }
+          ],
+          "note": "Annual fee as printed, not a whole-programme fee or promise of future fees. Additional curricular/internship fees retained where specified."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-O-U-0108",
+        "name": "Jamia Millia Islamia",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://jmi.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0108): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "M.A. in Education (two year)",
+          "unit": "Zakir Husain Centre for Educational Studies",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code EDUM. Exact permitted test papers in source.",
+          "eligibility": "Bachelor’s in any discipline under 10+2+3 with at least 50%.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                26,
+                89
+              ]
+            }
+          ],
+          "curriculum": "Interdisciplinary educational studies; history/economics/sociology/psychology, research methods and policy; fourth-semester master’s thesis.",
+          "curriculumSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                24
+              ]
+            }
+          ],
+          "reportedIntake": 20,
+          "note": "2026 advertised intake, not current vacancies."
+        },
+        {
+          "title": "M.A. in Education (one year)",
+          "unit": "Zakir Husain Centre for Educational Studies",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code REDM. Exact permitted test papers in source.",
+          "eligibility": "Bachelor’s in any discipline under 10+2+4 with at least 50%.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                26,
+                89
+              ]
+            }
+          ],
+          "curriculum": "Interdisciplinary educational studies, research methods and theoretical/policy debates.",
+          "curriculumSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                24
+              ]
+            }
+          ],
+          "reportedIntake": 20,
+          "note": "2026 advertised intake, not current vacancies."
+        },
+        {
+          "title": "M.A. in Sociology",
+          "unit": "Centre for the Study of Social Systems",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code SOCM. Exact permitted test papers in source.",
+          "eligibility": "Bachelor’s in any discipline under 10+2+3 with at least 45%.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": null
+        },
+        {
+          "title": "M.A. in Political Science",
+          "unit": "Centre for Political Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code POLM. Exact permitted test papers in source.",
+          "eligibility": "10+2+3 bachelor’s with 50% in social sciences/humanities or 55% in science/technology disciplines.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": null
+        },
+        {
+          "title": "M.A. in Modern History",
+          "unit": "Centre for Historical Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code MODM. Exact permitted test papers in source.",
+          "eligibility": "Bachelor’s in any discipline under 10+2+3 with at least 50%.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": null
+        },
+        {
+          "title": "M.A. in Ancient History",
+          "unit": "Centre for Historical Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code ANCM. Exact permitted test papers in source.",
+          "eligibility": "Bachelor’s in any discipline under 10+2+3 with at least 50%.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": null
+        },
+        {
+          "title": "M.A. in Medieval History",
+          "unit": "Centre for Historical Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026; JNU programme code MEDM. Exact permitted test papers in source.",
+          "eligibility": "Bachelor’s in any discipline under 10+2+3 with at least 50%.",
+          "admissionSources": [
+            {
+              "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+              "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+              "method": "pdf",
+              "pages": [
+                2,
+                25
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": null
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Indian nationals M.A./M.Sc./MCA fee column",
+          "scope": [
+            "M.A./M.Sc./MCA category in JNU prospectus"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+            "sha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+            "method": "pdf",
+            "pages": [
+              83
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition",
+              "amountINR": 216,
+              "basis": "Annual, in two instalments"
+            },
+            {
+              "label": "Sports fee",
+              "amountINR": 16.5,
+              "basis": "Annual"
+            },
+            {
+              "label": "Literary & cultural fee",
+              "amountINR": 16.5,
+              "basis": "Annual"
+            },
+            {
+              "label": "Library fee",
+              "amountINR": 6,
+              "basis": "Annual"
+            },
+            {
+              "label": "Medical fee",
+              "amountINR": 9,
+              "basis": "Annual"
+            },
+            {
+              "label": "Students Aid Fund",
+              "amountINR": 4.5,
+              "basis": "Annual"
+            },
+            {
+              "label": "Admission fee",
+              "amountINR": 5,
+              "basis": "At enrolment"
+            },
+            {
+              "label": "Enrolment fee",
+              "amountINR": 5,
+              "basis": "At enrolment"
+            },
+            {
+              "label": "Security deposit",
+              "amountINR": 40,
+              "basis": "At enrolment; refundable"
+            }
+          ],
+          "note": "Selected source components, not total payable. Source notes possible revision; hostel and mess not included."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-O-U-0109",
+        "name": "Jawaharlal Nehru University",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://www.jnu.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0109): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "M.Ed.",
+          "unit": "Department of Education",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "Recognised B.Ed. with 50%; 45% SC/ST/OBC(NCL)/PwD. Intake subject to approval footnote.",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                8,
+                11,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Published intake, not live availability. Table lists 30; source footnote states department may fill up to 60 as approved by NCTE."
+        },
+        {
+          "title": "M.P.Ed.",
+          "unit": "Department of Physical Education",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "B.P.Ed. or equivalent with at least 50%, or B.Sc. Health and Physical Education with at least 50%; reservation/relaxation per applicable rules.",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                8,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 40,
+          "note": "Published intake, not live availability."
+        },
+        {
+          "title": "M.A. Journalism & Mass Communication",
+          "unit": "Department of Mass Communication & Media Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "Bachelor’s in any discipline, 50%; 45% SC/ST/OBC(NCL)/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 35,
+          "note": "Published intake, not live availability."
+        },
+        {
+          "title": "M.Lib.I.Sc.",
+          "unit": "Library and Information Science",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "Bachelor’s with 50%; 45% SC/ST/OBC(NCL)/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 20,
+          "note": "Published intake, not live availability."
+        },
+        {
+          "title": "M.A. Public Policy and Governance",
+          "unit": "Department of Public Policy and Governance",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "Bachelor’s in any discipline, 50% aggregate; 45% SC/ST/OBC(NCL)/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Published intake, not live availability."
+        },
+        {
+          "title": "M.A. Political Science",
+          "unit": "South and Central Asian Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "Bachelor’s in Political Science with 50% (45% specified categories), or other discipline with 55% (50% specified categories).",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 40,
+          "note": "Published intake, not live availability."
+        },
+        {
+          "title": "M.A. Politics and International Relations",
+          "unit": "South and Central Asian Studies",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026, programme-specific selection as published in prospectus.",
+          "eligibility": "Any bachelor’s with 50% aggregate; 45% SC/ST/OBC(NCL)/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+              "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+              "method": "pdf",
+              "pages": [
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 25,
+          "note": "Published intake, not live availability."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "M.Ed./M.P.Ed. regular seats",
+          "scope": [
+            "M.Ed.",
+            "M.P.Ed."
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+            "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+            "method": "pdf",
+            "pages": [
+              16
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 24475,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 13125,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 17525,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 13125,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Tuition fee",
+              "amountINR": 5000,
+              "basis": "Per semester; included in applicable total"
+            },
+            {
+              "label": "Security deposit",
+              "amountINR": 3000,
+              "basis": "One time; refundable"
+            }
+          ],
+          "note": "Published regular-seat column. Additional M.P.Ed. admission charge shown separately in its own schedule. Do not sum components with totals."
+        },
+        {
+          "name": "M.P.Ed. additional first-semester admission fee",
+          "scope": [
+            "M.P.Ed. only"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+            "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+            "method": "pdf",
+            "pages": [
+              16
+            ]
+          },
+          "fees": [
+            {
+              "label": "Study tour / field visit / industrial training",
+              "amountINR": 5500,
+              "basis": "Additional at admission"
+            },
+            {
+              "label": "First semester total at admission",
+              "amountINR": 29975,
+              "basis": "Includes additional charge; published total"
+            }
+          ],
+          "note": "M.P.Ed. specific additional charge; do not add total to the shared base total."
+        },
+        {
+          "name": "M.A./M.Com./M.Lib.I.Sc. regular seats",
+          "scope": [
+            "M.A./M.Com./M.Lib.I.Sc. source column"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cup.edu.in/sites/default/files/Admissions_2026-27/PG%20Prospectus%202026_27%2028_4_26.pdf",
+            "sha256": "4a5694d54d720b669cd271d3839ebfab06aed4a0a6cf47320b672c86bb4573ea",
+            "method": "pdf",
+            "pages": [
+              16
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 16475,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 7125,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 10525,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 7125,
+              "basis": "Published semester payable, regular seats"
+            },
+            {
+              "label": "Tuition fee",
+              "amountINR": 2500,
+              "basis": "Per semester; included in applicable total"
+            },
+            {
+              "label": "Security deposit",
+              "amountINR": 3000,
+              "basis": "One time; refundable"
+            }
+          ],
+          "note": "Published regular-seat category, not all specialised programmes. Other source columns and programme-specific additional fees separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-P-U-0372",
+        "name": "Central University of Punjab",
+        "city": "Bathinda",
+        "state": "Punjab",
+        "ownership": "Government",
+        "website": "https://www.cup.edu.in/",
+        "exactSourceMarker": "(IR-P-U-0372): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "M.Ed.",
+          "unit": "School of Education",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "CUET 2026, PG programme merit.",
+          "eligibility": "60% (55% SC/ST/PwD) in recognised B.Ed., BA/BSc/BCom B.Ed., B.El.Ed. or D.El.Ed. with undergraduate degree (55% in each).",
+          "admissionSources": [
+            {
+              "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+              "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+              "method": "pdf",
+              "pages": [
+                28,
+                34
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "2026–27 prospectus intake, not current vacancies."
+        },
+        {
+          "title": "Integrated Teacher Education Programme B.A.–B.Ed. (Secondary)",
+          "unit": "School of Education",
+          "duration": "4 years",
+          "admissionCycle": "2026–27",
+          "route": "NCET 2026 and separate university ITEP admissions.",
+          "eligibility": "10+2 minimum 60% aggregate; 55% SC/ST/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+              "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+              "method": "pdf",
+              "pages": [
+                31
+              ]
+            },
+            {
+              "url": "https://www.cujammu.ac.in/en/ncet/",
+              "sha256": "672d976d1db4c723fbca2d5a1b64946dfc51dc9f1275f83118bf96451bc74492",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 50,
+          "note": "2026–27 prospectus intake, not current vacancies."
+        },
+        {
+          "title": "Integrated Teacher Education Programme B.Sc.–B.Ed. (Secondary)",
+          "unit": "School of Education",
+          "duration": "4 years",
+          "admissionCycle": "2026–27",
+          "route": "NCET 2026 and separate university ITEP admissions.",
+          "eligibility": "10+2 minimum 60% aggregate or equivalent, 55% SC/ST/PwD; Physics/Chemistry/Mathematics/Botany/Zoology subjects.",
+          "admissionSources": [
+            {
+              "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+              "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+              "method": "pdf",
+              "pages": [
+                31
+              ]
+            },
+            {
+              "url": "https://www.cujammu.ac.in/en/ncet/",
+              "sha256": "672d976d1db4c723fbca2d5a1b64946dfc51dc9f1275f83118bf96451bc74492",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 50,
+          "note": "2026–27 prospectus intake, not current vacancies."
+        },
+        {
+          "title": "M.A. Social Work",
+          "unit": "Humanities and related postgraduate programmes",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "CUET 2026, PG programme merit.",
+          "eligibility": "At least three-year recognised bachelor’s, 60% or 55% SC/ST/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+              "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+              "method": "pdf",
+              "pages": [
+                28,
+                35
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "2026–27 prospectus intake, not current vacancies."
+        },
+        {
+          "title": "M.A. Public Policy & Public Administration",
+          "unit": "Humanities and related postgraduate programmes",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "CUET 2026, PG programme merit.",
+          "eligibility": "At least three-year recognised bachelor’s, 60% or 55% SC/ST/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+              "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+              "method": "pdf",
+              "pages": [
+                28,
+                34
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "2026–27 prospectus intake, not current vacancies."
+        },
+        {
+          "title": "M.A. Mass Communication & New Media",
+          "unit": "Humanities and related postgraduate programmes",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "CUET 2026, PG programme merit.",
+          "eligibility": "At least three-year recognised bachelor’s, 60% or 55% SC/ST/PwD.",
+          "admissionSources": [
+            {
+              "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+              "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+              "method": "pdf",
+              "pages": [
+                28,
+                34
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "2026–27 prospectus intake, not current vacancies."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "M.Ed. fresh batch",
+          "scope": [
+            "M.Ed."
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+            "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+            "method": "pdf",
+            "pages": [
+              54
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 11278,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 7652,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 8215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 8215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            }
+          ],
+          "note": "Fresh 2026–27 cohort prospectus fee schedule only; other self-financing/hostel fees separate."
+        },
+        {
+          "name": "B.A.–B.Ed. ITEP secondary fresh batch",
+          "scope": [
+            "Integrated Teacher Education Programme B.A.–B.Ed. (Secondary)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+            "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+            "method": "pdf",
+            "pages": [
+              55
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 13378,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 9052,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 9215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 9215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 5",
+              "amountINR": 9215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 6",
+              "amountINR": 9215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 7",
+              "amountINR": 9215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 8",
+              "amountINR": 9215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            }
+          ],
+          "note": "Fresh 2026–27 cohort prospectus fee schedule only; other self-financing/hostel fees separate."
+        },
+        {
+          "name": "B.Sc.–B.Ed. ITEP secondary fresh batch",
+          "scope": [
+            "Integrated Teacher Education Programme B.Sc.–B.Ed. (Secondary)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+            "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+            "method": "pdf",
+            "pages": [
+              56
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 14215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 5",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 6",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 7",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 8",
+              "amountINR": 10215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            }
+          ],
+          "note": "Fresh 2026–27 cohort prospectus fee schedule only; other self-financing/hostel fees separate."
+        },
+        {
+          "name": "M.A. Social Work fresh batch",
+          "scope": [
+            "M.A. Social Work"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+            "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+            "method": "pdf",
+            "pages": [
+              52
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 16178,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 11252,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 6215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 6215,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            }
+          ],
+          "note": "Fresh 2026–27 cohort prospectus fee schedule only; other self-financing/hostel fees separate."
+        },
+        {
+          "name": "M.A. selected programme table",
+          "scope": [
+            "M.A. Public Policy & Public Administration",
+            "M.A. Mass Communication & New Media",
+            "M.A. English"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cujammu.ac.in/static/homepage/admissions/prospectus26-27.pdf",
+            "sha256": "dee2a80e03815c9d3eb218a4a180879b40c6202673acf5a4036ee9e1a3576d62",
+            "method": "pdf",
+            "pages": [
+              51
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1",
+              "amountINR": 9778,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 2",
+              "amountINR": 6652,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 3",
+              "amountINR": 5965,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            },
+            {
+              "label": "Semester 4",
+              "amountINR": 5965,
+              "basis": "Published semester payable for fresh 2026–27 batch"
+            }
+          ],
+          "note": "Fresh 2026–27 cohort prospectus fee schedule only; other self-financing/hostel fees separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "issuer-central-university-jammu",
+        "name": "Central University of Jammu",
+        "city": "Bagla",
+        "state": "Jammu and Kashmir",
+        "ownership": "Government",
+        "website": "https://www.cujammu.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-central-university-jammu): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://www.cujammu.ac.in/en/contactus/."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "M.A. Education",
+          "unit": "RGU postgraduate programme",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026: COQP16.",
+          "eligibility": "Bachelor’s examination in Education from a recognised university with 45% marks.",
+          "admissionSources": [
+            {
+              "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+              "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+              "method": "pdf",
+              "pages": [
+                13
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Campus intake table distinguishes RGU and affiliated colleges; no inferred count."
+        },
+        {
+          "title": "M.A. Social Work",
+          "unit": "RGU postgraduate programme",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026: HUQP21.",
+          "eligibility": "10+2+3 graduate of UGC-recognised university with 45% marks.",
+          "admissionSources": [
+            {
+              "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+              "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+              "method": "pdf",
+              "pages": [
+                13,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Campus intake table distinguishes RGU and affiliated colleges; no inferred count."
+        },
+        {
+          "title": "M.A. Sociology",
+          "unit": "RGU postgraduate programme",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026: HUQP22.",
+          "eligibility": "10+2+3 graduate in Sociology from UGC-recognised university with 45% marks.",
+          "admissionSources": [
+            {
+              "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+              "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+              "method": "pdf",
+              "pages": [
+                13,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Campus intake table distinguishes RGU and affiliated colleges; no inferred count."
+        },
+        {
+          "title": "M.A. Political Science",
+          "unit": "RGU postgraduate programme",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026: HUQP18.",
+          "eligibility": "10+2+3 graduate in Political Science from UGC-recognised university with 45% marks.",
+          "admissionSources": [
+            {
+              "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+              "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+              "method": "pdf",
+              "pages": [
+                13,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Campus intake table distinguishes RGU and affiliated colleges; no inferred count."
+        },
+        {
+          "title": "M.A. Psychology",
+          "unit": "RGU postgraduate programme",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026: Multiple permitted paper codes, including HUQP20.",
+          "eligibility": "10+2+3 graduate of UGC-recognised university, minimum 45% honours or 50% pass/simple graduation.",
+          "admissionSources": [
+            {
+              "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+              "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+              "method": "pdf",
+              "pages": [
+                13,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Campus intake table distinguishes RGU and affiliated colleges; no inferred count."
+        },
+        {
+          "title": "M.A. Tribal Studies",
+          "unit": "RGU postgraduate programme",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET PG 2026: Multiple permitted language/science/humanities/coqp test papers; refer bulletin.",
+          "eligibility": "10+2+3 graduate of UGC-recognised university with 45% marks.",
+          "admissionSources": [
+            {
+              "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+              "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+              "method": "pdf",
+              "pages": [
+                13,
+                14
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Campus intake table distinguishes RGU and affiliated colleges; no inferred count."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "M.Sc./M.A. with practical fee column",
+          "scope": [
+            "M.Sc./M.A. with practical (source column)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+            "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+            "method": "pdf",
+            "pages": [
+              42,
+              43
+            ]
+          },
+          "fees": [
+            {
+              "label": "First semester at admission",
+              "amountINR": 8880,
+              "basis": "Published total"
+            },
+            {
+              "label": "Odd continuing semester",
+              "amountINR": 7780,
+              "basis": "3rd/5th/7th semester published total"
+            },
+            {
+              "label": "Even semester",
+              "amountINR": 2930,
+              "basis": "Published total"
+            },
+            {
+              "label": "Library caution fee",
+              "amountINR": 1100,
+              "basis": "Non-recurring refundable; included where applicable"
+            }
+          ],
+          "note": "Broad fee category, not mapping to every specific programme. Field tour/other charges based on departmental actual expenditure."
+        },
+        {
+          "name": "M.A. without practical fee column",
+          "scope": [
+            "M.A. without practical (source column)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://rgu.ac.in/uploads/notices/Admission%20Bulletin%202026-2027.pdf",
+            "sha256": "442ab6e9bbbba27eef14cee7756a510962f5836b7b30aeef4eac9a9c1d637045",
+            "method": "pdf",
+            "pages": [
+              42,
+              43
+            ]
+          },
+          "fees": [
+            {
+              "label": "First semester at admission",
+              "amountINR": 7450,
+              "basis": "Published total"
+            },
+            {
+              "label": "Odd continuing semester",
+              "amountINR": 6350,
+              "basis": "3rd/5th/7th semester published total"
+            },
+            {
+              "label": "Even semester",
+              "amountINR": 2930,
+              "basis": "Published total"
+            },
+            {
+              "label": "Library caution fee",
+              "amountINR": 1100,
+              "basis": "Non-recurring refundable; included where applicable"
+            }
+          ],
+          "note": "Broad fee category, not mapping to every specific programme. Field tour/other charges based on departmental actual expenditure."
+        }
+      ],
+      "identity": {
+        "sourceId": "issuer-rajiv-gandhi-university-arunachal",
+        "name": "Rajiv Gandhi University",
+        "city": "Doimukh",
+        "state": "Arunachal Pradesh",
+        "ownership": "Government",
+        "website": "https://rgu.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-rajiv-gandhi-university-arunachal): https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402. Campus: https://rgu.ac.in/rgu-profile."
+      }
+    }
+  ]
+}

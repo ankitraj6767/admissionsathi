@@ -27,9 +27,9 @@ const ADMIN_PATHS = new Set([
     '/admin/audit-logs/editorial','/admin/navigation','/admin/notifications',
     '/admin/seo','/admin/analytics','/admin/homepage','/admin/settings',
     '/admin/cutoff-datasets','/admin/catalogue-quality','/admin/catalogue-quality/coverage',
-    '/admin/catalogue-quality/inventory','/admin/catalogue-quality/imports',
+    '/admin/catalogue-quality/inventory','/admin/catalogue-quality/imports','/admin/catalogue-quality/evidence-requests',
     '/admin/catalogue-quality/freshness','/admin/roles','/admin/follow-ups',
-    '/admin/programmes','/admin/programmes/coverage','/admin/search','/admin/exams/source-review',
+    '/admin/programmes','/admin/programmes/coverage','/admin/programmes/coverage/nmc-pg','/admin/search','/admin/exams/source-review',
 ]);
 
 function knownAdminPath(path: string): boolean {

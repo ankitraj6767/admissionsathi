@@ -1,3 +1,4 @@
+import { getNonrankedCampusFacilityGap6 } from '@/lib/nonranked-campus-references';
 import { getNonrankedCampusLibraryGap } from '@/lib/nonranked-campus-library-gap';
 import { getRankedPlacementGapEvidence } from '@/lib/ranked-placement-gap-evidence';
 import { InstitutionRecognitionEvidencePanel } from '@/components/colleges/institution-recognition-evidence';
@@ -78,7 +79,7 @@ export default async function CollegeOverviewPage({
     const historicalPlacement = hasPlacementContent ? null : getNirfPlacementFallback(college);
     const historicalPlacementGap = hasPlacementContent || historicalPlacement ? null : getRankedPlacementGapEvidence(college);
     const publishedFacilities = hasAdminFacilities(college);
-    const facilityEvidence = publishedFacilities ? null : (getCampusFacilityFallback(college) ?? getNonrankedCampusLibraryGap(college));
+    const facilityEvidence = publishedFacilities ? null : (getCampusFacilityFallback(college) ?? getNonrankedCampusLibraryGap(college) ?? getNonrankedCampusFacilityGap6(college));
     const hasFacilityEvidence = Boolean(facilityEvidence?.items.length);
     const hasResidenceEvidence = facilityEvidence?.items.some((item) => item.kind === 'residence');
 

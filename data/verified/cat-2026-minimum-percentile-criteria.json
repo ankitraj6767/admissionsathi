@@ -923,6 +923,56 @@
           "overall": 40
         }
       ]
+    },
+    {
+      "id": "iimk-pgp-finance",
+      "institution": "IIM Kozhikode",
+      "programme": "PGP-Finance",
+      "examYear": 2026,
+      "academicCycle": "2027-29",
+      "sourceUrl": "https://iimk.ac.in/uploads/programsmenu/PGP-Finance%20Admissions%20Policy_2027-2029%20Batch_20261208041642.pdf#page=1",
+      "sourceSha256": "0fc379acac7c3077eaad334f17f694ae96617e91081a012ab82d6efb707ac4e1",
+      "stage": "Stage 1 registration sectional eligibility (Table 1 and footnote)",
+      "additionalCriteria": "All sectional percentiles must be higher than the listed minimums (footnote 2); the table has no overall percentile minimum. Positive scaled scores, Class X/XII minimums, degree or professional-qualification criteria and pre-interview registration also apply. Only the CAT route is compared here; no interview call is inferred.",
+      "minimumWording": "above",
+      "rows": [
+        {
+          "categoryLabel": "GEN",
+          "varc": 70,
+          "dilr": 80,
+          "qa": 85,
+          "overall": null,
+          "class10Minimum": 60,
+          "class12Minimum": 60
+        },
+        {
+          "categoryLabel": "OBC-NCL/EWS",
+          "varc": 65,
+          "dilr": 70,
+          "qa": 75,
+          "overall": null,
+          "class10Minimum": 60,
+          "class12Minimum": 60
+        },
+        {
+          "categoryLabel": "SC",
+          "varc": 60,
+          "dilr": 60,
+          "qa": 65,
+          "overall": null,
+          "class10Minimum": 55,
+          "class12Minimum": 55
+        },
+        {
+          "categoryLabel": "ST/PwD",
+          "varc": 55,
+          "dilr": 55,
+          "qa": 60,
+          "overall": null,
+          "class10Minimum": 55,
+          "class12Minimum": 55
+        }
+      ]
     }
   ]
 }

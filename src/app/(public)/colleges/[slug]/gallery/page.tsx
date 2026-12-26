@@ -1,3 +1,5 @@
+import { NonrankedCampusMediaPanel } from '@/components/colleges/nonranked-campus-media';
+import { getNonrankedCampusMediaReferences } from '@/lib/nonranked-campus-references';
 import { RankedCampusMediaPanel } from '@/components/colleges/ranked-campus-media';
 import { getRankedCampusMedia } from '@/lib/ranked-campus-media';
 import { notFound } from 'next/navigation';
@@ -31,6 +33,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
     const references = originalReferences ?? secondReferences ?? getInstitutionMediaReferencesCohort3(college);
     const reviewedOn = originalReferences ? institutionMediaReviewedOn : secondReferences ? institutionMediaCohort2ReviewedOn : institutionMediaCohort3ReviewedOn;
     const rankedMedia = references ? [] : getRankedCampusMedia(college);
+    const nonrankedMedia = references || rankedMedia.length ? [] : getNonrankedCampusMediaReferences(college);
 
     return (
         <div className="min-w-0 space-y-4">
@@ -41,13 +44,14 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
                 </p>
                 {withheld > 0 && <p className="mb-3 text-xs text-ink-soft">Some older or unsupported media is withheld rather than presented as a campus photograph.</p>}
                 {items.length === 0 ? (
-                    <EmptyState icon="Palette" title={references || rankedMedia.length ? "No editor-uploaded gallery media" : "No published campus media available"}
-                        description={references || rankedMedia.length ? references?.photos.length ? "Reviewed photographs and official media references are available below." : "Reviewed official institution media links are available below. No independently licensed campus photograph is available for display." : "We do not have suitable gallery photos or videos to display for this listing."}
+                    <EmptyState icon="Palette" title={references || rankedMedia.length || nonrankedMedia.length ? "No editor-uploaded gallery media" : "No published campus media available"}
+                        description={references || rankedMedia.length || nonrankedMedia.length ? references?.photos.length ? "Reviewed photographs and official media references are available below." : "Reviewed official institution media links are available below. No independently licensed campus photograph is available for display." : "We do not have suitable gallery photos or videos to display for this listing."}
                         action={website ? <SafeLink href={website} className="inline-flex min-h-11 rounded-xl bg-navy px-4 text-sm font-bold text-white">Visit institution website</SafeLink> : undefined} />
                 ) : <GalleryView items={items} collegeName={college.name} />}
             </SectionCard>
             {references && reviewedOn ? <CollegeMediaReferences reference={references} reviewedOn={reviewedOn} /> : null}
             <RankedCampusMediaPanel rows={rankedMedia} />
+            <NonrankedCampusMediaPanel rows={nonrankedMedia} />
         </div>
     );
 }

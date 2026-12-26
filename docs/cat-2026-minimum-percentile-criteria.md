@@ -1,6 +1,6 @@
 # CAT 2026 minimum numerical criteria, IIM 2027–29 cycle
 
-Reviewed 27 Dec 2026 IST. Source-only comparison for fourteen programme-specific current policies from eight IIMs and 98 exact category/column rows:
+Reviewed 27 Dec 2026 IST. Source-only comparison for fifteen programme-specific current policies from eight IIMs and 102 exact category/column rows:
 
 - [IIM Ahmedabad PGP — Table 4](https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1009_2026.pdf#page=4), 8 rows, explicitly Non-PwD/PwD columns for four category groups.
 - [IIM Ahmedabad PGP-FABM — Table 1](https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP-FABM_1009_2026.pdf#page=3), 12 rows, explicitly delineated AC1/AC2 versus AC3/AC4/AC5 columns and category/PwD group. Source specifies positive raw section scores and uses wording "above" minimum cutoffs. Equality on this source is surfaced as a boundary to verify, not as a pass.
@@ -14,14 +14,16 @@ Reviewed 27 Dec 2026 IST. Source-only comparison for fourteen programme-specific
 - [IIM Guwahati MBA](https://www.iimg.ac.in/admission-process/) — five exact categories with both non-PwBD and PwBD columns; 10 rows, each has explicit overall and common sectional threshold.
 - [IIM Rohtak PGP](https://www.iimrohtak.ac.in/panel/assets/images/prospectus/17982697367201.pdf#page=6) — ten category-specific **overall-only** registration minima. Three sectional thresholds are not stated in Table 1; stored null and displayed as Not listed, never zero; only overall is evaluated.
 
-IIM Udaipur's current [2027–29 policy](https://mba.iimu.ac.in/admissions/) specifies TBA in all sectional and overall cells as retrieved, so no guessed minimums are included. Historical prior-cycle policy is not a substitute.
+- [IIM Kozhikode PGP-Finance](https://iimk.ac.in/uploads/programsmenu/PGP-Finance%20Admissions%20Policy_2027-2029%20Batch_20261208041642.pdf#page=1) — four asymmetric **sectional-only** rows, no fabricated overall threshold; footnote says above the listed minimum, so boundary equality is not a cleared result. Class X/XII minima are shown separately.
+
+IIM Udaipur's current [2027–29 policy](https://mba.iimu.ac.in/admissions/) specifies TBA in all sectional and overall cells as retrieved, so no guessed minimums are included. [IIM Sirmaur 2027–29 policy](https://admissions.iimsirmaur.ac.in/mba-admissions-policy-2026) says cutoffs will be notified separately, so no numerical comparison is made. Historical prior-cycle policy is not a substitute.
 
 The extractor reads the exact PDF layout table titles, source category rows and number columns, and the current Calcutta, Amritsar and Guwahati HTML tables with the explicit 2027–29 policy heading. Source SHA-256 retained. Do not copy historical CAT 2025/2024 thresholds into CAT 2026 policies.
 
-Route: /cat-minimum-percentile-criteria. The user provides CAT 2026 scorecard percentiles (all four for full policies, overall only for explicitly overall-only Rohtak rows), selects the exact printed category and column independently per programme, and reads numerical comparison only. Percentile input is checked in integer hundredths; blanks do not become zero. No raw-score inference, unofficial AIR, percentile prediction, profile-dependent composite estimate, actual shortlisting result or admission guarantee. Additional conditions remain visible, including eligibility, academic records, work experience, stage-specific composite scoring and interviews; no actual shortlist may be inferred. Inputs remain local browser state, not in URL/network or persisted.
+Route: /cat-minimum-percentile-criteria. The user provides CAT 2026 scorecard percentiles (all four for full policies, overall only for Rohtak, all three sections only for Kozhikode Finance), selects the exact printed category and column independently per programme, and reads numerical comparison only. Percentile input is checked in integer hundredths; blanks do not become zero. No raw-score inference, unofficial AIR, percentile prediction, profile-dependent composite estimate, actual shortlisting result or admission guarantee. Additional conditions remain visible, including eligibility, academic records, work experience, stage-specific composite scoring and interviews; no actual shortlist may be inferred. Inputs remain local browser state, not in URL/network or persisted.
 
 Reproduction:
-- Retrieve the twelve exact issuer documents above locally as iima.pdf, iima-fabm.pdf, iiml.pdf, iimi.pdf, iimi-hrm.pdf, iimk.pdf, iimc.html, iimam-mba.html, iimam-ba.html, iimam-hr.html, iimg.html and iimr.pdf.
+- Retrieve the thirteen exact issuer documents above locally as iima.pdf, iima-fabm.pdf, iiml.pdf, iimi.pdf, iimi-hrm.pdf, iimk.pdf, iimc.html, iimam-mba.html, iimam-ba.html, iimam-hr.html, iimg.html, iimr.pdf and iimk-finance.pdf.
 - Run the extractor (Python, lxml and Poppler pdftotext):
 ```sh
 python scripts/extract-cat-2026-minimum-criteria.py --source-dir /path/to/retrieved-policy-files --output /tmp/cat-2026-minimum-percentile-criteria.json
@@ -29,6 +31,25 @@ node --conditions=react-server --import tsx --test scripts/cat-minimum-percentil
 ```
 
 No database operations or live publishing performed. Use the institutional policy and the official admissions portal for the actual application and shortlist.
+
+## Separate historical CAT 2025 / 2026–28 policy scope
+
+Seven different IIMs, nine policy tables and 66 exact historical category/column rows:
+- [Shillong PGP](https://www.iimshillong.ac.in/wp-content/uploads/2026/01/PGP-2026-28-Admission-Process.pdf#page=1), five sectional-only rows.
+- [Ranchi common MBA/MBA-BA/MBA-HRM JAP policy](https://iimranchi.ac.in/media/2026/04/Admission-Criteria-2026.pdf#page=1), six explicitly indicative rows — one common policy, positive scaled-score conditions preserved.
+- Mumbai [MBA](https://iimmumbai.ac.in/admissions/assets/admission-policy-2026-MBA.pdf#page=2), [MBA OSCM](https://iimmumbai.ac.in/admissions/assets/admission-policy-2026-MBA-OSCM.pdf#page=3), [MBA SM](https://iimmumbai.ac.in/admissions/assets/admission-policy-2026-MBA-SM.pdf#page=2), six independently sourced rows apiece.
+- [Visakhapatnam PGP](https://iimv.ac.in/programs/pgp/admissions/pgp-adms-adm-prcs-crtra), six.
+- [Nagpur MBA](https://www.iimnagpur.ac.in/admissions/mba/admissions-policy/), six.
+- [Jammu MBA](https://www.iimj.ac.in/programs/post-graduate-program-pgp/admission-policy.php), 18 category/gender-specific rows, with gender scope explicit and not inferred.
+- [Sambalpur MBA](https://iimsambalpur.ac.in/wp-content/uploads/2025/12/MBA-2026-28-Admission-Policy.pdf#page=2), seven overall-only source rows including the explicitly printed General exception for female candidates or male candidates with at least one year relevant work experience.
+
+Historical source bytes retrieved and hashed; source parser asserts cycle, table titles and ordered columns. The user must choose CAT 2025 historical scorecard scope explicitly; changing year clears scores, selected rows and programme search. The UI never displays historical data as a CAT 2026 numerical threshold. IIM Bangalore official PDFs returned HTTP 403 from direct downloads; Trichy returned 503; do not claim source-byte verification from search fragments. Udaipur current table is TBA and Sirmaur current policy defers cutoff notification. No figures inferred.
+
+Historical extraction:
+```sh
+python scripts/extract-cat-2025-historical-minimum-criteria.py --source-dir /path/to/retrieved-files --output /tmp/cat-2025-minimum-percentile-criteria.json
+```
+Source basenames: shillong.pdf, ranchi.pdf, mumbai.pdf, mumbai-os.pdf, mumbai-sm.pdf, visakhapatnam.html, nagpur.html, jammu.html, sambalpur.pdf.
 
 ## Other score-to-rank evidence audit
 

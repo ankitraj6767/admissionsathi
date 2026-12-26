@@ -1,5 +1,6 @@
 import 'server-only';
 import { Types } from 'mongoose';
+import { EVIDENCE_REQUEST_TOPICS, MAX_EVIDENCE_REQUESTS } from '@/lib/evidence-requests';
 import { APPLICATION_PROGRESS_STATUSES, MAX_TRACKED_PROGRAMMES } from '@/lib/application-progress';
 import { ROLES } from '@/config/permissions';
 import { PROBABILITY_BANDS } from '@/config/constants';
@@ -94,10 +95,16 @@ function saved(row: Row) {
         const entry = record(value);
         return { programmeReference: catalogueId(entry.programmeId), programmeName: text(entry.programmeName, 220), userReportedStatus: allowedEnum(entry.status, APPLICATION_PROGRESS_STATUSES), reportedSubmittedOn: date(entry.submittedOn)?.slice(0, 10), personalFollowUpOn: date(entry.followUpOn)?.slice(0,10) };
     }) : undefined;
+    const requests = record(row.evidenceRequests);
+    const evidenceRequests = row.entityType === 'college' && Array.isArray(requests.entries) ? requests.entries.slice(0,MAX_EVIDENCE_REQUESTS).flatMap(value => {
+        const entry = record(value), scope = allowedEnum(entry.scope, ['college','programme']), topic = allowedEnum(entry.topic, EVIDENCE_REQUEST_TOPICS);
+        const programmeReference = scope === 'programme' ? catalogueId(entry.programmeId) : undefined;
+        return scope && topic && (scope === 'college' || programmeReference) ? [{ scope, topic, programmeReference, programmeName: scope === 'programme' ? text(entry.programmeName,220) : undefined }] : [];
+    }) : undefined;
     return {
         entityType: allowedEnum(row.entityType, ['college','course','exam','article','scholarship','comparison','resource']),
         entityName: text(row.entityName, 240), publicSlug: catalogueSlug(row.entitySlug),
-        privateNote: text(row.note, 600), applicationProgress, ...dates(row),
+        privateNote: text(row.note, 600), applicationProgress, evidenceRequests, ...dates(row),
     };
 }
 function enquiry(row: Row) {
