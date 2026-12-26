@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "retrievedOn": "2026-12-27",
+  "issuer": "University Grants Commission, India",
+  "sources": {
+    "collegeTable": "https://www.ugc.gov.in/colleges",
+    "universityTable": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+    "universityTableEndpoint": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0"
+  },
+  "observedSourceCounts": {
+    "colleges": 14996,
+    "universities": 1307
+  },
+  "selectedCounts": {
+    "colleges": 1500,
+    "universities": 1307
+  },
+  "sourceRowsSha256": {
+    "colleges": "7dcebeaf35f0ba1bfd14070c56a5ab1503e32b08cf702b9d96b695b1c9a4f595",
+    "universities": "1dbcddb113e2b6f773a354c58a74d24df15acd853d2c31e817399ec63602adf4"
+  },
+  "selection": "All sampled college rows with unambiguous source name within state, required public listing fields, explicit Government or Non-Government/Unaided label and city+PIN address segment from prior reviewed state/city evidence; then round-robin by state, preferring district, year and management present, source serial ascending. All displayed university rows retained with source IDs; ambiguities remain source-only. This is a retrieved source listing, not proof of active admission/whole programme approval. College row number is snapshot position, not authoritative institution code.",
+  "parts": [
+    {
+      "file": "colleges-01.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "285f0c4dde867c257a0681365562a6468d726aa9f3ab63947847d9a261ad6c0a"
+    },
+    {
+      "file": "colleges-02.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "f9687214c7253da01c23ad4a5771ef802484197e4ea980f51119adfaba231fd4"
+    },
+    {
+      "file": "colleges-03.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "d4bbca0476822d1d9f6d2b6bfb0095c96c528f1746681adb3de7b1e91604ba5e"
+    },
+    {
+      "file": "colleges-04.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "e59532e6e06412f0fc8413cf1b3ee57afe0ee41daed03f26216c0489e095506c"
+    },
+    {
+      "file": "colleges-05.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "695f375523e41779583a7331496f8db9e1d7cdec886229b8a2019fb80e2a8d83"
+    },
+    {
+      "file": "colleges-06.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "17f64e47d127e9f1d05bcc1563dfea2be66a05ab62dcaa1e20de827b8b88a3a1"
+    },
+    {
+      "file": "colleges-07.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "23c208c47f210dfc13ebe456556c6267fc00a37e204dc81dd1717b47b8c0f424"
+    },
+    {
+      "file": "colleges-08.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "cc38def020a67f15eb01870727c5badf1d28d6427596b7f10a5dbd3c033cb7c0"
+    },
+    {
+      "file": "colleges-09.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "501f5adc33b53e5c71361a83b1e7fd647f460f95cbd0dd602b3557c2c6f6a779"
+    },
+    {
+      "file": "colleges-10.json",
+      "kind": "colleges",
+      "count": 150,
+      "sha256": "2ea35aab9347e084b7eb8e9aa5620e8f7f97102971b75b81e90c547590d3c718"
+    },
+    {
+      "file": "universities-01.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d"
+    },
+    {
+      "file": "universities-02.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae"
+    },
+    {
+      "file": "universities-03.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1"
+    },
+    {
+      "file": "universities-04.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747"
+    },
+    {
+      "file": "universities-05.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3"
+    },
+    {
+      "file": "universities-06.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009"
+    },
+    {
+      "file": "universities-07.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17"
+    },
+    {
+      "file": "universities-08.json",
+      "kind": "universities",
+      "count": 150,
+      "sha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7"
+    },
+    {
+      "file": "universities-09.json",
+      "kind": "universities",
+      "count": 107,
+      "sha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7"
+    }
+  ]
+}

@@ -40,6 +40,11 @@ export default async function PredictorsPage() {
             />
 
             <div className="shell space-y-4 py-6">
+                <SectionCard title="Official rank evidence and marks-to-rank planning" icon="BarChart3">
+                    <p className="text-sm leading-relaxed text-ink-soft">Explore a JEE Advanced CRL planning interval calibrated against official historical score–rank tables, with held-out 2026 evaluation. Compare official rank and score cutoff pathways for JEE Main, NEET UG, NEET PG, CUET, CAT and CLAT where comparable evidence is available.</p>
+                    <Link href="/rank-evidence" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Explore rank evidence and planning range →</Link>
+                </SectionCard>
+
                 <SectionCard title="Official historical rank and cutoff guides" icon="BookOpenCheck">
                     <p className="text-sm leading-relaxed text-ink-soft">Browse source-linked national and state counselling records, clearly separated by exam, category, year, round and metric. These are independent evidence guides, not prediction results.</p>
                     <Link href="/historical-admission-ranks" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Explore historical admission ranks →</Link>
@@ -85,8 +90,8 @@ export default async function PredictorsPage() {
                         <li>Admins import verified previous-year closing data (rank, percentile or score) per exam.</li>
                         <li>Datasets are validated, previewed and versioned before publishing.</li>
                         <li>Your input is compared against the closing values for your category, quota and round.</li>
-                        <li>The ratio is mapped to a probability band using rules that admins can retune.</li>
-                        <li>Results are estimates. They are never presented as guaranteed admission.</li>
+                        <li>Compare your score or rank with recorded historical thresholds; the result is a historical fit label, not an empirically measured probability.</li>
+                        <li>Historical comparison is not an offer, forecast or guarantee of admission.</li>
                     </ol>
                 </SectionCard>
 

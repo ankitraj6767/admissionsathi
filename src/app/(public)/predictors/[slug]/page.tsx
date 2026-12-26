@@ -21,7 +21,7 @@ export async function generateMetadata({
         return buildMetadata({ title: 'Predictor not found', path: `/predictors/${slug}`, noIndex: true });
     }
     return buildMetadata({
-        title: predictor.seo?.title ?? `${predictor.name} — Estimate Your Chances`,
+        title: predictor.seo?.title ?? `${predictor.name} — Compare Historical Cutoffs`,
         description: predictor.seo?.description ?? predictor.description,
         path: `/predictors/${predictor.slug}`,
     });

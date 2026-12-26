@@ -106,7 +106,7 @@ describe('first-party client batching', () => {
     it('strips exact shortlist selections before first-party and optional provider transport', async () => {
         vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party,ga');
         const { track, flushFirstParty } = await import('@/lib/analytics/client');
-        track({ name: 'college_compare', path: '/compare-colleges?colleges=PRIVATE_SELECTION', properties: { slug: 'PRIVATE_SELECTION', count: 2 } });
+        track({ name: 'college_compare', path: '/colleges?colleges=PRIVATE_SELECTION', properties: { slug: 'PRIVATE_SELECTION', count: 2 } });
         track({ name: 'college_save', entityId: 'PRIVATE_ID', properties: { slug: 'PRIVATE_SELECTION', note: 'PRIVATE_NOTE' } });
         flushFirstParty();
         const raw = await (beacon.mock.calls[0]?.[1] as Blob).text();
@@ -148,14 +148,42 @@ describe('first-party client batching', () => {
         ]);
     });
 
-    it('separates events across a session change', async () => {
+    it('does not track login, dashboard or ambiguous path variants as page views', async () => {
         const { trackPageView, flushFirstParty } = await import('@/lib/analytics/client');
-        trackPageView('/login');
+        for (const path of ['/login', '/dashboard', '/admin/users/private-id', '/%61dmin', '/%2561dmin', '/compare-colleges?share=secret', 'https://external.example', '/articles/../admin']) trackPageView(path);
         flushFirstParty();
-        expect(beacon).toHaveBeenCalledTimes(1);
-        trackPageView('/dashboard');
+        expect(beacon).not.toHaveBeenCalled();
+        expect(gtag).not.toHaveBeenCalled();
+    });
+
+    it('suppresses private current paths, optional providers, UTM storage, and queued public views', async () => {
+        vi.stubEnv('NEXT_PUBLIC_ANALYTICS_PROVIDERS', 'first-party,ga,gtm,meta');
+        const { track, trackPageView, trackContentView, captureUtm, flushFirstParty } = await import('@/lib/analytics/client');
+        trackPageView(path);
+        gtag.mockClear();
+        const fbq = vi.fn(), dataLayer: unknown[] = [];
+        const storage = { getItem: vi.fn(), setItem: vi.fn() };
+        Object.assign(browser, { location: { pathname: '/admin/users/private-id', search: '?utm_source=private' }, fbq, dataLayer, sessionStorage: storage, localStorage: storage });
+        trackPageView(path);
+        track({ name: 'search', properties: { term: 'Delhi' } });
+        trackContentView(content);
+        expect(captureUtm()).toEqual({});
+        flushFirstParty();
         vi.advanceTimersByTime(15_000);
-        expect(beacon).toHaveBeenCalledTimes(2);
+        expect(beacon).not.toHaveBeenCalled();
+        expect(gtag).not.toHaveBeenCalled();
+        expect(fbq).not.toHaveBeenCalled();
+        expect(dataLayer).toHaveLength(0);
+        expect(storage.getItem).not.toHaveBeenCalled();
+        expect(storage.setItem).not.toHaveBeenCalled();
+    });
+
+    it('drops explicit private payload paths even when current page is public', async () => {
+        const { track, trackContentView, flushFirstParty } = await import('@/lib/analytics/client');
+        track({ name: 'search', path: '/%61dmin/users/private-id', properties: { term: 'Delhi' } });
+        trackContentView({ ...content, path: '/dashboard/saved' });
+        flushFirstParty();
+        expect(beacon).not.toHaveBeenCalled();
     });
 
     it('sends one keepalive batch when the beacon is refused', async () => {

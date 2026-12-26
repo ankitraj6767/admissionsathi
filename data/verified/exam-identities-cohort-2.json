@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Second independent source-reviewed expansion of named admissions exam families, distinct from cohort 1 and existing national identity seeds.",
+  "notes": [
+    "Exam edition labels remain exact; an academic admission cycle is not an examination year. No 2026 dates are inferred for 2027. Historical milestones describe the cited notice and may have been revised.",
+    "Programme references are contextual where scope is specific. Generic Course associations require exact unique published names; missing links are deferred.",
+    "Phases, papers, component subjects, sessions and admission rounds are not extra exams. No admission guarantees, guessed fees or artificially padded count."
+  ],
+  "exams": [
+    {
+      "slug": "tg-eapcet",
+      "name": "Telangana Engineering, Agriculture and Pharmacy Common Entrance Test",
+      "shortName": "TG EAPCET",
+      "examYear": 2026,
+      "conductingBody": "Jawaharlal Nehru Technological University Hyderabad on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://eapcet.tgche.ac.in/",
+      "identitySource": "https://eapcet.tgche.ac.in/",
+      "purpose": "Admission to specified engineering, agriculture and pharmacy programmes; the streams are one exam family.",
+      "aliases": [
+        "TS EAPCET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://eapcet.tgche.ac.in/"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://eapcet.tgche.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "tg-ecet",
+      "name": "Telangana Engineering Common Entrance Test",
+      "shortName": "TG ECET",
+      "examYear": 2026,
+      "conductingBody": "Osmania University Hyderabad on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://ecet.tgche.ac.in/",
+      "identitySource": "https://ecet.tgche.ac.in/",
+      "purpose": "Lateral entry to second-year eligible engineering, technology and pharmacy programmes, not a first-year B.Tech route.",
+      "aliases": [
+        "TS ECET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "tg-icet",
+      "name": "Telangana Integrated Common Entrance Test",
+      "shortName": "TG ICET",
+      "examYear": 2026,
+      "conductingBody": "Mahatma Gandhi University Nalgonda on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://icet.tgche.ac.in/",
+      "identitySource": "https://icet.tgche.ac.in/",
+      "purpose": "Admission to MBA and MCA programmes.",
+      "aliases": [
+        "TS ICET"
+      ],
+      "additionalSources": [
+        "https://icet.tgche.ac.in/Documents/2026Docs/TG%20ICET%202026%20-%20Schedule.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://icet.tgche.ac.in/"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://icet.tgche.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination window",
+          "date": "2026-05-13",
+          "sourceUrl": "https://icet.tgche.ac.in/Documents/2026Docs/TG%20ICET%202026%20-%20Schedule.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-14",
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "tg-lawcet",
+      "name": "Telangana Law Common Entrance Test",
+      "shortName": "TG LAWCET",
+      "examYear": 2026,
+      "conductingBody": "Osmania University Hyderabad on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://lawcet.tgche.ac.in/",
+      "identitySource": "https://lawcet.tgche.ac.in/",
+      "purpose": "Admission to the three-year and five-year law programmes, not separate exam identities.",
+      "aliases": [
+        "TS LAWCET"
+      ],
+      "additionalSources": [
+        "https://lawcet.tgche.ac.in/Documents/Important%20Dates%20-%201st%20Extansion.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://lawcet.tgche.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-18",
+          "sourceUrl": "https://lawcet.tgche.ac.in/Documents/Important%20Dates%20-%201st%20Extansion.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "tg-pglcet",
+      "name": "Telangana Post Graduate Law Common Entrance Test",
+      "shortName": "TG PGLCET",
+      "examYear": 2026,
+      "conductingBody": "Osmania University Hyderabad on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://lawcet.tgche.ac.in/",
+      "identitySource": "https://lawcet.tgche.ac.in/",
+      "purpose": "Separate postgraduate law test for the LL.M programme.",
+      "aliases": [
+        "TS PGLCET"
+      ],
+      "additionalSources": [
+        "https://lawcet.tgche.ac.in/Documents/Important%20Dates%20-%201st%20Extansion.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://lawcet.tgche.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-18",
+          "sourceUrl": "https://lawcet.tgche.ac.in/Documents/Important%20Dates%20-%201st%20Extansion.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "tg-edcet",
+      "name": "Telangana Education Common Entrance Test",
+      "shortName": "TG EdCET",
+      "examYear": 2026,
+      "conductingBody": "Kakatiya University Warangal on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://edcet.tgche.ac.in/",
+      "identitySource": "https://edcet.tgche.ac.in/",
+      "purpose": "Admission to the two-year B.Ed programme.",
+      "aliases": [
+        "TS EdCET"
+      ],
+      "additionalSources": [
+        "https://edcet.tgche.ac.in/Documents/Schedule.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-12",
+          "sourceUrl": "https://edcet.tgche.ac.in/Documents/Schedule.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "tg-pgecet",
+      "name": "Telangana Postgraduate Engineering Common Entrance Test",
+      "shortName": "TG PGECET",
+      "examYear": 2026,
+      "conductingBody": "Jawaharlal Nehru Technological University Hyderabad on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://pgecet.tgche.ac.in/",
+      "identitySource": "https://pgecet.tgche.ac.in/",
+      "purpose": "Postgraduate engineering and related professional programme entrance test.",
+      "aliases": [
+        "TS PGECET"
+      ],
+      "additionalSources": [
+        "https://pgecet.tgche.ac.in/Docs2026/TG%20PGECET-2026%20-%20Important%20Dates.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://pgecet.tgche.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination window",
+          "date": "2026-05-29",
+          "sourceUrl": "https://pgecet.tgche.ac.in/Docs2026/TG%20PGECET-2026%20-%20Important%20Dates.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-01",
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "tg-pecet",
+      "name": "Telangana Physical Education Common Entrance Test",
+      "shortName": "TG PECET",
+      "examYear": 2026,
+      "conductingBody": "Satavahana University Karimnagar on behalf of TGCHE, Hyderabad",
+      "level": "State",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://pecet.tgche.ac.in/",
+      "identitySource": "https://pecet.tgche.ac.in/",
+      "purpose": "Physical efficiency and skill tests for B.P.Ed and D.P.Ed admissions.",
+      "aliases": [
+        "TS PECET"
+      ],
+      "additionalSources": [
+        "https://pecet.tgche.ac.in/UI/Documents/important%20dates%202026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination window",
+          "date": "2026-05-31",
+          "sourceUrl": "https://pecet.tgche.ac.in/UI/Documents/important%20dates%202026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-03",
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "srmjeee",
+      "name": "SRM Joint Engineering Entrance Examination",
+      "shortName": "SRMJEEE UG",
+      "examYear": 2027,
+      "conductingBody": "SRM Institute of Science and Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.srmist.edu.in/admission-india/engineering/",
+      "identitySource": "https://webstor.srmist.edu.in/web_assets/downloads/2027/important-dates-for-srmjeee-ug-2027.pdf#page=1",
+      "purpose": "Undergraduate engineering admission test. Phase windows are one examination family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://webstor.srmist.edu.in/web_assets/downloads/2027/important-dates-for-srmjeee-ug-2027.pdf#page=1",
+        "https://webstor.srmist.edu.in/web_assets/downloads/2027/srmjeee-2027-faqs.pdf#page=1",
+        "https://www.srmist.edu.in/admission-india/engineering/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.srmist.edu.in/admission-india/engineering/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SRM Institute of Science and Technology",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://www.srmist.edu.in/admission-india/engineering/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase-1-application-close",
+          "event": "Phase I application deadline",
+          "date": "2027-04-02",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/important-dates-for-srmjeee-ug-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "phase-1",
+          "event": "Phase I examination dates",
+          "date": "2027-04-17",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/important-dates-for-srmjeee-ug-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-04-18"
+        },
+        {
+          "key": "phase-2-application-close",
+          "event": "Phase II application deadline",
+          "date": "2027-06-04",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/important-dates-for-srmjeee-ug-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "phase-2",
+          "event": "Phase II examination dates",
+          "date": "2027-06-19",
+          "sourceUrl": "https://webstor.srmist.edu.in/web_assets/downloads/2027/important-dates-for-srmjeee-ug-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-06-20"
+        }
+      ]
+    },
+    {
+      "slug": "kiitee",
+      "name": "KIIT Entrance Examination",
+      "shortName": "KIITEE",
+      "examYear": 2027,
+      "conductingBody": "Kalinga Institute of Industrial Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://kiitee.kiit.ac.in/",
+      "identitySource": "https://kiitee.kiit.ac.in/courses-available/",
+      "purpose": "Entrance examination for the specified KIIT programmes; medical and dental admissions follow their own applicable route.",
+      "aliases": [],
+      "additionalSources": [
+        "https://kiitee.kiit.ac.in/wp-content/uploads/2026/11/Information-Brochure-17th-November-2027.pdf#page=3"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://kiitee.kiit.ac.in/courses-available/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Kalinga Institute of Industrial Technology",
+          "programmes": "Specified B.Tech and other listed programmes",
+          "sourceUrl": "https://kiitee.kiit.ac.in/courses-available/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase-1-application-close",
+          "event": "Phase 1 application deadline",
+          "date": "2027-04-08",
+          "sourceUrl": "https://kiitee.kiit.ac.in/wp-content/uploads/2026/11/Information-Brochure-17th-November-2027.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "phase-2-application-close",
+          "event": "Tentative phase 2 application deadline",
+          "date": "2027-05-30",
+          "sourceUrl": "https://kiitee.kiit.ac.in/wp-content/uploads/2026/11/Information-Brochure-17th-November-2027.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "phase-1",
+          "event": "Tentative phase 1 examination window",
+          "date": "2027-04-16",
+          "sourceUrl": "https://kiitee.kiit.ac.in/wp-content/uploads/2026/11/Information-Brochure-17th-November-2027.pdf#page=3",
+          "tentative": true,
+          "endDate": "2027-04-20"
+        },
+        {
+          "key": "phase-2",
+          "event": "Tentative phase 2 examination window",
+          "date": "2027-06-04",
+          "sourceUrl": "https://kiitee.kiit.ac.in/wp-content/uploads/2026/11/Information-Brochure-17th-November-2027.pdf#page=3",
+          "tentative": true,
+          "endDate": "2027-06-06"
+        }
+      ]
+    },
+    {
+      "slug": "aeee",
+      "name": "Amrita Entrance Examination – Engineering",
+      "shortName": "AEEE",
+      "examYear": 2027,
+      "conductingBody": "Amrita Vishwa Vidyapeetham",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.amrita.edu/admissions/engineering/",
+      "identitySource": "https://www.amrita.edu/admissions/engineering/",
+      "purpose": "Entrance route for B.Tech admission at Amrita.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.amrita.edu/admissions/notifications/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.amrita.edu/admissions/engineering/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Amrita Vishwa Vidyapeetham",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://www.amrita.edu/admissions/engineering/"
+        }
+      ],
+      "events": [
+        {
+          "key": "applications",
+          "event": "Application commencement listed by university",
+          "date": "2026-11-07",
+          "sourceUrl": "https://www.amrita.edu/admissions/notifications/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "University-listed exam window",
+          "date": "2027-04-15",
+          "sourceUrl": "https://www.amrita.edu/admissions/notifications/",
+          "tentative": false,
+          "endDate": "2027-05-07"
+        }
+      ]
+    },
+    {
+      "slug": "met",
+      "name": "Manipal Entrance Test",
+      "shortName": "MET",
+      "examYear": 2026,
+      "conductingBody": "Manipal Academy of Higher Education",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.manipal.edu/admissions/entrance-exams",
+      "identitySource": "https://www.manipal.edu/admissions/entrance-exams",
+      "purpose": "The official examination page identifies the 2026 Manipal Entrance Test for specified programmes. Consult programme-specific eligibility and newer dates.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manipal Academy of Higher Education",
+          "programmes": "MET-designated programmes",
+          "sourceUrl": "https://www.manipal.edu/admissions/entrance-exams"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "comedk-uget",
+      "name": "Consortium of Medical, Engineering and Dental Colleges of Karnataka Undergraduate Entrance Test",
+      "shortName": "COMEDK UGET",
+      "examYear": 2027,
+      "conductingBody": "Consortium of Medical, Engineering and Dental Colleges of Karnataka",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.comedk.org/about-uget-and-notification-2027",
+      "identitySource": "https://www.comedk.org/about-uget-and-notification-2027",
+      "purpose": "Undergraduate engineering admission examination for participating institutions; not a medical or dental admission examination.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.comedk.org/uploads/Notification-of-UG-Entrance-Test-Date.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.comedk.org/about-uget-and-notification-2027"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Revised UGET examination date",
+          "date": "2027-05-08",
+          "sourceUrl": "https://www.comedk.org/uploads/Notification-of-UG-Entrance-Test-Date.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nest",
+      "name": "National Entrance Screening Test",
+      "shortName": "NEST",
+      "examYear": 2027,
+      "conductingBody": "National Institute of Science Education and Research and University of Mumbai–DAE Centre for Excellence in Basic Sciences",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.nestexam.in/",
+      "identitySource": "https://niser.ac.in/acad/admission",
+      "purpose": "Entrance test for specified five-year integrated M.Sc programmes. Official 2027 notice portal; no dates inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://niser.ac.in/acad/admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Science Education and Research",
+          "programmes": "Integrated M.Sc",
+          "sourceUrl": "https://niser.ac.in/acad/admission"
+        },
+        {
+          "name": "University of Mumbai–DAE Centre for Excellence in Basic Sciences",
+          "programmes": "Integrated M.Sc",
+          "sourceUrl": "https://niser.ac.in/acad/admission"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iat",
+      "name": "IISER Aptitude Test",
+      "shortName": "IAT",
+      "examYear": 2027,
+      "conductingBody": "Joint Admissions Committee, Indian Institutes of Science Education and Research",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.iiseradmission.in/",
+      "identitySource": "https://www.iiseradmission.in/iat",
+      "purpose": "Entrance route for IISER programmes, including BS-MS and other programme-specific eligibility routes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iiseradmission.in/admissions"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "IAT examination date",
+          "date": "2027-06-06",
+          "sourceUrl": "https://www.iiseradmission.in/iat",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "symbiosis-set",
+      "name": "Symbiosis Entrance Test",
+      "shortName": "SET",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis International (Deemed University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.set-test.org/",
+      "identitySource": "https://www.set-test.org/",
+      "purpose": "University entrance test for specified non-engineering undergraduate programmes, separate from SITEEE.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.set-test.org/dates"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis International (Deemed University)",
+          "programmes": "SET-designated undergraduate programmes",
+          "sourceUrl": "https://www.set-test.org/"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration-close",
+          "event": "Registration and payment deadline",
+          "date": "2027-04-15",
+          "sourceUrl": "https://www.set-test.org/dates",
+          "tentative": false
+        },
+        {
+          "key": "test-1",
+          "event": "Test 1",
+          "date": "2027-05-02",
+          "sourceUrl": "https://www.set-test.org/dates",
+          "tentative": false
+        },
+        {
+          "key": "test-2",
+          "event": "Test 2",
+          "date": "2027-05-09",
+          "sourceUrl": "https://www.set-test.org/dates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "siteee",
+      "name": "Symbiosis Institute of Technology Engineering Entrance Examination",
+      "shortName": "SITEEE",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis International (Deemed University)",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.set-test.org/",
+      "identitySource": "https://www.set-test.org/",
+      "purpose": "Separate engineering admissions test administered alongside SET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.set-test.org/dates"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.set-test.org/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Institute of Technology",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://www.set-test.org/"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration-close",
+          "event": "Registration and payment deadline",
+          "date": "2027-04-15",
+          "sourceUrl": "https://www.set-test.org/dates",
+          "tentative": false
+        },
+        {
+          "key": "test-1",
+          "event": "Test 1",
+          "date": "2027-05-02",
+          "sourceUrl": "https://www.set-test.org/dates",
+          "tentative": false
+        },
+        {
+          "key": "test-2",
+          "event": "Test 2",
+          "date": "2027-05-09",
+          "sourceUrl": "https://www.set-test.org/dates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "slat",
+      "name": "Symbiosis Law Admission Test",
+      "shortName": "SLAT",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis International (Deemed University)",
+      "level": "University",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.slat-test.org/",
+      "identitySource": "https://www.slat-test.org/",
+      "purpose": "Law admission test for specified five-year integrated law programmes, scheduled in December 2026 for the 2027 cycle.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.slat-test.org/important-dates.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis International (Deemed University)",
+          "programmes": "SLAT-designated integrated law programmes",
+          "sourceUrl": "https://www.slat-test.org/"
+        }
+      ],
+      "events": [
+        {
+          "key": "test-1",
+          "event": "Test 1",
+          "date": "2026-12-19",
+          "sourceUrl": "https://www.slat-test.org/important-dates.php",
+          "tentative": false
+        },
+        {
+          "key": "test-2",
+          "event": "Test 2",
+          "date": "2026-12-26",
+          "sourceUrl": "https://www.slat-test.org/important-dates.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "seed",
+      "name": "Symbiosis Entrance Exam for Design",
+      "shortName": "SEED",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis Institute of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://sid.edu.in/programmes-offered/admission-process",
+      "identitySource": "https://sid.edu.in/programmes-offered/admission-process",
+      "purpose": "Entrance exam for B.Des admission at Symbiosis Institute of Design.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sid.edu.in/index.php/programmes-offered/admission-schedule"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://sid.edu.in/programmes-offered/admission-process"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Institute of Design",
+          "programmes": "B.Des",
+          "sourceUrl": "https://sid.edu.in/programmes-offered/admission-process"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration-close",
+          "event": "Registration deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://sid.edu.in/index.php/programmes-offered/admission-schedule",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "snap",
+      "name": "Symbiosis National Aptitude Test",
+      "shortName": "SNAP",
+      "examYear": 2026,
+      "conductingBody": "Symbiosis International (Deemed University)",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.snaptest.org/",
+      "identitySource": "https://www.snaptest.org/snap-important-dates",
+      "purpose": "Management entrance examination for 2027-28 admissions, officially designated SNAP 2026.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.snaptest.org/documents/Test_Day_Guide.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.snaptest.org/snap-important-dates"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis International (Deemed University)",
+          "programmes": "SNAP-designated MBA programmes",
+          "sourceUrl": "https://www.snaptest.org/snap-important-dates"
+        }
+      ],
+      "events": [
+        {
+          "key": "test-1",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-12-13",
+          "sourceUrl": "https://www.snaptest.org/documents/Test_Day_Guide.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        },
+        {
+          "key": "test-2",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-12-19",
+          "sourceUrl": "https://www.snaptest.org/documents/Test_Day_Guide.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        },
+        {
+          "key": "test-3",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-12-26",
+          "sourceUrl": "https://www.snaptest.org/documents/Test_Day_Guide.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "lpunest",
+      "name": "Lovely Professional University National Entrance and Scholarship Test",
+      "shortName": "LPUNEST",
+      "examYear": 2027,
+      "conductingBody": "Lovely Professional University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.lpu.in/nest/",
+      "identitySource": "https://www.lpu.in/nest/",
+      "purpose": "University entrance and scholarship test for programme-specific admission routes; distinct programme schedules do not inflate exam counts.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.lpu.in/nest/btech/important-dates.php",
+        "https://www.lpu.in/nest/mba/important-dates.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lovely Professional University",
+          "programmes": "LPUNEST-designated programmes",
+          "sourceUrl": "https://www.lpu.in/nest/"
+        }
+      ],
+      "events": [
+        {
+          "key": "btech-exam",
+          "event": "Tentative B.Tech centre-based examination window",
+          "date": "2027-01-20",
+          "sourceUrl": "https://www.lpu.in/nest/btech/important-dates.php",
+          "tentative": true,
+          "endDate": "2027-02-05"
+        }
+      ]
+    },
+    {
+      "slug": "nata",
+      "name": "National Aptitude Test in Architecture",
+      "shortName": "NATA",
+      "examYear": 2026,
+      "conductingBody": "Council of Architecture",
+      "level": "National",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.nata.in/",
+      "identitySource": "https://www.nata.in/assets/pdf/Final-NATA-BROCHURE-2026.pdf#page=12",
+      "purpose": "Architecture aptitude test used for B.Arch admission. 2026 brochure is historical; no inferred 2027 schedule.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.nata.in/assets/pdf/Final-NATA-BROCHURE-2026.pdf#page=12"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "iiith-ugee",
+      "name": "IIIT Hyderabad Undergraduate Entrance Examination",
+      "shortName": "IIITH UGEE",
+      "examYear": 2026,
+      "conductingBody": "International Institute of Information Technology Hyderabad",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://ugadmissions.iiit.ac.in/ugee/",
+      "identitySource": "https://ugadmissions.iiit.ac.in/ugee/",
+      "purpose": "Entrance channel for specified undergraduate dual-degree programmes, not generic first-year B.Tech.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "International Institute of Information Technology Hyderabad",
+          "programmes": "Programmes or special admission channel specified by the issuer",
+          "sourceUrl": "https://ugadmissions.iiit.ac.in/ugee/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iiith-pgee",
+      "name": "IIIT Hyderabad Postgraduate Entrance Examination",
+      "shortName": "IIITH PGEE",
+      "examYear": 2026,
+      "conductingBody": "International Institute of Information Technology Hyderabad",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://pgadmissions.iiit.ac.in/pgee/",
+      "identitySource": "https://pgadmissions.iiit.ac.in/pgee/",
+      "purpose": "Postgraduate entrance examination for specified M.Tech, research degree and PhD programmes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://pgadmissions.iiit.ac.in/pgee/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "International Institute of Information Technology Hyderabad",
+          "programmes": "Programmes or special admission channel specified by the issuer",
+          "sourceUrl": "https://pgadmissions.iiit.ac.in/pgee/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-02",
+          "sourceUrl": "https://pgadmissions.iiit.ac.in/pgee/",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "iiith-spec",
+      "name": "IIIT Hyderabad Special Channel of Admission Examination",
+      "shortName": "IIITH SPEC",
+      "examYear": 2026,
+      "conductingBody": "International Institute of Information Technology Hyderabad",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://ugadmissions.iiit.ac.in/spec/",
+      "identitySource": "https://ugadmissions.iiit.ac.in/spec/",
+      "purpose": "Separate entrance examination under the special eligibility channel; not the general undergraduate test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "International Institute of Information Technology Hyderabad",
+          "programmes": "Programmes or special admission channel specified by the issuer",
+          "sourceUrl": "https://ugadmissions.iiit.ac.in/spec/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-02",
+          "sourceUrl": "https://ugadmissions.iiit.ac.in/spec/",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "isi-admission-test",
+      "name": "Indian Statistical Institute Admission Test",
+      "shortName": "ISI Admission Test",
+      "examYear": 2027,
+      "conductingBody": "Indian Statistical Institute",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admission.isical.ac.in/",
+      "identitySource": "https://admission.isical.ac.in/",
+      "purpose": "Official 2027 admission-test announcement; confirm the programme-specific prospectus and eligibility.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Statistical Institute",
+          "programmes": "Programmes specified in the admission prospectus",
+          "sourceUrl": "https://admission.isical.ac.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Admission test date",
+          "date": "2027-05-09",
+          "sourceUrl": "https://admission.isical.ac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cmi-entrance",
+      "name": "Chennai Mathematical Institute Entrance Examination",
+      "shortName": "CMI Entrance",
+      "examYear": 2027,
+      "conductingBody": "Chennai Mathematical Institute",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.cmi.ac.in//admissions/",
+      "identitySource": "https://www.cmi.ac.in//admissions/",
+      "purpose": "Entrance examination for specified degree programmes at CMI.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chennai Mathematical Institute",
+          "programmes": "Programmes specified on the admission page",
+          "sourceUrl": "https://www.cmi.ac.in//admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2027-05-15",
+          "sourceUrl": "https://www.cmi.ac.in//admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ojee",
+      "name": "Odisha Joint Entrance Examination",
+      "shortName": "OJEE",
+      "examYear": 2026,
+      "conductingBody": "Odisha Joint Entrance Examination Committee",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ojee.nic.in/about-ojee/",
+      "identitySource": "https://ojee.nic.in/about-ojee/",
+      "purpose": "Admission to specified pharmacy, nursing and professional postgraduate programmes and lateral-entry routes. General first-year B.Tech and MBBS use other applicable examinations.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        },
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        },
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        },
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        },
+        {
+          "slug": "m-pharma",
+          "name": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://ojee.nic.in/about-ojee/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "odisha-cpet",
+      "name": "Odisha Common PG Entrance Test",
+      "shortName": "Odisha CPET",
+      "examYear": 2026,
+      "conductingBody": "Higher Education Department, Government of Odisha",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pgtest.samsodisha.gov.in/",
+      "identitySource": "https://pgtest.samsodisha.gov.in/",
+      "purpose": "State common admission test for postgraduate programmes through the SAMS system.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pg.samsodisha.gov.in/viewKeyDatesPG.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination window",
+          "date": "2026-05-05",
+          "sourceUrl": "https://pg.samsodisha.gov.in/viewKeyDatesPG.aspx",
+          "tentative": true,
+          "endDate": "2026-05-18",
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "jeecup",
+      "name": "Uttar Pradesh Joint Entrance Examination for Polytechnic",
+      "shortName": "UPJEE Polytechnic",
+      "examYear": 2027,
+      "conductingBody": "Joint Entrance Examination Council, Uttar Pradesh",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://jeecup.admissions.nic.in/",
+      "identitySource": "https://jeecup.admissions.nic.in/",
+      "purpose": "Admission entrance examination for polytechnic programmes. Group variants are not separate exams; no date inferred.",
+      "aliases": [
+        "JEECUP"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "up-bed-jee",
+      "name": "Uttar Pradesh Bachelor of Education Joint Entrance Examination",
+      "shortName": "UP B.Ed JEE",
+      "examYear": 2026,
+      "conductingBody": "Bundelkhand University Jhansi",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bujhansi.ac.in/upbedjee.html",
+      "identitySource": "https://www.bujhansi.ac.in/upbedjee.html",
+      "purpose": "Uttar Pradesh B.Ed admission examination administered by the designated state university.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-31",
+          "sourceUrl": "https://www.bujhansi.ac.in/upbedjee.html",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "bu-jhansi-entrance",
+      "name": "Bundelkhand University Jhansi Entrance Test",
+      "shortName": "BU Jhansi Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bundelkhand University Jhansi",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bujhansi.ac.in/media/kg2fd2d5/final-guidelines-2026-27.pdf#page=2",
+      "identitySource": "https://bujhansi.ac.in/media/kg2fd2d5/final-guidelines-2026-27.pdf#page=2",
+      "purpose": "University-specific entrance test in the university’s separate 2026-27 admissions guidelines, not the state UP B.Ed JEE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bundelkhand University Jhansi",
+          "programmes": "Entrance-based programmes in the university guidelines",
+          "sourceUrl": "https://bujhansi.ac.in/media/kg2fd2d5/final-guidelines-2026-27.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "up-cnet",
+      "name": "Uttar Pradesh Common Nursing Entrance Test",
+      "shortName": "UP CNET",
+      "examYear": 2026,
+      "conductingBody": "Atal Bihari Vajpayee Medical University Uttar Pradesh",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.abvmuup.edu.in/admission-nursing.php",
+      "identitySource": "https://www.abvmuup.edu.in/admission-nursing.php",
+      "purpose": "Common nursing admission test for listed B.Sc, Post Basic B.Sc and M.Sc Nursing programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.abvmuup.edu.in/downloads/cnet2026-notice.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.abvmuup.edu.in/admission-nursing.php"
+        },
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.abvmuup.edu.in/admission-nursing.php"
+        },
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.abvmuup.edu.in/admission-nursing.php"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-06-06",
+          "sourceUrl": "https://www.abvmuup.edu.in/downloads/cnet2026-notice.pdf#page=1",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "up-cahet",
+      "name": "Uttar Pradesh Common Allied Healthcare Entrance Test",
+      "shortName": "UP CAHET",
+      "examYear": 2026,
+      "conductingBody": "Atal Bihari Vajpayee Medical University Uttar Pradesh",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.abvmuup.edu.in/admission-paramedical.php",
+      "identitySource": "https://www.abvmuup.edu.in/admission-paramedical.php",
+      "purpose": "Common entrance test for listed allied healthcare programmes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "bcece",
+      "name": "Bihar Combined Entrance Competitive Examination",
+      "shortName": "BCECE",
+      "examYear": 2026,
+      "conductingBody": "Bihar Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bceceboard.bihar.gov.in/pdf_Adv/ADV_BCECE26_01.pdf#page=1",
+      "identitySource": "https://www.bceceboard.bihar.gov.in/pdf_Adv/ADV_BCECE26_01.pdf#page=1",
+      "purpose": "Admission examination for the programme groups and eligibility stated by the Board; do not substitute it for universal JEE Main admissions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "bcece-le",
+      "name": "Bihar Combined Entrance Competitive Examination Lateral Entry",
+      "shortName": "BCECE LE",
+      "examYear": 2026,
+      "conductingBody": "Bihar Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://bceceboard.bihar.gov.in/pdf_Adv/ADV_BLE26_01.pdf#page=1",
+      "identitySource": "https://bceceboard.bihar.gov.in/pdf_Adv/ADV_BLE26_01.pdf#page=1",
+      "purpose": "Separate lateral-entry entrance route under the Board notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "dcece",
+      "name": "Bihar Diploma Certificate Entrance Competitive Examination",
+      "shortName": "DCECE",
+      "examYear": 2026,
+      "conductingBody": "Bihar Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bceceboard.bihar.gov.in/DCECEIndex.php",
+      "identitySource": "https://bceceboard.bihar.gov.in/DCECEIndex.php",
+      "purpose": "One common diploma certificate examination family comprising PE, PM and PMM groups.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination window",
+          "date": "2026-05-23",
+          "sourceUrl": "https://www.bceceboard.bihar.gov.in/pdf_Adv/ADV_DCECE26_04.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-24",
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "dece-le",
+      "name": "Bihar Diploma Entrance Competitive Examination Lateral Entry",
+      "shortName": "DECE LE",
+      "examYear": 2026,
+      "conductingBody": "Bihar Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.bceceboard.bihar.gov.in/pdf_Pros/PROS_DLE26.pdf#page=38",
+      "identitySource": "https://www.bceceboard.bihar.gov.in/pdf_Pros/PROS_DLE26.pdf#page=38",
+      "purpose": "Separate diploma lateral-entry entrance test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "iticat",
+      "name": "Industrial Training Institute Competitive Admission Test",
+      "shortName": "ITICAT",
+      "examYear": 2026,
+      "conductingBody": "Bihar Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bceceboard.bihar.gov.in/ITICATIndex.php",
+      "identitySource": "https://bceceboard.bihar.gov.in/ITICATIndex.php",
+      "purpose": "Entrance test for specified industrial training institute admission routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jharkhand-jcece",
+      "name": "Jharkhand Combined Entrance Competitive Examination",
+      "shortName": "Jharkhand JCECE",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/download/2033.pdf#page=3",
+      "identitySource": "https://jceceb.jharkhand.gov.in/download/2033.pdf#page=3",
+      "purpose": "Admission test for the specified agricultural and allied degree programmes in the Board prospectus.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jharkhand-polytechnic",
+      "name": "Jharkhand Polytechnic Entrance Competitive Examination",
+      "shortName": "Jharkhand PECE",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/download/2029.pdf#page=3",
+      "identitySource": "https://jceceb.jharkhand.gov.in/download/2029.pdf#page=3",
+      "purpose": "Polytechnic entrance competitive examination for the specified diploma programme routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jharkhand-bed-med-bped",
+      "name": "Jharkhand Combined B.Ed, M.Ed and B.P.Ed Entrance Examination",
+      "shortName": "Jharkhand B.Ed/M.Ed/B.P.Ed",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/IMP_l/1324.pdf#page=1",
+      "identitySource": "https://jceceb.jharkhand.gov.in/IMP_l/1324.pdf#page=1",
+      "purpose": "Combined entrance examination for education and physical education programme routes, not three separate exams.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jharkhand-paramedical",
+      "name": "Jharkhand Paramedical Entrance Competitive Examination",
+      "shortName": "Jharkhand Paramedical Entrance",
+      "examYear": 2026,
+      "conductingBody": "Jharkhand Combined Entrance Competitive Examination Board",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://jceceb.jharkhand.gov.in/exm_notice/193.pdf#page=1",
+      "identitySource": "https://jceceb.jharkhand.gov.in/exm_notice/193.pdf#page=1",
+      "purpose": "Entrance examination for the paramedical course groups under the Board notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mp-pat",
+      "name": "Madhya Pradesh Pre Agriculture Test",
+      "shortName": "MP PAT",
+      "examYear": 2026,
+      "conductingBody": "Madhya Pradesh Employees Selection Board",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+      "identitySource": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+      "purpose": "The state board lists the 2026 Pre Agriculture Test for its admission route.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical issuer-listed examination date",
+          "date": "2026-05-08",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": false,
+          "note": "Historical notice; later revisions may have occurred."
+        }
+      ]
+    },
+    {
+      "slug": "mp-addet",
+      "name": "Madhya Pradesh Animal Husbandry and Dairy Technology Diploma Entrance Test",
+      "shortName": "MP ADDET",
+      "examYear": 2026,
+      "conductingBody": "Madhya Pradesh Employees Selection Board",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://esb.mp.gov.in/tacs/tacs_n_ESB26.htm",
+      "identitySource": "https://esb.mp.gov.in/tacs/tacs_n_ESB26.htm",
+      "purpose": "Diploma admission test for specified animal husbandry and dairy technology programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://esb.mp.gov.in/rulebooks/rule_books.htm"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mp-pnst",
+      "name": "Madhya Pradesh Pre Nursing Selection Test",
+      "shortName": "MP PNST",
+      "examYear": 2026,
+      "conductingBody": "Madhya Pradesh Employees Selection Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://esb.mp.gov.in/tacs/tacs_n_ESB26.htm",
+      "identitySource": "https://esb.mp.gov.in/tacs/tacs_n_ESB26.htm",
+      "purpose": "Pre Nursing Selection Test for specified nursing educational admission routes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://esb.mp.gov.in/rulebooks/rule_books.htm"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    }
+  ]
+}

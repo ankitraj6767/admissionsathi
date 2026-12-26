@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { SafeLink } from '@/components/shared/safe-link';
 import { Badge, RatingStars } from '@/components/ui/primitives';
 import { publicImageMode, publicMediaUrl } from '@/lib/media/public-gallery-media';
 import { CollegeCardActions } from './college-card-actions';
@@ -51,6 +52,15 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                     </div>
                 </div>
             </div>
+            {college.courseDirectoryEvidence ? <div className="mt-3 rounded-xl border border-navy-100 bg-navy-50/60 px-3 py-2 text-xs leading-relaxed text-navy-800">
+                {college.courseDirectoryEvidence.kind==='active-programme'
+                    ? <span className="font-semibold">Matching active catalogue programme record</span>
+                    : <>
+                        <span className="font-semibold">JoSAA 2026–27 programme reference</span>
+                        <p>{college.courseDirectoryEvidence.programmeCount} distinct four-year B.Tech programme code{college.courseDirectoryEvidence.programmeCount===1?'':'s'} listed by the issuer in that cycle. Not a current admission or seat-availability claim.</p>
+                        <SafeLink href={college.courseDirectoryEvidence.sourceUrl} className="inline-flex min-h-11 font-semibold underline">Official institution seat-matrix reference</SafeLink>
+                    </>}
+            </div> : null}
             {(college.isFeatured || college.approvals.length > 0 || college.accreditation.length > 0) && <div className="mt-3 flex flex-wrap gap-1.5">
                 {college.isFeatured && <Badge tone="solidOrange">Featured</Badge>}
                 {college.approvals.slice(0, 3).map((approval, index) => <Badge key={approval + index} tone="neutral">{approval}</Badge>)}

@@ -22,11 +22,10 @@ import { law2027DemoColleges } from '@/config/law-2027-colleges';
 import { managementDemoColleges, type ManagementCollegeExam } from '@/config/management-exam-colleges';
 import { catalogQuery, rankCatalogCandidates } from '@/lib/catalog-search';
 import { ACCREDITATIONS, APPROVAL_BODIES, OWNERSHIP_TYPES, STUDY_MODES } from '@/config/constants';
-import { DEMO_COLLEGE_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
+import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     aggregateLean,
     countDocs,
-    distinctLean,
     findLean,
     findOneLean,
     listSlugRows,
@@ -34,6 +33,7 @@ import {
     type SlugRow,
 } from './base.repository';
 import type { Paginated } from '@/types/common';
+import { listCourseDirectoryColleges, listOfferedDirectoryCourseIds, type CourseDirectoryEvidence } from './course-directory-membership.repository';
 
 const PUBLISHED = PUBLIC_COLLEGE_FILTER;
 
@@ -166,10 +166,16 @@ export function buildCollegeFilter(filters: CollegeListFilters): FilterQuery<Col
 export async function listColleges(
     filters: CollegeListFilters,
     projection: ProjectionType<CollegeDoc> = COLLEGE_CARD_PROJECTION,
-): Promise<Paginated<CollegeDoc>> {
+): Promise<Paginated<CollegeDoc & { courseDirectoryEvidence?: CourseDirectoryEvidence }>> {
     if (filters.unresolvedFilters?.length) {
         const page = filters.page ?? 1, pageSize = filters.pageSize ?? 12;
         return { items: [], total: 0, page, pageSize, totalPages: 1, hasNext: false, hasPrev: false };
+    }
+    if (filters.courseId) {
+        // Programme relations and reviewed issuer source membership, not the
+        // stale College.courses array, define this directory filter.
+        const filter=buildCollegeFilter({...filters,courseId:undefined});
+        return listCourseDirectoryColleges(filters.courseId,filter,COLLEGE_SORTS[filters.sort ?? 'relevance'] ?? COLLEGE_SORTS.relevance,projection,filters.page,filters.pageSize);
     }
     return paginate<CollegeDoc>(College, {
         filter: buildCollegeFilter(filters),
@@ -489,14 +495,8 @@ export async function countActiveCollegeCourses(collegeId: unknown): Promise<num
  * The sitemap uses it so `/colleges/course/[slug]` is only published for courses
  * that will render a non-empty page.
  */
-async function demoCollegeIds(): Promise<unknown[]> {
-    return distinctLean<CollegeDoc, unknown>(College, '_id', DEMO_COLLEGE_FINGERPRINT);
-}
-
 export async function distinctOfferedCourseIds(): Promise<unknown[]> {
-    return distinctLean<CollegeCourseDoc, unknown>(CollegeCourse, 'course', {
-        status: 'active', college: { $nin: await demoCollegeIds() },
-    });
+    return listOfferedDirectoryCourseIds();
 }
 
 export type CourseCurriculumReference = Pick<import('@/lib/programme-curriculum-sources').ProgrammeCurriculumSource, 'sourceUrl' | 'sourceKind' | 'cycleLabel' | 'reviewNote'> & { reviewedOn: string };

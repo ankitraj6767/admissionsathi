@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { AdminContentLoading } from '@/components/admin/admin-content-loading';
 import { notFound } from 'next/navigation';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ResourceFormLoader } from '@/components/admin/resource-form-loader';
@@ -85,7 +87,7 @@ export default async function AdminResourceEditPage({
                 <AdminResourceReadonly resource={{ ...resource, fields: resource.fields.filter(field => field.group !== 'Moderation') }} doc={doc} notice="Submitted review content, author choices and ratings are read-only. Use the moderation decision below." hideFooter />
                 {editable ? <ReviewModerationPanel id={id} status={typeof doc.moderationStatus === 'string' ? doc.moderationStatus : undefined}
                     note={typeof doc.moderationNote === 'string' ? doc.moderationNote : undefined} featured={doc.isFeatured === true} /> : null}
-            </> : editable ? <ResourceFormLoader
+            </> : editable ? <Suspense fallback={<AdminContentLoading label="Loading form choices" />}><ResourceFormLoader
                 actor={actor}
                 resource={resource}
                 mode="edit"
@@ -93,7 +95,7 @@ export default async function AdminResourceEditPage({
                 initialValues={doc}
                 publicUrl={publicUrl}
                 canDelete={!historicalRanking && resource.model !== 'CounsellingBooking' && can(actor, resource.permissions.delete)}
-            /> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} notice={closedAccount ? 'Closed by the account owner. This historical reference cannot be restored or reassigned.' : undefined} />}
+            /></Suspense> : <AdminResourceReadonly resource={resource} doc={doc} publicUrl={publicUrl} lockedReferenceFields={lockedReferenceFields(actor, resource)} notice={closedAccount ? 'Closed by the account owner. This historical reference cannot be restored or reassigned.' : undefined} />}
         </>
     );
 }

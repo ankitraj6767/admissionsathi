@@ -4,6 +4,7 @@ import type { Permission } from '@/config/permissions';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { can, type SessionActor } from '@/lib/auth/rbac';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
+import { getAdminNewLeadCount, getAdminPendingReviewCount, getAdminDraftArticleCount } from './admin-counters.service';
 import { withHealthyReads } from '@/lib/db-read-context';
 import { countUsers } from '@/db/repositories/user.repository';
 import {
@@ -13,8 +14,6 @@ import {
 import { countPublishedCourses } from '@/db/repositories/course.repository';
 import { countPublishedExams, listUpcomingExamDates } from '@/db/repositories/exam.repository';
 import {
-    countDraftArticles,
-    countPendingReviews,
     listRecentlyUpdatedArticles,
 } from '@/db/repositories/content.repository';
 import {
@@ -73,18 +72,6 @@ const countPredictorsForDashboard = cached(
     cacheOptions,
 );
 
-const countPendingReviewsForDashboard = cached(
-    countPendingReviews,
-    ['operations-reviews'],
-    cacheOptions,
-);
-
-const countDraftArticlesForDashboard = cached(
-    countDraftArticles,
-    ['operations-articles'],
-    cacheOptions,
-);
-
 /** Published means the content state, not evidence of accuracy. */
 const getCollegeHealth = cached(
     async () => {
@@ -101,21 +88,25 @@ const getCollegeHealth = cached(
     cacheOptions,
 );
 
-const getLeadMetrics = cached(
+const loadLeadMetrics = cached(
     async () => {
         const active = { isDeleted: { $ne: true } };
         const weekAgo = new Date(Date.now() - 7 * 86_400_000);
-        const [total, newLeads, converted, last7Days] = await Promise.all([
+        const [total, converted, last7Days] = await Promise.all([
             countLeads(active),
-            countLeads({ ...active, status: 'new' }),
             countLeads({ ...active, status: 'converted' }),
             countLeads({ ...active, createdAt: { $gte: weekAgo } }),
         ]);
-        return { total, newLeads, last7Days, conversionRate: total ? (converted / total) * 100 : 0 };
+        return { total, last7Days, conversionRate: total ? (converted / total) * 100 : 0 };
     },
-    ['operations-lead-metrics'],
+    ['operations-lead-metrics-v2'],
     cacheOptions,
 );
+
+async function getLeadMetrics() {
+    const [metrics, newLeads] = await Promise.all([loadLeadMetrics(), getAdminNewLeadCount()]);
+    return { ...metrics, newLeads };
+}
 
 const getBookingMetrics = cached(
     async () => {
@@ -161,8 +152,8 @@ export function loadOperationsDashboardPanels(actor: Pick<SessionActor, 'permiss
         permittedRead(actor, 'counselling.read', getBookingMetrics),
         permittedRead(actor, 'predictor.read', countPredictorsForDashboard),
         permittedRead(actor, 'analytics.view', getSearchMetrics),
-        permittedRead(actor, 'review.moderate', countPendingReviewsForDashboard),
-        permittedRead(actor, 'article.read', countDraftArticlesForDashboard),
+        permittedRead(actor, 'review.moderate', getAdminPendingReviewCount),
+        permittedRead(actor, 'article.read', getAdminDraftArticleCount),
     ]).then(([users, collegeHealth, courses, exams, leadMetrics, bookings, predictors, searches, reviewsPending, articleDrafts]) =>
         ({ users, collegeHealth, courses, exams, leadMetrics, bookings, predictors, searches, reviewsPending, articleDrafts }));
     const crm = Promise.all([

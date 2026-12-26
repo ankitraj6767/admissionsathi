@@ -9,15 +9,15 @@ import { signOutAction } from '@/actions/auth.actions';
 import { cn, initials } from '@/lib/utils';
 import { visibleAdminNavigation } from '@/lib/admin/navigation';
 import type { BrandingConfig } from '@/lib/branding';
-import { AdminNavigation, type AdminNavBadges } from './admin-navigation';
+import { AdminNavigation, type AdminDeferred, type AdminNavBadges } from './admin-navigation';
 import { AdminPageLauncher } from './admin-page-launcher';
 import { AdminDialog } from './admin-dialog';
 import { AdminRouteLink } from './admin-route-link';
 
 export interface AdminShellProps {
-    actor: { name: string; email: string; roles: string[]; permissions: string[] };
-    badges: AdminNavBadges;
-    branding: BrandingConfig;
+    actor: { name: string; roles: string[]; permissions: string[] };
+    badges: AdminDeferred<AdminNavBadges | null>;
+    branding: AdminDeferred<BrandingConfig>;
     children: React.ReactNode;
 }
 

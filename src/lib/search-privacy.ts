@@ -35,10 +35,27 @@ export function safeSearchAnalyticsProperties(name: string, props: Record<string
     return { term, ...(validCount ? { results } : {}), ...(props?.scope === 'autocomplete' ? { scope: 'autocomplete' } : {}) };
 }
 
-/** No query strings, fragments, or arbitrary absolute URLs in analytics paths. */
+// Private routes (including personal local planners) never participate in
+// browser analytics. Compare case-insensitively; reject encoded or ambiguous
+// paths entirely rather than risk tracking a rewritten/decoded private route.
+const PRIVATE_ANALYTICS_ROOTS = new Set([
+    'admin', 'dashboard', 'account', 'auth', 'login', 'signup', 'register',
+    'logout', 'sign-in', 'sign-out', 'forgot-password', 'reset-password',
+    'verify-email', 'password-reset', '403', 'resource-access', 'newsletter',
+    'compare', 'compare-colleges', 'share', 'shares', 'admission-planner',
+    'college-decision', 'education-cost-planner', 'ai-assistant', 'api',
+    'directory-view', 'profile', 'settings',
+]);
+
+/** Only unambiguous, public route paths; no query strings or fragments. */
 export function safeAnalyticsPath(value: unknown): string | undefined {
-    if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return undefined;
-    return value.split(/[?#]/, 1)[0].slice(0, 400);
+    if (typeof value !== 'string') return undefined;
+    const path = value.split(/[?#]/, 1)[0];
+    if (!path || path.length > 400 || !/^\/(?:[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\/?)?(?![\s\S])/.test(path)) return undefined;
+    const [, root, section] = path.toLowerCase().split('/');
+    if (root && PRIVATE_ANALYTICS_ROOTS.has(root)) return undefined;
+    if (root === 'education-loans' && ['eligibility', 'calculator', 'compare'].includes(section ?? '')) return undefined;
+    return path;
 }
 
 /** Only a referrer's origin is useful for attribution; search strings and URL

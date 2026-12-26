@@ -68,3 +68,66 @@ test('backup verifies native ObjectIds, stores digest and refuses overwrite', ()
     assert.equal(String(readback[0]._id),String(snapshot.states[0]._id));
     assert.throws(()=>backupCollegeSnapshot(folder,'reviewed',snapshot,'a'.repeat(64)),/EEXIST/);
 });
+
+const delhiLaw=read('nirf-2025-cohort-2.json').institutions.find(r=>r.sourceId==='IR-L-U-0111');
+const cuttackSource=read('nirf-2025-cohort-4.json');
+const cuttackLaw=cuttackSource.institutions.find(r=>r.sourceId==='IR-L-U-0358');
+const cuttackFixture={...cuttackSource,institutions:[cuttackLaw]};
+function reviewedDelhiSnapshot(){
+    const states=[delhiLaw,cuttackLaw].map(r=>({_id:new ObjectId(),name:r.state,slug:r.state.toLowerCase(),status:'active'}));
+    const cities=[delhiLaw,cuttackLaw].map((r,i)=>({_id:new ObjectId(),name:r.city,slug:r.city.toLowerCase().replaceAll(' ','-'),state:states[i]._id,status:'active'}));
+    const snapshot={states,cities,coursecategories:[{_id:new ObjectId(),slug:'law',name:'Law',status:'active'}],colleges:[],rankings:[]};
+    const delhi=planCollegeCohort({...cuttackSource,institutions:[delhiLaw]},snapshot);
+    snapshot.colleges.push(...delhi.planned.colleges);
+    snapshot.rankings.push(...delhi.planned.rankings);
+    return snapshot;
+}
+
+test('reviewed NLU Delhi and NLU Odisha same printed name remain distinct source-linked campuses',()=>{
+    const snapshot=reviewedDelhiSnapshot(),before=BSON.EJSON.stringify(snapshot,{relaxed:false});
+    const plan=planCollegeCohort(cuttackFixture,snapshot);
+    assert.equal(plan.planned.colleges.length,1);
+    assert.equal(plan.planned.rankings.length,1);
+    assert.equal(plan.planned.colleges[0].slug,'national-law-university-cuttack');
+    assert.match(plan.planned.colleges[0].dataSourceNote,/IR-L-U-0358/);
+    assert.equal(plan.planned.rankings[0].rank,15);
+    assert.equal(snapshot.rankings[0].rank,2);
+    assert.notEqual(String(plan.planned.rankings[0].college),String(snapshot.rankings[0].college));
+    assert.equal(BSON.EJSON.stringify(snapshot,{relaxed:false}),before);
+});
+
+test('NLU name exception fails closed if linked campus evidence, status or ranking is edited',()=>{
+    for(const mutate of [
+        s=>{s.rankings[0].college=new ObjectId();},
+        s=>{s.rankings[0].college=undefined;},
+        s=>{s.rankings[0].sourceUrl='https://example.test/'},
+        s=>{s.rankings[0].status='archived'},
+        s=>{s.colleges[0].dataSourceNote='Edited unverified note'},
+        s=>{s.colleges[0].contact.website='https://example.test/'},
+        s=>{s.colleges[0].cityName='Different campus'},
+        s=>{s.colleges[0].stateName='Different state'},
+        s=>{s.colleges[0].status='archived'},
+        s=>{s.colleges[0].isDeleted=true},
+    ]){
+        const snapshot=reviewedDelhiSnapshot();mutate(snapshot);
+        assert.throws(()=>planCollegeCohort(cuttackFixture,snapshot),/Existing ranking needs identity reconciliation/);
+    }
+    const snapshot=reviewedDelhiSnapshot();
+    const unrelated={...cuttackLaw,sourceId:'IR-L-U-9999'};
+    assert.throws(()=>planCollegeCohort({...cuttackFixture,institutions:[unrelated]},snapshot),/Existing ranking needs identity reconciliation/);
+});
+
+test('same category/year/rank slot owned by a different profile also fails before writes',()=>{
+    const snapshot=reviewedDelhiSnapshot();
+    snapshot.rankings[0].rank=cuttackLaw.rank;
+    snapshot.rankings[0].collegeName='Unrelated institution';
+    assert.throws(()=>planCollegeCohort(cuttackFixture,snapshot),/Existing ranking slot needs identity reconciliation/);
+});
+
+test('review digest includes exact linked existing website used for same-name evidence',()=>{
+    const snapshot=reviewedDelhiSnapshot();
+    const plan=planCollegeCohort(cuttackFixture,snapshot);
+    const a=collegeCohortDigest(cuttackFixture,snapshot,plan,'reviewed');
+    snapshot.colleges[0].contact.website='https://example.test/';
+    assert.notEqual(collegeCohortDigest(cuttackFixture,snapshot,plan,'reviewed'),a);
+});

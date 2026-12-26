@@ -93,7 +93,7 @@ export async function listAdminReferenceOptions(
     modelName: string,
     labelField: string,
     search?: string,
-    limit = 200,
+    limit = search?.trim() ? 60 : 40,
 ): Promise<AdminDoc[]> {
     const model = mongoose.models[modelName];
     if (!model) return [];
@@ -102,13 +102,16 @@ export async function listAdminReferenceOptions(
     const filter: Record<string, unknown> = modelName==='Counsellor'
         ? {status:'active',isDeleted:{$ne:true},...EXCLUDE_DEMO_COUNSELLORS}
         : {};
-    if (search) filter[labelField] = new RegExp(escapeRegex(search), 'i');
+    const term = search?.trim().slice(0, 100);
+    if (term) filter[labelField] = new RegExp(escapeRegex(term), 'i');
+    const size = Number.isFinite(limit) ? Math.max(1, Math.min(100, Math.floor(limit))) : 40;
 
     return (await model
         .find(filter)
         .select(`${labelField} _id`)
-        .sort({ [labelField]: 1 })
-        .limit(limit)
+        .sort({ [labelField]: 1, _id: 1 })
+        .limit(size)
+        .maxTimeMS(5_000)
         .lean()
         .exec()) as AdminDoc[];
 }

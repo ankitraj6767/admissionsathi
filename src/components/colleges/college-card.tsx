@@ -1,6 +1,7 @@
 import { collegeProfileImage } from '@/lib/media/college-gallery-source';
 import type { DirectoryCollegeDoc } from '@/services/college.service';
 import type { CollegeDoc } from '@/db/models/college.model';
+import type { CourseDirectoryEvidence } from '@/db/repositories/course-directory-membership.repository';
 
 export interface CollegeCardData {
     id: string;
@@ -28,9 +29,10 @@ export interface CollegeCardData {
     placementYear?: number;
     isFeatured?: boolean;
     isVerified?: boolean;
+    courseDirectoryEvidence?: CourseDirectoryEvidence;
 }
 
-export function toCollegeCard(college: CollegeDoc & Partial<Pick<DirectoryCollegeDoc, 'directoryReview'>>): CollegeCardData {
+export function toCollegeCard(college: CollegeDoc & Partial<Pick<DirectoryCollegeDoc, 'directoryReview' | 'courseDirectoryEvidence'>>): CollegeCardData {
     return {
         id: String(college._id),
         name: college.name,
@@ -57,6 +59,7 @@ export function toCollegeCard(college: CollegeDoc & Partial<Pick<DirectoryColleg
         placementYear: college.placement?.year,
         isFeatured: college.isFeatured,
         isVerified: college.isVerified,
+        courseDirectoryEvidence: college.courseDirectoryEvidence,
     };
 }
 

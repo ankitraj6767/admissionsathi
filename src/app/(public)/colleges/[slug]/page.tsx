@@ -1,3 +1,5 @@
+import { NirfStudentStrengthPanel } from '@/components/colleges/nirf-student-strength-evidence';
+import { getNirfStudentStrengthEvidence } from '@/lib/nirf-student-strength-evidence';
 import { resolveProgrammeFeeSchedules } from '@/lib/programme-fee-fallback';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
@@ -91,6 +93,7 @@ export default async function CollegeOverviewPage({
                         ].map(item => <li key={item.id}><a href={`#${item.id}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500">{item.label}</a></li>)}
                     </ul>
                 </nav>
+                <NirfStudentStrengthPanel evidence={getNirfStudentStrengthEvidence(college)} view="overview" />
                 <SectionCard id="overview" title={`About ${college.shortName ?? college.name}`} icon="Building2">
                     <ProfileFacts
                         className="mb-4"

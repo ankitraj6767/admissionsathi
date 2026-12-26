@@ -1,23 +1,53 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { Suspense, use, useId, useState } from 'react';
 import { ChevronDown, ChevronLeft } from 'lucide-react';
 import { AdminRouteLink as Link } from './admin-route-link';
 import { BrandLogo } from '@/components/layout/brand-logo';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';
 import { activeAdminHref } from '@/lib/admin/navigation';
-import type { AdminNavGroup } from '@/config/admin-nav';
+import type { AdminNavGroup, AdminNavItem } from '@/config/admin-nav';
 import type { BrandingConfig } from '@/lib/branding';
 
 export type AdminNavBadges = { newLeads: number; pendingReviews: number; draftContent: number };
+export type AdminDeferred<T> = T | Promise<T>;
+
+function useResolved<T>(value: AdminDeferred<T>): T {
+    if (value && typeof value === 'object' && 'then' in value && typeof value.then === 'function') return use(value as Promise<T>);
+    return value as T;
+}
+
+function WorkspaceBrand({ branding }: { branding: AdminDeferred<BrandingConfig> }) {
+    const resolved = useResolved(branding);
+    return <BrandLogo variant="dark" showTagline={false} href={null} branding={resolved} />;
+}
+
+/** Suspend only the count, not its link or section. The link stays focused and
+ * usable while ambient counters load. Numeric badge values enter this boundary
+ * only after a server permission check. */
+function NavigationBadge({ badges, badgeKey, compact, id }: {
+    badges: AdminDeferred<AdminNavBadges | null>;
+    badgeKey: NonNullable<AdminNavItem['badgeKey']>;
+    compact: boolean;
+    id: string;
+}) {
+    const badge = useResolved(badges)?.[badgeKey] ?? 0;
+    if (!(badge > 0)) return null;
+    const text = badge.toLocaleString('en-IN') + ' ' + (badgeKey === 'newLeads' ? 'new leads' : badgeKey === 'pendingReviews' ? 'pending reviews' : 'draft articles');
+    if (compact) return <span className="sr-only" id={id}>{text}</span>;
+    return <>
+        <span className="rounded-pill bg-orange px-1.5 py-0.5 text-[10px] font-extrabold text-white" aria-hidden>{badge.toLocaleString('en-IN')}</span>
+        <span className="sr-only">, {text}</span>
+    </>;
+}
 
 export function AdminNavigation({ groups, pathname, compact = false, branding, badges, onNavigate, onToggleCompact }: {
     groups: AdminNavGroup[];
     pathname: string;
     compact?: boolean;
-    branding: BrandingConfig;
-    badges: AdminNavBadges;
+    branding: AdminDeferred<BrandingConfig>;
+    badges: AdminDeferred<AdminNavBadges | null>;
     onNavigate?: () => void;
     onToggleCompact?: () => void;
 }) {
@@ -29,7 +59,12 @@ export function AdminNavigation({ groups, pathname, compact = false, branding, b
         <nav aria-label="Admin workspace" className="flex min-h-0 flex-1 flex-col">
             <div className={cn('flex items-center gap-2 border-b border-white/10 px-3 py-3', compact && 'justify-center')}>
                 {compact ? <Link href="/admin" aria-label="Admin home" onClick={onNavigate} className="text-white"><Icon name="Shield" className="h-6 w-6" /></Link>
-                    : <BrandLogo variant="dark" showTagline={false} href="/admin" branding={branding} />}
+                    : <Link href="/admin" aria-label="Admin home" aria-current={pathname === '/admin' ? 'page' : undefined} onClick={onNavigate}
+                        className="inline-flex min-w-0 max-w-full items-center gap-1.5">
+                        <Suspense fallback={<span className="flex min-h-12 items-center gap-2 text-sm font-bold text-white" aria-hidden><Icon name="Shield" className="h-6 w-6" />Admin workspace</span>}>
+                            <WorkspaceBrand branding={branding} />
+                        </Suspense>
+                    </Link>}
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto px-2 py-3">
                 {groups.map((group, index) => {
@@ -43,19 +78,19 @@ export function AdminNavigation({ groups, pathname, compact = false, branding, b
                             {group.label}<ChevronDown className={cn('h-3.5 w-3.5 transition-transform', !expanded && '-rotate-90')} aria-hidden />
                         </button> : null}
                         <ul id={id} hidden={!expanded} className="space-y-0.5">
-                            {group.items.map((item) => {
+                            {group.items.map((item, itemIndex) => {
                                 const active = activeHref === item.href;
-                                const badge = item.badgeKey ? badges[item.badgeKey] : 0;
-                                const badgeName = item.badgeKey === 'newLeads' ? 'new leads' : item.badgeKey === 'pendingReviews' ? 'pending reviews' : 'draft articles';
-                                const badgeLabel = badge > 0 ? ', ' + badge.toLocaleString('en-IN') + ' ' + badgeName : '';
+                                const badgeId = id + '-badge-' + itemIndex;
                                 return <li key={item.href}>
                                     <Link href={item.href} onClick={onNavigate} aria-current={active ? (pathname === item.href ? 'page' : 'location') : undefined}
-                                        aria-label={compact || badge > 0 ? item.label + badgeLabel : undefined} title={compact ? item.label + badgeLabel : undefined}
+                                        aria-label={compact ? item.label : undefined} title={compact ? item.label : undefined} aria-describedby={compact && item.badgeKey ? badgeId : undefined}
                                         className={cn('flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange',
                                             active ? 'bg-white/15 text-white ring-1 ring-white/15' : 'text-white/75 hover:bg-white/10 hover:text-white', compact && 'justify-center px-0')}>
                                         <Icon name={item.icon} className="h-4 w-4 shrink-0" />
                                         {!compact ? <span className="flex-1 truncate">{item.label}</span> : null}
-                                        {!compact && badge > 0 ? <span className="rounded-pill bg-orange px-1.5 py-0.5 text-[10px] font-extrabold text-white">{badge.toLocaleString('en-IN')}</span> : null}
+                                        {item.badgeKey ? <Suspense fallback={null}>
+                                            <NavigationBadge badges={badges} badgeKey={item.badgeKey} compact={compact} id={badgeId} />
+                                        </Suspense> : null}
                                     </Link>
                                 </li>;
                             })}

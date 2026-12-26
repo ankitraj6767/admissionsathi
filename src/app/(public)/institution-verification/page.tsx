@@ -50,6 +50,11 @@ export default function InstitutionVerificationPage() {
                     </div>
                 </section>
 
+                <section className="rounded-2xl border border-line bg-white p-5 shadow-card sm:p-6" aria-labelledby="ugc-source-catalogue-heading">
+                    <h2 id="ugc-source-catalogue-heading" className="text-xl font-extrabold text-navy-900">Search the UGC institution listing snapshot</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-soft">Explore source-linked college and university identities and printed institution details. These are registry references, not a guarantee of current admission or programme approval.</p>
+                    <Link href="/official-institution-catalogue" className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-navy px-4 py-2 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2">Explore official institution listings →</Link>
+                </section>
                 <InstitutionVerificationDirectory />
                 <section className="rounded-2xl border border-line bg-white p-5 shadow-card sm:p-7">
                     <h2 className="text-xl font-extrabold text-ink">Continue researching your options</h2>

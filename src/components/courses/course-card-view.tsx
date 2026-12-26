@@ -25,13 +25,17 @@ export function CourseCard({ course }: { course: CourseCardData }) {
                     {label:'Recorded duration',value:course.durationLabel || 'Not recorded'},
                     {label:'Level',value:course.level || 'Not recorded'},
                     {label:'Recorded fee from',value:recordedCourseFee(course.feeMin,course.feeCurrency)},
-                    {label:'Stored college count',value:count ?? 'Not recorded'},
+                    {label:'Stored exact-course count',value:count ?? 'Not recorded'},
                 ].map(item=><div key={item.label} className="min-w-0">
                     <dt className="break-words text-ink-soft">{item.label}</dt>
                     <dd className="mt-1 break-words font-semibold text-ink [overflow-wrap:anywhere]">{item.value}</dd>
                 </div>)}
             </dl>
-            <p className="mt-2 text-xs leading-relaxed text-ink-soft">Recorded indicative cost and stored count, not a current quote or exact count of available programmes.</p>
+            {course.degreeFamilyMatch ? <div className="mt-2 rounded-xl border border-navy-100 bg-navy-50 p-2 text-xs leading-relaxed text-navy-800">
+                <p className="font-bold">{course.degreeFamilyMatch.total.toLocaleString('en-IN')} matching {course.degreeFamilyMatch.label} family institutions</p>
+                <p>{course.degreeFamilyMatch.active.toLocaleString('en-IN')} active catalogue programme-linked institution{course.degreeFamilyMatch.active===1?'':'s'}{course.degreeFamilyMatch.officialReferences>0?` · ${course.degreeFamilyMatch.officialReferences.toLocaleString('en-IN')} additional JoSAA 2026–27 references`:''}. Not a current seat or admission count.</p>
+            </div> : null}
+            <p className="mt-2 text-xs leading-relaxed text-ink-soft">Recorded indicative cost and stored exact-course count, not a current quote or exact count of available programmes.</p>
             <div className="mt-auto flex min-w-0 flex-wrap items-center gap-2 border-t border-line pt-3">
                 <Link href={`/colleges/course/${course.slug}`} aria-label={`Browse colleges for ${course.name}`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500">
                     Browse colleges

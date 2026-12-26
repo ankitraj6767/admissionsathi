@@ -6,17 +6,14 @@ import {
 } from '@/db/repositories/college.repository';
 import {
     countArticles,
-    countDraftArticles,
-    countPendingReviews,
     countPublishedArticles,
     listRecentlyUpdatedArticles,
 } from '@/db/repositories/content.repository';
 import { countPublishedCourses } from '@/db/repositories/course.repository';
 import { countPublishedExams } from '@/db/repositories/exam.repository';
-import { countLeads } from '@/db/repositories/lead.repository';
 import { countActiveRedirects } from '@/db/repositories/site.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
+import { getAdminNewLeadCount, getAdminPendingReviewCount, getAdminDraftArticleCount } from './admin-counters.service';
 import { logger } from '@/lib/logger';
 
 /** Counts rendered as badges in the admin sidebar. A failure must not break the shell. */
@@ -38,31 +35,17 @@ async function safeCount(label: string, run: () => Promise<number>): Promise<num
     }
 }
 
-/**
- * Sidebar badge counts, cached for a minute.
- *
- * These three counts ran on every single admin navigation — the sidebar is in the
- * admin layout — which put three round trips in front of every page in the
- * console. They are ambient information, not something an action is taken on
- * within the same second, so a short TTL is the right trade: the counts are at
- * most 60s stale and admin navigation stops paying for them.
- *
- * Only primitives are cached, so the `JSON.stringify` the data cache performs is
- * lossless here.
- */
-export const getAdminBadgeCounts = cached(
-    async (access: { leads: boolean; reviews: boolean; articles: boolean }): Promise<AdminBadgeCounts> => {
-        const [newLeads, pendingReviews, draftContent] = await Promise.all([
-            access.leads ? safeCount('leads.new', () => countLeads({ status: 'new', isDeleted: { $ne: true } })) : 0,
-            access.reviews ? safeCount('reviews.pending', () => countPendingReviews()) : 0,
-            access.articles ? safeCount('articles.draft', () => countDraftArticles()) : 0,
-        ]);
-
-        return { newLeads, pendingReviews, draftContent };
-    },
-    ['admin-badge-counts-permission-scoped-v1'],
-    { tags: [CACHE_TAGS.adminCounts], revalidate: CACHE_TTL.short },
-);
+/** Sidebar badge counters are permission-scoped by the caller after
+ * live authorization. Individual platform counts share the dashboard's
+ * successful numeric cache and in-flight reads, never actor state. */
+export async function getAdminBadgeCounts(access: { leads: boolean; reviews: boolean; articles: boolean }): Promise<AdminBadgeCounts> {
+    const [newLeads, pendingReviews, draftContent] = await Promise.all([
+        access.leads ? safeCount('leads.new', getAdminNewLeadCount) : 0,
+        access.reviews ? safeCount('reviews.pending', getAdminPendingReviewCount) : 0,
+        access.articles ? safeCount('articles.draft', getAdminDraftArticleCount) : 0,
+    ]);
+    return { newLeads, pendingReviews, draftContent };
+}
 
 export interface RecentContentEntry {
     id: string;

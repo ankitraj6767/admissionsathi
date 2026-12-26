@@ -37,7 +37,7 @@ const loadLayout = cached(
             cities: cities.map(geoLink),
         };
     },
-    ['public-layout-v8-safe-support-channels'],
+    ['public-layout-v9-official-source-registry-links'],
     { tags: [CACHE_TAGS.navigation, CACHE_TAGS.settings, CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 );
 

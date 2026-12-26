@@ -1,0 +1,2182 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "scope": "Exact reviewed institution-specific official prospectus references. Not generic course records or live admission flags.",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "issuer-ignou-new-delhi",
+        "name": "Indira Gandhi National Open University",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "website": "https://www.ignou.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-ignou-new-delhi): https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=236. Campus: https://www.ignou.ac.in/contactUs?nav=9."
+      },
+      "academicCycle": "January 2027",
+      "sourceScope": "IGNOU Common Prospectus January 2027 V.L.1.1, summary tables; official per-code programme pages confirm ODL mode",
+      "prospectusUrl": "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf",
+      "prospectusSha256": "2118c7f0722af8873f6f51dedb358dfa0be4d476587c294a13ec9a2cc309c087",
+      "admissionsUrl": "https://ignouadmission.samarth.edu.in/",
+      "admissionNotice": {
+        "label": "January 2027 notified fresh admissions (university media release dated 23 December 2026; posted 24 December)",
+        "url": "https://www.ignou.ac.in/announcement/MediaRelease?nav=210",
+        "milestones": [
+          {
+            "label": "Fresh admission process commenced",
+            "date": "2026-12-21"
+          },
+          {
+            "label": "Announced application deadline for notified programmes",
+            "date": "2027-02-15"
+          }
+        ],
+        "note": "The university announcement covers notified ODL/online programmes in general; check the exact programme on the applicable portal and later updates before acting."
+      },
+      "feeNote": "The January 2027 prospectus summary (PDF p32) separately lists ₹400 university development fee at admission and ₹300 non-refundable registration fee for marked rows. Programme amounts/conditional additions are shown on their original bases; a stated total overlaps installments. Examination charges are additional as notified by IGNOU (PDF pp26–27 / individual programme pages). No all-inclusive cost or future fee is inferred.",
+      "programmes": [
+        {
+          "title": "Master of Commerce",
+          "code": "MCOM",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 10200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 20400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MCOM"
+        },
+        {
+          "title": "Master of Business Administration",
+          "code": "MBA",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree of at least 3 years, with at least 50% marks (45% for candidates in reserved categories).",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 16000,
+              "basis": "Each of semesters 1, 2 and 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 18000,
+              "basis": "Semester 3",
+              "kind": "installment"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MBA"
+        },
+        {
+          "title": "Master of Business Administration - Human Resource Management",
+          "code": "MBAHM",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree of at least 3 years, with at least 50% marks (45% for candidates in reserved categories).",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 16000,
+              "basis": "Each of semesters 1, 2 and 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 18000,
+              "basis": "Semester 3",
+              "kind": "installment"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MBAHM"
+        },
+        {
+          "title": "Master of Business Administration - Financial Management",
+          "code": "MBAFM",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree of at least 3 years, with at least 50% marks (45% for candidates in reserved categories).",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 16000,
+              "basis": "Each of semesters 1, 2 and 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 18000,
+              "basis": "Semester 3",
+              "kind": "installment"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MBAFM"
+        },
+        {
+          "title": "Master of Business Administration - Operations Management",
+          "code": "MBAOM",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree of at least 3 years, with at least 50% marks (45% for candidates in reserved categories).",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 16000,
+              "basis": "Each of semesters 1, 2 and 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 18000,
+              "basis": "Semester 3",
+              "kind": "installment"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MBAOM"
+        },
+        {
+          "title": "Master of Business Administration - Marketing Management",
+          "code": "MBAMM",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree of at least 3 years, with at least 50% marks (45% for candidates in reserved categories).",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 16000,
+              "basis": "Each of semesters 1, 2 and 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 18000,
+              "basis": "Semester 3",
+              "kind": "installment"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MBAMM"
+        },
+        {
+          "title": "Master of Business Administration (Banking and Finance)",
+          "code": "MBF",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree of at least 3 years, with at least 50% marks (45% for candidates in reserved categories).",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            32,
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 16000,
+              "basis": "Each of semesters 1, 2 and 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 18000,
+              "basis": "Semester 3",
+              "kind": "installment"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MBF"
+        },
+        {
+          "title": "Master of Arts (English)",
+          "code": "MAEG",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAEG"
+        },
+        {
+          "title": "Master of Arts (Hindi)",
+          "code": "MAHD",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAHD"
+        },
+        {
+          "title": "Master of Arts (Political Science)",
+          "code": "MAPS",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAPS"
+        },
+        {
+          "title": "Master of Arts (History)",
+          "code": "MAHI",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAHI"
+        },
+        {
+          "title": "Master of Arts (Sociology)",
+          "code": "MASO",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MASO"
+        },
+        {
+          "title": "Master of Arts (Economics)",
+          "code": "MAEC",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 9500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 19000,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAEC"
+        },
+        {
+          "title": "Master of Arts (Public Administration)",
+          "code": "MPA",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MPA"
+        },
+        {
+          "title": "Master of Arts (Anthropology)",
+          "code": "MAANY",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 9500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 19000,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAANY"
+        },
+        {
+          "title": "Master of Arts (Gandhi and Peace Studies)",
+          "code": "MGPS",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Recognized-university bachelor’s degree or higher qualification.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 7500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 15000,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MGPS"
+        },
+        {
+          "title": "Master of Computer Applications",
+          "code": "MCA_NEW",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Category 1: BCA, computer-science/engineering bachelor’s degree or equivalent. Category 2: B.Sc., B.Com. or B.A. with mathematics at 10+2 or graduation; Category 2 also completes MCS-201 and MCS-208 in semester 1. The official programme page additionally states mathematics at 10+2 or graduation is required for ODL/online MCA; check the exact requirements.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            33
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 13000,
+              "basis": "Per semester",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 52000,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            },
+            {
+              "label": "Bridge courses MCS-201 and MCS-208",
+              "amountINR": 1000,
+              "basis": "Per course; when Category 2 eligibility applies",
+              "kind": "additional"
+            },
+            {
+              "label": "Bridge-course amount explicitly stated",
+              "amountINR": 2000,
+              "basis": "Additional for both specified courses when required",
+              "kind": "additional",
+              "note": "Overlaps with the per-course amount; not another extra charge."
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MCA_NEW",
+          "note": "The stated programme fee total does not include the condition-dependent bridge-course amount."
+        },
+        {
+          "title": "Master of Arts (Education)",
+          "code": "MAEDU",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            34
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 10200,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 20400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MAEDU"
+        },
+        {
+          "title": "M.Sc. (Environmental Science)",
+          "code": "MSCENV",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 years; maximum 4 years",
+          "eligibility": "Science graduate from a recognized university.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            39
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8700,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 17400,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/MSCENV"
+        },
+        {
+          "title": "Bachelor of Business Administration",
+          "code": "BBA",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "Passed 10+2 or equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 10500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 31500,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BBA"
+        },
+        {
+          "title": "Bachelor of Science (Applied Science - Energy)",
+          "code": "BSCAEY",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "10+2 including mathematics and physics.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 7500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 22500,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BSCAEY"
+        },
+        {
+          "title": "Bachelor of Arts (Gender Studies)",
+          "code": "BAGS",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "10+2 or equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 4500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 13500,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BAGS"
+        },
+        {
+          "title": "Bachelor of Arts in Applied Sanskrit",
+          "code": "BAASK",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "10+2 or equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 5500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16500,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BAASK"
+        },
+        {
+          "title": "Bachelor of Arts in Applied Hindi",
+          "code": "BAAHD",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "10+2 or equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 5500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16500,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BAAHD"
+        },
+        {
+          "title": "Bachelor of Arts in Applied Urdu",
+          "code": "BAAUD",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "10+2 or equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 5500,
+              "basis": "Per year",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 16500,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "Urdu",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BAAUD"
+        },
+        {
+          "title": "Bachelor of Computer Applications",
+          "code": "BCA_NEW",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 3 years; maximum 6 years",
+          "eligibility": "10+2 or equivalent, or diploma in Commercial Practice/equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8300,
+              "basis": "Per semester",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated programme fee total",
+              "amountINR": 49800,
+              "basis": "Total for stated programme duration",
+              "kind": "stated_total"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/BCA_NEW"
+        },
+        {
+          "title": "Post Graduate Diploma in Rural Development",
+          "code": "PGDRD",
+          "level": "Postgraduate diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 1 year; maximum 3 years",
+          "eligibility": "Bachelor’s degree.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee listed",
+              "amountINR": 4500,
+              "basis": "Charge period not separately stated in table",
+              "kind": "quoted"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/PGDRD"
+        },
+        {
+          "title": "Post Graduate Diploma in International Business Operations",
+          "code": "PGDIBO",
+          "level": "Postgraduate diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 1 year; maximum 3 years",
+          "eligibility": "Bachelor’s degree in any discipline or equivalent.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee listed",
+              "amountINR": 8500,
+              "basis": "Charge period not separately stated in table",
+              "kind": "quoted"
+            }
+          ],
+          "medium": "English and Hindi",
+          "examPattern": "Year-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/PGDIBO"
+        },
+        {
+          "title": "Post Graduate Diploma in Applied Statistics",
+          "code": "PGDAST",
+          "level": "Postgraduate diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 1 year; maximum 3 years",
+          "eligibility": "Graduate in any discipline.",
+          "admissionMethod": "Apply online via the notified ODL admission portal; check exact programme selection for the January 2027 intake.",
+          "pdfPages": [
+            54
+          ],
+          "fees": [
+            {
+              "label": "Programme fee listed",
+              "amountINR": 8000,
+              "basis": "Charge period not separately stated in table",
+              "kind": "quoted"
+            }
+          ],
+          "medium": "English",
+          "examPattern": "Semester-wise",
+          "programmeUrl": "https://www.ignou.ac.in/schools/programme/PGDAST"
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0108",
+        "name": "Jamia Millia Islamia",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "website": "https://jmi.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0108): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      },
+      "academicCycle": "2026–27 (July session)",
+      "sourceScope": "JMI Centre for Distance and Online Education July 2026 prospectus, selected sections 4.1, 4.2.2, 4.3 and 4.4",
+      "prospectusUrl": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/CDOEProspectus/Prospectus_2026_27_July.pdf",
+      "prospectusSha256": "39badd14858a3a5d1ad411be02e6c6f01018da3533d599c5aaa784104d21de5b",
+      "admissionsUrl": "https://admission.jmi.ac.in/",
+      "admissionNotice": {
+        "label": "Published July 2026 CDOE prospectus schedule (historical)",
+        "url": "https://admission.jmi.ac.in/application/assets/pdfFile/prospectus/CDOEProspectus/Prospectus_2026_27_July.pdf#page=8",
+        "milestones": [
+          {
+            "label": "Application forms available",
+            "date": "2026-07-24"
+          },
+          {
+            "label": "Original application deadline",
+            "date": "2026-08-10"
+          },
+          {
+            "label": "MBA ODL/B.Ed. entrance test scheduled",
+            "date": "2026-08-22"
+          },
+          {
+            "label": "Original last date to complete formalities",
+            "date": "2026-09-14"
+          }
+        ],
+        "note": "Dates are the original published schedule only; check later corrigenda and extensions. They do not establish the current admission cycle or eligibility."
+      },
+      "feeNote": "Programme fee table amounts are annual, not total degree fees. General application fee table at PDF p31 states ₹500 for PG, UG and PG Diploma programmes (ODL and OL), ₹1,500 for MBA/B.Ed. ODL, and separate USD fee for NRI/foreign nationals. Some individual programme registration figures differ; verify actual charge on the portal and never add overlapping fees blindly.",
+      "programmes": [
+        {
+          "title": "Bachelor of Arts (General)",
+          "code": "BAG",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "3 years; up to 6 years",
+          "eligibility": "10+2 or equivalent qualification from a recognized board.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Business Administration",
+          "code": "BBA",
+          "level": "Undergraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "3 years; up to 6 years",
+          "eligibility": "10+2 or equivalent qualification from a recognized board.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 9500,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Commerce",
+          "code": "BCOM",
+          "level": "Undergraduate",
+          "modes": [
+            "Online"
+          ],
+          "durationLabel": "3 years; up to 6 years",
+          "eligibility": "10+2 or equivalent qualification from a recognized board.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Education)",
+          "code": "MAE",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 13000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (English)",
+          "code": "MEG",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Geography)",
+          "code": "MAG",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 12000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Hindi)",
+          "code": "MHD",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (History)",
+          "code": "MAH",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Human Resource Management)",
+          "code": "MAHRM",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 17000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Islamic Studies)",
+          "code": "MISLS",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Political Science)",
+          "code": "MAPS",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Public Administration)",
+          "code": "MAPA",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Sociology)",
+          "code": "MAS",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Arts (Urdu)",
+          "code": "MUD",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 11000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Commerce",
+          "code": "MCOM",
+          "level": "Postgraduate",
+          "modes": [
+            "Online"
+          ],
+          "durationLabel": "4 semesters; up to 8 semesters",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            22
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 13000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Master of Business Administration",
+          "code": "MBA",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "4 semesters",
+          "eligibility": "Bachelor’s degree in any discipline with at least 50%; a 5 percentage-point relaxation applies to SC/ST/OBC (non-creamy layer)/PwD candidates under government rules.",
+          "admissionMethod": "CDOE JMI entrance test required for this mode under the July 2026 prospectus.",
+          "pdfPages": [
+            25,
+            31
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 30000,
+              "basis": "Annually",
+              "kind": "installment"
+            },
+            {
+              "label": "Registration fee listed in programme table",
+              "amountINR": 1500,
+              "basis": "One time",
+              "kind": "additional",
+              "note": "General application fee table also lists ₹1,500 for MBA/B.Ed. ODL; do not treat those as two separate fees without checking the portal."
+            }
+          ]
+        },
+        {
+          "title": "Master of Business Administration",
+          "code": "MBA",
+          "level": "Postgraduate",
+          "modes": [
+            "Online"
+          ],
+          "durationLabel": "4 semesters",
+          "eligibility": "Bachelor’s degree in any discipline with at least 50%; a 5 percentage-point relaxation applies to SC/ST/OBC (non-creamy layer)/PwD candidates under government rules.",
+          "admissionMethod": "Selection via undergraduate percentage (70 marks weighting) and online interview (30 marks); see the published formula.",
+          "pdfPages": [
+            27,
+            31
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 35000,
+              "basis": "Annually",
+              "kind": "installment"
+            },
+            {
+              "label": "Registration fee listed in programme table",
+              "amountINR": 1500,
+              "basis": "One time",
+              "kind": "quoted",
+              "note": "General fee table lists ₹500 for PG programmes OL/ODL and ₹1,500 specifically for MBA/B.Ed. ODL. Confirm the actual MBA OL registration/application amount; do not add both."
+            }
+          ]
+        },
+        {
+          "title": "B.Sc. (Biosciences)",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "6 semesters",
+          "eligibility": "Senior secondary or equivalent with at least 50% in each science subject specified: physics, chemistry and biology/mathematics.",
+          "admissionMethod": "Qualifying examination marks weighted 70 and offline personal interview weighted 30.",
+          "pdfPages": [
+            28,
+            31
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 20000,
+              "basis": "Annually",
+              "kind": "installment"
+            },
+            {
+              "label": "Registration fee listed in programme table",
+              "amountINR": 1500,
+              "basis": "One time",
+              "kind": "quoted",
+              "note": "General UG application fee table shows ₹500; confirm actual registration/application charge without adding both."
+            }
+          ]
+        },
+        {
+          "title": "Post Graduate Diploma in Guidance & Counselling",
+          "code": "PGDGC",
+          "level": "Postgraduate diploma",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "1 year; up to 3 years (annual mode)",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            29
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 20000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Post Graduate Diploma in Geoinformatics",
+          "code": "PGDGI",
+          "level": "Postgraduate diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "1 year; up to 3 years (annual mode)",
+          "eligibility": "Recognized-university bachelor’s degree (10+2+3) in any discipline.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            29
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 20000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Diploma in Early Childhood Care and Education",
+          "code": "DECCE",
+          "level": "Diploma",
+          "modes": [
+            "ODL",
+            "Online"
+          ],
+          "durationLabel": "1 year; up to 3 years (annual mode)",
+          "eligibility": "10+2 or equivalent qualification from a recognized board.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            29
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        },
+        {
+          "title": "Certificate in Computer Hardware and Network Technology",
+          "code": "CCHNT",
+          "level": "Certificate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "1 year; up to 3 years (annual mode)",
+          "eligibility": "10+2 or equivalent qualification from a recognized board.",
+          "admissionMethod": "Admission based on qualifying examination; no entrance test indicated in this prospectus table. Apply through JMI CDOE portal.",
+          "pdfPages": [
+            29
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 8000,
+              "basis": "Per year",
+              "kind": "installment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0056",
+        "name": "Tezpur University",
+        "city": "Tezpur",
+        "state": "Assam",
+        "website": "https://www.tezu.ernet.in/",
+        "exactSourceMarker": "(IR-O-U-0056): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      },
+      "academicCycle": "2026–27",
+      "sourceScope": "CDOE Information Brochure 2026–27, programme and programme-wise semester fee sections",
+      "prospectusUrl": "https://baan.tezu.ernet.in/tu_codl/prospectus/Information_Brochure-2026-27.pdf",
+      "prospectusSha256": "e6c2b47d4033837e76b018d54a4123a9f9d9947ceb102f1a442b90d3a4b1ff07",
+      "admissionsUrl": "https://www2.tezu.ernet.in/cdoe/admission/",
+      "admissionNotice": {
+        "label": "Autumn 2026 CDOE portal updates (historical)",
+        "url": "https://www2.tezu.ernet.in/cdoe/admission/",
+        "milestones": [
+          {
+            "label": "Autumn admission-open update posted",
+            "date": "2026-07-02"
+          },
+          {
+            "label": "Extended application deadline announced",
+            "date": "2026-09-30"
+          },
+          {
+            "label": "Closure update posted",
+            "date": "2026-10-13"
+          }
+        ],
+        "note": "September 30 was shown as the extended last date in the portal’s September 1 update. Closure was announced October 13; no current next-intake status is inferred."
+      },
+      "feeNote": "Fee amounts are the exact semester entries and stated total in the brochure (physical PDF p24). The stated total overlaps installment amounts. Other charges and changed admission-cycle fees may apply.",
+      "programmes": [
+        {
+          "title": "MA in Mass Communication and Journalism",
+          "code": "MAMCD",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 4 semesters; maximum 8 semesters",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Use the university CDOE admission portal for application and document verification; the brochure does not specify an entrance requirement for this row.",
+          "pdfPages": [
+            14,
+            24,
+            25
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 4850,
+              "basis": "Semester 1",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 4620,
+              "basis": "Semester 2",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 4020,
+              "basis": "Semester 3",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 5410,
+              "basis": "Semester 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated total",
+              "amountINR": 18900,
+              "basis": "Programme-wise fee table total",
+              "kind": "stated_total"
+            }
+          ],
+          "modeEvidenceUrl": "https://etdr.tezu.ernet.in/tu_codl/notification/Admission_Notice_Spring_27_01_2026.pdf",
+          "note": "The official January 2026 admission notice identifies this named programme as distance mode. The fee figures are from the 2026–27 brochure; check the next intake portal."
+        },
+        {
+          "title": "MA in English",
+          "code": "MAEGD",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 4 semesters; maximum 8 semesters",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Use the university CDOE admission portal for application and document verification; the brochure does not specify an entrance requirement for this row.",
+          "pdfPages": [
+            14,
+            24,
+            25
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 4850,
+              "basis": "Semester 1",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 4020,
+              "basis": "Semester 2",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 4020,
+              "basis": "Semester 3",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 5410,
+              "basis": "Semester 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated total",
+              "amountINR": 18300,
+              "basis": "Programme-wise fee table total",
+              "kind": "stated_total"
+            }
+          ],
+          "modeEvidenceUrl": "https://etdr.tezu.ernet.in/tu_codl/notification/Admission_Notice_Spring_27_01_2026.pdf",
+          "note": "The official January 2026 admission notice identifies this named programme as distance mode. The fee figures are from the 2026–27 brochure; check the next intake portal."
+        },
+        {
+          "title": "MA in Sociology",
+          "code": "MASOD",
+          "level": "Postgraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 4 semesters; maximum 8 semesters",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Use the university CDOE admission portal for application and document verification; the brochure does not specify an entrance requirement for this row.",
+          "pdfPages": [
+            14,
+            24,
+            25
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 5450,
+              "basis": "Semester 1",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 4020,
+              "basis": "Semester 2",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 4020,
+              "basis": "Semester 3",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 5410,
+              "basis": "Semester 4",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated total",
+              "amountINR": 18900,
+              "basis": "Programme-wise fee table total",
+              "kind": "stated_total"
+            }
+          ],
+          "modeEvidenceUrl": "https://etdr.tezu.ernet.in/tu_codl/notification/Admission_Notice_Spring_27_01_2026.pdf",
+          "note": "The official January 2026 admission notice identifies this named programme as distance mode. The fee figures are from the 2026–27 brochure; check the next intake portal."
+        },
+        {
+          "title": "Diploma in Human Resource Management",
+          "code": "DIPHRD",
+          "level": "Diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 semesters; maximum 4 semesters",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Use the university CDOE admission portal for application and document verification; the brochure does not specify an entrance requirement for this row.",
+          "pdfPages": [
+            15,
+            24,
+            25
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 5945,
+              "basis": "Semester 1",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 5505,
+              "basis": "Semester 2",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated total",
+              "amountINR": 11450,
+              "basis": "Programme-wise fee table total",
+              "kind": "stated_total"
+            }
+          ],
+          "modeEvidenceUrl": "https://etdr.tezu.ernet.in/tu_codl/notification/Admission_Notice_Spring_27_01_2026.pdf",
+          "note": "The official January 2026 admission notice identifies this named programme as distance mode. The fee figures are from the 2026–27 brochure; check the next intake portal."
+        },
+        {
+          "title": "Diploma in Environmental & Disaster Management",
+          "code": "DIPEVMD",
+          "level": "Diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 semesters; maximum 4 semesters",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Use the university CDOE admission portal for application and document verification; the brochure does not specify an entrance requirement for this row.",
+          "pdfPages": [
+            15,
+            24,
+            25
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 6270,
+              "basis": "Semester 1",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 6480,
+              "basis": "Semester 2",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated total",
+              "amountINR": 12750,
+              "basis": "Programme-wise fee table total",
+              "kind": "stated_total"
+            }
+          ],
+          "modeEvidenceUrl": "https://etdr.tezu.ernet.in/tu_codl/notification/Admission_Notice_Spring_27_01_2026.pdf",
+          "note": "The official January 2026 admission notice identifies this named programme as distance mode. The fee figures are from the 2026–27 brochure; check the next intake portal."
+        },
+        {
+          "title": "Diploma in Child Rights and Governance",
+          "code": "DIPCRGD",
+          "level": "Diploma",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "Minimum 2 semesters; maximum 4 semesters",
+          "eligibility": "Bachelor’s degree in any discipline.",
+          "admissionMethod": "Use the university CDOE admission portal for application and document verification; the brochure does not specify an entrance requirement for this row.",
+          "pdfPages": [
+            15,
+            24,
+            25
+          ],
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 6270,
+              "basis": "Semester 1",
+              "kind": "installment"
+            },
+            {
+              "label": "Programme fee",
+              "amountINR": 6480,
+              "basis": "Semester 2",
+              "kind": "installment"
+            },
+            {
+              "label": "Stated total",
+              "amountINR": 12750,
+              "basis": "Programme-wise fee table total",
+              "kind": "stated_total"
+            }
+          ],
+          "modeEvidenceUrl": "https://etdr.tezu.ernet.in/tu_codl/notification/Admission_Notice_Spring_27_01_2026.pdf",
+          "note": "The official January 2026 admission notice identifies this named programme as distance mode. The fee figures are from the 2026–27 brochure; check the next intake portal."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0120",
+        "name": "University of Delhi",
+        "city": "Delhi",
+        "state": "Delhi",
+        "website": "https://www.du.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0120): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      },
+      "academicCycle": "2026–27",
+      "sourceScope": "Department of Distance & Continuing Education / School of Open Learning, selected undergraduate prospectus programmes only",
+      "prospectusUrl": "https://www.sol.du.ac.in/assets/2026-27/UG%20Prospectus%202026-27-with%204%20year_nw_2.pdf",
+      "prospectusSha256": "57a6d12a40bbeb3b98a5e4ceee29752fb8d0a345fd097d1062d15928231ae10e",
+      "admissionsUrl": "https://www.sol.du.ac.in/",
+      "admissionNotice": {
+        "label": "UG admission portal status at review",
+        "url": "https://www.sol.du.ac.in/",
+        "milestones": [],
+        "note": "The official SOL landing page was labelled UG Admissions 2026–27 CLOSED when reviewed on 27 December 2026. The prospectus did not supply a fixed date; it refers to later DEB/DU notices. Do not infer the next application window."
+      },
+      "feeNote": "Category A (UR/OBC/SC/ST) amounts are the published first-year combined fees, not tuition-only or the entire programme cost. Tuition and examination components shown are already included in the published total; examination fee can change. Other categories and concessions have distinct tables. Refer directly to the prospectus.",
+      "programmes": [
+        {
+          "title": "B.Com. (Programme)",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "Passed Class XII or equivalent from a single recognized board. Subject combination: one List A language and three List B subjects, or two List A languages and two List B subjects; see official subject lists.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            22,
+            23,
+            29
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 12070,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "B.A. Programme with English",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "Passed Class XII or equivalent from a single recognized board. Subject combination: one List A language and three List B subjects, or two List A languages and two List B subjects; see official subject lists.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            21,
+            23,
+            29
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 12070,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "B.A. (Programme) with Computer Applications",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "Passed Class XII or equivalent from a single recognized board. Subject combination: one List A language and three List B subjects, or two List A languages and two List B subjects; see official subject lists. Mathematics must be one Class XII subject.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            21,
+            23,
+            32
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 15570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "B.Com. (Hons.)",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "One List A language and two List B subjects plus mathematics/applied mathematics or accountancy/book keeping. 45% aggregate in Class XII; OBC 40.5%; SC/ST/PwBD passed Class XII.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            20,
+            23,
+            35
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 12570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "B.A. (Hons.) English",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "English from List A with three List B subjects, or English plus another List A language and two List B subjects. 45% aggregate in Class XII; OBC 40.5%; SC/ST/PwBD passed Class XII.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            21,
+            23,
+            35
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 12570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "B.A. (Hons.) Political Science",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "One List A language with three List B subjects, or two List A languages with two List B subjects. 45% aggregate in Class XII; OBC 40.5%; SC/ST/PwBD passed Class XII.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            21,
+            23,
+            35
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 12570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "B.A. (Hons.) Economics",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "One List A language, mathematics/applied mathematics and two List B subjects. 45% aggregate in Class XII; OBC 40.5%; SC/ST/PwBD passed Class XII.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            22,
+            23,
+            35
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 12570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 500,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "Bachelor of Business Administration (Financial Investment Analysis)",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "Pass mathematics/applied mathematics and one List A language. 45% aggregate in Class XII; OBC 40.5%; SC/ST/PwBD passed Class XII.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            20,
+            23,
+            38
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 23570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 2000,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        },
+        {
+          "title": "Bachelor of Management Studies",
+          "code": null,
+          "level": "Undergraduate",
+          "modes": [
+            "ODL"
+          ],
+          "durationLabel": "3-year or 4-year degree under UGCF 2022, subject to programme and exit-credit requirements.",
+          "eligibility": "Pass mathematics/applied mathematics and one List A language. 45% aggregate in Class XII; OBC 40.5%; SC/ST/PwBD passed Class XII.",
+          "admissionMethod": "Online registration and document verification through the official SOL portal; consult the published eligibility and current notices.",
+          "pdfPages": [
+            19,
+            20,
+            23,
+            38
+          ],
+          "fees": [
+            {
+              "label": "First-year fee total",
+              "amountINR": 23570,
+              "basis": "Category A (UR/OBC/SC/ST), year 1 only",
+              "kind": "stated_total",
+              "note": "Not a total programme fee; concessions/other categories use other tables."
+            },
+            {
+              "label": "Tuition component",
+              "amountINR": 2000,
+              "basis": "Category A, included in the first-year total",
+              "kind": "component"
+            },
+            {
+              "label": "Examination fee component",
+              "amountINR": 1820,
+              "basis": "Category A, included in first-year total",
+              "kind": "component",
+              "note": "Subject to change under university rules."
+            }
+          ],
+          "note": "Source fee scope is the first-year Category A schedule only. Other category tables and the full eligibility subject lists must be consulted."
+        }
+      ]
+    }
+  ]
+}

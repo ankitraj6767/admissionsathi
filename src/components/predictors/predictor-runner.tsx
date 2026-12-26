@@ -1,5 +1,7 @@
 'use client';
 
+import { compareRecordedClosing } from '@/lib/predictor-cutoff-comparison';
+
 import { useRef, useState } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useForm } from 'react-hook-form';
@@ -297,7 +299,7 @@ export function PredictorRunner({
             {isSubmitting ? (
                 <div className="flex items-center gap-2 rounded-panel border border-line bg-white p-4 text-[13px] text-ink-soft">
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                    Matching your score against previous-year closing data…
+                    Comparing your input with recorded historical closing data…
                 </div>
             ) : null}
 
@@ -314,7 +316,10 @@ export function PredictorRunner({
                             </p>
                         </div>
 
-                        <ul className="mb-4 flex flex-wrap gap-2">
+                        <p className="mb-3 rounded-xl border border-line bg-page p-3 text-xs leading-relaxed text-ink-soft">
+                            Exact recorded thresholds are historical, not a forecast for the next admissions cycle. Fit tiers are configurable rule-based groupings, not trained probabilities or admission guarantees.
+                        </p>
+                        <ul aria-label="Rule-based historical fit tiers" className="mb-4 flex flex-wrap gap-2">
                             {Object.entries(result.summary).map(([band, count]) => (
                                 <li key={band}>
                                     <Badge tone={band === 'very_high' || band === 'high' ? 'green' : band === 'moderate' ? 'amber' : 'orange'} size="lg">
@@ -337,9 +342,9 @@ export function PredictorRunner({
                                         <tr className="border-b border-line text-[10px] uppercase tracking-wide text-ink-soft">
                                             <th className="py-2 pr-3">College</th>
                                             <th className="py-2 pr-3">Branch</th>
-                                            <th className="py-2 pr-3">Chance</th>
-                                            <th className="py-2 pr-3">Prev. closing</th>
-                                            <th className="py-2 pr-3">Expected</th>
+                                            <th className="py-2 pr-3">Historical fit tier</th>
+                                            <th className="py-2 pr-3">Recorded closing</th>
+                                            <th className="py-2 pr-3">Against recorded closing</th>
                                             <th className="py-2 pr-3">Quota</th>
                                             <th className="py-2">Fee</th>
                                         </tr>
@@ -372,7 +377,7 @@ export function PredictorRunner({
                                                     {row.previousClosing?.toLocaleString('en-IN')}
                                                 </td>
                                                 <td className="py-2.5 pr-3 text-ink-soft">
-                                                    {row.expectedClosing?.toLocaleString('en-IN')}
+                                                    {compareRecordedClosing(result.predictor.metric, result.inputs.metricValue, row.previousClosing)}
                                                 </td>
                                                 <td className="py-2.5 pr-3 text-ink-soft">
                                                     {row.quota} • R{row.round}

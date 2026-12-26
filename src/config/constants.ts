@@ -139,29 +139,29 @@ export const PROBABILITY_BAND_META: Record<
     { label: string; tone: string; description: string }
 > = {
     very_high: {
-        label: 'Very High Chance',
+        label: 'Very strong historical fit',
         tone: 'green',
-        description: 'Your score is comfortably above the recent closing trend.',
+        description: 'Top relative-fit tier under the configured historical comparison rules; not a probability.',
     },
     high: {
-        label: 'High Chance',
+        label: 'Strong historical fit',
         tone: 'teal',
-        description: 'Your score is above the recent closing trend.',
+        description: 'Strong relative-fit tier under the configured historical comparison rules; not a probability.',
     },
     moderate: {
-        label: 'Moderate Chance',
+        label: 'Moderate historical fit',
         tone: 'amber',
-        description: 'Your score is close to the recent closing trend.',
+        description: 'Middle relative-fit tier under the configured historical comparison rules; not a probability.',
     },
     low: {
-        label: 'Low Chance',
+        label: 'Limited historical fit',
         tone: 'orange',
-        description: 'Your score is below the recent closing trend.',
+        description: 'Limited relative-fit tier under the configured historical comparison rules; not a probability.',
     },
     very_low: {
-        label: 'Very Low Chance',
+        label: 'Very limited historical fit',
         tone: 'red',
-        description: 'Your score is well below the recent closing trend.',
+        description: 'Lowest relative-fit tier under the configured historical comparison rules; not a probability.',
     },
 };
 

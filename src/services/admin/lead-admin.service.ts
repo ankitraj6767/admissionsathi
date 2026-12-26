@@ -12,7 +12,8 @@ import {
     leadCountsByStatus,
     leadTrend,
     listLeadActivities,
-    listLeads,
+    listAdminLeadRows,
+    type AdminLeadRow,
     listLeadsForExport,
     normalizePhone,
     updateLead,
@@ -90,19 +91,17 @@ export async function getLeadBoardData(query: LeadQuery): Promise<LeadBoardData>
 /* ---------------------------------- table --------------------------------- */
 
 export interface LeadTableData {
-    result: Paginated<LeadDoc>;
+    result: Paginated<AdminLeadRow>;
     counsellors: CounsellorOption[];
-    statusCounts: Record<string, number>;
 }
 
 export async function getLeadTableData(query: LeadQuery): Promise<LeadTableData> {
-    const [result, counsellors, statusCounts] = await Promise.all([
-        listLeads(query),
+    const [result, counsellors] = await Promise.all([
+        listAdminLeadRows(query),
         counsellorOptions(),
-        leadCountsByStatus().catch(() => ({})),
     ]);
 
-    return { result: toPlain(result), counsellors, statusCounts };
+    return { result: toPlain(result), counsellors };
 }
 
 /* --------------------------------- detail --------------------------------- */
@@ -135,25 +134,36 @@ export interface LeadAnalytics {
     conversionRate: number;
 }
 
-export async function getLeadAnalytics(): Promise<LeadAnalytics> {
-    const [statusCounts, sources, trend, counsellors] = await Promise.all([
-        leadCountsByStatus().catch(() => ({} as Record<string, number>)),
-        leadCountsBySource(30).catch(() => []),
-        leadTrend(14).catch(() => []),
-        leadCountsByCounsellor(12).catch(() => []),
-    ]);
+export type LeadSummary = Pick<LeadAnalytics, 'statusCounts' | 'total' | 'converted' | 'conversionRate'>;
 
+export async function getLeadSummary(): Promise<LeadSummary | null> {
+    const statusCounts = await leadCountsByStatus().catch(() => null);
+    if (statusCounts === null) return null;
     const total = Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
     const converted = statusCounts.converted ?? 0;
+    return { statusCounts, total, converted, conversionRate: total > 0 ? Math.round((converted / total) * 1000) / 10 : 0 };
+}
 
+/** The CRM table need not wait for the slower below-fold breakdown queries. */
+export async function getLeadBreakdown() {
+    const [sources, counsellors] = await Promise.all([
+        leadCountsBySource(30).catch(() => null),
+        leadCountsByCounsellor(12).catch(() => null),
+    ]);
+    return { sources, counsellors };
+}
+
+export async function getLeadAnalytics(): Promise<LeadAnalytics> {
+    const [summary, breakdown, trend] = await Promise.all([
+        getLeadSummary(),
+        getLeadBreakdown(),
+        leadTrend(14).catch(() => []),
+    ]);
     return {
-        statusCounts,
-        sources,
+        ...(summary ?? { statusCounts: {}, total: 0, converted: 0, conversionRate: 0 }),
+        sources: breakdown.sources ?? [],
+        counsellors: breakdown.counsellors ?? [],
         trend,
-        counsellors,
-        total,
-        converted,
-        conversionRate: total > 0 ? Math.round((converted / total) * 1000) / 10 : 0,
     };
 }
 

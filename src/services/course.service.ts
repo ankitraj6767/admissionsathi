@@ -14,6 +14,9 @@ import {
 } from '@/db/repositories/course.repository';
 import { listHomeCategoryCards } from '@/db/repositories/home-card.repository';
 import { listCourseCollegeFeeOptions } from '@/db/repositories/college.repository';
+import { listDegreeFamilyDirectoryCounts, directoryMembershipVersion, type DegreeFamilyDirectoryCount } from '@/db/repositories/course-directory-membership.repository';
+import { degreeFamilyRoot } from '@/lib/course-degree-family';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { listArticlesForEntity } from '@/db/repositories/content.repository';
 import { findExamIdBySlug, listPublishedExamOptions } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
@@ -62,16 +65,43 @@ export async function resolveCourseFilters(
     };
 }
 
+export type CourseDirectoryDoc = CourseDoc & { degreeFamilyMatch?: Omit<DegreeFamilyDirectoryCount,'rootId'> };
+
+const getDirectoryFamilyCounts = cache(cached(
+    listDegreeFamilyDirectoryCounts,
+    ['degree-family-directory-counts-v1',directoryMembershipVersion],
+    { tags: [CACHE_TAGS.courses,CACHE_TAGS.colleges],revalidate:CACHE_TTL.medium },
+));
+
+async function addDirectoryFamilyCounts(courses:CourseDoc[]):Promise<CourseDirectoryDoc[]> {
+    // One shared bounded aggregate across all reviewed families, irrespective
+    // of the number of cards on a directory page. Retain stored exact counts.
+    if(!courses.some(course=>!!degreeFamilyRoot(course))) return courses;
+    let counts:Awaited<ReturnType<typeof getDirectoryFamilyCounts>>;
+    try { counts=await withHealthyReads(()=>getDirectoryFamilyCounts()); }
+    catch(error) { if(error instanceof UncacheableRead)return courses;throw error; }
+    const byId=new Map(counts.map(row=>[row.rootId,row]));
+    return courses.map(course=>{
+        const row=degreeFamilyRoot(course)?byId.get(String(course._id)):undefined;
+        if(!row)return course;
+        const {rootId:_id,...degreeFamilyMatch}=row;
+        return {...course,degreeFamilyMatch};
+    });
+}
+
 export const searchCourses = cachePublicFirstPage(
-    async (filters: CourseListFilters): Promise<Paginated<CourseDoc>> => toPlain(await listCourses(filters)),
-    'course-search-v2-validated-facets',
-    { tags: [CACHE_TAGS.courses,CACHE_TAGS.courseCategories,CACHE_TAGS.exams], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
+    async (filters: CourseListFilters): Promise<Paginated<CourseDirectoryDoc>> => {
+        const result=await listCourses(filters);
+        return toPlain({...result,items:await addDirectoryFamilyCounts(result.items)});
+    },
+    'course-search-v3-validated-facets-family-counts-'+directoryMembershipVersion,
+    { tags: [CACHE_TAGS.courses,CACHE_TAGS.courseCategories,CACHE_TAGS.exams,CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium, firstPage: { page: 1, pageSize: 12 }, defaultSort: 'default' },
 );
 
 // Both course directory URLs and scholarship listings use the same summary.
 export const readCourseBySlug = cache(cached(
     async (slug: string) => toPlain(await getPublishedCourseSummary(slug)),
-    ['published-course-summary'],
+    ['published-course-summary-v2-family-level'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges], revalidate: CACHE_TTL.medium },
 ));
 
@@ -179,9 +209,10 @@ const loadCourseDetail = cached(
             listArticlesForEntity('relatedCourses', String(course._id), 4),
         ]);
 
-        return toPlain({ course, specializations, colleges, related, articles });
+        const counted=await addDirectoryFamilyCounts([course,...related]);
+        return toPlain({ course:counted[0]!, specializations, colleges, related:counted.slice(1), articles });
     },
-    ['course-detail-programme-sources-v5-public-provenance'],
+    ['course-detail-programme-sources-v6-family-counts',directoryMembershipVersion],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.articles, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 );
 
@@ -193,9 +224,9 @@ const loadCategoryDetail = cached(async (slug: string) => {
     const category = await getCourseCategoryBySlug(slug);
     if (!category) return null;
     const courses = await listCourses({ categoryId: String(category._id), pageSize: 24 });
-    return toPlain({ category, courses });
-}, ['course-category-detail'], {
-    tags: [CACHE_TAGS.courseCategories, CACHE_TAGS.courses],
+    return toPlain({ category, courses:{...courses,items:await addDirectoryFamilyCounts(courses.items)} });
+}, ['course-category-detail-v2-family-counts',directoryMembershipVersion], {
+    tags: [CACHE_TAGS.courseCategories, CACHE_TAGS.courses,CACHE_TAGS.colleges],
     revalidate: CACHE_TTL.medium,
 });
 

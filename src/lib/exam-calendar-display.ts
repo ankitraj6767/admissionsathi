@@ -1,5 +1,6 @@
 import { validPublicEvidenceUrl } from '@/lib/public-evidence-url';
 import { safeCatalogueEvidenceUrl } from '@/lib/catalogue-quality';
+import { expandedExamIssuerHosts, expandedExamIssuerBySlug } from '@/lib/exam-identity-issuer-hosts';
 
 /** Public-safe rendering of issuer-linked exam dates. No synthetic records or invented time precision. */
 export interface PublicExamDate {
@@ -9,6 +10,7 @@ export interface PublicExamDate {
     isTentative?:boolean; isKeyDate?:boolean;
 }
 const issuerHosts:Record<string,string[]>={
+    ...expandedExamIssuerHosts,
     'JEE Main':['jeemain.nta.nic.in','www.nta.gov.in','examination.nta.gov.in','nta.ac.in','cdnbbsr.s3waas.gov.in'],
     'JEE Advanced':['jeeadv.ac.in'],'NEET UG':['neet.nta.nic.in','www.nta.gov.in'],
     'NEET PG':['natboard.edu.in','www.natboard.edu.in'],'CUET UG':['cuet.nta.nic.in'],'CUET PG':['nta.gov.in','www.nta.gov.in','examination.nta.gov.in'],
@@ -23,7 +25,7 @@ const issuerHosts:Record<string,string[]>={
  * Known national exam hosts use reviewed exact allowlists; for an otherwise
  * unknown exam, only the exact recorded official website host is accepted.
  * This is source attribution rather than independent notice verification. */
-const issuerBySlug:Record<string,string>={'jee-main':'JEE Main','jee-advanced':'JEE Advanced','neet-ug':'NEET UG','neet-pg':'NEET PG','cuet-ug':'CUET UG','cuet-pg':'CUET PG',cat:'CAT',clat:'CLAT',bitsat:'BITSAT',gate:'GATE',xat:'XAT',mat:'MAT',ailet:'AILET',nimcet:'NIMCET',gpat:'GPAT','ini-cet':'INI CET'};
+const issuerBySlug:Record<string,string>={...expandedExamIssuerBySlug,'jee-main':'JEE Main','jee-advanced':'JEE Advanced','neet-ug':'NEET UG','neet-pg':'NEET PG','cuet-ug':'CUET UG','cuet-pg':'CUET PG',cat:'CAT',clat:'CLAT',bitsat:'BITSAT',gate:'GATE',xat:'XAT',mat:'MAT',ailet:'AILET',nimcet:'NIMCET',gpat:'GPAT','ini-cet':'INI CET'};
 export function baseExamIssuerSourceUrl(shortName:unknown,officialWebsite:unknown,value:unknown,slug?:unknown):string|undefined {
     if(!validPublicEvidenceUrl(value))return undefined;
     const safe=safeCatalogueEvidenceUrl(value);if(!safe)return undefined;

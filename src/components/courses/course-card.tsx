@@ -1,4 +1,4 @@
-import type { CourseDoc } from '@/db/models/course.model';
+import type { CourseDirectoryDoc } from '@/services/course.service';
 
 export interface CourseCardData {
     id: string;
@@ -10,12 +10,13 @@ export interface CourseCardData {
     feeMin?: number;
     feeCurrency?: string;
     collegeCount?: number;
+    degreeFamilyMatch?: CourseDirectoryDoc['degreeFamilyMatch'];
     icon?: string;
     themeColor?: string;
     isFeatured?: boolean;
 }
 
-export function toCourseCard(course: CourseDoc): CourseCardData {
+export function toCourseCard(course: CourseDirectoryDoc): CourseCardData {
     return {
         id: String(course._id),
         name: course.name,
@@ -26,6 +27,7 @@ export function toCourseCard(course: CourseDoc): CourseCardData {
         feeMin: course.averageFee?.min,
         feeCurrency: course.averageFee?.currency,
         collegeCount: course.collegeCount,
+        degreeFamilyMatch:course.degreeFamilyMatch,
         icon: course.icon,
         themeColor: course.themeColor,
         isFeatured: course.isFeatured,

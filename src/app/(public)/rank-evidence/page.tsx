@@ -1,0 +1,52 @@
+import type { Metadata } from 'next';
+import { PageHeader } from '@/components/shared/page-header';
+import { IntentLink as Link } from '@/components/ui/intent-link';
+import { JeeAdvancedRankEstimator } from '@/components/predictors/jee-advanced-rank-estimator';
+import { buildMetadata } from '@/lib/seo/metadata';
+
+export const metadata: Metadata = buildMetadata({
+    title: 'Official Rank Evidence and JEE Advanced Score Range',
+    description: 'Compare official JEE Advanced 2021–2026 CRL score anchors and explore verified historical counselling records for engineering, medical, management and law.',
+    path: '/rank-evidence',
+});
+
+const routes = [
+    { title: 'JEE Main College Predictor', summary: 'Use JoSAA 2026 opening and closing ranks for NITs, IIITs and GFTIs. Match rank list (CRL/category), seat type, gender pool, home-state quota and round. NTA session-normalised scores are not a direct marks-to-AIR conversion.',
+      pages: [{ href:'/jee-main-historical-rank-match', label:'JEE Main exact historical rank match' }, { href: '/josaa-nit-historical-ranks', label: 'NIT historical ranks' }, { href: '/josaa-iiit-gfti-historical-ranks', label: 'IIIT/GFTI historical ranks' }, { href: '/jac-delhi-cutoffs', label: 'JAC Delhi ranks' }] },
+    { title: 'NEET UG College Predictor', summary: 'Use MCC official counselling allotment evidence and state-specific historical ranks. Match counselling authority, course, quota, category and round. No full public national marks-to-rank calibration is asserted.',
+      pages: [{ href:'/neet-ug-mcc-historical-ranks', label:'MCC national UG historical ranks' }, { href: '/neet-historical-ranks', label: 'MCC UG counselling guide' }, { href: '/kerala-medical-historical-ranks', label: 'Kerala historical ranks' }] },
+    { title: 'NEET PG College Predictor', summary: 'Use historical MD/MS/DNB allotment records from MCC or exact state-rank evidence. Do not mix NEET-PG AIR with state merit lists or apply a national conversion without evidence.',
+      pages: [{ href: '/neet-pg-mcc-historical-ranks', label: 'MCC national PG historical ranks' }, { href: '/kerala-pg-medical-historical-ranks', label: 'Kerala PG historical ranks' }], official: { href:'https://mcc.nic.in/document/final-allotment-result-for-pg-2026-round-2/', label:'MCC PG 2026 Round 2 official result' } },
+    { title: 'CUET College Predictor', summary: 'Compare the exact programme-specific CUET score and category in the relevant university allocation round. Different subject combinations or selection routes are not a single national rank.',
+      pages: [{ href:'/du-cuet-historical-scores', label:'University of Delhi 2026 historical score explorer' }], official:{ href:'https://admission.uod.ac.in/userfiles/17072026-CutOff_UG_Round_One_compressed.pdf', label:'University of Delhi UG 2026 Round 1 minimum scores' } },
+    { title: 'CAT College Predictor', summary: 'Use officially published MBA admission policies, percentile thresholds and the selection criteria of each institution. A shortlist also depends on profile and sectional requirements; a CAT percentile is not a guaranteed IIM call.',
+      pages:[{ href:'/mba-admission-policies', label:'Official MBA admission policy guide' },{ href:'/tamil-nadu-mba-historical-ranks', label:'Separate TANCET MBA historical ranks' }] },
+    { title: 'CLAT College Predictor', summary: 'Compare CLAT UG AIR with exact NLU category, reservation and round from the consortium’s published allotment list. This is historical allocation evidence, not a marks-to-rank model or future offer.',
+      pages:[{ href:'/clat-historical-ranks', label:'CLAT UG official historical ranks' },{ href:'/law-admission-policies', label:'Official law admission policy guide' }], official:{ href:'https://clat2026.consortiumofnlus.ac.in/clat-2026/first-list.html', label:'CLAT 2026 Round 1 official allotment list' } },
+] as const;
+
+export default function RankEvidencePage() {
+    return <>
+        <PageHeader eyebrow="Source-first admission tools" title="Rank and cutoff evidence"
+            description="See what official data can support, how the JEE Advanced planning interval was tested, and where exact historical counselling evidence is available."
+            breadcrumbs={[{label:'Home',href:'/'},{label:'Predictors',href:'/predictors'},{label:'Rank evidence'}]} />
+        <div className="shell space-y-6 py-6">
+            <JeeAdvancedRankEstimator />
+            <section aria-labelledby="other-rank-evidence">
+                <h2 id="other-rank-evidence" className="text-xl font-extrabold text-ink">Find evidence for your exam</h2>
+                <p className="mt-2 text-sm text-ink-soft">These are pathways to historical admission records or official criteria, not six trained marks-to-rank models.</p>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {routes.map(route=><li key={route.title} className="flex flex-col rounded-2xl border border-line bg-card p-4">
+                        <h3 className="font-extrabold text-ink">{route.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{route.summary}</p>
+                        <ul className="mt-3">
+                            {route.pages.map(page=><li key={page.href}><Link href={page.href} className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">{page.label} →</Link></li>)}
+                            {'official' in route && <li><a href={route.official.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">{route.official.label} ↗</a></li>}
+                        </ul>
+                    </li>)}
+                </ul>
+            </section>
+            <Link href="/historical-admission-ranks" className="inline-flex min-h-11 items-center rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Explore all official historical admission guides →</Link>
+        </div>
+    </>;
+}

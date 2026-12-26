@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Script from 'next/script';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
+import { safeAnalyticsPath } from '@/lib/search-privacy';
 import { captureUtm, trackPageView } from '@/lib/analytics/client';
 
 function PageViewTracker() {
@@ -11,6 +12,7 @@ function PageViewTracker() {
     const searchParams = useSearchParams();
 
     useEffect(() => {
+        if (!safeAnalyticsPath(pathname)) return;
         captureUtm();
         const query = searchParams?.toString();
         trackPageView(query ? `${pathname}?${query}` : pathname);
@@ -24,6 +26,10 @@ function PageViewTracker() {
  * to every enabled provider (including our first-party collector).
  */
 export function AnalyticsProvider() {
+    const pathname = usePathname();
+    // Suppress scripts on a direct private document. Previously loaded third-party
+    // scripts may persist during SPA navigation; full isolation needs separate roots.
+    if (!safeAnalyticsPath(pathname)) return null;
     const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
     const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
     const metaId = process.env.NEXT_PUBLIC_META_PIXEL_ID;

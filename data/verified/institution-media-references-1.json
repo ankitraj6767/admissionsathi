@@ -1,0 +1,1140 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "source-reviewed campus photographs and official institution media references only; not evidence of current facilities or availability",
+  "previewPolicy": "Wikimedia Commons source-generated 500-pixel JPEG thumbnails, locally stored unchanged; attribution and original file/license links accompany each photo. No institute-hosted image or video copied; official media opens externally.",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0456",
+      "institutionName": "Indian Institute of Technology Madras",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitm.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Bhupat and Jyoti Mehta School of Biosciences, IIT Madras.jpg",
+          "caption": "IIT Madras School of Biosciences building",
+          "author": "Vaikoovery",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhupat_and_Jyoti_Mehta_School_of_Biosciences,_IIT_Madras.jpg",
+          "filePageId": 43370082,
+          "sourceDateLabel": "2015-07-26 15:18:12",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bhupat_and_Jyoti_Mehta_School_of_Biosciences%2C_IIT_Madras.jpg/500px-Bhupat_and_Jyoti_Mehta_School_of_Biosciences%2C_IIT_Madras.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-e-u-0456.jpg",
+            "bytes": 44786,
+            "sha256": "efb873a42c52b26f164b13561935d027abcf3cf1ca5268c97792a53e87800288",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "video-tour",
+          "title": "IIT Madras Heritage Centre campus video tours",
+          "sourceUrl": "https://heritage.iitm.ac.in/virtual-tours/video-tours-of-campus",
+          "sourceNote": "Institution-hosted heritage and hostel tour videos; visitors choose locations on a campus map."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Madras Heritage Centre photograph collections",
+          "sourceUrl": "https://heritage.iitm.ac.in/collections",
+          "sourceNote": "The institute's archive includes historical photographs of campus buildings, events and student activities."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "A campus melange – IIT Madras",
+          "sourceUrl": "https://www.youtube.com/watch?v=ZDyMtQtuhtU",
+          "issuerProofUrl": "https://heritage.iitm.ac.in/virtual-tours/video-tours-of-campus",
+          "sourceNote": "The IIT Madras Heritage Centre labels this link under other campus videos."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1074",
+      "institutionName": "Indian Institute of Technology Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://home.iitd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIT Delhi Main Building 2022.jpg",
+          "caption": "IIT Delhi main building",
+          "author": "TheVyomanaut",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIT_Delhi_Main_Building_2022.jpg",
+          "filePageId": 183582983,
+          "sourceDateLabel": "2022-10-30 11:50:48",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/IIT_Delhi_Main_Building_2022.jpg/500px-IIT_Delhi_Main_Building_2022.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-e-i-1074.jpg",
+            "bytes": 66385,
+            "sha256": "972802a79dcf6d8ebfa301f9789fbdd95be8abd86fd0ed2d21c3bc82326855d9",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "video-tour",
+          "title": "IIT Delhi International Relations campus tour",
+          "sourceUrl": "https://international.iitd.ac.in/campus-tour",
+          "sourceNote": "The institutional page presents a tour of Hauz Khas and links to aerial and research-park videos."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "IIT Delhi from the air",
+          "sourceUrl": "https://www.youtube.com/watch?v=0XwnYARvZZE",
+          "issuerProofUrl": "https://international.iitd.ac.in/campus-tour",
+          "sourceNote": "The International Relations Office explicitly labels this linked video as aerial campus footage."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0306",
+      "institutionName": "Indian Institute of Technology Bombay",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitb.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:MainGateIITB.JPG",
+          "caption": "IIT Bombay main gate, viewed from inside the campus",
+          "author": "Arne Hückelheim",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:MainGateIITB.JPG",
+          "filePageId": 10351773,
+          "sourceDateLabel": "2010-05-04 19:02",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/MainGateIITB.JPG/500px-MainGateIITB.JPG",
+          "preview": {
+            "path": "/media/verified-campus/ir-e-u-0306.jpg",
+            "bytes": 72674,
+            "sha256": "5addb6f1114dc866361501f7bbdc79321566639dac241ac6952f4409635bd501",
+            "width": 500,
+            "height": 333
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "video-tour",
+          "title": "IIT Bombay campus drone tour and film catalogue",
+          "sourceUrl": "https://www.iitb.ac.in/books-videos",
+          "sourceNote": "The institute lists its campus drone tour and institutional films, including the February 2026 campus film."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Bombay Dean of Student Affairs gallery",
+          "sourceUrl": "https://dosa.iitb.ac.in/node/47",
+          "sourceNote": "Media collection hosted by the Dean of Student Affairs, Powai campus."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "IIT Bombay campus drone tour",
+          "sourceUrl": "https://www.youtube.com/watch?v=CBReye0MTJA",
+          "issuerProofUrl": "https://www.iitb.ac.in/books-videos",
+          "sourceNote": "Direct link in the institute's campus drone tour row, released in February 2026."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-I-1075",
+      "institutionName": "Indian Institute of Technology Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitk.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Department of Computer Science and Engineering at IIT Kanpur.jpg",
+          "caption": "IIT Kanpur Computer Science and Engineering department entrance",
+          "author": "Avinash Meetoo from Quatre-Bornes, Mauritius",
+          "license": "CC BY-SA 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Department_of_Computer_Science_and_Engineering_at_IIT_Kanpur.jpg",
+          "filePageId": 10053209,
+          "sourceDateLabel": "2006-12-09 14:12",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Department_of_Computer_Science_and_Engineering_at_IIT_Kanpur.jpg/500px-Department_of_Computer_Science_and_Engineering_at_IIT_Kanpur.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-e-i-1075.jpg",
+            "bytes": 84244,
+            "sha256": "130a73310c2d295ce45ef565d64c200a0f09da8b517b334f98edbe18c9a5feee",
+            "width": 500,
+            "height": 377
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Kanpur Hall VIII gallery",
+          "sourceUrl": "https://www.iitk.ac.in/hall8/gallery.html",
+          "sourceNote": "Photo albums for Hall VIII on the Kanpur campus; not a complete tour of the institute."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0573",
+      "institutionName": "Indian Institute of Technology Kharagpur",
+      "city": "Kharagpur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitkgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIT Kharagpur Main Building.JPG",
+          "caption": "IIT Kharagpur main building",
+          "author": "Ambuj Saxena",
+          "license": "CC BY 2.5",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIT_Kharagpur_Main_Building.JPG",
+          "filePageId": 1760532,
+          "sourceDateLabel": "2007-03-03",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/IIT_Kharagpur_Main_Building.JPG/500px-IIT_Kharagpur_Main_Building.JPG",
+          "preview": {
+            "path": "/media/verified-campus/ir-e-u-0573.jpg",
+            "bytes": 47784,
+            "sha256": "ba5a79594b8d0ba02d9202232c89000b5393599d4aba6389023de3462866707a",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIT Kharagpur Horticulture Section photo gallery",
+          "sourceUrl": "https://horticulture.iitkgp.ac.in/gallery.php",
+          "sourceNote": "Institutional horticulture gallery presents green spaces and campus landscaping."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0560",
+      "institutionName": "Indian Institute of Technology Roorkee",
+      "city": "Roorkee",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://iitr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIT Roorkee Main Building.jpg",
+          "caption": "IIT Roorkee main building",
+          "author": "User:Kanishk.iitr",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIT_Roorkee_Main_Building.jpg",
+          "filePageId": 18418549,
+          "sourceDateLabel": "10 October 2006 (according to Exif data)",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/IIT_Roorkee_Main_Building.jpg/500px-IIT_Roorkee_Main_Building.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-e-u-0560.jpg",
+            "bytes": 43486,
+            "sha256": "0f9c9bcd7b3b81ef75ba72bbb597a857a9dd8d1ced35b6cc1a7a9116ed30b777",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-document",
+          "title": "IIT Roorkee 175-year commemorative book, campus view",
+          "sourceUrl": "https://iitr.ac.in/175yearscelebration/CoffeeTableBook/IIT_Roorkee_Coffee_Table_Book-175-L.pdf#page=18",
+          "sourceNote": "The institute's historical publication includes an aerial view of the main building on PDF page 18; this is an older institutional photograph."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-N-15",
+      "institutionName": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiims.edu/?lang=en",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:AIIMS -New Delhi's Ward Block.jpg",
+          "caption": "AIIMS New Delhi ward block",
+          "author": "Vishnoi M",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:AIIMS_-New_Delhi%27s_Ward_Block.jpg",
+          "filePageId": 80055206,
+          "sourceDateLabel": "2019-06-30",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/AIIMS_-New_Delhi%27s_Ward_Block.jpg/500px-AIIMS_-New_Delhi%27s_Ward_Block.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-d-n-15.jpg",
+            "bytes": 49880,
+            "sha256": "6306e66f2455102f5b130123f2672b78e177dac15a62924833d40a1f4fe91b49",
+            "width": 500,
+            "height": 254
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "AIIMS New Delhi academic activity gallery",
+          "sourceUrl": "https://aiims.edu/index.php/en/gallery",
+          "sourceNote": "Institutional photographs of academic and tele-medicine activities, rather than a full campus tour."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0079",
+      "institutionName": "Post Graduate Institute of Medical Education and Research",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "ownership": "Government",
+      "officialWebsite": "https://pgimer.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "not-available",
+      "photos": [],
+      "missingPhotoNote": "No suitable freely licensed campus-building photograph verified in this review; visit the institution gallery.",
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "PGIMER Chandigarh campus photo gallery",
+          "sourceUrl": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/PhotoGalleryView.jsp?counter=1&flag=5761",
+          "sourceNote": "The institution's photo gallery lists its public health building, trauma centre and hospital buildings."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-C-45654",
+      "institutionName": "Christian Medical College",
+      "city": "Vellore",
+      "state": "Tamil Nadu",
+      "ownership": "Private",
+      "officialWebsite": "https://www.cmch-vellore.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:CMC Hospital Campus.jpg",
+          "caption": "CMC Vellore hospital campus view from ISSCC",
+          "author": "Sayowais",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:CMC_Hospital_Campus.jpg",
+          "filePageId": 36718149,
+          "sourceDateLabel": "2014-11-10 16:52:43",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/CMC_Hospital_Campus.jpg/500px-CMC_Hospital_Campus.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-d-c-45654.jpg",
+            "bytes": 43704,
+            "sha256": "e87b9a21702bc53a15ae5bad029bba9e0256485f241b242c1b2c6c41977b6e59",
+            "width": 500,
+            "height": 281
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "CMC Vellore campus photographs",
+          "sourceUrl": "https://giving.cmch-vellore.edu/cmc-campuses/",
+          "sourceNote": "CMC's official giving site labels images and locations of different hospital and teaching campuses."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0368",
+      "institutionName": "Jawaharlal Institute of Post Graduate Medical Education & Research",
+      "city": "Puducherry",
+      "state": "Puducherry",
+      "ownership": "Government",
+      "officialWebsite": "https://jipmer.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Jipmer.jpg",
+          "caption": "JIPMER Puducherry lecture theatre complex",
+          "author": "Two Oars Original uploader was Twooars at en.wikipedia",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jipmer.jpg",
+          "filePageId": 6051215,
+          "sourceDateLabel": "3 February 2008 (original upload date)",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Jipmer.jpg/500px-Jipmer.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-d-u-0368.jpg",
+            "bytes": 72091,
+            "sha256": "46d416026c3e95c801be274e3cf51db9fa63a976323ebe8d9143389d060dc771",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "JIPMER institutional photo gallery",
+          "sourceUrl": "https://jipmer.edu.in/gallery/photos",
+          "sourceNote": "Issuer-hosted images of institutional events and activities."
+        },
+        {
+          "kind": "photo-document",
+          "title": "JIPMER 2025–26 MBBS prospectus campus photograph",
+          "sourceUrl": "https://jipmer.edu.in/sites/default/files/2025%20MBBS%20PROSPECTUS.pdf#page=23",
+          "sourceNote": "An older prospectus includes an aerial campus photograph on PDF page 23; not current admission or facility evidence."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-N-33",
+      "institutionName": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.sgpgims.org.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "not-available",
+      "photos": [],
+      "missingPhotoNote": "No suitable freely licensed campus photograph verified in this review; visit the institution gallery.",
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "SGPGIMS Lucknow campus gallery",
+          "sourceUrl": "https://sgpgims.org.in/Gallery/galleryindex.html",
+          "sourceNote": "The institution labels the page as glimpses of its campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-D-U-0236",
+      "institutionName": "National Institute of Mental Health & Neuro Sciences, Bangalore",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nimhans.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:NIMHANS campus, Bengaluru.jpg",
+          "caption": "A roadway on the NIMHANS Bengaluru campus",
+          "author": "Fredericknoronha",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIMHANS_campus,_Bengaluru.jpg",
+          "filePageId": 73930047,
+          "sourceDateLabel": "2018-10-11 09:52:43",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NIMHANS_campus%2C_Bengaluru.jpg/500px-NIMHANS_campus%2C_Bengaluru.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-d-u-0236.jpg",
+            "bytes": 62428,
+            "sha256": "fe66835528a1a3d7e3037e0db327e1a4faf51bd26955308068e67dd135b00c24",
+            "width": 500,
+            "height": 281
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NIMHANS institutional events gallery",
+          "sourceUrl": "https://www.nimhans.ac.in/about-us/gallery/gallery",
+          "sourceNote": "Official institution photo collection of events; not a claim about available facilities."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8890",
+      "institutionName": "Indian Institute of Management Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Autonomous",
+      "officialWebsite": "https://www.iima.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIM Ahmedabad New Campus.JPG",
+          "caption": "IIM Ahmedabad new campus entrance",
+          "author": "Maulik Kansara",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIM_Ahmedabad_New_Campus.JPG",
+          "filePageId": 17893445,
+          "sourceDateLabel": "2012-01-03",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/IIM_Ahmedabad_New_Campus.JPG/500px-IIM_Ahmedabad_New_Campus.JPG",
+          "preview": {
+            "path": "/media/verified-campus/ir-m-s-8890.jpg",
+            "bytes": 39901,
+            "sha256": "fe9011a3bed30e9dc81fd32b46b0a22a2c3b9a60bf20ab284a9fe64e9409adfb",
+            "width": 500,
+            "height": 282
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "IIM Ahmedabad campus and virtual tour",
+          "sourceUrl": "https://www.iima.ac.in/the-institute/campus",
+          "sourceNote": "The institution's campus page links to its map, virtual tour and campus information."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8903",
+      "institutionName": "Indian Institute of Management Bangalore",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Autonomous",
+      "officialWebsite": "https://www.iimb.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Academic blocks at IIM Bangalore, 2012.jpg",
+          "caption": "IIM Bangalore academic blocks",
+          "author": "Magentic Manifestations",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Academic_blocks_at_IIM_Bangalore,_2012.jpg",
+          "filePageId": 23438840,
+          "sourceDateLabel": "2012-12-30 22:04:35",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Academic_blocks_at_IIM_Bangalore%2C_2012.jpg/500px-Academic_blocks_at_IIM_Bangalore%2C_2012.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-m-s-8903.jpg",
+            "bytes": 73812,
+            "sha256": "a58924ff2afd9f1612aacc387e1ea52e16bd62d5b3c2289a0ff63385ee0f1081",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "IIM Bangalore virtual tour",
+          "sourceUrl": "https://www.iimb.ac.in/virtual-tour",
+          "sourceNote": "Official virtual tour of the Bengaluru campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8909",
+      "institutionName": "Indian Institute of Management Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "ownership": "Autonomous",
+      "officialWebsite": "https://www.iimk.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIM calicut front gate.jpg",
+          "caption": "IIM Kozhikode entrance",
+          "author": "Sarathay at ml.wikipedia",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIM_calicut_front_gate.jpg",
+          "filePageId": 11745610,
+          "sourceDateLabel": "2010-10-09",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/IIM_calicut_front_gate.jpg/500px-IIM_calicut_front_gate.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-m-s-8909.jpg",
+            "bytes": 53887,
+            "sha256": "4e110bf4fb1ad41ff5b8dcf2232f3f6f553c7427191090c45e7caa0a9c863494",
+            "width": 500,
+            "height": 376
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Kozhikode facilities photo gallery",
+          "sourceUrl": "https://www.iimk.ac.in/gallery/Facilities",
+          "sourceNote": "Official media gallery for campus facilities; photographs do not establish current availability."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8959",
+      "institutionName": "Indian Institute of Management Lucknow",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "ownership": "Autonomous",
+      "officialWebsite": "https://www.iiml.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Administrative block of IIM Lucknow.jpg",
+          "caption": "IIM Lucknow administrative block",
+          "author": "Anbu121 at English Wikipedia",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Administrative_block_of_IIM_Lucknow.jpg",
+          "filePageId": 18199263,
+          "sourceDateLabel": "28 January 2012 (original upload date)",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Administrative_block_of_IIM_Lucknow.jpg/500px-Administrative_block_of_IIM_Lucknow.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-m-s-8959.jpg",
+            "bytes": 58325,
+            "sha256": "9b324d5d5cc5bfec84e2a5920d45dc0ef7353e9b3880c72620639d827f90f9ce",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Lucknow infrastructure and campus gallery",
+          "sourceUrl": "https://www.iiml.ac.in/main-gallery-photo?n=21",
+          "sourceNote": "The official photo page links to campus arena, infrastructure, housing and library images."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8931",
+      "institutionName": "Indian Institute of Management, Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "ownership": "Autonomous",
+      "officialWebsite": "https://iimmumbai.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Indian Institute of Management Mumbai, Academic Building, Dec. 2023.jpg",
+          "caption": "IIM Mumbai academic building",
+          "author": "Anucool396",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Institute_of_Management_Mumbai,_Academic_Building,_Dec._2023.jpg",
+          "filePageId": 141595002,
+          "sourceDateLabel": "2023-12-01",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Indian_Institute_of_Management_Mumbai%2C_Academic_Building%2C_Dec._2023.jpg/500px-Indian_Institute_of_Management_Mumbai%2C_Academic_Building%2C_Dec._2023.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-m-s-8931.jpg",
+            "bytes": 79971,
+            "sha256": "4b65dccc432572d1401c4a85d5be572b3ee0d292cc9c6d1c7a72610673fb0b8f",
+            "width": 500,
+            "height": 333
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "IIM Mumbai virtual tour",
+          "sourceUrl": "https://iimmumbai.ac.in/virtual-tour",
+          "sourceNote": "Institution-hosted virtual-tour landing page for IIM Mumbai."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8972",
+      "institutionName": "Indian Institute of Management Calcutta",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "ownership": "Autonomous",
+      "officialWebsite": "https://www.iimcal.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Auditorium of Indian Institute of Management Calcutta.jpg",
+          "caption": "IIM Calcutta auditorium, viewed across a campus lake",
+          "author": "Kitug",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auditorium_of_Indian_Institute_of_Management_Calcutta.jpg",
+          "filePageId": 7473691,
+          "sourceDateLabel": "2008-09-10",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Auditorium_of_Indian_Institute_of_Management_Calcutta.jpg/500px-Auditorium_of_Indian_Institute_of_Management_Calcutta.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-m-s-8972.jpg",
+            "bytes": 43616,
+            "sha256": "0b7d6aa124bcf526a8eef6eee5135c958e7aa56fecc8849e2e108ffd8db65d6b",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "video-tour",
+          "title": "IIM Calcutta campus-tour video gallery",
+          "sourceUrl": "https://www.iimcal.ac.in/video-gallery?field_video_category_value=Campus+Tour",
+          "sourceNote": "The institution's video gallery filtered to its campus-tour category."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "IIM Calcutta image gallery",
+          "sourceUrl": "https://www.iimcal.ac.in/image-gallery",
+          "sourceNote": "Institution-hosted photo archive."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0220",
+      "institutionName": "Indian Institute of Science",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.iisc.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Main Building, Indian Institute of Science, Bangalore, Karnataka, India (2017).jpg",
+          "caption": "Indian Institute of Science main building",
+          "author": "Sayantan Mondal",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_Building,_Indian_Institute_of_Science,_Bangalore,_Karnataka,_India_(2017).jpg",
+          "filePageId": 54719692,
+          "sourceDateLabel": "2017-01-03",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Main_Building%2C_Indian_Institute_of_Science%2C_Bangalore%2C_Karnataka%2C_India_%282017%29.jpg/500px-Main_Building%2C_Indian_Institute_of_Science%2C_Bangalore%2C_Karnataka%2C_India_%282017%29.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-o-u-0220.jpg",
+            "bytes": 52392,
+            "sha256": "02bed13356d1e6651c019406187049590852e8945a7b5d644ef2b9e5f36a89f3",
+            "width": 500,
+            "height": 333
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "video-tour",
+          "title": "IISc Bengaluru student campus life and virtual tour",
+          "sourceUrl": "https://btech-ug.iisc.ac.in/student-corner/campus-life",
+          "sourceNote": "The official undergraduate site includes its campus-tour link and photo gallery."
+        },
+        {
+          "kind": "official-video-link",
+          "title": "IISc Bengaluru campus virtual tour",
+          "sourceUrl": "https://www.youtube.com/watch?v=FMN6Y0eq0gs",
+          "issuerProofUrl": "https://btech-ug.iisc.ac.in/student-corner/campus-life",
+          "sourceNote": "Video identifier in the embedded player on the institute's undergraduate campus-life page."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0109",
+      "institutionName": "Jawaharlal Nehru University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://www.jnu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:JNU Admin.JPG",
+          "caption": "Jawaharlal Nehru University administrative building",
+          "author": "गंगा सहाय मीणा",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:JNU_Admin.JPG",
+          "filePageId": 19838279,
+          "sourceDateLabel": "2010-03-06",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/JNU_Admin.JPG/500px-JNU_Admin.JPG",
+          "preview": {
+            "path": "/media/verified-campus/ir-o-u-0109.jpg",
+            "bytes": 49976,
+            "sha256": "3cb03a0c5c66f3bbb3a3d4a05c2d1709348fc05264c2701e598ca89ce8069459",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "video-tour",
+          "title": "JNU Explore Our Campus",
+          "sourceUrl": "https://www.jnu.ac.in/content/explore-our-campus",
+          "sourceNote": "Issuer page describes a campus video, including academic buildings and the main entrance."
+        },
+        {
+          "kind": "photo-gallery",
+          "title": "JNU official gallery",
+          "sourceUrl": "https://www.jnu.ac.in/gallery",
+          "sourceNote": "Institution-hosted gallery of university images."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0234",
+      "institutionName": "Manipal Academy of Higher Education-Manipal",
+      "city": "Manipal",
+      "state": "Karnataka",
+      "ownership": "Private",
+      "officialWebsite": "https://www.manipal.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:MAHEMANIPALEDU.jpg",
+          "caption": "MAHE Manipal administrative building",
+          "author": "Lann the Clever",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:MAHEMANIPALEDU.jpg",
+          "filePageId": 103690263,
+          "sourceDateLabel": "2021-04-04 13:35:12",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/MAHEMANIPALEDU.jpg/500px-MAHEMANIPALEDU.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-o-u-0234.jpg",
+            "bytes": 73381,
+            "sha256": "c4901b46553a967577c5fe8ba4d9dd84bbe4df033e1e1591b67dc130159e8c22",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "MAHE corporate relations 2025 photo gallery",
+          "sourceUrl": "https://cia.manipal.edu/mu/about-us/corporate-relations/photo-gallery/photo-2025.html",
+          "sourceNote": "Institution-level event photography; not all photographs necessarily depict the Manipal campus."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0108",
+      "institutionName": "Jamia Millia Islamia",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://jmi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Centenary Gate of Jamia Millia Islamia.jpg",
+          "caption": "Jamia Millia Islamia Centenary Gate",
+          "author": "Redmyname31",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centenary_Gate_of_Jamia_Millia_Islamia.jpg",
+          "filePageId": 158553716,
+          "sourceDateLabel": "2024-02-12 15:08:49",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Centenary_Gate_of_Jamia_Millia_Islamia.jpg/500px-Centenary_Gate_of_Jamia_Millia_Islamia.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-o-u-0108.jpg",
+            "bytes": 68147,
+            "sha256": "d8a211fd882158ba40db2347fc05d02c929b21ca9c255a3da1de3d120f321458",
+            "width": 500,
+            "height": 488
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "Jamia Millia Islamia campus life photographs",
+          "sourceUrl": "https://www.jmi.ac.in/Photo-Gallery/Campus-Life",
+          "sourceNote": "The institution's campus-life photo gallery identifies Jamia Nagar, New Delhi."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0120",
+      "institutionName": "University of Delhi",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://www.du.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Delhi School of Economics, University of Delhi.jpg",
+          "caption": "University of Delhi School of Economics building",
+          "author": "Sammmm23",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Delhi_School_of_Economics,_University_of_Delhi.jpg",
+          "filePageId": 190867546,
+          "sourceDateLabel": "2026-05-01",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Delhi_School_of_Economics%2C_University_of_Delhi.jpg/500px-Delhi_School_of_Economics%2C_University_of_Delhi.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-o-u-0120.jpg",
+            "bytes": 145098,
+            "sha256": "8f5326d61770291ef0e0924409c5161d127c9bd58bd2bfb14448bdae0d5794e7",
+            "width": 500,
+            "height": 667
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "University of Delhi DU Glimpses photo archive",
+          "sourceUrl": "https://glimpses.du.ac.in/",
+          "sourceNote": "Official university gallery of convocation, events and constituent-college activities."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0500",
+      "institutionName": "Banaras Hindu University",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.bhu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "not-available",
+      "photos": [],
+      "media": [
+        {
+          "kind": "virtual-tour",
+          "title": "BHU campus communication and virtual tour",
+          "sourceUrl": "https://www.bhu.ac.in/Site/Home/2_2_6715_Main-Site-Campus-Communication",
+          "sourceNote": "The university's campus-communication page includes a virtual-tour entry point."
+        }
+      ],
+      "missingPhotoNote": "A suitable local campus photograph is not available for publication; use the official institution media references below."
+    },
+    {
+      "sourceId": "IR-L-U-0238",
+      "institutionName": "National Law School of India University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nls.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Justice Hidayatullah Moot Court Hall, National Law School of India University, Bangalore, India - 20130523.JPG",
+          "caption": "Entrance to the Justice Hidayatullah Moot Court Hall at NLSIU",
+          "author": "Smuconlaw",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Justice_Hidayatullah_Moot_Court_Hall,_National_Law_School_of_India_University,_Bangalore,_India_-_20130523.JPG",
+          "filePageId": 36221616,
+          "sourceDateLabel": "2013-05-23 18:20:55",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Justice_Hidayatullah_Moot_Court_Hall%2C_National_Law_School_of_India_University%2C_Bangalore%2C_India_-_20130523.JPG/500px-Justice_Hidayatullah_Moot_Court_Hall%2C_National_Law_School_of_India_University%2C_Bangalore%2C_India_-_20130523.JPG",
+          "preview": {
+            "path": "/media/verified-campus/ir-l-u-0238.jpg",
+            "bytes": 42641,
+            "sha256": "022ff76712df3b2cfba695bc05747fe71d8d0540acd86c4e10788829bf91664a",
+            "width": 500,
+            "height": 335
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NLSIU campus life",
+          "sourceUrl": "https://www.nls.ac.in/campus/campus-life/",
+          "sourceNote": "The Bengaluru law university's own campus-life information and images."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0111",
+      "institutionName": "National Law University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://nludelhi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:National Law University, Delhi entrance.jpg",
+          "caption": "National Law University Delhi entrance",
+          "author": "Ijon",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Law_University,_Delhi_entrance.jpg",
+          "filePageId": 45652931,
+          "sourceDateLabel": "2015-12-15 00:51:19",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/National_Law_University%2C_Delhi_entrance.jpg/500px-National_Law_University%2C_Delhi_entrance.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-l-u-0111.jpg",
+            "bytes": 54315,
+            "sha256": "33db9b47ecaab69629e6b95e4b23bdfb58d1c74a8b2a8c60518f6708b65179b4",
+            "width": 500,
+            "height": 375
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "National Law University Delhi photo gallery",
+          "sourceUrl": "https://nludelhi.ac.in/about/nlud-photo-gallery/",
+          "sourceNote": "The university's official photo gallery."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-N-18",
+      "institutionName": "Nalsar University of Law",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://nalsar.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:NASLAR Academic block.jpg",
+          "caption": "NALSAR University of Law academic block",
+          "author": "Prashantroy",
+          "license": "Public domain",
+          "licenseUrl": null,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASLAR_Academic_block.jpg",
+          "filePageId": 40722982,
+          "sourceDateLabel": "2007-08-03",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/NASLAR_Academic_block.jpg/500px-NASLAR_Academic_block.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-l-n-18.jpg",
+            "bytes": 31714,
+            "sha256": "1db8c181178b4502771dd2a3a529ef4a0a10ea6de7f6b5ec97ae0ccd8a67d51e",
+            "width": 500,
+            "height": 235
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "NALSAR Explore Campus",
+          "sourceUrl": "https://nalsar.ac.in/campus/explore-nalsar-campus/",
+          "sourceNote": "The institution labels photographs of its academic block and other campus spaces."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0585",
+      "institutionName": "The West Bengal National University of Juridical Sciences",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nujs.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:West Bengal National University of Juridical Sciences - Kolkata 20170806101835.jpg",
+          "caption": "West Bengal National University of Juridical Sciences building",
+          "author": "Biswarup Ganguly",
+          "license": "CC BY 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Bengal_National_University_of_Juridical_Sciences_-_Kolkata_20170806101835.jpg",
+          "filePageId": 61540690,
+          "sourceDateLabel": "2017-08-06 10:18:35",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/West_Bengal_National_University_of_Juridical_Sciences_-_Kolkata_20170806101835.jpg/500px-West_Bengal_National_University_of_Juridical_Sciences_-_Kolkata_20170806101835.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-l-u-0585.jpg",
+            "bytes": 45684,
+            "sha256": "d9427921800a744216b184e81adebb474fced571f816f01fa7192af55ab85fd3",
+            "width": 500,
+            "height": 282
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "WBNUJS Kolkata gallery",
+          "sourceUrl": "https://www.nujs.edu/home/gallery/",
+          "sourceNote": "Official university gallery of photographs."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0134",
+      "institutionName": "Gujarat National Law University",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://gnlu.ac.in/GNLU/Home/Home",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Gujarat National Law University, Academic Block.jpg",
+          "caption": "Gujarat National Law University academic block",
+          "author": "Uncletomwood",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gujarat_National_Law_University,_Academic_Block.jpg",
+          "filePageId": 48358760,
+          "sourceDateLabel": "12/11/13",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Gujarat_National_Law_University%2C_Academic_Block.jpg/500px-Gujarat_National_Law_University%2C_Academic_Block.jpg",
+          "preview": {
+            "path": "/media/verified-campus/ir-l-u-0134.jpg",
+            "bytes": 25935,
+            "sha256": "a4fa54644d50cb9bfd586f5badc93e6237e8b7dd2d8e6112c9c74d419ecb21cc",
+            "width": 500,
+            "height": 249
+          }
+        }
+      ],
+      "media": [
+        {
+          "kind": "photo-gallery",
+          "title": "GNLU campus-tour photo gallery",
+          "sourceUrl": "https://gnlu.ac.in/GNLU/Photo-Gallery/CAMPUS%20TOUR",
+          "sourceNote": "Gujarat National Law University's institution-hosted campus-tour photo page, Gandhinagar."
+        },
+        {
+          "kind": "video-tour",
+          "title": "GNLU video gallery",
+          "sourceUrl": "https://gnlu.ac.in/GNLU/Home/Video-Gallery",
+          "sourceNote": "Official university video archive including a campus-tour entry."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-C-19328",
+      "institutionName": "Symbiosis Law School, Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "ownership": "Private",
+      "officialWebsite": "https://www.symlaw.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "photoState": "not-available",
+      "photos": [],
+      "missingPhotoNote": "The Commons candidate depicted an institutional logo, not a campus photograph, so it was excluded. Visit the institution gallery.",
+      "media": [
+        {
+          "kind": "photo-video-gallery",
+          "title": "Symbiosis Law School Pune photo and video gallery",
+          "sourceUrl": "https://www.symlaw.ac.in/gallery.php",
+          "sourceNote": "The Pune law school's official page includes a photo gallery and a specific academic video."
+        }
+      ]
+    }
+  ]
+}

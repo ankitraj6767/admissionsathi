@@ -159,13 +159,13 @@ export async function listCourses(filters: CourseListFilters): Promise<Paginated
     });
 }
 
-type CourseSummary = Pick<CourseDoc, '_id' | 'name' | 'slug' | 'shortName' | 'collegeCount' | 'categoryName'>;
+type CourseSummary = Pick<CourseDoc, '_id' | 'name' | 'slug' | 'shortName' | 'collegeCount' | 'categoryName' | 'level'>;
 
 export function getPublishedCourseSummary(slug: string): Promise<CourseSummary | null> {
     return findOneLean<CourseDoc>(
         Course,
         { slug, status: 'published' },
-        { projection: { name: 1, slug: 1, shortName: 1, collegeCount: 1, categoryName: 1 } },
+        { projection: { name: 1, slug: 1, shortName: 1, collegeCount: 1, categoryName: 1, level: 1 } },
     );
 }
 

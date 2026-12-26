@@ -1,0 +1,1728 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Source-reviewed expansion of distinct Indian admissions examination identities. Calendar milestones are separate evidence rows, not additional exams.",
+  "notes": [
+    "2024-2026 editions are historical, not 2027 schedules. Preserve the actual issuer edition; do not infer recurrence or registration status.",
+    "No guessed mode, fee, seat count, cutoffs, eligibility guarantee, or synthetic exam count. Institution references are contextual and do not create College.examsAccepted relationships.",
+    "State CET streams and subjects, NID DAT stages, and revised registration windows are not distinct examination identities.",
+    "Exact course links are applied only to unambiguous, published matching Course rows. Missing or edited course rows remain deferred."
+  ],
+  "exams": [
+    {
+      "slug": "mah-b-design-cet",
+      "name": "Maharashtra Bachelor of Design Common Entrance Test",
+      "shortName": "MAH B.Design CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Updated-Information-brochure-for-MAH-B.-Design-CET-2026-16.03.2026.pdf#page=1",
+      "purpose": "Admission to the first year of the four-year full-time Bachelor of Design programme in Maharashtra.",
+      "aliases": [
+        "MAH B.Design CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Updated-Information-brochure-for-MAH-B.-Design-CET-2026-16.03.2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-aac-cet",
+      "name": "Maharashtra Common Entrance Test for Bachelor of Fine Art (AAC)",
+      "shortName": "MAH AAC CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/MAH-AAC-CET-2026-Information-Brochure-1.pdf#page=1",
+      "purpose": "Admission to the first year of the four-year full-time Bachelor of Fine Art programme in Maharashtra.",
+      "aliases": [
+        "MAH AAC CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mh-dpn-phn-cet",
+      "name": "Maharashtra Diploma in Psychiatric Nursing and Public Health Nursing Common Entrance Test",
+      "shortName": "MH DPN/PHN CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/DPN-CET-2026-brochure-1.pdf#page=1",
+      "purpose": "Admission to the Psychiatric Nursing and Public Health Nursing diploma programmes. This is one combined CET.",
+      "aliases": [
+        "MH DPN PHN CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mh-nursing-cet",
+      "name": "Maharashtra Nursing Common Entrance Test",
+      "shortName": "MH Nursing CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Nursing-CET-2026-brochure-1.pdf#page=1",
+      "purpose": "First-year admission to B.Sc Nursing and GNM under the Public Health Department in Maharashtra.",
+      "aliases": [
+        "MH Nursing CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Nursing-CET-2026-brochure-1.pdf#page=1"
+        },
+        {
+          "slug": "gnm",
+          "name": "GNM (General Nursing & Midwifery)",
+          "level": "Diploma",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Nursing-CET-2026-brochure-1.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-bped-cet",
+      "name": "Maharashtra Bachelor of Physical Education Common Entrance Test",
+      "shortName": "MAH B.P.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-BPEd_2026.pdf#page=1",
+      "purpose": "Admission to the two-year B.P.Ed programme; the brochure additionally describes a field test.",
+      "aliases": [
+        "MAH B.P.Ed CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-bhmct-bca-bba-bms-bbm-cet",
+      "name": "Maharashtra Combined BHMCT, BCA, BBA, BMS and BBM Common Entrance Test",
+      "shortName": "MAH BHMCT/BCA/BBA/BMS/BBM CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Information-brochure-for-MAH-BHMCT-BCA-BBA-BMS-BBM-CET-2026.pdf#page=1",
+      "purpose": "One combined CET for BHMCT, BCA, BBA, BMS, BBM and the integrated programmes specified in the 2026 brochure; not five separate exams.",
+      "aliases": [
+        "MAH BHMCT BCA BBA BMS BBM CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Information-brochure-for-MAH-BHMCT-BCA-BBA-BMS-BBM-CET-2026.pdf#page=1"
+        },
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Information-brochure-for-MAH-BHMCT-BCA-BBA-BMS-BBM-CET-2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-mba-mms-cet",
+      "name": "Maharashtra MBA and MMS Common Entrance Test",
+      "shortName": "MAH MBA/MMS CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/MAH-MBA-MMS-CET-2026-Information-Brochure.pdf#page=1",
+      "purpose": "First-year admission to full-time two-year postgraduate MBA and MMS programmes in Maharashtra.",
+      "aliases": [
+        "MAH MBA MMS CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/MAH-MBA-MMS-CET-2026-Information-Brochure.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mht-cet",
+      "name": "Maharashtra Common Entrance Test",
+      "shortName": "MHT CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/MHT-CET-2026-Information-Brochure-Updated-on-11.04.2026.pdf#page=1",
+      "purpose": "Admission to engineering, pharmacy, planning and specified integrated programmes. This catalogue identity includes the PCM and PCB groups rather than counting each paper as an exam.",
+      "aliases": [
+        "MHT CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/MHT-CET-2026-Information-Brochure-Updated-on-11.04.2026.pdf#page=1"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/MHT-CET-2026-Information-Brochure-Updated-on-11.04.2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-llb-5-year-cet",
+      "name": "Maharashtra Five-Year Law Common Entrance Test",
+      "shortName": "MAH LLB 5 Year CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-LLB-5-Yrs_2026.pdf#page=1",
+      "purpose": "Admission to five-year integrated law programmes including B.A.-LL.B. and BBA-LL.B.",
+      "aliases": [
+        "MAH LLB 5 Year CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba-llb",
+          "name": "BBA LLB",
+          "level": "Integrated",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-LLB-5-Yrs_2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-bed-med-cet",
+      "name": "Maharashtra Integrated B.Ed.-M.Ed. Common Entrance Test",
+      "shortName": "MAH B.Ed-M.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-BEd-MEd_2026-1.pdf#page=1",
+      "purpose": "Admission to the three-year integrated B.Ed.-M.Ed. programme.",
+      "aliases": [
+        "MAH B.Ed-M.Ed CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-mhmct-cet",
+      "name": "Maharashtra Master of Hotel Management and Catering Technology Common Entrance Test",
+      "shortName": "MAH M.HMCT CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/IB_MHMCT_CET_-2026.pdf#page=1",
+      "purpose": "Admission to the first year of two-year full-time postgraduate M.HMCT programmes.",
+      "aliases": [
+        "MAH M.HMCT CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-mca-cet",
+      "name": "Maharashtra Master of Computer Applications Common Entrance Test",
+      "shortName": "MAH MCA CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Computer Applications",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Information-Brochure-MAH-MCA-CET-2026_up.pdf#page=1",
+      "purpose": "Admission to the first year of the two-year full-time postgraduate MCA programme.",
+      "aliases": [
+        "MAH MCA CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Information-Brochure-MAH-MCA-CET-2026_up.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-llb-3-year-cet",
+      "name": "Maharashtra Three-Year Law Common Entrance Test",
+      "shortName": "MAH LLB 3 Year CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/CET-IB-3-Years-LLB-_2026.pdf#page=1",
+      "purpose": "Admission to the first year of the three-year LL.B. programme.",
+      "aliases": [
+        "MAH LLB 3 Year CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/CET-IB-3-Years-LLB-_2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-bed-cet",
+      "name": "Maharashtra Bachelor of Education Common Entrance Test",
+      "shortName": "MAH B.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-BEd-ELCT_2026.pdf#page=1",
+      "purpose": "Admission to two-year regular full-time B.Ed. and B.Ed. Special Education programmes.",
+      "aliases": [
+        "MAH B.Ed CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-mped-cet",
+      "name": "Maharashtra Master of Physical Education Common Entrance Test",
+      "shortName": "MAH M.P.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-MPEd_2026up.pdf#page=1",
+      "purpose": "Admission to the two-year M.P.Ed programme; the issuer also lists an offline field test.",
+      "aliases": [
+        "MAH M.P.Ed CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "mah-med-cet",
+      "name": "Maharashtra Master of Education Common Entrance Test",
+      "shortName": "MAH M.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Government of Maharashtra",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/cet-3/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2023/12/Final_CET-IB-MEd_2026.pdf#page=1",
+      "purpose": "First-year admission to two-year full-time M.Ed. programmes.",
+      "aliases": [
+        "MAH M.Ed CET"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "wbjee",
+      "name": "West Bengal Joint Entrance Examination",
+      "shortName": "WBJEE",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/wbjee/",
+      "identitySource": "https://wbjeeb.nic.in/wbjee/",
+      "purpose": "Undergraduate engineering, technology, pharmacy and architecture admissions in West Bengal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://wbjeeb.nic.in/wbjee/"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://wbjeeb.nic.in/wbjee/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-03-10",
+          "sourceUrl": "https://wbjeeb.nic.in/wbjee/",
+          "tentative": false,
+          "endDate": "2026-04-08",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-05-24",
+          "sourceUrl": "https://wbjeeb.nic.in/wbjee/",
+          "tentative": false,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "jenpas-ug",
+      "name": "Joint Entrance Test for Nursing, Paramedical and Allied Sciences Undergraduate Courses",
+      "shortName": "JENPAS UG",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/jenpas-ug/",
+      "identitySource": "https://wbjeeb.nic.in/jenpas-ug/",
+      "purpose": "Undergraduate nursing and selected allied health programmes in West Bengal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://wbjeeb.nic.in/jenpas-ug/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-03-24",
+          "sourceUrl": "https://wbjeeb.nic.in/jenpas-ug/",
+          "tentative": false,
+          "endDate": "2026-04-18",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-06-07",
+          "sourceUrl": "https://wbjeeb.nic.in/jenpas-ug/",
+          "tentative": true,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "jeca",
+      "name": "Joint Entrance Examination for Computer Applications",
+      "shortName": "JECA",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://wbjeeb.nic.in/jeca/",
+      "identitySource": "https://wbjeeb.nic.in/jeca/",
+      "purpose": "Admission to MCA programmes in West Bengal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://wbjeeb.nic.in/jeca/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-04-09",
+          "sourceUrl": "https://wbjeeb.nic.in/jeca/",
+          "tentative": false,
+          "endDate": "2026-04-28",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-06-14",
+          "sourceUrl": "https://wbjeeb.nic.in/jeca/",
+          "tentative": true,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "jelet",
+      "name": "Joint Entrance Examination for Lateral Entry",
+      "shortName": "JELET",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/jelet/",
+      "identitySource": "https://wbjeeb.nic.in/jelet/",
+      "purpose": "Second-year entry to eligible engineering, technology and pharmacy degree courses other than architecture; not direct first-year admission.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-03-19",
+          "sourceUrl": "https://wbjeeb.nic.in/jelet/",
+          "tentative": false,
+          "endDate": "2026-04-11",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-06-13",
+          "sourceUrl": "https://wbjeeb.nic.in/jelet/",
+          "tentative": true,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "jemscn",
+      "name": "Joint Entrance Test for M.Sc Nursing",
+      "shortName": "JEMScN",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/jemscn/",
+      "identitySource": "https://wbjeeb.nic.in/jemscn/",
+      "purpose": "Admission to M.Sc Nursing in West Bengal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://wbjeeb.nic.in/jemscn/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-04-01",
+          "sourceUrl": "https://wbjeeb.nic.in/jemscn/",
+          "tentative": false,
+          "endDate": "2026-04-18",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-06-07",
+          "sourceUrl": "https://wbjeeb.nic.in/jemscn/",
+          "tentative": true,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "jepbn",
+      "name": "Joint Entrance Test for Post Basic B.Sc Nursing",
+      "shortName": "JEPBN",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/jepbn/",
+      "identitySource": "https://wbjeeb.nic.in/jepbn/",
+      "purpose": "Admission to Post Basic B.Sc Nursing in West Bengal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "post-basic-b-sc-nursing",
+          "name": "Post Basic B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://wbjeeb.nic.in/jepbn/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-04-01",
+          "sourceUrl": "https://wbjeeb.nic.in/jepbn/",
+          "tentative": false,
+          "endDate": "2026-04-18",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-06-07",
+          "sourceUrl": "https://wbjeeb.nic.in/jepbn/",
+          "tentative": true,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "anm-gnm",
+      "name": "West Bengal Auxiliary Nursing and Midwifery and General Nursing and Midwifery Common Entrance Test",
+      "shortName": "ANM & GNM",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/anm-gnm/",
+      "identitySource": "https://wbjeeb.nic.in/anm-gnm/",
+      "purpose": "One common entrance test for the revised two-year ANM and three-year GNM courses.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "gnm",
+          "name": "GNM (General Nursing & Midwifery)",
+          "level": "Diploma",
+          "sourceUrl": "https://wbjeeb.nic.in/anm-gnm/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical portal-listed application window",
+          "date": "2026-03-25",
+          "sourceUrl": "https://wbjeeb.nic.in/anm-gnm/",
+          "tentative": false,
+          "endDate": "2026-04-22",
+          "note": "The source page records this 2026 window; later changes may have occurred."
+        },
+        {
+          "key": "examination",
+          "event": "Historical listed exam date",
+          "date": "2026-06-14",
+          "sourceUrl": "https://wbjeeb.nic.in/anm-gnm/",
+          "tentative": true,
+          "note": "Original portal date; not evidence of current registration or eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "pubdet",
+      "name": "Presidency University Bachelor Degree Entrance Test",
+      "shortName": "PUBDET",
+      "examYear": 2025,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://wbjeeb.nic.in/pubdet/",
+      "identitySource": "https://wbjeeb.nic.in/pubdet/",
+      "purpose": "Historical WBJEEB entrance and counselling route for four-year B.A. and B.Sc. honours programmes at Presidency University.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Presidency University",
+          "programmes": "B.A./B.Sc. honours",
+          "sourceUrl": "https://wbjeeb.nic.in/pubdet/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "pumdet",
+      "name": "Presidency University Master Degree Entrance Test",
+      "shortName": "PUMDET",
+      "examYear": 2024,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://wbjeeb.nic.in/pumdet/",
+      "identitySource": "https://wbjeeb.nic.in/pumdet/",
+      "purpose": "Historical admission to postgraduate M.A. and M.Sc. programmes at Presidency University.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Presidency University",
+          "programmes": "M.A./M.Sc.",
+          "sourceUrl": "https://wbjeeb.nic.in/pumdet/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jemas-pg",
+      "name": "Joint Entrance Test for Medical and Allied Sciences Postgraduate Courses",
+      "shortName": "JEMAS PG",
+      "examYear": 2026,
+      "conductingBody": "West Bengal Joint Entrance Examinations Board",
+      "level": "State",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbjeeb.nic.in/jemaspg/",
+      "identitySource": "https://wbjeeb.nic.in/jemaspg/",
+      "purpose": "The issuer identifies this examination as its 2026 edition and lists a tentative 31 January 2027 examination. No calendar row is created because the existing date evidence model limits events to the exam edition year.",
+      "aliases": [
+        "JEMAS(PG)"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ap-eapcet",
+      "name": "Andhra Pradesh Engineering, Agriculture and Pharmacy Common Entrance Test",
+      "shortName": "AP EAPCET",
+      "examYear": 2026,
+      "conductingBody": "Jawaharlal Nehru Technological University Kakinada on behalf of APSCHE",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/Eapcet/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf#page=4",
+      "purpose": "Entrance exam for relevant first-year engineering, agriculture and pharmacy professional courses.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/Eapcet/PDF/APEAPCET2026_Instruction_Booklet_Engineering_V4.pdf#page=4"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ap-ecet",
+      "name": "Andhra Pradesh Engineering Common Entrance Test",
+      "shortName": "AP ECET",
+      "examYear": 2026,
+      "conductingBody": "Jawaharlal Nehru Technological University Anantapur on behalf of APSCHE",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/ECET/ECET/ECET_HomePage",
+      "purpose": "Lateral-entry route to engineering and pharmacy programmes; exact eligibility depends on the issuer.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ap-icet",
+      "name": "Andhra Pradesh Integrated Common Entrance Test",
+      "shortName": "AP ICET",
+      "examYear": 2026,
+      "conductingBody": "Andhra University Visakhapatnam on behalf of APSCHE",
+      "level": "State",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/icet/PDF/APICET2026_InstructionBooklet_V2.pdf#page=1",
+      "purpose": "MBA and MCA entrance examination in Andhra Pradesh.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+        "https://cets.apsche.ap.gov.in/icet/ICETHomePages/ImportantDates.aspx"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/icet/PDF/APICET2026_InstructionBooklet_V2.pdf#page=1"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/icet/PDF/APICET2026_InstructionBooklet_V2.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical listed examination date",
+          "date": "2026-05-02",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/icet/ICETHomePages/ImportantDates.aspx",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-pgecet",
+      "name": "Andhra Pradesh Post Graduate Engineering Common Entrance Test",
+      "shortName": "AP PGECET",
+      "examYear": 2026,
+      "conductingBody": "Andhra University Visakhapatnam on behalf of APSCHE",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/PGECET/PGECET/PGECET_HomePage",
+      "purpose": "Admission to eligible M.Tech., M.Pharm. and post-baccalaureate Pharm.D programmes in Andhra Pradesh; subject-specific criteria apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+        "https://cets.apsche.ap.gov.in/PGECET/PDF/APPGECET2026_InstructionBooklet_V2.pdf#page=3"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/PGECET/PDF/APPGECET2026_InstructionBooklet_V2.pdf#page=3"
+        },
+        {
+          "slug": "m-pharma",
+          "name": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/PGECET/PDF/APPGECET2026_InstructionBooklet_V2.pdf#page=3"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ap-edcet",
+      "name": "Andhra Pradesh Education Common Entrance Test",
+      "shortName": "AP EdCET",
+      "examYear": 2026,
+      "conductingBody": "Dravidian University Chittoor on behalf of APSCHE",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/edcet/EDCETHomePages/ImportantDates.aspx",
+      "purpose": "Entrance examination for education programmes in Andhra Pradesh.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ap-lawcet",
+      "name": "Andhra Pradesh Law Common Entrance Test",
+      "shortName": "AP LAWCET",
+      "examYear": 2026,
+      "conductingBody": "Sri Padmavati Mahila Visvavidyalayam on behalf of APSCHE",
+      "level": "State",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/LAWCET/LAWCETHomePages/ImportantDates",
+      "purpose": "Law entrance examination for the three-year and five-year LL.B. route. PGLCET is a separate postgraduate test on the shared dates page.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+        "https://cets.apsche.ap.gov.in/LAWCET/PDF/APLAWCET2026_IntructionsBooklet_V2.pdf#page=2"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/LAWCET/PDF/APLAWCET2026_IntructionsBooklet_V2.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical listed LAWCET exam date",
+          "date": "2026-05-04",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/LAWCET/LAWCETHomePages/ImportantDates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-pglcet",
+      "name": "Andhra Pradesh Postgraduate Law Common Entrance Test",
+      "shortName": "AP PGLCET",
+      "examYear": 2026,
+      "conductingBody": "Sri Padmavati Mahila Visvavidyalayam on behalf of APSCHE",
+      "level": "State",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/LAWCET/PDF/APLAWCET2026_IntructionsBooklet_V2.pdf#page=2",
+      "purpose": "Distinct postgraduate law entrance examination for first-year LL.M or M.L. admission. The issuer shares a portal with the separate three- and five-year undergraduate LAWCET.",
+      "aliases": [
+        "APPGLCET"
+      ],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+        "https://cets.apsche.ap.gov.in/LAWCET/LAWCETHomePages/ImportantDates"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/LAWCET/PDF/APLAWCET2026_IntructionsBooklet_V2.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Historical listed PGLCET examination date",
+          "date": "2026-05-04",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/LAWCET/LAWCETHomePages/ImportantDates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-pecet",
+      "name": "Andhra Pradesh Physical Education Common Entrance Test",
+      "shortName": "AP PECET",
+      "examYear": 2026,
+      "conductingBody": "Acharya Nagarjuna University Guntur on behalf of APSCHE",
+      "level": "State",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/PECET/PECETHomePages/About.aspx",
+      "purpose": "Admission to two-year B.P.Ed and D.P.Ed in Andhra Pradesh; exact event is the physical efficiency and game skill test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+        "https://cets.apsche.ap.gov.in/PECET/PECETHomePages/ImportantDates.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "physical-test",
+          "event": "Historical listed physical efficiency and skill test window",
+          "date": "2026-06-03",
+          "endDate": "2026-06-08",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/PECET/PECETHomePages/ImportantDates.aspx",
+          "tentative": false,
+          "note": "Issuer gives a 7 AM start on the allocated test date; this multi-day window is not a continuous timed examination."
+        }
+      ]
+    },
+    {
+      "slug": "ap-pgcet",
+      "name": "Andhra Pradesh Post Graduate Common Entrance Test",
+      "shortName": "AP PGCET",
+      "examYear": 2026,
+      "conductingBody": "Sri Venkateswara University Tirupati on behalf of APSCHE",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+      "identitySource": "https://cets.apsche.ap.gov.in/PGCET/PGCET/PGCET_HomePage",
+      "purpose": "The APSCHE 2026 entrance directory identifies the postgraduate common test for M.A., M.Sc. and M.Com. admission, among other courses.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx",
+        "https://cets.apsche.ap.gov.in/PGCET/PGCET_HomePages/ImportantDates"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-com",
+          "name": "Master of Commerce (M.Com)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/APSCHE/APSCHEHome.aspx"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Historical regular application window",
+          "date": "2026-02-09",
+          "endDate": "2026-03-28",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/PGCET/PGCET_HomePages/ImportantDates",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Historical listed examination window",
+          "date": "2026-05-08",
+          "endDate": "2026-05-11",
+          "sourceUrl": "https://cets.apsche.ap.gov.in/PGCET/PGCET_HomePages/ImportantDates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "keam",
+      "name": "Kerala Engineering and Pharmacy Entrance Examination (KEAM)",
+      "shortName": "KEAM",
+      "examYear": 2026,
+      "conductingBody": "Commissioner for Entrance Examinations, Kerala",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cee.kerala.gov.in/keam2026/",
+      "identitySource": "https://cee.kerala.gov.in/keamonline2026/pdf/faq.pdf#page=1",
+      "purpose": "CEE conducts entrance tests for engineering and B.Pharm only. The same KEAM admission system also handles architecture and medical allotment using NATA and NEET UG respectively, not a KEAM architecture or medical exam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cee.kerala.gov.in/keamonline2026/pdf/faq.pdf#page=1"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://cee.kerala.gov.in/keamonline2026/pdf/faq.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "kerala-llm-entrance",
+      "name": "Kerala LL.M Entrance Examination",
+      "shortName": "Kerala LLM Entrance",
+      "examYear": 2026,
+      "conductingBody": "Commissioner for Entrance Examinations, Kerala",
+      "level": "State",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cee.kerala.gov.in/llm2026/notification",
+      "identitySource": "https://cee.kerala.gov.in/llm2026/notification",
+      "purpose": "Entrance examination for Kerala LL.M. admissions. The notification page lists the examination and related notices.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://cee.kerala.gov.in/llm2026/notification"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "cmat",
+      "name": "Common Management Admission Test",
+      "shortName": "CMAT",
+      "examYear": 2027,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cmat.nta.nic.in/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf#page=1",
+      "purpose": "National entrance test used by participating institutions for management programme admissions. The December 20 revised schedule distinguishes regular and late applications.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nta.ac.in/Managementexam"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "regular",
+          "event": "Regular application window (revised)",
+          "date": "2026-11-23",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-23T23:50:00+05:30"
+        },
+        {
+          "key": "payment",
+          "event": "Regular payment deadline",
+          "date": "2026-12-24T23:50:00+05:30",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "late",
+          "event": "Late application window",
+          "date": "2026-12-25",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-28T23:50:00+05:30",
+          "note": "The issuer states an additional ₹500 late fee."
+        },
+        {
+          "key": "correction",
+          "event": "Application correction window",
+          "date": "2026-12-29",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261220153030.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-31T23:50:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "cuet-pg",
+      "name": "Common University Entrance Test (Postgraduate)",
+      "shortName": "CUET PG",
+      "examYear": 2027,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nta.gov.in/exams/cuet-pg/",
+      "identitySource": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+      "purpose": "National postgraduate entrance test for participating universities and institutions. The December 21 notice is tentative; exact programme routes remain institution-specific.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "registration",
+          "event": "CUET PG application window",
+          "date": "2026-12-21",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-11T23:50:00+05:30",
+          "note": "The application and payment deadline in the notice is 11 January at 11:50 PM IST. Confirm updates on the portal."
+        },
+        {
+          "key": "late-registration",
+          "event": "CUET PG late application window",
+          "date": "2027-01-12",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-15T23:50:00+05:30",
+          "note": "The issuer describes this as a late submission window."
+        },
+        {
+          "key": "correction",
+          "event": "CUET PG correction window",
+          "date": "2027-01-16",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-18T23:50:00+05:30"
+        },
+        {
+          "key": "city",
+          "event": "CUET PG exam city announcement",
+          "date": "2027-02-10",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "admit",
+          "event": "CUET PG admit card availability",
+          "date": "2027-02-23",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "exam-start",
+          "event": "CUET PG examination begins",
+          "date": "2027-03-02",
+          "sourceUrl": "https://examination.nta.gov.in/cms/uploads/Public_Notice_CUET_PG_2027_b46bf3ff7a.pdf#page=1",
+          "tentative": true,
+          "note": "The notice gives an onward start date, not an end date or an individual exam schedule. Check the admit card."
+        }
+      ]
+    },
+    {
+      "slug": "uceed",
+      "name": "Undergraduate Common Entrance Examination for Design",
+      "shortName": "UCEED",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Technology Bombay",
+      "level": "National",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.uceed.iitb.ac.in/2027/",
+      "identitySource": "https://www.uceed.iitb.ac.in/2027/",
+      "purpose": "Admission to B.Des programmes at participating institutes; applicants must separately meet programme and seat-allocation requirements.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.uceed.iitb.ac.in/2027/important-dates"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Technology Bombay",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        },
+        {
+          "name": "Indian Institute of Technology Delhi",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        },
+        {
+          "name": "Indian Institute of Technology Guwahati",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        },
+        {
+          "name": "Indian Institute of Technology Hyderabad",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        },
+        {
+          "name": "Indian Institute of Technology Indore",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        },
+        {
+          "name": "Indian Institute of Technology Roorkee",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        },
+        {
+          "name": "Indian Institute of Information Technology Design and Manufacturing Jabalpur",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/"
+        }
+      ],
+      "events": [
+        {
+          "key": "regular",
+          "event": "Regular registration (revised)",
+          "date": "2026-10-01",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/important-dates",
+          "tentative": false,
+          "endDate": "2026-11-05"
+        },
+        {
+          "key": "late",
+          "event": "Late registration deadline",
+          "date": "2026-11-10T17:00:00+05:30",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/important-dates",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability begins",
+          "date": "2027-01-01T13:00:00+05:30",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/important-dates",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2027-01-17T09:00:00+05:30",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/important-dates",
+          "tentative": false,
+          "endDate": "2027-01-17T12:00:00+05:30"
+        },
+        {
+          "key": "answer",
+          "event": "Draft answer key release",
+          "date": "2027-01-19",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/important-dates",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result announcement",
+          "date": "2027-03-06",
+          "sourceUrl": "https://www.uceed.iitb.ac.in/2027/important-dates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ceed",
+      "name": "Common Entrance Examination for Design",
+      "shortName": "CEED",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Technology Bombay",
+      "level": "National",
+      "category": "Design",
+      "mode": [
+        "Hybrid"
+      ],
+      "officialWebsite": "https://www.ceed.iitb.ac.in/2027/",
+      "identitySource": "https://www.ceed.iitb.ac.in/2027/",
+      "purpose": "A qualification exam for postgraduate design and Ph.D. programme applications at participating institutions; qualification does not guarantee an admission.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "regular",
+          "event": "Regular registration (revised)",
+          "date": "2026-10-01",
+          "sourceUrl": "https://www.ceed.iitb.ac.in/2027/",
+          "tentative": false,
+          "endDate": "2026-11-05"
+        },
+        {
+          "key": "late",
+          "event": "Late registration",
+          "date": "2026-11-06",
+          "sourceUrl": "https://www.ceed.iitb.ac.in/2027/",
+          "tentative": false,
+          "endDate": "2026-11-10T17:00:00+05:30"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability begins",
+          "date": "2027-01-01T13:00:00+05:30",
+          "sourceUrl": "https://www.ceed.iitb.ac.in/2027/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2027-01-17T09:00:00+05:30",
+          "sourceUrl": "https://www.ceed.iitb.ac.in/2027/",
+          "tentative": false,
+          "endDate": "2027-01-17T12:00:00+05:30"
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result announcement",
+          "date": "2027-03-03",
+          "sourceUrl": "https://www.ceed.iitb.ac.in/2027/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iit-jam",
+      "name": "Joint Admission Test for Masters",
+      "shortName": "IIT JAM",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Technology Kharagpur (organising institute for 2027)",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://jam.iitkgp.ac.in/",
+      "identitySource": "https://www.jam.iitkgp.ac.in/about.html",
+      "purpose": "Postgraduate science and related programme admission route. The 2027 issuer identifies 89 postgraduate programmes at 23 IITs; this is not an independently calculated college count.",
+      "aliases": [
+        "JAM"
+      ],
+      "additionalSources": [
+        "https://jam.iitkgp.ac.in/announcements.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application",
+          "event": "JOAPS application window (revised)",
+          "date": "2026-09-11",
+          "sourceUrl": "https://jam.iitkgp.ac.in/announcements.html",
+          "tentative": true,
+          "endDate": "2026-10-24"
+        },
+        {
+          "key": "payment",
+          "event": "Fee payment deadline for previously registered candidates",
+          "date": "2026-10-26",
+          "sourceUrl": "https://jam.iitkgp.ac.in/announcements.html",
+          "tentative": true
+        },
+        {
+          "key": "correction",
+          "event": "Data correction window (extended)",
+          "date": "2026-11-25",
+          "sourceUrl": "https://jam.iitkgp.ac.in/announcements.html",
+          "tentative": true,
+          "endDate": "2026-12-03"
+        },
+        {
+          "key": "exam",
+          "event": "Examination",
+          "date": "2027-02-14",
+          "sourceUrl": "https://www.jam.iitkgp.ac.in/about.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "viteee",
+      "name": "VIT Engineering Entrance Examination",
+      "shortName": "VITEEE",
+      "examYear": 2027,
+      "conductingBody": "Vellore Institute of Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://viteee.vit.ac.in/",
+      "identitySource": "https://vit.ac.in/files/VITEEE/VITEEE_Prospectus.pdf#page=13",
+      "purpose": "Entrance exam for undergraduate engineering programmes at VIT group institutions. The exam dates are explicitly tentative and vary by centre.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vit.ac.in/vit-engineering-entrance-examination-viteee-2027-applications-open"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://vit.ac.in/files/VITEEE/VITEEE_Prospectus.pdf#page=13"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Vellore Institute of Technology",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://vit.ac.in/files/VITEEE/VITEEE_Prospectus.pdf#page=13"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative examination window",
+          "date": "2027-04-27",
+          "sourceUrl": "https://vit.ac.in/files/VITEEE/VITEEE_Prospectus.pdf#page=13",
+          "tentative": true,
+          "endDate": "2027-05-02"
+        }
+      ]
+    },
+    {
+      "slug": "nid-dat",
+      "name": "National Institute of Design Design Aptitude Test",
+      "shortName": "NID DAT",
+      "examYear": 2027,
+      "conductingBody": "National Institute of Design",
+      "level": "National",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://admissions.nid.edu/NIDA2027/",
+      "identitySource": "https://admissions.nid.edu/NIDA2027/",
+      "purpose": "Design aptitude admission route; the undergraduate handbook identifies DAT stages for B.Des and the integrated design pathway. The application window below is this handbook’s UG schedule, not a postgraduate deadline.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "ug-registration",
+          "event": "UG / integrated pathway DAT regular application window",
+          "date": "2026-09-10",
+          "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/download/BDES_IntegratedPathway_AdmissionsHandbook2027_28.pdf#page=11",
+          "tentative": true,
+          "endDate": "2026-11-30T23:59:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "niftee",
+      "name": "National Institute of Fashion Technology Entrance Examination",
+      "shortName": "NIFTEE",
+      "examYear": 2027,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://exams.nta.nic.in/niftee/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20261130122913.PDF#page=2",
+      "purpose": "Admission route to NIFT UG, PG and lateral-entry programmes; NTA only processes applications for doctoral candidates, while NIFT administers the doctoral selection process.",
+      "aliases": [
+        "NIFT Entrance Exam",
+        "NIFT Entrance Examination"
+      ],
+      "additionalSources": [
+        "https://nta.ac.in/Download/Notice/Notice_20261114165715.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "jipmat",
+      "name": "Joint Integrated Programme in Management Admission Test",
+      "shortName": "JIPMAT",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://exams.nta.nic.in/jipmat/",
+      "identitySource": "https://www.nta.ac.in/Download/Notice/Notice_20260416131815.pdf#page=1",
+      "purpose": "Five-year integrated management programme admission route for IIM Bodh Gaya and IIM Jammu. Original application dates were extended, so unreconciled original deadlines are intentionally omitted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Bodh Gaya",
+          "programmes": "Five-year integrated programme in management",
+          "sourceUrl": "https://www.nta.ac.in/Download/Notice/Notice_20260416131815.pdf#page=1"
+        },
+        {
+          "name": "Indian Institute of Management Jammu",
+          "programmes": "Five-year integrated programme in management",
+          "sourceUrl": "https://www.nta.ac.in/Download/Notice/Notice_20260416131815.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nchm-jee",
+      "name": "National Council for Hotel Management Joint Entrance Examination",
+      "shortName": "NCHM JEE",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://exams.nta.nic.in/nchm-jee/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20251226164653.pdf#page=1",
+      "purpose": "Admission to B.Sc Hospitality and Hotel Administration at institutes affiliated with NCHMCT. The generic BHM degree is not treated as identical.",
+      "aliases": [
+        "NCHMCT JEE"
+      ],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ncet",
+      "name": "National Common Entrance Test",
+      "shortName": "NCET",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.nta.ac.in/",
+      "identitySource": "https://www.nta.ac.in/Download/Notice/Notice_20260212140446.PDF#page=1",
+      "purpose": "Admission to the four-year Integrated Teacher Education Programme at selected institutions. The date in the initial notice is tentative.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Initial tentative examination date",
+          "date": "2026-04-17",
+          "sourceUrl": "https://www.nta.ac.in/Download/Notice/Notice_20260212140446.PDF#page=1",
+          "tentative": true,
+          "note": "Initial notice said the date depended on election schedules; not a claim of eventual conduct."
+        }
+      ]
+    },
+    {
+      "slug": "gat-b",
+      "name": "Graduate Aptitude Test Biotechnology",
+      "shortName": "GAT-B",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://exams.nta.nic.in/gat-bet/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20260610160319.pdf#page=1",
+      "purpose": "Admission to DBT-supported postgraduate biotechnology and allied programmes. BET is a separately purposed fellowship test and not counted as an admission exam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Examination conducted (issuer results notice)",
+          "date": "2026-05-17",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20260610160319.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

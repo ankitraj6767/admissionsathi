@@ -9,7 +9,7 @@ import { backupCollegeSnapshot } from './import-verified-colleges.mjs';
 const read = file => JSON.parse(readFileSync(new URL('../data/verified/'+file,import.meta.url),'utf8').replace(/^\uFEFF/,''));
 const reviewed = read('official-nongovernment-institution-identities-1.json');
 const reviewedRows=reviewed.institutions;
-const governmentRows=['official-institution-identities-1.json','official-institution-identities-2.json','official-institution-identities-3.json','official-institution-identities-4.json','official-institution-identities-5.json'].flatMap(file=>read(file).institutions);
+const governmentRows=['official-institution-identities-1.json','official-institution-identities-2.json','official-institution-identities-3.json','official-institution-identities-4.json','official-institution-identities-5.json','official-institution-identities-6.json'].flatMap(file=>read(file).institutions);
 const ranked = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json','nirf-2025-cohort-5.json'].flatMap(file=>read(file).institutions);
 const txt = max => z.string().trim().min(1).max(max);
 const https = z.string().url().refine(raw=>{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;});

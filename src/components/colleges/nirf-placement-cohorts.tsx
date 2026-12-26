@@ -4,7 +4,7 @@ import {
     formatNirfMedian,
     formatNirfPlacementShare,
     formatPlacementCount,
-    placementEvidenceReviewedOn,
+    placementEvidenceReviewedDate,
     type PlacementDisplayEvidence,
 } from '@/lib/nirf-placement-evidence';
 
@@ -51,7 +51,7 @@ export function NirfPlacementCohorts({ evidence }: { evidence: PlacementDisplayE
             </div>
             <div className="mt-4 rounded-xl border border-line bg-muted/30 p-4 text-xs leading-relaxed text-ink-soft">
                 <p><strong className="text-ink">How to interpret:</strong> The share is placed ÷ students graduating in the minimum stipulated time × 100, within the same programme group and academic year. It is not a recruitment-participation placement rate. Median annual salary covers only placed graduates. NIRF programme-duration groups may include multiple branches and do not predict an individual outcome.</p>
-                <p className="mt-2">Reviewed {placementEvidenceReviewedOn} · {'submissionInstituteId' in evidence?'NIRF submission ID: '+evidence.submissionInstituteId:'Source ID: '+evidence.sourceId}</p>
+                <p className="mt-2">Reviewed {placementEvidenceReviewedDate(evidence)} · {'submissionInstituteId' in evidence?'NIRF submission ID: '+evidence.submissionInstituteId:'Source ID: '+evidence.sourceId}</p>
                 <a className="mt-2 inline-block break-words font-semibold text-navy-700 underline underline-offset-2" href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Open official NIRF placement and higher studies disclosure (PDF)</a>
             </div>
         </SectionCard>

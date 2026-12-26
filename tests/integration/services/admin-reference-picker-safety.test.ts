@@ -7,6 +7,27 @@ import { getReferenceOptions, updateResourceDoc } from '@/services/admin/crud.se
 const id = () => new Types.ObjectId();
 const actor = { id: id().toHexString(), roles: ['super_admin'], name: 'Fixture staff', email: 'staff@example.invalid', permissions: ['news.manage'] };
 describe('reference permissions against ephemeral MongoDB', () => {
+    it('initial options stay small and a 1001st catalogue record is findable by authorized literal search', async () => {
+        const late = id();
+        await Exam.collection.insertMany([
+            ...Array.from({ length: 1000 }, (_, index) => ({
+                _id: id(), shortName: 'A Fixture ' + String(index).padStart(4, '0'),
+                slug: 'fixture-' + index, status: 'published', isDeleted: false,
+            })),
+            { _id: late, shortName: 'Z Fixture [special]', slug: 'fixture-last', status: 'published', isDeleted: false },
+            { _id: id(), shortName: 'Z Fixture [special] Hidden', slug: 'fixture-hidden', status: 'archived', isDeleted: true },
+        ]);
+        const allowed = { ...actor, permissions: [...actor.permissions, 'exam.read'] };
+        const initial = await getReferenceOptions(allowed, 'Exam', 'shortName');
+        expect(initial).toHaveLength(40);
+        expect(initial.some(option => option.value === String(late))).toBe(false);
+        expect(await getReferenceOptions(allowed, 'Exam', 'shortName', 'Fixture')).toHaveLength(60);
+        expect(await getReferenceOptions(allowed, 'Exam', 'shortName', 'Z Fixture [special]')).toEqual([
+            { label: 'Z Fixture [special]', value: String(late) },
+        ]);
+        await expect(getReferenceOptions(actor, 'Exam', 'shortName', 'Z Fixture')).rejects.toMatchObject({ code: 'FORBIDDEN' });
+    });
+
     it('authorized picker excludes soft-deleted labels; denied actor preserves old reference, cannot replace or clear', async () => {
         const visible = id(), hidden = id(), news = id();
         await Exam.collection.insertMany([{ _id: visible, shortName: 'Visible', slug: 'visible', status: 'published', isDeleted: false }, { _id: hidden, shortName: 'Hidden', slug: 'hidden', status: 'archived', isDeleted: true }]);

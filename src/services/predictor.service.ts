@@ -50,6 +50,7 @@ export interface PredictionRow {
     bandLabel: string;
     bandTone: string;
     previousClosing?: number;
+    /** Legacy stored results may contain this; new runs never generate an uncalibrated future cutoff. */
     expectedClosing?: number;
     category: string;
     quota: string;
@@ -82,12 +83,12 @@ export interface PredictionResult {
 const TOLERANCE = { rank: 0.55, percentile: 1.08, score: 1.12 } as const;
 
 /**
- * Rule-based band resolution.
+ * Rule-based relative historical-fit tier, not an admission probability.
  *
  * `ratio` compares the candidate metric with the historical closing metric.
  * For ranks a *lower* value is better, so ratio = userRank / closingRank.
  * For percentile/score a *higher* value is better, so ratio = userValue / closingValue.
- * Bands come from the predictor configuration, so admins can retune without a deploy.
+ * Bands come from the predictor configuration; they are not calibrated probabilities.
  */
 export function resolveBand(
     predictor: Pick<PredictorDoc, 'bandRules' | 'metricDirection'>,
@@ -97,7 +98,7 @@ export function resolveBand(
     const rules = [...(predictor.bandRules ?? [])];
 
     if (rules.length === 0) {
-        // Sensible defaults if an admin has not configured the bands yet.
+        // Default grouping thresholds only, not a statistical probability model.
         if (higherIsBetter) {
             if (ratio >= 1.08) return 'very_high';
             if (ratio >= 1.02) return 'high';
@@ -131,12 +132,7 @@ export function resolveBand(
     return 'very_low';
 }
 
-/** Projects next-year closing using a small drift factor, clearly labelled as an estimate. */
-function expectedClosing(previous: number, metric: 'rank' | 'percentile' | 'score'): number {
-    if (metric === 'rank') return Math.round(previous * 1.04);
-    if (metric === 'percentile') return Number(Math.min(100, previous * 1.002).toFixed(3));
-    return Math.round(previous * 1.01);
-}
+
 
 export const getPredictorList = cached(
     async (homepageOnly?: boolean) =>
@@ -250,7 +246,6 @@ export async function runPrediction(input: PredictorRunInput, ownerId?: string):
             bandLabel: meta.label,
             bandTone: meta.tone,
             previousClosing: closing,
-            expectedClosing: expectedClosing(closing, predictor.metric),
             category: cut.category,
             quota: cut.quota,
             round: cut.round,

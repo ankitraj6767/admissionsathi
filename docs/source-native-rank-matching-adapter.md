@@ -1,0 +1,30 @@
+# Source-native rank matching: JEE Main and prospective DB adapter
+
+## Released standalone source comparator candidate
+
+The /jee-main-historical-rank-match route combines five existing reviewed JoSAA 2026 Round 5 NIT / IIIT / GFTI source manifests, without claiming full national coverage. It verifies the exact source year, round, academic cycle, URL, source table SHA, scope and table row, and the rank-list label appropriate to each official seat type. It fails closed on duplicate or invalid rank rows; it never combines IIT JEE Advanced ranks.
+
+Coverage: 1,141 unique source rank pairs across 30 selected institute labels, five selected programmes: 573 NIT, 286 IIIT, 282 GFTI. All 1,141 sampled pairs have numeric opening/closing ranks, positive and sorted, with source rank-list semantics. The public comparisons retain the source table row and reviewed source manifest/metadata.
+
+Server-paged results (24 rows per response) filter exact selected programme, institute type, institute, quota code, seat type and gender pool. The rank input only works after the student selects compatible rank-list kind and confirms official eligibility. HS, OS or special quota comparison additionally requires one exact institute; the app does not infer the learner's domicile, state eligibility, identity or special quota entitlement. OPEN uses CRL; EWS/OBC-NCL/SC/ST use the corresponding category rank, while PwD seat types use the corresponding PwD category rank. Neither category ranks nor percentiles/raw scores are interchangeable with CRL. The input is local to the displayed page, not sent or stored. Closing-rank comparison is historical, not forecast/probability or offer.
+
+The shared pure validator in src/lib/source-native-rank-scope.ts also provides an explicit prospective MCC adapter: exam, year, round, exact source programme, allotted quota, allotted category, reported overall rank and confirmed eligibility must match the reviewed dataset. Candidate category, category/state merit rank and other quotas are not silently substituted.
+
+## Why the legacy active dataset cannot be populated safely as-is
+
+- PredictorRunSchema has globally fixed category and quota labels, candidate gender rather than an official seat-pool field, and does not require a rank-list declaration.
+- JoSAA OPEN/CRL, category ranks and PwD category ranks are distinct measures; one generic rank field and candidate category do not establish which list applies.
+- The available JEE Main source evidence includes 467 AI, 320 OS, 312 HS and special JK/GO/LA quota rows; 746 Gender-Neutral and 395 Female-only rows. The approximately legacy-compatible AI + Gender-Neutral + OPEN CRL subset is only 45 records. A dataset containing only these records would not support the other user scopes; returning "no matches" would incorrectly imply unavailable admission evidence.
+- Current MCC aggregate source rows use *allotted* category and allotted quota, not candidate category. For NEET UG 2026 Round 1, 275 NRI-priority annotated and 48 CW secondary-rank annotated records are deliberately excluded from ordinary overall-rank comparison. No candidate identity or individual secondary rank is retained.
+- Legacy source cutoff rows do not retain the exact per-row issuer source URL, source retrieved date, original table/sheet row and scope metadata. A dataset-level source note alone is not adequate for exact, source-aware comparison.
+
+## Prospective safe DB dataset-specific adapter (not executed)
+
+1. Add a discriminated source policy to PredictorDataset, separately from free-form CSV column mapping: issuer; exam; historical cycle; exact round; source digest/retrieval date; evidence kind (official opening/closing rank vs observed allotment min/max); accepted metric/rank-list scope; explicit source quota/seat-type/pool options; exact programme/institute scope.
+2. Add strict per-row source context to Cutoff (immutable source URL, retrieval date, table hash/id, exact source row or aggregate endpoint pages, source institute/programme/category/quota/seat pool, rank-list semantics). Historical MCC observed ranks should not be presented as issuer-announced cutoff or available seats.
+3. Build a deterministic preview from exact tracked manifests (reject arbitrary unreviewed CSV for a source-policy dataset). The row identity includes source institution/programme, quota, allotted seat type, rank list, gender pool and exact round. Resolve an existing College link only on unique verified canonical identity; otherwise retain source text label, no invented relation. Preserve all unresolved and conflicting identifiers in an explicit preview.
+4. The run input must select the source policy and exact compatible rank kind. Validate scope with the included source-native validator and exact available rows, round equality (not less-than-or-equal). For HS/OS/special quota, require explicit exact institution and eligibility confirmation; do not derive from user gender or state. A missing scope is an explicit unsupported-data state, not a zero-match admission verdict.
+5. Create the dataset as a separate reviewed draft with a new version, exact plan SHA and private EJSON backup outside the repo. Do not alter the currently published dataset or predictors during preview/import. Publication requires explicit reviewed digest, transaction-level drift check, CAS on the active dataset pointer, verified row counts and source-policy validation. Preserve operational/user/session history. Rollback is a reviewed pointer/state transition, not a destructive delete. Invalidate predictor/public caches according to the app policy.
+6. Exact historical closing comparisons only. No arbitrary percentage tolerance, predicted future closing-rank drift, admission probabilities, or speculative marks-to-rank conversion. Existing public source-native routes are the safer direct navigation until this scoped database policy is implemented and tested with live read-only previews.
+
+No database writes or push performed. This patch does not modify the legacy predictor service, schema, admin publisher or existing JoSAA source data.

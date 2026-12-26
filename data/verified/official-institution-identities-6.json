@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "scope": "Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility",
+  "notes": [
+    "The Ministry of Education Annual Report 2024-25 identifies Indira Gandhi National Open University in its Central Universities list (PDF p.236), directly funded by the Ministry (p.235).",
+    "Official IGNOU contact confirms headquarters at Maidan Garhi, New Delhi, 110068. This is the university headquarters; distinct regional and study centres are not represented.",
+    "sourceId is a local evidence key, not a government registry ID. University identity only; no programme category, study mode, admission availability, course relationship, rank or approval inferred from this listing."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-ignou-new-delhi",
+      "name": "Indira Gandhi National Open University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.ignou.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=236",
+      "locationSource": "https://www.ignou.ac.in/contactUs?nav=9",
+      "aliases": ["IGNOU", "Indira Gandhi National Open University (IGNOU)"],
+      "legacyDomains": [],
+      "locationNote": "MoE lists the central university; issuer contact identifies headquarters at Maidan Garhi, New Delhi 110068. Regional and study centres are separate."
+    }
+  ]
+}

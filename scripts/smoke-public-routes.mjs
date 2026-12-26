@@ -19,6 +19,16 @@ const publicChecks = [
     ['/scholarship-finder', 'Scholarship'],
     ['/counselling-authorities', 'Counselling'],
     ['/institution-verification', 'Verification'],
+    ['/jee-main-historical-rank-match', 'JoSAA'],
+    ['/clat-historical-ranks', 'CLAT'],
+    ['/neet-ug-mcc-historical-ranks', 'MCC'],
+    ['/neet-pg-mcc-historical-ranks', 'MCC'],
+    ['/du-cuet-historical-scores', 'University of Delhi'],
+    ['/official-distance-programme-prospectus', 'Official programme'],
+    ['/rank-evidence', 'JEE Advanced'],
+    ['/official-institution-catalogue', 'Explore official higher-education listings'],
+    ['/official-online-distance-programmes', 'UGC-DEB'],
+    ['/official-technical-course-nomenclature', 'AICTE Handbook'],
     ['/neet-historical-ranks', 'MCC'],
     ['/maharashtra-cap-cutoffs', 'Maharashtra'],
     ['/maharashtra-health-historical-cutoffs', 'Maharashtra medical and AYUSH historical admission ranges'],
@@ -75,7 +85,7 @@ const publicChecks = [
     ['/newsletter/confirm', 'subscription', true],
     ['/newsletter/unsubscribe', 'unsubscribe', true],
 ];
-const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness', '/admin/catalogue-quality/coverage', '/admin/programmes/coverage'];
+const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness', '/admin/catalogue-quality/coverage', '/admin/programmes/coverage','/admin/catalogue-quality/ugc-deb-programmes'];
 
 export function parsePublicOrigin(value) {
     const u = new URL(value);

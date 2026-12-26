@@ -10,6 +10,7 @@ import { readCourseBySlug } from '@/services/course.service';
 import { resolveCollegeFilters, searchColleges } from '@/services/college.service';
 import { getFeaturedStateLinks } from '@/services/geo.service';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { degreeFamilyRoot } from '@/lib/course-degree-family';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 export async function generateMetadata({
@@ -40,6 +41,7 @@ export default async function CollegesByCoursePage({
     const course = await readCourseBySlug(slug);
     if (!course) notFound();
 
+    const family=degreeFamilyRoot(course);
     const filters = await resolveCollegeFilters(query, { courseId: String(course._id) });
     const [result, states] = await Promise.all([searchColleges(filters), getFeaturedStateLinks()]);
 
@@ -62,7 +64,7 @@ export default async function CollegesByCoursePage({
             <PageHeader
                 eyebrow={course.categoryName}
                 title={`${course.name} colleges in India`}
-                description={`${result.total} colleges offer ${course.name}. Compare them on fees, ranking, placements and entrance exams accepted.`}
+                description={`${result.total} matching published institutions. Compare college-level recorded information and check the exact programme and current admissions with each institution.`}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Colleges', href: '/colleges' },
@@ -87,6 +89,11 @@ export default async function CollegesByCoursePage({
             />
 
             <div className="shell space-y-4 py-6">
+                {family ? <p className="rounded-xl border border-navy-100 bg-navy-50 p-3 text-sm leading-relaxed text-navy-800">
+                    This is the {family.label} degree-family directory: matching active programme links for the qualification and explicitly reviewed specialisations, not every course in its stream.
+                    {family.root.slug==='b-tech' ? ' It also includes separately labelled official JoSAA 2026–27 four-year B.Tech programme references for exact published institutional profiles without a stored family relation.' : ''}
+                    {' '}These records do not establish current eligibility, deadlines, programme fees or seat availability.
+                </p> : null}
                 <SectionCard title="Filter by state" icon="Map">
                     <div className="flex flex-wrap gap-1.5">
                         {states.map((state) => (
@@ -101,9 +108,9 @@ export default async function CollegesByCoursePage({
                     </div>
                 </SectionCard>
 
-                <SectionCard title={`${result.total} colleges offering ${course.shortName ?? course.name}`} icon="Building2">
+                <SectionCard title={`${result.total} matching institutions for ${family?.label ?? course.shortName ?? course.name}`} icon="Building2">
                     {result.items.length === 0 ? (
-                        <EmptyState icon="Building2" title="No colleges mapped to this course yet" />
+                        <EmptyState icon="Building2" title="No matching published programme evidence found" />
                     ) : (
                         <div className="space-y-3">
                             {result.items.map((college) => (

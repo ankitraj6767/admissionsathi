@@ -5,9 +5,10 @@ import evidence from '../../data/verified/nirf-2025-placement-evidence.json';
 import supplemental from '../../data/verified/nirf-2025-placement-evidence-cohort2.json';
 import cohort3 from '../../data/verified/nirf-2025-placement-evidence-cohort3.json';
 import cohort4 from '../../data/verified/nirf-2025-placement-evidence-cohort4.json';
+import cohort5 from '../../data/verified/nirf-2025-placement-evidence-cohort5.json';
 
-export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number] | typeof cohort4.institutions[number];
-const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions, ...cohort4.institutions];
+export type NirfPlacementEvidence = typeof evidence.institutions[number] | typeof supplemental.institutions[number] | typeof cohort3.institutions[number] | typeof cohort4.institutions[number] | typeof cohort5.institutions[number];
+const reviewedInstitutions: NirfPlacementEvidence[] = [...evidence.institutions, ...supplemental.institutions, ...cohort3.institutions, ...cohort4.institutions, ...cohort5.institutions];
 export type PlacementDisplayEvidence = NirfPlacementEvidence | NongovernmentPlacementEvidence | GovernmentSpecialistPlacementEvidence | GovernmentAgriculturePlacementEvidence;
 export type NirfPlacementCohort = PlacementDisplayEvidence['cohorts'][number];
 
@@ -76,6 +77,10 @@ export function getNirfPlacementFallback(college: CollegeIdentity): PlacementDis
 }
 
 export const placementEvidenceReviewedOn = evidence.retrievedOn;
+const cohort5SourceIds = new Set(cohort5.institutions.map(row => row.sourceId));
+export function placementEvidenceReviewedDate(row: PlacementDisplayEvidence): string {
+    return cohort5SourceIds.has(row.sourceId) ? cohort5.retrievedOn : placementEvidenceReviewedOn;
+}
 const countFormat = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 2 });
 const currencyFormat = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
 

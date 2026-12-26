@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { Checkbox, Field, Input, Select, Textarea } from '@/components/ui/field';
 import { ImageField, type ImageValue } from '@/components/admin/image-field';
 import { GalleryField, type GalleryItemValue } from '@/components/admin/gallery-field';
+import { AdminReferencePicker } from './admin-reference-picker';
 import { VideoUrlField } from '@/components/admin/video-url-field';
 import { UrlField } from '@/components/admin/url-field';
 import { cn, slugify } from '@/lib/utils';
@@ -391,22 +392,16 @@ export function ResourceForm({
                     );
                 case 'reference': {
                     if (lockedReferenceFields.includes(field.name)) return <p id={id} className="rounded-lg border border-line bg-page px-3 py-2 text-xs font-semibold text-ink-soft">Restricted relationship. {mode === 'edit' ? 'Existing value will be preserved.' : 'Target read permission is not available.'}</p>;
-                    const listed = referenceOptions[field.name] ?? [];
-                    const saved = defaults[field.name];
-                    // The original relation might be archived or outside the
-                    // bounded list. Preserve its value without querying a
-                    // potentially hidden label or auto-selecting the blank option.
-                    const options = typeof saved === 'string' && saved && !listed.some(option => option.value === saved)
-                        ? [{ value: saved, label: 'Current linked record (not listed)' }, ...listed] : listed;
-                    return (
-                        <Select
-                            id={id}
-                            placeholder="Not set"
-                            options={options}
+                    return <Controller name={field.name} control={control} render={({ field: controlled }) =>
+                        <AdminReferencePicker
+                            id={id} name={controlled.name} label={field.label}
+                            refModel={field.refModel ?? ''} labelField={field.refLabelField ?? 'name'}
+                            initialOptions={referenceOptions[field.name] ?? []}
+                            value={typeof controlled.value === 'string' ? controlled.value : ''}
+                            onChange={controlled.onChange} onBlur={controlled.onBlur} selectRef={controlled.ref}
                             invalid={Boolean(fieldError)}
-                            {...register(field.name)}
                         />
-                    );
+                    } />;
                 }
                 case 'tags':
                     return (

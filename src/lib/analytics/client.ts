@@ -75,7 +75,14 @@ function enrich(payload: AnalyticsPayload) {
     };
 }
 
+function onPublicAnalyticsPath(path?: unknown): boolean {
+    return typeof window !== 'undefined'
+        && Boolean(safeAnalyticsPath(window.location.pathname))
+        && (path === undefined || Boolean(safeAnalyticsPath(path)));
+}
+
 function sendFirstParty(body: string) {
+    if (!onPublicAnalyticsPath()) return;
     try {
         let accepted = false;
         try {
@@ -126,6 +133,7 @@ export function flushFirstParty() {
 
 /** Send events together during a short window and before a tab goes into the background. */
 function queueFirstParty(payload: AnalyticsPayload) {
+    if (!onPublicAnalyticsPath(payload.path)) return;
     // JS-capable crawlers should not trigger a collector invocation or inflate views.
     if (/\b(?:Googlebot(?:-\w+)?|GoogleOther|Google-InspectionTool|bingbot|Applebot|Baiduspider|YandexBot|DuckDuckBot|facebookexternalhit|Twitterbot)\b/i.test(navigator.userAgent)) return;
     const event = JSON.stringify(enrich(payload));
@@ -223,7 +231,7 @@ export function firstPartyAnalyticsEnabled(): boolean {
 }
 
 export function track(payload: AnalyticsPayload): void {
-    if (typeof window === 'undefined') return;
+    if (!onPublicAnalyticsPath(payload.path)) return;
     for (const adapter of enabledProviders()) {
         try {
             if (adapter.isReady()) adapter.track(privacySafePayload(payload));
@@ -239,7 +247,7 @@ export function track(payload: AnalyticsPayload): void {
  * this first-party event.
  */
 export function trackContentView(payload: AnalyticsPayload): void {
-    if (typeof window === 'undefined') return;
+    if (!onPublicAnalyticsPath(payload.path)) return;
     try {
         queueFirstParty(privacySafePayload(payload));
     } catch {
@@ -256,10 +264,11 @@ export function trackContentView(payload: AnalyticsPayload): void {
 }
 
 export function trackPageView(path: string): void {
-    if (typeof window === 'undefined') return;
+    const publicPath = safeAnalyticsPath(path);
+    if (!publicPath || !onPublicAnalyticsPath()) return;
     for (const adapter of enabledProviders()) {
         try {
-            if (adapter.isReady()) adapter.pageView(safeAnalyticsPath(path) ?? '/');
+            if (adapter.isReady()) adapter.pageView(publicPath);
         } catch {
             /* noop */
         }
@@ -268,7 +277,7 @@ export function trackPageView(path: string): void {
 
 /** Reads UTM + click ids from the current URL, persisted for the session. */
 export function captureUtm(): Record<string, string> {
-    if (typeof window === 'undefined') return {};
+    if (!onPublicAnalyticsPath()) return {};
     let stored: Record<string, string> = {};
     try {
         const raw = window.sessionStorage.getItem('as_utm');

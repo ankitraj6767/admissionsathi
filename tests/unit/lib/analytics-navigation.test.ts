@@ -19,7 +19,7 @@ vi.mock('@/services/analytics-collector.service', () => ({
     recordAutocompleteQueries: mocks.autocomplete,
 }));
 
-const page = { name: 'page_view', path: '/articles/example?tag=syntax' };
+const page = { name: 'page_view', path: '/articles/example' };
 const content = {
     name: 'article_view',
     path: '/articles/example',
@@ -27,11 +27,11 @@ const content = {
     entityId: 'fixture',
 };
 
-async function send(body: unknown, cookie = 'authjs.session-token=fixture') {
+async function send(body: unknown, cookie = 'authjs.session-token=fixture', referer?: string) {
     const request = new Request('http://localhost/api/analytics/collect', {
         method: 'POST',
         body: JSON.stringify(body),
-        headers: cookie ? { Cookie: cookie } : undefined,
+        headers: { ...(cookie ? { Cookie: cookie } : {}), ...(referer ? { Referer: referer } : {}) },
     }) as NextRequest;
     expect((await POST(request)).status).toBe(204);
 }
@@ -59,7 +59,7 @@ describe('first-party navigation collection', () => {
     });
 
     it('keeps both records and one counter with a single actor lookup', async () => {
-        await send({ navigation: [content, page] });
+        await send({ navigation: [content, { ...page, path: page.path + '?tag=syntax' }] });
         expect(mocks.actor).toHaveBeenCalledTimes(1);
         expect(mocks.record).not.toHaveBeenCalled();
         expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith([
@@ -137,6 +137,39 @@ describe('first-party navigation collection', () => {
         expect(mocks.increment).toHaveBeenCalledWith('article', 'fixture');
         expect(mocks.increment).toHaveBeenCalledWith('college', 'abc');
         expect(mocks.increment).toHaveBeenCalledTimes(2);
+    });
+
+    it.each(['/admin/users/private-id', '/%61dmin', '/%2561dmin', '/ADMIN/users', '/account', '/dashboard/saved', '/compare-colleges', '/articles/../admin', '/articles//example', '/articles/example\n', 'https://elsewhere.example/public'])('drops %s before actor or counters', async (path) => {
+        await send({ events: [{ ...content, path }, { name: 'search', path }, { name: 'page_view' }] });
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.record).not.toHaveBeenCalled();
+        expect(mocks.recordNavigation).not.toHaveBeenCalled();
+        expect(mocks.increment).not.toHaveBeenCalled();
+        expect(mocks.autocomplete).not.toHaveBeenCalled();
+    });
+
+    it.each(['/admin/users/private-id', '/dashboard/saved', '/%61dmin', '/newsletter/confirm'])('rejects same-origin private referer %s even with public-looking event', async (path) => {
+        await send(content, 'authjs.session-token=fixture', 'http://localhost' + path);
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.record).not.toHaveBeenCalled();
+        expect(mocks.increment).not.toHaveBeenCalled();
+    });
+
+    it('keeps genuine public content and anonymous events in mixed batches', async () => {
+        const search = { name: 'search', properties: { term: 'Delhi', scope: 'autocomplete' } };
+        await send({ events: [{ ...content, path: '/admin/records/x' }, content, search] }, 'authjs.session-token=fixture', 'http://localhost/colleges?query=Delhi');
+        expect(mocks.actor).toHaveBeenCalledTimes(1);
+        expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith([{ ...content, userId: 'viewer' }, search]);
+        expect(mocks.increment).toHaveBeenCalledExactlyOnceWith('article', 'fixture');
+        expect(mocks.autocomplete).toHaveBeenCalledExactlyOnceWith([content, search]);
+    });
+
+    it('accepts anonymous search and intake without resolving any session, even with cookies', async () => {
+        const events = [{ name: 'search', properties: { term: 'Delhi' } }, { name: 'booking_created', properties: { type: 'college' } }];
+        await send({ events }, 'authjs.session-token=fixture', 'https://different.example/admin');
+        expect(mocks.actor).not.toHaveBeenCalled();
+        expect(mocks.recordNavigation).toHaveBeenCalledExactlyOnceWith(events);
+        expect(mocks.autocomplete).toHaveBeenCalledExactlyOnceWith(events);
     });
 
     it('ignores an oversized browser batch before any actor or database work', async () => {

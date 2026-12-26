@@ -12,12 +12,15 @@ const reviewed2 = read('official-institution-identities-2.json');
 const reviewed3 = read('official-institution-identities-3.json');
 const reviewed4 = read('official-institution-identities-4.json');
 const reviewed5 = read('official-institution-identities-5.json');
+const reviewed6 = read('official-institution-identities-6.json');
 const nongovernment = read('official-nongovernment-institution-identities-1.json').institutions;
-const reviewedRows = [...reviewed.institutions, ...reviewed2.institutions, ...reviewed3.institutions, ...reviewed4.institutions,...reviewed5.institutions];
+const reviewedCohorts = [reviewed,reviewed2,reviewed3,reviewed4,reviewed5,reviewed6];
+const reviewedRows = reviewedCohorts.flatMap(cohort=>cohort.institutions);
 const ranked = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json','nirf-2025-cohort-5.json'].flatMap(file=>read(file).institutions);
 const txt = max => z.string().trim().min(1).max(max);
 const https = z.string().url().refine(raw=>{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;});
 const stateMeta={
+  Delhi:{code:'DL',region:'North',isUnionTerritory:true},
   'Arunachal Pradesh':{code:'AR',region:'North-East',isUnionTerritory:false},
   Nagaland:{code:'NL',region:'North-East',isUnionTerritory:false},
   Sikkim:{code:'SK',region:'North-East',isUnionTerritory:false},
@@ -67,7 +70,7 @@ const rowSchema=z.object({
   aliases:z.array(txt(220)).max(8),legacyDomains:z.array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/)).max(5),locationNote:txt(350),
 }).strict();
 const schema=z.object({
-  schemaVersion:z.literal(1),retrievedOn:z.literal('2026-12-26'),
+  schemaVersion:z.literal(1),retrievedOn:z.enum(['2026-12-26','2026-12-27']),
   scope:z.literal('Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility'),
   notes:z.array(txt(400)),institutions:z.array(rowSchema).min(1).max(19),
 }).strict();
@@ -80,6 +83,7 @@ export function validateInstitutionIdentityCohort(input) {
   for(const row of data.institutions) {
     const expected=rowSchema.safeParse(reviewedRows.find(r=>r.sourceId===row.sourceId));
     if(!expected.success||JSON.stringify(expected.data)!==JSON.stringify(row))throw new Error('Unreviewed exact institution identity: '+row.sourceId);
+    if(!reviewedCohorts.some(cohort=>cohort.retrievedOn===data.retrievedOn&&cohort.institutions.some(item=>item.sourceId===row.sourceId)))throw new Error('Source retrieval date mismatch: '+row.sourceId);
     if(ids.has(row.sourceId))throw new Error('Duplicate source identity');ids.add(row.sourceId);
     if(!exactGovernmentHosts.has(new URL(row.governmentSource).hostname)||!domainMatch(host(row.locationSource),host(row.website)))throw new Error('Unexpected issuer domain');
     if(sourceNote(row).length>400)throw new Error('Source note exceeds schema limit');

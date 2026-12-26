@@ -181,6 +181,9 @@ export default async function CatalogueQualityPage({ searchParams }: { searchPar
             {canAll(actor, ['college.update', 'ranking.manage']) ? <Link href="/admin/catalogue-quality/coverage" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="ShieldCheck" /> Seven-cohort manifest coverage <Icon name="ChevronRight" />
             </Link> : null}
+            {canAll(actor, ['college.update', 'course.read']) ? <Link href="/admin/catalogue-quality/ugc-deb-programmes" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
+                <Icon name="BookOpenCheck" /> UGC-DEB programme reference coverage <Icon name="ChevronRight" />
+            </Link> : null}
             <Link href="/admin/catalogue-quality/freshness" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="CalendarDays" /> Source freshness review <Icon name="ChevronRight" />
             </Link>

@@ -1,3 +1,6 @@
+import { JoSaaBTechProgrammeEvidence } from '@/components/colleges/josaa-btech-programme-evidence';
+import { ClatProgrammeProspectusEvidence } from '@/components/colleges/clat-programme-prospectus-evidence';
+import { InstitutionProspectusEvidence } from '@/components/colleges/institution-prospectus-evidence';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { CtaBanner, RichText, SectionCard } from '@/components/shared/content-blocks';
@@ -36,6 +39,9 @@ export default async function CollegeAdmissionsPage({
 
     return (
         <div className="min-w-0 space-y-4">
+            <InstitutionProspectusEvidence college={college} view="admissions" />
+            <ClatProgrammeProspectusEvidence college={college} view="admissions" />
+            <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>
                 <h2 id="admissions-heading" className="mt-2 font-display text-xl font-extrabold text-navy-900">Prepare your application</h2>

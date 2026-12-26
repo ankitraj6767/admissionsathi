@@ -74,6 +74,46 @@ export function validateCollegeCohort(input) {
     return data;
 }
 
+// NIRF's 2025 Law table has two independently reviewed rows with the
+// exact same printed name. Allow only the exact known campus/source-ID pair,
+// never a blanket name-collision exception. The linked existing ranking and
+// its published profile must attest the other campus's original identity.
+const reviewedSameNameLawCampuses = Object.freeze({
+  'IR-L-U-0111': { city:'New Delhi', state:'Delhi', rank:2, website:'https://nludelhi.ac.in/' },
+  'IR-L-U-0358': { city:'Cuttack', state:'Odisha', rank:15, website:'https://nluo.ac.in/' },
+});
+const lawRankingSource = 'https://www.nirfindia.org/Rankings/2025/LawRanking.html';
+
+function isReviewedDistinctRankingCampus(row, ranking, colleges) {
+  if(row.name!=='National Law University'||row.category!=='Law'||row.rankingYear!==2025||row.rankingSource!==lawRankingSource) return false;
+  const candidate=reviewedSameNameLawCampuses[row.sourceId];
+  if(!candidate||row.city!==candidate.city||row.state!==candidate.state||row.rank!==candidate.rank||row.website!==candidate.website) return false;
+  if(ranking.collegeName!==row.name||ranking.status!=='active'||ranking.sourceUrl!==lawRankingSource) return false;
+  const other=Object.entries(reviewedSameNameLawCampuses).find(([sourceId,campus])=>sourceId!==row.sourceId&&campus.rank===ranking.rank);
+  if(!other) return false;
+  const [sourceId,campus]=other;
+  if(ranking.college==null) return false;
+  const matches=colleges.filter(c=>c._id!=null&&String(c._id)===String(ranking.college));
+  if(matches.length!==1) return false;
+  const c=matches[0];
+  const sourcePrefix='Identity and ownership reviewed; NIRF 2025 Law #'+campus.rank+' ('+sourceId+'): '+lawRankingSource+'. Ownership: ';
+  return c.status==='published'&&c.isDeleted!==true&&c.name===row.name&&
+    c.slug===slugify(row.name+' '+campus.city)&&c.cityName===campus.city&&c.stateName===campus.state&&
+    c.contact?.website===campus.website&&typeof c.dataSourceNote==='string'&&c.dataSourceNote.startsWith(sourcePrefix);
+}
+
+function assertRankingAvailable(row, existingRankings, existingColleges) {
+  for(const ranking of existingRankings) {
+    if(ranking.publisher!=='NIRF'||ranking.year!==row.rankingYear||ranking.categoryName!==row.category) continue;
+    // The database has a unique publisher/year/category/rank index. Reject a
+    // conflicting rank slot in preview, not after opening a write transaction.
+    if(ranking.rank===row.rank) throw new Error('Existing ranking slot needs identity reconciliation: '+row.name);
+    if(String(ranking.collegeName).toLowerCase()===row.name.toLowerCase()&&!isReviewedDistinctRankingCampus(row,ranking,existingColleges)) {
+      throw new Error('Existing ranking needs identity reconciliation: '+row.name);
+    }
+  }
+}
+
 export function planCollegeCohort(input, docs) {
   const data=validateCollegeCohort(input);
   const categories=docs.coursecategories.filter(row=>row.status==='active');
@@ -108,7 +148,7 @@ export function planCollegeCohort(input, docs) {
     const sourceNote='Identity and ownership reviewed; NIRF '+row.rankingYear+' '+row.category+' #'+row.rank+' ('+row.sourceId+'): '+row.rankingSource+'. Ownership: '+row.ownershipSource+'. Other profile metrics not verified.';
     if(sourceNote.length>400) throw new Error('Source note too long for '+row.name);
     const college={_id:deterministicId('college:'+row.sourceId),name:row.name,slug,aliases:[],slugHistory:[],description:'Source-linked institution profile. NIRF '+row.rankingYear+' '+row.category+' rank #'+row.rank+'. Visit the official website for current programme and admission details.',gallery:[],state:state._id,stateName:state.name,city:city._id,cityName:city.name,ownership:row.ownership,approvals:[],accreditation:[],categories:category?[category._id]:[],courses:[],examsAccepted:[],studyModes:[],feeRange:{currency:'INR'},ranking:{nirfCategory:row.rank,nirfCategoryName:row.category,year:row.rankingYear},rating:{overall:0,placement:0,faculty:0,infrastructure:0,campusLife:0,valueForMoney:0,count:0},placement:{topRecruiters:[]},facilities:[],contact:{website:row.website},faqs:[],highlights:[],isFeatured:row.rank<=3,isTrending:false,isVerified:false,isSponsored:false,displayOrder:row.rank,viewCount:0,compareCount:0,savedCount:0,leadCount:0,status:'published',publishedAt:now,isDeleted:false,dataSourceNote:sourceNote,createdAt:now,updatedAt:now};
-    if(docs.rankings.some(r=>r.publisher==='NIRF'&&r.year===row.rankingYear&&r.categoryName===row.category&&r.collegeName===row.name)) throw new Error('Existing ranking needs identity reconciliation: '+row.name);
+    assertRankingAvailable(row,[...docs.rankings,...planned.rankings],[...docs.colleges,...planned.colleges]);
     planned.colleges.push(college);
     planned.rankings.push({_id:deterministicId('ranking:'+row.sourceId+':'+row.rankingYear),publisher:'NIRF',year:row.rankingYear,categoryName:row.category,college:college._id,collegeName:college.name,rank:row.rank,score:row.score,sourceUrl:row.rankingSource,status:'active',createdAt:now,updatedAt:now});
   }
@@ -132,8 +172,11 @@ const identityFields={
     coursecategories:['_id','name','slug','status'],
 };
 export function collegeCohortDigest(data,docs,plan,database) {
-    const snapshot=Object.fromEntries(affected.map(name=>[name,docs[name].map(row=>Object.fromEntries(identityFields[name].filter(key=>row[key]!==undefined).map(key=>[key,row[key]])))]));
-    return hash(encode({version:2,database,source:validateCollegeCohort(data),snapshot,plan}));
+    const snapshot=Object.fromEntries(affected.map(name=>[name,docs[name].map(row=>({
+        ...Object.fromEntries(identityFields[name].filter(key=>row[key]!==undefined).map(key=>[key,row[key]])),
+        ...(name==='colleges'?{website:row.contact?.website??null}:{}),
+    }))]));
+    return hash(encode({version:3,database,source:validateCollegeCohort(data),snapshot,plan}));
 }
 
 export function backupCollegeSnapshot(backupArg,database,docs,digest) {

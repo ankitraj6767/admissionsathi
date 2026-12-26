@@ -2,6 +2,9 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
 import { incrementViewCount, recordAnalyticsEvent, recordAnalyticsEvents, recordAutocompleteQueries } from '@/services/analytics-collector.service';
 import { ANALYTICS_EVENTS, contentViewEntity, isNavigationPair, MAX_ANALYTICS_BATCH_EVENTS } from '@/lib/analytics/events';
+import { safeAnalyticsPath, isSearchAnalyticsEvent } from '@/lib/search-privacy';
+import { isIntakeAnalyticsEvent } from '@/lib/intake-analytics-privacy';
+import { isShortlistAnalyticsEvent } from '@/lib/shortlist-analytics-privacy';
 import { hasSessionCookie } from '@/lib/auth/session-cookie';
 
 export const runtime = 'nodejs';
@@ -57,18 +60,40 @@ async function recordContentView(event: z.infer<typeof payloadSchema>) {
     }
 }
 
+function anonymousAggregate(name: string): boolean {
+    return isSearchAnalyticsEvent(name) || isIntakeAnalyticsEvent(name) || isShortlistAnalyticsEvent(name);
+}
+
+function privateSameOriginReferer(request: NextRequest): boolean {
+    const referer = request.headers.get('referer');
+    if (!referer) return false;
+    try {
+        const url = new URL(referer);
+        return url.origin === new URL(request.url).origin && !safeAnalyticsPath(url.pathname);
+    } catch {
+        return true;
+    }
+}
+
 /** First-party analytics collector. Fire-and-forget: always answers 204. */
 export async function POST(request: NextRequest) {
     try {
-        const events = parseEvents(await request.json());
+        // Old tabs may still send tracking from private pages. Stop before auth,
+        // event storage, and counters, even for otherwise anonymous events.
+        if (privateSameOriginReferer(request)) return new NextResponse(null, { status: 204 });
+        const events = parseEvents(await request.json()).flatMap(event => {
+            if (event.path === undefined) return event.name === ANALYTICS_EVENTS.pageView ? [] : [event];
+            const path = safeAnalyticsPath(event.path);
+            return path ? [{ ...event, path }] : [];
+        });
         if (!events.length) return new NextResponse(null, { status: 204 });
 
-        const actor = hasSessionCookie(request.headers.get('cookie'))
+        const actor = events.some(event => !anonymousAggregate(event.name)) && hasSessionCookie(request.headers.get('cookie'))
             ? await import('@/lib/auth/session')
                 .then(({ getCurrentActor }) => getCurrentActor())
                 .catch(() => null)
             : null;
-        const records = events.map((event) => ({ ...event, userId: actor?.id }));
+        const records = events.map((event) => anonymousAggregate(event.name) ? event : { ...event, userId: actor?.id });
         const first = records[0];
         if (records.length === 1 && first) {
             await recordAnalyticsEvent(first).catch(() => undefined);

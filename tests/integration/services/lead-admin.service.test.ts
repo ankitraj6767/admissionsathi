@@ -15,6 +15,7 @@ import {
     getLeadAnalytics,
     getLeadBoardData,
     getLeadDetailData,
+    getLeadTableData,
 } from '@/services/admin/lead-admin.service';
 import type { SessionActor } from '@/lib/auth/rbac';
 
@@ -112,10 +113,59 @@ describe('getLeadBoardData', () => {
         expect(board.columns.find((c) => c.status === 'new')?.items[0]?.name).toBe('Meera Iyer');
     });
 
+    it('stores only the newest 25 rows in each column while keeping exact totals', async () => {
+        const leads = [];
+        for (let i = 0; i < 31; i++) leads.push(await seedLead({
+            name: 'Fixture ' + i,
+            createdAt: new Date(Date.UTC(2026, 0, 1, 0, i)),
+            email: 'fixture@example.invalid',
+            message: 'private message',
+            consent: { given: true, ipHash: 'private hash' },
+        }));
+        const board = await getLeadBoardData({});
+        const column = board.columns.find(c => c.status === 'new')!;
+        expect(column.total).toBe(31);
+        expect(column.items).toHaveLength(25);
+        expect(column.items.map(row => String(row._id))).toEqual(leads.slice(-25).reverse().map(row => String(row._id)));
+        expect(column.items[0]).not.toHaveProperty('email');
+        expect(column.items[0]).not.toHaveProperty('message');
+        expect(column.items[0]).not.toHaveProperty('consent');
+    });
+
+    it('matches the table counsellor filter and excludes unrelated assignments', async () => {
+        const counsellor = await seedCounsellor();
+        await seedLead({ assignedTo: counsellor._id, assignedToName: counsellor.name });
+        await seedLead();
+        const query = { assignedTo: String(counsellor._id) };
+        expect((await getLeadBoardData(query)).total).toBe(1);
+        expect((await getLeadTableData(query)).result.total).toBe(1);
+    });
+
     it('excludes soft-deleted leads', async () => {
         await seedLead({ isDeleted: true });
 
         expect((await getLeadBoardData({})).total).toBe(0);
+    });
+});
+
+describe('getLeadTableData', () => {
+    it('reads exact bounded rows without serializing consent, tracking, message or account details', async () => {
+        const active = await seedLead({
+            message: 'private message',
+            email: 'example@example.invalid',
+            user: new Types.ObjectId(),
+            consent: { given: true, ipHash: 'private hash' },
+            idempotencyKey: 'fixture-private-key',
+            ownerWithdrawnAt: new Date(),
+        });
+        await seedLead({ isDeleted: true });
+        const result = await getLeadTableData({});
+        expect(result.result.total).toBe(1);
+        expect(result.result.items[0]).toMatchObject({ _id: String(active._id), ownerWithdrawnAt: expect.any(String) });
+        for (const field of ['message', 'email', 'consent', 'idempotencyKey', 'user', 'phoneNormalized']) {
+            expect(result.result.items[0]).not.toHaveProperty(field);
+        }
+        expect(result).not.toHaveProperty('statusCounts');
     });
 });
 
@@ -194,7 +244,7 @@ describe('applyLeadWorkflow', () => {
 
         await expect(
             applyLeadWorkflow({ id: String(lead._id), assignedTo: String(new Types.ObjectId()) }, ACTOR),
-        ).rejects.toThrow(/Counsellor not found/i);
+        ).rejects.toThrow(/counsellor is not available for assignment/i);
     });
 
     it('rejects an unknown lead', async () => {
@@ -290,7 +340,7 @@ describe('applyBulkLeadUpdate', () => {
                 { ids: [String(lead._id)], assignedTo: String(new Types.ObjectId()) },
                 ACTOR,
             ),
-        ).rejects.toThrow(/Counsellor not found/i);
+        ).rejects.toThrow(/counsellor is not available for assignment/i);
     });
 });
 

@@ -27,7 +27,7 @@ describe('operational counsellor assignment eligibility',()=>{
         expect(reads.one).toHaveBeenCalledTimes(2);
     });
     it('excludes suppressed staff before generic operational reference picker limit with label-only projection',async()=>{
-        const chain={select:vi.fn(()=>chain),sort:()=>chain,limit:vi.fn(()=>chain),lean:()=>chain,exec:async()=>[]};
+        const chain={select:vi.fn(()=>chain),sort:()=>chain,limit:vi.fn(()=>chain),maxTimeMS:vi.fn(()=>chain),lean:()=>chain,exec:async()=>[]};
         const spy=vi.spyOn(Counsellor,'find').mockReturnValue(chain as never);
         try{
             await listAdminReferenceOptions('Counsellor','name','name',5);

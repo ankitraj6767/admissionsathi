@@ -1,3 +1,5 @@
+import { NirfStudentStrengthPanel } from '@/components/colleges/nirf-student-strength-evidence';
+import { getNirfStudentStrengthEvidence } from '@/lib/nirf-student-strength-evidence';
 import { InstitutionScholarshipSources } from '@/components/colleges/institution-scholarship-sources';
 import { getInstitutionScholarshipSources } from '@/lib/institution-scholarship-sources';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -32,6 +34,7 @@ export default async function CollegeScholarshipsPage({
                 <GuideContent html={college.scholarshipsHtml} missing="Institution-specific scholarship terms are not recorded in this catalogue entry. Confirm programme, cycle and award requirements with the institution." />
             </SectionCard>
 
+            <NirfStudentStrengthPanel evidence={getNirfStudentStrengthEvidence(college)} view="scholarships" />
             <InstitutionScholarshipSources rows={institutionSources} />
 
             <SectionCard

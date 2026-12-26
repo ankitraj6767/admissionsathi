@@ -81,7 +81,7 @@ export default async function CollegesPage({
     const shownFilterGroups = filterGroups.map((group) => ({
         ...group,
         type: group.key === 'category' ? 'radio' as const : group.type,
-        options: directoryOnly || facetsRead.unavailable ? group.options?.map((option) => ({ ...option, count: undefined })) : group.options,
+        options: directoryOnly || Boolean(params.course) || facetsRead.unavailable ? group.options?.map((option) => ({ ...option, count: undefined })) : group.options,
     }));
     const unresolvedLabel = unresolved.map((key) => COLLEGE_FILTER_LABELS[key] ?? 'Filter').join(', ');
     const removeUnresolved = directoryHref('/colleges', { ...params }, Object.fromEntries(unresolved.map((key) => [key, undefined])));
@@ -131,6 +131,7 @@ export default async function CollegesPage({
 
             <div className="shell py-6">
                 <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3 text-sm leading-relaxed text-navy-800">Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college.</p>
+                {params.course ? <p className="mb-4 rounded-xl border border-line bg-white p-3 text-sm text-ink-soft">Course-filter results use matching active programme records and reviewed degree-family source evidence where available. General catalogue facet counts are hidden because they are not specific to this course.</p> : null}
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}
                 {facetsRead.unavailable && <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Filter options are temporarily unavailable. Your existing selections can still be changed or removed.</p>}

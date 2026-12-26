@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { AdminContentLoading } from '@/components/admin/admin-content-loading';
 import { notFound, redirect } from 'next/navigation';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { ResourceFormLoader } from '@/components/admin/resource-form-loader';
@@ -41,7 +43,9 @@ export default async function AdminResourceCreatePage({
                 ]}
             />
 
-            <ResourceFormLoader actor={actor} resource={resource} mode="create" initialValues={{}} canDelete={false} />
+            <Suspense fallback={<AdminContentLoading label="Loading form choices" />}>
+                <ResourceFormLoader actor={actor} resource={resource} mode="create" initialValues={{}} canDelete={false} />
+            </Suspense>
         </>
     );
 }

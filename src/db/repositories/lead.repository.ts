@@ -1,5 +1,5 @@
 import 'server-only';
-import type { FilterQuery } from 'mongoose';
+import { Types, type FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { Lead, LeadActivity, type LeadActivityDoc, type LeadDoc } from '@/db/models/lead.model';
 import { escapeRegex } from '@/lib/utils';
@@ -97,6 +97,33 @@ export async function listLeads(query: LeadQuery): Promise<Paginated<LeadDoc>> {
     });
 }
 
+/** The CRM board and table need a deliberately small subset of a lead. */
+const ADMIN_LEAD_ROW_FIELDS = [
+    '_id', 'reference', 'name', 'phone', 'cityName', 'courseInterestName',
+    'collegeInterestName', 'source', 'status', 'priority', 'score',
+    'assignedToName', 'followUpAt', 'ownerWithdrawnAt', 'isDuplicate', 'createdAt',
+] as const;
+export type AdminLeadRow = Pick<LeadDoc, (typeof ADMIN_LEAD_ROW_FIELDS)[number]>;
+
+/**
+ * Strict, bounded table read with only the fields displayed by CRM. Never send
+ * internal consent data, tracking identifiers, notes, messages or unrelated
+ * references to the browser just to render a table.
+ */
+export async function listAdminLeadRows(query: LeadQuery): Promise<Paginated<AdminLeadRow>> {
+    await connectToDatabase();
+    const page = Number.isFinite(query.page) ? Math.max(1, Math.min(10_000, Math.floor(query.page!))) : 1;
+    const pageSize = Number.isFinite(query.pageSize) ? Math.max(1, Math.min(100, Math.floor(query.pageSize!))) : 25;
+    const filter = { ...buildLeadFilter(query), isDeleted: { $ne: true } };
+    const [items, total] = await Promise.all([
+        Lead.find(filter).select(ADMIN_LEAD_ROW_FIELDS.join(' ')).sort({ createdAt: -1, _id: -1 })
+            .skip((page - 1) * pageSize).limit(pageSize).maxTimeMS(8_000).lean<AdminLeadRow[]>().exec(),
+        Lead.countDocuments(filter).maxTimeMS(8_000).exec(),
+    ]);
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    return { items, total, page, pageSize, totalPages, hasNext: page < totalPages, hasPrev: page > 1 };
+}
+
 export async function getLeadById(id: string): Promise<LeadDoc | null> {
     await connectToDatabase();
     return Lead.findById(id).lean<LeadDoc>().exec();
@@ -148,56 +175,34 @@ export async function bulkUpdateLeads(ids: string[], update: Partial<LeadDoc>): 
 export interface LeadBoardColumn {
     status: string;
     total: number;
-    items: LeadDoc[];
+    items: AdminLeadRow[];
 }
 
 /**
- * Board data in a single round trip.
- *
- * `$group` + `$slice` keeps every column capped, so the board stays bounded even
- * when a status holds tens of thousands of leads — the count is still exact.
+ * Board data in one round trip. Keep only the newest N records inside each
+ * status group rather than accumulating every lead into a giant array and
+ * slicing after aggregation. MongoDB's $topN bounds memory per group while
+ * the separate $sum preserves exact column totals.
  */
 export async function leadBoardColumns(
     query: LeadQuery,
     perColumn = 25,
 ): Promise<LeadBoardColumn[]> {
     await connectToDatabase();
-    const filter = { ...buildLeadFilter(query), isDeleted: { $ne: true } };
-
-    const rows = await Lead.aggregate<{ _id: string; total: number; items: LeadDoc[] }>([
+    // Mongoose does not cast IDs inside aggregate pipelines as find() does.
+    // Keep the board's counsellor filter consistent with the table.
+    if (query.assignedTo && !Types.ObjectId.isValid(query.assignedTo)) return [];
+    const filter = { ...buildLeadFilter(query), ...(query.assignedTo ? { assignedTo: new Types.ObjectId(query.assignedTo) } : {}), isDeleted: { $ne: true } };
+    const limit = Number.isFinite(perColumn) ? Math.max(1, Math.min(100, Math.floor(perColumn))) : 25;
+    const output = Object.fromEntries(ADMIN_LEAD_ROW_FIELDS.map(field => [field, '$' + field]));
+    const rows = await Lead.aggregate<{ _id: string; total: number; items: AdminLeadRow[] }>([
         { $match: filter },
-        { $sort: { createdAt: -1 } },
-        {
-            $group: {
-                _id: '$status',
-                total: { $sum: 1 },
-                items: {
-                    $push: {
-                        _id: '$_id',
-                        reference: '$reference',
-                        name: '$name',
-                        phone: '$phone',
-                        email: '$email',
-                        cityName: '$cityName',
-                        stateName: '$stateName',
-                        courseInterestName: '$courseInterestName',
-                        collegeInterestName: '$collegeInterestName',
-                        source: '$source',
-                        status: '$status',
-                        priority: '$priority',
-                        score: '$score',
-                        assignedTo: '$assignedTo',
-                        assignedToName: '$assignedToName',
-                        followUpAt: '$followUpAt',
-                        ownerWithdrawnAt: '$ownerWithdrawnAt',
-                        isDuplicate: '$isDuplicate',
-                        createdAt: '$createdAt',
-                    },
-                },
-            },
-        },
-        { $project: { total: 1, items: { $slice: ['$items', perColumn] } } },
-    ]).exec();
+        { $group: {
+            _id: '$status',
+            total: { $sum: 1 },
+            items: { $topN: { n: limit, sortBy: { createdAt: -1, _id: -1 }, output } },
+        } },
+    ]).option({ maxTimeMS: 8_000 }).exec();
 
     return rows.map((row) => ({ status: row._id, total: row.total, items: row.items }));
 }
@@ -225,7 +230,7 @@ export async function leadCountsByStatus(): Promise<Record<string, number>> {
     const rows = await Lead.aggregate<{ _id: string; count: number }>([
         { $match: { isDeleted: { $ne: true } } },
         { $group: { _id: '$status', count: { $sum: 1 } } },
-    ]).exec();
+    ]).option({ maxTimeMS: 8_000 }).exec();
     return Object.fromEntries(rows.map((r) => [r._id, r.count]));
 }
 
@@ -236,7 +241,7 @@ export async function leadCountsBySource(days = 30): Promise<{ source: string; c
         { $match: { createdAt: { $gte: since }, isDeleted: { $ne: true } } },
         { $group: { _id: '$source', count: { $sum: 1 } } },
         { $sort: { count: -1 } },
-    ]).exec();
+    ]).option({ maxTimeMS: 8_000 }).exec();
     return rows.map((r) => ({ source: r._id, count: r.count }));
 }
 
@@ -256,7 +261,7 @@ export async function leadCountsByCounsellor(
         },
         { $sort: { total: -1 } },
         { $limit: limit },
-    ]).exec();
+    ]).option({ maxTimeMS: 8_000 }).exec();
 
     return rows.map((row) => ({
         counsellorName: row._id ?? 'Unassigned',

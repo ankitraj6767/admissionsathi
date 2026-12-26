@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { DEFAULT_BRANDING } from '@/lib/branding';
@@ -26,6 +26,25 @@ describe('admin shell mobile and compact navigation', () => {
         fireEvent.keyDown(document, { key: 'Escape' });
         expect(screen.queryByRole('dialog', { name: 'Admin menu' })).not.toBeInTheDocument();
         expect(trigger).toHaveFocus();
+    });
+    it('keeps navigation and selected link focus available while branding and badge promises stream', async () => {
+        let finishBadges!: (value: { newLeads: number; pendingReviews: number; draftContent: number }) => void;
+        let finishBranding!: (value: typeof DEFAULT_BRANDING) => void;
+        const badges = new Promise<{ newLeads: number; pendingReviews: number; draftContent: number }>(resolve => { finishBadges = resolve; });
+        const branding = new Promise<typeof DEFAULT_BRANDING>(resolve => { finishBranding = resolve; });
+        await act(async () => {
+            render(<AdminShell {...props} actor={{ ...props.actor, permissions: ['lead.read'] }} badges={badges} branding={branding}><p>Authorized content now</p></AdminShell>);
+        });
+        expect(screen.getByText('Authorized content now')).toBeInTheDocument();
+        const lead = screen.getByRole('link', { name: 'Leads' });
+        lead.focus();
+        await act(async () => {
+            finishBadges({ newLeads: 4, pendingReviews: 0, draftContent: 0 });
+            finishBranding({ ...DEFAULT_BRANDING, name: 'Fixture brand' });
+        });
+        expect(await screen.findByRole('link', { name: /Leads[ ,]+4 new leads/i })).toBe(lead);
+        expect(lead).toHaveFocus();
+        expect(screen.getByText('Fixture')).toBeInTheDocument();
     });
     it('opens permission-filtered page search with the keyboard shortcut', () => {
         render(<AdminShell {...props}><p>Admin content</p></AdminShell>);

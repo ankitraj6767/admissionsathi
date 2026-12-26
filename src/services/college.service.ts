@@ -34,6 +34,7 @@ import { CACHE_TAGS, CACHE_TTL, cached, cachePublicFirstPage, reviveDates } from
 import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import type { FilterGroup } from '@/components/shared/filter-panel';
 import type { CollegeDoc } from '@/db/models/college.model';
+import { directoryMembershipVersion, type CourseDirectoryEvidence } from '@/db/repositories/course-directory-membership.repository';
 import type { Paginated, SortOption } from '@/types/common';
 
 export const COLLEGE_SORTS: SortOption[] = [
@@ -134,6 +135,7 @@ const COLLEGE_DIRECTORY_PROJECTION = {
 
 export type DirectoryCollegeDoc = CollegeDoc & {
     directoryReview: { count: number; average: number | null } | null;
+    courseDirectoryEvidence?: CourseDirectoryEvidence;
 };
 
 async function loadDirectoryCollegePage(filters: CollegeListFilters): Promise<Paginated<DirectoryCollegeDoc>> {
@@ -160,7 +162,7 @@ async function loadDirectoryCollegePage(filters: CollegeListFilters): Promise<Pa
 
 export const searchColleges = cachePublicFirstPage(
     loadDirectoryCollegePage,
-    'college-directory-search-v3-approved-review-summary',
+    'college-directory-search-v4-reviewed-degree-families-'+directoryMembershipVersion,
     {
         tags: [CACHE_TAGS.colleges, CACHE_TAGS.courses, CACHE_TAGS.courseCategories, CACHE_TAGS.geo, CACHE_TAGS.exams, CACHE_TAGS.reviews],
         revalidate: CACHE_TTL.medium,
@@ -261,5 +263,6 @@ export const getCollegeOverviewLists = cached(
 );
 
 export async function countCollegesForFilter(filters: CollegeListFilters): Promise<number> {
+    if(filters.courseId) return (await listColleges({...filters,page:1,pageSize:1})).total;
     return countColleges(buildCollegeFilter(filters));
 }

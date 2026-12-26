@@ -1,0 +1,4678 @@
+{
+  "schemaVersion": 1,
+  "academicCycle": "2026–27",
+  "retrievedOn": "2026-12-27",
+  "sourceDirectory": "https://josaa.admissions.nic.in/applicant/seatmatrix/instituteview.aspx",
+  "directorySha256": "eee40b10374bd11c0e390a64901f36d38d33494231e984088e16efd41dbd465f",
+  "routeSource": "https://josaa.nic.in/josaa/",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0355",
+        "name": "Indian Institute of Technology Bhubaneswar",
+        "city": "Bhubaneswar",
+        "state": "Odisha",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitbbs.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0355): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "101",
+      "reportedInstituteName": "Indian Institute of Technology Bhubaneswar",
+      "reportedWebsite": "www.iitbbs.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=101",
+      "sourceSha256": "5e6eff7cd776d0ea306f5d28caaf7ee5cbbbac8cb15feddb41bfddd769b2d16e",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 8,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0306",
+        "name": "Indian Institute of Technology Bombay",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitb.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0306): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort.json"
+      },
+      "josaaInstituteCode": "102",
+      "reportedInstituteName": "Indian Institute of Technology Bombay",
+      "reportedWebsite": "www.iitb.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=102",
+      "sourceSha256": "bfb695ebf73ac0bb49cd40201ea8a13c399f0d0742f785a3b85eda355b918875",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 16,
+      "programmes": [
+        {
+          "programmeCode": "4101",
+          "reportedTitle": "Aerospace Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410U",
+          "reportedTitle": "Environmental Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4128",
+          "reportedTitle": "Metallurgical Engineering and Materials Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412I",
+          "reportedTitle": "Industrial Engineering and Operations Research (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4198",
+          "reportedTitle": "Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0184",
+        "name": "Indian Institute of Technology Mandi",
+        "city": "Mandi",
+        "state": "Himachal Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://iitmandi.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0184): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "103",
+      "reportedInstituteName": "Indian Institute of Technology Mandi",
+      "reportedWebsite": "www.iitmandi.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=103",
+      "sourceSha256": "572c506bc78514b7fa1fcb32c65b579a722c2d6f001c0110832c1c7c57307698",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 15,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410Y",
+          "reportedTitle": "B.Tech in General Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411D",
+          "reportedTitle": "B.Tech in Materials Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411E",
+          "reportedTitle": "B.Tech in Microelectronics & VLSI (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411F",
+          "reportedTitle": "B.Tech in Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4143",
+          "reportedTitle": "Bio Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "414C",
+          "reportedTitle": "Quantum Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "414D",
+          "reportedTitle": "Chemical Engineering with Data Analytics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "414E",
+          "reportedTitle": "Agricultural Engineering with Data Analytics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4181",
+          "reportedTitle": "Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-I-1074",
+        "name": "Indian Institute of Technology Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "officialWebsite": "https://home.iitd.ac.in/",
+        "exactSourceMarker": "(IR-E-I-1074): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort.json"
+      },
+      "josaaInstituteCode": "104",
+      "reportedInstituteName": "Indian Institute of Technology Delhi",
+      "reportedWebsite": "www.iitd.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=104",
+      "sourceSha256": "9894343d35714c2f25a15396fb82e68a8ddaf7dcea1bb1055261d39348d7da46",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 23,
+      "programmes": [
+        {
+          "programmeCode": "4105",
+          "reportedTitle": "Biotechnology and Biochemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4112",
+          "reportedTitle": "Electrical Engineering (Power and Automation) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411I",
+          "reportedTitle": "Abu Dhabi Campus - Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412T",
+          "reportedTitle": "Design (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412Z",
+          "reportedTitle": "Abu Dhabi Campus - Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4136",
+          "reportedTitle": "Production and Industrial Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4139",
+          "reportedTitle": "Textile Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413A",
+          "reportedTitle": "Abu Dhabi Campus - Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "414B",
+          "reportedTitle": "Abu Dhabi Campus - Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4192",
+          "reportedTitle": "Engineering and Computational Mechanics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4193",
+          "reportedTitle": "Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4198",
+          "reportedTitle": "Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0273",
+        "name": "Indian Institute of Technology Indore",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iiti.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0273): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "105",
+      "reportedInstituteName": "Indian Institute of Technology Indore",
+      "reportedWebsite": "www.iiti.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=105",
+      "sourceSha256": "81ab59be8ece69413d3982adfa1da9eca6a18f84c7ef4dd06f5b57cb4650c65e",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 12,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4128",
+          "reportedTitle": "Metallurgical Engineering and Materials Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412S",
+          "reportedTitle": "Biomedical Engineering and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413I",
+          "reportedTitle": "Space Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "414A",
+          "reportedTitle": "Environmental Economics and Sustainable Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0573",
+        "name": "Indian Institute of Technology Kharagpur",
+        "city": "Kharagpur",
+        "state": "West Bengal",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitkgp.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0573): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort.json"
+      },
+      "josaaInstituteCode": "106",
+      "reportedInstituteName": "Indian Institute of Technology Kharagpur",
+      "reportedWebsite": "www.iitkgp.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=106",
+      "sourceSha256": "709a2662a03b46ca88c9fd4b8f0868d05f4616358b602d7a33f5cde5d8f35ee4",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 24,
+      "programmes": [
+        {
+          "programmeCode": "4101",
+          "reportedTitle": "Aerospace Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4102",
+          "reportedTitle": "Agricultural and Food Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4105",
+          "reportedTitle": "Biotechnology and Biochemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4115",
+          "reportedTitle": "Electronics and Electrical Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4121",
+          "reportedTitle": "Instrumentation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4122",
+          "reportedTitle": "Manufacturing Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4133",
+          "reportedTitle": "Ocean Engineering and Naval Architecture (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4170",
+          "reportedTitle": "Industrial and Systems Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4185",
+          "reportedTitle": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4191",
+          "reportedTitle": "Biomedical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0013",
+        "name": "Indian Institute of Technology Hyderabad",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "ownership": "Government",
+        "officialWebsite": "https://iith.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0013): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "107",
+      "reportedInstituteName": "Indian Institute of Technology Hyderabad",
+      "reportedWebsite": "www.iith.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=107",
+      "sourceSha256": "1d1390e2176c546ab6ed4370c7b24874c6fe6e102b6799246e4e497cb125de1b",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 15,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410A",
+          "reportedTitle": "Computational Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410B",
+          "reportedTitle": "Industrial Chemistry (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410T",
+          "reportedTitle": "Electrical Engineering (IC Design and Technology) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4118",
+          "reportedTitle": "Engineering Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4161",
+          "reportedTitle": "Materials Science and Metallurgical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4185",
+          "reportedTitle": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4191",
+          "reportedTitle": "Biomedical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4199",
+          "reportedTitle": "Biotechnology and Bioinformatics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0395",
+        "name": "Indian Institute of Technology Jodhpur",
+        "city": "Jodhpur",
+        "state": "Rajasthan",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitj.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0395): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "108",
+      "reportedInstituteName": "Indian Institute of Technology Jodhpur",
+      "reportedWebsite": "www.iitj.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=108",
+      "sourceSha256": "068e6ca6db0738ba127a20b3d9ef01152f352ea291e77badc92fa4f2f5586431",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 13,
+      "programmes": [
+        {
+          "programmeCode": "4101",
+          "reportedTitle": "Aerospace Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4113",
+          "reportedTitle": "Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4141",
+          "reportedTitle": "Civil and Infrastructure Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4143",
+          "reportedTitle": "Bio Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4188",
+          "reportedTitle": "Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4193",
+          "reportedTitle": "Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-I-1075",
+        "name": "Indian Institute of Technology Kanpur",
+        "city": "Kanpur",
+        "state": "Uttar Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitk.ac.in/",
+        "exactSourceMarker": "(IR-E-I-1075): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort.json"
+      },
+      "josaaInstituteCode": "109",
+      "reportedInstituteName": "Indian Institute of Technology Kanpur",
+      "reportedWebsite": "www.iitk.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=109",
+      "sourceSha256": "713454c47bda7143b7c5612faf80dd7bd47f171c83ca2eaf1b20ab40c6a61e99",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 15,
+      "programmes": [
+        {
+          "programmeCode": "4101",
+          "reportedTitle": "Aerospace Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4103",
+          "reportedTitle": "Biological Sciences and Bioengineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4123",
+          "reportedTitle": "Materials Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412P",
+          "reportedTitle": "Intelligent Systems (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0456",
+        "name": "Indian Institute of Technology Madras",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitm.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0456): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort.json"
+      },
+      "josaaInstituteCode": "110",
+      "reportedInstituteName": "Indian Institute of Technology Madras",
+      "reportedWebsite": "www.iitm.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=110",
+      "sourceSha256": "f6dcab640b2e6bfa06bd628210b1df902cc41be077807dcd2c91b00c7f5f3877",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 18,
+      "programmes": [
+        {
+          "programmeCode": "4101",
+          "reportedTitle": "Aerospace Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411N",
+          "reportedTitle": "Biological Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412L",
+          "reportedTitle": "Artificial Intelligence and Data Analytics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412U",
+          "reportedTitle": "Computational Engineering and Mechanics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412V",
+          "reportedTitle": "Instrumentation and Biomedical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4132",
+          "reportedTitle": "Naval Architecture and Ocean Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0139",
+        "name": "Indian Institute of Technology Gandhinagar",
+        "city": "Gandhinagar",
+        "state": "Gujarat",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitgn.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0139): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "111",
+      "reportedInstituteName": "Indian Institute of Technology Gandhinagar",
+      "reportedWebsite": "www.iitgn.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=111",
+      "sourceSha256": "ca275f5ff0033b33d77ffb5905baa468813073b2a2bbe0edb1c484f9095af190",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 8,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412J",
+          "reportedTitle": "Integrated Circuit Design & Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4185",
+          "reportedTitle": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4193",
+          "reportedTitle": "Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0064",
+        "name": "Indian Institute of Technology Patna",
+        "city": "Patna",
+        "state": "Bihar",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitp.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0064): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "112",
+      "reportedInstituteName": "Indian Institute of Technology Patna",
+      "reportedWebsite": "www.iitp.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=112",
+      "sourceSha256": "35ee9c355d7ce035f60112b78c653230ec62818d22c7e0b3e39bad493ece4f03",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 32,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4108",
+          "reportedTitle": "Chemical Science and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4188",
+          "reportedTitle": "Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0560",
+        "name": "Indian Institute of Technology Roorkee",
+        "city": "Roorkee",
+        "state": "Uttarakhand",
+        "ownership": "Government",
+        "officialWebsite": "https://iitr.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0560): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort.json"
+      },
+      "josaaInstituteCode": "113",
+      "reportedInstituteName": "Indian Institute of Technology Roorkee",
+      "reportedWebsite": "www.iitr.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=113",
+      "sourceSha256": "350d44b6101b389498d74584e9e16a49ccdf325af6d1a5dd0ea1cfe63b791fc3",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 19,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4136",
+          "reportedTitle": "Production and Industrial Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4181",
+          "reportedTitle": "Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4194",
+          "reportedTitle": "Biosciences and Bioengineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4198",
+          "reportedTitle": "Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0205",
+        "name": "Indian Institute of Technology (Indian School of Mines)",
+        "city": "Dhanbad",
+        "state": "Jharkhand",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitism.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0205): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "114",
+      "reportedInstituteName": "Indian Institute of Technology (ISM) Dhanbad",
+      "reportedWebsite": "www.iitism.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=114",
+      "sourceSha256": "02953b730e95676abd0e762f6943577c3fdac3421240a543fd79706952330bd8",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 18,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4119",
+          "reportedTitle": "Environmental Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412Q",
+          "reportedTitle": "Geological Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412R",
+          "reportedTitle": "Geophysical Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4131",
+          "reportedTitle": "Mining Machinery Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4134",
+          "reportedTitle": "Petroleum Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4189",
+          "reportedTitle": "Mineral and Metallurgical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0378",
+        "name": "Indian Institute of Technology Ropar",
+        "city": "Rupnagar",
+        "state": "Punjab",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitrpr.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0378): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "115",
+      "reportedInstituteName": "Indian Institute of Technology Ropar",
+      "reportedWebsite": "www.iitrpr.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=115",
+      "sourceSha256": "676287038f6e6c7d72c58a1838a3e70d45d6d1b874eec7da167421ecfef69374",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 12,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4118",
+          "reportedTitle": "Engineering Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411G",
+          "reportedTitle": "Artificial Intelligence and Data Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412W",
+          "reportedTitle": "Digital Agriculture (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413B",
+          "reportedTitle": "Electrical Engineering (Integrated Circuit Design and Technology) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0701",
+        "name": "Indian Institute of Technology (Banaras Hindu University) Varanasi",
+        "city": "Varanasi",
+        "state": "Uttar Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitbhu.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0701): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "116",
+      "reportedInstituteName": "Indian Institute of Technology (BHU) Varanasi",
+      "reportedWebsite": "www.iitbhu.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=116",
+      "sourceSha256": "4060de1762f8826e41115a79c82dc656f04c6fcbbd367c0c2abe02207d789fec",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 17,
+      "programmes": [
+        {
+          "programmeCode": "4106",
+          "reportedTitle": "Ceramic Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410B",
+          "reportedTitle": "Industrial Chemistry (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4113",
+          "reportedTitle": "Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4126",
+          "reportedTitle": "Metallurgical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412M",
+          "reportedTitle": "Biochemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412O",
+          "reportedTitle": "Materials Science and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4173",
+          "reportedTitle": "Pharmaceutical Engineering & Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4191",
+          "reportedTitle": "Biomedical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0053",
+        "name": "Indian Institute of Technology Guwahati",
+        "city": "Guwahati",
+        "state": "Assam",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitg.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0053): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "117",
+      "reportedInstituteName": "Indian Institute of Technology Guwahati",
+      "reportedWebsite": "www.iitg.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=117",
+      "sourceSha256": "028f7ab7d5b8680ee63b484df09078f916c648f20745cf75e7d96bdb4ac806c5",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 12,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4108",
+          "reportedTitle": "Chemical Science and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4116",
+          "reportedTitle": "Electronics and Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4181",
+          "reportedTitle": "Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4194",
+          "reportedTitle": "Biosciences and Bioengineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4198",
+          "reportedTitle": "Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0946",
+        "name": "Indian Institute of Technology Bhilai",
+        "city": "Durg",
+        "state": "Chhattisgarh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iitbhilai.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0946): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "118",
+      "reportedInstituteName": "Indian Institute of Technology Bhilai",
+      "reportedWebsite": "https://www.iitbhilai.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=118",
+      "sourceSha256": "7a9e768fbe00de06d0a288be86095514af1c5cf4b156d5af9d89cb183c0ab097",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 7,
+      "programmes": [
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4161",
+          "reportedTitle": "Materials Science and Metallurgical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4178",
+          "reportedTitle": "Mechatronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4181",
+          "reportedTitle": "Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-iit-goa",
+        "name": "Indian Institute of Technology Goa",
+        "city": "Ponda",
+        "state": "Goa",
+        "ownership": "Government",
+        "officialWebsite": "https://iitgoa.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-iit-goa): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf. Campus: https://iitgoa.ac.in/contact/.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "119",
+      "reportedInstituteName": "Indian Institute of Technology Goa",
+      "reportedWebsite": "www.iitgoa.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=119",
+      "sourceSha256": "9eca5d81aad9e2b06e11833a77ebb6bd2c021b2e9fc9240074cafba83a04d641",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 4,
+      "programmes": [
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-iit-tirupati",
+        "name": "Indian Institute of Technology Tirupati",
+        "city": "Yerpedu",
+        "state": "Andhra Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://iittp.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-iit-tirupati): https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2042312.pdf#page=1. Campus: https://www.iittp.ac.in/hostel/contact.php.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "121",
+      "reportedInstituteName": "Indian Institute of Technology Tirupati",
+      "reportedWebsite": "www.iittp.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=121",
+      "sourceSha256": "0f52e90b5cde9351eecf9a1a2f46d478284392a1038325e270e276e3887dcefe",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0906",
+        "name": "Indian Institute of Technology Jammu",
+        "city": "Jammu",
+        "state": "Jammu and Kashmir",
+        "ownership": "Government",
+        "officialWebsite": "https://iitjammu.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0906): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "122",
+      "reportedInstituteName": "Indian Institute of Technology Jammu",
+      "reportedWebsite": "https://iitjammu.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=122",
+      "sourceSha256": "6a1aaa9880e5c88bed89a14f9372378c118ac445f706e510eb1ee5f053860f4e",
+      "admissionRoute": "JEE Advanced 2026 and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 9,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4147",
+          "reportedTitle": "Unified Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4180",
+          "reportedTitle": "Materials and Metallurgical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0374",
+        "name": "Dr. B R Ambedkar National Institute of Technology, Jalandhar",
+        "city": "Jalandhar",
+        "state": "Punjab",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitj.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0374): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "201",
+      "reportedInstituteName": "Dr. B R Ambedkar National Institute of Technology, Jalandhar",
+      "reportedWebsite": "www.nitj.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=201",
+      "sourceSha256": "dc2424f42b3f51b3a09933dea55325d45fe9d454904e95b586306844c2b81d14",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 15,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410V",
+          "reportedTitle": "Electronics and VLSI Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4139",
+          "reportedTitle": "Textile Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4148",
+          "reportedTitle": "Instrumentation and Control Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4149",
+          "reportedTitle": "Industrial and Production Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4185",
+          "reportedTitle": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4187",
+          "reportedTitle": "Data Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0410",
+        "name": "Malaviya National Institute of Technology",
+        "city": "Jaipur",
+        "state": "Rajasthan",
+        "ownership": "Government",
+        "officialWebsite": "https://www.mnit.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0410): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "202",
+      "reportedInstituteName": "Malaviya National Institute of Technology Jaipur",
+      "reportedWebsite": "www.mnit.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=202",
+      "sourceSha256": "03461202f04311c10c80b7a89578713d63945b0461ddab3846b6d909ea5a0069",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 11,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411G",
+          "reportedTitle": "Artificial Intelligence and Data Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-A-U-0284",
+        "name": "Maulana Azad National Institute of Technology",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.manit.ac.in/",
+        "exactSourceMarker": "(IR-A-U-0284): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html.",
+        "manifest": "nirf-2025-cohort-4.json"
+      },
+      "josaaInstituteCode": "203",
+      "reportedInstituteName": "Maulana Azad National Institute of Technology Bhopal",
+      "reportedWebsite": "www.manit.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=203",
+      "sourceSha256": "3190e000a7d8495682935242b6e3d32b8fccb83371bb3eeeabfa47502948f633",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 13,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412X",
+          "reportedTitle": "Energy and Electrical Vehicle Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413N",
+          "reportedTitle": "Electrical Engineering with E Mobility (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4180",
+          "reportedTitle": "Materials and Metallurgical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-agartala",
+        "name": "National Institute of Technology Agartala",
+        "city": "Jirania",
+        "state": "Tripura",
+        "ownership": "Government",
+        "officialWebsite": "https://nita.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-agartala): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nita.ac.in/.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "205",
+      "reportedInstituteName": "National Institute of Technology Agartala",
+      "reportedWebsite": "www.nita.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=205",
+      "sourceSha256": "c363242dc530d9f815a66759a84c7240aabb83bf16f47e19c3b1161fb6c5eaed",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 14,
+      "programmes": [
+        {
+          "programmeCode": "4105",
+          "reportedTitle": "Biotechnology and Biochemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4142",
+          "reportedTitle": "Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4145",
+          "reportedTitle": "Production Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-A-U-0263",
+        "name": "National Institute of Technology Calicut",
+        "city": "Kozhikode",
+        "state": "Kerala",
+        "ownership": "Government",
+        "officialWebsite": "https://nitc.ac.in/",
+        "exactSourceMarker": "(IR-A-U-0263): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html.",
+        "manifest": "nirf-2025-cohort-2.json"
+      },
+      "josaaInstituteCode": "206",
+      "reportedInstituteName": "National Institute of Technology Calicut",
+      "reportedWebsite": "http://www.nitc.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=206",
+      "sourceSha256": "c5fbf4493351a0de9be36d44d9c5de54131af022d8793cabc51224ecfd1dbb8d",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 13,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4123",
+          "reportedTitle": "Materials Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4145",
+          "reportedTitle": "Production Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4198",
+          "reportedTitle": "Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0577",
+        "name": "National Institute of Technology Durgapur",
+        "city": "Durgapur",
+        "state": "West Bengal",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitdgp.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0577): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "208",
+      "reportedInstituteName": "National Institute of Technology Durgapur",
+      "reportedWebsite": "www.nitdgp.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=208",
+      "sourceSha256": "e19067b03b29819c2b5c0302d21a5f34898dcbbee94ceae7102033b6c1a5e6cd",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 12,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411F",
+          "reportedTitle": "B.Tech in Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-goa",
+        "name": "National Institute of Technology Goa",
+        "city": "Cuncolim",
+        "state": "Goa",
+        "ownership": "Government",
+        "officialWebsite": "https://nitgoa.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-goa): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitgoa.ac.in/about.html.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "209",
+      "reportedInstituteName": "National Institute of Technology Goa",
+      "reportedWebsite": "www.nitgoa.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=209",
+      "sourceSha256": "6f2fadab2fae3c7caf7c96aa14ce7b39bec8a455d74f98a3a811b435bf0a9fb1",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 5,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0189",
+        "name": "National Institute of Technology Hamirpur",
+        "city": "Hamirpur",
+        "state": "Himachal Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://web.nith.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0189): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "210",
+      "reportedInstituteName": "National Institute of Technology Hamirpur",
+      "reportedWebsite": "www.nith.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=210",
+      "sourceSha256": "9ffc3923db5105fb416932ab5152933dca0c5ed31c8bfeaa6161d92db6b0955f",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 12,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4123",
+          "reportedTitle": "Materials Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0237",
+        "name": "National Institute of Technology Karnataka, Surathkal",
+        "city": "Surathkal",
+        "state": "Karnataka",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitk.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0237): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "211",
+      "reportedInstituteName": "National Institute of Technology Karnataka, Surathkal",
+      "reportedWebsite": "www.nitk.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=211",
+      "sourceSha256": "f48240863d704752fce935f964dde83995007b3f6cf6fdf1d2248ed115cd7810",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 11,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410Q",
+          "reportedTitle": "Computational and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4185",
+          "reportedTitle": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0619",
+        "name": "National Institute of Technology Meghalaya",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitm.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0619): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "212",
+      "reportedInstituteName": "National Institute of Technology Meghalaya",
+      "reportedWebsite": "www.nitm.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=212",
+      "sourceSha256": "b3163659aa973be9143fb4ab42eff9e82b6e17bb35dc7f96263efecb4f90fbe9",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 5,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-nagaland",
+        "name": "National Institute of Technology Nagaland",
+        "city": "Chumukedima",
+        "state": "Nagaland",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitnagaland.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-nagaland): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://www.nitnagaland.ac.in/.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "213",
+      "reportedInstituteName": "National Institute of Technology Nagaland",
+      "reportedWebsite": "https://nitnagaland.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=213",
+      "sourceSha256": "a58f41eddc4c1b4f132d3cd73193a0a9490c767338593699a39e5539d98c5b62",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4142",
+          "reportedTitle": "Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-A-U-0072",
+        "name": "National Institute of Technology Patna",
+        "city": "Patna",
+        "state": "Bihar",
+        "ownership": "Government",
+        "officialWebsite": "https://nitp.ac.in/",
+        "exactSourceMarker": "(IR-A-U-0072): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html.",
+        "manifest": "nirf-2025-cohort-2.json"
+      },
+      "josaaInstituteCode": "214",
+      "reportedInstituteName": "National Institute of Technology Patna",
+      "reportedWebsite": "www.nitp.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=214",
+      "sourceSha256": "0afba1acd6f92bbd0057b146679ce257c14c108e760ee4ae40cc15f3f98d72eb",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 18,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411B",
+          "reportedTitle": "Mechatronics and Automation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411H",
+          "reportedTitle": "Electronics Engineering (VLSI Design and Technology) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4188",
+          "reportedTitle": "Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0092",
+        "name": "National Institute of Technology, Raipur",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "ownership": "Government",
+        "officialWebsite": "https://nitrr.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0092): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "216",
+      "reportedInstituteName": "National Institute of Technology Raipur",
+      "reportedWebsite": "www.nitrr.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=216",
+      "sourceSha256": "f44adddfe1338100e5260d4aa4c4e4875183df338b475b901e0949d7a0590b75",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 12,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4152",
+          "reportedTitle": "Bio Medical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-sikkim",
+        "name": "National Institute of Technology Sikkim",
+        "city": "Ravangla",
+        "state": "Sikkim",
+        "ownership": "Government",
+        "officialWebsite": "https://nitsikkim.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-sikkim): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitsikkim.ac.in/institute/about/campus.php.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "217",
+      "reportedInstituteName": "National Institute of Technology Sikkim",
+      "reportedWebsite": "www.nitsikkim.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=217",
+      "sourceSha256": "a7b8c146f87302410fcbef674e0c3d7bfa434b41d27844c14a0a58a69367b291",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410P",
+          "reportedTitle": "Artificial Intelligence and Machine Learning (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-arunachal-pradesh",
+        "name": "National Institute of Technology Arunachal Pradesh",
+        "city": "Jote",
+        "state": "Arunachal Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitap.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-arunachal-pradesh): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://www.nitap.ac.in/institute/establishment/.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "218",
+      "reportedInstituteName": "National Institute of Technology Arunachal Pradesh",
+      "reportedWebsite": "https://www.nitap.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=218",
+      "sourceSha256": "f0d65ae711dc004d0e685eebe3b3b851286afcaddc472f28a5c45008caca4086",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4194",
+          "reportedTitle": "Biosciences and Bioengineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0207",
+        "name": "National Institute of Technology, Jamshedpur",
+        "city": "Jamshedpur",
+        "state": "Jharkhand",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitjsr.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0207): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "219",
+      "reportedInstituteName": "National Institute of Technology, Jamshedpur",
+      "reportedWebsite": "www.nitjsr.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=219",
+      "sourceSha256": "78981cb1f180ba5eb0cec36aeeeb3ac3a2a29d628b6015e12afa11c909c2acef",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 8,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4136",
+          "reportedTitle": "Production and Industrial Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4192",
+          "reportedTitle": "Engineering and Computational Mechanics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-manipur",
+        "name": "National Institute of Technology Manipur",
+        "city": "Imphal",
+        "state": "Manipur",
+        "ownership": "Government",
+        "officialWebsite": "https://nitmanipur.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-manipur): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitmanipur.ac.in/DisplayPage.aspx?page=ckaeeq.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "221",
+      "reportedInstituteName": "National Institute of Technology, Manipur",
+      "reportedWebsite": "www.nitmanipur.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=221",
+      "sourceSha256": "14c7cec6b43c4aa3da651028c4ab48867bc2d3a14aedb2b042455c2e5f259317",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 10,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-mizoram",
+        "name": "National Institute of Technology Mizoram",
+        "city": "Aizawl",
+        "state": "Mizoram",
+        "ownership": "Government",
+        "officialWebsite": "https://nitmz.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-mizoram): https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13. Campus: https://nitmz.ac.in/the-institute/campus-details/.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "222",
+      "reportedInstituteName": "National Institute of Technology, Mizoram",
+      "reportedWebsite": "www.nitmz.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=222",
+      "sourceSha256": "b17210964f5e60f3d09e003cc47f965b29a4f5c243b9e319401af4095134afed",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 7,
+      "programmes": [
+        {
+          "programmeCode": "4108",
+          "reportedTitle": "Chemical Science and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0357",
+        "name": "National Institute of Technology Rourkela",
+        "city": "Rourkela",
+        "state": "Odisha",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitrkl.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0357): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "223",
+      "reportedInstituteName": "National Institute of Technology, Rourkela",
+      "reportedWebsite": "www.nitrkl.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=223",
+      "sourceSha256": "665f112fca6a3e9840eb1101ccf8f2d6f26df104adbf6d760a8c78072622ee42",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 24,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4106",
+          "reportedTitle": "Ceramic Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411F",
+          "reportedTitle": "B.Tech in Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4142",
+          "reportedTitle": "Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4152",
+          "reportedTitle": "Bio Medical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4155",
+          "reportedTitle": "Industrial Design (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4169",
+          "reportedTitle": "Food Process Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4185",
+          "reportedTitle": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0055",
+        "name": "National Institute of Technology Silchar",
+        "city": "Silchar",
+        "state": "Assam",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nits.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0055): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "224",
+      "reportedInstituteName": "National Institute of Technology, Silchar",
+      "reportedWebsite": "www.nits.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=224",
+      "sourceSha256": "5e2eff5df695ea76ea6a7211be68049ed8287c416a135beb03980b7392d14ee0",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4142",
+          "reportedTitle": "Electronics and Instrumentation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0197",
+        "name": "National Institute of Technology Srinagar",
+        "city": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "ownership": "Government",
+        "officialWebsite": "https://nitsri.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0197): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "225",
+      "reportedInstituteName": "National Institute of Technology, Srinagar",
+      "reportedWebsite": "https://nitsri.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=225",
+      "sourceSha256": "4935fe682cac76012aca860cba0f29e52230e330db5f14f437d04fe8da6da26f",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 8,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0467",
+        "name": "National Institute of Technology Tiruchirappalli",
+        "city": "Tiruchirappalli",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitt.edu/",
+        "exactSourceMarker": "(IR-E-U-0467): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "226",
+      "reportedInstituteName": "National Institute of Technology, Tiruchirappalli",
+      "reportedWebsite": "www.nitt.edu",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=226",
+      "sourceSha256": "e770cf91d7b5a69c3990758b0be9c3bdee07ff335a16a4c0dc39a99de8b17ec6",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 10,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4145",
+          "reportedTitle": "Production Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4148",
+          "reportedTitle": "Instrumentation and Control Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-uttarakhand",
+        "name": "National Institute of Technology Uttarakhand",
+        "city": "Srinagar",
+        "state": "Uttarakhand",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nituk.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-uttarakhand): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24. Campus: https://nituk.ac.in/uploads/topics/17779540264695.pdf#page=1.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "227",
+      "reportedInstituteName": "National Institute of Technology, Uttarakhand",
+      "reportedWebsite": "www.nituk.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=227",
+      "sourceSha256": "f2f7a295b2bd1ac49374ae8da0184e9b462ef7e188c92a8b04c4975531ce2de7",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 5,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0025",
+        "name": "National Institute of Technology Warangal",
+        "city": "Warangal",
+        "state": "Telangana",
+        "ownership": "Government",
+        "officialWebsite": "https://www.nitw.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0025): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "228",
+      "reportedInstituteName": "National Institute of Technology, Warangal",
+      "reportedWebsite": "www.nitw.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=228",
+      "sourceSha256": "7d4f935f74232bfb3a7bec969cd46c0d30525b69594b1e778841ed307d657795",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 17,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410Z",
+          "reportedTitle": "Electronics and Communication Engineering (VLSI Design and Technology) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "412F",
+          "reportedTitle": "Computer Science and Engineering ( Artificial Intelligence & Data Science) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413O",
+          "reportedTitle": "Electrical and Electronics Engineering (Electric Mobility) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0334",
+        "name": "Visvesvaraya National Institute of Technology, Nagpur",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "ownership": "Government",
+        "officialWebsite": "https://www.vnit.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0334): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-3.json"
+      },
+      "josaaInstituteCode": "230",
+      "reportedInstituteName": "Visvesvaraya National Institute of Technology, Nagpur",
+      "reportedWebsite": "www.vnit.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=230",
+      "sourceSha256": "0833b33f5e144707dba0429f562de2ce092abc33e389c3642ef9a0970e30e636",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 14,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4117",
+          "reportedTitle": "Engineering Physics (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411H",
+          "reportedTitle": "Electronics Engineering (VLSI Design and Technology) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413Y",
+          "reportedTitle": "Chemical Technology (Bioprocess Technology) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413Z",
+          "reportedTitle": "Computer Science and Engineering (Artificial Intelligence and Data Science) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nit-andhra-pradesh",
+        "name": "National Institute of Technology Andhra Pradesh",
+        "city": "Tadepalligudem",
+        "state": "Andhra Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://nitandhra.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nit-andhra-pradesh): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24. Campus: https://nitandhra.ac.in/main/contact.php.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "231",
+      "reportedInstituteName": "National Institute of Technology, Andhra Pradesh",
+      "reportedWebsite": "www.nitandhra.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=231",
+      "sourceSha256": "e2fc357dff566613c5dce32d5146ac8ddd7a6e4adf699c54ff3d7d0d9f513796",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 8,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-A-U-0584",
+        "name": "Indian Institute of Engineering Science and Technology, Shibpur",
+        "city": "Howrah",
+        "state": "West Bengal",
+        "ownership": "Government",
+        "officialWebsite": "https://www.iiests.ac.in/en",
+        "exactSourceMarker": "(IR-A-U-0584): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html.",
+        "manifest": "nirf-2025-cohort-2.json"
+      },
+      "josaaInstituteCode": "232",
+      "reportedInstituteName": "Indian Institute of Engineering Science and Technology, Shibpur",
+      "reportedWebsite": "www.iiests.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=232",
+      "sourceSha256": "d001559ec4cf346798d0779ea46e5919694300a76da13eb73d4971c445d9123f",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 14,
+      "programmes": [
+        {
+          "programmeCode": "4101",
+          "reportedTitle": "Aerospace Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4130",
+          "reportedTitle": "Mining Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4153",
+          "reportedTitle": "Electronics and Telecommunication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4156",
+          "reportedTitle": "Metallurgy and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-iiitdm-kurnool",
+        "name": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+        "city": "Kurnool",
+        "state": "Andhra Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://iiitk.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-iiitdm-kurnool): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf. Campus: https://iiitk.ac.in/Contact-Us/page.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "317",
+      "reportedInstituteName": "Indian Institute of Information Technology Design & Manufacturing Kurnool, Andhra Pradesh",
+      "reportedWebsite": "www.iiitk.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=317",
+      "sourceSha256": "9b74c089aebe8420d5093b3fddf424f08a607f1a956f9ea2a5f20ebd4e43f545",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 8,
+      "programmes": [
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4174",
+          "reportedTitle": "Electronics and Communication Engineering with specialization in Design and Manufacturing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4175",
+          "reportedTitle": "Mechanical Engineering with specialization in Design and Manufacturing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4188",
+          "reportedTitle": "Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0050",
+        "name": "Assam University-Silchar",
+        "city": "Silchar",
+        "state": "Assam",
+        "ownership": "Government",
+        "officialWebsite": "https://www.aus.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0050): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "401",
+      "reportedInstituteName": "Assam University, Silchar",
+      "reportedWebsite": "www.aus.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=401",
+      "sourceSha256": "f2e8e6f0c7d554c65d7ecff0925048f05726cfbf7eb861f5a2db41d430c23327",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 3,
+      "programmes": [
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4168",
+          "reportedTitle": "Agricultural Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0202",
+        "name": "Birla Institute of Technology",
+        "city": "Ranchi",
+        "state": "Jharkhand",
+        "ownership": "Private",
+        "officialWebsite": "https://www.bitmesra.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0202): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "402",
+      "reportedInstituteName": "Birla Institute of Technology, Mesra, Ranchi",
+      "reportedWebsite": "www.bitmesra.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=402",
+      "sourceSha256": "b47cf29908994c7a5f668562fceea485fe7bc2a4b44b3b6439b38e36a0734f7a",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 13,
+      "programmes": [
+        {
+          "programmeCode": "4104",
+          "reportedTitle": "Bio Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "410W",
+          "reportedTitle": "Computer Science and Engineering (Artificial Intelligence and Machine Learning) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4136",
+          "reportedTitle": "Production and Industrial Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4144",
+          "reportedTitle": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4167",
+          "reportedTitle": "Food Engineering and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0085",
+        "name": "Guru Ghasidas Vishwavidyalaya",
+        "city": "Bilaspur",
+        "state": "Chhattisgarh",
+        "ownership": "Government",
+        "officialWebsite": "https://ggu.ac.in/",
+        "exactSourceMarker": "(IR-P-U-0085): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "406",
+      "reportedInstituteName": "School of Studies of Engineering and Technology, Guru Ghasidas Vishwavidyalaya, Bilaspur",
+      "reportedWebsite": "https://www.ggu.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=406",
+      "sourceSha256": "d6fce2b33e196171688d904b6011adbc56c7b5720434dccc93b60e83729cea10",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 10,
+      "programmes": [
+        {
+          "programmeCode": "4107",
+          "reportedTitle": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "413F",
+          "reportedTitle": "Animation and VFX (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4149",
+          "reportedTitle": "Industrial and Production Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4188",
+          "reportedTitle": "Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0345",
+        "name": "Mizoram University",
+        "city": "Aizawl",
+        "state": "Mizoram",
+        "ownership": "Government",
+        "officialWebsite": "https://mzu.edu.in/",
+        "exactSourceMarker": "(IR-O-U-0345): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "411",
+      "reportedInstituteName": "Mizoram University, Aizawl",
+      "reportedWebsite": "www.mzu.edu.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=411",
+      "sourceSha256": "0309203bbef8209f5b9ea15300c06dc7387324da9458f814c0b0df3f58e3b777",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4151",
+          "reportedTitle": "Computer Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0056",
+        "name": "Tezpur University",
+        "city": "Tezpur",
+        "state": "Assam",
+        "ownership": "Government",
+        "officialWebsite": "https://www.tezu.ernet.in/",
+        "exactSourceMarker": "(IR-O-U-0056): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "412",
+      "reportedInstituteName": "School of Engineering, Tezpur University, Napaam, Tezpur",
+      "reportedWebsite": "www.tezu.ernet.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=412",
+      "sourceSha256": "6674fa1588f619805d128e9bf2961335682b009e45d93a9e5f4356cad381cea2",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 13,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4167",
+          "reportedTitle": "Food Engineering and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-cit-kokrajhar",
+        "name": "Central Institute of Technology Kokrajhar",
+        "city": "Kokrajhar",
+        "state": "Assam",
+        "ownership": "Government",
+        "officialWebsite": "https://www.cit.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-cit-kokrajhar): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://cit.ac.in/index.php/institute-contact.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "425",
+      "reportedInstituteName": "Central institute of Technology Kokrajar, Assam",
+      "reportedWebsite": "www.cit.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=425",
+      "sourceSha256": "a5e4e30aee5e52666928fead7f53cd6f94417c202dd063306f745535e9ddfafa",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 5,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4121",
+          "reportedTitle": "Instrumentation Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4167",
+          "reportedTitle": "Food Engineering and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0392",
+        "name": "Central University of Rajasthan",
+        "city": "Kishangarh",
+        "state": "Rajasthan",
+        "ownership": "Government",
+        "officialWebsite": "https://curaj.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0392): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "manifest": "nirf-2025-cohort-5.json"
+      },
+      "josaaInstituteCode": "428",
+      "reportedInstituteName": "Central University of Rajasthan, Rajasthan",
+      "reportedWebsite": "www.curaj.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=428",
+      "sourceSha256": "73a9b25699c4002ca7cf7a1e8f21cf150c84d8ae34b8230424ece8be8263901c",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 3,
+      "programmes": [
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4152",
+          "reportedTitle": "Bio Medical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-S-8898",
+        "name": "National Institute of Food Technology, Enterprenurship & Management",
+        "city": "Sonipat",
+        "state": "Haryana",
+        "ownership": "Government",
+        "officialWebsite": "https://www.niftem.ac.in/",
+        "exactSourceMarker": "(IR-G-S-8898): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "manifest": "nirf-2025-cohort-4.json"
+      },
+      "josaaInstituteCode": "430",
+      "reportedInstituteName": "National Institute of Food Technology Entrepreneurship and Management, Kundli",
+      "reportedWebsite": "www.niftem.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=430",
+      "sourceSha256": "f1ffd619fad27b544a9f3c4d316344418c7f94e46596b4fea527343f1cdf5c7b",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 1,
+      "programmes": [
+        {
+          "programmeCode": "4183",
+          "reportedTitle": "Food Technology and Management (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-C-45375",
+        "name": "National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)",
+        "city": "Thanjavur",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "officialWebsite": "https://niftem-t.ac.in/",
+        "exactSourceMarker": "(IR-G-C-45375): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "manifest": "nirf-2025-cohort-4.json"
+      },
+      "josaaInstituteCode": "431",
+      "reportedInstituteName": "National Institute of Food Technology Entrepreneurship and Management, Thanjavur",
+      "reportedWebsite": "http://niftem-t.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=431",
+      "sourceSha256": "c527d71b6129f0d0eea2a9be2da395b03785396bdcecc1d1b7a53b1f0e50f389",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 1,
+      "programmes": [
+        {
+          "programmeCode": "4164",
+          "reportedTitle": "Food Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-nerist",
+        "name": "North Eastern Regional Institute of Science and Technology",
+        "city": "Nirjuli",
+        "state": "Arunachal Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://nerist.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-nerist): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://nerist.ac.in/about-us/.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "432",
+      "reportedInstituteName": "North Eastern Regional Institute of Science and Technology, Nirjuli-791109 (Itanagar),Arunachal Pradesh",
+      "reportedWebsite": "https://nerist.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=432",
+      "sourceSha256": "8fe234e727c6125bd7483cac7ba6c0c0738db5d2b1ceddffdf99bc44efd0097e",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4125",
+          "reportedTitle": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4168",
+          "reportedTitle": "Agricultural Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-north-eastern-hill-university",
+        "name": "North-Eastern Hill University",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "ownership": "Government",
+        "officialWebsite": "https://nehu.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-north-eastern-hill-university): https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402. Campus: https://nehu.ac.in/contact-us.",
+        "manifest": "official-institution-identities-1.json"
+      },
+      "josaaInstituteCode": "436",
+      "reportedInstituteName": "North-Eastern Hill University, Shillong",
+      "reportedWebsite": "https://nehu.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=436",
+      "sourceSha256": "530f42739a4b0c58781a89274767f0c47bcd9753f1bd175d1331ad81b73e85d7",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 4,
+      "programmes": [
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4146",
+          "reportedTitle": "Information Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4191",
+          "reportedTitle": "Biomedical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4198",
+          "reportedTitle": "Energy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-jammu",
+        "name": "Central University of Jammu",
+        "city": "Bagla",
+        "state": "Jammu and Kashmir",
+        "ownership": "Government",
+        "officialWebsite": "https://www.cujammu.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-central-university-jammu): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://www.cujammu.ac.in/en/contactus/.",
+        "manifest": "official-institution-identities-3.json"
+      },
+      "josaaInstituteCode": "437",
+      "reportedInstituteName": "Central University of Jammu",
+      "reportedWebsite": "https://www.cujammu.ac.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=437",
+      "sourceSha256": "8c47110e509f7e73b9ed790103d4158a514784451564f9dde207b90b3ebc723d",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 5,
+      "programmes": [
+        {
+          "programmeCode": "410I",
+          "reportedTitle": "Electronics and Communication Engineering (Avionics) (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4124",
+          "reportedTitle": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4195",
+          "reportedTitle": "Computer Science and Engineering with specialization in Cyber Security (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-dr-harisingh-gour-vishwavidyalaya",
+        "name": "Dr. Harisingh Gour Vishwavidyalaya",
+        "city": "Sagar",
+        "state": "Madhya Pradesh",
+        "ownership": "Government",
+        "officialWebsite": "https://www.dhsgsu.edu.in/",
+        "exactSourceMarker": "Official institution identity (issuer-dr-harisingh-gour-vishwavidyalaya): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://www.dhsgsu.edu.in/index.php/en/contact-us-main.",
+        "manifest": "official-institution-identities-3.json"
+      },
+      "josaaInstituteCode": "438",
+      "reportedInstituteName": "Institute of Engineering and Technology, Dr. H. S. Gour University. Sagar (A Central University)",
+      "reportedWebsite": "https://dhsgsu.edu.in/",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=438",
+      "sourceSha256": "79576cf19fd6e005c027042f0547da5f810694b6894e319bd76afd115a1df02c",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 6,
+      "programmes": [
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4114",
+          "reportedTitle": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411O",
+          "reportedTitle": "Aeronautical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411P",
+          "reportedTitle": "Dairy Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411Q",
+          "reportedTitle": "Fashion and Apparel Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4167",
+          "reportedTitle": "Food Engineering and Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-haryana",
+        "name": "Central University of Haryana",
+        "city": "Mahendragarh",
+        "state": "Haryana",
+        "ownership": "Government",
+        "officialWebsite": "https://www.cuh.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-central-university-haryana): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://www.cuh.ac.in/contact.aspx.",
+        "manifest": "official-institution-identities-3.json"
+      },
+      "josaaInstituteCode": "439",
+      "reportedInstituteName": "Central University of Haryana",
+      "reportedWebsite": "https://www.cuh.ac.in",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=439",
+      "sourceSha256": "92af7fb8e07b4278399f3e8a6dc808d170d30e35447c7f8ada028f184c3a1fe6",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 4,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "411A",
+          "reportedTitle": "Printing and Packaging Technology (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-central-university-jharkhand",
+        "name": "Central University of Jharkhand",
+        "city": "Cheri-Manatu",
+        "state": "Jharkhand",
+        "ownership": "Government",
+        "officialWebsite": "https://cuj.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-central-university-jharkhand): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://cuj.ac.in/contact-us.php.",
+        "manifest": "official-institution-identities-2.json"
+      },
+      "josaaInstituteCode": "444",
+      "reportedInstituteName": "CU Jharkhand",
+      "reportedWebsite": "https://cuj.ac.in/index.php",
+      "sourceUrl": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=444",
+      "sourceSha256": "f45ac0c38cd84c785250b4341fc00ebac276b14c79ed9a32b3e25caf4be634b0",
+      "admissionRoute": "JEE Main 2026 (B.E./B.Tech. paper) and JoSAA 2026",
+      "totalDistinctProgrammeCodes": 4,
+      "programmes": [
+        {
+          "programmeCode": "4109",
+          "reportedTitle": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4110",
+          "reportedTitle": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4111",
+          "reportedTitle": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        },
+        {
+          "programmeCode": "4127",
+          "reportedTitle": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "degree": "Bachelor of Technology",
+          "durationMonths": 48
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-26",
+  "scope": "Exact reviewed degree-family directory associations only; no inferred generic programme rows, mixed integrated degrees, B.E., PGDM, M.S. (Pharm.) or standalone LLB equivalence.",
+  "families": [
+    {
+      "label": "B.Tech",
+      "root": {
+        "slug": "b-tech",
+        "name": "Bachelor of Technology (B.Tech)",
+        "level": "Undergraduate",
+        "categoryName": "Engineering",
+        "relationNames": [
+          "Bachelor of Technology (B.Tech)",
+          "B.Tech",
+          "B.Tech.",
+          "Bachelor of Technology"
+        ]
+      },
+      "members": [
+        {
+          "slug": "b-tech-cse",
+          "name": "B.Tech Computer Science & Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech Computer Science & Engineering",
+            "B.Tech. in Computer Science & Engineering",
+            "B.Tech. in Computer Science and Engineering"
+          ]
+        },
+        {
+          "slug": "b-tech-aerospace",
+          "name": "B.Tech. in Aerospace Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech. in Aerospace Engineering"
+          ]
+        },
+        {
+          "slug": "b-tech-mechanical",
+          "name": "B.Tech. in Mechanical Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech. in Mechanical Engineering",
+            "Bachelor of Technology (Mechanical Engineering)"
+          ]
+        },
+        {
+          "slug": "b-tech-electrical",
+          "name": "B.Tech. in Electrical Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech. in Electrical Engineering"
+          ]
+        },
+        {
+          "slug": "b-tech-ai-ds",
+          "name": "B.Tech Artificial Intelligence & Data Science",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech Artificial Intelligence & Data Science"
+          ]
+        },
+        {
+          "slug": "b-tech-agricultural-engineering",
+          "name": "B.Tech. (Agricultural Engineering)",
+          "level": "Undergraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "B.Tech. (Agricultural Engineering)",
+            "B.Tech. Agricultural Engineering"
+          ]
+        },
+        {
+          "slug": "b-tech-food-technology",
+          "name": "B.Tech. (Food Technology)",
+          "level": "Undergraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "B.Tech. (Food Technology)",
+            "B.Tech. Food Technology",
+            "BTech (Food Technology)"
+          ]
+        },
+        {
+          "slug": "b-tech-biotechnology",
+          "name": "B.Tech. (Biotechnology)",
+          "level": "Undergraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "B.Tech. (Biotechnology)"
+          ]
+        },
+        {
+          "slug": "b-tech-bioinformatics",
+          "name": "B.Tech. (Bioinformatics)",
+          "level": "Undergraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "B.Tech. (Bioinformatics)"
+          ]
+        },
+        {
+          "slug": "b-tech-dairy-technology",
+          "name": "B.Tech. (Dairy Technology)",
+          "level": "Undergraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "B.Tech. (Dairy Technology)"
+          ]
+        },
+        {
+          "slug": "b-tech-artificial-intelligence",
+          "name": "B.Tech. in Artificial Intelligence",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B. Tech in Artificial Intelligence",
+            "B.Tech. in Artificial Intelligence"
+          ]
+        },
+        {
+          "slug": "b-tech-chemical",
+          "name": "B.Tech. in Chemical Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech in Chemical Engineering",
+            "B.Tech. in Chemical Engineering"
+          ]
+        },
+        {
+          "slug": "b-tech-civil",
+          "name": "B.Tech. in Civil Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech in Civil Engineering",
+            "B.Tech. in Civil Engineering",
+            "Bachelor of Technology (Civil Engineering)"
+          ]
+        },
+        {
+          "slug": "b-tech-industrial",
+          "name": "B.Tech. in Industrial Engineering",
+          "level": "Undergraduate",
+          "categoryName": "Engineering",
+          "relationNames": [
+            "B.Tech in Industrial Engineering",
+            "B.Tech. in Industrial Engineering"
+          ]
+        },
+        {
+          "slug": "b-tech-food-technology-management",
+          "name": "B.Tech. (Food Technology and Management)",
+          "level": "Undergraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "B.Tech. (Food Technology and Management)"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "M.Tech",
+      "root": {
+        "slug": "m-tech",
+        "name": "Master of Technology (M.Tech)",
+        "level": "Postgraduate",
+        "categoryName": "Engineering",
+        "relationNames": [
+          "Master of Technology (M.Tech)",
+          "M.Tech",
+          "M.Tech.",
+          "Master of Technology"
+        ]
+      },
+      "members": [
+        {
+          "slug": "m-tech-food-process-engineering",
+          "name": "M.Tech. (Food Technology) in Food Process Engineering",
+          "level": "Postgraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "M.Tech (Food Technology) in Food Process Engineering",
+            "M.Tech. (Food Technology) in Food Process Engineering"
+          ]
+        },
+        {
+          "slug": "m-tech-food-plant-operations-management",
+          "name": "M.Tech. (Food Plant Operations and Management)",
+          "level": "Postgraduate",
+          "categoryName": "Agriculture and Allied Sectors",
+          "relationNames": [
+            "M.Tech. (Food Plant Operations and Management)",
+            "M.Tech. Food Plant Operations and Management (FPOM)"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "MBA",
+      "root": {
+        "slug": "mba",
+        "name": "Master of Business Administration (MBA)",
+        "level": "Postgraduate",
+        "categoryName": "Management",
+        "relationNames": [
+          "Master of Business Administration (MBA)",
+          "MBA",
+          "Master of Business Administration",
+          "Post Graduate Programme in Management (PGP) – MBA"
+        ]
+      },
+      "members": [
+        {
+          "slug": "mba-pgpx",
+          "name": "One Year MBA (MBA-PGPX)",
+          "level": "Postgraduate",
+          "categoryName": "Management",
+          "relationNames": [
+            "One Year MBA (MBA-PGPX)"
+          ]
+        },
+        {
+          "slug": "mba-business-analytics",
+          "name": "MBA (Business Analytics)",
+          "level": "Postgraduate",
+          "categoryName": "Management",
+          "relationNames": [
+            "MBA (Business Analytics)",
+            "Post Graduate Programme in Business Analytics (PGPBA) – MBA (Business Analytics)"
+          ]
+        },
+        {
+          "slug": "mba-abm",
+          "name": "Master of Business Administration - Agribusiness Management (MBA-ABM)",
+          "level": "Postgraduate",
+          "categoryName": "Management",
+          "relationNames": [
+            "Master of Business Administration - Agribusiness Management (MBA-ABM)"
+          ]
+        },
+        {
+          "slug": "mba-digital-business-ai",
+          "name": "MBA (Digital Business and AI)",
+          "level": "Postgraduate",
+          "categoryName": "Management",
+          "relationNames": [
+            "MBA (Digital Business and AI)",
+            "MBA – Digital Business and AI"
+          ]
+        },
+        {
+          "slug": "mba-hospital-healthcare-management",
+          "name": "MBA (Hospital & Healthcare Management)",
+          "level": "Postgraduate",
+          "categoryName": "Management",
+          "relationNames": [
+            "MBA (Hospital & Healthcare Management)",
+            "MBA – Hospital & Healthcare Management"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "M.Pharm",
+      "root": {
+        "slug": "m-pharma",
+        "name": "Master of Pharmacy (M.Pharm)",
+        "level": "Postgraduate",
+        "categoryName": "Pharmacy",
+        "relationNames": [
+          "Master of Pharmacy (M.Pharm)",
+          "M.Pharm",
+          "M.Pharm.",
+          "Master of Pharmacy"
+        ]
+      },
+      "members": [
+        {
+          "slug": "m-pharm-pharmaceutics",
+          "name": "Master of Pharmacy (Pharmaceutics)",
+          "level": "Postgraduate",
+          "categoryName": "Pharmacy",
+          "relationNames": [
+            "M. Pharm. (Pharmaceutics)",
+            "M.Pharm. with specialization in Pharmaceutics",
+            "Master of Pharmacy (Pharmaceutics)",
+            "Masters of Pharmacy in Pharmaceutics"
+          ]
+        },
+        {
+          "slug": "m-pharm-pharmacology",
+          "name": "Master of Pharmacy (Pharmacology)",
+          "level": "Postgraduate",
+          "categoryName": "Pharmacy",
+          "relationNames": [
+            "M. Pharm. (Pharmacology)",
+            "M.Pharm. with specialization in Pharmacology",
+            "Master of Pharmacy (Pharmacology)",
+            "Masters of Pharmacy in Pharmacology"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "BBA",
+      "root": {
+        "slug": "bba",
+        "name": "Bachelor of Business Administration (BBA)",
+        "level": "Undergraduate",
+        "categoryName": "Management",
+        "relationNames": [
+          "Bachelor of Business Administration (BBA)",
+          "BBA",
+          "Bachelor of Business Administration"
+        ]
+      },
+      "members": [
+        {
+          "slug": "bba-hons-data-business-analytics",
+          "name": "BBA (Honours) in Data & Business Analytics",
+          "level": "Undergraduate",
+          "categoryName": "Management",
+          "relationNames": [
+            "BBA (Honours) in Data & Business Analytics"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "B.Sc Nursing",
+      "root": {
+        "slug": "b-sc-nursing",
+        "name": "B.Sc Nursing",
+        "level": "Undergraduate",
+        "categoryName": "Nursing",
+        "relationNames": [
+          "B.Sc Nursing",
+          "B.Sc. Nursing",
+          "BSc Degree in Nursing",
+          "Bachelor of Science in Nursing"
+        ]
+      },
+      "members": [
+        {
+          "slug": "b-sc-hons-nursing",
+          "name": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "categoryName": "Nursing",
+          "relationNames": [
+            "B.Sc. (Hons.) Nursing"
+          ]
+        }
+      ]
+    }
+  ]
+}

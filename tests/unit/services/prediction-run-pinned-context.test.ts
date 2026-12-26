@@ -27,6 +27,9 @@ describe('recorded source snapshot at prediction time', () => {
         expect(mocks.create).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ datasetYear: 2025, metricKind: 'rank', datasetVersion: 3, results: [expect.objectContaining({ college, previousClosing: 700 })] }));
         expect(result).toMatchObject({ datasetYear: 2025, datasetVersion: 3, rows: [{ previousClosing: 700 }] });
         expect(result?.rows[0]).not.toHaveProperty('college');
+        expect(result?.rows[0]).not.toHaveProperty('expectedClosing');
+        expect(mocks.create.mock.calls[0][0].results[0]).not.toHaveProperty('expectedClosing');
+        expect(result?.rows[0].bandLabel).toContain('historical fit');
         expect(JSON.stringify(mocks.create.mock.calls)).not.toContain('CALLER_TRACKER');
         expect(JSON.stringify(result)).not.toContain('CALLER_TRACKER');
     });

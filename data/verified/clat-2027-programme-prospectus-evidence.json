@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "admissionCycle": "2027–28",
+  "sourceDirectory": "https://consortiumofnlus.ac.in/clat-2027/participating_universities.html",
+  "eligibilitySources": [
+    {
+      "url": "https://consortiumofnlus.ac.in/clat-2027/ug-eligibility.html",
+      "sha256": "a9b5d4f247d9b8aa478af204a0e4395f26b18eca440693e0da1a8976b23d90f8"
+    },
+    {
+      "url": "https://consortiumofnlus.ac.in/clat-2027/pg-eligibility.html",
+      "sha256": "5b385649756c53c71693049435e6504c5b71ef020aa3449172d8fa492eea6a55"
+    }
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0134",
+        "name": "Gujarat National Law University",
+        "city": "Gandhinagar",
+        "state": "Gujarat",
+        "website": "https://gnlu.ac.in/GNLU/Home/Home",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/GNLU.pdf",
+      "sha256": "90063969cd559de37d06cbcbb286bbeb2d9a2fa971c5d20907b5c7fa13d65097",
+      "feeCycle": "2027–28",
+      "note": "Gandhinagar campus only; the shared fee schedule also covers Silvassa, which is not matched here. Electricity separately charged on usage; mess costs may change.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 272000,
+              "basis": "Quoted first academic year including mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "B.Com. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 272000,
+              "basis": "Quoted first academic year including mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "B.Sc. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 272000,
+              "basis": "Quoted first academic year including mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "B.B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 272000,
+              "basis": "Quoted first academic year including mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "B.S.W. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 272000,
+              "basis": "Quoted first academic year including mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            4,
+            8,
+            9
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 276200,
+              "basis": "Quoted first academic year including mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: LL.B. or equivalent with at least 50% (45% for SC/ST/PwD).",
+          "duration": "1 year",
+          "note": "Four specializations are described; offering depends on enrollment."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0285",
+        "name": "National Law Institute University, Bhopal",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "website": "https://nliu.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLIU.pdf",
+      "sha256": "0a079ccdc5ac0ab15c1f8444671b27c29d66cd460646c91ac6197d70f4f64339",
+      "feeCycle": "2027–28",
+      "note": "Tentative fee schedule specifically covers General/SC/ST/OBC/PwD tuition. Published tuition rises ₹5,000 each year; other components may rise 5%. Hostel/other charges separate; no total inferred.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            1,
+            13
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 161000,
+              "basis": "Annual tuition (domestic category)"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "Minimum 5 academic years; maximum 7",
+          "note": ""
+        },
+        {
+          "title": "B.Sc. LL.B. (Hons.) [Cyber Security]",
+          "level": "UG",
+          "pages": [
+            2,
+            13
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 161000,
+              "basis": "Annual tuition (domestic category)"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD). Institution additionally specifies 10+2 science stream or equivalent.",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            2,
+            13
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 155000,
+              "basis": "Annual tuition (domestic category)"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: LL.B. or equivalent with at least 50% (45% for SC/ST/PwD).",
+          "duration": "Minimum 1 academic year; maximum 3",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0511",
+        "name": "Dr. Ram Manohar Lohiya National Law University, Lucknow",
+        "city": "Lucknow",
+        "state": "Uttar Pradesh",
+        "website": "https://www.rmlnlu.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/RMLNLU.pdf",
+      "sha256": "f38335122da8e6b48ba76b28cc8cc03895fcfc5a379ddd22e8fa7059025fcfa9",
+      "feeCycle": "2027–28",
+      "note": "Separate mess charges payable annually in advance; brochure indicates ₹4,000–₹4,500/month range dependent on provider agreement, not a fixed charge.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            2
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 125000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 205000,
+              "basis": "Quoted first academic year combined fee"
+            }
+          ],
+          "eligibility": "10+2 or equivalent with 45% aggregate; brochure specifies 40% for SC/ST candidates of Uttar Pradesh. Confirm category eligibility against general CLAT requirements.",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            4
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 45000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 125000,
+              "basis": "Quoted first academic year combined fee"
+            }
+          ],
+          "eligibility": "Recognized LL.B. or equivalent with 50% marks; brochure specifies 45% for SC/ST candidates of Uttar Pradesh. Confirm category eligibility against general CLAT requirements.",
+          "duration": "1 year",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0063",
+        "name": "Chanakya National Law University",
+        "city": "Patna",
+        "state": "Bihar",
+        "website": "https://www.cnlu.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/CNLU.pdf",
+      "sha256": "4fa50d622d733ae24cba6c08a51d9eb346763cb0e5a92849f9de25f3c4848f45",
+      "feeCycle": "2027–28",
+      "note": "Fee schedule covers 2027–28 domestic CLAT admits. Separate foreign/NRI fee table omitted. LL.M. is not included because programme-specific admission route needs independent confirmation.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            11,
+            17
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 150000,
+              "basis": "Tuition for two consecutive semesters, excluding placement/vacation periods"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 333020,
+              "basis": "Quoted payment at CLAT admission including specified charges and deposits"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": "Tuition rises 5% annually; mess and electricity charges may change."
+        },
+        {
+          "title": "B.B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            11,
+            17
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 150000,
+              "basis": "Tuition for two consecutive semesters, excluding placement/vacation periods"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 333020,
+              "basis": "Quoted payment at CLAT admission including specified charges and deposits"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": "Tuition rises 5% annually; mess and electricity charges may change."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0358",
+        "name": "National Law University",
+        "city": "Cuttack",
+        "state": "Odisha",
+        "website": "https://nluo.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLUO.pdf",
+      "sha256": "a868b55e2c1bad34c3a705d60df679de5a31044ab198fc3cb1177d9e020bdf41",
+      "feeCycle": "2027–28",
+      "note": "Published totals exclude mess and ₹20,000 one-time refundable deposit; hostel availability not guaranteed; fees may be revised.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            14,
+            15
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 145000,
+              "basis": "Annual tuition for General/SC/ST/PwD"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 298000,
+              "basis": "Annual published combined fee excluding mess and refundable deposit"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": "Odisha domicile-reservation eligibility is separate: 12th/equivalent in Odisha with 60% minimum and state domicile certificate."
+        },
+        {
+          "title": "B.B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            14,
+            15
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 145000,
+              "basis": "Annual tuition for General/SC/ST/PwD"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 298000,
+              "basis": "Annual published combined fee excluding mess and refundable deposit"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": "Odisha domicile-reservation eligibility is separate: 12th/equivalent in Odisha with 60% minimum and state domicile certificate."
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            15,
+            16
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 84000,
+              "basis": "Annual tuition for General/SC/ST/PwD"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 224000,
+              "basis": "Annual published combined fee excluding mess and refundable deposit"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: LL.B. or equivalent with at least 50% (45% for SC/ST/PwD).",
+          "duration": "1 year",
+          "note": "Odisha domicile-reservation eligibility is separate: Odisha law degree/equivalent with at least 50% and state domicile certificate."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0600",
+        "name": "National University of Study & Research in Law, Ranchi",
+        "city": "Ranchi",
+        "state": "Jharkhand",
+        "website": "https://nusrlranchi.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NUSRL.pdf",
+      "sha256": "bd271c996f669676079d31c85acdb2085189db28caf57f6fac0460de8f88257c",
+      "feeCycle": "2027–28",
+      "note": "Brochure indicates annual 10% increase and hostel availability limits. No future-year total extrapolated.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            5,
+            6
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 165000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 354000,
+              "basis": "Published first-year total with hostel and mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD). Brochure summarizes 45% minimum; confirm category relaxation.",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "B.B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            9,
+            10
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 165000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 354000,
+              "basis": "Published first-year total with hostel and mess"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD). Brochure summarizes 45% minimum; confirm category relaxation.",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            13,
+            14
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 115000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 314000,
+              "basis": "Published one-year fee with hostel and mess"
+            }
+          ],
+          "eligibility": "University brochure p13 states at least 55% for LL.B. or equivalent, whereas general CLAT PG page states 50% (45% SC/ST/PwD). Confirm the exact university threshold before applying.",
+          "duration": "1 year",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-0677",
+        "name": "National Law University and Judicial Academy",
+        "city": "Kamrup",
+        "state": "Assam",
+        "website": "https://www.nluassam.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/NLUJA.pdf",
+      "sha256": "147646cb4b3e52b3f75818aa230bd1ab16841f43888acd416ac2d5de5f9da868",
+      "feeCycle": "2026–27",
+      "note": "2027 brochure explicitly prints fee schedule for academic year 2026–27, not verified 2027–28 fees. Mess based on actual expense. ₹10,000 from refundable amount retained as alumni fee.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            15,
+            16
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 88000,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 257000,
+              "basis": "Published combined first-year fee incl. mess/deposits"
+            }
+          ],
+          "eligibility": "CLAT 2027 general rule: 10+2 or equivalent with at least 45% (40% for SC/ST/PwD).",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            17,
+            18
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 60500,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 222000,
+              "basis": "Published combined fee incl. mess/deposits"
+            }
+          ],
+          "eligibility": "Institution brochure states 55% in LL.B. or equivalent (50% SC/ST/PwD), unlike general CLAT PG page (50%/45%). Confirm applicable requirement.",
+          "duration": "1 year",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-L-U-1035",
+        "name": "Himachal Pradesh National Law University, Shimla",
+        "city": "Shimla",
+        "state": "Himachal Pradesh",
+        "website": "https://www.hpnlu.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html"
+      },
+      "brochure": "https://consortiumofnlus.ac.in/clat-2027/nlus/brochure/HPNLU.pdf",
+      "sha256": "7ed7ea26469dcdc87e7dd71286352e7ae42573954e501052d6323cd0087ec3b9",
+      "feeCycle": "2027–28",
+      "note": "Fee manual 2027–28 separates NRI/international charges; published annual totals only, not summed from components.",
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            2,
+            7
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 180940,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 329115,
+              "basis": "Published annual fee (2027–28; first year)"
+            }
+          ],
+          "eligibility": "Brochure states recognized intermediate examination without compartment and at least 50% (45% SC/ST); general CLAT UG rule is 45%/40% for SC/ST/PwD. Confirm exact university requirements.",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "B.B.A. LL.B. (Hons.)",
+          "level": "UG",
+          "pages": [
+            2,
+            7
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 180940,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 329115,
+              "basis": "Published annual fee (2027–28; first year)"
+            }
+          ],
+          "eligibility": "Brochure states recognized intermediate examination without compartment and at least 50% (45% SC/ST); general CLAT UG rule is 45%/40% for SC/ST/PwD. Confirm exact university requirements.",
+          "duration": "5 years",
+          "note": ""
+        },
+        {
+          "title": "LL.M.",
+          "level": "PG",
+          "pages": [
+            3,
+            8
+          ],
+          "fees": [
+            {
+              "label": "Tuition fee",
+              "amountINR": 132950,
+              "basis": "Annual tuition (domestic category)"
+            },
+            {
+              "label": "Published combined fee",
+              "amountINR": 297410,
+              "basis": "Published academic-year total"
+            }
+          ],
+          "eligibility": "Brochure states recognized 3- or 5-year LL.B. with 50% (45% SC/ST) or equivalent grade. Confirm precise category requirements.",
+          "duration": "1 year",
+          "note": ""
+        }
+      ]
+    }
+  ]
+}

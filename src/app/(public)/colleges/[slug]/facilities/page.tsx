@@ -1,3 +1,5 @@
+import { NirfAccessibilityPanel } from '@/components/colleges/nirf-accessibility-evidence';
+import { getNirfAccessibilityEvidence } from '@/lib/nirf-accessibility-evidence';
 import { notFound } from 'next/navigation';
 import { KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { getCollegeDetail } from '@/services/college.service';
@@ -41,6 +43,7 @@ export default async function CollegeFacilitiesPage({
                 )}
             </SectionCard>
 
+            <NirfAccessibilityPanel evidence={getNirfAccessibilityEvidence(college)} />
             <SectionCard title="Hostel & accommodation" icon="Home">
                 <KeyValueGrid
                     columns={3}
