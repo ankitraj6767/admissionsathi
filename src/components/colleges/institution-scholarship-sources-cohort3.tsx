@@ -1,10 +1,10 @@
 import {SectionCard} from '@/components/shared/content-blocks';
 import {institutionScholarshipSourcesCohort3ReviewedOn,type InstitutionScholarshipSourceCohort3} from '@/lib/institution-scholarship-sources-cohort3';
 
-export function AdditionalInstitutionScholarshipSources({rows}:{rows:readonly InstitutionScholarshipSourceCohort3[]}){
+export function AdditionalInstitutionScholarshipSources({rows,reviewedOn=institutionScholarshipSourcesCohort3ReviewedOn}:{rows:readonly InstitutionScholarshipSourceCohort3[];reviewedOn?:string}){
     if(!rows.length)return null;
     return <SectionCard title="Official institution financial aid references" icon="Award">
-        <p className="text-sm leading-relaxed text-ink-soft">Direct institution-issued information and support links, separate from our scholarship catalogue. The source scope is shown below, including historical notices. No current award, application availability, monetary assistance or personal eligibility is guaranteed. Reviewed <time dateTime={institutionScholarshipSourcesCohort3ReviewedOn}>{institutionScholarshipSourcesCohort3ReviewedOn}</time>.</p>
+        <p className="text-sm leading-relaxed text-ink-soft">Direct institution-issued information and support links, separate from our scholarship catalogue. The source scope is shown below, including historical notices. No current award, application availability, monetary assistance or personal eligibility is guaranteed. Reviewed <time dateTime={reviewedOn}>{reviewedOn}</time>.</p>
         <div className="mt-3 grid min-w-0 gap-3">
             {rows.map(row=><article key={row.sourceId} className="min-w-0 rounded-xl border border-line bg-white p-4">
                 <h3 className="break-words text-sm font-extrabold text-navy-900">{row.sourceKind}</h3>

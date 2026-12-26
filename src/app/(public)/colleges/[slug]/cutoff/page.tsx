@@ -5,6 +5,8 @@ import { EmptyState } from '@/components/ui/primitives';
 import { getCollegeDetail } from '@/services/college.service';
 import { getCollegeCutoffGroups } from '@/services/college-cutoffs.service';
 import { CutoffTables } from '@/components/colleges/cutoff-tables';
+import { CollegeHistoricalRankJourney } from '@/components/colleges/college-historical-rank-journey';
+import { getCollegeHistoricalRankGuide } from '@/lib/college-historical-rank-guides';
 
 export default async function CollegeCutoffPage({
     params,
@@ -17,21 +19,23 @@ export default async function CollegeCutoffPage({
 
     const { college } = detail;
     const groups = await getCollegeCutoffGroups(college.slug);
+    const guide = getCollegeHistoricalRankGuide(college);
 
     return (
         <div className="space-y-4">
-            <SectionCard title="Previous-year cut-offs" icon="Gauge" description="Closing ranks, percentiles and scores from imported datasets">
+            <CollegeHistoricalRankJourney guide={guide} />
+            <SectionCard title="Published imported cut-off records" icon="Gauge" description="Historical ranks and percentiles recorded in published datasets">
                 {groups.length === 0 ? (
                     <EmptyState
                         icon="Gauge"
-                        title="Cut-off data not published for this college yet"
-                        description="Cut-off datasets are imported per exam. Try the predictor for an estimate based on comparable colleges."
+                        title="No imported cut-off records for this college"
+                        description="This does not mean the college has no historical cut-offs. Review the source guides above and confirm the exact official counselling route."
                         action={
                             <Link
-                                href="/predictors"
-                                className="inline-flex h-10 items-center rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white"
+                                href="/historical-admission-ranks"
+                                className="inline-flex min-h-11 items-center rounded-[10px] bg-navy px-4 text-[13px] font-bold text-white"
                             >
-                                Open predictors
+                                Browse historical source guides
                             </Link>
                         }
                     />
@@ -41,7 +45,7 @@ export default async function CollegeCutoffPage({
 
                 <DataNotice
                     className="mt-4"
-                    note="Cut-off values are imported historical datasets used for estimation only. Actual closing ranks change every year with the seat matrix and applicant pool."
+                    note="Historical dataset values may have different rank lists, metrics or allocation scopes. Check the corresponding issuer record, year, round, category and quota before comparing. No value confirms current admission."
                 />
             </SectionCard>
 
@@ -52,10 +56,10 @@ export default async function CollegeCutoffPage({
             ) : null}
 
             <CtaBanner
-                title="Check your chances at this college"
-                description="Run the relevant predictor with your rank, category and quota to see a probability band."
-                ctaLabel="Run a predictor"
-                ctaUrl="/predictors"
+                title="Verify current admission requirements"
+                description="Confirm the current programme, application steps and eligibility with the appropriate admission authority."
+                ctaLabel="View college admissions information"
+                ctaUrl={`/colleges/${college.slug}/admissions`}
             />
         </div>
     );

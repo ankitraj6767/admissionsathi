@@ -99,6 +99,8 @@
     scroll-behavior: smooth;
     scroll-padding-top: 96px;
   }
+  /* Keep the sticky college-section touch targets stationary on history/anchor navigation. */
+  html:has([data-college-profile]) { scroll-behavior: auto; }
 
   body {
     background-color: var(--color-page);

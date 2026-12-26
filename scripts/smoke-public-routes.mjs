@@ -83,6 +83,7 @@ const publicChecks = [
     ['/punjab-ptu-cutoffs', 'Punjab'],
     ['/haryana-hstes-cutoffs', 'Haryana'],
     ['/himachal-hpcet-cutoffs', 'Himachal'],
+    ['/ipu-mba-historical-ranks', 'GGSIPU MBA'],
     ['/ipu-btech-historical-ranks', 'GGSIPU B.Tech'],
     ['/jac-delhi-cutoffs', 'Delhi'],
     ['/nift-ug-historical-ranks', 'NIFT'],

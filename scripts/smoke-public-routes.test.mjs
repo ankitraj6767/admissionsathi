@@ -21,7 +21,7 @@ test('checks public HTML markers and never reads response data for protected rou
             status:307,headers:new Headers({location:'/login'}),
             body:{cancel:async()=>{}},text:async()=>{secretBodyRead=true;return 'not expected';}
         };
-        return new Response(allMarkers+' Exam source calendar Karnataka PGCET MBA GGSIPU B.Tech',{status:200,headers:{'content-type':'text/html'}});
+        return new Response(allMarkers+' Exam source calendar Karnataka PGCET MBA GGSIPU B.Tech GGSIPU MBA',{status:200,headers:{'content-type':'text/html'}});
     });
     assert.ok(results.length>=16);
     assert.ok(results.some(x=>x.path==='/maharashtra-health-historical-cutoffs'&&x.passed));

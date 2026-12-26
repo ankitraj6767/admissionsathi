@@ -1,0 +1,54 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+const mock=vi.hoisted(()=>({guard:vi.fn(),report:vi.fn()}));
+vi.mock('@/lib/auth/session',()=>({requirePermissionPage:mock.guard}));
+vi.mock('@/services/admin/programme-manifest-coverage.service',()=>({getProgrammeManifestCoverage:mock.report}));
+vi.mock('next/navigation',()=>({redirect:()=>{throw new Error('FORBIDDEN')}}));
+vi.mock('@/components/ui/intent-link',()=>({IntentLink:({href,children,...rest}:React.AnchorHTMLAttributes<HTMLAnchorElement>)=><a href={href} {...rest}>{children}</a>}));
+import ProgrammeCoveragePage from '@/app/admin/programmes/coverage/page';
+import { PROGRAMME_MANIFESTS, programmeCoverageRows, feeCoverageRows } from '@/lib/admin/programme-manifest-coverage';
+import { PROGRAMME_COVERAGE_COHORTS } from '@/lib/admin/programme-manifest-pagination';
+const actor={roles:['super_admin'],permissions:['college.read','college.update','course.read']};
+const manifests=PROGRAMME_MANIFESTS!;
+const snapshot={colleges:[],courses:[],categories:[],relations:[]};
+const render=(query:Record<string,string|string[]|undefined>={})=>ProgrammeCoveragePage({searchParams:Promise.resolve(query)}).then(renderToStaticMarkup);
+const sourceCards=(html:string)=>(html.match(/Reviewed canonical mapping:|Reference-only or no approved canonical mapping/g)??[]).length;
+const feeCards=(html:string)=>(html.match(/>Official fee schedule</g)??[]).length;
+beforeEach(()=>{vi.resetAllMocks();mock.guard.mockResolvedValue(actor);mock.report.mockResolvedValue(null)});
+describe('programme and fee manifest coverage server pagination',()=>{
+    it('source-only default shows complete global counts and cohort links without requesting DB or rendering hidden fee cards',async()=>{
+        const html=await render();
+        expect(mock.guard).toHaveBeenCalledExactlyOnceWith('college.read');
+        expect(mock.report).not.toHaveBeenCalled();
+        expect(sourceCards(html)).toBe(Math.min(24,PROGRAMME_COVERAGE_COHORTS[0].rows.length));
+        expect(feeCards(html)).toBe(0);
+        expect(html).toContain(manifests.programmes.length+' reviewed programme source entries');
+        expect(html).toContain(manifests.fees.length+' reviewed fee schedules');
+        expect(html).toContain('no database comparison was run');
+        expect(html).toContain('/admin/programmes/coverage/nmc-pg');
+        for(const cohort of PROGRAMME_COVERAGE_COHORTS)expect(html).toContain(cohort.label);
+    });
+    it('checked fee page retains full programme/fee totals, exact page bound and close comparison URL',async()=>{
+        const programmes=programmeCoverageRows(snapshot);
+        mock.report.mockResolvedValue({programmes,fees:feeCoverageRows(snapshot,programmes,[])});
+        const html=await render({view:'fees',page:'2',check:'1'});
+        expect(mock.report).toHaveBeenCalledExactlyOnceWith(actor);
+        expect(sourceCards(html)).toBe(0);
+        expect(feeCards(html)).toBe(Math.min(24,manifests.fees.length-24));
+        expect(html).toContain('Close database comparison');
+        expect(html).toContain('Comparison totals above always cover all source rows and all fee schedules');
+        expect(html).toContain('view=fees&amp;page=2');
+        expect(html).toContain('check=1');
+        expect(html).toContain('Missing exact record');
+    });
+    it('rejects incomplete checked report without reporting zero/missing counts and denies insufficient permissions before DB access',async()=>{
+        mock.report.mockResolvedValue({programmes:[],fees:[]});
+        const html=await render({check:'1'});
+        expect(html).toContain('Database comparison unavailable');
+        expect(html).not.toContain('Missing exact record');
+        mock.report.mockClear();
+        mock.guard.mockResolvedValue({...actor,permissions:['college.read','course.read']});
+        await expect(render({check:'1'})).rejects.toThrow('FORBIDDEN');
+        expect(mock.report).not.toHaveBeenCalled();
+    });
+});

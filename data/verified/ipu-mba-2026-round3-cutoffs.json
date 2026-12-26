@@ -1,0 +1,1791 @@
+{
+  "schemaVersion": 1,
+  "issuer": "Guru Gobind Singh Indraprastha University",
+  "cycle": "2026-27",
+  "round": 3,
+  "programmeCode": 101,
+  "listedOn": "2026-08-03",
+  "reviewedOn": "2026-12-27",
+  "archive": "https://ipu.admissions.nic.in/cut-off-2026-27/",
+  "documents": [
+    {
+      "route": "CAT",
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3ea119a40c1592979f51819b0bd38d39d/uploads/2026/08/20260803571309650.pdf",
+      "sourceSha256": "fd4744e75f64073c1374571bc467dd8870a2be53196962ef8f0ec4f4ab6deaa2",
+      "pageCount": 1,
+      "columns": [
+        "NOIAAI",
+        "NOIRAI",
+        "NONVAI",
+        "OPNOAI",
+        "EWNOHS",
+        "OPNOHS",
+        "SCNOHS",
+        "EWNOOS",
+        "OPNOOS",
+        "SCNOOS"
+      ],
+      "numericPairs": 36,
+      "annotatedPairs": 0,
+      "rows": [
+        {
+          "serial": 1,
+          "institute": "Army Institute of Management & Technology, Plot No. M-1, Block No. P-5, Sector-Pocket-5, Greater NOIDA-201306",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            [
+              7,
+              "",
+              523,
+              "",
+              "Min Rank - 7 Max Rank - 523"
+            ],
+            [
+              52,
+              "",
+              333,
+              "",
+              "Min Rank - 52 Max Rank - 333"
+            ],
+            [
+              245,
+              "",
+              245,
+              "",
+              "Min Rank - 245 Max Rank - 245"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 2,
+          "institute": "Army Institute of Management & Technology, Plot No. M-1, Block No. P-5, Sector-Pocket-5, Greater NOIDA-201306",
+          "course": "Master of Business Administration (Analytics)",
+          "page": 1,
+          "cells": [
+            [
+              20,
+              "",
+              518,
+              "",
+              "Min Rank - 20 Max Rank - 518"
+            ],
+            [
+              92,
+              "",
+              289,
+              "",
+              "Min Rank - 92 Max Rank - 289"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 3,
+          "institute": "Banarsidas Chandiwala Institute of Professional Studies, Plot No. 9 Sec 11, Phase I Dwarka, New Delhi 110075",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              429,
+              "",
+              483,
+              "",
+              "Min Rank - 429 Max Rank - 483"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 4,
+          "institute": "Bhagwan Parshuram Institute of Technology, P.S.P-4, Sector-17, Rohini, Delhi-110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              57,
+              "",
+              57,
+              "",
+              "Min Rank - 57 Max Rank - 57"
+            ],
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 5,
+          "institute": "C-DAC (formerly Electronics Research & Development Centre of India), Govt. of India, Anusandhan Bhawan, C-56/1, Institutional Area, Sector-62 Noida U.P.",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            [
+              190,
+              "",
+              521,
+              "",
+              "Min Rank - 190 Max Rank - 521"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 6,
+          "institute": "Delhi Institute Of Advanced Studies, Plot No.6, Sector- 25, Rohini, Delhi - 110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              339,
+              "",
+              339,
+              "",
+              "Min Rank - 339 Max Rank - 339"
+            ],
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 7,
+          "institute": "Don Bosco Institute of Technology,Okhla Road (Adjacent to Sukhdev Vihar Metro Station),New Delhi- 110025",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              122,
+              "",
+              355,
+              "",
+              "Min Rank - 122 Max Rank - 355"
+            ],
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 8,
+          "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+          "course": "Master of Business Administration (International Business) (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              159,
+              "",
+              159,
+              "",
+              "Min Rank - 159 Max Rank - 159"
+            ],
+            null,
+            null,
+            [
+              76,
+              "",
+              475,
+              "",
+              "Min Rank - 76 Max Rank - 475"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 9,
+          "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              222,
+              "",
+              233,
+              "",
+              "Min Rank - 222 Max Rank - 233"
+            ],
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 10,
+          "institute": "Institute of Information Technology & Management, D 29 Institutional Area, Janak Puri, New Delhi",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              360,
+              "",
+              487,
+              "",
+              "Min Rank - 360 Max Rank - 487"
+            ],
+            null,
+            null,
+            [
+              50,
+              "",
+              501,
+              "",
+              "Min Rank - 50 Max Rank - 501"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 11,
+          "institute": "Maharaja Agrasen Institute of Technology, Sector-22, Rohini, Delhi â€“ 110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              8,
+              "",
+              520,
+              "",
+              "Min Rank - 8 Max Rank - 520"
+            ],
+            null,
+            null,
+            [
+              6,
+              "",
+              514,
+              "",
+              "Min Rank - 6 Max Rank - 514"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 12,
+          "institute": "Maharaja Surajmal Institute, C 4 Janak Puri, New Delhi 110058",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              65,
+              "",
+              522,
+              "",
+              "Min Rank - 65 Max Rank - 522"
+            ],
+            null,
+            null,
+            [
+              275,
+              "",
+              447,
+              "",
+              "Min Rank - 275 Max Rank - 447"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 13,
+          "institute": "Management Education & Research Institute, 53-54, Institutional Area, Janak Puri, New Delhi - 110058",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              40,
+              "",
+              493,
+              "",
+              "Min Rank - 40 Max Rank - 493"
+            ],
+            null,
+            null,
+            [
+              315,
+              "",
+              381,
+              "",
+              "Min Rank - 315 Max Rank - 381"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 14,
+          "institute": "Rukmini Devi Institute of Advanced Studies, 2A & 2B, Ph I Madhuban Chowk, Rohini, Delhi 110085",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              327,
+              "",
+              524,
+              "",
+              "Min Rank - 327 Max Rank - 524"
+            ],
+            null,
+            null,
+            [
+              309,
+              "",
+              478,
+              "",
+              "Min Rank - 309 Max Rank - 478"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 15,
+          "institute": "Rukmini Devi Institute of Advanced Studies, 2A & 2B, Ph I Madhuban Chowk, Rohini, Delhi 110085",
+          "course": "Master of Business Administration (Shift II)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              9,
+              "",
+              316,
+              "",
+              "Min Rank - 9 Max Rank - 316"
+            ],
+            null,
+            null,
+            [
+              403,
+              "",
+              431,
+              "",
+              "Min Rank - 403 Max Rank - 431"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 16,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              486,
+              "",
+              486,
+              "",
+              "Min Rank - 486 Max Rank - 486"
+            ],
+            [
+              3,
+              "",
+              304,
+              "",
+              "Min Rank - 3 Max Rank - 304"
+            ],
+            [
+              334,
+              "",
+              510,
+              "",
+              "Min Rank - 334 Max Rank - 510"
+            ],
+            [
+              224,
+              "",
+              369,
+              "",
+              "Min Rank - 224 Max Rank - 369"
+            ],
+            [
+              5,
+              "",
+              188,
+              "",
+              "Min Rank - 5 Max Rank - 188"
+            ],
+            [
+              509,
+              "",
+              509,
+              "",
+              "Min Rank - 509 Max Rank - 509"
+            ]
+          ]
+        },
+        {
+          "serial": 17,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration (Analytics)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              2,
+              "",
+              517,
+              "",
+              "Min Rank - 2 Max Rank - 517"
+            ],
+            null,
+            null,
+            [
+              94,
+              "",
+              273,
+              "",
+              "Min Rank - 94 Max Rank - 273"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 18,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration (Financial Analysis)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1,
+              "",
+              515,
+              "",
+              "Min Rank - 1 Max Rank - 515"
+            ],
+            null,
+            [
+              506,
+              "",
+              506,
+              "",
+              "Min Rank - 506 Max Rank - 506"
+            ],
+            [
+              80,
+              "",
+              298,
+              "",
+              "Min Rank - 80 Max Rank - 298"
+            ],
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "route": "CMAT",
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3ea119a40c1592979f51819b0bd38d39d/uploads/2026/08/20260803390684111.pdf",
+      "sourceSha256": "6fa531bae0772d0463c88eaed17343f30a40bcb41e6bc83627672c22c4cdd874",
+      "pageCount": 1,
+      "columns": [
+        "NOIAAI",
+        "NOIRAI",
+        "EWNOHS",
+        "OPDFHS",
+        "OPNOHS",
+        "OPPHHS",
+        "OPNOOS"
+      ],
+      "numericPairs": 20,
+      "annotatedPairs": 1,
+      "rows": [
+        {
+          "serial": 1,
+          "institute": "Army Institute of Management & Technology, Plot No. M-1, Block No. P-5, Sector-Pocket-5, Greater NOIDA-201306",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            [
+              2708,
+              "",
+              41291,
+              "",
+              "Min Rank - 2708 Max Rank - 41291"
+            ],
+            [
+              22988,
+              "",
+              32396,
+              "",
+              "Min Rank - 22988 Max Rank - 32396"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 2,
+          "institute": "Army Institute of Management & Technology, Plot No. M-1, Block No. P-5, Sector-Pocket-5, Greater NOIDA-201306",
+          "course": "Master of Business Administration (Analytics)",
+          "page": 1,
+          "cells": [
+            [
+              2968,
+              "",
+              40377,
+              "",
+              "Min Rank - 2968 Max Rank - 40377"
+            ],
+            [
+              30839,
+              "",
+              30839,
+              "",
+              "Min Rank - 30839 Max Rank - 30839"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 3,
+          "institute": "Banarsidas Chandiwala Institute of Professional Studies, Plot No. 9 Sec 11, Phase I Dwarka, New Delhi 110075",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              18808,
+              "",
+              18808,
+              "",
+              "Min Rank - 18808 Max Rank - 18808"
+            ]
+          ]
+        },
+        {
+          "serial": 4,
+          "institute": "Delhi Institute Of Advanced Studies, Plot No.6, Sector-25, Rohini, Delhi - 110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              31940,
+              "",
+              31940,
+              "",
+              "Min Rank - 31940 Max Rank - 31940"
+            ]
+          ]
+        },
+        {
+          "serial": 5,
+          "institute": "Institute of Information Technology & Management, D 29 Institutional Area, Janak Puri, New Delhi",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              11624,
+              "",
+              11624,
+              "",
+              "Min Rank - 11624 Max Rank - 11624"
+            ],
+            null,
+            [
+              32939,
+              "",
+              32939,
+              "",
+              "Min Rank - 32939 Max Rank - 32939"
+            ]
+          ]
+        },
+        {
+          "serial": 6,
+          "institute": "Maharaja Agrasen Institute of Technology, Sector- 22, Rohini, Delhi â€“ 110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              6000,
+              "",
+              33501,
+              "",
+              "Min Rank - 6000 Max Rank - 33501"
+            ],
+            null,
+            [
+              286,
+              "",
+              9331,
+              "",
+              "Min Rank - 286 Max Rank - 9331"
+            ]
+          ]
+        },
+        {
+          "serial": 7,
+          "institute": "Maharaja Surajmal Institute, C 4 Janak Puri, New Delhi 110058",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              4106,
+              "",
+              32009,
+              "",
+              "Min Rank - 4106 Max Rank - 32009"
+            ],
+            null,
+            [
+              9772,
+              "",
+              16542,
+              "",
+              "Min Rank - 9772 Max Rank - 16542"
+            ]
+          ]
+        },
+        {
+          "serial": 8,
+          "institute": "Management Education & Research Institute, 53- 54, Institutional Area, Janak Puri, New Delhi - 110058",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              13314,
+              "",
+              18845,
+              "",
+              "Min Rank - 13314 Max Rank - 18845"
+            ]
+          ]
+        },
+        {
+          "serial": 9,
+          "institute": "Rukmini Devi Institute of Advanced Studies, 2A & 2B, Ph I Madhuban Chowk, Rohini, Delhi 110085",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              5009,
+              "",
+              31894,
+              "",
+              "Min Rank - 5009 Max Rank - 31894"
+            ],
+            null,
+            [
+              12310,
+              "",
+              16715,
+              "",
+              "Min Rank - 12310 Max Rank - 16715"
+            ]
+          ]
+        },
+        {
+          "serial": 10,
+          "institute": "Rukmini Devi Institute of Advanced Studies, 2A & 2B, Ph I Madhuban Chowk, Rohini, Delhi 110085",
+          "course": "Master of Business Administration (Shift II)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              13737,
+              "",
+              13737,
+              "",
+              "Min Rank - 13737 Max Rank - 13737"
+            ]
+          ]
+        },
+        {
+          "serial": 11,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            [
+              10794,
+              "",
+              10794,
+              "",
+              "Min Rank - 10794 Max Rank - 10794"
+            ],
+            [
+              9228,
+              "(VIII)",
+              9228,
+              "(VIII)",
+              "Min Rank - 9228(VIII) Max Rank - 9228(VIII)"
+            ],
+            null,
+            [
+              26946,
+              "",
+              26946,
+              "",
+              "Min Rank - 26946 Max Rank - 26946"
+            ],
+            null
+          ]
+        },
+        {
+          "serial": 12,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration (Financial Analysis)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              1808,
+              "",
+              4949,
+              "",
+              "Min Rank - 1808 Max Rank - 4949"
+            ],
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "route": "CET",
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3ea119a40c1592979f51819b0bd38d39d/uploads/2026/08/20260803290589758.pdf",
+      "sourceSha256": "d3096a625b856c4bd935841d50b97c56ea42a310800e6202c4c7166d0401b53e",
+      "pageCount": 2,
+      "columns": [
+        "NOIAAI",
+        "NOIRAI",
+        "NOKMAI",
+        "OPNOAI",
+        "EWNOHS",
+        "OPDFHS",
+        "OPNOHS",
+        "SCNOHS",
+        "STNOHS",
+        "EWNOOS",
+        "OPDFOS",
+        "OPNOOS",
+        "OPPHOS",
+        "SCNOOS"
+      ],
+      "numericPairs": 61,
+      "annotatedPairs": 6,
+      "rows": [
+        {
+          "serial": 1,
+          "institute": "Army Institute of Management & Technology, Plot No. M-1, Block No. P-5, Sector-Pocket-5, Greater NOIDA-201306",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            [
+              60,
+              "",
+              1226,
+              "",
+              "Min Rank - 60 Max Rank - 1226"
+            ],
+            [
+              481,
+              "",
+              932,
+              "",
+              "Min Rank - 481 Max Rank - 932"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 2,
+          "institute": "Army Institute of Management & Technology, Plot No. M-1, Block No. P-5, Sector-Pocket-5, Greater NOIDA-201306",
+          "course": "Master of Business Administration (Analytics)",
+          "page": 1,
+          "cells": [
+            [
+              450,
+              "",
+              1121,
+              "",
+              "Min Rank - 450 Max Rank - 1121"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 3,
+          "institute": "Banarsidas Chandiwala Institute of Professional Studies, Plot No. 9 Sec 11, Phase I Dwarka, New Delhi 110075",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              121,
+              "",
+              1224,
+              "",
+              "Min Rank - 121 Max Rank - 1224"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              193,
+              "",
+              1252,
+              "",
+              "Min Rank - 193 Max Rank - 1252"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 4,
+          "institute": "Bhagwan Parshuram Institute of Technology, P.S.P-4, Sector-17, Rohini, Delhi-110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              377,
+              "",
+              1093,
+              "",
+              "Min Rank - 377 Max Rank - 1093"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              126,
+              "",
+              537,
+              "",
+              "Min Rank - 126 Max Rank - 537"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 5,
+          "institute": "C-DAC (formerly Electronics Research & Development Centre of India), Govt. of India, Anusandhan Bhawan, C-56/1, Institutional Area, Sector-62 Noida U.P.",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            [
+              325,
+              "",
+              1217,
+              "",
+              "Min Rank - 325 Max Rank - 1217"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 6,
+          "institute": "Delhi Institute Of Advanced Studies, Plot No.6, Sector-25, Rohini, Delhi - 110085",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              130,
+              "",
+              935,
+              "",
+              "Min Rank - 130 Max Rank - 935"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              169,
+              "",
+              1028,
+              "",
+              "Min Rank - 169 Max Rank - 1028"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 7,
+          "institute": "Delhi Institute Of Advanced Studies, Plot No.6, Sector-25, Rohini, Delhi - 110085",
+          "course": "Master of Business Administration (Financial Management)]",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              158,
+              "",
+              1165,
+              "",
+              "Min Rank - 158 Max Rank - 1165"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              78,
+              "",
+              1141,
+              "",
+              "Min Rank - 78 Max Rank - 1141"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 8,
+          "institute": "Don Bosco Institute of Technology,Okhla Road (Adjacent to Sukhdev Vihar Metro Station),New Delhi- 110025",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              154,
+              "",
+              1251,
+              "",
+              "Min Rank - 154 Max Rank - 1251"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              666,
+              "",
+              1256,
+              "",
+              "Min Rank - 666 Max Rank - 1256"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 9,
+          "institute": "Echelon Institute of Technology Village Kabulpur Khedi Manjhawali Road, Nahar Paar Faridabad (NEW INSTITUTE) (NCR)",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1178,
+              "",
+              1178,
+              "",
+              "Min Rank - 1178 Max Rank - 1178"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 10,
+          "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+          "course": "Master of Business Administration (International Business) (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              549,
+              "",
+              899,
+              "",
+              "Min Rank - 549 Max Rank - 899"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              627,
+              "",
+              875,
+              "",
+              "Min Rank - 627 Max Rank - 875"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 11,
+          "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              93,
+              "",
+              1267,
+              "",
+              "Min Rank - 93 Max Rank - 1267"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              36,
+              "",
+              956,
+              "",
+              "Min Rank - 36 Max Rank - 956"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 12,
+          "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+          "course": "Master of Business Administration (Shift II)",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              733,
+              "",
+              1062,
+              "",
+              "Min Rank - 733 Max Rank - 1062"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              860,
+              "",
+              1107,
+              "",
+              "Min Rank - 860 Max Rank - 1107"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 13,
+          "institute": "Institute of Information Technology & Management, D 29 Institutional Area, Janak Puri, New Delhi",
+          "course": "Master of Business Administration",
+          "page": 1,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              204,
+              "",
+              1250,
+              "",
+              "Min Rank - 204 Max Rank - 1250"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              82,
+              "",
+              83,
+              "",
+              "Min Rank - 82 Max Rank - 83"
+            ],
+            null,
+            [
+              1228,
+              "",
+              1228,
+              "",
+              "Min Rank - 1228 Max Rank - 1228"
+            ]
+          ]
+        },
+        {
+          "serial": 14,
+          "institute": "Maharaja Agrasen Institute of Technology, Sector-22, Rohini, Delhi â€“ 110085",
+          "course": "Master of Business Administration",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              9,
+              "",
+              357,
+              "",
+              "Min Rank - 9 Max Rank - 357"
+            ],
+            [
+              437,
+              "",
+              982,
+              "",
+              "Min Rank - 437 Max Rank - 982"
+            ],
+            null,
+            null,
+            [
+              564,
+              "(VI)",
+              564,
+              "(VI)",
+              "Min Rank - 564(VI) Max Rank - 564(VI)"
+            ],
+            null,
+            [
+              510,
+              "",
+              510,
+              "",
+              "Min Rank - 510 Max Rank - 510"
+            ],
+            [
+              741,
+              "",
+              741,
+              "",
+              "Min Rank - 741 Max Rank - 741"
+            ]
+          ]
+        },
+        {
+          "serial": 15,
+          "institute": "Maharaja Surajmal Institute, C 4 Janak Puri, New Delhi 110058",
+          "course": "Master of Business Administration",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              454,
+              "(VI)",
+              895,
+              "(VI)",
+              "Min Rank - 454(VI) Max Rank - 895(VI)"
+            ],
+            [
+              1,
+              "",
+              359,
+              "",
+              "Min Rank - 1 Max Rank - 359"
+            ],
+            [
+              444,
+              "",
+              1238,
+              "",
+              "Min Rank - 444 Max Rank - 1238"
+            ],
+            null,
+            null,
+            null,
+            [
+              10,
+              "",
+              10,
+              "",
+              "Min Rank - 10 Max Rank - 10"
+            ],
+            null,
+            [
+              815,
+              "",
+              815,
+              "",
+              "Min Rank - 815 Max Rank - 815"
+            ]
+          ]
+        },
+        {
+          "serial": 16,
+          "institute": "Management Education & Research Institute, 53-54, Institutional Area, Janak Puri, New Delhi - 110058",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              361,
+              "",
+              1259,
+              "",
+              "Min Rank - 361 Max Rank - 1259"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              198,
+              "",
+              782,
+              "",
+              "Min Rank - 198 Max Rank - 782"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 17,
+          "institute": "Rukmini Devi Institute of Advanced Studies, 2A & 2B, Ph I Madhuban Chowk, Rohini, Delhi 110085",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              95,
+              "",
+              1246,
+              "",
+              "Min Rank - 95 Max Rank - 1246"
+            ],
+            null,
+            null,
+            null,
+            [
+              540,
+              "(VI)",
+              540,
+              "(VI)",
+              "Min Rank - 540(VI) Max Rank - 540(VI)"
+            ],
+            [
+              48,
+              "",
+              311,
+              "",
+              "Min Rank - 48 Max Rank - 311"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 18,
+          "institute": "Rukmini Devi Institute of Advanced Studies, 2A & 2B, Ph I Madhuban Chowk, Rohini, Delhi 110085",
+          "course": "Master of Business Administration (Shift II)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              243,
+              "",
+              1236,
+              "",
+              "Min Rank - 243 Max Rank - 1236"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              159,
+              "",
+              514,
+              "",
+              "Min Rank - 159 Max Rank - 514"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 19,
+          "institute": "Tecnia Institute of Advanced Studies, Madhuban Chowk, Rohini, Delhi-110085",
+          "course": "Master of Business Administration (Shift I)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              526,
+              "",
+              1186,
+              "",
+              "Min Rank - 526 Max Rank - 1186"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              925,
+              "",
+              1116,
+              "",
+              "Min Rank - 925 Max Rank - 1116"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 20,
+          "institute": "Tecnia Institute of Advanced Studies, Madhuban Chowk, Rohini, Delhi-110085",
+          "course": "Master of Business Administration (Shift II)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              1232,
+              "",
+              1232,
+              "",
+              "Min Rank - 1232 Max Rank - 1232"
+            ],
+            null,
+            null,
+            null,
+            null,
+            [
+              821,
+              "",
+              821,
+              "",
+              "Min Rank - 821 Max Rank - 821"
+            ],
+            null,
+            null
+          ]
+        },
+        {
+          "serial": 21,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            [
+              1119,
+              "",
+              1119,
+              "",
+              "Min Rank - 1119 Max Rank - 1119"
+            ],
+            null,
+            [
+              15,
+              "",
+              961,
+              "",
+              "Min Rank - 15 Max Rank - 961"
+            ],
+            [
+              63,
+              "(VI)",
+              79,
+              "(VIII)",
+              "Min Rank - 63(VI) Max Rank - 79(VIII)"
+            ],
+            null,
+            [
+              103,
+              "",
+              1242,
+              "",
+              "Min Rank - 103 Max Rank - 1242"
+            ],
+            [
+              414,
+              "",
+              414,
+              "",
+              "Min Rank - 414 Max Rank - 414"
+            ],
+            null,
+            [
+              263,
+              "(VI)",
+              263,
+              "(VI)",
+              "Min Rank - 263(VI) Max Rank - 263(VI)"
+            ],
+            null,
+            null,
+            [
+              365,
+              "",
+              365,
+              "",
+              "Min Rank - 365 Max Rank - 365"
+            ]
+          ]
+        },
+        {
+          "serial": 22,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration (Analytics)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              468,
+              "",
+              529,
+              "",
+              "Min Rank - 468 Max Rank - 529"
+            ],
+            [
+              226,
+              "(VIII)",
+              226,
+              "(VIII)",
+              "Min Rank - 226(VIII) Max Rank - 226(VIII)"
+            ],
+            null,
+            [
+              143,
+              "",
+              1073,
+              "",
+              "Min Rank - 143 Max Rank - 1073"
+            ],
+            null,
+            [
+              42,
+              "",
+              42,
+              "",
+              "Min Rank - 42 Max Rank - 42"
+            ],
+            null,
+            null,
+            null,
+            [
+              403,
+              "",
+              403,
+              "",
+              "Min Rank - 403 Max Rank - 403"
+            ]
+          ]
+        },
+        {
+          "serial": 23,
+          "institute": "University School of Management Studies Sec 16 C Dwarka GGSIP Univeristy",
+          "course": "Master of Business Administration (Financial Analysis)",
+          "page": 2,
+          "cells": [
+            null,
+            null,
+            null,
+            null,
+            [
+              285,
+              "",
+              693,
+              "",
+              "Min Rank - 285 Max Rank - 693"
+            ],
+            null,
+            [
+              6,
+              "",
+              6,
+              "",
+              "Min Rank - 6 Max Rank - 6"
+            ],
+            [
+              213,
+              "",
+              1201,
+              "",
+              "Min Rank - 213 Max Rank - 1201"
+            ],
+            null,
+            null,
+            null,
+            null,
+            null,
+            [
+              813,
+              "",
+              1038,
+              "",
+              "Min Rank - 813 Max Rank - 1038"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

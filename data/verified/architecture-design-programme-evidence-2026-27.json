@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Architecture (B.Arch.)",
+          "title": "Bachelor of Architecture (B.Arch.)",
+          "unit": "New Delhi campus",
+          "duration": "5 years (10 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper IIA (B.Arch.), JoSAA/CSAB 2026 seat allocation; first-year institutional notice confirms the route.",
+          "eligibility": "JoSAA 2026 NIT+ rules: qualifying class XII first appeared 2024–26; five subjects, 75% aggregate (65% SC/ST/PwD) or category-wise board top 20 percentile; Physics, Chemistry, Mathematics and two other subjects must be passed.",
+          "admissionSources": [
+            {
+              "url": "https://spa.ac.in/sites/default/files/2026-07/FEENOTICE022.pdf",
+              "sha256": "2b3dc0110d95c6c1955ae92a95149cdc1e1e46158b94fa6480893f11a8f927d8",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "Six semesters of foundational study, followed by advanced studies, a practical training semester in professional offices, building construction and structures, architectural practice, design studios and final design thesis.",
+          "curriculumSources": [
+            {
+              "url": "https://spa.ac.in/admissionsunder-graduate-programs/bachelor-of-architecture",
+              "sha256": "04ea944d77dbb430233d62bd522a70425230463d735f717a8314cbca27a7fe6d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": null
+        },
+        {
+          "catalogueProgrammeName": "Bachelor of Planning (B.Plan.)",
+          "title": "Bachelor of Planning (B.Plan.)",
+          "unit": "New Delhi campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper IIB (B.Plan.), JoSAA/CSAB 2026 seat allocation; first-year institutional notice confirms the route.",
+          "eligibility": "JoSAA 2026 NIT+ rules: qualifying class XII first appeared 2024–26; five subjects, 75% aggregate (65% SC/ST/PwD) or category-wise board top 20 percentile; Mathematics and four other subjects must be passed.",
+          "admissionSources": [
+            {
+              "url": "https://spa.ac.in/sites/default/files/2026-07/FEENOTICE022.pdf",
+              "sha256": "2b3dc0110d95c6c1955ae92a95149cdc1e1e46158b94fa6480893f11a8f927d8",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "Eight studios and field-based exercises, roughly forty theory subjects, two six-week internships, layout/zonal/master/regional planning, data analysis and mapping, independent research in semester eight.",
+          "curriculumSources": [
+            {
+              "url": "https://spa.ac.in/en/admissionsunder-graduate-programs/bachelor-of-planning",
+              "sha256": "111455a167e853b072ccd147066f7509c7f4a71becd41db2fdb6f8742d643d7b",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": null
+        }
+      ],
+      "schedules": [
+        {
+          "name": "First semester JoSAA/CSAB undergraduate charges",
+          "catalogueProgrammeNames": [
+            "Bachelor of Architecture (B.Arch.)",
+            "Bachelor of Planning (B.Plan.)"
+          ],
+          "scope": "2026–27 newly admitted B.Arch and B.Plan, first semester domestic groups",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://spa.ac.in/sites/default/files/2026-07/FEENOTICE022.pdf",
+            "sha256": "2b3dc0110d95c6c1955ae92a95149cdc1e1e46158b94fa6480893f11a8f927d8",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition and other charges, OG/OBC/EWS/PwD",
+              "amount": 74000,
+              "currency": "INR",
+              "basis": "First semester, category as printed"
+            },
+            {
+              "label": "Tuition and other charges, SC/ST",
+              "amount": 54000,
+              "currency": "INR",
+              "basis": "First semester, specified category"
+            }
+          ],
+          "note": "Amounts combine tuition and other charges, not tuition alone; hostel separately notified. Prior CSAB/JoSAA fees adjusted excluding the ₹5,000 JoSAA processing component; no individual payable balance inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-A-U-0116",
+        "name": "School of Planning and Architecture New Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://spa.ac.in/",
+        "exactSourceMarker": "(IR-A-U-0116): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Architecture",
+          "title": "Bachelor of Architecture",
+          "unit": "Vijayawada campus",
+          "duration": "5 years (10 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper IIA (B.Arch.), JoSAA/CSAB 2026 seat allocation; first-year institutional notice confirms the route.",
+          "eligibility": "JoSAA 2026 NIT+ rules: qualifying class XII first appeared 2024–26; five subjects, 75% aggregate (65% SC/ST/PwD) or category-wise board top 20 percentile; Physics, Chemistry, Mathematics and two other subjects must be passed.",
+          "admissionSources": [
+            {
+              "url": "https://www.spav.ac.in/2026/admissions/INSTRUCTIONS%20FOR%20PHYSICAL%20REPORTING%20FOR%20STUDENTS%20ADMITTED%20TO%20UG%20PROGRAMMES%20THROUGH%20JOSAA%20CSAB%202026.pdf",
+              "sha256": "af3ed77c33ddb40877e5f2a89f7873e3aefb4e8e91d321d37ca8b746d2282d56",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "Architecture design as a core sequence supported by humanities, technological and professional subjects and communication/data processing skills, as described in institution course overview.",
+          "curriculumSources": [
+            {
+              "url": "https://spav.ac.in/bachelor.php",
+              "sha256": "c5fa5d12529859516be8edbb0272541f3273cff2a082c0c02a2fd619d3781df9",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Course catalogue intake is undated. No live vacancy or dated intake inferred."
+        },
+        {
+          "catalogueProgrammeName": "Bachelor of Planning",
+          "title": "Bachelor of Planning",
+          "unit": "Vijayawada campus",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper IIB (B.Plan.), JoSAA/CSAB 2026 seat allocation; first-year institutional notice confirms the route.",
+          "eligibility": "JoSAA 2026 NIT+ rules: qualifying class XII first appeared 2024–26; five subjects, 75% aggregate (65% SC/ST/PwD) or category-wise board top 20 percentile; Mathematics and four other subjects must be passed.",
+          "admissionSources": [
+            {
+              "url": "https://www.spav.ac.in/2026/admissions/INSTRUCTIONS%20FOR%20PHYSICAL%20REPORTING%20FOR%20STUDENTS%20ADMITTED%20TO%20UG%20PROGRAMMES%20THROUGH%20JOSAA%20CSAB%202026.pdf",
+              "sha256": "af3ed77c33ddb40877e5f2a89f7873e3aefb4e8e91d321d37ca8b746d2282d56",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "Each semester combines planning studio, lab work and theory. First four focus on planning theory and techniques, later four on advanced skills and domain specialisations.",
+          "curriculumSources": [
+            {
+              "url": "https://spav.ac.in/bplanning.php",
+              "sha256": "45c4ca25c39db4791f691f37f58009e661d9da152b2ddfe8077db747762f6409",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Course catalogue intake is undated. No live vacancy or dated intake inferred."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Standard UG annual fee schedule, first year",
+          "catalogueProgrammeNames": [
+            "Bachelor of Architecture",
+            "Bachelor of Planning"
+          ],
+          "scope": "2026–27 newly admitted B.Arch/B.Plan; domestic categories, day scholar versus hosteller; annual payment basis",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.spav.ac.in/2026/fees/Complete%20Fee%20Structure.pdf",
+            "sha256": "9acf9fce14bff25c3c30596a41d5f70631eeeca56cfb3b208dd7467bfa51e26d",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, unreserved/OBC-NCL/EWS",
+              "amount": 95000,
+              "currency": "INR",
+              "basis": "Annual first year, specified category"
+            },
+            {
+              "label": "Tuition, SC/ST/PwD",
+              "amount": 48000,
+              "currency": "INR",
+              "basis": "Annual first year, specified category"
+            },
+            {
+              "label": "Hostel fees including annual seat rent",
+              "amount": 30000,
+              "currency": "INR",
+              "basis": "Annual hosteller"
+            },
+            {
+              "label": "Annual seat rent alone",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "Annual day scholar, alternative to hostel fees"
+            },
+            {
+              "label": "Institute security deposit",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "First-year annual amount"
+            },
+            {
+              "label": "Hostel security deposit",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "First-year hostellers only"
+            }
+          ],
+          "note": "Mess payable separately. DASA tuition follows separate DASA notice, not inferred here. First-year fee components and amounts payable annually as printed. No supernumerary-category fee substitution."
+        },
+        {
+          "name": "Standard UG annual fee schedule, second to final year",
+          "catalogueProgrammeNames": [
+            "Bachelor of Architecture",
+            "Bachelor of Planning"
+          ],
+          "scope": "Published schedule for 2026–27 entrants in later years; not a current fee guarantee",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.spav.ac.in/2026/fees/Complete%20Fee%20Structure.pdf",
+            "sha256": "9acf9fce14bff25c3c30596a41d5f70631eeeca56cfb3b208dd7467bfa51e26d",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, unreserved/OBC-NCL/EWS",
+              "amount": 95000,
+              "currency": "INR",
+              "basis": "Annual later-year published schedule"
+            },
+            {
+              "label": "Tuition, SC/ST/PwD",
+              "amount": 48000,
+              "currency": "INR",
+              "basis": "Annual later-year published schedule"
+            },
+            {
+              "label": "Hostel fees including annual seat rent",
+              "amount": 30000,
+              "currency": "INR",
+              "basis": "Annual hosteller, published later-year schedule"
+            },
+            {
+              "label": "Annual seat rent alone",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "Annual day scholar, published later-year schedule"
+            }
+          ],
+          "note": "Later-year schedule as printed for this admission batch; changes may be notified. Separate accommodation options, no assumed future charges."
+        },
+        {
+          "name": "JoSAA reporting balance after stated credits",
+          "catalogueProgrammeNames": [
+            "Bachelor of Architecture",
+            "Bachelor of Planning"
+          ],
+          "scope": "2026 JoSAA/CSAB standard admission reporting, specified prior-payment assumptions",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.spav.ac.in/2026/admissions/INSTRUCTIONS%20FOR%20PHYSICAL%20REPORTING%20FOR%20STUDENTS%20ADMITTED%20TO%20UG%20PROGRAMMES%20THROUGH%20JOSAA%20CSAB%202026.pdf",
+            "sha256": "af3ed77c33ddb40877e5f2a89f7873e3aefb4e8e91d321d37ca8b746d2282d56",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "General/OBC-NCL/EWS balance",
+              "amount": 45000,
+              "currency": "INR",
+              "basis": "Balance after stated ₹70,000 JoSAA/CSAB credit"
+            },
+            {
+              "label": "SC/ST/PwD balance",
+              "amount": 38000,
+              "currency": "INR",
+              "basis": "Balance after stated ₹30,000 JoSAA/CSAB credit"
+            }
+          ],
+          "note": "These are reporting balances after credits, not new charges or tuition-only amounts. Do not add these to annual fee."
+        },
+        {
+          "name": "Odd semester mess fee",
+          "catalogueProgrammeNames": [
+            "Bachelor of Architecture",
+            "Bachelor of Planning"
+          ],
+          "scope": "2026–27 odd semester, SPAV mess notice dated 29 June 2026",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.spav.ac.in/2026/fees/Mess%20Fee%20Structure%28odd%20sem%29AY%2026-27.pdf",
+            "sha256": "7f4f517b8b283758071a642b230da8c17f569df245af48913a6848fd0c7bf24d",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Mess fee",
+              "amount": 20000,
+              "currency": "INR",
+              "basis": "Odd semester"
+            }
+          ],
+          "note": "Mess separately notified; no even-semester or annual mess amount inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-A-U-0627",
+        "name": "School of Planning & Architecture, Vijayawada",
+        "city": "Vijayawada",
+        "state": "Andhra Pradesh",
+        "ownership": "Government",
+        "website": "https://spav.ac.in/",
+        "exactSourceMarker": "(IR-A-U-0627): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Arch.",
+          "title": "B.Arch.",
+          "unit": "Thiruvananthapuram campus",
+          "duration": "5 years (10 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "CEE Kerala KEAM 2026 architecture allotment; NATA 2025 or 2026 qualified per CoA, equal weighting of NATA and qualifying school marks.",
+          "eligibility": "10+2 or equivalent with Physics and Mathematics and one of specified third subjects (Chemistry/Biology/technical vocational/CS/IT/Informatics/Engineering Graphics/Business Studies), at least 45% aggregate, or 10+3 Diploma with Maths and 45%; qualifying NATA required.",
+          "admissionSources": [
+            {
+              "url": "https://www.cet.ac.in/2026/07/15/b-tech-b-arch-admissions-2026/",
+              "sha256": "1011b1e16ca88c153fb1df3b73d7362607cc2493c9917f1e07cd48dfaab6c301",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cee.kerala.gov.in/keam2026/pdf/Prospectus.pdf",
+              "sha256": "48685825c071e095a9010cafd46d91316ae8f360c214bcbbb292bd673a6c5dab",
+              "method": "pdf",
+              "pages": [
+                12,
+                44,
+                45,
+                64
+              ]
+            },
+            {
+              "url": "https://www.cet.ac.in/ug-programmes/",
+              "sha256": "6a47f5b70f5e4cf6170f6a45575025f83158f37b8dc1a321ccb60e25d808ea5f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "CET UG programme list states ten semesters; no current semester syllabus or dated intake independently established. Architecture route differs from KEAM engineering."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "B.Arch PTA contribution",
+          "catalogueProgrammeNames": [
+            "B.Arch."
+          ],
+          "scope": "2026 institute admission PTA contribution, separate from tuition",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cet.ac.in/wp-content/uploads/2026/07/7-PTA-FEE-STRUCTURE-2026-BTech-BArch.pdf",
+            "sha256": "9aba4ef80dd0c56b348d5b7adf0ed4f324bf066095d3d8dae8031f51b9f75a8f",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "B.Arch PTA contribution",
+              "amount": 18500,
+              "currency": "INR",
+              "basis": "Admission contribution as published"
+            },
+            {
+              "label": "SC/ST/OEC reduced PTA contribution",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "Admission contribution for specified categories"
+            }
+          ],
+          "note": "The published category-specific contributions are alternatives, not cumulative tuition. Higher voluntary support requested only if affordable."
+        },
+        {
+          "name": "Admission bus fund",
+          "catalogueProgrammeNames": [
+            "B.Arch."
+          ],
+          "scope": "2026 B.Tech/B.Arch admissions linked bus fund notice; not tuition",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cet.ac.in/wp-content/uploads/2026/07/8-Bus-Fund.pdf",
+            "sha256": "a43a24c480aa8a11a09dccc3b8469d43a639463f67d05c981f79c121b15201b6",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Bus fund",
+              "amount": 2000,
+              "currency": "INR",
+              "basis": "Admission contribution, no recurrence inferred"
+            }
+          ],
+          "note": "Linked by the July 2026 admission notice; no transportation service guarantee or recurring amount asserted."
+        },
+        {
+          "name": "Alumni association membership",
+          "catalogueProgrammeNames": [
+            "B.Arch."
+          ],
+          "scope": "2026 B.Tech/B.Arch admissions page, CETAA membership",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.cet.ac.in/2026/07/15/b-tech-b-arch-admissions-2026/",
+            "sha256": "1011b1e16ca88c153fb1df3b73d7362607cc2493c9917f1e07cd48dfaab6c301",
+            "method": "html",
+            "pages": []
+          },
+          "fees": [
+            {
+              "label": "CETAA membership",
+              "amount": 1000,
+              "currency": "INR",
+              "basis": "Admission membership amount as printed"
+            }
+          ],
+          "note": "Separate from tuition. No tuition or individual CEE refund amount inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-A-C-43708",
+        "name": "College of Engineering Trivandrum",
+        "city": "Thiruvananthapuram",
+        "state": "Kerala",
+        "ownership": "Government",
+        "website": "https://www.cet.ac.in/",
+        "exactSourceMarker": "(IR-A-C-43708): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Design (B Des)",
+          "title": "Bachelor of Design (B Des)",
+          "unit": "Hyderabad campus",
+          "duration": "4 years",
+          "admissionCycle": "2027–28",
+          "route": "UCEED 2027 rank and common B.Des admission eligibility; IITH accepts all class XII streams.",
+          "eligibility": "For 2027 admission, class XII/equivalent passed in 2026 or 2027, not first appearance 2025 or earlier; birth on/after 1 Oct 2002 OPEN/EWS/OBC-NCL, or 1 Oct 1997 SC/ST/PwD, and UCEED 2027 rank.",
+          "admissionSources": [
+            {
+              "url": "https://design.iith.ac.in/admissions/bdes/",
+              "sha256": "b440f5aeb9e3f085ed852f667ffd88e456a27392df5490bb3c2abf4a8e07f1d2",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.uceed.iitb.ac.in/2027/eligibility-admission",
+              "sha256": "d0a6afdbba4dea6961397f7e4f8220ae6f7da4173ee90b5e7984f4fe84abb42b",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2023–24 onward curriculum overview: foundational design drawing, form and colour, materials, CAD, human-centred design, motion graphics, specialised courses and industry practice; individual semester offerings may vary.",
+          "curriculumSources": [
+            {
+              "url": "https://design.iith.ac.in/academics/bdes/",
+              "sha256": "eb5ffc44176aa1992134116f30a24b01e0823fcf1e918778487f35dbdf58ad17",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://design.iith.ac.in/academics/bdes/curriculum-23/",
+              "sha256": "d07d44048f633a1eff1acc1ed395413e6e4fbad0a8de4057fbec73314c76012c",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2027 eligibility reference; not application-open status. The fee below is for enrolled July 2026 students, not July 2027 entrants."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "January–June 2027 already-enrolled UG charges",
+          "catalogueProgrammeNames": [
+            "Bachelor of Design (B Des)"
+          ],
+          "scope": "General UG schedule for already-enrolled July 2026 batch, B.Des department links to central fee index; not new 2027 admission fee",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://iith.ac.in/academics/assets/files/fee/2027/Fee_Structure_Jan-Jun_2027_Semester_v2.pdf",
+            "sha256": "33fec0ebda410a69cece91807ef3c18a7bfa2a9699f766eebece7221050d3564",
+            "method": "pdf",
+            "pages": [
+              7
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition, regular GEN/OBC",
+              "amount": 100000,
+              "currency": "INR",
+              "basis": "January–June 2027 semester, existing July 2026 batch"
+            },
+            {
+              "label": "Tuition, foreign nationals",
+              "amount": 300000,
+              "currency": "INR",
+              "basis": "January–June 2027 semester, existing July 2026 batch"
+            },
+            {
+              "label": "Registration and bundled institutional charges",
+              "amount": 14675,
+              "currency": "INR",
+              "basis": "January–June 2027 semester, existing July 2026 batch"
+            },
+            {
+              "label": "Student welfare fund",
+              "amount": 1000,
+              "currency": "INR",
+              "basis": "January–June 2027 semester"
+            },
+            {
+              "label": "Hostel expenses",
+              "amount": 18000,
+              "currency": "INR",
+              "basis": "January–June 2027 semester, accommodation/electricity/water/maintenance"
+            },
+            {
+              "label": "Mess expenses",
+              "amount": 14430,
+              "currency": "INR",
+              "basis": "January–June 2027 semester, 111 days subject to change"
+            }
+          ],
+          "note": "Central UG table states SC/ST/PH tuition zero (not total fees); one-time charges and annual medical premium zero for this semester. B.Des department links to central fee schedule; this is an enrolled-batch general UG schedule, not a B.Des-specific new admission quote."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-E-U-0013",
+        "name": "Indian Institute of Technology Hyderabad",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "ownership": "Government",
+        "website": "https://iith.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0013): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    }
+  ]
+}

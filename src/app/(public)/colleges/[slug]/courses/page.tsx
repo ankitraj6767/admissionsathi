@@ -1,3 +1,4 @@
+import { ArchitectureDesignProgrammeEvidence } from '@/components/colleges/architecture-design-programme-evidence';
 import { SpecializedFoodProgrammeEvidence } from '@/components/colleges/specialized-food-programme-evidence';
 import { ActiveClinicalProgrammeEvidence } from '@/components/colleges/active-clinical-programme-evidence';
 import { VocationalProgrammeEvidence } from '@/components/colleges/vocational-programme-evidence';
@@ -77,10 +78,12 @@ export default async function CollegeCoursesPage({
             <VocationalProgrammeEvidence college={college} view="courses" />
             <ActiveClinicalProgrammeEvidence college={college} view="courses" />
             <SpecializedFoodProgrammeEvidence college={college} view="courses" />
+            <ArchitectureDesignProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>
                 <p className="mt-1 text-sm text-ink-soft">Check the exact institution’s programme, official admission route and applicable fee notice before deciding.</p>
+                {/* Keep known hash entries in the App Router history; IntentLink disables fragment prefetch. */}
                 <nav aria-label="Programme evidence sections" className="mt-3 flex flex-wrap gap-2">
                     {[
                         ...(courses.length ? [{ label: 'Programme records', href: '#programme-records' }] : []),
@@ -92,7 +95,7 @@ export default async function CollegeCoursesPage({
                         { label: 'Admissions', href: `/colleges/${college.slug}/admissions` },
                         { label: 'Review in planner', href: plannerCatalogueHref(college.slug) },
                         { label: 'Compare colleges', href: `/compare-colleges?colleges=${encodeURIComponent(college.slug)}` },
-                    ].map(({ label, href }) => href.startsWith('#') ? <a key={href} href={href} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700">{label}</a> : <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700">{label}</Link>)}
+                    ].map(({ label, href }) => <Link key={href} href={href} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700">{label}</Link>)}
                 </nav>
             </div>
             <SectionCard
@@ -105,7 +108,7 @@ export default async function CollegeCoursesPage({
                     <div className="rounded-2xl border border-dashed border-line bg-muted/40 p-5 text-sm">
                         <p className="font-extrabold text-navy-900">No published programmes yet</p>
                         <p className="mt-1 leading-relaxed text-ink-soft">{programmeReferences.length ? 'No stored catalogue programme records are available, but exact institution-linked official programme references are shown below. Check the current admission cycle; these references are not active application records.' : 'This is a gap in our catalogue, not evidence the college has no courses. Check the institution for its complete offer.'}</p>
-                        {programmeReferences.length ? <a href="#programme-references" className="mt-3 inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-2">Explore official programme references →</a> : null}
+                        {programmeReferences.length ? <Link href="#programme-references" className="mt-3 inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-2">Explore official programme references →</Link> : null}
                         {websiteHref ? <SafeLink href={websiteHref} className="mt-3 min-h-11 font-semibold text-navy-700 underline underline-offset-2">Institution website (recorded)</SafeLink> : null}
                     </div>
                 ) : (
@@ -118,7 +121,7 @@ export default async function CollegeCoursesPage({
                         {levels.length > 1 ? (
                             <nav aria-label="Programme levels" className="flex flex-wrap items-center gap-2">
                                 <span className="text-xs font-semibold text-ink-soft">Jump to level:</span>
-                                {levels.map(([level, rows], index) => <a key={level} href={`#programme-level-${index}`} className="inline-flex min-h-10 items-center gap-2 rounded-pill border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">{level}<span className="text-ink-soft">{rows.length}</span></a>)}
+                                {levels.map(([level, rows], index) => <Link key={level} href={`#programme-level-${index}`} className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">{level}<span className="text-ink-soft">{rows.length}</span></Link>)}
                             </nav>
                         ) : null}
                         {levels.map(([level, rows], index) => (
