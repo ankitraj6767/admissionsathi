@@ -19,7 +19,7 @@ describe('manifest coverage Mongo projections', () => {
         ]);
         await Ranking.collection.insertOne({ _id: new Types.ObjectId(expectedImportId('ranking:' + r.sourceId + ':' + r.rankingYear)), publisher: 'NIRF', year: r.rankingYear, categoryName: r.category, college: rId, collegeName: r.name, rank: r.rank, score: r.score, sourceUrl: r.rankingSource, status: 'active' });
         const report = await getManifestCoverage(actor);
-        expect(report?.counts).toEqual({ published_exact: 2, protected: 1, missing: 267, conflict: 0 });
+        expect(report?.counts).toEqual({ published_exact: 2, protected: 1, missing: 282, conflict: 0 });
         expect(JSON.stringify(report)).not.toContain('fixture-private');
     });
     it('fails complete comparison instead of truncating excessive legacy alias data', async () => {

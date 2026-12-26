@@ -1,30 +1,19 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SafeLink } from '@/components/shared/safe-link';
+import { isReviewedProgrammeFeeEvidence, resolveProgrammeFeeSchedules, validStoredProgrammeFeeIntegrity, type FeeInstitution, type FeeRelation } from '@/lib/programme-fee-fallback';
 import {
     FEE_BASIS_LABELS,
     feeEvidenceNotice,
     formatFeeEvidenceAmount,
-    storedFeeScheduleListSchema,
     type ProgrammeFeeFact,
     type StoredProgrammeFeeSchedule,
 } from '@/lib/programme-fee-evidence';
 import { formatDate } from '@/lib/utils';
 
-interface FeeEvidenceRelation {
-    courseName: string;
-    provenance?: { sourceId?: string; programmeSourceUrl?: string };
-    feeEvidence?: unknown;
-}
-
-/** Do not expose orphaned or malformed evidence if the relation's identity changed. */
-export function publicProgrammeFeeSchedules(relation: FeeEvidenceRelation): StoredProgrammeFeeSchedule[] {
-    const parsed = storedFeeScheduleListSchema.safeParse(relation.feeEvidence);
-    if (!parsed.success || !relation.provenance?.sourceId || !relation.provenance.programmeSourceUrl) return [];
-    return parsed.data.filter((schedule) =>
-        schedule.programmeName === relation.courseName &&
-        schedule.sourceId === relation.provenance?.sourceId &&
-        schedule.programmeSourceUrl === relation.provenance?.programmeSourceUrl,
-    );
+/** Public stored-evidence helper shares the exact institution, source and
+ * integrity gate. An absent field never falls back inside this helper. */
+export function publicProgrammeFeeSchedules(college:FeeInstitution,relation:FeeRelation):StoredProgrammeFeeSchedule[]{
+    return relation.feeEvidence===undefined?[]:resolveProgrammeFeeSchedules(college,relation).schedules;
 }
 
 export function programmeFeeAnchor(id: string): string {
@@ -65,6 +54,7 @@ function FactCard({ fact }: { fact: ProgrammeFeeFact }) {
 
 function ScheduleCard({ schedule }: { schedule: StoredProgrammeFeeSchedule }) {
     const notices = feeEvidenceNotice(schedule);
+    const reviewed = isReviewedProgrammeFeeEvidence(schedule);
     const hasProvisional = schedule.fees.some((fact) => fact.provisional);
     const ordinary = schedule.fees.filter((fact) => !fact.provisional);
     const provisional = schedule.fees.filter((fact) => fact.provisional);
@@ -79,8 +69,9 @@ function ScheduleCard({ schedule }: { schedule: StoredProgrammeFeeSchedule }) {
             </div>
             <p className="mt-2 break-words text-xs text-ink-soft">{schedule.institutionName}{schedule.campus ? ` · ${schedule.campus}` : ''} · {schedule.city}, {schedule.state}</p>
             <p className="mt-1 break-words text-xs font-semibold text-ink-soft">{schedule.sourceSection} · Retrieved {formatDate(schedule.retrievedOn)}</p>
-            <SafeLink href={schedule.sourceUrl} className="mt-2 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Official fee schedule</SafeLink>
+            <SafeLink href={schedule.sourceUrl} className="mt-2 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">{reviewed ? 'Official fee schedule · reviewed source' : 'Recorded institution fee source'}</SafeLink>
             <ul className="mt-2 space-y-1 rounded-xl bg-orange-50 p-3 text-xs leading-relaxed text-orange-700">
+                {!reviewed ? <li>Recorded issuer-linked amounts; not matched to a repository-reviewed fee schedule.</li> : null}
                 {notices.map((notice) => <li key={notice}>{notice}</li>)}
             </ul>
             {ordinary.length ? <div className="mt-3 grid gap-2 sm:grid-cols-2">{ordinary.map((fact, index) => <FactCard key={index} fact={fact} />)}</div> : null}
@@ -101,7 +92,7 @@ function ScheduleCard({ schedule }: { schedule: StoredProgrammeFeeSchedule }) {
 }
 
 export function ProgrammeFeeSchedules({ programmes }: { programmes: { id: string; name: string; schedules: StoredProgrammeFeeSchedule[]; snapshot?: boolean }[] }) {
-    const published = programmes.filter((programme) => programme.schedules.length > 0);
+    const published = programmes.map(programme=>({...programme,schedules:programme.schedules.filter(validStoredProgrammeFeeIntegrity)})).filter((programme) => programme.schedules.length > 0);
     if (!published.length) return (
         <div className="rounded-2xl border border-dashed border-line bg-muted/40 p-4">
             <p className="text-sm font-bold text-navy-900">No source-linked fee schedules published yet</p>
@@ -110,7 +101,7 @@ export function ProgrammeFeeSchedules({ programmes }: { programmes: { id: string
     );
     return (
         <div className="space-y-4">
-            <p className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-xs leading-relaxed text-ink-soft">Amounts are shown exactly as published for their stated cycle, fee basis, category and currency. Components may overlap: do not add them together or multiply them into annual or programme totals. Confirm the current schedule and your category before paying.</p>
+            <p className="rounded-xl border border-navy-100 bg-navy-50/60 p-3 text-xs leading-relaxed text-ink-soft">Recorded source-linked amounts retain their stated cycle, fee basis, category and currency. Components may overlap: do not add them together or multiply them into annual or programme totals. Confirm the current schedule and your category before paying.</p>
             {published.map((programme) => (
                 <section key={programme.id} id={programmeFeeAnchor(programme.id)} className="min-w-0 scroll-mt-32 space-y-3 rounded-panel border border-line p-3 sm:p-4">
                     <h3 className="break-words text-base font-extrabold text-navy-900">{programme.name}</h3>

@@ -4,23 +4,31 @@ import { pooledSlots } from '@/lib/pooled-slots';
 import { cache } from 'react';
 import type { CounsellorDoc } from '@/db/models/counselling.model';
 import { toPlain } from '@/db/repositories/base.repository';
-import { bookedSlotsInRange, getCounsellorBySlug, listCounsellors } from '@/db/repositories/counsellor.repository';
+import { bookedSlotsInRange, getPublicCounsellorBySlug, listPublicCounsellorProfiles } from '@/db/repositories/counsellor.repository';
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 
 export const getCounsellorDirectory = cached(
-    async () => toPlain(await listCounsellors({ limit: 24, acceptingOnly: false })),
-    ['counsellor-directory'],
+    async () => toPlain(await listPublicCounsellorProfiles()),
+    ['counsellor-directory-public-projection-v2'],
     { tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.long },
 );
 
 const loadCounsellor = cached(async (slug: string) => {
-    const counsellor = await getCounsellorBySlug(slug);
+    const counsellor = await getPublicCounsellorBySlug(slug);
     return counsellor ? toPlain(counsellor) : null;
-}, ['counsellor-detail'], {
+}, ['counsellor-detail-public-projection-v2'], {
     tags: [CACHE_TAGS.counsellors], revalidate: CACHE_TTL.medium,
 });
 
 export const getCounsellor = cache(loadCounsellor);
+
+/** The public preference query can contain arbitrary input. Resolve its
+ * validated slug live rather than creating a durable cache key for it. */
+export async function getPreferredCounsellor(slug:string) {
+    if(!/^[a-z0-9][a-z0-9-]{0,139}$/.test(slug))return null;
+    const profile=await getPublicCounsellorBySlug(slug);
+    return profile?toPlain(profile):null;
+}
 
 export interface SlotOption {
     iso: string;

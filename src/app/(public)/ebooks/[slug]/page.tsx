@@ -15,8 +15,6 @@ export default async function EbooksDetailPage({ params }: { params: Promise<{ s
   return <ResourceDetail slug={slug} basePath="/ebooks" />;
 }
 
-export const dynamicParams = false;
-export async function generateStaticParams() {
-    const { publishedParams } = await import('@/services/static-catalog');
-    return publishedParams('resource', 'ebook');
-}
+// Resource access flags and new publications must be evaluated at request time.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;

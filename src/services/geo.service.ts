@@ -17,12 +17,12 @@ export const readStateBySlug = cache(cached(
 
 export const readCityBySlug = cache(cached(
     async (slug: string) => toPlain(await getCityBySlug(slug)),
-    ['directory-city'],
+    ['directory-city-v2-active-parent'],
     { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.medium },
 ));
 
 export const getStateCityLinks = cached(
     async (stateId: string) => (await listCities({ stateId, limit: 20 })).map(geoLink),
-    ['state-city-links'],
+    ['state-city-links-v2-active-parent'],
     { tags: [CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 );

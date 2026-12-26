@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "public institution-issued admissions office channels and exact admissions source references only; not admissions status or personalised advice",
+  "rows": [
+    {
+      "sourceId": "issuer-iiser-pune",
+      "institutionName": "Indian Institute of Science Education and Research Pune",
+      "offices": [
+        {
+          "label": "BS-MS admissions enquiries",
+          "sourceUrl": "https://www.iiserpune.ac.in/contact",
+          "sourceNote": "Institution contact page publishes local BS-MS role mailbox. National common admission enquiries are a separate route.",
+          "email": "admissions@iiserpune.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "institutionName": "Indian Institute of Science Education and Research Kolkata",
+      "offices": [
+        {
+          "label": "Academic admissions and document verification",
+          "sourceUrl": "https://www.iiserkol.ac.in/web/contact",
+          "sourceNote": "Institution contact page lists academic role mailbox for admissions and document verification. No staffing or current application status established.",
+          "email": "ar_acad@iiserkol.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "institutionName": "Indian Institute of Science Education and Research Mohali",
+      "offices": [
+        {
+          "label": "Academic office for physical reporting",
+          "sourceUrl": "https://www.iisermohali.ac.in/admission-news/bsms-admission-2026-physical-reporting-date-and-orientation",
+          "sourceNote": "BS-MS physical reporting and orientation announcement provides the academic office mailbox for the historical 2026 intake. Not a current application window.",
+          "email": "academic.office@iisermohali.ac.in",
+          "cycleLabel": "2026 BS-MS reporting (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "institutionName": "Indian Institute of Science Education and Research Bhopal",
+      "offices": [
+        {
+          "label": "Academic admissions index (source only)",
+          "sourceUrl": "https://www.iiserb.ac.in/doaa/admission",
+          "sourceNote": "Dean of Academic Affairs admissions index contains programme-specific academic admission routes and cycle-specific notices. No common direct mailbox or open status asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "institutionName": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "offices": [
+        {
+          "label": "BS-MS academic enquiries",
+          "sourceUrl": "https://www.iisertvm.ac.in/pages/contact",
+          "sourceNote": "Institution contact page lists academic role mailbox for BS-MS enquiry scope.",
+          "email": "acad@iisertvm.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "institutionName": "Indian Institute of Science Education and Research Tirupati",
+      "offices": [
+        {
+          "label": "BS-MS academic office",
+          "sourceUrl": "https://www.iisertirupati.ac.in/academics-bsms/",
+          "sourceNote": "Institution BS-MS academic page lists academic office role inbox. Not a substitute for common IISER admissions decisions.",
+          "email": "academicoffice@iisertirupati.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "institutionName": "Indian Institute of Science Education and Research Berhampur",
+      "offices": [
+        {
+          "label": "Undergraduate academic office",
+          "sourceUrl": "https://www.iiserbpr.ac.in/office-of-academic-affairs",
+          "sourceNote": "Institution Academic Affairs office lists undergraduate role mailbox and office telephone for BS-MS academic enquiries, including admissions.",
+          "email": "academics_ug@iiserbpr.ac.in",
+          "phone": "+916802227712"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "institutionName": "Rani Lakshmi Bai Central Agricultural University",
+      "offices": [
+        {
+          "label": "Admission enquiry page (source only)",
+          "sourceUrl": "https://rlbcau.ac.in/page/admission-enquiry/",
+          "sourceNote": "Institution maintains programme-specific admission enquiry information. No direct channel reproduced because the listing ties contacts to individuals."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-university-agricultural-sciences-dharwad",
+      "institutionName": "University of Agricultural Sciences Dharwad",
+      "offices": [
+        {
+          "label": "General university registrar office",
+          "sourceUrl": "https://uasd.edu/en/contact-us/",
+          "sourceNote": "Institution contact page explicitly publishes the registrar role mailbox on its alternate email domain and university office telephone; not a dedicated admissions helpdesk.",
+          "email": "registrar@uasd.in",
+          "phone": "+918362214420"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-birsa-agricultural-university",
+      "institutionName": "Birsa Agricultural University",
+      "offices": [
+        {
+          "label": "University admissions reference (source only)",
+          "sourceUrl": "https://new.bauranchi.org/admission.html",
+          "sourceNote": "Institution admissions information page. A dated notice or listing is not evidence of current applications or programme availability."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "institutionName": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "offices": [
+        {
+          "label": "Undergraduate admission reference (source only)",
+          "sourceUrl": "https://www.vnmkv.ac.in/UGAdmissions.php",
+          "sourceNote": "Official university undergraduate admissions index includes 2026–27 information. Next cycle and direct role channel not established.",
+          "cycleLabel": "2026–27 admissions reference (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "institutionName": "Mahatma Phule Krishi Vidyapeeth",
+      "offices": [
+        {
+          "label": "Deputy Registrar Academic admission process",
+          "sourceUrl": "https://mpkv.ac.in/students/admission",
+          "sourceNote": "University admission procedure page lists academic office telephone for admission process enquiries. Separate state-level admissions routes may apply.",
+          "phone": "02426243215"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "institutionName": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "offices": [
+        {
+          "label": "Academic programmes and admission reference (source only)",
+          "sourceUrl": "https://www.pdkv.ac.in/?page_id=147",
+          "sourceNote": "Official academic programmes page includes admission information. Cycle-specific rules and current application availability require separate verification."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "institutionName": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "offices": [
+        {
+          "label": "Postgraduate agriculture admission contact",
+          "sourceUrl": "https://www.jnkvv.org/admission",
+          "sourceNote": "Institution admission page explicitly lists this telephone for postgraduate agriculture enquiries. Other programmes have separate listed contacts.",
+          "phone": "07612681608"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "institutionName": "Kerala Veterinary and Animal Sciences University",
+      "offices": [
+        {
+          "label": "University enquiry: Directorate of Academics and Research",
+          "sourceUrl": "https://www.kvasu.ac.in/contact-info-1",
+          "sourceNote": "Institution contact page lists academic and research role inbox; general academic office, not a dedicated admissions helpdesk.",
+          "email": "dar@kvasu.ac.in"
+        }
+      ]
+    }
+  ]
+}

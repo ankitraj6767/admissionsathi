@@ -37,7 +37,7 @@ describe('bounded manifest identity snapshots', () => {
         mock.connect.mockResolvedValue(undefined);
         mock.college.mockReturnValue(result([])); mock.rank.mockReturnValue(result([]));
         const report = await getManifestCoverage(actor);
-        expect(report?.counts.missing).toBe(270);
+        expect(report?.counts.missing).toBe(285);
         expect(mock.college.mock.results[0].value.option).toHaveBeenCalledWith({ maxTimeMS: 4000 });
     });
 });

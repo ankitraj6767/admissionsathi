@@ -18,6 +18,7 @@ import {
     type SlugRow,
 } from './base.repository';
 import type { FilterQuery } from 'mongoose';
+import type { PublicCounsellorDirectoryFields, PublicCounsellorProfile } from '@/lib/counselling/public-profile';
 import type { Paginated } from '@/types/common';
 
 /** Active, indexable and not soft-deleted — what the sitemap may advertise. */
@@ -42,6 +43,28 @@ export async function listCounsellors(options?: {
         },
         { sort: { displayOrder: 1, 'rating.average': -1 }, limit: options?.limit ?? 24 },
     );
+}
+
+/** Public discovery projection excludes private contacts, auth identity,
+ * meeting templates, reservations, CRM counters and internal staff notes. */
+const PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION = {
+    _id:0,name:1,slug:1,designation:1,bio:1,languages:1,specializations:1,experienceYears:1,
+    'rating.average':1,'rating.count':1,sessionModes:1,freeSessionMinutes:1,isAcceptingLeads:1,isFeatured:1,status:1,isDeleted:1,
+} as const;
+export function listPublicCounsellorProfiles():Promise<PublicCounsellorDirectoryFields[]> {
+    return findLean<CounsellorDoc>(Counsellor,{status:'active',isDeleted:{$ne:true}},{
+        sort:{displayOrder:1,'rating.average':-1},limit:24,projection:PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION,
+    });
+}
+
+/** Named profile availability is evaluated on the server from only the
+ * required public presentation and scheduling inputs. Actual mutations still
+ * use the staff/booking repository's full authenticated read. */
+export function getPublicCounsellorBySlug(slug:string):Promise<PublicCounsellorProfile|null> {
+    return findOneLean<CounsellorDoc>(Counsellor,{slug,status:'active',isDeleted:{$ne:true}},{
+        projection:{...PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION,_id:1,availability:1,maxDailyBookings:1,qualifications:1,
+            completedSessions:1,paidSessionMinutes:1,paidSessionFee:1,seo:1},
+    });
 }
 
 export function listSelectedCounsellors(slugs: string[]): Promise<CounsellorDoc[]> {

@@ -15,8 +15,6 @@ export default async function MockTestsDetailPage({ params }: { params: Promise<
   return <ResourceDetail slug={slug} basePath="/mock-tests" />;
 }
 
-export const dynamicParams = false;
-export async function generateStaticParams() {
-    const { publishedParams } = await import('@/services/static-catalog');
-    return publishedParams('resource', 'mock_test');
-}
+// Resource access flags and new publications must be evaluated at request time.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;

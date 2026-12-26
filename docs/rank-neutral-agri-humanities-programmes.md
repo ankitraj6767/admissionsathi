@@ -1,0 +1,11 @@
+# Government agriculture, humanities and teacher education programme references
+
+Reviewed 26 Dec 2026. Thirty additional source-only named degree examples across eleven exact government institution identities: all eight new agricultural/allied universities and the three new central universities.
+
+The campus evidence is deliberate: RLBCAU Jhansi only (not Morena), Dharwad main constituent colleges (not Bengaluru/Raichur), Birsa Kanke/Ranchi (not regional fisheries, dairy or agriculture colleges), VNMKV Parbhani, MPKV Rahuri headquarters only (agricultural engineering and postgraduate agriculture, not degrees at Pune/Kashti), Dr PDKV Akola, JNKVV Jabalpur (not Rehli/Chhindwara horticulture or other campuses), KVASU Pookode (not Mannuthy), EFLU Hyderabad main campus only, MANUU Hyderabad Secondary ITEP (not Darbhanga Preparatory ITEP), CU Kerala Periye (not separate Trivandrum or Thiruvalla campuses).
+
+Issuer sources include historical 2025–26 registration notices, 2026–27 prospectus, old programme curriculum and campus academic pages. The government identity source is matched independently. Where Birsa official veterinary duration differs across pages, the display explicitly leaves a conflicting duration rather than derive a single value. EFLU 2026–27 undergraduate prospectus is issuer-indexed at pages 5 and 10 with exact Hyderabad subjects and eight semesters; direct reopening failed, explicitly noted. JNKVV historical NRI-category notice provides campus confirmation only and is not reused as general applicant eligibility. No open status, dates, fees, seats, rankings, licensing or approvals imported.
+
+Public fallback unchanged: requires exact published nondeleted government ownership, name, campus, issuer site and exact importer provenance marker. All editor programme relations of any status, existing denormalised course links or uncertain DB read suppress fallback.
+
+Combined static programme coverage: 288 reviewed references, of which 97 importer-reviewed, 156 government rank-neutral source-only (81 of the 82 reviewed government identities), 20 UGC private/deemed source-only, and 15 underserved source-only. Fee schedules unchanged (55). Local AIIMS Rajkot programme evidence remains withheld pending a usable issuer source. This is not the live DB course count or comprehensive programme inventory.

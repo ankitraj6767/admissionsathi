@@ -33,7 +33,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
     return (
         <div className="min-w-0 space-y-4">
             <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
-            {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Official source-linked fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · amounts retain their exact academic cycle, category, currency and fee basis.`}>
+            {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Source-linked programme fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · recorded amounts retain their stated academic cycle, category, currency and fee basis. Check the cited notice for current costs.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />
                 {scheduleCount === 0 ? <SafeLink href={safeWebUrl(college.contact?.website)} className="mt-3 min-h-10 text-sm font-bold text-navy-700 underline underline-offset-2">Institution website</SafeLink> : null}
             </SectionCard> : null}

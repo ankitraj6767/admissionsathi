@@ -17,15 +17,20 @@ const TOOLS = {
     calendar: { label: 'Admission calendar', href: '/admission-calendar', detail: 'Check source-linked exam and admission dates.', icon: 'CalendarDays' },
     career: { label: 'Career explorer', href: '/career-explorer', detail: 'Explore study and career pathways.', icon: 'Compass' },
     grants: { label: 'Scholarship finder', href: '/scholarship-finder', detail: 'Review eligibility and evidence-linked funding.', icon: 'Award' },
+    costs: { label: 'Education cost planner', href: '/education-cost-planner', detail: 'Manually compare total study costs and confirmed funds in your browser.', icon: 'Calculator' },
     loans: { label: 'Loan calculator', href: '/education-loans/calculator', detail: 'Estimate repayment for your budget.', icon: 'Calculator' },
     predictors: { label: 'Admission predictors', href: '/predictors', detail: 'Explore estimates and their limitations.', icon: 'Target' },
 } as const;
 type Tool = keyof typeof TOOLS;
-function toolKeys(scope?: SearchEntityType): Tool[] {
+function toolKeys(scope?: SearchEntityType, term = ''): Tool[] {
+    const exact = term.trim().toLowerCase().replace(/\s+/g, ' ');
+    // A static student tool, not a catalogue query result or official issuer.
+    // This presentation-only match does not change search telemetry.
+    if (!scope && ['education cost planner', 'college cost planner', 'education budget', 'college budget', 'total education cost'].includes(exact)) return ['costs', 'loans', 'grants', 'planner'];
     if (scope === 'college' || scope === 'city' || scope === 'state') return ['match', 'compare', 'planner'];
     if (scope === 'course') return ['career', 'match', 'planner'];
     if (scope === 'exam' || scope === 'predictor') return ['calendar', 'predictors', 'planner'];
-    if (scope === 'scholarship') return ['grants', 'loans', 'planner'];
+    if (scope === 'scholarship') return ['grants', 'costs', 'loans', 'planner'];
     return ['match', 'career', 'calendar', 'planner'];
 }
 const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600';
@@ -89,14 +94,14 @@ function ResultCard({ hit }: { hit: SearchHit }) {
     );
 }
 
-function DecisionTools({ scope }: { scope?: SearchEntityType }) {
+function DecisionTools({ scope, term }: { scope?: SearchEntityType; term: string }) {
     return (
         <aside aria-labelledby="search-next-step" className="min-w-0 rounded-panel border border-line bg-white p-4 shadow-card">
             <p className="text-xs font-bold uppercase tracking-wide text-navy-600">Next step</p>
             <h2 id="search-next-step" className="mt-1 text-lg font-extrabold text-navy-900">Turn research into a plan</h2>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">These tools are available regardless of the search result.</p>
             <ul className="mt-3 space-y-2">
-                {toolKeys(scope).map((key) => {
+                {toolKeys(scope, term).map((key) => {
                     const tool = TOOLS[key];
                     return <li key={key}>
                         <Link href={tool.href} className={`group flex min-h-11 min-w-0 items-start gap-2.5 rounded-xl border border-line p-3 hover:bg-navy-50 ${focus}`}>
@@ -128,12 +133,17 @@ const SOURCE_GUIDES = {
     mba: { label: 'Official MBA admission policies', href: '/mba-admission-policies' },
     wbjee: { label: 'WBJEE historical opening & closing ranks', href: '/wbjee-historical-ranks' },
     maharashtra: { label: 'Maharashtra CAP historical state merit', href: '/maharashtra-cap-cutoffs' },
+    maharashtraHealth: { label: 'Maharashtra medical and AYUSH historical cutoffs', href: '/maharashtra-health-historical-cutoffs' },
     telangana: { label: 'Telangana EAPCET historical cutoffs', href: '/telangana-eapcet-cutoffs' },
     gujarat: { label: 'Gujarat ACPC historical cutoffs', href: '/gujarat-acpc-cutoffs' },
     tnea: { label: 'Tamil Nadu TNEA vocational archive', href: '/tnea-vocational-cutoffs' },
     karnataka: { label: 'Karnataka KCET historical ranks', href: '/karnataka-kcet-cutoffs' },
     kerala: { label: 'Kerala KEAM historical ranks', href: '/kerala-keam-cutoffs' },
     keralaArchitecture: { label: 'Kerala CEE architecture historical ranks', href: '/kerala-architecture-historical-ranks' },
+    keralaPharmacy: { label: 'Kerala CEE B.Pharm historical ranks', href: '/kerala-pharmacy-historical-ranks' },
+    jenpasUg: { label: 'JENPAS UG historical ranks', href: '/jenpas-ug-historical-ranks' },
+    jecaMca: { label: 'JECA MCA historical ranks', href: '/jeca-mca-historical-ranks' },
+    wbjeePharmacy: { label: 'WBJEE Pharmacy historical ranks', href: '/wbjee-pharmacy-historical-ranks' },
     keralaAyushAllied: { label: 'Kerala CEE AYUSH/allied historical ranks', href: '/kerala-ayush-allied-historical-ranks' },
     keralaMedical: { label: 'Kerala CEE MBBS/BDS historical ranks', href: '/kerala-medical-historical-ranks' },
     odisha: { label: 'Odisha OJEE historical ranks', href: '/odisha-ojee-cutoffs' },
@@ -172,12 +182,17 @@ function OfficialSourceGuides({ term, scope }: { term: string; scope?: SearchEnt
         if (topic === 'NEET UG') keys = ['neet', 'exams', 'counselling'];
         if (exactGuideTopic === 'wbjee') keys = ['wbjee', 'exams', 'counselling'];
         if (exactGuideTopic === 'mht cet') keys = ['maharashtra', 'exams', 'counselling'];
+        if (['maharashtra mbbs','maharashtra bds','maharashtra bams','maharashtra medical','maharashtra neet','maharashtra ayush'].includes(exactGuideTopic)) keys = ['maharashtraHealth', 'neet', 'counselling'];
         if (exactGuideTopic === 'telangana eapcet') keys = ['telangana', 'exams', 'counselling'];
         if (exactGuideTopic === 'gujarat acpc') keys = ['gujarat', 'exams', 'counselling'];
         if (exactGuideTopic === 'tnea vocational') keys = ['tnea', 'exams', 'counselling'];
         if (exactGuideTopic === 'karnataka kcet' || exactGuideTopic === 'kcet') keys = ['karnataka', 'exams', 'counselling'];
         if (exactGuideTopic === 'kerala keam' || exactGuideTopic === 'keam') keys = ['kerala', 'exams', 'counselling'];
         if (['kerala architecture','kerala b.arch','kerala barch','keam architecture','keam b.arch'].includes(exactGuideTopic)) keys = ['keralaArchitecture','exams','counselling'];
+        if (['kerala pharmacy','kerala b.pharm','kerala bpharm','keam pharmacy','keam b.pharm','keam bpharm'].includes(exactGuideTopic)) keys = ['keralaPharmacy','exams','counselling'];
+        if (['jenpas','jenpas ug','jenpas-ug'].includes(exactGuideTopic)) keys = ['jenpasUg','exams','counselling'];
+        if (['jeca','jeca mca','wbjeca','wb jeca'].includes(exactGuideTopic)) keys = ['jecaMca','exams','counselling'];
+        if (['wbjee pharmacy','wbjee b.pharm','wbjee bpharm','wbjee pharm.d','wbjee pharmd'].includes(exactGuideTopic)) keys = ['wbjeePharmacy','exams','counselling'];
         if (['kerala ayush','kerala allied','kerala bams','kerala bhms','kerala agriculture','keam ayush','keam allied'].includes(exactGuideTopic)) keys = ['keralaAyushAllied','exams','counselling'];
         if (['kerala mbbs','kerala bds','kerala medical','kerala neet','keam mbbs','keam bds'].includes(exactGuideTopic)) keys = ['keralaMedical','neet','counselling'];
         if (exactGuideTopic === 'odisha ojee' || exactGuideTopic === 'ojee') keys = ['odisha', 'exams', 'counselling'];
@@ -324,7 +339,7 @@ export function SearchResultsView({ term, scope, result, examples }: {
                 )}
             </div>
             <div className="min-w-0 space-y-3">
-                <DecisionTools scope={scope} />
+                <DecisionTools scope={scope} term={term} />
                 {validInput && catalogueCount > 0 && <OfficialSourceGuides term={term} scope={scope} />}
             </div>
         </div>

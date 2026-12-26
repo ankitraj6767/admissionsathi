@@ -15,8 +15,6 @@ export default async function GuidesDetailPage({ params }: { params: Promise<{ s
   return <ResourceDetail slug={slug} basePath="/guides" />;
 }
 
-export const dynamicParams = false;
-export async function generateStaticParams() {
-    const { publishedParams } = await import('@/services/static-catalog');
-    return publishedParams('resource', 'guide');
-}
+// Resource access flags and new publications must be evaluated at request time.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;

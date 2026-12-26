@@ -42,7 +42,11 @@ describe('college card saved desired state', () => {
         expect(remove).toHaveAttribute('aria-pressed','true');
         expect(screen.getByText('Already in your saved items.')).toBeInTheDocument();
         expect(screen.getByRole('link',{name:/View saved items/})).toHaveAttribute('href','/dashboard/saved');
+        // The desired-state update can commit before the React transition ends.
+        // Wait until the user can actually activate the remove control.
+        await waitFor(()=>expect(remove).toBeEnabled());
         fireEvent.click(remove);
+        expect(mock.action.mock.calls[1][0]).toMatchObject({entityId:'first',desiredSaved:false});
         await screen.findByRole('link',{name:/Sign in to save college/});
         expect(screen.getByRole('button',{name:'Save First to your account'})).not.toHaveAttribute('aria-pressed');
         expect(mock.track).not.toHaveBeenCalled();

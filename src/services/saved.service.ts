@@ -11,6 +11,7 @@ import {
 import { adjustCollegeSavedCount } from '@/db/repositories/college.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 
+import { readOwnerSavedPage, type SavedPageRow } from '@/db/repositories/owner-saved-page.repository';
 import { resolveSavedCatalogue } from '@/db/repositories/saved-catalogue.repository';
 import { isSavedEntityType, isSavedObjectId, isSavedPublicSlug, safeSavedLabel, savedCatalogueHref, savedEntityKey } from '@/lib/saved-catalogue';
 import { NotFoundError } from '@/lib/action-helpers';
@@ -38,6 +39,10 @@ export async function listSavedItems(
 ): Promise<SavedItemView[]> {
     if (!isSavedObjectId(userId)) return [];
     const rows = toPlain(await listSavedItemsForUser(userId, options));
+    return presentSavedItems(userId, rows);
+}
+
+async function presentSavedItems(userId: string, rows: SavedPageRow[]): Promise<SavedItemView[]> {
     const refs = rows.map(row => ({ entityType: row.entityType, entityId: String(row.entityId) }));
     let canonical: Awaited<ReturnType<typeof resolveSavedCatalogue>> | null = null;
     try { canonical = await resolveSavedCatalogue(userId, refs); }
@@ -58,16 +63,29 @@ export async function listSavedItems(
     });
 }
 
+/** A bounded lookahead page, without pretending the shown count is the total.
+ * Exact published records and existing private comparison ownership rules
+ * use the same canonical projection as the overview. */
+export async function listSavedItemsPage(userId: string, page: number) {
+    const { items, hasNext } = await readOwnerSavedPage(userId, page);
+    const entries = await presentSavedItems(userId, items);
+    return { grouped: groupSavedItems(entries), hasNext };
+}
+
+function groupSavedItems(items: SavedItemView[]): Record<string, SavedItemView[]> {
+    return items.reduce<Record<string, SavedItemView[]>>((acc, item) => {
+        acc[item.entityType] = [...(acc[item.entityType] ?? []), item];
+        return acc;
+    }, {});
+}
+
 /** Saved items grouped by entity type, preserving recency order inside each group. */
 export async function listSavedItemsGrouped(
     userId: string,
     limit = 100,
 ): Promise<Record<string, SavedItemView[]>> {
     const items = await listSavedItems(userId, { limit });
-    return items.reduce<Record<string, SavedItemView[]>>((acc, item) => {
-        acc[item.entityType] = [...(acc[item.entityType] ?? []), item];
-        return acc;
-    }, {});
+    return groupSavedItems(items);
 }
 
 export async function countSavedItems(userId: string): Promise<number> {

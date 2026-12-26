@@ -8,6 +8,7 @@ import { listFeaturedExams } from '@/db/repositories/exam.repository';
 import { toPlain } from '@/db/repositories/base.repository';
 import { RESOURCE_TYPES, type ResourceType } from '@/config/constants';
 import { formatDate } from '@/lib/utils';
+import { resourceAccess } from '@/lib/resource-access';
 import { directoryHref } from '@/lib/directory-query';
 import { DiscoveryCategoryNav } from '@/components/shared/discovery-category-nav';
 import { DiscoverySearchForm } from '@/components/shared/discovery-search-form';
@@ -71,6 +72,13 @@ export const RESOURCE_TYPE_META: Record<
         description: 'State-wise counselling processes',
     },
 };
+
+/** Resource documents use resource detail routes, not Article/News collections. */
+export function resourceDetailPath(type: string, slug: string): string {
+    const meta = Object.hasOwn(RESOURCE_TYPE_META,type) ? RESOURCE_TYPE_META[type as ResourceType] : undefined;
+    const prefix = type === 'article' || type === 'news' ? '/resources' : meta?.path ?? '/resources';
+    return prefix + '/' + slug;
+}
 
 /** Listing URL for a type: its own index route when it has one, else a filter. */
 export function resourceListingPath(type: ResourceType): string {
@@ -139,7 +147,7 @@ export async function ResourceListing({
                         { label: title, href: basePath },
                     ]),
                     buildItemListJsonLd(
-                        result.items.map((r) => ({ name: r.title, url: `${RESOURCE_TYPE_META[r.type as ResourceType]?.path ?? '/resources'}/${r.slug}` })),
+                        result.items.map((r) => ({ name: r.title, url: resourceDetailPath(r.type, r.slug) })),
                         title,
                     ),
                 ]}
@@ -195,6 +203,7 @@ export async function ResourceListing({
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {result.items.map((resource) => {
                             const meta = RESOURCE_TYPE_META[resource.type as ResourceType];
+                            const access = resourceAccess(resource);
                             return (
                                 <li key={String(resource._id)}>
                                     <article className="group flex h-full min-w-0 flex-col rounded-[20px] border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200 sm:p-5">
@@ -202,7 +211,7 @@ export async function ResourceListing({
                                             <IconTile icon={meta?.icon ?? 'FileText'} tone="navy" />
                                             <div className="min-w-0">
                                                 <h2 className="break-words text-base font-extrabold leading-snug text-navy-900">
-                                                    <Link href={`${meta?.path ?? '/resources'}/${resource.slug}`} className="hover:text-navy-700">
+                                                    <Link href={resourceDetailPath(resource.type, resource.slug)} className="hover:text-navy-700">
                                                         {resource.title}
                                                     </Link>
                                                 </h2>
@@ -219,7 +228,7 @@ export async function ResourceListing({
                                         ) : null}
 
                                         <div className="mb-3 mt-3 flex flex-wrap gap-1.5">
-                                            {resource.isFree === true ? <Badge tone="green">Free</Badge> : resource.isFree === false ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
+                                            {access === 'public' || access === 'login' ? <Badge tone="green">Free</Badge> : access === 'paid' ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
                                             {resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
                                             {resource.durationMinutes ? (
                                                 <Badge tone="neutral">{resource.durationMinutes} min</Badge>
@@ -232,7 +241,7 @@ export async function ResourceListing({
                                         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-soft">
                                             <span>{resource.publishedAt ? `Published ${formatDate(resource.publishedAt)}` : 'Publication date not recorded'}</span>
                                             <Link
-                                                href={`${meta?.path ?? '/resources'}/${resource.slug}`}
+                                                href={resourceDetailPath(resource.type, resource.slug)}
                                                 className="inline-flex min-h-11 items-center rounded-xl bg-navy-50 px-3 font-bold text-navy-700 hover:bg-navy-100"
                                                 aria-label={`View resource: ${resource.title}`}
                                             >

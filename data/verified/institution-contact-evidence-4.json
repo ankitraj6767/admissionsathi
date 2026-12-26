@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "public institution-issued admissions office channels and exact admissions source references only; not admissions status or personalised advice",
+  "rows": [
+    {
+      "sourceId": "issuer-aiims-bathinda",
+      "institutionName": "All India Institute of Medical Sciences Bathinda",
+      "offices": [
+        {
+          "label": "Academic Cell (source only)",
+          "sourceUrl": "https://www.aiimsbathinda.edu.in/Academic_Cell.aspx",
+          "sourceNote": "Official campus academic cell reference; no direct admissions channel or availability asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-gorakhpur",
+      "institutionName": "All India Institute of Medical Sciences Gorakhpur",
+      "offices": [
+        {
+          "label": "Student academic notices (source only)",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/student-notices/",
+          "sourceNote": "Campus student and academic notice index. No direct admissions office mailbox or telephone verified."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-raebareli",
+      "institutionName": "All India Institute of Medical Sciences Raebareli",
+      "offices": [
+        {
+          "label": "Admission information (source only)",
+          "sourceUrl": "https://aiimsrbl.edu.in/addmission",
+          "sourceNote": "Institution Student Zone admission information index includes dated notices; listing does not establish current applications."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-bibinagar",
+      "institutionName": "All India Institute of Medical Sciences Bibinagar",
+      "offices": [
+        {
+          "label": "General university registrar academic office",
+          "sourceUrl": "https://aiimsbibinagar.edu.in/pdf/MBBS%20HANDBOOK%20BATCH%202024.pdf#page=16",
+          "sourceNote": "Registrar role inbox listed in the MBBS batch handbook; not a dedicated admissions helpdesk. Historical source; current staffing not established.",
+          "email": "registrar@aiimsbibinagar.edu.in",
+          "cycleLabel": "2024 MBBS batch (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-kalyani",
+      "institutionName": "All India Institute of Medical Sciences Kalyani",
+      "offices": [
+        {
+          "label": "Academic Section",
+          "sourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/final_with_cover_page_updated_prospectus_allied_healthcare_professional_courses_august_2026_session__20260813_090417_2a3a22ea.pdf#page=33",
+          "sourceNote": "Role inquiry mailbox published in the allied healthcare prospectus; limited to that historical session.",
+          "email": "academics@aiimskalyani.edu.in",
+          "cycleLabel": "August 2026 allied healthcare session (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-nagpur",
+      "institutionName": "All India Institute of Medical Sciences Nagpur",
+      "offices": [
+        {
+          "label": "Academic Section reporting enquiries",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/student_portal/notices_circulars_mdms/b29e32c580b390b8bcab92a4591095e1.pdf#page=1",
+          "sourceNote": "Role academic mailbox published in MD/MS/MDS reporting notice. For post-allotment academic reporting rather than proof of application availability.",
+          "email": "academics@aiimsnagpur.edu.in",
+          "cycleLabel": "January 2027 MD/MS/MDS reporting"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-ahmedabad",
+      "institutionName": "National Institute of Design Ahmedabad",
+      "offices": [
+        {
+          "label": "Common NID admissions helpdesk",
+          "sourceUrl": "https://www.admissions.nid.edu/NIDA2027/Default.aspx",
+          "sourceNote": "Common institutional admissions portal role mailbox and helpdesk telephone; not exclusive to Ahmedabad or proof applications remain open.",
+          "email": "admissions@nid.edu",
+          "phone": "07926623462",
+          "cycleLabel": "2027 admissions portal"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-andhra-pradesh",
+      "institutionName": "National Institute of Design Andhra Pradesh",
+      "offices": [
+        {
+          "label": "Admissions office",
+          "sourceUrl": "https://www.nid.ac.in/admissions/faq",
+          "sourceNote": "Institution admissions FAQ publishes the admissions role inbox; no staffed hours or application status inferred.",
+          "email": "admissions@nid.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-assam",
+      "institutionName": "National Institute of Design Assam",
+      "offices": [
+        {
+          "label": "Admissions office",
+          "sourceUrl": "https://nidj.ac.in/en/admissions/",
+          "sourceNote": "Institution admissions page publishes role mailbox for Jorhat campus enquiries.",
+          "email": "admission@nidj.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-haryana",
+      "institutionName": "National Institute of Design Haryana",
+      "offices": [
+        {
+          "label": "Admissions office",
+          "sourceUrl": "https://www.nidh.ac.in/admissions27-28",
+          "sourceNote": "Institution 2027–28 admission information publishes role inbox and office telephone. Current staffing and application status not established.",
+          "email": "admission@nidh.ac.in",
+          "phone": "01744278100",
+          "cycleLabel": "2027–28 admissions"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "institutionName": "National Institute of Design Madhya Pradesh",
+      "offices": [
+        {
+          "label": "Admissions office",
+          "sourceUrl": "https://nidmp.ac.in/admission-details/",
+          "sourceNote": "Institution admissions detail page publishes role mailbox; not proof of application availability.",
+          "email": "admissions@nidmp.ac.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "institutionName": "The English and Foreign Languages University",
+      "offices": [
+        {
+          "label": "Information Centre PhD admissions",
+          "sourceUrl": "https://www.efluniversity.ac.in/uploads/exams/Prospectus-1.pdf#page=1",
+          "sourceNote": "Role mailbox published in Hyderabad institutional PhD prospectus. Historical 2026 context; next intake not established.",
+          "email": "admissions@efluniversity.ac.in",
+          "cycleLabel": "2026 PhD prospectus (historical)"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "institutionName": "Maulana Azad National Urdu University",
+      "offices": [
+        {
+          "label": "Directorate of Admissions",
+          "sourceUrl": "https://www.manuu.edu.in/University/Directorate/DOA/Profile",
+          "sourceNote": "Central Directorate role inbox for regular admissions across applicable institutional campuses. Not a specific programme or current application guarantee.",
+          "email": "admissionsregular@manuu.edu.in"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "institutionName": "Central University of Kerala",
+      "offices": [
+        {
+          "label": "PG admissions reference (source only)",
+          "sourceUrl": "https://www.cukerala.ac.in/Admissions/Admissions_CUK_PG_2026_27",
+          "sourceNote": "Institution PG admissions reference for 2026–27; direct role contact not verified. No next cycle or current application claim.",
+          "cycleLabel": "2026–27 PG admission reference (historical)"
+        }
+      ]
+    }
+  ]
+}

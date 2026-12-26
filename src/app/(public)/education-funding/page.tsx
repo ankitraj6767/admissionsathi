@@ -80,6 +80,7 @@ export default function EducationFundingPage() {
                         <li>Keep personal and banking documents on the verified official portal or with your lender, not in public discussion threads.</li>
                     </ol>
                     <div className="mt-5 flex flex-wrap gap-3">
+                        <Link href="/education-cost-planner" className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 py-2 text-sm font-bold text-white hover:bg-navy-800">Build a private education cost plan</Link>
                         <Link href="/scholarships" className="rounded-xl border border-line px-4 py-2 text-sm font-bold text-navy-700 hover:border-navy-700">Browse AdmissionSathi scholarships</Link>
                         <Link href="/education-loans/calculator" className="rounded-xl border border-line px-4 py-2 text-sm font-bold text-navy-700 hover:border-navy-700">Model loan repayments</Link>
                     </div>

@@ -29,7 +29,7 @@ export default function CollegeDecisionPage() {
             <section className="rounded-panel border border-line bg-white p-4 sm:p-5">
                 <h2 className="text-lg font-extrabold text-navy-800">Continue your research</h2>
                 <p className="mt-1 text-sm text-ink-soft">Your personal fit scores are subjective and separate from institutional rankings, admissions decisions and public facts.</p>
-                <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold text-navy-700 underline"><Link href="/college-match">Discover colleges</Link><Link href="/compare-colleges">Compare published metrics</Link><Link href="/admission-calendar">Check official dates</Link><Link href="/admission-planner">Plan your applications</Link></div>
+                <div className="mt-4 flex flex-wrap gap-3 text-sm font-bold text-navy-700 underline"><Link href="/college-match">Discover colleges</Link><Link href="/compare-colleges">Compare published metrics</Link><Link href="/admission-calendar">Check official dates</Link><Link href="/admission-planner">Plan your applications</Link><Link href="/education-cost-planner">Plan total education costs</Link></div>
             </section>
         </div>
     </>;

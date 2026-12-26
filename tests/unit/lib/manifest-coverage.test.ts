@@ -14,19 +14,19 @@ const neutralCollege: CoverageCollege = {
 };
 const find = (report: ReturnType<typeof buildManifestCoverage>, id: string) => report.cohorts.flatMap(cohort => cohort.rows).find(row => row.source.institution.sourceId === id)!;
 
-describe('ten reviewed source cohorts', () => {
-    it('contains exactly the fixed 270 distinct source identity rows and never confuses static count with matches', () => {
-        expect(MANIFEST_TOTAL).toBe(270);
-        expect(MANIFEST_COHORTS).toHaveLength(10);
-        expect(new Set(MANIFEST_COHORTS.flatMap(cohort => cohort.sources.map(source => source.institution.sourceId))).size).toBe(270);
+describe('eleven reviewed source cohorts', () => {
+    it('contains exactly the fixed 285 distinct source identity rows and never confuses static count with matches', () => {
+        expect(MANIFEST_TOTAL).toBe(285);
+        expect(MANIFEST_COHORTS).toHaveLength(11);
+        expect(new Set(MANIFEST_COHORTS.flatMap(cohort => cohort.sources.map(source => source.institution.sourceId))).size).toBe(285);
         const report = buildManifestCoverage([], []);
-        expect(report.counts).toEqual({ published_exact: 0, protected: 0, missing: 270, conflict: 0 });
+        expect(report.counts).toEqual({ published_exact: 0, protected: 0, missing: 285, conflict: 0 });
     });
     it('counts exact published ranked and rank-neutral matches without inferring verified current rankings', () => {
         const report = buildManifestCoverage([rankedCollege, neutralCollege], [rank]);
         expect(find(report, r.sourceId).state).toBe('published_exact');
         expect(find(report, n.sourceId).state).toBe('published_exact');
-        expect(report.counts).toEqual({ published_exact: 2, protected: 0, missing: 268, conflict: 0 });
+        expect(report.counts).toEqual({ published_exact: 2, protected: 0, missing: 283, conflict: 0 });
     });
     it('protects existing manual/unpublished/archived records and exact identity without applicable source evidence', () => {
         const archived = { ...rankedCollege, isDeleted: true };

@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Source-only named academic programme references for newly reviewed government medical, design and science institutions; no eligibility or current intake claims",
+  "notes": [
+    "Historical 2026/2025 or older academic references are deliberately labelled.",
+    "NID 2027–28 common pathway changes are not inferred as a guaranteed separate B.Des or integrated intake for each institution.",
+    "No course DB IDs, ranking, programme approvals, fee, intake, placements or eligibility information is inferred."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-aiims-bathinda",
+      "name": "All India Institute of Medical Sciences Bathinda",
+      "city": "Bathinda",
+      "state": "Punjab",
+      "officialWebsite": "https://aiimsbathinda.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MBBS",
+          "level": "Undergraduate",
+          "durationLabel": "5½ years including one-year internship (2021–22 report)",
+          "programmeSourceUrl": "https://aiimsbathinda.edu.in/images/Downloads/20251215102915.pdf#page=34",
+          "admissionsUrl": "https://aiimsbathinda.edu.in/mbbs-course-aiims-bathinda.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Bathinda academic annual report 2021–22; historical structure",
+          "evidenceNote": "Historical course structure; newer admissions conditions may differ.",
+          "additionalSourceUrl": "https://www.aiimsbathinda.edu.in/About.aspx"
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://www.aiimsbathinda.edu.in/About.aspx",
+          "admissionsUrl": "https://www.aiimsbathinda.edu.in/INER.aspx",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Bathinda academic history; course started before review",
+          "evidenceNote": "Institution lists the nursing degree; duration and 2027 admissions conditions not verified."
+        },
+        {
+          "programmeName": "M.Sc. Nursing",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.aiimsbathinda.edu.in/M.Sc.%28Hons.%29Nursing.aspx",
+          "admissionsUrl": "https://www.aiimsbathinda.edu.in/images/Circular/Academic-msc.pdf#page=2",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Bathinda INER course description and 2026 academic guide",
+          "evidenceNote": "Institution specifies two academic years; no claim of current intake or eligibility."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-gorakhpur",
+      "name": "All India Institute of Medical Sciences Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://aiimsgorakhpur.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MBBS",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://aiimsgorakhpur.edu.in/medical-courses/",
+          "admissionsUrl": "https://aiimsgorakhpur.edu.in/student/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Institute academic course index; 2024 rules available",
+          "evidenceNote": "Programme identity; duration not inferred from professional-phase schedules. No current admission claim.",
+          "additionalSourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2025/02/Rules-and-Regulations-of-MBBS-Academic-Course-2024.pdf#page=10"
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://aiimsgorakhpur.edu.in/nursing-college/",
+          "admissionsUrl": "https://aiimsgorakhpur.edu.in/nursing-college/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Gorakhpur College of Nursing academic programme page",
+          "evidenceNote": "Issuer gives four-year undergraduate degree. No admission cycle or eligibility inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-raebareli",
+      "name": "All India Institute of Medical Sciences Raebareli",
+      "city": "Raebareli",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://aiimsrbl.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MBBS",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://aiimsrbl.edu.in/courses",
+          "admissionsUrl": "https://aiimsrbl.edu.in/news-circular",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Raebareli official undergraduate course index; undated",
+          "evidenceNote": "No programme duration or 2027 intake statement on this course index."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://aiimsrbl.edu.in/courses",
+          "admissionsUrl": "https://aiimsrbl.edu.in/news-circular",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Raebareli official undergraduate course index and nursing curriculum",
+          "evidenceNote": "College of Nursing describes a four-year curriculum; no current admissions conditions asserted.",
+          "additionalSourceUrl": "https://aiimsrbl.edu.in/department-details/40"
+        },
+        {
+          "programmeName": "B.Sc. Medical Lab Technology",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://aiimsrbl.edu.in/courses",
+          "admissionsUrl": "https://aiimsrbl.edu.in/news-circular",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Raebareli listed BSc Allied Health Sciences course; undated",
+          "evidenceNote": "Degree listed by issuer; duration, registration status and professional recognition not inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-bibinagar",
+      "name": "All India Institute of Medical Sciences Bibinagar",
+      "city": "Bibinagar",
+      "state": "Telangana",
+      "officialWebsite": "https://aiimsbibinagar.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MBBS",
+          "level": "Undergraduate",
+          "durationLabel": "4½ years coursework + 1-year internship (2022 handbook)",
+          "programmeSourceUrl": "https://aiimsbibinagar.edu.in/pdf/AIIMS_BBN_MBBS%20HANDBBOK%202022.pdf#page=28",
+          "admissionsUrl": "https://aiimsbibinagar.edu.in/pdf/MBBS%20HANDBOOK%20BATCH%202024.pdf#page=24",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Bibinagar historical 2022 and 2024 handbooks",
+          "evidenceNote": "Historical named phases and internship only; no current 2027 availability or eligibility."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://aiimsbibinagar.edu.in/pdf/magazines/BScNursing%20Handbook_2023.pdf#page=11",
+          "admissionsUrl": "https://aiimsbibinagar.edu.in/pdf/MBBS%20HANDBOOK%20BATCH%202024.pdf#page=24",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Bibinagar 2023 nursing handbook and 2024 academic history",
+          "evidenceNote": "Historical degree record; no new intake or programme duration inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-kalyani",
+      "name": "All India Institute of Medical Sciences Kalyani",
+      "city": "Kalyani",
+      "state": "West Bengal",
+      "officialWebsite": "https://aiimskalyani.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MBBS",
+          "level": "Undergraduate",
+          "durationLabel": "Minimum 5½ academic years including 1-year compulsory internship",
+          "programmeSourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/mbbs_prospectus_2026_aiims_kalyani_20260822_125746_3f1e6b3e.pdf#page=4",
+          "admissionsUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/mbbs_prospectus_2026_aiims_kalyani_20260822_125746_3f1e6b3e.pdf#page=7",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Kalyani prospectus 2026; historical intake",
+          "evidenceNote": "Duration exactly as 2026 prospectus; no 2027 policy or availability asserted."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "4 years including 6-month integrated internship",
+          "programmeSourceUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/bsc_nursing_prospectus_2026_20260905_142933_47ec421f.pdf#page=7",
+          "admissionsUrl": "https://aiimskalyani.edu.in/aiimsapi/uploads/documents/events/bsc_nursing_prospectus_2026_20260905_142933_47ec421f.pdf#page=7",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "AIIMS Kalyani nursing prospectus 2026; historical intake",
+          "evidenceNote": "Duration exactly from historic prospectus, not current admission instructions."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-nagpur",
+      "name": "All India Institute of Medical Sciences Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "officialWebsite": "https://aiimsnagpur.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "MBBS",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://aiimsnagpur.edu.in/courses-offered",
+          "admissionsUrl": "https://aiimsnagpur.edu.in/mbbs-admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Nagpur issuer courses and admission guidance; undated",
+          "evidenceNote": "Course identity only; eligibility, rank and timing not transferred from undated guidance."
+        },
+        {
+          "programmeName": "B.Sc. (H) Nursing",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in reviewed source",
+          "programmeSourceUrl": "https://aiimsnagpur.edu.in/courses-offered",
+          "admissionsUrl": "https://aiimsnagpur.edu.in/courses-offered",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Nagpur official undergraduate course index; undated",
+          "evidenceNote": "Programme listed; no specific duration or 2027 admission details verified."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-ahmedabad",
+      "name": "National Institute of Design Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "officialWebsite": "https://www.nid.edu/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nid.edu/academics/programmes/bachelor-of-design-bdes.html",
+          "admissionsUrl": "https://admissions.nid.edu/NIDA2027/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Paldi Ahmedabad campus; existing academic programme description",
+          "evidenceNote": "2027–28 common admissions portal separately describes changed integrated-pathway arrangements; this existing academic description is not an assertion of separate open B.Des intake."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-andhra-pradesh",
+      "name": "National Institute of Design Andhra Pradesh",
+      "city": "Sakhamuru",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.nid.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (2023 regulations)",
+          "programmeSourceUrl": "https://www.nid.ac.in/sites/default/files/2023-03/Academic%20Regulations%20January%202023%20v1.pdf#page=12",
+          "admissionsUrl": "https://admissions.nid.edu/NIDA2027/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NID AP Sakhamuru campus; 2023 academic regulation",
+          "evidenceNote": "Historic degree structure only. Verify institute-specific 2027 pathway rather than assume same degree intake.",
+          "additionalSourceUrl": "https://www.nid.ac.in/about/about-us"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-assam",
+      "name": "National Institute of Design Assam",
+      "city": "Jorhat",
+      "state": "Assam",
+      "officialWebsite": "https://nidj.ac.in/en/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nidj.ac.in/wp-content/uploads/2026/07/FAQs_NIDAssam.pdf#page=1",
+          "admissionsUrl": "https://nidj.ac.in/en/admissions/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NID Assam Jorhat; 2026 issuer FAQ",
+          "evidenceNote": "Existing 2026 academic programme; no current application or 2027-specific intake assertion."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-haryana",
+      "name": "National Institute of Design Haryana",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "officialWebsite": "https://www.nidh.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.nidh.ac.in/institute",
+          "admissionsUrl": "https://www.nidh.ac.in/admissions27-28",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NID Haryana Kurukshetra; existing academic programme",
+          "evidenceNote": "2027 admission page describes revised pathways. The older four-year B.Des description is not a guarantee of independent intake in 2027."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nid-madhya-pradesh",
+      "name": "National Institute of Design Madhya Pradesh",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://nidmp.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://nidmp.ac.in/wp-content/uploads/2026/10/Frequently-Asked-Questions_-ADMISSIONS_R.pdf#page=1",
+          "admissionsUrl": "https://nidmp.ac.in/admission-details/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NID Madhya Pradesh Bhopal; October 2026 FAQ existing programme",
+          "evidenceNote": "FAQ distinguishes existing B.Des programme from proposed 2027–28 integrated pathway; verify exact current arrangements."
+        },
+        {
+          "programmeName": "Professional Education Master of Design (M.Des.) – Integrated Pathway",
+          "level": "Integrated",
+          "durationLabel": "5.5 years (proposed; AY 2027–28)",
+          "programmeSourceUrl": "https://nidmp.ac.in/wp-content/uploads/2026/10/Frequently-Asked-Questions_-ADMISSIONS_R.pdf#page=1",
+          "admissionsUrl": "https://nidmp.ac.in/admission-details/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "NID Madhya Pradesh Bhopal; issuer proposal for AY 2027–28",
+          "evidenceNote": "Issuer FAQ describes this 2027–28 pathway as proposed. No launch, approval, availability or separate admission guarantee is inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-pune",
+      "name": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.iiserpune.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "BS-MS Dual Degree Programme",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.iiserpune.ac.in/institute/about",
+          "admissionsUrl": "https://www.iiserpune.ac.in/education/admissions/bs-ms-programme",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Pune Pashan; institutional academic programme",
+          "evidenceNote": "Programme structure only; older entry channels in some pages are not current-cycle evidence."
+        },
+        {
+          "programmeName": "Master of Science (MS) in Quantum Technology",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iiserpune.ac.in/education/programmes/masters-programmes",
+          "admissionsUrl": "https://www.iiserpune.ac.in/education/admissions/masters-programmes",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Pune; AY 2026–27 admission notice",
+          "evidenceNote": "Historical named programme and duration, not a 2027 admission cycle."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "name": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "officialWebsite": "https://www.iiserkol.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "BS-MS Dual Degree Programme",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.iiserkol.ac.in/web/assets/images/ck_editor_image/1789447650_Academic_guidelines.pdf#page=23",
+          "admissionsUrl": "https://www.iiserkol.ac.in/web/acedemic/programmes",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Kolkata Mohanpur; 2026 academic guidelines",
+          "evidenceNote": "Degree duration as stated; alternate exit options depend on academic rules, not shown as separate active programmes."
+        },
+        {
+          "programmeName": "Master of Science (MS) Programme",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://www.iiserkol.ac.in/web/acedemic/programmes",
+          "admissionsUrl": "https://www.iiserkol.ac.in/~academic/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Kolkata Mohanpur; academic programme launched 2022–23",
+          "evidenceNote": "Issuer programme description; no current subject-specific intake or eligibility."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "name": "Indian Institute of Science Education and Research Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "officialWebsite": "https://www.iisermohali.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "BS-MS Dual Degree Programme",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://web.iisermohali.ac.in/web/oppcell/about/",
+          "admissionsUrl": "https://www.iisermohali.ac.in/admission-news/bsms-admission-2026-physical-reporting-date-and-orientation",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Mohali; 2026 reporting notice and programme description",
+          "evidenceNote": "Historical allotment reporting confirms 2026, not 2027 application availability.",
+          "additionalSourceUrl": "https://www.iisermohali.ac.in/academics-programs/academics/bs-ms-dual-degree-program"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "name": "Indian Institute of Science Education and Research Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.iiserb.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Science – Master of Science (BS-MS) Dual Degree",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.iiserb.ac.in/doaa/programmes",
+          "admissionsUrl": "https://www.iiserb.ac.in/doaa/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Bhopal Bhauri; academic affairs index",
+          "evidenceNote": "Issuer degree and duration; no transfer of admission thresholds or historical entry channels."
+        },
+        {
+          "programmeName": "Bachelor of Science (BS) in Economic Sciences",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.iiserb.ac.in/doaa/programmes",
+          "admissionsUrl": "https://www.iiserb.ac.in/doaa/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Bhopal; distinct economics programme",
+          "evidenceNote": "Issuer states four-year BS; conditional additional-year dual-degree option is not a separate guaranteed entry.",
+          "additionalSourceUrl": "https://eco.iiserb.ac.in/bs_programme.php"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "name": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "city": "Vithura",
+      "state": "Kerala",
+      "officialWebsite": "https://www.iisertvm.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "BS-MS Programme",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.iisertvm.ac.in/pages/institute",
+          "admissionsUrl": "https://www.iisertvm.ac.in/news/read/news-admission-to-the-iiser-bs-ms-program-2026",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER TVM Vithura; 2026 historical admission reference",
+          "evidenceNote": "Academic structure only, 2027 dates not inferred."
+        },
+        {
+          "programmeName": "Master of Science (MS) Programme",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://academics.iisertvm.ac.in/programmes",
+          "admissionsUrl": "https://www.iisertvm.ac.in/pages/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER TVM Vithura; academic affairs programme listing",
+          "evidenceNote": "Issuer two-year programme; no current application status or individual subject selection claim."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "name": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "officialWebsite": "https://www.iisertirupati.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "BS-MS Degree Programme",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://www.iisertirupati.ac.in/academics-bsms/",
+          "admissionsUrl": "https://www.iisertirupati.ac.in/admission-bsms/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Tirupati Jangalapalli; academic description and 2025 historical reporting",
+          "evidenceNote": "Duration published by programme office, not current application or deadline."
+        },
+        {
+          "programmeName": "BS – Economics & Statistical Science (ESS)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.iisertirupati.ac.in/programme/",
+          "admissionsUrl": "https://www.iisertirupati.ac.in/admission-bsms/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Tirupati; programme launched August 2025",
+          "evidenceNote": "Programme page gives a distinct four-year BS degree; 2025 reporting reference, not 2027 intake.",
+          "additionalSourceUrl": "https://www.iisertirupati.ac.in/academics-bsess/"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "name": "Indian Institute of Science Education and Research Berhampur",
+      "city": "Laudigam",
+      "state": "Odisha",
+      "officialWebsite": "https://www.iiserbpr.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Science – Master of Science (BS-MS Dual Degree)",
+          "level": "Integrated",
+          "durationLabel": "5 years",
+          "programmeSourceUrl": "https://sac.iiserbpr.ac.in/BSMS%20Manual%20_Feb%202026%20copy.pdf#page=4",
+          "admissionsUrl": "https://www.iiserbpr.ac.in/office-of-academic-affairs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "IISER Berhampur Laudigam; February 2026 academic manual",
+          "evidenceNote": "2026 academic programme and reporting notices, not a 2027 intake claim."
+        }
+      ]
+    }
+  ]
+}

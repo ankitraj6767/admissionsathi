@@ -70,12 +70,17 @@ describe('search results view', () => {
         ['JoSAA IIIT','/josaa-iiit-gfti-historical-ranks'],
         ['JoSAA NIT','/josaa-nit-historical-ranks'],
         ['mht   cet','/maharashtra-cap-cutoffs'],
+        ['Maharashtra MBBS','/maharashtra-health-historical-cutoffs'],
         ['Telangana EAPCET','/telangana-eapcet-cutoffs'],
         ['Gujarat ACPC','/gujarat-acpc-cutoffs'],
         ['TNEA vocational','/tnea-vocational-cutoffs'],
         ['Karnataka KCET','/karnataka-kcet-cutoffs'],
         ['Kerala KEAM','/kerala-keam-cutoffs'],
         ['Kerala architecture','/kerala-architecture-historical-ranks'],
+        ['Kerala B.Pharm','/kerala-pharmacy-historical-ranks'],
+        ['JENPAS UG','/jenpas-ug-historical-ranks'],
+        ['JECA MCA','/jeca-mca-historical-ranks'],
+        ['WBJEE Pharmacy','/wbjee-pharmacy-historical-ranks'],
         ['Kerala AYUSH','/kerala-ayush-allied-historical-ranks'],
         ['Kerala MBBS','/kerala-medical-historical-ranks'],
         ['Odisha OJEE','/odisha-ojee-cutoffs'],
@@ -107,4 +112,11 @@ describe('search results view', () => {
         expect(screen.queryByText('Other college')).toBeNull();
         expect(screen.queryByRole('link',{name:'Compare Example Institute'})).toBeNull();
     });
+});
+
+it('offers a private cost-planning utility for the exact manual planning intent, not a fabricated result', () => {
+    render(<SearchResultsView term="education cost planner" result={{...empty, term:'education cost planner'}} examples={examples} />);
+    const tool = screen.getByRole('link', { name: /Education cost planner/ });
+    expect(tool).toHaveAttribute('href', '/education-cost-planner');
+    expect(screen.getByText('These tools are available regardless of the search result.')).toBeInTheDocument();
 });

@@ -1,5 +1,5 @@
 import 'server-only';
-import type { FilterQuery } from 'mongoose';
+import { Types, type FilterQuery } from 'mongoose';
 import {
     Cutoff,
     PredictionSession,
@@ -13,7 +13,7 @@ import {
 import { College, type CollegeDoc } from '@/db/models/college.model';
 import { Lead } from '@/db/models/lead.model';
 import { connectToDatabase } from '@/db/connect';
-import { DEMO_CUTOFF_DATASET_FINGERPRINT } from '@/config/demo-catalog';
+import { DEMO_CUTOFF_DATASET_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     distinctLean,
     findLean,
@@ -23,6 +23,7 @@ import {
     type SlugRow,
 } from './base.repository';
 import { predictionAccessFilter, type PredictionSessionAccess } from '@/lib/prediction-session-access';
+import { canonicalHistorySlug } from '@/lib/prediction-history';
 import type { Paginated } from '@/types/common';
 
 const PUBLISHED = { status: 'published' as const };
@@ -100,8 +101,29 @@ export async function getActiveDataset(predictorId: string): Promise<PredictorDa
     });
 }
 
+/** A private run must never interpret a database outage as a missing predictor. */
+export async function getPredictorForRunBySlug(slug: string): Promise<PredictorDoc | null> {
+    await connectToDatabase();
+    return Predictor.findOne({ slug, status: 'published', isDeleted: { $ne: true } })
+        .maxTimeMS(8_000).lean<PredictorDoc>().exec();
+}
+
+/** Strict single published non-demo snapshot for this run. Ambiguous or
+ * in-transition publication is not a trustworthy prediction dataset. */
+export async function getActiveDatasetForRun(predictorId: string, activeDatasetId?: string): Promise<Pick<PredictorDatasetDoc, '_id' | 'version' | 'year'> | null> {
+    await connectToDatabase();
+    const rows = await PredictorDataset.find({
+        predictor: predictorId, state: 'published', $nor: [DEMO_CUTOFF_DATASET_FINGERPRINT],
+    }, { _id: 1, version: 1, year: 1 }).limit(2).maxTimeMS(8_000).lean<Pick<PredictorDatasetDoc, '_id' | 'version' | 'year'>[]>().exec();
+    if (rows.length !== 1) return null;
+    return !activeDatasetId || String(rows[0]._id) === activeDatasetId ? rows[0] : null;
+}
+
 export interface CutoffQuery {
     predictorId: string;
+    datasetId: string;
+    datasetVersion: number;
+    datasetYear: number;
     metric: 'rank' | 'percentile' | 'score';
     value: number;
     category?: string;
@@ -120,13 +142,16 @@ export interface CutoffQuery {
  * Fetches candidate cut-off rows for a prediction run.
  * Bounded by `limit` and always filtered to the published dataset.
  */
-export async function findCutoffCandidates(query: CutoffQuery): Promise<CutoffDoc[]> {
-    const dataset = await getActiveDataset(query.predictorId);
-    if (!dataset) return [];
-
+export async function findCutoffCandidates(query: CutoffQuery): Promise<CutoffDoc[] | null> {
+    await connectToDatabase();
+    const snapshotFilter = {
+        _id: query.datasetId, predictor: query.predictorId, state: 'published', version: query.datasetVersion, year: query.datasetYear,
+        $nor: [DEMO_CUTOFF_DATASET_FINGERPRINT],
+    };
+    if (!await PredictorDataset.exists(snapshotFilter).maxTimeMS(8_000).exec()) return null;
     const filter: FilterQuery<CutoffDoc> = {
         predictor: query.predictorId,
-        dataset: dataset._id,
+        dataset: query.datasetId,
         isPublished: true,
     };
 
@@ -150,7 +175,14 @@ export async function findCutoffCandidates(query: CutoffQuery): Promise<CutoffDo
     const sort: Record<string, 1 | -1> =
         query.metric === 'rank' ? { closingRank: 1 } : { closingPercentile: -1 };
 
-    return findLean<CutoffDoc>(Cutoff, filter, { sort, limit: query.limit ?? 200 });
+    const rows = await Cutoff.find(filter).sort(sort)
+        .limit(Math.max(1, Math.min(400, Number.isFinite(query.limit) ? Math.floor(query.limit!) : 200)))
+        .maxTimeMS(8_000).lean<CutoffDoc[]>().exec();
+    // Do not report stale/rolled-back candidates or confuse a disappeared
+    // snapshot with a legitimate no-match run. Never switch datasets here.
+    if (!await PredictorDataset.exists(snapshotFilter).maxTimeMS(8_000).exec()) return null;
+    if (!rows.length && !await Cutoff.exists({ predictor: query.predictorId, dataset: query.datasetId, isPublished: true }).maxTimeMS(8_000).exec()) return null;
+    return rows;
 }
 
 export async function listCutoffsForCollege(
@@ -263,15 +295,80 @@ export async function createPredictionSession(
     return created.toObject() as PredictionSessionDoc;
 }
 
-export async function listPredictionSessionsForUser(
-    userId: string,
-    limit = 20,
-): Promise<PredictionSessionDoc[]> {
-    return findLean<PredictionSessionDoc>(
-        PredictionSession,
-        { user: userId } as FilterQuery<PredictionSessionDoc>,
-        { sort: { createdAt: -1 }, limit, projection: '-guestProofHash -guestProofExpiresAt -leadCaptureKey -anonymousId -inputs.anonymousId' },
-    );
+const historyText = (field: string, max: number) => ({
+    $cond: [{ $eq: [{ $type: field }, 'string'] }, { $substrCP: [field, 0, max] }, null],
+});
+const historyNumber = (field: string) => ({
+    $cond: [{ $in: [{ $type: field }, ['int', 'long', 'double', 'decimal']] }, field, null],
+});
+const historyArray = (field: string) => ({ $cond: [{ $isArray: field }, field, []] });
+const historyTextList = (field: string, max: number) => ({
+    $map: { input: { $slice: [historyArray(field), 10] }, as: 'entry', in: historyText('$$entry', max) },
+});
+const historyObjectId = (field: string) => ({ $cond: [{ $eq: [{ $type: field }, 'objectId'] }, field, null] });
+interface HistoryRawResult {
+    college?: Types.ObjectId; collegeName?: string; branchName?: string; band?: string;
+    previousClosing?: number; category?: string; quota?: string; round?: number;
+}
+interface HistoryRawRow {
+    _id: Types.ObjectId; predictor?: Types.ObjectId; predictorSlug?: string;
+    datasetVersion?: number; datasetYear?: number; metricKind?: string; resultCount?: number;
+    inputs?: Record<string, unknown>; results: HistoryRawResult[]; storedResultRows: number; createdAt?: Date;
+}
+
+/** Strict owner-only bounded mixed-field projection. Historical labels stay
+ * historical; only exact current published IDs grant a navigable link. */
+export async function listPredictionSessionsForUser(userId: string, limit = 20) {
+    if (!/^[a-f0-9]{24}$/i.test(userId)) throw new Error('Prediction history unavailable');
+    await connectToDatabase();
+    const rows = await PredictionSession.aggregate<HistoryRawRow>([
+        { $match: { user: new Types.ObjectId(userId) } },
+        { $sort: { createdAt: -1, _id: -1 } },
+        { $limit: Math.max(1, Math.min(30, Number.isFinite(limit) ? Math.floor(limit) : 20)) },
+        { $project: {
+            _id: 1, predictor: historyObjectId('$predictor'), predictorSlug: historyText('$predictorSlug', 140),
+            createdAt: { $cond: [{ $eq: [{ $type: '$createdAt' }, 'date'] }, '$createdAt', null] }, datasetVersion: historyNumber('$datasetVersion'), datasetYear: historyNumber('$datasetYear'),
+            metricKind: historyText('$metricKind', 20), resultCount: historyNumber('$resultCount'),
+            inputs: {
+                metricValue: historyNumber('$inputs.metricValue'), category: historyText('$inputs.category', 80),
+                gender: historyText('$inputs.gender', 40), homeState: historyText('$inputs.homeState', 120),
+                quota: historyText('$inputs.quota', 80), round: historyNumber('$inputs.round'),
+                branches: historyTextList('$inputs.branches', 200), preferredStates: historyTextList('$inputs.preferredStates', 120),
+                collegeType: historyText('$inputs.collegeType', 60),
+            },
+            storedResultRows: { $size: historyArray('$results') },
+            results: { $map: { input: { $slice: [historyArray('$results'), 8] }, as: 'result', in: {
+                college: historyObjectId('$$result.college'),
+                collegeName: historyText('$$result.collegeName', 240), branchName: historyText('$$result.branchName', 240),
+                band: historyText('$$result.band', 40), previousClosing: historyNumber('$$result.previousClosing'),
+                category: historyText('$$result.category', 80), quota: historyText('$$result.quota', 80), round: historyNumber('$$result.round'),
+            } } },
+        } },
+    ]).option({ maxTimeMS: 8_000 }).exec();
+    const predictorIds = rows.flatMap(row => row.predictor ? [row.predictor] : []);
+    const collegeIds = rows.flatMap(row => row.results.flatMap(result => result.college ? [result.college] : []));
+    const [predictors, colleges] = await Promise.all([
+        predictorIds.length ? Predictor.find({ _id: { $in: predictorIds }, status: 'published', isDeleted: { $ne: true } }, { _id: 1, slug: 1 })
+            .limit(predictorIds.length).maxTimeMS(8_000).lean<Pick<PredictorDoc, '_id' | 'slug'>[]>().exec() : [],
+        collegeIds.length ? College.find({ _id: { $in: collegeIds }, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true } }, { _id: 1, slug: 1 })
+            .limit(collegeIds.length).maxTimeMS(8_000).lean<Pick<CollegeDoc, '_id' | 'slug'>[]>().exec() : [],
+    ]);
+    const predictorSlugs = new Map(predictors.map(row => [String(row._id), row.slug]));
+    const collegeSlugs = new Map(colleges.map(row => [String(row._id), row.slug]));
+    return rows.map(row => {
+        const predictorSlug = predictorSlugs.get(String(row.predictor));
+        return {
+            _id: row._id, predictorSlug: canonicalHistorySlug(row.predictorSlug) ? row.predictorSlug : '', currentPredictorSlug: canonicalHistorySlug(predictorSlug) ? predictorSlug : undefined,
+            createdAt: row.createdAt, datasetVersion: row.datasetVersion, datasetYear: row.datasetYear, metricKind: row.metricKind,
+            resultCount: row.resultCount, storedResultRows: row.storedResultRows, inputs: row.inputs,
+            results: row.results.map(result => {
+                const slug = collegeSlugs.get(String(result.college));
+                return { collegeName: result.collegeName, branchName: result.branchName, band: result.band, previousClosing: result.previousClosing,
+                    category: result.category, quota: result.quota, round: result.round,
+                    currentCollegeSlug: canonicalHistorySlug(slug) ? slug : undefined };
+            }),
+        };
+    });
 }
 
 /** Exactly one contact binding can reserve a session; same-contact retries

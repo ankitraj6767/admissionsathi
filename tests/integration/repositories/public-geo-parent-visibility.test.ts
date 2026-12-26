@@ -1,0 +1,36 @@
+import { Types } from 'mongoose';
+import { describe,expect,it } from 'vitest';
+import { City,State } from '@/db/models/geo.model';
+import { College } from '@/db/models/college.model';
+import { CourseCategory } from '@/db/models/course.model';
+import { cityAutocomplete,getCityBySlug,listCities,listCitySitemapSlugs,publicCitySlugsStrict } from '@/db/repositories/geo.repository';
+import { loadCollegeFacets } from '@/db/repositories/college.repository';
+import { loadMatchCatalogueReferences } from '@/db/repositories/college-match.repository';
+describe('public city and facet parent visibility (ephemeral Mongo only)',()=>{
+    it('omits active city with archived/deleted/orphan parent before limits, resolving renamed parent and excluding deleted target choices',async()=>{
+        const state=(name:string,status='active',isDeleted=false)=>({_id:new Types.ObjectId(),name,slug:name.toLowerCase().replace(/ /g,'-'),status,isDeleted});
+        const visible=state('Renamed State'),archived=state('Archived State','archived'),deleted=state('Deleted State','active',true);
+        await State.collection.insertMany([visible,archived,deleted] as never[]);
+        const city=(name:string,parent:unknown,displayOrder:number,isDeleted=false)=>({_id:new Types.ObjectId(),name,slug:name.toLowerCase().replace(/ /g,'-'),state:parent,stateName:'Old denormalized label',status:'active',isDeleted,displayOrder,collegeCount:100-displayOrder,isFeatured:true});
+        const hidden=city('City Archived',archived._id,1),removed=city('City Removed',deleted._id,2),orphan=city('City Orphan',new Types.ObjectId(),3),malformed=city('City Array',[visible._id],4),deletedCity=city('City Deleted',visible._id,5,true),current=city('City Current',visible._id,6);
+        await City.collection.insertMany([hidden,removed,orphan,malformed,deletedCity,current] as never[]);
+        const category={_id:new Types.ObjectId(),name:'Visible category',slug:'visible-category',status:'active',isDeleted:false};
+        const privateCategory={_id:new Types.ObjectId(),name:'Private category',slug:'private-category',status:'active',isDeleted:true};
+        await CourseCategory.collection.insertMany([category,privateCategory] as never[]);
+        await College.collection.insertMany([hidden,removed,orphan,malformed,deletedCity,current].map((entry,index)=>({_id:new Types.ObjectId(),slug:'test-college-'+index,name:'Test institution '+index,status:'published',isDeleted:false,city:entry._id,state:index===0?archived._id:index===1?deleted._id:visible._id,categories:[category._id,privateCategory._id],ownership:'Government'})) as never[]);
+        const list=await listCities({featuredOnly:true,limit:1});
+        expect(list.map(row=>row.slug)).toEqual([current.slug]);
+        expect(list[0]).toMatchObject({stateName:visible.name,stateSlug:visible.slug});
+        expect(await getCityBySlug(hidden.slug)).toBeNull();
+        expect(await getCityBySlug(orphan.slug)).toBeNull();
+        expect((await getCityBySlug(current.slug))?.stateName).toBe(visible.name);
+        expect((await cityAutocomplete('City',1)).map(row=>row.slug)).toEqual([current.slug]);
+        expect((await listCitySitemapSlugs(1)).map(row=>row.slug)).toEqual([current.slug]);
+        expect((await publicCitySlugsStrict()).map(row=>row.slug)).toEqual([current.slug]);
+        const facets=await loadCollegeFacets(),match=await loadMatchCatalogueReferences();
+        expect(facets.cities.map(row=>row.value)).toEqual([current.slug]);
+        expect(match.cities.map(row=>row.value)).toEqual([current.slug]);
+        expect(match.disciplines.map(row=>row.value)).toEqual([category.slug]);
+        expect(match.states.map(row=>row.value)).toEqual([visible.slug]);
+    });
+});

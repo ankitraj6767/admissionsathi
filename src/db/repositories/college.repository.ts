@@ -9,6 +9,7 @@ import {
     type RankingDoc,
 } from '@/db/models/college.model';
 import { City, State } from '@/db/models/geo.model';
+import { activeCityParentStages } from './public-geo-pipeline';
 import { CourseCategory } from '@/db/models/course.model';
 import { Exam } from '@/db/models/exam.model';
 import { connectToDatabase } from '@/db/connect';
@@ -323,11 +324,12 @@ function recordedReferenceBranch(field: string, collection: string, limit: numbe
     return [
         ...(array ? [{ $unwind: '$' + field }, { $group: { _id: { college: '$_id', value: '$' + field } } }, { $group: { _id: '$_id.value', count: { $sum: 1 } } }] as FacetStage[]
             : [{ $group: { _id: '$' + field, count: { $sum: 1 } } }] as FacetStage[]),
-        { $match: { _id: { $type: 'objectId' } } },
+        { $match: { $expr: { $eq: [{ $type: '$_id' }, 'objectId'] } } },
         { $lookup: {
             from: collection, localField: '_id', foreignField: '_id', as: 'reference',
             pipeline: [
-                { $match: { status: exam ? 'published' : 'active', isDeleted: { $ne: true } } },
+                { $match: { status: exam ? 'published' : 'active', isDeleted: { $ne: true }, $expr: { $eq: ['$status', exam ? 'published' : 'active'] } } },
+                ...(field === 'city' ? activeCityParentStages() : []),
                 { $project: { name: 1, shortName: 1, slug: 1, displayOrder: 1 } },
             ],
         } },

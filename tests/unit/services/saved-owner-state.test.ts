@@ -1,12 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const mock = vi.hoisted(() => ({ ensure: vi.fn(), find: vi.fn(), remove: vi.fn(), take: vi.fn(), list: vi.fn(), purge: vi.fn(), count: vi.fn(), canonical: vi.fn(), metric: vi.fn(), warn: vi.fn() }));
+const mock = vi.hoisted(() => ({ ensure: vi.fn(), find: vi.fn(), remove: vi.fn(), take: vi.fn(), list: vi.fn(), purge: vi.fn(), count: vi.fn(), canonical: vi.fn(), page: vi.fn(), metric: vi.fn(), warn: vi.fn() }));
 vi.mock('@/db/repositories/system.repository', () => ({ ensureSavedItem: mock.ensure, findSavedItem: mock.find, deleteSavedItemByEntity: mock.remove,
     takeOwnedSavedItem: mock.take, listSavedItemsForUser: mock.list, deleteAllSavedItemsForUser: mock.purge, countSavedItemsForUser: mock.count }));
+vi.mock('@/db/repositories/owner-saved-page.repository', () => ({ readOwnerSavedPage: mock.page }));
 vi.mock('@/db/repositories/saved-catalogue.repository', () => ({ resolveSavedCatalogue: mock.canonical }));
 vi.mock('@/db/repositories/college.repository', () => ({ adjustCollegeSavedCount: mock.metric }));
 vi.mock('@/db/repositories/base.repository', () => ({ toPlain: (value: unknown) => value }));
 vi.mock('@/lib/logger', () => ({ logger: { warn: mock.warn } }));
-import { listSavedItems, removeSavedItem, toggleSavedItem } from '@/services/saved.service';
+import { listSavedItems, listSavedItemsPage, removeSavedItem, toggleSavedItem } from '@/services/saved.service';
 import { savedEntityKey } from '@/lib/saved-catalogue';
 const userId = '507f1f77bcf86cd799439011', entityId = '507f1f77bcf86cd799439012', rowId = '507f1f77bcf86cd799439013';
 const canonical = { entityType: 'college', entityId, slug: 'canonical-college', name: 'Canonical College', href: '/colleges/canonical-college' };
@@ -65,4 +66,20 @@ describe('public saved owner desired-state', () => {
         expect(await listSavedItems(userId)).toMatchObject([{ href: '', availability: 'unconfirmed' }]);
         expect(JSON.stringify(mock.warn.mock.calls)).not.toContain('PRIVATE_ERROR');
     });
+    it('groups a bounded owner page through the same canonical projection without a total or private fields', async () => {
+        const rows = [{ _id: rowId, entityType: 'college', entityId, entityName: 'Stored', note: 'PRIVATE_NOTE', entitySlug: '../private', createdAt: new Date() },
+            { _id: '507f1f77bcf86cd799439015', entityType: 'exam', entityId: '507f1f77bcf86cd799439016', entityName: 'Stored exam', createdAt: new Date() }];
+        mock.page.mockResolvedValue({ items: rows, hasNext: true });
+        const page = await listSavedItemsPage(userId, 5);
+        expect(mock.page).toHaveBeenCalledWith(userId, 5);
+        expect(page).toMatchObject({ grouped: { college: [{ href: canonical.href, availability: 'available' }], exam: [{ entityName: 'Stored exam', href: '', availability: 'unavailable' }] }, hasNext: true });
+        expect(page).not.toHaveProperty('total');
+        expect(JSON.stringify(page)).not.toContain('PRIVATE_NOTE');
+        expect(JSON.stringify(page)).not.toContain('../private');
+        mock.canonical.mockRejectedValueOnce(new Error('private DB error'));
+        expect(await listSavedItemsPage(userId, 5)).toMatchObject({ grouped: { college: [{ href: '', availability: 'unconfirmed' }] }, hasNext: true });
+        mock.page.mockRejectedValueOnce(new Error('DB unavailable'));
+        await expect(listSavedItemsPage(userId, 5)).rejects.toThrow('DB unavailable');
+    });
+
 });

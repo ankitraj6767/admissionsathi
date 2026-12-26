@@ -79,3 +79,17 @@ it('routes only live filters and named availability away from static files', asy
         expect(target, path).toContain('/filtered' + path.split('?')[0]);
     }
 });
+
+it('does not cache access-controlled resource material or expose protected route referrers',async()=>{
+    for(const path of ['/resources/sample','/guides/sample','/mock-tests/sample','/ebooks/sample','/webinars/sample','/previous-year-papers/sample']){
+        const result=await route(path);
+        expect(result.headers.get('cache-control'),path).toContain('no-store');
+        expect(result.headers.get('referrer-policy'),path).toBe('no-referrer');
+        expect(result.headers.has(cdn),path).toBe(false);
+    }
+    const protectedResult=await route('/resource-access/sample',{}, {'authjs.session-token':'fixture'});
+    expect(protectedResult.headers.get('cache-control')).toBe('private, no-store');
+    expect(protectedResult.headers.get(cdn)).toBe('private, no-store');
+    expect(protectedResult.headers.get('referrer-policy')).toBe('no-referrer');
+    expect(protectedResult.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+});

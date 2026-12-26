@@ -3,6 +3,7 @@ import { Types, type PipelineStage } from 'mongoose';
 import { College } from '@/db/models/college.model';
 import { CourseCategory } from '@/db/models/course.model';
 import { City, State } from '@/db/models/geo.model';
+import { activeCityParentStages } from './public-geo-pipeline';
 import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     ANNUAL_FEE_VERIFICATION, FEE_SOURCE_REJECTION, MATCH_MAX_PAGE, MATCH_PAGE_SIZE,
@@ -48,27 +49,37 @@ export async function loadMatchCatalogueReferences(): Promise<MatchCatalogueRefe
                 disciplines: [
                     { $unwind: '$categories' },
                     { $group: { _id: '$categories' } },
-                    { $lookup: { from: CourseCategory.collection.name, localField: '_id', foreignField: '_id', as: 'ref' } },
+                    { $match: { $expr: { $eq: [{ $type: '$_id' }, 'objectId'] } } },
+                    { $lookup: { from: CourseCategory.collection.name, localField: '_id', foreignField: '_id', as: 'ref', pipeline: [
+                        { $match: { status: 'active', isDeleted: { $ne: true }, $expr: { $eq: ['$status', 'active'] } } },
+                        { $project: { _id: 1, name: 1, slug: 1 } },
+                    ] } },
                     { $unwind: '$ref' },
-                    { $match: { 'ref.status': 'active' } },
                     { $project: { _id: 0, id: { $toString: '$ref._id' }, value: '$ref.slug', label: '$ref.name' } },
                     { $sort: { label: 1 } },
                     { $limit: 100 },
                 ],
                 states: [
                     { $group: { _id: '$state' } },
-                    { $lookup: { from: State.collection.name, localField: '_id', foreignField: '_id', as: 'ref' } },
+                    { $match: { $expr: { $eq: [{ $type: '$_id' }, 'objectId'] } } },
+                    { $lookup: { from: State.collection.name, localField: '_id', foreignField: '_id', as: 'ref', pipeline: [
+                        { $match: { status: 'active', isDeleted: { $ne: true }, $expr: { $eq: ['$status', 'active'] } } },
+                        { $project: { _id: 1, name: 1, slug: 1 } },
+                    ] } },
                     { $unwind: '$ref' },
-                    { $match: { 'ref.status': 'active' } },
                     { $project: { _id: 0, id: { $toString: '$ref._id' }, value: '$ref.slug', label: '$ref.name' } },
                     { $sort: { label: 1 } },
                     { $limit: 100 },
                 ],
                 cities: [
                     { $group: { _id: '$city' } },
-                    { $lookup: { from: City.collection.name, localField: '_id', foreignField: '_id', as: 'ref' } },
+                    { $match: { $expr: { $eq: [{ $type: '$_id' }, 'objectId'] } } },
+                    { $lookup: { from: City.collection.name, localField: '_id', foreignField: '_id', as: 'ref', pipeline: [
+                        { $match: { status: 'active', isDeleted: { $ne: true }, $expr: { $eq: ['$status', 'active'] } } },
+                        ...activeCityParentStages(),
+                        { $project: { _id: 1, name: 1, slug: 1, state: 1 } },
+                    ] } },
                     { $unwind: '$ref' },
-                    { $match: { 'ref.status': 'active' } },
                     { $project: { _id: 0, id: { $toString: '$ref._id' }, value: '$ref.slug', label: '$ref.name', stateId: { $toString: '$ref.state' } } },
                     { $sort: { label: 1 } },
                     { $limit: 500 },

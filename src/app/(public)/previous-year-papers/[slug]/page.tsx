@@ -15,8 +15,6 @@ export default async function PreviousYearPapersDetailPage({ params }: { params:
   return <ResourceDetail slug={slug} basePath="/previous-year-papers" />;
 }
 
-export const dynamicParams = false;
-export async function generateStaticParams() {
-    const { publishedParams } = await import('@/services/static-catalog');
-    return publishedParams('resource', 'previous_year_paper');
-}
+// Resource access flags and new publications must be evaluated at request time.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;

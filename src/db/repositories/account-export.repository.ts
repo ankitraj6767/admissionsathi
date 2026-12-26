@@ -50,7 +50,7 @@ async function boundedPredictions(owner: Types.ObjectId): Promise<ExportRecord[]
         { $sort: { createdAt: -1, _id: -1 } },
         { $limit: ACCOUNT_EXPORT_LIMITS.predictionRuns + 1 },
         { $project: {
-            _id: 0, predictorSlug: 1, datasetVersion: 1, resultCount: 1, createdAt: 1, completedAt: 1,
+            _id: 0, predictorSlug: 1, datasetVersion: 1, datasetYear: numeric('$datasetYear'), metricKind: text('$metricKind', 20), resultCount: 1, createdAt: 1, completedAt: 1,
             inputs: predictionInput,
             storedResultRows: { $size: arrayOrEmpty('$results') },
             results: {

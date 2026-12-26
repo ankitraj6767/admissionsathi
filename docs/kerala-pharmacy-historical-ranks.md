@@ -1,0 +1,3 @@
+# Kerala B.Pharm historical ranks
+Official CEE published source: https://cee.kerala.gov.in/keam2026/list/lastrank/lrank_bpharm_p2.pdf, linked from https://cee.kerala.gov.in/keam2026/last_rank. Reviewed 2026-12-26 India. 10 August 2026 second phase; all 390 numeric category cells in 13 printed columns, 68 exact codes, G 51/S 339. Other Categories and dashes excluded, no individual records or predicted admissions. SHA256 7dba67d4c51fe6233d05780cd002a69cd358596a5b1e81d62d7b85d6ea680a34. The source cells retain page/table row and 1-based column coordinates.
+Source package with separate route; register `/kerala-pharmacy-historical-ranks` after R25 registry. Server-only validation and fixed typed pins; compact reversible transport; 25 rows/page.

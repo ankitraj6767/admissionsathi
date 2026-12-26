@@ -2,6 +2,7 @@ import 'server-only';
 import { Types } from 'mongoose';
 import { ROLES } from '@/config/permissions';
 import { PROBABILITY_BANDS } from '@/config/constants';
+import { recordedDatasetYear, recordedMetricKind } from '@/lib/prediction-history';
 import type { ExportRecord } from '@/db/repositories/account-export.repository';
 import {
     ACCOUNT_EXPORT_LIMITS, ACCOUNT_EXPORT_MAX_BYTES, ACCOUNT_EXPORT_PREDICTION_ROWS,
@@ -137,6 +138,7 @@ function prediction(row: Row) {
     const storedResultRows = number(row.storedResultRows);
     return {
         predictorSlug: catalogueSlug(row.predictorSlug), datasetVersion: number(row.datasetVersion),
+        datasetYear: recordedDatasetYear(row.datasetYear), metricKind: recordedMetricKind(row.metricKind),
         resultCountAtRun: number(row.resultCount), completedAt: date(row.completedAt), createdAt: date(row.createdAt),
         inputs: {
             predictorSlug: catalogueSlug(input.predictorSlug), metricValue: number(input.metricValue),

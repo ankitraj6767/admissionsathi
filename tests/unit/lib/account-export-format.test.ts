@@ -17,7 +17,7 @@ function fixture() {
     sections.savedItems.push({ _id: 'LEAK_SAVED_ID', user: 'LEAK_OWNER_ID', entityType: 'college', entityName: 'My saved college', entitySlug: 'college-one', note: 'My personal note' });
     sections.enquiries.push({ reference: 'AS-OWN', message: 'Check course', source: 'homepage_counselling_form', status: 'new', lostReason: 'LEAK_STAFF_REASON', assignedTo: 'LEAK_STAFF_ID', consent: { given: true, ipHash: 'LEAK_CONSENT_HASH' } });
     sections.counsellingBookings.push({ reference: 'BK-OWN', studentName: 'Owner', status: 'requested', counsellorName: 'Counsellor', meetingLink: 'LEAK_MEETING', studentSummary: 'LEAK_SUMMARY', internalNotes: 'LEAK_INTERNAL', cancellationReason: 'LEAK_CANCEL', idempotencyKey: 'LEAK_IDEMPOTENCY', feedback: { rating: 4, comment: 'Useful', hidden: 'LEAK_FEEDBACK' } });
-    sections.predictionRuns.push({ predictorSlug: 'jee-main', datasetVersion: 3, resultCount: 100, storedResultRows: 60, leadCaptureKey: 'LEAK_CAPTURE', guestProofHash: 'LEAK_GUEST', inputs: { metricValue: 0, category: 'General', guestProof: 'LEAK_PROOF', anonymousId: 'LEAK_ANONYMOUS', nested: { password: 'LEAK_NESTED' } }, results: [{ collegeName: 'College', collegeSlug: 'college-one', previousClosing: 1000, expectedClosing: 1200, band: 'moderate', college: 'LEAK_COLLEGE_ID', token: 'LEAK_RESULT_TOKEN' }] });
+    sections.predictionRuns.push({ predictorSlug: 'jee-main', datasetVersion: 3, datasetYear: 2025, metricKind: 'rank', resultCount: 100, storedResultRows: 60, leadCaptureKey: 'LEAK_CAPTURE', guestProofHash: 'LEAK_GUEST', inputs: { metricValue: 0, category: 'General', guestProof: 'LEAK_PROOF', anonymousId: 'LEAK_ANONYMOUS', nested: { password: 'LEAK_NESTED' } }, results: [{ collegeName: 'College', collegeSlug: 'college-one', previousClosing: 1000, expectedClosing: 1200, band: 'moderate', college: 'LEAK_COLLEGE_ID', token: 'LEAK_RESULT_TOKEN' }] });
     sections.loanCalculations.push({ loanAmount: 100000, interestRate: 0, emi: 0, provider: 'LEAK_PROVIDER_ID', anonymousId: 'LEAK_LOAN_ANON' });
     sections.reviews.push({ collegeName: 'College', reviewText: 'My review', isAnonymous: true, ratings: { overall: 4, placement: 0, secret: 'LEAK_RATING' }, moderationNote: 'LEAK_MODERATION', ipHash: 'LEAK_REVIEW_IP', email: 'LEAK_REVIEW_EMAIL' });
     sections.comparisons.push({ collegeSlugs: ['college-one', 'college-two'], title: 'My comparison', shareId: 'LEAK_SHARE', user: 'LEAK_COMPARISON_OWNER' });
@@ -32,7 +32,7 @@ describe('private account export projection', () => {
         expect(data.savedItems[0]).toMatchObject({ privateNote: 'My personal note', publicSlug: 'college-one' });
         expect(data.enquiries[0]).toMatchObject({ reference: 'AS-OWN', submittedMessage: 'Check course', consent: { given: true } });
         expect(data.counsellingBookings[0]).toMatchObject({ reference: 'BK-OWN', feedback: { rating: 4, comment: 'Useful' } });
-        expect(data.predictionRuns[0]).toMatchObject({ inputs: { metricValue: 0, category: 'General' }, datasetVersion: 3, resultCountAtRun: 100, storedResultRows: 60, includedResultRows: 1, moreStoredResultRows: true });
+        expect(data.predictionRuns[0]).toMatchObject({ inputs: { metricValue: 0, category: 'General' }, datasetVersion: 3, datasetYear: 2025, metricKind: 'rank', resultCountAtRun: 100, storedResultRows: 60, includedResultRows: 1, moreStoredResultRows: true });
         expect(data.predictionRuns[0].results[0]).toMatchObject({ collegeName: 'College', previousClosing: 1000, band: 'moderate' });
         expect(data.loanCalculations[0]).toMatchObject({ loanAmount: 100000, interestRate: 0, emi: 0 });
         expect(data.reviews[0]).toMatchObject({ reviewText: 'My review', ratings: { overall: 4 } });
@@ -42,6 +42,16 @@ describe('private account export projection', () => {
         expect(output.json).not.toContain('LEAK_');
         expect(output.partial).toBe(true);
         expect(data.omissionsAndLimits.join(' ')).toContain('assistant transcripts');
+    });
+    it('does not infer or export malformed historical dataset year or metric kind', () => {
+        const f = fixture();
+        f.sections.predictionRuns.push({ predictorSlug: 'legacy', datasetVersion: 2, datasetYear: '2025', metricKind: 'unknown' });
+        f.sections.predictionRuns.push({ predictorSlug: 'legacy-two', datasetVersion: 1 });
+        const data = JSON.parse(formatOwnerAccountExport(f).json);
+        for (const row of data.predictionRuns.slice(1)) {
+            expect(row).not.toHaveProperty('datasetYear');
+            expect(row).not.toHaveProperty('metricKind');
+        }
     });
     it('redacts recognizable credential URLs in own submitted text and discloses capped legacy text', () => {
         const f = fixture();

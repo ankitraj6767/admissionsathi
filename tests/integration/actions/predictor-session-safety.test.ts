@@ -60,9 +60,11 @@ describe('predictor ownership and atomic capture with real Mongo', () => {
         session.actor = owner;
         expect(await savePredictorLeadAction(capture(id))).toMatchObject({ ok: true });
         const [history] = await listPredictionSessionsForUser(owner.id);
-        expect(history.guestProofHash).toBeUndefined();
-        expect(history.guestProofExpiresAt).toBeUndefined();
-        expect(history.leadCaptureKey).toBeUndefined();
+        expect(history).not.toHaveProperty('guestProofHash');
+        expect(history).not.toHaveProperty('guestProofExpiresAt');
+        expect(history).not.toHaveProperty('leadCaptureKey');
+        expect(history).not.toHaveProperty('lead');
+        expect(history).not.toHaveProperty('userAgent');
         expect(String((await Lead.findOne({ predictionSession: id }).lean())?.user)).toBe(owner.id);
     });
     it('atomically permits one contact reservation and prevents a competing lead overwrite', async () => {

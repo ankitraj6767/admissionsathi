@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "purpose": "Source-only named academic programmes for new reviewed public agriculture, veterinary, humanities and education campuses",
+  "notes": [
+    "All programme examples are institution-issued and exact campus constrained.",
+    "Historical category or applicant notices are not general availability or eligibility. Conflicting duration is expressly withheld.",
+    "No ranking, seats, current open status, fee, accreditation/approval, course relation or recognition claim."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "name": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "officialWebsite": "https://rlbcau.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://rlbcau.ac.in/admission/academic-programmes/",
+          "admissionsUrl": "https://rlbcau.ac.in/wp-content/uploads/2025/11/Registration-UG-PG-2025-26.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "RLBCAU main Jhansi campus academic programme list, with historical 2025–26 admitted-student reference",
+          "evidenceNote": "Issuer lists degree and duration at Jhansi specifically; other constituent locations excluded, no 2027 intake or current admission route inferred."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Horticulture",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://rlbcau.ac.in/admission/academic-programmes/",
+          "admissionsUrl": "https://rlbcau.ac.in/wp-content/uploads/2025/11/Registration-UG-PG-2025-26.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "RLBCAU main Jhansi campus academic programme list, with historical 2025–26 admitted-student reference",
+          "evidenceNote": "Issuer lists degree and duration at Jhansi specifically; other constituent locations excluded, no 2027 intake or current admission route inferred."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Forestry",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://rlbcau.ac.in/admission/academic-programmes/",
+          "admissionsUrl": "https://rlbcau.ac.in/wp-content/uploads/2025/11/Registration-UG-PG-2025-26.pdf#page=1",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "RLBCAU main Jhansi campus academic programme list, with historical 2025–26 admitted-student reference",
+          "evidenceNote": "Issuer lists degree and duration at Jhansi specifically; other constituent locations excluded, no 2027 intake or current admission route inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-university-agricultural-sciences-dharwad",
+      "name": "University of Agricultural Sciences Dharwad",
+      "city": "Dharwad",
+      "state": "Karnataka",
+      "officialWebsite": "https://uasd.edu/en/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://acd.uasd.edu/index.php/about-the-campus/",
+          "admissionsUrl": "https://acd.uasd.edu/index.php/b-sc-hons-agriculture/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Agriculture at Dharwad main campus",
+          "evidenceNote": "Exact campus programme and duration; admission page may reflect older requirements."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture Business Management",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://acd.uasd.edu/index.php/about-the-campus/",
+          "admissionsUrl": "https://acd.uasd.edu/index.php/agribusiness-management/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Agriculture, Dharwad; programme introduced AY 2019–20",
+          "evidenceNote": "Issuer programme description not evidence of 2027 admission availability."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Community Science",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://ccsd.uasd.edu/index.php/b-sc-hons-agriculture/",
+          "admissionsUrl": "https://uasd.edu/en/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Community Science, Dharwad; curriculum implemented AY 2024–25",
+          "evidenceNote": "Issuer page title and content identify Community Science despite legacy URL slug; no personal eligibility or seat data."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-birsa-agricultural-university",
+      "name": "Birsa Agricultural University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "officialWebsite": "https://www.bauranchi.org/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://new.bauranchi.org/academics-under-graduate-programmes.html",
+          "admissionsUrl": "https://bauranchi.org/under-graduate-programmes/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Ranchi Agriculture College, Kanke; official undergraduate curriculum",
+          "evidenceNote": "Degree and course duration only; no stale admission criteria copied."
+        },
+        {
+          "programmeName": "Bachelor of Veterinary Science & Animal Husbandry (B.V.Sc. & A.H.)",
+          "level": "Undergraduate",
+          "durationLabel": "Conflicting duration in official programme descriptions; verify current prospectus",
+          "programmeSourceUrl": "https://new.bauranchi.org/faculty-of-veterinary-science-animal-husbandry.html",
+          "admissionsUrl": "https://bauranchi.org/under-graduate-programmes/",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Kanke Ranchi Veterinary College; issuer pages have inconsistent duration",
+          "evidenceNote": "Local pages describe differing internship/course lengths; no single current duration, licensing, seat or eligibility claim.",
+          "additionalSourceUrl": "https://new.bauranchi.org/academics.html"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "name": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.vnmkv.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in exact reviewed source",
+          "programmeSourceUrl": "https://coap.vnmkv.ac.in/Content/Home/assets/pdf/DepAgriEngineer/Courses_Agri_Engg.pdf#page=1",
+          "admissionsUrl": "https://www.vnmkv.ac.in/UGAdmissions.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Agriculture, Parbhani; named undergraduate course and 2026–27 university admission index",
+          "evidenceNote": "Campus explicitly listed; no duration derived from course numbering."
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Horticulture",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in exact reviewed source",
+          "programmeSourceUrl": "https://coh.vnmkv.ac.in/page.php?slug=admission",
+          "admissionsUrl": "https://www.vnmkv.ac.in/UGAdmissions.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Horticulture, Parbhani; issuer programme information",
+          "evidenceNote": "Historical/undated campus description; do not apply older eligibility instructions to 2027."
+        },
+        {
+          "programmeName": "B.Tech. (Agricultural Engineering)",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in exact reviewed source",
+          "programmeSourceUrl": "https://caet.vnmkv.ac.in/page.php?slug=about_us",
+          "admissionsUrl": "https://www.vnmkv.ac.in/UGAdmissions.php",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Agricultural Engineering and Technology, Parbhani",
+          "evidenceNote": "Issuer states named degree; no precise duration or current intake derived."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "name": "Mahatma Phule Krishi Vidyapeeth",
+      "city": "Rahuri",
+      "state": "Maharashtra",
+      "officialWebsite": "https://mpkv.ac.in/en",
+      "programmes": [
+        {
+          "programmeName": "B.Tech. (Agricultural Engineering)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (8 semesters)",
+          "programmeSourceUrl": "https://mpkv.ac.in/education/educoursebachlor",
+          "admissionsUrl": "https://mpkv.ac.in/students/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MPKV Rahuri main campus, Annasaheb Shinde Government constituent college",
+          "evidenceNote": "University degree curriculum and constituent list identify Rahuri; no transfer of courses taught only at Pune/Kashti.",
+          "additionalSourceUrl": "https://mpkv.ac.in/education/educonstituenclg"
+        },
+        {
+          "programmeName": "M.Sc. (Agriculture)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years (4 semesters; 2022–23 report)",
+          "programmeSourceUrl": "https://www.mpkv.ac.in/Uploads/Publication/Annual%20Report%202022-23%20English_20240618035515.pdf#page=18",
+          "admissionsUrl": "https://mpkv.ac.in/students/admission",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Post Graduate Institute, Rahuri central campus; historical university annual report",
+          "evidenceNote": "Historical duration exact; no current specialization, admission or availability inference.",
+          "additionalSourceUrl": "https://mpkv.ac.in/StaticPdf/Post%20Graduate%20Institute%2C%20Rahuri.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "name": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "officialWebsite": "https://www.pdkv.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Honours) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://www.pdkv.ac.in/?page_id=3772",
+          "admissionsUrl": "https://www.pdkv.ac.in/?page_id=141",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Agriculture, Akola; official curriculum and campus list",
+          "evidenceNote": "No current application status or eligibility from undated source."
+        },
+        {
+          "programmeName": "B.Sc. (Honours) Forestry",
+          "level": "Undergraduate",
+          "durationLabel": "Duration not stated in exact reviewed source",
+          "programmeSourceUrl": "https://www.pdkv.ac.in/?page_id=141",
+          "admissionsUrl": "https://www.pdkv.ac.in/?page_id=141",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Forestry, Akola; constituent course index",
+          "evidenceNote": "Issuer explicitly lists Akola campus; duration not stated in the selected index."
+        },
+        {
+          "programmeName": "B.Tech. (Agricultural Engineering)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years (historical 2021 institutional brochure)",
+          "programmeSourceUrl": "https://www.pdkv.ac.in/Circulars/Alumnimeet_Brochure-21.pdf#page=2",
+          "admissionsUrl": "https://www.pdkv.ac.in/?page_id=141",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Akola main campus; 2021 brochure and published constituent overview",
+          "evidenceNote": "Historical four-year degree; no general admission condition or current intake asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "name": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "officialWebsite": "https://www.jnkvv.org/",
+      "programmes": [
+        {
+          "programmeName": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.jnkvv.org/upload/tender_notice/Digitalevl_WjG1771566776.pdf#page=8",
+          "admissionsUrl": "https://www.jnkvv.org/public/imageslider/1779275106.AD.NOTICE.pdf#page=3",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "JNKVV Jabalpur campus; 2026–27 historical NRI/NRI-sponsored admission reference and examination overview",
+          "evidenceNote": "Specific campus named in historical category notice. No general or NRI eligibility, date, seat or 2027 admission claim.",
+          "additionalSourceUrl": "https://www.jnkvv.org/syllabus"
+        },
+        {
+          "programmeName": "B.Sc. (Hons.) Forestry",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.jnkvv.org/upload/tender_notice/Digitalevl_WjG1771566776.pdf#page=8",
+          "admissionsUrl": "https://www.jnkvv.org/public/imageslider/1779275106.AD.NOTICE.pdf#page=3",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "JNKVV Jabalpur campus; 2026–27 historical NRI/NRI-sponsored admission reference and examination overview",
+          "evidenceNote": "Specific campus named in historical category notice. No general or NRI eligibility, date, seat or 2027 admission claim.",
+          "additionalSourceUrl": "https://www.jnkvv.org/syllabus"
+        },
+        {
+          "programmeName": "B.Tech. (Agricultural Engineering)",
+          "level": "Undergraduate",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://www.jnkvv.org/upload/tender_notice/Digitalevl_WjG1771566776.pdf#page=8",
+          "admissionsUrl": "https://www.jnkvv.org/public/imageslider/1779275106.AD.NOTICE.pdf#page=3",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "JNKVV Jabalpur campus; 2026–27 historical NRI/NRI-sponsored admission reference and examination overview",
+          "evidenceNote": "Specific campus named in historical category notice. No general or NRI eligibility, date, seat or 2027 admission claim.",
+          "additionalSourceUrl": "https://www.jnkvv.org/syllabus"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "name": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "officialWebsite": "https://www.kvasu.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Bachelor of Veterinary Science and Animal Husbandry (B.V.Sc. & A.H.)",
+          "level": "Undergraduate",
+          "durationLabel": "5½ years including 12-month compulsory rotating internship",
+          "programmeSourceUrl": "https://www.kvasu.ac.in/bvscah",
+          "admissionsUrl": "https://www.kvasu.ac.in/bvscah",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Veterinary and Animal Sciences, Pookode; university programme description",
+          "evidenceNote": "Exact published duration and Pookode campus only; professional registration or current approval not inferred."
+        },
+        {
+          "programmeName": "B.Tech. Dairy Technology",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://www.kvasu.ac.in/college/more/11",
+          "admissionsUrl": "https://www.kvasu.ac.in/btech-dairy-technology",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "College of Dairy Science and Technology, Pookode main campus",
+          "evidenceNote": "Issuer college curriculum gives eight semesters; separate Mannuthy/Idukki/Thiruvananthapuram programmes excluded."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-english-foreign-languages-university",
+      "name": "The English and Foreign Languages University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://www.efluniversity.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A. (Hons./Research) English",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=10",
+          "admissionsUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=5",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "EFLU Hyderabad campus; UG prospectus 2026–27, historical",
+          "evidenceNote": "Issuer-indexed prospectus table verifies campus, subject, duration; direct PDF reopening unavailable. No 2027 availability or equivalence to Shillong/Lucknow."
+        },
+        {
+          "programmeName": "B.A. (Hons./Research) Digital Communication",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=10",
+          "admissionsUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=5",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "EFLU Hyderabad campus; UG prospectus 2026–27, historical",
+          "evidenceNote": "Issuer-indexed prospectus table verifies campus, subject, duration; direct PDF reopening unavailable. No 2027 availability or equivalence to Shillong/Lucknow."
+        },
+        {
+          "programmeName": "B.A. (Hons./Research) French",
+          "level": "Undergraduate",
+          "durationLabel": "8 semesters",
+          "programmeSourceUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=10",
+          "admissionsUrl": "https://efluniversity.ac.in/uploads/news/1777286818_e526e265604fbfc8dd2f.pdf#page=5",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "EFLU Hyderabad campus; UG prospectus 2026–27, historical",
+          "evidenceNote": "Issuer-indexed prospectus table verifies campus, subject, duration; direct PDF reopening unavailable. No 2027 availability or equivalence to Shillong/Lucknow."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-maulana-azad-national-urdu-university",
+      "name": "Maulana Azad National Urdu University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "officialWebsite": "https://manuu.edu.in/",
+      "programmes": [
+        {
+          "programmeName": "B.A. B.Ed. (Secondary) – ITEP",
+          "level": "Integrated",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://manuu.edu.in/index.php/node/13862",
+          "admissionsUrl": "https://www.manuu.edu.in/University/SET/DET/Programs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MANUU Hyderabad Gachibowli; dated February 2026 ITEP admission announcement",
+          "evidenceNote": "2026 Hyderabad Secondary stream only, not Darbhanga Preparatory stream. No current eligibility, availability or regulatory approval asserted."
+        },
+        {
+          "programmeName": "B.Sc. B.Ed. (Secondary) – ITEP",
+          "level": "Integrated",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://manuu.edu.in/index.php/node/13862",
+          "admissionsUrl": "https://www.manuu.edu.in/University/SET/DET/Programs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MANUU Hyderabad Gachibowli; dated February 2026 ITEP admission announcement",
+          "evidenceNote": "2026 Hyderabad Secondary stream only, not Darbhanga Preparatory stream. No current eligibility, availability or regulatory approval asserted."
+        },
+        {
+          "programmeName": "B.Com. B.Ed. (Secondary) – ITEP",
+          "level": "Integrated",
+          "durationLabel": "4 years",
+          "programmeSourceUrl": "https://manuu.edu.in/index.php/node/13862",
+          "admissionsUrl": "https://www.manuu.edu.in/University/SET/DET/Programs",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "MANUU Hyderabad Gachibowli; dated February 2026 ITEP admission announcement",
+          "evidenceNote": "2026 Hyderabad Secondary stream only, not Darbhanga Preparatory stream. No current eligibility, availability or regulatory approval asserted."
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-kerala",
+      "name": "Central University of Kerala",
+      "city": "Periye",
+      "state": "Kerala",
+      "officialWebsite": "https://www.cukerala.ac.in/",
+      "programmes": [
+        {
+          "programmeName": "Master of Social Work (MSW)",
+          "level": "Postgraduate",
+          "durationLabel": "Duration not stated in exact reviewed source",
+          "programmeSourceUrl": "https://schools.cukerala.ac.in/pdfs/DSW/1.1.1.DSW.001.pdf#page=1",
+          "admissionsUrl": "https://www.cukerala.ac.in/Admissions/Admissions_CUK_PG_2026_27",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "Central University of Kerala Tejaswini Hills, Periye; 2020–21 historical syllabus",
+          "evidenceNote": "Published named degree; no duration or new registration inferred."
+        },
+        {
+          "programmeName": "M.A. Public Administration & Policy Studies",
+          "level": "Postgraduate",
+          "durationLabel": "Duration not stated in exact reviewed source",
+          "programmeSourceUrl": "https://schools.cukerala.ac.in/Dept/Dept_PAPS",
+          "admissionsUrl": "https://www.cukerala.ac.in/Admissions/Admissions_CUK_PG_2026_27",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "CU Kerala Periye; department lists 2024–26 syllabus",
+          "evidenceNote": "Degree and campus confirmed; no duration inferred from syllabus cohort label."
+        },
+        {
+          "programmeName": "Master of Education (M.Ed.)",
+          "level": "Postgraduate",
+          "durationLabel": "2 years",
+          "programmeSourceUrl": "https://schools.cukerala.ac.in/Dept/Dept_Education",
+          "admissionsUrl": "https://www.cukerala.ac.in/Admissions/Admissions_CUK_PG_2026_27",
+          "retrievedOn": "2026-12-26",
+          "sourceScope": "CU Kerala Periye School of Education programme description",
+          "evidenceNote": "Issuer programme description; historical PG admission reference only, no current 2027 intake or recognition claim."
+        }
+      ]
+    }
+  ]
+}

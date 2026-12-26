@@ -173,7 +173,7 @@ export const searchColleges = cachePublicFirstPage(
 
 export const getCollegeFacets = cache(cached(
     loadCollegeFacets,
-    ['college-facets-v2-recorded-values'],
+    ['college-facets-v3-active-city-parent'],
     { tags: [CACHE_TAGS.colleges, CACHE_TAGS.geo, CACHE_TAGS.courseCategories, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));
 

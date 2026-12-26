@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/shared/page-header';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { InstitutionAdmissionNoticeDirectory } from '@/components/admissions/institution-admission-notice-directory';
+import { InstitutionNoticeExplorer } from '@/components/admissions/institution-notice-explorer';
 import { institutionAdmissionNotices, institutionAdmissionNoticesReviewedOn } from '@/lib/institution-admission-notices';
-import { RankNeutralAdmissionNoticeDirectory } from '@/components/admissions/rank-neutral-admission-notice-directory';
 import { rankNeutralAdmissionNotices, rankNeutralAdmissionNoticesReviewedOn } from '@/lib/rank-neutral-admission-notices';
 import { nongovernmentAdmissionNotices, nongovernmentAdmissionNoticesReviewedOn } from '@/lib/nongovernment-admission-notices';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -29,9 +28,8 @@ export default function InstitutionAdmissionNoticesPage() {
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">Dates are displayed at the precision the issuer supplied. Where it did not state a time zone, the stated clock time is shown without assuming a conversion. Later corrections and changed schedules take precedence.</p>
                 <Link href="/admission-planner" className="mt-3 inline-block text-sm font-semibold text-navy-700 underline">Organise your own deadlines in the admission planner</Link>
             </aside>
-            <InstitutionAdmissionNoticeDirectory rows={institutionAdmissionNotices} reviewedOn={institutionAdmissionNoticesReviewedOn}/>
-            <RankNeutralAdmissionNoticeDirectory rows={rankNeutralAdmissionNotices} reviewedOn={rankNeutralAdmissionNoticesReviewedOn}/>
-            {nongovernmentAdmissionNotices.length>0&&<RankNeutralAdmissionNoticeDirectory rows={nongovernmentAdmissionNotices} reviewedOn={nongovernmentAdmissionNoticesReviewedOn} variant="nongovernment"/>}
+            <InstitutionNoticeExplorer programme={institutionAdmissionNotices} regional={rankNeutralAdmissionNotices} nongovernment={nongovernmentAdmissionNotices}
+                programmeReviewedOn={institutionAdmissionNoticesReviewedOn} regionalReviewedOn={rankNeutralAdmissionNoticesReviewedOn} nongovernmentReviewedOn={nongovernmentAdmissionNoticesReviewedOn}/>
         </div>
     </>;
 }

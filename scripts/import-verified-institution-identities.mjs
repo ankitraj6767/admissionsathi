@@ -11,8 +11,9 @@ const reviewed = read('official-institution-identities-1.json');
 const reviewed2 = read('official-institution-identities-2.json');
 const reviewed3 = read('official-institution-identities-3.json');
 const reviewed4 = read('official-institution-identities-4.json');
+const reviewed5 = read('official-institution-identities-5.json');
 const nongovernment = read('official-nongovernment-institution-identities-1.json').institutions;
-const reviewedRows = [...reviewed.institutions, ...reviewed2.institutions, ...reviewed3.institutions, ...reviewed4.institutions];
+const reviewedRows = [...reviewed.institutions, ...reviewed2.institutions, ...reviewed3.institutions, ...reviewed4.institutions,...reviewed5.institutions];
 const ranked = ['nirf-2025-cohort.json','nirf-2025-cohort-2.json','nirf-2025-cohort-3.json','nirf-2025-cohort-4.json','nirf-2025-cohort-5.json'].flatMap(file=>read(file).institutions);
 const txt = max => z.string().trim().min(1).max(max);
 const https = z.string().url().refine(raw=>{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port;});
@@ -44,8 +45,9 @@ const stateMeta={
   Maharashtra:{code:'MH',region:'West',isUnionTerritory:false},
   Gujarat:{code:'GJ',region:'West',isUnionTerritory:false},
   Kerala:{code:'KL',region:'South',isUnionTerritory:false},
+  Karnataka:{code:'KA',region:'South',isUnionTerritory:false},
 };
-const exactGovernmentHosts=new Set(['www.education.gov.in','www.mohfw.gov.in','www.goa.gov.in','pmssy.mohfw.gov.in','www.ugc.gov.in','dhe.odisha.gov.in','www.pmssy.mohfw.gov.in','highereducation.ladakh.gov.in','www.dpiit.gov.in']);
+const exactGovernmentHosts=new Set(['www.education.gov.in','www.mohfw.gov.in','www.goa.gov.in','pmssy.mohfw.gov.in','www.ugc.gov.in','dhe.odisha.gov.in','www.pmssy.mohfw.gov.in','highereducation.ladakh.gov.in','www.dpiit.gov.in','icar.gov.in']);
 const host=raw=>{try {return new URL(raw).hostname.toLowerCase().replace(/^www\./,'');}catch{return '';}};
 const domainMatch=(value,domain)=>Boolean(value&&domain&&(value===domain||value.endsWith('.'+domain)));
 const normal=value=>String(value??'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
@@ -60,7 +62,7 @@ const marker=row=>'Official institution identity ('+row.sourceId+'): ';
 
 const rowSchema=z.object({
   sourceId:z.string().regex(/^issuer-[a-z0-9-]+$/),name:txt(220),city:txt(120),state:z.enum(Object.keys(stateMeta)),
-  ownership:z.literal('Government'),category:z.enum(['Engineering','Medical','University','Design']),
+  ownership:z.literal('Government'),category:z.enum(['Engineering','Medical','University','Design','Science']),
   categorySlug:z.enum(['engineering','medical']).nullable(),website:https,governmentSource:https,locationSource:https,
   aliases:z.array(txt(220)).max(8),legacyDomains:z.array(z.string().regex(/^[a-z0-9.-]+\.[a-z]{2,}$/)).max(5),locationNote:txt(350),
 }).strict();
@@ -87,7 +89,7 @@ export function validateInstitutionIdentityCohort(input) {
     if(ranked.some(r=>[r.name,...(Array.isArray(r.aliases)?r.aliases:[])].some(n=>matchNames.has(normal(n)))||[host(r.website),...(Array.isArray(r.legacyDomains)?r.legacyDomains:[])].some(x=>matchDomains.some(d=>domainMatch(x,d)||domainMatch(d,x)))))
       throw new Error('Ranked catalogue identity conflict: '+row.name);
     if([...reviewedRows,...nongovernment].some(r=>r.sourceId!==row.sourceId&&([...names(r)].some(n=>matchNames.has(n))||domains(r).some(x=>matchDomains.some(d=>domainMatch(x,d)||domainMatch(d,x))))))throw new Error('Reviewed cohort conflict: '+row.name);
-    const category=['University','Design'].includes(row.category)?null:row.category.toLowerCase();
+    const category=['University','Design','Science'].includes(row.category)?null:row.category.toLowerCase();
     if(row.categorySlug!==category)throw new Error('Invalid category mapping');
   }
   return data;

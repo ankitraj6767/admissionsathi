@@ -127,7 +127,7 @@ export default async function DashboardOverviewPage() {
                         <ul className="space-y-2">
                             {predictions.map((session) => (
                                 <li key={String(session._id)} className="min-w-0 rounded-xl border border-line p-3">
-                                    <p className="break-words text-sm font-bold capitalize text-navy-900">{session.predictorSlug.replace(/-/g, ' ')}</p>
+                                    <p className="break-words text-sm font-bold capitalize text-navy-900">{session.predictorSlug ? session.predictorSlug.replace(/-/g, ' ') : 'Recorded predictor run'}</p>
                                     <p className="mt-1 text-xs text-ink-soft">{predictionCountLabel(session.resultCount)} · {formatDate(session.createdAt)}</p>
                                 </li>
                             ))}

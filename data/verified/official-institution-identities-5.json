@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-26",
+  "scope": "Government listing and issuer identity only; no claimed ranking, score, accreditation or programme eligibility",
+  "notes": [
+    "sourceId is a local provenance key, not a government registry identifier.",
+    "MoE charter and ICAR state/central agricultural university listing used for identity only.",
+    "Science or university labels establish no database programme category, relation, admission route, current approval or eligibility. Main campuses/headquarters identified; distinct transit and affiliated units excluded."
+  ],
+  "institutions": [
+    {
+      "sourceId": "issuer-iiser-pune",
+      "name": "Indian Institute of Science Education and Research Pune",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iiserpune.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://www.iiserpune.ac.in/institute/campus/about-campus",
+      "aliases": [
+        "IISER Pune"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Institute campus page identifies Pashan, Pune, Maharashtra."
+    },
+    {
+      "sourceId": "issuer-iiser-kolkata",
+      "name": "Indian Institute of Science Education and Research Kolkata",
+      "city": "Mohanpur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iiserkol.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://www.iiserkol.ac.in/web/contact",
+      "aliases": [
+        "IISER Kolkata"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Current postal address Mohanpur, Nadia district, West Bengal; not central Kolkata."
+    },
+    {
+      "sourceId": "issuer-iiser-mohali",
+      "name": "Indian Institute of Science Education and Research Mohali",
+      "city": "Mohali",
+      "state": "Punjab",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iisermohali.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://www.iisermohali.ac.in/reach-us",
+      "aliases": [
+        "IISER Mohali"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Knowledge City, Sector 81, SAS Nagar, Mohali, Punjab."
+    },
+    {
+      "sourceId": "issuer-iiser-bhopal",
+      "name": "Indian Institute of Science Education and Research Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iiserb.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://www.iiserb.ac.in/contact",
+      "aliases": [
+        "IISER Bhopal"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Bhopal bypass at Bhauri, Madhya Pradesh."
+    },
+    {
+      "sourceId": "issuer-iiser-thiruvananthapuram",
+      "name": "Indian Institute of Science Education and Research Thiruvananthapuram",
+      "city": "Vithura",
+      "state": "Kerala",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iisertvm.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://www.iisertvm.ac.in/pages/reaching_iiser_permanent_campus",
+      "aliases": [
+        "IISER Thiruvananthapuram",
+        "IISER TVM"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Permanent campus at Vithura village, Thiruvananthapuram district, Kerala."
+    },
+    {
+      "sourceId": "issuer-iiser-tirupati",
+      "name": "Indian Institute of Science Education and Research Tirupati",
+      "city": "Jangalapalli",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iisertirupati.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://www.iisertirupati.ac.in/contact/",
+      "aliases": [
+        "IISER Tirupati"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Current Srinivasapuram campus, Jangalapalli village, Panguru Gram Panchayat, Yerpedu Mandal, Tirupati district."
+    },
+    {
+      "sourceId": "issuer-iiser-berhampur",
+      "name": "Indian Institute of Science Education and Research Berhampur",
+      "city": "Laudigam",
+      "state": "Odisha",
+      "ownership": "Government",
+      "category": "Science",
+      "categorySlug": null,
+      "website": "https://www.iiserbpr.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=25",
+      "locationSource": "https://iiserbpr.ac.in/page/view/contact_us",
+      "aliases": [
+        "IISER Berhampur"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer distinguishes permanent campus at Laudigam, Konisi, Ganjam district from ITI transit site in Berhampur."
+    },
+    {
+      "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+      "name": "Rani Lakshmi Bai Central Agricultural University",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://rlbcau.ac.in/",
+      "governmentSource": "https://icar.gov.in/index.php/hi/node/11674",
+      "locationSource": "https://rlbcau.ac.in/page/university-address/",
+      "aliases": [
+        "RLBCAU",
+        "Rani Laxmi Bai Central Agricultural University"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main issuer address near Pahuj Dam on Gwalior Road, Jhansi, Uttar Pradesh; not temporary Delhi office."
+    },
+    {
+      "sourceId": "issuer-university-agricultural-sciences-dharwad",
+      "name": "University of Agricultural Sciences Dharwad",
+      "city": "Dharwad",
+      "state": "Karnataka",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://uasd.edu/en/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://uasd.edu/en/contact-us/",
+      "aliases": [
+        "UAS Dharwad",
+        "UASD"
+      ],
+      "legacyDomains": [
+        "uasd.in"
+      ],
+      "locationNote": "Krishi Nagar headquarters, Dharwad, distinct from Bengaluru and Raichur universities."
+    },
+    {
+      "sourceId": "issuer-birsa-agricultural-university",
+      "name": "Birsa Agricultural University",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.bauranchi.org/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://www.bauranchi.org/mandate/",
+      "aliases": [
+        "BAU Ranchi"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Kanke, Ranchi, Jharkhand; profile represents main institutional address."
+    },
+    {
+      "sourceId": "issuer-vasantrao-naik-marathwada-krishi-vidyapeeth",
+      "name": "Vasantrao Naik Marathwada Krishi Vidyapeeth",
+      "city": "Parbhani",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.vnmkv.ac.in/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://www.vnmkv.ac.in/contact_us.php",
+      "aliases": [
+        "VNMKV",
+        "Marathwada Agricultural University Parbhani"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main issuer contact on Basmat Road, Parbhani, Maharashtra."
+    },
+    {
+      "sourceId": "issuer-mahatma-phule-krishi-vidyapeeth",
+      "name": "Mahatma Phule Krishi Vidyapeeth",
+      "city": "Rahuri",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://mpkv.ac.in/en",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://mpkv.ac.in/contact-us",
+      "aliases": [
+        "MPKV Rahuri",
+        "MPKV"
+      ],
+      "legacyDomains": [],
+      "locationNote": "University headquarters at Rahuri, Ahilyanagar district, Maharashtra."
+    },
+    {
+      "sourceId": "issuer-dr-panjabrao-deshmukh-krishi-vidyapeeth",
+      "name": "Dr. Panjabrao Deshmukh Krishi Vidyapeeth",
+      "city": "Akola",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.pdkv.ac.in/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://www.pdkv.ac.in/Circulars/reg_cir_3425_040226.pdf#page=1",
+      "aliases": [
+        "Dr PDKV Akola",
+        "PDKV"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Issuer letterhead gives Krishi Nagar, Akola, Maharashtra."
+    },
+    {
+      "sourceId": "issuer-jawaharlal-nehru-krishi-vishwa-vidyalaya",
+      "name": "Jawaharlal Nehru Krishi Vishwa Vidyalaya",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.jnkvv.org/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://jnkvv.org/ContactUS",
+      "aliases": [
+        "JNKVV",
+        "Jawaharlal Nehru Krishi Vishwavidyalaya"
+      ],
+      "legacyDomains": [],
+      "locationNote": "Main institutional address Krishinagar, Adhartal, Jabalpur, Madhya Pradesh."
+    },
+    {
+      "sourceId": "issuer-kerala-veterinary-animal-sciences-university",
+      "name": "Kerala Veterinary and Animal Sciences University",
+      "city": "Pookode",
+      "state": "Kerala",
+      "ownership": "Government",
+      "category": "University",
+      "categorySlug": null,
+      "website": "https://www.kvasu.ac.in/",
+      "governmentSource": "https://icar.gov.in/sites/default/files/2025-04/ICAR%20Annual%20Report%202023-24-english.pdf#page=246",
+      "locationSource": "https://www.kvasu.ac.in/about",
+      "aliases": [
+        "KVASU"
+      ],
+      "legacyDomains": [],
+      "locationNote": "State publicly funded university headquarters at Pookode, Wayanad district; not the separate Mannuthy campus."
+    }
+  ]
+}

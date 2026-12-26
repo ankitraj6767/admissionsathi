@@ -9,6 +9,7 @@ import { Exam } from '@/db/models/exam.model';
 import { CAT_2026_SAMPLE_PAPER } from '@/config/cat-2026-sample-paper';
 import { Article, Resource } from '@/db/models/content.model';
 import { State, City } from '@/db/models/geo.model';
+import { publicCitySlugsStrict } from '@/db/repositories/geo.repository';
 
 // Sitemaps omit noIndex records. Those pages still have to work by URL.
 // Query the published set directly, without a listing limit or outage fallback.
@@ -21,7 +22,8 @@ const models = {
 export async function publishedParams(kind: keyof typeof models, resourceType?: string) {
     if (!process.env.MONGODB_URI && !process.env.VERCEL) return [];
     await connectToDatabase();
-    const status = kind === 'state' || kind === 'city' || kind === 'category' ? 'active' : 'published';
+    if (kind === 'city') return (await publicCitySlugsStrict()).map(row => ({ slug: row.slug }));
+    const status = kind === 'state' || kind === 'category' ? 'active' : 'published';
     const rows = await models[kind].collection.find<{ slug: string; slugHistory?: { slug: string }[] }>(
         {
             status,

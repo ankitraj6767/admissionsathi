@@ -4,8 +4,12 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { ReferredBookingForm } from '@/components/counselling/booking-form';
-import { Badge } from '@/components/ui/primitives';
-import { getAvailableSlots, getCounsellor, getCounsellorDirectory } from '@/services/counselling-public.service';
+import { NamedCounsellorUnavailable } from '@/components/counselling/named-counsellor-unavailable';
+import { counsellorRequestState, namedCounsellorParam, recordedCounsellorExperience, recordedCounsellorRating, supportedCounsellorModes } from '@/lib/counselling/public-profile';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
+import { publicPhone } from '@/lib/public-settings';
+import { COUNSELLING_TYPES } from '@/schemas/counselling.schema';
+import { getAvailableSlots, getPreferredCounsellor, getCounsellorDirectory } from '@/services/counselling-public.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
 import { getLeadFormOptions } from '@/services/course-options.service';
@@ -23,19 +27,36 @@ export default async function BookCounsellingPage({
     searchParams,
 }: {
     searchParams: Promise<{
-        counsellor?: string;
+        counsellor?: string|string[];
+        type?: string|string[]; college?: string|string[]; course?: string|string[]; exam?: string|string[];
     }>;
 }) {
     const query = await searchParams;
-
-    const [settings, counsellors, { courses, states }, counsellor] = await Promise.all([
+    const preferred=namedCounsellorParam(query.counsellor);
+    const context=new URLSearchParams();
+    if(typeof query.type==='string'&&COUNSELLING_TYPES.some(item=>item.value===query.type))context.set('type',query.type);
+    for(const key of ['college','course','exam'] as const){
+        const value=query[key];
+        if(typeof value==='string'&&/^[a-z0-9][a-z0-9-]{0,139}$/.test(value))context.set(key,value);
+    }
+    const generalHref='/book-counselling'+(context.size?'?'+context.toString():'');
+    const [settings,directory,preferredRead]=await Promise.all([
         getLayoutSettings(),
-        getCounsellorDirectory(),
-        getLeadFormOptions(),
-        query.counsellor ? getCounsellor(query.counsellor) : null,
+        withHealthyReads(getCounsellorDirectory).then(counsellors=>({counsellors,unavailable:false})).catch(error=>{
+            if(!(error instanceof UncacheableRead))throw error;
+            return {counsellors:error.getFallback() as Awaited<ReturnType<typeof getCounsellorDirectory>>,unavailable:true};
+        }),
+        preferred.slug?withHealthyReads(()=>getPreferredCounsellor(preferred.slug!)).then(counsellor=>({counsellor,unavailable:false})).catch(error=>{
+            if(!(error instanceof UncacheableRead))throw error;
+            return {counsellor:null,unavailable:true};
+        }):Promise.resolve({counsellor:null,unavailable:false}),
     ]);
-    const slots = counsellor ? await getAvailableSlots(counsellor) : undefined;
-    const supportPhone = readString(settings, 'contact.phone', '');
+    const counsellor=preferredRead.counsellor;
+    const state=counsellor?counsellorRequestState(counsellor):null;
+    const slots=counsellor&&state==='request-preferences'?await getAvailableSlots(counsellor):undefined;
+    const namedUnavailable=preferred.requested&&(!counsellor||state!=='request-preferences'||!slots?.length);
+    const formOptions=namedUnavailable?null:await getLeadFormOptions();
+    const supportPhone=publicPhone(readString(settings,'contact.phone',''));
 
     return (
         <>
@@ -43,7 +64,7 @@ export default async function BookCounsellingPage({
                 data={buildBreadcrumbJsonLd([
                     { label: 'Home', href: '/' },
                     { label: 'Counselling', href: '/counselling' },
-                    { label: 'Book free counselling', href: '/book-counselling' },
+                    { label: 'Request free counselling', href: '/book-counselling' },
                 ])}
             />
 
@@ -55,28 +76,26 @@ export default async function BookCounsellingPage({
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
                     { label: 'Counselling', href: '/counselling' },
-                    { label: 'Book free counselling' },
+                    { label: 'Request free counselling' },
                 ]}
             />
 
             <div className="shell py-6">
                 <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-                    {query.counsellor && !counsellor ? (
-                        <section className="rounded-panel border border-line bg-white p-5">
-                            <h2 className="font-extrabold text-navy-900">This counsellor is not available to request</h2>
-                            <p className="mt-2 text-sm text-ink-soft">The selected profile may no longer be published. Start a new general request rather than silently changing your preferred counsellor.</p>
-                            <Link href="/book-counselling" className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Start a general request</Link>
-                        </section>
-                    ) : <Suspense fallback={<div role="status">Loading available times…</div>}>
+                    {namedUnavailable||!formOptions?<NamedCounsellorUnavailable name={counsellor?.name}
+                        reason={preferredRead.unavailable?'unavailable':!counsellor?'missing':state==='not-accepting'?'not-accepting':state==='request-options-unknown'?'request-options-unknown':'no-times'}
+                        generalHref={generalHref}
+                        retryHref={preferred.slug?generalHref+(context.size?'&':'?')+'counsellor='+encodeURIComponent(preferred.slug):undefined}/>
+                    : <Suspense fallback={<div role="status">Loading preferred request times…</div>}>
                         <ReferredBookingForm
                             slots={slots}
-                            courses={courses}
-                            states={states}
-                            consentText={readString(settings, 'legal.consentText', 'I agree to be contacted.')}
+                            courses={formOptions.courses}
+                            states={formOptions.states}
+                            consentText={readString(settings,'legal.consentText','I agree to be contacted.')}
                             counsellorSlug={counsellor?.slug}
                             counsellorName={counsellor?.name}
                             sessionMinutes={counsellor?.freeSessionMinutes}
-                            sessionModes={counsellor?.sessionModes}
+                            sessionModes={counsellor?supportedCounsellorModes(counsellor):undefined}
                         />
                     </Suspense>}
 
@@ -99,20 +118,21 @@ export default async function BookCounsellingPage({
                         </SectionCard>
 
                         <SectionCard title="Our counsellors" icon="Users">
-                            {counsellors.length === 0 && <p className="text-sm text-ink-soft">No counsellor profiles are listed currently.</p>}
+                            {directory.unavailable&&<p role="status" className="text-sm text-ink-soft">Some profiles could not be loaded.</p>}
+                            {!directory.unavailable&&directory.counsellors.length===0&&<p className="text-sm text-ink-soft">No counsellor profiles are listed currently.</p>}
                             <ul className="space-y-2">
-                                {counsellors.slice(0, 5).map((item) => (
-                                    <li key={String(item._id)}>
+                                {directory.counsellors.slice(0,5).map(item=>(
+                                    <li key={item.slug}>
                                         <Link
                                             href={`/counsellors/${item.slug}`}
                                             className="block rounded-[10px] border border-line px-3 py-2 transition-colors hover:border-navy-200 hover:bg-muted/50"
                                         >
                                             <span className="flex items-center justify-between gap-2">
                                                 <span className="min-w-0 break-words text-[12.5px] font-bold text-ink">{item.name}</span>
-                                                {item.rating?.count > 0 && item.rating.average > 0 ? <Badge tone="green">{item.rating.average.toFixed(1)}★</Badge> : null}
+                                                <span className="text-xs text-ink-soft">{counsellorRequestState(item)==='request-preferences'?'Named requests supported':'Named requests not confirmed'}</span>
                                             </span>
                                             <span className="mt-0.5 block break-words text-[11px] text-ink-soft">
-                                                {[item.designation, typeof item.experienceYears === 'number' && item.experienceYears > 0 ? `${item.experienceYears}+ yrs` : null].filter(Boolean).join(' • ')}
+                                                {[item.designation, recordedCounsellorExperience(item.experienceYears), recordedCounsellorRating(item.rating)].filter(Boolean).join(' · ')}
                                             </span>
                                         </Link>
                                     </li>

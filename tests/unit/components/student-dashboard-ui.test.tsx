@@ -24,7 +24,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => mocks.pathname, useRouter
 vi.mock('next-auth/react', () => ({ signOut: mocks.signOut }));
 vi.mock('@/lib/analytics/client', () => ({ flushFirstParty: mocks.flush }));
 vi.mock('@/lib/auth/session', () => ({ requireAuthPage: mocks.actor }));
-vi.mock('@/services/saved.service', () => ({ listSavedItems: mocks.listSaved, listSavedItemsGrouped: mocks.grouped }));
+vi.mock('@/services/saved.service', () => ({ listSavedItems: mocks.listSaved, listSavedItemsPage: mocks.grouped }));
 vi.mock('@/services/counselling.service', () => ({ getBookingsForUser: mocks.bookings }));
 vi.mock('@/services/predictor.service', () => ({ listUserPredictionSessions: mocks.predictions }));
 vi.mock('@/services/loan-enquiry-history.service', () => ({ getOwnerLoanEnquiryHistory: mocks.loanEnquiries }));
@@ -41,7 +41,7 @@ const bookingFixture = () => ({ _id: 'booking-a', type: 'career', status: 'confi
 beforeEach(() => {
     mocks.actor.mockResolvedValue({ id: 'owner-a', name: 'Ankit Test' });
     mocks.listSaved.mockResolvedValue([]);
-    mocks.grouped.mockResolvedValue({});
+    mocks.grouped.mockResolvedValue({ grouped: {}, hasNext: false });
     mocks.bookings.mockResolvedValue([]);
     mocks.predictions.mockResolvedValue([]);
     mocks.loans.mockResolvedValue([]);
@@ -141,21 +141,48 @@ describe('student dashboard presentation', () => {
     });
 
     it('saved page distinguishes failed reads from an empty private shortlist', async () => {
-        mocks.grouped.mockImplementationOnce(async () => { markReadFailure(); return {}; });
+        mocks.grouped.mockImplementationOnce(async () => { markReadFailure(); return { grouped: {}, hasNext: false }; });
         render(await SavedItemsPage());
         expect(screen.getByRole('heading', { name: 'Could not load your saved items' })).toBeInTheDocument();
         expect(screen.queryByText('You have not saved anything yet')).not.toBeInTheDocument();
-        expect(screen.queryByText(/0 recent items shown/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/0 items shown/)).not.toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Retry loading' })).toBeInTheDocument();
     });
 
     it('saved page reports only recent displayed records and labels removal by item', async () => {
-        mocks.grouped.mockResolvedValue({ college: [savedFixture] });
+        mocks.grouped.mockResolvedValue({ grouped: { college: [savedFixture] }, hasNext: true });
         render(await SavedItemsPage());
-        expect(mocks.grouped).toHaveBeenCalledWith('owner-a');
-        expect(screen.getByText(/1 recent item shown, up to 100/)).toBeInTheDocument();
+        expect(mocks.grouped).toHaveBeenCalledWith('owner-a', 1);
+        expect(screen.getByText(/1 item shown on page 1, up to 24 at a time/)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Fixture college' })).toHaveAttribute('href', '/colleges/fixture-college');
         expect(screen.getByRole('button', { name: 'Remove Fixture college from saved items' })).toBeInTheDocument();
+    });
+
+    it('opens older owner pages with bounded navigation, retains unavailable labels and distinguishes empty later pages', async () => {
+        mocks.grouped.mockResolvedValueOnce({ grouped: { college: [{ ...savedFixture, href: '', availability: 'unavailable' }] }, hasNext: true })
+            .mockResolvedValueOnce({ grouped: {}, hasNext: false });
+        const { rerender } = render(await SavedItemsPage({ searchParams: Promise.resolve({ page: '5' }) }));
+        expect(mocks.grouped).toHaveBeenCalledWith('owner-a', 5);
+        expect(screen.getByText('Fixture college')).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Fixture college' })).not.toBeInTheDocument();
+        const nav = screen.getByRole('navigation', { name: 'Saved item pages' });
+        expect(within(nav).getByRole('link', { name: 'Previous page' })).toHaveAttribute('href', '/dashboard/saved?page=4');
+        expect(within(nav).getByRole('link', { name: 'Next page' })).toHaveAttribute('href', '/dashboard/saved?page=6');
+        expect(within(nav).getByRole('link', { name: 'First page' })).toHaveAttribute('href', '/dashboard/saved');
+        rerender(await SavedItemsPage({ searchParams: Promise.resolve({ page: '6' }) }));
+        expect(screen.getByRole('heading', { name: 'No saved items on this page' })).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: 'You have not saved anything yet' })).not.toBeInTheDocument();
+    });
+
+    it('retains confirmed saved labels and offers a retry for unconfirmed public links', async () => {
+        mocks.grouped.mockResolvedValueOnce({ grouped: { college: [{ ...savedFixture, href: '', availability: 'unconfirmed' }] }, hasNext: false });
+        render(await SavedItemsPage());
+        expect(screen.getByText('Fixture college')).toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: 'Fixture college' })).not.toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Could not verify saved catalogue links' })).toBeInTheDocument();
+        mocks.refresh.mockClear();
+        fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+        expect(mocks.refresh).toHaveBeenCalledOnce();
     });
 
     it('empty saved, booking and predictor pages offer real next steps without invented records', async () => {
@@ -191,7 +218,7 @@ describe('student dashboard presentation', () => {
 
     it('prediction history labels stored estimates, keeps zero input and safely handles missing result detail', async () => {
         mocks.predictions.mockResolvedValue([
-            { _id: 'run-1', predictorSlug: 'fixture-predictor', createdAt: '2026-12-24', datasetVersion: 4, resultCount: 2, inputs: { metricValue: 0, anonymousId: 'private-value' }, results: [{ collegeName: 'Example College', branchName: { unexpected: 'bad' }, collegeSlug: 'example-college', band: 'high', previousClosing: 0 }, null] },
+            { _id: 'run-1', predictorSlug: 'fixture-predictor', createdAt: '2026-12-24', datasetVersion: 4, storedResultRows: 2, resultCount: 2, inputs: { metricValue: 0, anonymousId: 'private-value' }, results: [{ collegeName: 'Example College', branchName: { unexpected: 'bad' }, collegeSlug: 'example-college', band: 'high', previousClosing: 0 }, null] },
             { _id: 'run-2', predictorSlug: 'empty-predictor', createdAt: '2026-12-24', resultCount: 0, inputs: null, results: [] },
         ]);
         const { container } = render(await PredictionHistoryPage());
@@ -202,9 +229,33 @@ describe('student dashboard presentation', () => {
         expect(screen.getByText('0')).toBeInTheDocument();
         expect(screen.getByText('Programme not recorded')).toBeInTheDocument();
         expect(screen.getByText('Previous closing: 0')).toBeInTheDocument();
+        expect(screen.getByText('Stored band: High')).toBeInTheDocument();
+        expect(screen.getAllByText(/Dataset year not recorded/)).toHaveLength(2);
+        expect(screen.queryByRole('link', { name: 'Example College' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('link', { name: /Run again/ })).not.toBeInTheDocument();
         expect(screen.getByText(/That does not mean no college is available/)).toBeInTheDocument();
         expect(container.innerHTML).not.toContain('private-value');
         expect(container.innerHTML).not.toContain('unexpected');
+    });
+
+    it('prediction history distinguishes read failure and only links canonical current identities with recorded metric/source scope', async () => {
+        mocks.predictions.mockRejectedValueOnce(new Error('private outage detail')).mockResolvedValueOnce([
+            { _id: 'run-1', predictorSlug: 'old-name', currentPredictorSlug: 'current-predictor', createdAt: '2026-12-24', datasetYear: 2025, metricKind: 'rank', datasetVersion: 3, resultCount: 1, storedResultRows: 1, inputs: { metricValue: 123 }, results: [{ collegeName: 'Exact college', currentCollegeSlug: 'current-college', band: 'moderate', category: 'OPEN', quota: 'AI', round: 5, previousClosing: 500 }] }
+        ]);
+        const { rerender } = render(await PredictionHistoryPage());
+        expect(screen.getByRole('heading', { name: 'Could not load predictor history' })).toBeInTheDocument();
+        expect(screen.queryByText('No predictor runs yet')).not.toBeInTheDocument();
+        expect(screen.queryByText(/private outage detail/)).not.toBeInTheDocument();
+        mocks.refresh.mockClear();
+        fireEvent.click(screen.getByRole('button', { name: 'Retry loading' }));
+        expect(mocks.refresh).toHaveBeenCalledOnce();
+        rerender(await PredictionHistoryPage());
+        expect(screen.getByText(/Dataset year 2025/)).toBeInTheDocument();
+        expect(screen.getByText(/Metric: rank/)).toBeInTheDocument();
+        expect(screen.getByText('OPEN · AI · Round 5')).toBeInTheDocument();
+        expect(screen.getByText('Previous closing rank: 500')).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: 'Exact college' })).toHaveAttribute('href', '/colleges/current-college');
+        expect(screen.getByRole('link', { name: /Run again/ })).toHaveAttribute('href', '/predictors/current-predictor');
     });
 
     it('loans and notifications use actual saved scenarios and safe owner-scoped links', async () => {

@@ -112,9 +112,10 @@ describe('resource and editorial discovery', () => {
 
     it('resource results preserve year/topic filters and show unknown access separately from paid', async () => {
         mocks.listResources.mockResolvedValue(result([
-            { _id: '1', slug: 'fixture-paper', title: 'Fixture paper', type: 'previous_year_paper', isFree: true, year: 2026 },
+            { _id: '1', slug: 'fixture-paper', title: 'Fixture paper', type: 'previous_year_paper', isFree: true, requiresLogin: false, year: 2026 },
             { _id: '2', slug: 'paid-paper', title: 'Paid paper', type: 'previous_year_paper', isFree: false },
             { _id: '3', slug: 'unknown-paper', title: 'Unknown access', type: 'previous_year_paper' },
+            { _id: '4', slug: 'legacy-paper', title: 'Unknown login requirement', type: 'previous_year_paper', isFree: true },
         ]));
         render(await ResourceListing({ basePath: '/resources', title: 'Study resources', description: 'Published records', searchParams: { q: 'fixture', type: 'previous_year_paper', year: '2026', page: '3' } }));
         expect(mocks.listResources).toHaveBeenCalledWith({ q: 'fixture', type: 'previous_year_paper', year: 2026, page: 3, pageSize: 15 });
@@ -123,7 +124,7 @@ describe('resource and editorial discovery', () => {
         expect(within(nav).getByRole('link', { name: 'Mock Tests' })).toHaveAttribute('href', '/resources?q=fixture&type=mock_test&year=2026');
         expect(screen.getByText('Free')).toBeInTheDocument();
         expect(screen.getByText('Paid')).toBeInTheDocument();
-        expect(screen.getByText('Check access terms')).toBeInTheDocument();
+        expect(screen.getAllByText('Check access terms')).toHaveLength(2);
         expect(screen.getByRole('link', { name: 'Fixture paper' })).toHaveAttribute('href', '/previous-year-papers/fixture-paper');
     });
 

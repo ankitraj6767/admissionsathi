@@ -193,6 +193,21 @@ const nextConfig: NextConfig = {
             },
             ...publicDocuments,
             {
+                // Resource access flags may be changed by an editor. Do not
+                // cache the full material body on public detail routes.
+                source: '/:resource(resources|guides|mock-tests|ebooks|webinars|previous-year-papers)/:slug([a-z0-9-]+)',
+                headers: [{ key: 'Cache-Control', value: 'private, no-store' }, { key: 'Referrer-Policy', value: 'no-referrer' }],
+            },
+            {
+                source: '/resource-access/:path*',
+                headers: [
+                    { key: 'Cache-Control', value: 'private, no-store' },
+                    { key: 'Vercel-CDN-Cache-Control', value: 'private, no-store' },
+                    { key: 'Referrer-Policy', value: 'no-referrer' },
+                    { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+                ],
+            },
+            {
                 source: '/api/auth/session',
                 headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
             },

@@ -14,7 +14,7 @@ test('protected redirect must remain on same origin and expected login page', ()
 test('checks public HTML markers and never reads response data for protected routes', async () => {
     let secretBodyRead=false;
     const requests=[];
-    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification MCC Maharashtra WBJEE Institution MBA Law Medical and dental Teacher education Design Telangana Gujarat Vocational Karnataka Kerala Odisha Bihar Madhya Pradesh Andhra Pradesh Chhattisgarh Punjab Haryana Himachal Delhi NIFT UCEED CCMT CCMN Historical admission ranks NIT historical engineering ranks IIIT and GFTI NIFT postgraduate Kerala medical and dental last ranks Kerala AYUSH and allied last ranks Kerala architecture last ranks Verify account email password subscription unsubscribe <meta name="robots" content="noindex, nofollow">';
+    const allMarkers='Admission Sathi Colleges Search Admission planner College match JoSAA Admission calendar Funding College choice worksheet Official Career explorer Scholarship Counselling Verification MCC Maharashtra WBJEE Institution MBA Law Medical and dental Teacher education Design Telangana Gujarat Vocational Karnataka Kerala Odisha Bihar Madhya Pradesh Andhra Pradesh Chhattisgarh Punjab Haryana Himachal Delhi NIFT UCEED CCMT CCMN Historical admission ranks NIT historical engineering ranks IIIT and GFTI NIFT postgraduate Kerala medical and dental last ranks Kerala AYUSH and allied last ranks Kerala architecture last ranks Kerala B.Pharm last ranks JENPAS UG nursing and allied health ranks JECA MCA historical ranks WBJEE Pharmacy historical ranks Maharashtra medical and AYUSH historical admission ranges Verify account email password subscription unsubscribe <meta name="robots" content="noindex, nofollow">';
     const results=await smokePublicRoutes('https://example.invalid',async (url,options)=>{
         requests.push({path:url.pathname,options});
         if(['/dashboard','/dashboard/application-readiness','/admin','/admin/catalogue-quality/freshness','/admin/audit-logs/editorial','/admin/follow-ups','/admin/integrations/readiness','/admin/catalogue-quality/coverage','/admin/programmes/coverage'].includes(url.pathname))return {
@@ -24,9 +24,14 @@ test('checks public HTML markers and never reads response data for protected rou
         return new Response(allMarkers,{status:200,headers:{'content-type':'text/html'}});
     });
     assert.ok(results.length>=16);
+    assert.ok(results.some(x=>x.path==='/maharashtra-health-historical-cutoffs'&&x.passed));
     assert.ok(results.some(x=>x.path==='/kerala-medical-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/kerala-ayush-allied-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/kerala-architecture-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/kerala-pharmacy-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/jenpas-ug-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/jeca-mca-historical-ranks'&&x.passed));
+    assert.ok(results.some(x=>x.path==='/wbjee-pharmacy-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/josaa-nit-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/josaa-iiit-gfti-historical-ranks'&&x.passed));
     assert.ok(results.some(x=>x.path==='/nift-pg-historical-ranks'&&x.passed));

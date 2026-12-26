@@ -8,7 +8,8 @@ import { Exam } from '@/db/models/exam.model';
 import { Predictor } from '@/db/models/predictor.model';
 import { LoanProvider, Scholarship } from '@/db/models/finance.model';
 import { Counsellor } from '@/db/models/counselling.model';
-import { City, State } from '@/db/models/geo.model';
+import { State } from '@/db/models/geo.model';
+import { publicCitySlugsStrict } from '@/db/repositories/geo.repository';
 import {
     classifyHref,
     extractHrefs,
@@ -81,7 +82,7 @@ async function loadSlugSets(): Promise<SlugSets> {
         readSlugs(LoanProvider as unknown as SlugModel, published),
         readSlugs(Counsellor as unknown as SlugModel, active),
         readSlugs(State as unknown as SlugModel, { status: 'active' }),
-        readSlugs(City as unknown as SlugModel, { status: 'active' }),
+        publicCitySlugsStrict(20_000).then(rows => new Set(rows.map(row => row.slug).filter(Boolean))),
         readSlugs(StaticPage as unknown as SlugModel, { status: 'published' }),
     ]);
 
@@ -250,9 +251,9 @@ async function runScan(): Promise<LinkHealthReport> {
  * Cached so re-opening the SEO screen does not re-scan. The report is advisory, so
  * an hour-stale view is fine — and the screen offers a forced rescan.
  */
-export const getLinkHealthReport = cached(runScan, ['link-health'], {
+export const getLinkHealthReport = cached(runScan, ['link-health-v2-active-city-parent'], {
     revalidate: CACHE_TTL.long,
-    tags: ['link-health'],
+    tags: ['link-health-v2-active-city-parent'],
 });
 
 export async function scanLinkHealthNow(): Promise<LinkHealthReport> {

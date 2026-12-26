@@ -317,7 +317,7 @@ export const getSitemapShard = cached(
             return [];
         }
     },
-    ['sitemap-shard-v2'],
+    ['sitemap-shard-v3-active-city-parent'],
     {
         tags: [
             CACHE_TAGS.colleges,

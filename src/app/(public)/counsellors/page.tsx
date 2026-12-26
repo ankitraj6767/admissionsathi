@@ -1,22 +1,26 @@
 import type { Metadata } from 'next';
-import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
-import { SectionCard } from '@/components/shared/content-blocks';
-import { Badge, EmptyState } from '@/components/ui/primitives';
+import { CounsellorDirectory } from '@/components/counselling/counsellor-directory';
+import { toCounsellorSummary } from '@/lib/counselling/public-profile';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { getCounsellorDirectory } from '@/services/counselling-public.service';
-import { initials } from '@/lib/utils';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 export const metadata: Metadata = buildMetadata({
     title: 'Our Counsellors — Admission & Career Experts',
     description:
-        'Meet the Admission Sathi counselling team: specialisations, languages, experience and student ratings. Book a free session with the counsellor who fits your needs.',
+        'Browse published Admission Sathi counsellor profiles, recorded specialisations and languages. Request a preferred session time for staff confirmation.',
     path: '/counsellors',
 });
 
 export default async function CounsellorsPage() {
-    const counsellors = await getCounsellorDirectory();
+    const {counsellors,unavailable}=await withHealthyReads(getCounsellorDirectory)
+        .then(counsellors=>({counsellors,unavailable:false})).catch(error=>{
+            if(!(error instanceof UncacheableRead))throw error;
+            return {counsellors:error.getFallback() as Awaited<ReturnType<typeof getCounsellorDirectory>>,unavailable:true};
+        });
+    const profiles=counsellors.map(toCounsellorSummary);
 
     return (
         <>
@@ -36,67 +40,12 @@ export default async function CounsellorsPage() {
             <PageHeader
                 eyebrow="Counselling team"
                 title="Our counsellors"
-                description="Every counsellor works on live admissions each season. Pick one by specialisation, language or experience — the first session is always free."
+                description="Review the recorded specialisations, languages and profile details. A preferred time is a request, not a reservation or confirmed appointment."
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Counsellors' }]}
             />
 
             <div className="shell py-6">
-                <SectionCard title={`${counsellors.length} counsellors available`} icon="Users">
-                    {counsellors.length === 0 ? (
-                        <EmptyState icon="Users" title="No counsellors published yet" />
-                    ) : (
-                        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                            {counsellors.map((counsellor) => (
-                                <li key={String(counsellor._id)}>
-                                    <article className="flex h-full flex-col rounded-panel border border-line p-4 transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card">
-                                        <div className="flex items-start gap-3">
-                                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-[13px] font-bold text-white">
-                                                {initials(counsellor.name)}
-                                            </span>
-                                            <div className="min-w-0">
-                                                <h2 className="text-[13.5px] font-extrabold text-ink">
-                                                    <Link href={`/counsellors/${counsellor.slug}`} className="hover:text-navy-700">
-                                                        {counsellor.name}
-                                                    </Link>
-                                                </h2>
-                                                <p className="text-[11.5px] text-ink-soft">{counsellor.designation}</p>
-                                            </div>
-                                        </div>
-
-                                        <div className="mt-2.5 flex flex-wrap gap-1.5">
-                                            <Badge tone="green">{counsellor.rating.average.toFixed(1)}★ ({counsellor.rating.count})</Badge>
-                                            <Badge tone="navy">{counsellor.experienceYears}+ yrs</Badge>
-                                            {counsellor.isFeatured ? <Badge tone="solidOrange">Top rated</Badge> : null}
-                                        </div>
-
-                                        <p className="mt-2.5 line-clamp-3 text-[11.5px] leading-relaxed text-ink-soft">
-                                            {counsellor.bio}
-                                        </p>
-
-                                        <p className="mt-2 text-[11px] text-ink-soft">
-                                            Speaks: {counsellor.languages.join(', ')}
-                                        </p>
-
-                                        <div className="mt-auto flex gap-2 pt-3">
-                                            <Link
-                                                href={`/counsellors/${counsellor.slug}`}
-                                                className="inline-flex h-9 flex-1 items-center justify-center rounded-[9px] border border-line text-[12px] font-bold text-ink hover:border-navy-200"
-                                            >
-                                                Profile
-                                            </Link>
-                                            <Link
-                                                href={`/book-counselling?counsellor=${counsellor.slug}`}
-                                                className="inline-flex h-9 flex-1 items-center justify-center rounded-[9px] bg-orange text-[12px] font-bold text-white hover:bg-orange-600"
-                                            >
-                                                Book free
-                                            </Link>
-                                        </div>
-                                    </article>
-                                </li>
-                            ))}
-                        </ul>
-                    )}
-                </SectionCard>
+                <CounsellorDirectory profiles={profiles} unavailable={unavailable}/>
             </div>
         </>
     );

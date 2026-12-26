@@ -1,19 +1,21 @@
-import { safeCmsDestination, safeWebUrl } from '@/lib/url';
-import { cache } from 'react';
+import { resourceAccess, resourceAccessLabel, validResourceSlug } from '@/lib/resource-access';
+import { ResourceAssetActions, ResourceContent } from './resource-content';
+import { structuredDate } from '@/lib/seo/evidence';
+import { connection } from 'next/server';
 import { cached, CACHE_TAGS, CACHE_TTL } from '@/lib/cache';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
-import { CtaBanner, KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
+import { CtaBanner, KeyValueGrid, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
-import { getResourceBySlug, listResourceLinks } from '@/db/repositories/content.repository';
+import { listResourceLinks } from '@/db/repositories/content.repository';
 import { toPlain } from '@/db/repositories/base.repository';
-import { RESOURCE_TYPE_META } from './resource-listing';
+import { RESOURCE_TYPE_META, resourceDetailPath, resourceListingPath } from './resource-listing';
 import { formatDate } from '@/lib/utils';
 import { JsonLd, buildBreadcrumbJsonLd } from '@/lib/seo/json-ld';
 import type { ResourceType } from '@/config/constants';
 
-const readResource = cache(getResourceBySlug);
+import { readLiveResource } from '@/lib/resource-access-read';
 const getResourceLinks = cached(
     async (type: string) => toPlain(await listResourceLinks(type)),
     ['resource-sidebar-links'],
@@ -22,19 +24,35 @@ const getResourceLinks = cached(
 
 /** Shared detail view for every resource type. */
 export async function ResourceDetail({ slug, basePath }: { slug: string; basePath: string }) {
-    const resource = await readResource(slug);
-    if (!resource) notFound();
+    // Access flags can change in admin. Never prerender or reuse a public material body after that change.
+    await connection();
+    const read = await readLiveResource(slug);
+    if (read.status === 'unavailable') return <>
+        <PageHeader title="Resource temporarily unavailable" eyebrow="Resource catalogue" description="The current material and access terms could not be checked. Try again later or explore official resources."/>
+        <div className="shell py-6"><Link href="/official-exam-resources" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-4 text-sm font-semibold text-navy-700">Explore official exam resources</Link></div>
+    </>;
+    const resource = read.resource;
+    if (!resource || (basePath !== '/resources' && resourceDetailPath(resource.type,resource.slug) !== basePath + '/' + slug)) notFound();
 
-    const meta = RESOURCE_TYPE_META[resource.type as ResourceType];
+    const meta = Object.hasOwn(RESOURCE_TYPE_META, resource.type) ? RESOURCE_TYPE_META[resource.type as ResourceType] : undefined;
     const related = (await getResourceLinks(resource.type)).filter((item) => item.slug !== resource.slug);
+    const access = resourceAccess(resource);
+    const detailPath = resourceDetailPath(resource.type, resource.slug);
+    const listingPath = meta && !['article','news'].includes(resource.type) ? resourceListingPath(resource.type as ResourceType) : '/resources';
+    const listingLabel = listingPath === '/resources' ? 'Resources' : meta?.plural ?? 'Resources';
+    const published = structuredDate(resource.publishedAt);
+    const accessPath = '/resource-access/' + resource.slug;
+    const hasAccessPath = access === 'login' && validResourceSlug(resource.slug);
+    const positive = (value: unknown) => typeof value === 'number' && Number.isFinite(value) && value > 0;
+
 
     return (
         <>
             <JsonLd
                 data={buildBreadcrumbJsonLd([
                     { label: 'Home', href: '/' },
-                    { label: meta?.plural ?? 'Resources', href: basePath },
-                    { label: resource.title, href: `${basePath}/${resource.slug}` },
+                    { label: listingLabel, href: listingPath },
+                    { label: resource.title, href: detailPath },
                 ])}
             />
 
@@ -44,75 +62,46 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
                 description={resource.description}
                 breadcrumbs={[
                     { label: 'Home', href: '/' },
-                    { label: meta?.plural ?? 'Resources', href: basePath },
+                    { label: listingLabel, href: listingPath },
                     { label: resource.title },
                 ]}
-                actions={
-                    safeCmsDestination(resource.fileUrl) ? (
-                        <a
-                            href={safeCmsDestination(resource.fileUrl) ?? undefined}
-                            download
-                            className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
-                            data-analytics="resource_download"
-                        >
-                            Download
-                        </a>
-                    ) : safeWebUrl(resource.externalUrl) ? (
-                        <a
-                            href={safeWebUrl(resource.externalUrl) ?? undefined}
-                            target="_blank"
-                            rel="noopener noreferrer nofollow"
-                            className="inline-flex h-10 items-center rounded-[10px] bg-orange px-4 text-[13px] font-bold text-white hover:bg-orange-600"
-                        >
-                            Open resource
-                        </a>
-                    ) : undefined
-                }
+                actions={access === 'public' ? <ResourceAssetActions resource={resource}/> : hasAccessPath ?
+                    <Link href={accessPath} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-4 text-sm font-bold text-white">Access free resource (sign-in required)</Link> : undefined}
             />
 
             <div className="shell py-6">
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-                    <div className="space-y-4">
+                <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+                    <div className="min-w-0 space-y-4">
                         <SectionCard title="Details" icon={meta?.icon ?? 'FileText'}>
                             <KeyValueGrid
                                 columns={4}
                                 items={[
                                     { label: 'Type', value: meta?.label ?? resource.type },
-                                    { label: 'Exam', value: resource.relatedExamName ?? '—' },
-                                    { label: 'Year', value: resource.year ?? '—' },
-                                    { label: 'Published', value: formatDate(resource.publishedAt) },
-                                    { label: 'Questions', value: resource.questionCount ?? '—' },
-                                    { label: 'Duration', value: resource.durationMinutes ? `${resource.durationMinutes} min` : '—' },
-                                    { label: 'Difficulty', value: resource.difficulty ?? '—' },
-                                    { label: 'Access', value: resource.isFree ? 'Free' : `₹${resource.price ?? 0}` },
+                                    { label: 'Exam', value: resource.relatedExamName || 'Not recorded' },
+                                    { label: 'Year', value: positive(resource.year) ? resource.year : 'Not recorded' },
+                                    { label: 'Published', value: published ? formatDate(published) : 'Not recorded' },
+                                    { label: 'Questions', value: positive(resource.questionCount) ? resource.questionCount : 'Not recorded' },
+                                    { label: 'Duration', value: positive(resource.durationMinutes) ? `${resource.durationMinutes} min` : 'Not recorded' },
+                                    { label: 'Difficulty', value: resource.difficulty || 'Not recorded' },
+                                    { label: 'Access', value: resourceAccessLabel(resource) },
                                 ]}
                             />
                             <div className="mt-3 flex flex-wrap gap-1.5">
-                                {resource.isFree ? <Badge tone="green">Free</Badge> : <Badge tone="orange">Paid</Badge>}
-                                {resource.requiresLogin ? <Badge tone="neutral">Login required</Badge> : null}
-                                {resource.fileSizeKb ? <Badge tone="neutral">{resource.fileSizeKb} KB</Badge> : null}
+                                {access === 'public' || access === 'login' ? <Badge tone="green">Free</Badge> : access === 'paid' ? <Badge tone="orange">Paid</Badge> : <Badge tone="neutral">Check access terms</Badge>}
+                                {resource.requiresLogin === true ? <Badge tone="neutral">Login required</Badge> : null}
+                                {positive(resource.fileSizeKb) ? <Badge tone="neutral">{resource.fileSizeKb} KB</Badge> : null}
                             </div>
                         </SectionCard>
 
-                        {resource.contentHtml ? (
-                            <SectionCard title="Contents" icon="BookOpen">
-                                <RichText html={resource.contentHtml} />
-                            </SectionCard>
-                        ) : null}
-
-                        {resource.videoUrl ? (
-                            <SectionCard title="Video" icon="Video">
-                                <div className="aspect-video overflow-hidden rounded-[12px] border border-line">
-                                    <iframe
-                                        src={resource.videoUrl}
-                                        title={resource.title}
-                                        loading="lazy"
-                                        className="h-full w-full"
-                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    />
-                                </div>
-                            </SectionCard>
-                        ) : null}
+                        {access === 'public' ? <ResourceContent resource={resource}/> :
+                            <SectionCard title="Resource access" icon="BookOpen">
+                                <p className="text-sm leading-relaxed text-ink-soft">{hasAccessPath ?
+                                    'This free material requires an active signed-in account. The catalogue summary is public; the material is available on the access page.' :
+                                    access === 'paid' ? 'A paid access requirement is recorded. Purchase or entitlement verification is not available here; no payment or access is implied.' :
+                                    'The access terms have not been confirmed. The material is not available through this listing.'}</p>
+                                {hasAccessPath&&<Link href={accessPath} className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Continue to resource access</Link>}
+                                <Link href="/official-exam-resources" className="mt-3 block min-h-11 py-3 text-sm font-semibold text-navy-700 underline">Explore official exam resources</Link>
+                            </SectionCard>}
 
                         <CtaBanner
                             title="Preparing for this exam?"
@@ -129,8 +118,8 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
                                     {related.slice(0, 6).map((item) => (
                                         <li key={String(item._id)}>
                                             <Link
-                                                href={`${basePath}/${item.slug}`}
-                                                className="block text-[12.5px] font-semibold text-ink hover:text-navy-700"
+                                                href={resourceDetailPath(resource.type, item.slug)}
+                                                className="flex min-h-11 items-center break-words text-sm font-semibold text-ink hover:text-navy-700 focus-visible:outline focus-visible:outline-2"
                                             >
                                                 {item.title}
                                             </Link>
@@ -147,14 +136,15 @@ export async function ResourceDetail({ slug, basePath }: { slug: string; basePat
 }
 
 export async function buildResourceMetadataFor(slug: string, basePath: string) {
-    const resource = await readResource(slug);
+    const read = await readLiveResource(slug);
+    const resource = read.resource;
     const { buildMetadata } = await import('@/lib/seo/metadata');
-    if (!resource) {
-        return buildMetadata({ title: 'Resource not found', path: `${basePath}/${slug}`, noIndex: true });
+    if (!resource || (basePath !== '/resources' && resourceDetailPath(resource.type,resource.slug) !== basePath + '/' + slug)) {
+        return buildMetadata({ title: read.status === 'unavailable' ? 'Resource temporarily unavailable' : 'Resource not found', path: `${basePath}/${slug}`, noIndex: true });
     }
     return buildMetadata({
         title: resource.seo?.title ?? resource.title,
         description: resource.seo?.description ?? resource.description,
-        path: `${basePath}/${resource.slug}`,
+        path: resourceDetailPath(resource.type, resource.slug),
     });
 }

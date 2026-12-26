@@ -5,7 +5,7 @@ import type { InstitutionAdmissionNotice } from '@/lib/institution-admission-not
 import { filterInstitutionAdmissionNotices, formatInstitutionAdmissionTiming, INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
 
 const fieldClass='mt-1 block min-h-11 w-full rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700';
-export function InstitutionAdmissionNoticeDirectory({rows,reviewedOn}:{rows:readonly InstitutionAdmissionNotice[];reviewedOn?:string}) {
+export function InstitutionAdmissionNoticeDirectory({rows,reviewedOn,scopeTotal}:{rows:readonly InstitutionAdmissionNotice[];reviewedOn?:string;scopeTotal?:number}) {
     const [query,setQuery]=useState('');
     const [field,setField]=useState('');
     const [kind,setKind]=useState('');
@@ -16,8 +16,8 @@ export function InstitutionAdmissionNoticeDirectory({rows,reviewedOn}:{rows:read
     return (
         <section aria-labelledby="institution-notices-list" className="space-y-4">
             <div className="rounded-2xl border border-line bg-white p-5 shadow-card">
-                <h2 id="institution-notices-list" className="text-xl font-extrabold text-ink">Find a programme notice</h2>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <h2 id="institution-notices-list" tabIndex={-1} className="scroll-mt-28 text-xl font-extrabold text-ink">Find a programme notice</h2>
+                {scopeTotal===undefined&&<div className="mt-4 grid gap-3 sm:grid-cols-3">
                     <label className="text-xs font-bold text-ink">Search institution, programme or date
                         <input type="search" value={query} maxLength={160} placeholder="e.g. NLU Delhi, PGP Finance" onChange={e=>setQuery(e.target.value)} className={fieldClass}/>
                     </label>
@@ -27,9 +27,9 @@ export function InstitutionAdmissionNoticeDirectory({rows,reviewedOn}:{rows:read
                     <label className="text-xs font-bold text-ink">Notice type
                         <select value={kind} onChange={e=>setKind(e.target.value)} className={fieldClass}><option value="">All types</option>{types.map(t=><option key={t}>{t}</option>)}</select>
                     </label>
-                </div>
+                </div>}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-                    <p aria-live="polite" role="status" className="text-sm text-ink-soft">Showing {results.length} of {rows.length} reviewed notices</p>
+                    <p aria-live={scopeTotal===undefined?"polite":"off"} role="status" className="text-sm text-ink-soft">Showing {results.length} of {scopeTotal??rows.length} reviewed notices</p>
                     {query||field||kind?<button type="button" onClick={reset} className="min-h-11 rounded-xl border border-line px-4 text-sm font-bold text-navy-700 focus-visible:outline focus-visible:outline-2">Clear filters</button>:null}
                 </div>
             </div>

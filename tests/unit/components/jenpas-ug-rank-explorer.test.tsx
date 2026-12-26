@@ -1,0 +1,11 @@
+// @vitest-environment jsdom
+import {render,screen,fireEvent,within} from '@testing-library/react';
+import {describe,it,expect} from 'vitest';
+import {JenpasUgRankExplorer} from '@/components/predictors/jenpas-ug-rank-explorer';
+import {jenpasUgData} from '@/lib/jenpas-ug-ranks';
+import {JENPAS_UG_SOURCE,packJenpasUgRows} from '@/lib/jenpas-ug-filters';
+describe('JENPAS UG historical explorer',()=>{it('paginates to 25, exposes exact stream, programme, category and official source',()=>{
+ render(<JenpasUgRankExplorer packedRows={packJenpasUgRows(jenpasUgData.records)}/>);expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(26);fireEvent.click(screen.getByRole('button',{name:'Next'}));expect(screen.getByRole('status')).toHaveTextContent('Showing 26–50');
+ fireEvent.change(screen.getByLabelText('Published institute'),{target:{value:'Dishari Institute of Paramedical & Allied Health Science, Malda'}});fireEvent.change(screen.getByLabelText('Published programme'),{target:{value:'Bachelor of Physiotherapy'}});expect(within(screen.getByRole('table')).getByText('11901')).toBeInTheDocument();expect(within(screen.getByRole('table')).getByText(/Stream: BMLS, BAOTT/)).toBeInTheDocument();expect(within(screen.getByRole('table')).getByRole('link',{name:/Sr.No 1 —/})).toHaveAttribute('href',JENPAS_UG_SOURCE+'#ORCRGridView');
+});});
+it('round changes reset filters and scope category options to the selected source round',()=>{render(<JenpasUgRankExplorer packedRows={packJenpasUgRows(jenpasUgData.records)}/>);fireEvent.change(screen.getByLabelText('Published category'),{target:{value:'Open (PwD)'}});expect(screen.getByRole('status')).toHaveTextContent('5 matching published rank pairs');fireEvent.change(screen.getByLabelText('Published round'),{target:{value:'Round 2'}});expect(screen.getByLabelText('Published category')).toHaveValue('Open');expect(within(screen.getByLabelText('Published category')).queryByRole('option',{name:'Open (PwD)'})).not.toBeInTheDocument();expect(screen.getByRole('status')).toHaveTextContent('245 matching published rank pairs');fireEvent.change(screen.getByLabelText('Published round'),{target:{value:'Round 3'}});expect(screen.getByRole('status')).toHaveTextContent('247 matching published rank pairs');});

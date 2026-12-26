@@ -56,7 +56,7 @@ export default async function CollegesByCityPage({
                     buildBreadcrumbJsonLd([
                         { label: 'Home', href: '/' },
                         { label: 'Colleges', href: '/colleges' },
-                        { label: city.stateName, href: `/colleges/state/${city.stateName.toLowerCase().replace(/\s+/g, '-')}` },
+                        ...(city.stateSlug ? [{ label: city.stateName, href: `/colleges/state/${city.stateSlug}` }] : []),
                         { label: city.name, href: `/colleges/city/${city.slug}` },
                     ]),
                     buildItemListJsonLd(

@@ -311,7 +311,7 @@ export async function listResources(filters: {
 }
 
 export async function getResourceBySlug(slug: string): Promise<ResourceDoc | null> {
-    return findOneLean<ResourceDoc>(Resource, { ...publicResourceFilter(), slug });
+    return findOneLean<ResourceDoc>(Resource, { ...publicResourceFilter(), slug, isDeleted: { $ne: true }, $expr: { $eq: ['$status', 'published'] } });
 }
 
 /** Published guides, papers and preparation resources matching AI retrieval keywords. */
@@ -340,6 +340,10 @@ export async function searchResourcePassages(
         {
             ...publicResourceFilter(),
             isDeleted: false,
+            // AI retrieval may read the body; only explicitly public free material qualifies.
+            isFree: true,
+            requiresLogin: false,
+            $expr: { $and: [{ $eq: ['$isFree', true] }, { $eq: ['$requiresLogin', false] }] },
             $or: [{ title: rx }, { description: rx }, { contentHtml: rx }, { relatedExamName: rx }, { subject: rx }],
         },
         {

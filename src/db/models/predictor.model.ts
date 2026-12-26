@@ -330,6 +330,8 @@ export interface PredictionSessionDoc {
     leadCaptureKey?: string;
     inputs: Record<string, unknown>;
     datasetVersion?: number;
+    datasetYear?: number;
+    metricKind?: 'rank' | 'percentile' | 'score';
     resultCount: number;
     results: PredictionResultRow[];
     leadCaptured: boolean;
@@ -354,6 +356,8 @@ const predictionSessionSchema = new Schema<PredictionSessionDoc>(
         leadCaptureKey: { type: String, select: false },
         inputs: { type: Schema.Types.Mixed, default: {} },
         datasetVersion: Number,
+        datasetYear: { type: Number, min: 2000, max: 2100 },
+        metricKind: { type: String, enum: ['rank', 'percentile', 'score'] },
         resultCount: { type: Number, default: 0 },
         results: { type: Schema.Types.Mixed, default: [] },
         leadCaptured: { type: Boolean, default: false },

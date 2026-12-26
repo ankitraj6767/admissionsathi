@@ -17,7 +17,8 @@ import {
     findLatestRolledBackDataset,
     findPredictionSessionSummary,
     reservePredictionLeadCapture,
-    getActiveDataset,
+    getActiveDatasetForRun,
+    getPredictorForRunBySlug,
     getPredictorById,
     getPredictorBySlug,
     incrementPredictorUsage,
@@ -38,6 +39,7 @@ import { DEMO_DATA_NOTICE, PROBABILITY_BAND_META, type ProbabilityBand } from '@
 import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import { logger } from '@/lib/logger';
 import { predictorRunSchema, type PredictorRunInput } from '@/schemas/predictor.schema';
+import { recordedDatasetYear, recordedMetricKind } from '@/lib/prediction-history';
 import { mintGuestPredictionProof, type PredictionSessionAccess } from '@/lib/prediction-session-access';
 
 export interface PredictionRow {
@@ -186,18 +188,20 @@ export class PredictorDatasetUnavailableError extends Error {
  */
 export async function runPrediction(input: PredictorRunInput, ownerId?: string): Promise<PredictionResult | null> {
     input = predictorRunSchema.parse(input);
-    const predictor = await getPredictorBySlug(input.predictorSlug);
-    if (!predictor) return null;
+    const predictor = await getPredictorForRunBySlug(input.predictorSlug);
+    if (!predictor || predictor.isDeleted) return null;
     if (predictor.metric === 'rank' && (!Number.isInteger(input.metricValue) || input.metricValue < 1)) throw new PredictorMetricInvalidError('Enter a positive whole-number rank.');
     if (predictor.metric === 'percentile' && input.metricValue > 100) throw new PredictorMetricInvalidError('Enter a percentile from 0 to 100.');
 
-    const dataset = await getActiveDataset(String(predictor._id));
+    const dataset = await getActiveDatasetForRun(String(predictor._id), predictor.activeDataset ? String(predictor.activeDataset) : undefined);
     // No matches and no trustworthy dataset are different outcomes. Never
     // create a prediction/lead session from a known demonstration dataset.
-    if (!dataset) throw new PredictorDatasetUnavailableError();
+    if (!dataset || recordedDatasetYear(dataset.year) === undefined || !Number.isInteger(dataset.version) || dataset.version < 1
+        || !recordedMetricKind(predictor.metric)) throw new PredictorDatasetUnavailableError();
 
     const candidates = await findCutoffCandidates({
         predictorId: String(predictor._id),
+        datasetId: String(dataset._id), datasetVersion: dataset.version, datasetYear: dataset.year,
         metric: predictor.metric,
         value: input.metricValue,
         category: input.category,
@@ -211,7 +215,9 @@ export async function runPrediction(input: PredictorRunInput, ownerId?: string):
         limit: 400,
     });
 
+    if (!candidates) throw new PredictorDatasetUnavailableError();
     const seen = new Set<string>();
+    const historyCollegeIds = new Map<PredictionRow, (typeof candidates)[number]['college']>();
     const rows: PredictionRow[] = [];
 
     for (const cut of candidates) {
@@ -236,7 +242,7 @@ export async function runPrediction(input: PredictorRunInput, ownerId?: string):
         const band = resolveBand(predictor, ratio);
         const meta = PROBABILITY_BAND_META[band];
 
-        rows.push({
+        const row: PredictionRow = {
             collegeName: cut.collegeName,
             collegeSlug: cut.collegeSlug,
             branchName: cut.branchName,
@@ -251,7 +257,9 @@ export async function runPrediction(input: PredictorRunInput, ownerId?: string):
             location: [cut.cityName, cut.stateName].filter(Boolean).join(', '),
             annualFee: cut.annualFee,
             nirfRank: cut.nirfRank,
-        });
+        };
+        rows.push(row);
+        if (cut.college) historyCollegeIds.set(row, cut.college);
     }
 
     const bandOrder: ProbabilityBand[] = ['very_high', 'high', 'moderate', 'low', 'very_low'];
@@ -270,17 +278,20 @@ export async function runPrediction(input: PredictorRunInput, ownerId?: string):
 
     // Owner is bound during creation, not via an unscoped post-hoc claim.
     // Re-parse inputs to exclude unexpected properties including any proof.
-    const safeInputs = input;
+    const safeInputs = { ...input };
+    // The scoped guest proof, not an arbitrary supplied browser identifier,
+    // authorizes a guest session. Do not retain or echo new anonymous IDs.
+    delete safeInputs.anonymousId;
     const guest = ownerId ? undefined : mintGuestPredictionProof();
     const session = await createPredictionSession({
         predictor: predictor._id,
         predictorSlug: predictor.slug,
         ...(ownerId ? { user: ownerId } : { guestProofHash: guest!.proofHash, guestProofExpiresAt: guest!.expiresAt }),
-        anonymousId: safeInputs.anonymousId,
         inputs: safeInputs as unknown as Record<string, unknown>,
-        datasetVersion: dataset?.version,
+        datasetVersion: dataset.version,
+        datasetYear: recordedDatasetYear(dataset.year), metricKind: recordedMetricKind(predictor.metric),
         resultCount: limited.length,
-        results: limited,
+        results: limited.map(row => ({ ...row, ...(historyCollegeIds.has(row) ? { college: historyCollegeIds.get(row) } : {}) })),
         completedAt: new Date(),
     });
 
