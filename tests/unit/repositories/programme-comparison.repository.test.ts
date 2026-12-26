@@ -6,7 +6,7 @@ describe('public programme comparison query',()=>{
  it('loads at most four explicit active relations and joins only published real campus and published course identities',async()=>{
   await listProgrammeComparisonRecords(['a'.repeat(24),'b'.repeat(24)]);
   const pipeline=vi.mocked(aggregateLean).mock.calls[0][1];
-  expect(pipeline[0]).toMatchObject({$match:{status:'active',isDeleted:{$ne:true}}});
+  expect(pipeline[0]).toMatchObject({$match:{status:'active',isDeleted:{$ne:true},$expr:{$and:[{$eq:[{$type:'$college'},'objectId']},{$eq:[{$type:'$course'},'objectId']}]}}});
   const first=pipeline[0] as {$match:{_id:{$in:unknown[]}}};
   expect(first.$match._id.$in.map(String)).toEqual(['a'.repeat(24),'b'.repeat(24)]);
   const lookups=pipeline.filter(stage=>'$lookup' in stage);

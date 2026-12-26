@@ -5,6 +5,7 @@ import { SafeLink } from '@/components/shared/safe-link';
 import { DashboardEmpty, DashboardIntro } from '@/components/dashboard/dashboard-ui';
 import { DashboardReadUnavailable } from '@/components/dashboard/dashboard-read-unavailable';
 import { ReadinessNoticeCalendarExport } from '@/components/dashboard/readiness-notice-calendar-export';
+import { ApplicationProgressPanel } from '@/components/dashboard/application-progress-panel';
 import { ReadinessNoteEditor } from '@/components/dashboard/readiness-note-editor';
 import { requireAuthPage } from '@/lib/auth/session';
 import { getApplicationReadiness, type ReadinessCollegeView } from '@/services/application-readiness.service';
@@ -24,6 +25,7 @@ function CollegeReadinessCard({ item, reviewedOn }: { item: ReadinessCollegeView
             </div>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">This is the label from your saved record. No current published college or admission date can be shown. Manage the saved entry from your shortlist.</p>
             {item.note ? <p className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted/40 p-3 text-sm"><strong>Previous private next step:</strong> {item.note}</p> : null}
+            <ApplicationProgressPanel key={item.id + ":" + (item.applicationProgress?.revision ?? "unavailable")} savedId={item.id} initial={item.applicationProgress} options={[]} />
             <Link href="/dashboard/saved" className="mt-3 inline-flex text-sm font-semibold text-navy-700 underline">Manage saved items</Link>
         </article>
     );
@@ -101,6 +103,7 @@ function CollegeReadinessCard({ item, reviewedOn }: { item: ReadinessCollegeView
                     <li>• Verify fees, refund terms and official payment portal.</li>
                 </ul>
             </aside>
+            <ApplicationProgressPanel key={item.id + ":" + (item.applicationProgress?.revision ?? "unavailable")} savedId={item.id} initial={item.applicationProgress} options={item.progressOptions} />
             <ReadinessNoteEditor key={`${item.id}:${item.noteRevision}`} savedId={item.id} note={item.note} revision={item.noteRevision}/>
         </article>
     );
@@ -112,7 +115,7 @@ export default async function ApplicationReadinessPage({ searchParams }: { searc
 
     return (
         <div className="min-w-0 space-y-4">
-            <DashboardIntro title="Application readiness" description="Review your account shortlist against current catalogue records and exact issuer notices. Add private next steps to keep your research organised across devices." actions={[{ label: 'Your saved items', href: '/dashboard/saved' }, { label: 'Official notices', href: '/institution-admission-notices' }, { label: 'Personal planner', href: '/admission-planner' }]}/>
+            <DashboardIntro title="Application readiness" description="Review official notices for your saved colleges, track exact programmes with your own application stages and follow-up dates, and keep private next steps across devices. This does not submit an application." actions={[{ label: 'Your saved items', href: '/dashboard/saved' }, { label: 'Official notices', href: '/institution-admission-notices' }, { label: 'Personal planner', href: '/admission-planner' }]}/>
             {data.status === 'unavailable' ? <DashboardReadUnavailable title="Your saved college board is temporarily unavailable" />
             : data.items.length === 0 ? <DashboardEmpty icon="Bookmark" title={page === 1 ? 'Start by saving a college' : 'No saved colleges on this page'} description={page === 1 ? 'Save a published college to your signed-in shortlist. Reviewed issuer notices appear here only when the exact institution matches.' : 'Saved entries may have changed. Return to the first page.'} actions={[{ label: page === 1 ? 'Explore colleges' : 'First page', href: page === 1 ? '/colleges' : '/dashboard/application-readiness' }, { label: 'Your saved items', href: '/dashboard/saved' }]}/>
             : <>

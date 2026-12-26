@@ -1,3 +1,4 @@
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { getNongovernmentCampusFacility, type NongovernmentCampusFacilityEvidence } from './nongovernment-campus-facilities';
 import evidence from '../../data/verified/campus-facilities-evidence.json';
 import rankNeutral from '../../data/verified/rank-neutral-campus-facilities-1.json';
@@ -119,6 +120,9 @@ export function getCampusFacilityFallback(college: CollegeIdentity): CampusFacil
     // Demo and synthetic rows must never acquire a verified identity badge through matching.
     if (/demonstration data|demo data|illustrative samples?|synthetic data/i.test(note)) return null;
     const candidates = evidence.institutions.filter((r) => {
+        if (r.sourceId==='IR-D-C-45654'&&college.name!==r.institutionName) {
+            return matchesReviewedInstitutionIdentity(college,{sourceId:r.sourceId,name:r.institutionName,city:r.city,state:r.state,website:r.officialWebsite,ownership:'Private'},rankedSourceMarker(r.sourceId,r.rankingSource));
+        }
         if (college.name !== r.institutionName || college.cityName !== r.city || college.stateName !== r.state
             || !sameWebsite(college.contact?.website, r.officialWebsite)) return false;
         return [': ', ', '].some((separator) => {

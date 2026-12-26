@@ -1,5 +1,6 @@
 import 'server-only';
 import { Schema, type Model, type Types } from 'mongoose';
+import { applicationProgressSchema, type ApplicationProgress } from '@/lib/application-progress';
 import { NOTIFICATION_CHANNELS, SEARCH_ENTITY_TYPES } from '@/config/constants';
 import { auditPlugin, baseSchemaOptions, registerModel, statusField } from './shared/base';
 
@@ -233,6 +234,7 @@ export interface SavedItemDoc {
     entityName: string;
     entitySlug: string;
     note?: string;
+    applicationProgress?: ApplicationProgress;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -249,6 +251,7 @@ const savedItemSchema = new Schema<SavedItemDoc>(
         entityName: { type: String, required: true, trim: true },
         entitySlug: { type: String, required: true, trim: true },
         note: { type: String, trim: true, maxlength: 600 },
+        applicationProgress: { type: Schema.Types.Mixed, default: undefined, select: false, validate: (value: unknown) => applicationProgressSchema.safeParse(value).success },
     },
     baseSchemaOptions,
 );

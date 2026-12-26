@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "sourceBasis": "Official institution-submitted NIRF 2025 forms or official 2024 NIRF PDF when 2025 central PDF unavailable, selected historical programme-duration rows. 2025 forms lack an explicit salary period; source amounts are not annualised. No current placement claim, no campus or programme inference, no ranking result.",
+  "rows": [
+    {
+      "sourceId": "IR-D-N-33",
+      "institutionName": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.sgpgims.org.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Medical",
+      "sourceUrl": "https://www.sgpgims.org.in/Home/pdf/NIRF/NIRFDATA2025_110225.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 6,
+          "placed": 4,
+          "selectedForHigherStudies": 2,
+          "medianSourceAmountInr": 2400000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 116,
+          "placed": 112,
+          "selectedForHigherStudies": 4,
+          "medianSourceAmountInr": 3050000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 3 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-L-U-0511",
+      "institutionName": "Dr. Ram Manohar Lohiya National Law University, Lucknow",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.rmlnlu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "Law",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/Law/IR-L-U-0511.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 174,
+          "placed": 148,
+          "selectedForHigherStudies": 26,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 1 year",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 27,
+          "placed": 25,
+          "selectedForHigherStudies": 2,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 1 year > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0554",
+      "institutionName": "G.B. Pant Universtiy of Agriculture and Technology, Pantnagar",
+      "city": "Pantnagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.gbpuat.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "sourceUrl": "https://gbpuat.ac.in/NIRF/17.02.2025_GB_Pant_Universtiy_Agriculture_Technology_Pantnagar_20250110-NIRF.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 715,
+          "placed": 458,
+          "selectedForHigherStudies": 211,
+          "medianSourceAmountInr": 560000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 63,
+          "placed": 25,
+          "selectedForHigherStudies": 30,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 258,
+          "placed": 205,
+          "selectedForHigherStudies": 30,
+          "medianSourceAmountInr": 750000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-S-8898",
+      "institutionName": "National Institute of Food Technology, Enterprenurship & Management",
+      "city": "Sonipat",
+      "state": "Haryana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.niftem.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "sourceUrl": "https://niftem.ac.in/storage/uploads/media/xU65BwLlj2vz4juogqVaEZfnLOwjHCMOoFJuq6hY.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 135,
+          "placed": 74,
+          "selectedForHigherStudies": 58,
+          "medianSourceAmountInr": 710000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 80,
+          "placed": 55,
+          "selectedForHigherStudies": 22,
+          "medianSourceAmountInr": 625000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0439",
+      "institutionName": "Anna University",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.annauniv.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.annauniv.edu/NIRF/4.%20AU_NIRF%202025_Overall_Submitted%20Data.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 1588,
+          "placed": 1149,
+          "selectedForHigherStudies": 189,
+          "medianSourceAmountInr": 800000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 67,
+          "placed": 12,
+          "selectedForHigherStudies": 5,
+          "medianSourceAmountInr": 307500,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 864,
+          "placed": 484,
+          "selectedForHigherStudies": 25,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG-integrated 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 63,
+          "placed": 39,
+          "selectedForHigherStudies": 2,
+          "medianSourceAmountInr": 750000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG-integrated 5 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0260",
+      "institutionName": "Kerala University",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "ownership": "Government",
+      "officialWebsite": "https://keralauniversity.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "State Public University",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/STATEPUBLICUNIVERSITY/IR-O-U-0260.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 1 year",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 37,
+          "placed": 31,
+          "selectedForHigherStudies": 5,
+          "medianSourceAmountInr": 260000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 1 year > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 1914,
+          "placed": 881,
+          "selectedForHigherStudies": 843,
+          "medianSourceAmountInr": 315000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-6425",
+      "institutionName": "Hans Raj College",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government-Aided",
+      "officialWebsite": "https://www.hansrajcollege.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "College",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/College/IR-C-C-6425.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 2252,
+          "placed": 377,
+          "selectedForHigherStudies": 291,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 3 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 341,
+          "placed": 35,
+          "selectedForHigherStudies": 90,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0906",
+      "institutionName": "Indian Institute of Technology Jammu",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://iitjammu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/Engineering/IR-E-U-0906.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 179,
+          "placed": 134,
+          "selectedForHigherStudies": 16,
+          "medianSourceAmountInr": 1600000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 61,
+          "placed": 49,
+          "selectedForHigherStudies": 8,
+          "medianSourceAmountInr": 1150000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 5,
+          "placed": 4,
+          "selectedForHigherStudies": 1,
+          "medianSourceAmountInr": 2737000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 3 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8937",
+      "institutionName": "Indian Institute of Management Shillong",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimshillong.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Management",
+      "sourceUrl": "https://www.iimshillong.ac.in/wp-content/uploads/2025/02/NIRF2025.pdf#page=8",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 281,
+          "placed": 281,
+          "selectedForHigherStudies": 0,
+          "medianSourceAmountInr": 2567000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0196",
+      "institutionName": "University of Kashmir",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://kashmiruniversity.net/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.kashmiruniversity.net/NRIF/NIRF_2025.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 59,
+          "placed": 39,
+          "selectedForHigherStudies": 20,
+          "medianSourceAmountInr": 1000000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 3 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 352,
+          "placed": 51,
+          "selectedForHigherStudies": 53,
+          "medianSourceAmountInr": 800000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 59,
+          "placed": 43,
+          "selectedForHigherStudies": 15,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 2889,
+          "placed": 501,
+          "selectedForHigherStudies": 339,
+          "medianSourceAmountInr": 1000000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG-integrated 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 101,
+          "placed": 37,
+          "selectedForHigherStudies": 30,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG-integrated 5 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0195",
+      "institutionName": "University of Jammu",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://jammuuniversity.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://jammuuniversity.ac.in/sites/default/files/inline-files/Overall%20Report.pdf#page=2",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 55,
+          "placed": 21,
+          "selectedForHigherStudies": 28,
+          "medianSourceAmountInr": null,
+          "medianStatus": "withheld-source-discrepancy",
+          "sourceLocator": "Placement & Higher Studies > UG 3 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 82,
+          "placed": 39,
+          "selectedForHigherStudies": 27,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 1 year",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 21,
+          "placed": 19,
+          "selectedForHigherStudies": 2,
+          "medianSourceAmountInr": 554400,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 1 year > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 1539,
+          "placed": 370,
+          "selectedForHigherStudies": 412,
+          "medianSourceAmountInr": 698000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 3 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 117,
+          "placed": 107,
+          "selectedForHigherStudies": 4,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 3 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0336",
+      "institutionName": "Central Agricultural University",
+      "city": "Imphal West",
+      "state": "Manipur",
+      "ownership": "Government",
+      "officialWebsite": "https://cau.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "submissionEdition": 2025,
+      "sourceCategory": "Agriculture and Allied Sectors",
+      "sourceUrl": "https://cau.ac.in/wp-content/uploads/2025/03/Agri_allied-2025.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 368,
+          "placed": 56,
+          "selectedForHigherStudies": 310,
+          "medianSourceAmountInr": 800000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 94,
+          "placed": 30,
+          "selectedForHigherStudies": 62,
+          "medianSourceAmountInr": 912000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2023-24"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2023-24",
+          "graduatingInMinimumTime": 261,
+          "placed": 103,
+          "selectedForHigherStudies": 153,
+          "medianSourceAmountInr": 850000,
+          "medianStatus": "reported-period-not-stated",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2023-24"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0562",
+      "institutionName": "Kumaun University, Nainital",
+      "city": "Nainital",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.kunainital.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "Pharmacy",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/Pharmacy/IR-P-U-0562.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 31,
+          "placed": 4,
+          "selectedForHigherStudies": 21,
+          "medianSourceAmountInr": 250000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 27,
+          "placed": 20,
+          "selectedForHigherStudies": 1,
+          "medianSourceAmountInr": 400000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0027",
+      "institutionName": "Osmania University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.osmania.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "Overall",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/Overall/IR-O-U-0027.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 3 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 54,
+          "placed": 34,
+          "selectedForHigherStudies": 10,
+          "medianSourceAmountInr": 500000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 3 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 405,
+          "placed": 275,
+          "selectedForHigherStudies": 80,
+          "medianSourceAmountInr": 750000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 54,
+          "placed": 35,
+          "selectedForHigherStudies": 16,
+          "medianSourceAmountInr": 700000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 2000,
+          "placed": 756,
+          "selectedForHigherStudies": 250,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0136",
+      "institutionName": "Gujarat University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://www.gujaratuniversity.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "University",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/University/IR-O-U-0136.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 1697,
+          "placed": 964,
+          "selectedForHigherStudies": 611,
+          "medianSourceAmountInr": 875000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0473",
+      "institutionName": "S.R.M. Institute of Science and Technology",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.srmist.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/Engineering/IR-E-U-0473.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 4195,
+          "placed": 4031,
+          "selectedForHigherStudies": 78,
+          "medianSourceAmountInr": 610000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 315,
+          "placed": 310,
+          "selectedForHigherStudies": 5,
+          "medianSourceAmountInr": 600000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0577",
+      "institutionName": "National Institute of Technology Durgapur",
+      "city": "Durgapur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitdgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "submissionEdition": 2024,
+      "sourceCategory": "Engineering",
+      "sourceUrl": "https://www.nirfindia.org/nirfpdfcdn/2024/pdf/Engineering/IR-E-U-0577.pdf#page=1",
+      "cohorts": [
+        {
+          "programmeGroup": "UG 4 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 776,
+          "placed": 640,
+          "selectedForHigherStudies": 136,
+          "medianSourceAmountInr": 1370000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 4 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "UG 5 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 8,
+          "placed": 3,
+          "selectedForHigherStudies": 5,
+          "medianSourceAmountInr": 710000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > UG 5 years > graduation AY 2022-23"
+        },
+        {
+          "programmeGroup": "PG 2 years",
+          "graduationAcademicYear": "2022-23",
+          "graduatingInMinimumTime": 241,
+          "placed": 132,
+          "selectedForHigherStudies": 109,
+          "medianSourceAmountInr": 935000,
+          "medianStatus": "reported-annual",
+          "sourceLocator": "Placement & Higher Studies > PG 2 years > graduation AY 2022-23"
+        }
+      ]
+    }
+  ]
+}

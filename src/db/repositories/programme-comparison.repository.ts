@@ -15,7 +15,7 @@ export async function listProgrammeComparisonRecords(ids: readonly string[]): Pr
  const parsed=parseProgrammeComparisonIds(ids.join(','));
  if(!parsed?.length)return [];
  return aggregateLean<ProgrammeComparisonJoined>(CollegeCourse,[
-   {$match:{_id:{$in:parsed.map(id=>new Types.ObjectId(id))},status:'active',isDeleted:{$ne:true}}},
+   {$match:{_id:{$in:parsed.map(id=>new Types.ObjectId(id))},status:'active',isDeleted:{$ne:true},$expr:{$and:[{$eq:[{$type:'$college'},'objectId']},{$eq:[{$type:'$course'},'objectId']}]}}},
    {$lookup:{from:College.collection.name,localField:'college',foreignField:'_id',as:'institution',pipeline:[
      {$match:{...PUBLIC_COLLEGE_FILTER,isDeleted:{$ne:true}}},
      {$project:{name:1,slug:1,cityName:1,stateName:1,ownership:1,dataSourceNote:1,'contact.website':1,status:1,isDeleted:1}},

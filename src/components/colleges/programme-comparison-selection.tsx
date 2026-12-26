@@ -24,5 +24,5 @@ export function AddProgrammeFromComparison({ ids }: { ids:string[] }) {
 }
 export function RemoveComparedProgramme({ ids,id }: {ids:string[];id:string}) {
  const next=ids.filter(value=>value!==id);
- return <Link href={programmeComparisonHref(next)} onClick={()=>store(next)} className="inline-flex min-h-10 items-center text-xs font-bold text-navy-700 underline">Remove this programme</Link>;
+ return <Link href={programmeComparisonHref(next)} onClick={()=>store(next)} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline">Remove this programme</Link>;
 }

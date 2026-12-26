@@ -1,3 +1,4 @@
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { z } from 'zod';
 import manifest from '../../data/verified/programme-recognition-evidence-1.json';
 
@@ -94,7 +95,7 @@ export const REGULATOR_NAMES: Record<RecognitionRegulator, string> = {
 };
 
 type CollegeIdentity = {
-    _id: unknown; name: string; slug: string; cityName?: string | null; stateName?: string | null;
+    _id: unknown; name: string; slug: string; cityName?: string | null; stateName?: string | null; ownership?: string | null;
     status?: string; isDeleted?: boolean; contact?: { website?: string | null } | null; dataSourceNote?: string | null;
 };
 type ProgrammeIdentity = {
@@ -111,8 +112,11 @@ function exactWebsite(a: string | null | undefined, b: string) {
     } catch { return false; }
 }
 function exactCollege(college: CollegeIdentity, row: ProgrammeRecognitionRow): boolean {
-    if (!college._id || college.status !== 'published' || college.isDeleted !== false
-        || college.name !== row.institutionName || college.cityName !== row.city || college.stateName !== row.state
+    if (!college._id || college.status !== 'published' || college.isDeleted !== false) return false;
+    if (row.sourceId==='IR-D-C-45654'&&college.name!==row.institutionName) {
+        return matchesReviewedInstitutionIdentity(college,{sourceId:row.sourceId,name:row.institutionName,city:row.city,state:row.state,website:row.officialWebsite,ownership:'Private'},rankedSourceMarker(row.sourceId,row.rankingSource));
+    }
+    if (college.name !== row.institutionName || college.cityName !== row.city || college.stateName !== row.state
         || !exactWebsite(college.contact?.website, row.officialWebsite) || typeof college.dataSourceNote !== 'string') return false;
     const note = college.dataSourceNote;
     return [': ', ', '].some(delimiter => {

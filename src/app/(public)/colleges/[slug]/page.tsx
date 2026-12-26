@@ -1,3 +1,5 @@
+import { getNonrankedCampusLibraryGap } from '@/lib/nonranked-campus-library-gap';
+import { getRankedPlacementGapEvidence } from '@/lib/ranked-placement-gap-evidence';
 import { InstitutionRecognitionEvidencePanel } from '@/components/colleges/institution-recognition-evidence';
 import { getInstitutionRecognitionEvidence } from '@/lib/institution-recognition-evidence';
 import { NirfStudentStrengthPanel } from '@/components/colleges/nirf-student-strength-evidence';
@@ -74,8 +76,9 @@ export default async function CollegeOverviewPage({
     const hasPlacementMetrics = placementStats.some((item) => item.value !== 'Not recorded');
     const hasPlacementContent = hasPublishedPlacementData(placement);
     const historicalPlacement = hasPlacementContent ? null : getNirfPlacementFallback(college);
+    const historicalPlacementGap = hasPlacementContent || historicalPlacement ? null : getRankedPlacementGapEvidence(college);
     const publishedFacilities = hasAdminFacilities(college);
-    const facilityEvidence = publishedFacilities ? null : getCampusFacilityFallback(college);
+    const facilityEvidence = publishedFacilities ? null : (getCampusFacilityFallback(college) ?? getNonrankedCampusLibraryGap(college));
     const hasFacilityEvidence = Boolean(facilityEvidence?.items.length);
     const hasResidenceEvidence = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
@@ -186,10 +189,10 @@ export default async function CollegeOverviewPage({
                 <SectionCard id="placements" title="Placements" icon="TrendingUp"
                     actions={<Link href={`/colleges/${college.slug}/placements`} className="link-more">Placement details →</Link>}>
                     {hasPlacementContent && placement?.year ? <p className="mb-3 text-xs font-semibold text-ink-soft">Recorded reporting year: {placement.year}</p> : null}
-                    {historicalPlacement ? (
+                    {historicalPlacement || historicalPlacementGap ? (
                         <div className="rounded-xl border border-navy-100 bg-navy-50 p-3">
                             <p className="text-sm font-bold text-navy-900">Historical NIRF placement evidence available</p>
-                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Review source-linked cohort reports for graduates, placements, higher studies and reported median salaries. These historical groups are not a current college-wide placement or salary estimate.</p>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">Review source-linked cohort reports for graduates, placements, higher studies and reported median amounts, with the period stated where available. These historical groups are not a current college-wide placement or salary estimate.</p>
                             <Link href={`/colleges/${college.slug}/placements`} className="mt-2 inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700 hover:bg-navy-100">Explore historical placement evidence →</Link>
                         </div>
                     ) : (

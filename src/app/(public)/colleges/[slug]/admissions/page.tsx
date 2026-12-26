@@ -1,3 +1,5 @@
+import { GeneralDegreeProgrammeEvidence } from '@/components/colleges/general-degree-programme-evidence';
+import { DesignAgricultureProgrammeEvidence } from '@/components/colleges/design-agriculture-programme-evidence';
 import { RankedAdmissionNoticesPanel } from '@/components/colleges/ranked-admission-notices';
 import { getRankedAdmissionNotices } from '@/lib/ranked-admission-notices';
 import { PharmacyAlliedProgrammeEvidence } from '@/components/colleges/pharmacy-allied-programme-evidence';
@@ -57,6 +59,8 @@ export default async function CollegeAdmissionsPage({
             <ManagementProgrammeEvidence college={college} view="admissions" />
             <LawProgrammeEvidenceCohort2 college={college} view="admissions" />
             <PharmacyAlliedProgrammeEvidence college={college} view="admissions" />
+            <DesignAgricultureProgrammeEvidence college={college} view="admissions" />
+            <GeneralDegreeProgrammeEvidence college={college} view="admissions" />
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>

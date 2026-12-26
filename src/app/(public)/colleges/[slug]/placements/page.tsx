@@ -1,3 +1,5 @@
+import { RankedPlacementGapEvidencePanel } from '@/components/colleges/ranked-placement-gap-evidence';
+import { getRankedPlacementGapEvidence } from '@/lib/ranked-placement-gap-evidence';
 import { notFound } from 'next/navigation';
 import { CtaBanner, DataNotice, KeyValueGrid, RichText, SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
@@ -19,6 +21,7 @@ export default async function CollegePlacementsPage({
     const placement = college.placement;
     const hasPlacement = hasPublishedPlacementData(placement);
     const historicalEvidence = getNirfPlacementFallback(college);
+    const gapEvidence = hasPlacement || historicalEvidence ? null : getRankedPlacementGapEvidence(college);
 
     return (
         <div className="space-y-4">
@@ -44,6 +47,11 @@ export default async function CollegePlacementsPage({
             </SectionCard> : historicalEvidence ? (
                 <>
                     <NirfPlacementCohorts evidence={historicalEvidence} />
+                    <DataNotice note={college.dataSourceNote} />
+                </>
+            ) : gapEvidence ? (
+                <>
+                    <RankedPlacementGapEvidencePanel evidence={gapEvidence} />
                     <DataNotice note={college.dataSourceNote} />
                 </>
             ) : (

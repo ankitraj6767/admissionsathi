@@ -1,3 +1,5 @@
+import { GeneralDegreeProgrammeEvidence } from '@/components/colleges/general-degree-programme-evidence';
+import { DesignAgricultureProgrammeEvidence } from '@/components/colleges/design-agriculture-programme-evidence';
 import { PharmacyAlliedProgrammeEvidence } from '@/components/colleges/pharmacy-allied-programme-evidence';
 import { CompareProgrammeButton } from '@/components/colleges/programme-comparison-selection';
 import { LawProgrammeEvidenceCohort2 } from '@/components/colleges/law-programme-evidence-cohort2';
@@ -65,6 +67,8 @@ export default async function CollegeCoursesPage({
             <ManagementProgrammeEvidence college={college} view="courses" />
             <LawProgrammeEvidenceCohort2 college={college} view="courses" />
             <PharmacyAlliedProgrammeEvidence college={college} view="courses" />
+            <DesignAgricultureProgrammeEvidence college={college} view="courses" />
+            <GeneralDegreeProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>

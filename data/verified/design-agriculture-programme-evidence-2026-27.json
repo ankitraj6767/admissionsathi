@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "College of Agriculture, Bhubaneswar",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM or PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 211,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "College of Agriculture, Chiplima",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM or PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 60,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "College of Agriculture, Bhawanipatna",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM or PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 100,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.Sc. (Hons.) Horticulture",
+          "unit": "College of Horticulture, Chiplima",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM or PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 60,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.Sc. (Hons.) Forestry",
+          "unit": "College of Forestry, Bhubaneswar",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM or PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 50,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.V.Sc. & A.H.",
+          "unit": "College of Veterinary Science & Animal Husbandry, Bhubaneswar",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCB or Physics, Chemistry and Biotechnology. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 100,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.Tech. (Agricultural Engineering)",
+          "unit": "College of Agricultural Engineering & Technology, Bhubaneswar",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 64,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.F.Sc.",
+          "unit": "College of Fisheries, Rangeilunda",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 48,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability."
+        },
+        {
+          "title": "B.Sc. (Hons.) Community Science",
+          "unit": "College of Community Science, Bhubaneswar",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "OUAT 2026 common entrance examination, application Form-B and published merit/counselling; separate ICAR/VCI routes as applicable.",
+          "eligibility": "PCM or PCB. 10+2 science or equivalent, 50% aggregate for UR; 40% for the specified reserved/special categories. Age 17 by 31 Dec 2026. Odisha connection and ICAR/VCI exceptions apply as specified.",
+          "admissionSources": [
+            {
+              "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+              "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+              "method": "pdf",
+              "pages": [
+                7,
+                8,
+                9
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 32,
+          "note": "2026 prospectus reported intake, subject to change and government approval where specified. Constituent campus, not main-campus-only availability. No cost-sharing seats listed in the intake table."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Veterinary admission amount",
+          "scope": [
+            "B.V.Sc. & A.H."
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+            "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+            "method": "pdf",
+            "pages": [
+              45
+            ]
+          },
+          "fees": [
+            {
+              "label": "General seat",
+              "amountINR": 88000,
+              "basis": "Approximate amount at admission"
+            },
+            {
+              "label": "Cost-sharing seat",
+              "amountINR": 230000,
+              "basis": "Approximate amount at admission"
+            },
+            {
+              "label": "NRI/PIO sponsored seat",
+              "amountINR": 410000,
+              "basis": "Approximate amount at admission"
+            }
+          ],
+          "note": "Source amounts approximate and subject to minor changes; hostel dues separate. Not annual or total-course tuition."
+        },
+        {
+          "name": "Other listed UG admission amount",
+          "scope": [
+            "B.Sc. (Hons.) Agriculture",
+            "B.Sc. (Hons.) Horticulture",
+            "B.Tech. (Agricultural Engineering)",
+            "B.Sc. (Hons.) Forestry",
+            "B.F.Sc.",
+            "B.Sc. (Hons.) Community Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://ouat.ac.in/wp-content/uploads/2026/04/UG-Prospectus-2026-27.pdf",
+            "sha256": "80904ac55767bd5b13c39f3e9c8ba3b582c5d74c374e1eb8c98f12d8980efe65",
+            "method": "pdf",
+            "pages": [
+              45
+            ]
+          },
+          "fees": [
+            {
+              "label": "General seat",
+              "amountINR": 59000,
+              "basis": "Approximate amount at admission"
+            },
+            {
+              "label": "Cost-sharing seat",
+              "amountINR": 150000,
+              "basis": "Approximate amount at admission, only where applicable"
+            },
+            {
+              "label": "NRI/PIO sponsored seat",
+              "amountINR": 375000,
+              "basis": "Approximate amount at admission, only where applicable"
+            }
+          ],
+          "note": "The 2026 intake table lists no Community Science cost-sharing seats. These category amounts are not proof every category/college offers seats. Hostel dues separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-G-U-0360",
+        "name": "Odisha University of Agriculture and Technology",
+        "city": "Khordha",
+        "state": "Odisha",
+        "ownership": "Government",
+        "website": "https://ouat.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "College of Agriculture, Jorhat",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 182,
+          "note": "Prospectus total intake incl. printed category split: 142 + 40 HFC. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "B.N. College of Agriculture, Biswanath Chariali",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 100,
+          "note": "Prospectus total intake incl. printed category split: 83 + 17 HFC. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "SCS College of Agriculture, Chapar, Dhubri",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 60,
+          "note": "Prospectus total intake incl. printed category split: 56 + 4 HFC. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "B.Sc. (Hons.) Horticulture",
+          "unit": "College of Horticulture & FSR, Nalbari",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 45,
+          "note": "Prospectus total intake incl. printed category split: 36 + 9 HFC. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "B.Sc. (Hons.) Sericulture",
+          "unit": "College of Sericulture, Titabar",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Prospectus total intake incl. printed category split: 27 + 3 HFC. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "Integrated B.Tech.–M.Tech. in Molecular Biology and Biotechnology",
+          "unit": "College of Agriculture, Jorhat",
+          "duration": "8 B.Tech semesters plus 2 M.Tech semesters",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 40,
+          "note": "Prospectus total intake incl. printed category split: 36 + 4 HFC. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "B.Sc. (Hons.) Community Science",
+          "unit": "College of Community Science, Jorhat",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC. PCHSc also listed for Community Science and Food Nutrition and Dietetics.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 55,
+          "note": "Prospectus total intake incl. printed category split: No HFC split printed in table. HFC eligibility and region limits on separate source page."
+        },
+        {
+          "title": "B.Sc. (Hons.) Food Nutrition and Dietetics",
+          "unit": "College of Community Science, Jorhat",
+          "duration": "8 semesters (minimum 4 years)",
+          "admissionCycle": "2026–27",
+          "route": "Common Entrance Test for Undergraduate Programmes 2026 (CET-UG-AAU26). HFC and other quota provisions differ by college.",
+          "eligibility": "10+2/Higher Secondary or equivalent; eligible subject combinations PCB/PCAg/BCAg; 50% aggregate Gen/OBC/UPS, 40% SC/ST/DAC. PCHSc also listed for Community Science and Food Nutrition and Dietetics.",
+          "admissionSources": [
+            {
+              "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+              "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+              "method": "pdf",
+              "pages": [
+                8,
+                9,
+                11
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 31,
+          "note": "Prospectus total intake incl. printed category split: 28 + 3 HFC. HFC eligibility and region limits on separate source page."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "UG standard category fee table",
+          "scope": [
+            "B.Sc. (Hons.) Agriculture",
+            "B.Sc. (Hons.) Horticulture",
+            "B.Sc. (Hons.) Sericulture",
+            "B.Sc. (Hons.) Community Science",
+            "B.Sc. (Hons.) Food Nutrition and Dietetics"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+            "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+            "method": "pdf",
+            "pages": [
+              35
+            ]
+          },
+          "fees": [
+            {
+              "label": "Registration",
+              "amountINR": 1500,
+              "basis": "One time"
+            },
+            {
+              "label": "Caution money",
+              "amountINR": 3000,
+              "basis": "One time; refundable/adjustable"
+            },
+            {
+              "label": "Tuition",
+              "amountINR": 4840,
+              "basis": "Each semester"
+            },
+            {
+              "label": "Course registration",
+              "amountINR": 1815,
+              "basis": "Each semester"
+            },
+            {
+              "label": "Laboratory",
+              "amountINR": 1815,
+              "basis": "Each semester"
+            },
+            {
+              "label": "Examination",
+              "amountINR": 1500,
+              "basis": "Each semester"
+            },
+            {
+              "label": "First semester total, first year",
+              "amountINR": 25120,
+              "basis": "Published total"
+            },
+            {
+              "label": "First semester total, consecutive years",
+              "amountINR": 13920,
+              "basis": "Published total"
+            },
+            {
+              "label": "Second semester total",
+              "amountINR": 12920,
+              "basis": "Published total"
+            }
+          ],
+          "note": "Source totals overlap component rows; no hostel or whole programme fee inferred."
+        },
+        {
+          "name": "UG higher fee category table",
+          "scope": [
+            "B.Sc. (Hons.) Agriculture",
+            "B.Sc. (Hons.) Horticulture",
+            "B.Sc. (Hons.) Sericulture",
+            "B.Sc. (Hons.) Community Science",
+            "B.Sc. (Hons.) Food Nutrition and Dietetics"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf",
+            "sha256": "ecb6cf9511f70e30c0b6bdd07d4a823520c18a997d4dbf468e54cb567c5edaea",
+            "method": "pdf",
+            "pages": [
+              35
+            ]
+          },
+          "fees": [
+            {
+              "label": "Registration",
+              "amountINR": 6000,
+              "basis": "One time"
+            },
+            {
+              "label": "Caution money",
+              "amountINR": 5000,
+              "basis": "One time; refundable/adjustable"
+            },
+            {
+              "label": "Tuition",
+              "amountINR": 42350,
+              "basis": "Each semester"
+            },
+            {
+              "label": "Course registration",
+              "amountINR": 42350,
+              "basis": "Each semester"
+            },
+            {
+              "label": "Laboratory",
+              "amountINR": 4235,
+              "basis": "Each semester"
+            },
+            {
+              "label": "Examination",
+              "amountINR": 3500,
+              "basis": "Each semester"
+            },
+            {
+              "label": "First semester total, first year",
+              "amountINR": 114985,
+              "basis": "Published total"
+            },
+            {
+              "label": "First semester total, consecutive years",
+              "amountINR": 97285,
+              "basis": "Published total"
+            },
+            {
+              "label": "Second semester total",
+              "amountINR": 96085,
+              "basis": "Published total"
+            }
+          ],
+          "note": "HFC admission applicability varies by college and candidate region; this is not an entitlement."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-G-U-0048",
+        "name": "Assam Agricultural University, Jorhat",
+        "city": "Jorhat",
+        "state": "Assam",
+        "ownership": "Government",
+        "website": "https://aau.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "University UG prospectus",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "GBPUAT 2026 university written entrance and merit; ICAR/VCI allocated seats have separate issuer entrance routes.",
+          "eligibility": "Intermediate Agriculture/Science with Mathematics or Biology; minimum 50% unreserved, 47.5% OBC/SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+              "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+              "method": "pdf",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 176,
+          "note": "Table scope: 130 Uttarakhand domicile plus 46 payment seats. Published allocation excludes separate additional ICAR/VCI seats where applicable; current vacancies not established."
+        },
+        {
+          "title": "B.Sc. (Hons.) Community Science",
+          "unit": "University UG prospectus",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "GBPUAT 2026 university written entrance and merit; ICAR/VCI allocated seats have separate issuer entrance routes.",
+          "eligibility": "Intermediate Agriculture/Science with Mathematics or Biology; minimum 50% unreserved, 47.5% OBC/SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+              "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+              "method": "pdf",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 80,
+          "note": "Table scope: 70 Uttarakhand domicile plus 10 payment seats. Published allocation excludes separate additional ICAR/VCI seats where applicable; current vacancies not established."
+        },
+        {
+          "title": "B.V.Sc. & A.H.",
+          "unit": "University UG prospectus",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "GBPUAT 2026 university written entrance and merit; ICAR/VCI allocated seats have separate issuer entrance routes.",
+          "eligibility": "Intermediate science with Physics, Chemistry, Biology and English; minimum aggregate 50% unreserved, 47.5% OBC/SC/ST. Compulsory PCB entrance paper.",
+          "admissionSources": [
+            {
+              "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+              "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+              "method": "pdf",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 89,
+          "note": "Table scope: 65 Uttarakhand domicile plus 24 payment seats. Published allocation excludes separate additional ICAR/VCI seats where applicable; current vacancies not established."
+        },
+        {
+          "title": "B.F.Sc.",
+          "unit": "University UG prospectus",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "GBPUAT 2026 university written entrance and merit; ICAR/VCI allocated seats have separate issuer entrance routes.",
+          "eligibility": "Intermediate Science with Biology; minimum 50% unreserved, 47.5% OBC/SC/ST. Compulsory PCB entrance paper.",
+          "admissionSources": [
+            {
+              "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+              "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+              "method": "pdf",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 28,
+          "note": "Table scope: 24 Uttarakhand domicile plus 4 payment seats. Published allocation excludes separate additional ICAR/VCI seats where applicable; current vacancies not established."
+        },
+        {
+          "title": "B.Tech. (Food Technology)",
+          "unit": "University UG prospectus",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "GBPUAT 2026 university written entrance and merit; ICAR/VCI allocated seats have separate issuer entrance routes.",
+          "eligibility": "Intermediate Science PCM, PCB or PCMB; minimum 50% unreserved, 47.5% OBC/SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+              "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+              "method": "pdf",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Table scope: Self-financing, 15 Uttarakhand plus 15 other state seats. Published allocation excludes separate additional ICAR/VCI seats where applicable; current vacancies not established."
+        },
+        {
+          "title": "B.Tech. (Biotechnology)",
+          "unit": "University UG prospectus",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "GBPUAT 2026 university written entrance and merit; ICAR/VCI allocated seats have separate issuer entrance routes.",
+          "eligibility": "Intermediate science PCM, PCB or PCMB; minimum 50% aggregate in specified subjects, 45% reserved.",
+          "admissionSources": [
+            {
+              "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+              "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+              "method": "pdf",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 40,
+          "note": "Table scope: Self-financing, 20 Uttarakhand plus 20 other state seats. Published allocation excludes separate additional ICAR/VCI seats where applicable; current vacancies not established."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "UG payment-seat programme fee supplements",
+          "scope": [
+            "B.Sc. (Hons.) Agriculture",
+            "B.Sc. (Hons.) Community Science",
+            "B.V.Sc. & A.H.",
+            "B.F.Sc.",
+            "B.Tech. (Food Technology)",
+            "B.Tech. (Biotechnology)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://gbpuat.ac.in/academics/admissions/24-03-26Prospectus-2026.pdf",
+            "sha256": "5d4bc2fedbee682068198a5160ffa4d0a5d58bb564fe25a16302d0abdd0ef929",
+            "method": "pdf",
+            "pages": [
+              26
+            ]
+          },
+          "fees": [
+            {
+              "label": "B.V.Sc. & A.H.",
+              "amountINR": 500000,
+              "basis": "Programme fee per annum, plus university routine fees"
+            },
+            {
+              "label": "B.Sc. Agriculture",
+              "amountINR": 50000,
+              "basis": "Programme fee per semester, plus university routine fees"
+            },
+            {
+              "label": "B.Sc. Community Science",
+              "amountINR": 25000,
+              "basis": "Programme fee per semester, plus university routine fees"
+            },
+            {
+              "label": "B.F.Sc.",
+              "amountINR": 25000,
+              "basis": "Programme fee per semester, plus university routine fees"
+            },
+            {
+              "label": "B.Tech. Food Technology",
+              "amountINR": 50000,
+              "basis": "Programme fee per semester, plus university routine fees"
+            },
+            {
+              "label": "B.Tech. Biotechnology",
+              "amountINR": 45000,
+              "basis": "Programme fee per semester, plus university routine fees"
+            }
+          ],
+          "note": "Not general-seat tuition; fees published as extra programme charges. No inferred university routine fee or total."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-G-U-0554",
+        "name": "G.B. Pant Universtiy of Agriculture and Technology, Pantnagar",
+        "city": "Pantnagar",
+        "state": "Uttarakhand",
+        "ownership": "Government",
+        "website": "https://www.gbpuat.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "Master of Architecture (Architectural Conservation) / Master of Conservation",
+          "unit": "Conservation",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). B.Arch/B.Plan/BE/BTech Civil; specified MA/MSc/PG Diploma or five-year Heritage Law degrees lead to Master of Conservation.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Conservation of built heritage across context and practice.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Combined 25-seat allocation for both awards; route-dependent award, not two separate sets of seats."
+        },
+        {
+          "title": "Master of Architecture (Landscape) / Master of Landscape Design",
+          "unit": "Landscape",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). B.Arch/B.Plan/BE/BTech Civil; specified BSc+MSc in horticulture, agriculture, forestry, ecology/botany, zoology/geology/geomorphology leads to Master of Landscape Design.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Landscape design and planning studies.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Combined 25-seat allocation across both awards."
+        },
+        {
+          "title": "Master of Architecture (Urban Design)",
+          "unit": "Urban Design",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). Bachelors in Architecture or Planning.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Urban design studio and analysis.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                12
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Dated brochure intake; additional separately reported supernumerary seats not added."
+        },
+        {
+          "title": "Master of Building Engineering and Management",
+          "unit": "Building Engineering and Management",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). Architecture, Planning, specified engineering/construction disciplines or specified five-year diploma in construction/management.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Building engineering and management, construction technology and management.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                14
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Dated brochure intake; additional separately reported supernumerary seats not added."
+        },
+        {
+          "title": "Master of Design",
+          "unit": "Design",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). B.Des/GDPD, B.Arch, B.Plan, B.Tech/BE, BFA with one year experience or MFA; BFA/MFA and B.Plan restricted to Visual Communication minor.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Communication design, product design and service design.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                15
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Dated brochure intake; additional separately reported supernumerary seats not added."
+        },
+        {
+          "title": "Master of Planning (Environmental Planning)",
+          "unit": "Environmental Planning",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). B.Arch/B.Plan/BE/BTech Civil or Environmental Engineering; specified MA/MSc in Geography, Economics, Sociology or Environmental Science; five-year integrated Law.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Environmental planning, management, applied environmental issues.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                16
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Dated brochure intake; additional separately reported supernumerary seats not added."
+        },
+        {
+          "title": "Master of Planning (Transport Planning and Logistics Management)",
+          "unit": "Transport Planning",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). B.Arch/B.Plan/BE/BTech Civil; MA/MSc Geography or Economics; MSc Statistics, Operations Research or Econometrics.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Transport planning and logistics management.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                17
+              ]
+            }
+          ],
+          "reportedIntake": 25,
+          "note": "Dated brochure intake; additional separately reported supernumerary seats not added."
+        },
+        {
+          "title": "Master of Planning (Urban and Regional Planning)",
+          "unit": "Urban and Regional Planning",
+          "duration": "Two years",
+          "admissionCycle": "2026–27",
+          "route": "JAAP PG 2026; shortlisting and in-person selection interview, as described in brochure.",
+          "eligibility": "Recognised qualifying degree, 55% marks or 6.0 CGPA (SC/ST/PwD: 50% or 5.5 CGPA). B.Arch/B.Plan/BE/BTech Civil; MA/MSc Geography or Economics or MA Sociology.",
+          "admissionSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                21,
+                22
+              ]
+            },
+            {
+              "url": "https://spabhopal.ac.in/Admission2026.aspx",
+              "sha256": "7181a187d2a42167a9b399b1c90afe0e63b4d58034633fc402834677ef17de8d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Four semesters of 25 credits each; first integrated planning semester, regional analysis later.",
+          "curriculumSources": [
+            {
+              "url": "https://www.spab.ac.in/Admission2026/SPA_Bhopal_Information_Brochure_JAAP_PG_26.pdf",
+              "sha256": "c6ee37cb28ed857873c60dbc74d08b20e2b3240f422b5e3ce06d6d883a91f013",
+              "method": "pdf",
+              "pages": [
+                18
+              ]
+            }
+          ],
+          "reportedIntake": 38,
+          "note": "Dated brochure intake; additional separately reported supernumerary seats not added."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-A-U-0626",
+        "name": "School of Planning and Architecture Bhopal",
+        "city": "Bhopal",
+        "state": "Madhya Pradesh",
+        "ownership": "Government",
+        "website": "https://www.spabhopal.ac.in/home.aspx",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "Master’s in Urban Infrastructure",
+          "unit": "CEPT University PG programme",
+          "duration": null,
+          "admissionCycle": "Official course catalogue (not batch-specific)",
+          "route": "Eligibility scrutiny and online Stage 2 evaluation; merit order and offers through CEPT admissions portal.",
+          "eligibility": "M.Plan national applicants: specified minimum four-year bachelor’s or listed master’s disciplines including Architecture, Civil/Environmental Engineering, Planning, Geography, Economics, Social Work, Environmental Science or Law. 50% general, 45% reserved.",
+          "admissionSources": [
+            {
+              "url": "https://cept.ac.in/programs/masters-in-urban-infrastructure/admissions",
+              "sha256": "34f823b5e380b790a3e297fedc0024c672cd193c047aad5248994ce3542dbec3",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "National applicant eligibility only; separate international/sponsored rules in issuer page."
+        },
+        {
+          "title": "Master’s in Landscape Architecture",
+          "unit": "CEPT University PG programme",
+          "duration": null,
+          "admissionCycle": "Official course catalogue (not batch-specific)",
+          "route": "Eligibility scrutiny, shortlisting and online interview per official programme page.",
+          "eligibility": "M.Arch: recognised B.Arch; M.A.: first professional undergraduate degree in Landscape Architecture, Interior Design or Urban Design, minimum four full-time academic years. 50% general, 45% reserved.",
+          "admissionSources": [
+            {
+              "url": "https://cept.ac.in/programs/masters-in-landscape-architecture/admissions",
+              "sha256": "63d0a1aee0c81b7235283ca1af671c99fbeb57342a8e05dc1efc1325f3d600cd",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "National applicant eligibility only; separate international/sponsored rules in issuer page."
+        },
+        {
+          "title": "Master’s in Urban Management",
+          "unit": "CEPT University PG programme",
+          "duration": null,
+          "admissionCycle": "Official course catalogue (not batch-specific)",
+          "route": "CEPT selection stages include test-score route, online interview and application evaluation.",
+          "eligibility": "National applicants: recognised full-time regular bachelor degree in any discipline, minimum 50% general or 45% reserved. Valid CAT/CMAT/GMAT/XAT/ATMA/MAT score or CEPT PG Test.",
+          "admissionSources": [
+            {
+              "url": "https://cept.ac.in/programs/masters-in-urban-management/admissions",
+              "sha256": "c1464011cdc84911fa4ffbdcfb3f59508a165fa095cbfc470b80cf6d5a966928",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "National applicant eligibility only; separate international/sponsored rules in issuer page."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Master’s in Urban Infrastructure approved annual fee",
+          "scope": [
+            "Master’s in Urban Infrastructure"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://cept.ac.in/programs/masters-in-urban-infrastructure/admissions",
+            "sha256": "34f823b5e380b790a3e297fedc0024c672cd193c047aad5248994ce3542dbec3",
+            "method": "html",
+            "pages": []
+          },
+          "fees": [
+            {
+              "label": "Approved fee",
+              "amountINR": 602000,
+              "basis": "Per annum per student; AY 2026–27 only"
+            }
+          ],
+          "note": "Fee is explicitly 2026–27; no later fee or programme total inferred."
+        },
+        {
+          "name": "Master’s in Landscape Architecture approved annual fee",
+          "scope": [
+            "Master’s in Landscape Architecture"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://cept.ac.in/programs/masters-in-landscape-architecture/admissions",
+            "sha256": "63d0a1aee0c81b7235283ca1af671c99fbeb57342a8e05dc1efc1325f3d600cd",
+            "method": "html",
+            "pages": []
+          },
+          "fees": [
+            {
+              "label": "Approved fee",
+              "amountINR": 602000,
+              "basis": "Per annum per student; AY 2026–27 only"
+            }
+          ],
+          "note": "Fee is explicitly 2026–27; no later fee or programme total inferred."
+        },
+        {
+          "name": "Master’s in Urban Management approved annual fee",
+          "scope": [
+            "Master’s in Urban Management"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://cept.ac.in/programs/masters-in-urban-management/admissions",
+            "sha256": "c1464011cdc84911fa4ffbdcfb3f59508a165fa095cbfc470b80cf6d5a966928",
+            "method": "html",
+            "pages": []
+          },
+          "fees": [
+            {
+              "label": "Approved fee",
+              "amountINR": 602000,
+              "basis": "Per annum per student; AY 2026–27 only"
+            }
+          ],
+          "note": "Fee is explicitly 2026–27; no later fee or programme total inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-A-U-0127",
+        "name": "Centre for Environmental Planning and Technology University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "ownership": "Private",
+        "website": "https://cept.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html"
+      }
+    }
+  ]
+}

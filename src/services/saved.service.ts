@@ -101,6 +101,7 @@ export interface ToggleSavedInput {
     entitySlug: string;
     note?: string;
     desiredSaved?: boolean;
+    protectApplicationProgress?: boolean;
 }
 
 /** Counter is a best-effort denormalized metric; change it only after a
@@ -125,7 +126,7 @@ export async function toggleSavedItem(input: ToggleSavedInput): Promise<{ saved:
     if (!desired) {
         // An owner can remove their own stale row even if the institution is no
         // longer published. Never infer deletion from a pre-read.
-        const removed = await deleteSavedItemByEntity(input.userId, input.entityType, entityId);
+        const removed = await (input.protectApplicationProgress ? deleteSavedItemByEntity(input.userId, input.entityType, entityId, true) : deleteSavedItemByEntity(input.userId, input.entityType, entityId));
         if (removed) await adjustSavedMetric(input.entityType, entityId, -1);
         return outcome(false, removed);
     }
@@ -141,9 +142,9 @@ export async function toggleSavedItem(input: ToggleSavedInput): Promise<{ saved:
     return outcome(true, inserted);
 }
 
-export async function removeSavedItem(userId: string, id: string): Promise<boolean> {
+export async function removeSavedItem(userId: string, id: string, protectApplicationProgress = false): Promise<boolean> {
     if (!isSavedObjectId(userId) || !isSavedObjectId(id)) return false;
-    const removed = await takeOwnedSavedItem(userId, id);
+    const removed = await (protectApplicationProgress ? takeOwnedSavedItem(userId, id, true) : takeOwnedSavedItem(userId, id));
     if (!removed) return false;
     await adjustSavedMetric(removed.entityType, String(removed.entityId), -1);
     return true;

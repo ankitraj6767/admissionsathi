@@ -1,3 +1,4 @@
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { getGovernmentAgriculturePlacementFallback, type GovernmentAgriculturePlacementEvidence } from './government-agriculture-placement-evidence';
 import { getGovernmentSpecialistPlacementFallback, type GovernmentSpecialistPlacementEvidence } from './government-specialist-placement-evidence';
 import { getNongovernmentPlacementFallback, type NongovernmentPlacementEvidence } from './nongovernment-placement-evidence';
@@ -63,6 +64,9 @@ function sameWebsite(a?: string | null, b?: string | null): boolean {
 export function getNirfPlacementFallback(college: CollegeIdentity): PlacementDisplayEvidence | null {
     if (hasPublishedPlacementData(college.placement) || college.status !== 'published' || college.isDeleted !== false) return null;
     const candidates = reviewedInstitutions.filter((institution) => {
+        if (institution.sourceId==='IR-D-C-45654' && college.name!==institution.institutionName) {
+            return matchesReviewedInstitutionIdentity(college,{sourceId:institution.sourceId,name:institution.institutionName,city:institution.city,state:institution.state,website:institution.officialWebsite,ownership:'Private'},rankedSourceMarker(institution.sourceId,institution.rankingSource));
+        }
         if (college.name !== institution.institutionName || college.cityName !== institution.city
             || college.stateName !== institution.state || !sameWebsite(college.contact?.website, institution.officialWebsite)
             || typeof college.dataSourceNote !== 'string') return false;

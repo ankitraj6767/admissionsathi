@@ -1,3 +1,4 @@
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 import { z } from 'zod';
 import manifest from '../../data/verified/institution-media-references-1.json';
 import cohort1 from '../../data/verified/nirf-2025-cohort.json';
@@ -186,6 +187,9 @@ export function getInstitutionMediaReferences(college: CollegeIdentity): MediaRo
         || typeof college.dataSourceNote !== 'string' || /demonstration data|illustrative samples?|synthetic data|development sample|demo data/i.test(college.dataSourceNote)) return null;
     const note = college.dataSourceNote;
     const matches = reviewed.data.rows.filter(row => {
+        if (row.sourceId==='IR-D-C-45654'&&college.name!==row.institutionName) {
+            return matchesReviewedInstitutionIdentity(college,{sourceId:row.sourceId,name:row.institutionName,city:row.city,state:row.state,website:row.officialWebsite,ownership:row.ownership},rankedSourceMarker(row.sourceId,row.rankingSource));
+        }
         if (college.name !== row.institutionName || college.cityName !== row.city || college.stateName !== row.state
             || college.ownership !== row.ownership || !sameWebsite(college.contact?.website, row.officialWebsite)) return false;
         return [': ', ', '].some(delimiter => {

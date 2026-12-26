@@ -1,0 +1,7 @@
+# Exact CMC profile identity compatibility
+
+The live published profile uses the historical display name `Christian Medical College, Vellore`; reviewed NIRF medical identity IR-D-C-45654 is `Christian Medical College`. The shared reviewed identity helper already implements only this exact alias and source-marker delimiter compatibility, requiring Vellore, Tamil Nadu, Private, exact original HTTPS website and exact terminal source-marker boundary. These changes reuse that helper only in the five direct CMC evidence matchers previously requiring the canonical name (placement, campus facilities, official media, institution-level seats, programme-level recognition). The rest of each resolver's canonical lookup and existing identities remain unchanged.
+
+Contact and institutional scholarship sources already resolve through the fixed shared programme matcher. Institutional recognition, later ranked campus/service/contact/media/notice cohorts and non-ranked source evidence have no CMC source entry; no unsupported links or generic alias were added. Programme-level recognition still requires exactly one active programme relation with exact college ID, display name, slug, course name and source provenance. Admin placement and campus facilities retain precedence. No source data or database changes.
+
+The focused compatibility test covers both initial official marker delimiters, all seven CMC panels, exact alias/ownership/website and source-boundary rejection, admin value precedence, and active programme relation fail-closed behavior.

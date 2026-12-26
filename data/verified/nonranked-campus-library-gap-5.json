@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "scope": "Official exact institution library and education support source references; descriptive or historical, not current entitlement, holdings, fees or availability.",
+  "institutions": [
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://cuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuap.ac.in/contact/",
+      "campusScope": "Undated institutional library description for Ananthapuramu",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The university describes a central information-resource centre established in 2019, providing textbooks and reference material for teaching and research.",
+          "sourceUrl": "https://cuap.ac.in/library/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-tribal-university-andhra-pradesh",
+      "institutionName": "Central Tribal University of Andhra Pradesh",
+      "city": "Kondakarakam",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.ctuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.ctuap.ac.in/about-us/",
+      "campusScope": "Undated institutional library description; no campus-room assignment inferred",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library and catalogue",
+          "detail": "The library page describes print and electronic collections and a Koha-based catalogue with RFID support.",
+          "sourceUrl": "https://www.ctuap.ac.in/central-library/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-central-university-himachal-pradesh",
+      "institutionName": "Central University of Himachal Pradesh",
+      "city": "Dharamshala",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cuhimachal.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.cuhimachal.ac.in/index.php/Home/contact",
+      "campusScope": "Institution-level library page, undated; individual campus access not established",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Acharya Raghuveer Central Library",
+          "detail": "The library describes print and digital materials, integrated catalogue and research-resource services.",
+          "sourceUrl": "https://library.cuhimachal.ac.in/library/about",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-hnb-garhwal-university",
+      "institutionName": "Hemvati Nandan Bahuguna Garhwal University",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://hnbgu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://hnbgu.ac.in/sites/default/files/2023-09/RTI%20Manuals%20under%20Section%204%281%29%28b%29_0_0.pdf#page=12",
+      "campusScope": "Birla campus, Srinagar, Uttarakhand; 2023 green audit, PDF page 44, historical",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Birla campus Central Library",
+          "detail": "The 2023 institutional green audit labels a photographed Central Library building at Birla campus. No current operation or access is inferred.",
+          "sourceUrl": "https://www.hnbgu.ac.in/sites/default/files/2023-05/Green%20Audit%20Final%20Report_11_05_2023.pdf#page=44",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "institutionName": "National Institute of Technology Andhra Pradesh",
+      "city": "Tadepalligudem",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://nitandhra.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24",
+      "locationSource": "https://nitandhra.ac.in/main/contact.php",
+      "campusScope": "Institute library services; undated issuer description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library and Knowledge Centre",
+          "detail": "The library's service page lists reference materials and links to research databases, e-books and digital education resources.",
+          "sourceUrl": "https://nitandhra.ac.in/main/library.php",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-uttarakhand",
+      "institutionName": "National Institute of Technology Uttarakhand",
+      "city": "Srinagar",
+      "state": "Uttarakhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nituk.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24",
+      "locationSource": "https://nituk.ac.in/uploads/topics/17779540264695.pdf#page=1",
+      "campusScope": "Institute library service page; campus-specific access not guaranteed",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and Information Centre",
+          "detail": "The institute lists circulation, a reading room and Wi-Fi among library services.",
+          "sourceUrl": "https://www.nituk.ac.in/library/services",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-bilaspur",
+      "institutionName": "All India Institute of Medical Sciences Bilaspur",
+      "city": "Bilaspur",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-11/Notice.pdf#page=1",
+      "campusScope": "Bilaspur academic library dashboard; current service terms unverified",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library dashboard",
+          "detail": "The institution describes book circulation and links academic resources in medical and evidence-based information. Proposed RFID work is not treated as completed.",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/academics/central-library/library-dashboard",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-deoghar",
+      "institutionName": "All India Institute of Medical Sciences Deoghar",
+      "city": "Devipur",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiimsdeoghar.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsdeoghar.edu.in/home/contact",
+      "campusScope": "Deoghar administrative-block library, undated institutional description",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The institute describes dedicated reading rooms and print/digital literature for medical, nursing and allied-health study.",
+          "sourceUrl": "https://www.aiimsdeoghar.edu.in/departments/details/53?q=Central+Library&root=departments",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-aiims-guwahati",
+      "institutionName": "All India Institute of Medical Sciences Guwahati",
+      "city": "Changsari",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsguwahati.ac.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://aiimsguwahati.ac.in/page/about",
+      "campusScope": "Medical College building, AIIMS Guwahati; source page references library inauguration in 2023",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The institutional page identifies a library on the third floor of the Medical College building with books, journals and magazines in print and digital form. Expired subscription periods are not represented as current.",
+          "sourceUrl": "https://www.aiimsguwahati.ac.in/page/lab_services",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-shaheed-mahendra-karma-vishwavidyalaya",
+      "institutionName": "Shaheed Mahendra Karma Vishwavidyalaya, Bastar",
+      "city": "Jagdalpur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.smkvbastar.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/State%20University/Consolidated_State_University_List.pdf#page=3",
+      "locationSource": "https://www.smkvbastar.ac.in/en/page/official-map.aspx",
+      "campusScope": "Historical official AQAR for academic year 2022–23, PDF page 30",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University and departmental library system",
+          "detail": "The quality report describes a library in the administrative building, departmental collections, reference books and a digitised past-question-paper collection. Its automation plans are not represented as completed.",
+          "sourceUrl": "https://smkvbastar.ac.in/Admin/Files/IQAC/05142024041142_AQAR%202022-23%20Final.pdf#page=30",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-mizoram",
+      "institutionName": "National Institute of Technology Mizoram",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "ownership": "Government",
+      "officialWebsite": "https://nitmz.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "locationSource": "https://nitmz.ac.in/the-institute/campus-details/",
+      "campusScope": "Institute-level Aizawl library page; current physical location not assumed",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The institution describes textbooks, e-books, reference materials and conference proceedings maintained for its academic community.",
+          "sourceUrl": "https://nitmz.ac.in/academics/library/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nit-goa",
+      "institutionName": "National Institute of Technology Goa",
+      "city": "Cuncolim",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://nitgoa.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf#page=13",
+      "locationSource": "https://nitgoa.ac.in/about.html",
+      "campusScope": "Institution-level library description; no current room capacity or access assertion",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The library page describes printed and electronic academic collections and links to its catalogue and research resources.",
+          "sourceUrl": "https://www.nitgoa.ac.in/academics/library.html",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-iit-goa",
+      "institutionName": "Indian Institute of Technology Goa",
+      "city": "Ponda",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://iitgoa.ac.in/",
+      "governmentSource": "https://www.education.gov.in/hi/sites/upload_files/mhrd/files/document-reports/Citizen_Charter_HE_2022.pdf",
+      "locationSource": "https://iitgoa.ac.in/contact/",
+      "campusScope": "Ponda institutional library, originally established at the temporary Goa Engineering College campus in 2016; source undated",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library and WebOPAC",
+          "detail": "The institution describes textbooks and reference collections across science and engineering and an online library catalogue.",
+          "sourceUrl": "https://iitgoa.ac.in/library-about/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-nagaland-university",
+      "institutionName": "Nagaland University",
+      "city": "Lumami",
+      "state": "Nagaland",
+      "ownership": "Government",
+      "officialWebsite": "https://nagalanduniversity.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "locationSource": "https://nagalanduniversity.ac.in/about/genesis",
+      "campusScope": "Lumami campus only; undated institution library page",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Lumami Campus Library",
+          "detail": "The campus-specific page describes print and electronic collections, catalogue services, Braille material and library orientation.",
+          "sourceUrl": "https://library.nagalanduniversity.ac.in/lumami",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-sikkim-university",
+      "institutionName": "Sikkim University",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cus.ac.in/index.php/en/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "locationSource": "https://www.cus.ac.in/index.php/en/",
+      "campusScope": "University-level Teesta-Indus library description, undated; no current campus assignment inferred",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Teesta-Indus Central Library",
+          "detail": "The page describes the central and science library divisions and an online catalogue with automated borrowing and resource-discovery services.",
+          "sourceUrl": "https://library.cus.ac.in/index.php/47-2/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-manipur-university",
+      "institutionName": "Manipur University",
+      "city": "Imphal",
+      "state": "Manipur",
+      "ownership": "Government",
+      "officialWebsite": "https://www.manipuruniv.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=402",
+      "locationSource": "https://www.manipuruniv.ac.in/p/contacts",
+      "campusScope": "Institutional library portal link only; linked portal did not open independently during review",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library portal reference",
+          "detail": "The university's website links its library portal. The linked portal's internal resources, service access, holdings and hours could not be independently confirmed.",
+          "sourceUrl": "https://www.manipuruniv.ac.in/p/library-2",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-goa-university",
+      "institutionName": "Goa University",
+      "city": "Taleigao",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://unigoa.ac.in/",
+      "governmentSource": "https://www.goa.gov.in/department/goa-university/",
+      "locationSource": "https://unigoa.ac.in/goa-university-contact-us.php",
+      "campusScope": "Taleigao Plateau; historical post-lockdown 2020 library SOP, PDF page 1; obsolete operating rules not repeated",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University Library and catalogue",
+          "detail": "The historical SOP identifies the university library at Taleigao Plateau and its catalogue and circulation arrangements. This is not a current reopening rule or access policy.",
+          "sourceUrl": "https://www.unigoa.ac.in/library/wp-content/uploads/2020/12/SOP-Goa-University-Library.pdf#page=1",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-rims-imphal",
+      "institutionName": "Regional Institute of Medical Sciences, Imphal",
+      "city": "Imphal",
+      "state": "Manipur",
+      "ownership": "Government",
+      "officialWebsite": "https://rims.edu.in/rimsman/",
+      "governmentSource": "https://www.mohfw.gov.in/sites/default/files/8589632147856985_0.pdf#page=36",
+      "locationSource": "https://rims.edu.in/rimsman/about-us/",
+      "campusScope": "Regional Institute of Medical Sciences Imphal; undated library page",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Institute library and reading room",
+          "detail": "The institution lists a library collection and a separate personal-book reading room; current hours, access and capacity are not established.",
+          "sourceUrl": "https://rims.edu.in/rimsman/library/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-neigrihms-shillong",
+      "institutionName": "North Eastern Indira Gandhi Regional Institute of Health and Medical Sciences",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "ownership": "Government",
+      "officialWebsite": "https://neigrihms.gov.in/",
+      "governmentSource": "https://www.mohfw.gov.in/sites/default/files/FinalforNetEnglishMoHFW040222_1.pdf#page=408",
+      "locationSource": "https://neigrihms.gov.in/ataglance.html",
+      "campusScope": "Institute-level central library page, undated; historical stock figures omitted",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library",
+          "detail": "The institute identifies a library adjacent to the administrative building, with reading spaces and departmental medical reference collections. Its dated holdings are not presented as current.",
+          "sourceUrl": "https://www.neigrihms.gov.in/library.html",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-ignou-new-delhi",
+      "institutionName": "Indira Gandhi National Open University",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://www.ignou.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/document-reports/MoE_AR_En.pdf#page=236",
+      "locationSource": "https://www.ignou.ac.in/contactUs?nav=9",
+      "campusScope": "New Delhi headquarters (Maidan Garhi); distance-learning library support structure, not residential campus access",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Library and Documentation Division",
+          "detail": "The university describes a headquarters, regional-centre and learner-support-centre library network and an online catalogue. This does not imply a right to visit headquarters or any hostel.",
+          "sourceUrl": "https://www.ignou.ac.in/pages/178",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-university-ladakh",
+      "institutionName": "University of Ladakh",
+      "city": "Leh",
+      "state": "Ladakh",
+      "ownership": "Government",
+      "officialWebsite": "https://uol.ac.in/",
+      "governmentSource": "https://highereducation.ladakh.gov.in/list-of-institutes",
+      "locationSource": "https://uol.ac.in/",
+      "campusScope": "Institution-level online repository; no physical campus library location asserted",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library and Academic Repository",
+          "detail": "The university portal describes an online academic resource repository, with study material, syllabi and research publications.",
+          "sourceUrl": "https://uol.ac.in/library",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.igntu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.igntu.ac.in/contact",
+      "campusScope": "Institution-level electronic-resource directory; remote access described for faculty, not assumed for students",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University library E-Resources Directory",
+          "detail": "The official directory lists electronic research resources and describes an off-campus access service for faculty. Individual entitlement is not established.",
+          "sourceUrl": "https://idp.igntu.ac.in/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-sarala-birla-university",
+      "institutionName": "Sarala Birla University",
+      "city": "Ara",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.sbu.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=8",
+      "locationSource": "https://www.sbu.ac.in/contactus",
+      "campusScope": "Historical/undated archived issuer library page, Ranchi institution; exact campus address inherited only from identity record",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Central Library services",
+          "detail": "The institutional archive describes circulation, reading-room facilities and an online catalogue. Present-day availability is not asserted.",
+          "sourceUrl": "https://archive.sbu.ac.in/LIBRARY.html",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-university-science-technology-meghalaya",
+      "institutionName": "University of Science and Technology Meghalaya",
+      "city": "Baridua",
+      "state": "Meghalaya",
+      "ownership": "Private",
+      "officialWebsite": "https://www.ustm.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=9",
+      "locationSource": "https://www.ustm.ac.in/contact",
+      "campusScope": "Institution-level USTM library portal, undated",
+      "items": [
+        {
+          "kind": "library",
+          "title": "Maulana Azad Central Library",
+          "detail": "The university portal identifies the central library, digital resources and an online public catalogue.",
+          "sourceUrl": "https://ustm.ac.in/academic/library",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "sourceId": "issuer-private-baddi-university",
+      "institutionName": "Baddi University of Emerging Sciences and Technology",
+      "city": "Baddi",
+      "state": "Himachal Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://www.baddiuniv.ac.in/",
+      "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=6",
+      "locationSource": "https://www.baddiuniv.ac.in/contact-us/",
+      "campusScope": "Baddi institutional library page, undated",
+      "items": [
+        {
+          "kind": "library",
+          "title": "University Library",
+          "detail": "The institution describes a collection of books and periodicals and Koha-based library management, with additional electronic-resource and digitisation systems.",
+          "sourceUrl": "https://www.baddiuniv.ac.in/library/",
+          "reviewedOn": "2026-12-27"
+        }
+      ]
+    }
+  ]
+}

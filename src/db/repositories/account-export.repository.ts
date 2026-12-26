@@ -1,5 +1,5 @@
 import 'server-only';
-import { Types, type FilterQuery, type Model, type ProjectionType } from 'mongoose';
+import { Types, type FilterQuery, type Model } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { User } from '@/db/models/user.model';
 import { SavedItem, Comparison, LoanCalculation, Notification } from '@/db/models/system.model';
@@ -13,10 +13,10 @@ import { credentialVersion } from '@/lib/auth/credential-version';
 
 export type ExportRecord = Record<string, unknown>;
 
-async function boundedRows<T>(model: Model<T>, filter: FilterQuery<T>, projection: ProjectionType<T>, limit: number): Promise<ExportRecord[]> {
+async function boundedRows<T>(model: Model<T>, filter: FilterQuery<T>, projection: string, limit: number): Promise<ExportRecord[]> {
     // Owner-only strict reads; a DB failure cannot become an apparently empty
     // export. Fetch one extra row to disclose truncation deterministically.
-    return model.find(filter, projection).select('-_id').sort({ createdAt: -1, _id: -1 })
+    return model.find(filter, projection + ' -_id').sort({ createdAt: -1, _id: -1 })
         .limit(limit + 1).maxTimeMS(8_000).lean<ExportRecord[]>().exec();
 }
 
@@ -98,7 +98,7 @@ export async function readOwnerAccountExport(userId: string) {
     if (!account || typeof account.email !== 'string' || version === null) throw new Error('Account unavailable for export.');
 
     const [savedItems, enquiries, counsellingBookings, predictionRuns, loanCalculations, reviews, comparisons, inAppNotificationHistory] = await Promise.all([
-        boundedRows(SavedItem, { user: owner }, 'entityType entityName entitySlug note createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.savedItems),
+        boundedRows(SavedItem, { user: owner }, 'entityType entityName entitySlug note applicationProgress.entries.programmeId applicationProgress.entries.programmeName applicationProgress.entries.status applicationProgress.entries.submittedOn applicationProgress.entries.followUpOn createdAt updatedAt', ACCOUNT_EXPORT_LIMITS.savedItems),
         boundedRows(Lead, { user: owner, isDeleted: { $ne: true } },
             'reference name phone email stateName cityName courseInterestName collegeInterestName examInterestName message preferredTimeLabel source status ownerWithdrawnAt consent.given consent.givenAt consent.textVersion createdAt updatedAt',
             ACCOUNT_EXPORT_LIMITS.enquiries),

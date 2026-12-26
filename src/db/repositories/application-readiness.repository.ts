@@ -2,6 +2,7 @@ import 'server-only';
 import { Types } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import { College, CollegeCourse } from '@/db/models/college.model';
+import { Course } from '@/db/models/course.model';
 import { SavedItem } from '@/db/models/system.model';
 import { PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import { READINESS_PAGE_SIZE } from '@/lib/application-readiness';
@@ -13,13 +14,15 @@ export interface ReadinessSavedCollege {
     entityId: Types.ObjectId;
     entityName: string;
     note?: string | null;
+    applicationProgress?: unknown;
 }
 export interface ReadinessLiveProgramme {
     _id: Types.ObjectId;
     courseName: string;
     specializationName?: string;
     level?: string;
-    provenance?: { admissionsUrl?: string };
+    publicProgramme?: boolean;
+    provenance?: { sourceId?: string; programmeSourceUrl?: string; admissionsUrl?: string; retrievedOn?: string };
 }
 export interface ReadinessLiveCollege {
     _id: Types.ObjectId;
@@ -39,7 +42,7 @@ export interface ReadinessLiveCollege {
 export async function readSavedReadinessPage(userId: string, page: number) {
     await connectToDatabase();
     const rows = await SavedItem.find({ user: userId, entityType: 'college' })
-        .select('_id entityId entityName note')
+        .select('_id entityId entityName note +applicationProgress')
         .sort({ createdAt: -1, _id: -1 })
         .skip((page - 1) * READINESS_PAGE_SIZE).limit(READINESS_PAGE_SIZE + 1)
         .maxTimeMS(8_000).lean<ReadinessSavedCollege[]>().exec();
@@ -55,12 +58,14 @@ export async function readSavedReadinessPage(userId: string, page: number) {
         { $match: { _id: { $in: ids }, ...PUBLIC_COLLEGE_FILTER, isDeleted: { $ne: true } } },
         { $project: { name: 1, slug: 1, cityName: 1, stateName: 1, ownership: 1, status: 1, isDeleted: 1, 'contact.website': 1, dataSourceNote: 1 } },
         { $lookup: {
-            from: CollegeCourse.collection.name, localField: '_id', foreignField: 'college', as: 'currentProgrammes',
+            from: CollegeCourse.collection.name, localField: '_id', foreignField: 'college', as: 'currentProgrammes', let: { parentId: '$_id', parentName: '$name', parentSlug: '$slug' },
             pipeline: [
                 { $match: { status: 'active' } },
                 { $sort: { level: 1, courseName: 1, _id: 1 } },
                 { $limit: 6 },
-                { $project: { courseName: 1, specializationName: 1, level: 1, 'provenance.admissionsUrl': 1 } },
+                { $lookup: { from: Course.collection.name, localField: 'course', foreignField: '_id', as: 'publishedCourseMatch', pipeline: [{ $match: { status: 'published', isDeleted: { $ne: true } } }, { $project: { _id: 1 } }] } },
+                { $set: { publicProgramme: { $and: [{ $eq: [{ $size: '$publishedCourseMatch' }, 1] }, { $eq: [{ $type: '$course' }, 'objectId'] }, { $eq: [{ $type: '$college' }, 'objectId'] }, { $eq: ['$college', '$$parentId'] }, { $eq: ['$collegeName', '$$parentName'] }, { $eq: ['$collegeSlug', '$$parentSlug'] }, { $ne: [{ $ifNull: ['$isDeleted', false] }, true] }] } } },
+                { $project: { publicProgramme: 1, courseName: 1, specializationName: 1, level: 1, 'provenance.admissionsUrl': 1, 'provenance.sourceId': 1, 'provenance.programmeSourceUrl': 1, 'provenance.retrievedOn': 1 } },
             ],
         } },
     ]).option({ maxTimeMS: 8_000 }).exec() : [];

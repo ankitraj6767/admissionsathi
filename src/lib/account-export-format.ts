@@ -1,5 +1,6 @@
 import 'server-only';
 import { Types } from 'mongoose';
+import { APPLICATION_PROGRESS_STATUSES, MAX_TRACKED_PROGRAMMES } from '@/lib/application-progress';
 import { ROLES } from '@/config/permissions';
 import { PROBABILITY_BANDS } from '@/config/constants';
 import { recordedDatasetYear, recordedMetricKind } from '@/lib/prediction-history';
@@ -88,10 +89,15 @@ function accountSection(raw: Row) {
 }
 const dates = (row: Row) => ({ createdAt: date(row.createdAt), updatedAt: date(row.updatedAt) });
 function saved(row: Row) {
+    const progress = record(row.applicationProgress);
+    const applicationProgress = row.entityType === 'college' && Array.isArray(progress.entries) ? progress.entries.slice(0, MAX_TRACKED_PROGRAMMES).map(value => {
+        const entry = record(value);
+        return { programmeReference: catalogueId(entry.programmeId), programmeName: text(entry.programmeName, 220), userReportedStatus: allowedEnum(entry.status, APPLICATION_PROGRESS_STATUSES), reportedSubmittedOn: date(entry.submittedOn)?.slice(0, 10), personalFollowUpOn: date(entry.followUpOn)?.slice(0,10) };
+    }) : undefined;
     return {
         entityType: allowedEnum(row.entityType, ['college','course','exam','article','scholarship','comparison','resource']),
         entityName: text(row.entityName, 240), publicSlug: catalogueSlug(row.entitySlug),
-        privateNote: text(row.note, 600), ...dates(row),
+        privateNote: text(row.note, 600), applicationProgress, ...dates(row),
     };
 }
 function enquiry(row: Row) {

@@ -1,3 +1,4 @@
+import { getNonrankedCampusLibraryGap } from '@/lib/nonranked-campus-library-gap';
 import { RankedCampusServicesPanel } from '@/components/colleges/ranked-campus-services';
 import { getRankedCampusServices } from '@/lib/ranked-campus-services';
 import { NirfAccessibilityPanel } from '@/components/colleges/nirf-accessibility-evidence';
@@ -20,7 +21,7 @@ export default async function CollegeFacilitiesPage({
     if (!detail || 'redirectTo' in detail) notFound();
     const { college } = detail;
     const mapEmbed = safeMapEmbedUrl(college.mapEmbedUrl);
-    const facilityEvidence = getCampusFacilityFallback(college);
+    const facilityEvidence = getCampusFacilityFallback(college) ?? getNonrankedCampusLibraryGap(college);
     const publishedFacilities = hasAdminFacilities(college);
     const rankedCampusServices = facilityEvidence?.items.length ? [] : getRankedCampusServices(college);
     const hasResidenceSource = facilityEvidence?.items.some((item) => item.kind === 'residence');

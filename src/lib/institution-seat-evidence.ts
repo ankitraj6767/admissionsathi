@@ -1,4 +1,5 @@
 import 'server-only';
+import { matchesReviewedInstitutionIdentity, rankedSourceMarker, reviewedInstitutionNames } from './reviewed-institution-identity';
 import data from '../../data/verified/institution-seat-evidence-1.json';
 
 export type InstitutionSeatEvidence = typeof data.institutions[number];
@@ -11,6 +12,7 @@ type CollegeIdentity = {
     name:string;
     cityName?:string|null;
     stateName?:string|null;
+    ownership?:string|null;
     status?:string;
     isDeleted?:boolean;
     contact?:{website?:string|null}|null;
@@ -19,10 +21,14 @@ type CollegeIdentity = {
 const key=(name:string,city:string,state:string)=>JSON.stringify([name,city,state]);
 const byIdentity=new Map<string,InstitutionSeatEvidence[]>();
 for(const row of data.institutions){
-    const i=row.identity,k=key(i.name,i.city,i.state);
-    const list=byIdentity.get(k)??[];
-    list.push(row);
-    byIdentity.set(k,list);
+    const i=row.identity;
+    const names=i.sourceId==='IR-D-C-45654'&&i.sourceKind==='ranked'
+        ?reviewedInstitutionNames({sourceId:i.sourceId,name:i.name,city:i.city,state:i.state,website:i.officialWebsite,ownership:'Private'})
+        :[i.name];
+    for(const name of names){
+        const k=key(name,i.city,i.state),list=byIdentity.get(k)??[];
+        list.push(row);byIdentity.set(k,list);
+    }
 }
 function sameWebsite(a?:string|null,b?:string|null):boolean{
     if(!a||!b)return false;
@@ -44,6 +50,9 @@ export function getInstitutionSeatEvidence(college:CollegeIdentity):InstitutionS
     const candidates=byIdentity.get(key(name,cityName,stateName))??[];
     const matches=candidates.filter(row=>{
         const i=row.identity;
+        if(i.sourceId==='IR-D-C-45654'&&i.sourceKind==='ranked'&&name!==i.name){
+            return matchesReviewedInstitutionIdentity(college,{sourceId:i.sourceId,name:i.name,city:i.city,state:i.state,website:i.officialWebsite,ownership:'Private'},rankedSourceMarker(i.sourceId,i.identitySourceUrl));
+        }
         if(!sameWebsite(college.contact?.website,i.officialWebsite))return false;
         if(i.sourceKind==='issuer')return dataSourceNote==='Official institution identity ('+i.sourceId+'): '+i.identitySourceUrl+'. Campus: '+i.locationSourceUrl+'. Rank and other metrics not verified.';
         if(i.sourceKind!=='ranked')return false;

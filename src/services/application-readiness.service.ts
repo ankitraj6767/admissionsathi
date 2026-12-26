@@ -11,11 +11,14 @@ import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
 import { formatReadinessNoticeTiming, readinessCalendarChoicesForNotice, uniqueReadinessCalendarChoices } from '@/lib/readiness-notice-calendar';
 import { readinessNoteRevision } from '@/lib/readiness-note';
+import { parseStoredApplicationProgress } from '@/lib/application-progress';
+import { matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
+import { safeRecordedProgrammeSource } from '@/lib/programme-source-policy';
 import { logger } from '@/lib/logger';
 
 export function presentReadinessCollege(saved: ReadinessSavedCollege, college: ReadinessLiveCollege | undefined, today: string) {
     const note = typeof saved.note === 'string' ? saved.note : '';
-    const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note) };
+    const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note), applicationProgress: parseStoredApplicationProgress(saved.applicationProgress) };
     const slug = readinessCollegeSlug(college?.slug);
     if (!college || !slug || String(college._id) !== String(saved.entityId) || college.status !== 'published' || college.isDeleted === true
         || (DEMO_COLLEGE_SLUGS.includes(slug) && college.dataSourceNote === DEMO_DATA_NOTICE)) {
@@ -45,8 +48,17 @@ export function presentReadinessCollege(saved: ReadinessSavedCollege, college: R
     });
     const calendarChoices = matching.flatMap(source => readinessCalendarChoicesForNotice(source.notice, source.reviewedOn));
     const programmeRows = Array.isArray(college.currentProgrammes) ? college.currentProgrammes : [];
+    const identity = matchReviewedProgrammeInstitution(college);
+    const progressOptions = programmeRows.slice(0,5).flatMap(row => {
+        const source = row.provenance;
+        if (row.publicProgramme !== true || !identity || identity.sourceId !== source?.sourceId || !/^[a-f0-9]{24}$/i.test(String(row._id))
+            || !identity.programmes.some(p => p.programmeName === row.courseName && p.programmeSourceUrl === source?.programmeSourceUrl && p.admissionsUrl === source?.admissionsUrl && p.retrievedOn === source?.retrievedOn)) return [];
+        const url = safeRecordedProgrammeSource(source?.programmeSourceUrl, source?.sourceId);
+        return url ? [{ id: String(row._id), name: row.courseName, sourceUrl: url, href: '/colleges/' + slug + '/courses#programme-' + String(row._id) }] : [];
+    });
     return {
         ...shared,
+        progressOptions,
         available: true as const,
         label: college.name, slug,
         location: [college.cityName, college.stateName].filter(Boolean).join(', '),

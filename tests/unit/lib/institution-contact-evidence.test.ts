@@ -9,7 +9,7 @@ const institutions=validateProgrammeReferences([p1,p2,p3]);
 const data=validateInstitutionContactEvidence(manifest);
 function profile(id:string) {
     const i=institutions.find(i=>i.sourceId===id)!;
-    return {_id:'college-id',name:i.institutionName,cityName:i.city,stateName:i.state,status:'published',isDeleted:false,
+    return {_id:'college-id',name:i.institutionName,cityName:i.city,stateName:i.state,ownership:i.sourceId==='IR-D-C-45654'?'Private':undefined,status:'published',isDeleted:false,
         contact:{website:i.officialWebsite,email:'editor@example.net'},dataSourceNote:'Source ('+i.sourceId+'): '+i.rankingSource+'. Verified.'};
 }
 describe('official admission office references',()=>{

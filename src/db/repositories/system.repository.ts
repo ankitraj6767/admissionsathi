@@ -1,4 +1,5 @@
 import 'server-only';
+import { ConflictError } from '@/lib/action-helpers';
 import type { FilterQuery, PipelineStage } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
 import {
@@ -98,10 +99,14 @@ export async function ensureSavedItem(input: {
 
 /** Actual deleted row, owner scoped and positively projected, for counter
  * adjustment only when a removal really occurred. */
-export async function takeOwnedSavedItem(userId: string, id: string): Promise<{ entityType: string; entityId: SavedItemDoc['entityId'] } | null> {
+export async function takeOwnedSavedItem(userId: string, id: string, protectProgress = false): Promise<{ entityType: string; entityId: SavedItemDoc['entityId'] } | null> {
     await connectToDatabase();
-    return SavedItem.findOneAndDelete({ _id: id, user: userId }, { projection: { _id: 0, entityType: 1, entityId: 1 } })
+    const owner = { _id: id, user: userId };
+    const guard = protectProgress ? { $or: [{ applicationProgress: { $exists: false } }, { 'applicationProgress.entries': { $size: 0 } }] } : {};
+    const removed = await SavedItem.findOneAndDelete({ ...owner, ...guard }, { projection: { _id: 0, entityType: 1, entityId: 1 } })
         .lean<{ entityType: string; entityId: SavedItemDoc['entityId'] }>().exec();
+    if (protectProgress && !removed && await SavedItem.exists(owner).maxTimeMS(4000).exec()) throw new ConflictError('Remove programme progress in Application readiness before removing the saved college.');
+    return removed;
 }
 
 /** Deletes one saved row, scoped to its owner so a stolen id cannot delete another user's data. */
@@ -115,13 +120,13 @@ export async function deleteSavedItemByEntity(
     userId: string,
     entityType: string,
     entityId: string,
+    protectProgress = false,
 ): Promise<boolean> {
     await connectToDatabase();
-    const result = await SavedItem.deleteOne({
-        user: userId,
-        entityType,
-        entityId,
-    }).exec();
+    const owner = { user: userId, entityType, entityId };
+    const guard = protectProgress ? { $or: [{ applicationProgress: { $exists: false } }, { 'applicationProgress.entries': { $size: 0 } }] } : {};
+    const result = await SavedItem.deleteOne({ ...owner, ...guard }).exec();
+    if (protectProgress && !result.deletedCount && await SavedItem.exists(owner).maxTimeMS(4000).exec()) throw new ConflictError('Remove programme progress in Application readiness before removing the saved college.');
     return result.deletedCount > 0;
 }
 

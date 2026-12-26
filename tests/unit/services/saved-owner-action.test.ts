@@ -5,6 +5,7 @@ vi.mock('@/lib/rate-limit', () => ({ rateLimit: mocks.rate }));
 vi.mock('@/services/saved.service', () => ({ toggleSavedItem: mocks.save, removeSavedItem: mocks.remove }));
 vi.mock('next/cache', () => ({ revalidatePath: mocks.revalidate }));
 import { removeSavedItemAction, toggleSavedItemAction } from '@/actions/saved.actions';
+import { ConflictError } from '@/lib/action-helpers';
 const owner = '507f1f77bcf86cd799439011', id = '507f1f77bcf86cd799439012';
 const base = { entityType: 'college', entityId: id, entitySlug: 'public-college' };
 beforeEach(() => {
@@ -28,6 +29,18 @@ describe('saved public action boundary', () => {
         expect(await toggleSavedItemAction({ ...base, entityId: 'wrong' })).toMatchObject({ ok: false, code: 'VALIDATION' });
         expect(await removeSavedItemAction('../admin')).toMatchObject({ ok: false, code: 'NOT_FOUND' });
         expect(mocks.save).not.toHaveBeenCalled(); expect(mocks.remove).not.toHaveBeenCalled();
+    });
+    it('handles protected application progress for both unsave actions without leaking unexpected failures',async()=>{
+        const message='Remove programme progress in Application readiness before removing the saved college.';
+        mocks.remove.mockRejectedValueOnce(new ConflictError(message));
+        expect(await removeSavedItemAction(id)).toMatchObject({ok:false,code:'CONFLICT',error:message});
+        mocks.save.mockRejectedValueOnce(new ConflictError(message));
+        expect(await toggleSavedItemAction({...base,desiredSaved:false})).toMatchObject({ok:false,code:'CONFLICT',error:message});
+        mocks.remove.mockRejectedValueOnce(new Error('private internal failure'));
+        const failure=await removeSavedItemAction(id);
+        expect(failure).toMatchObject({ok:false,code:'INTERNAL'});
+        expect(JSON.stringify(failure)).not.toContain('private internal failure');
+        expect(mocks.revalidate).not.toHaveBeenCalled();
     });
     it('foreign and missing own-row IDs get the same unavailable receipt and no revalidation', async () => {
         mocks.remove.mockResolvedValue(false);

@@ -1,0 +1,1963 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. Computer Science",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                4,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2025–26-and-onwards scheme: C programming, computer architecture, mathematics for computing, Python and data structures.",
+          "curriculumSources": [
+            {
+              "url": "https://www.psgcas.ac.in/documents/Curriculum/SF/UG/B.Sc%20Computer%20Science_2025_26_Batch.pdf",
+              "sha256": "6771720fbb2bcd591157aec75d064819c2a36b151336b20c3913b6e5937d7fa1",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "B.Sc. Information Technology",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                5,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "B.Sc. Computer Technology",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                5,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "B.Sc. Computer Science with Data Analytics",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                5,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "B.Sc. Computer Networking & Mobile Application",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                5,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "B.Sc. Artificial Intelligence and Machine Learning",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "Bachelor of Computer Applications (BCA)",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling; no UG entrance exam cited in issuer FAQ.",
+          "eligibility": "HSC with Mathematics; source reserves two-thirds for applicants with Computer Science in +2 and one-third for applicants without it, both requiring Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/faq.php",
+              "sha256": "5c7ffacef940c6288f275dd2796ab77635161f894060d8e63a849c7774aebc76",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2025–26-and-onwards scheme: programming, computer organization, statistics, Java, data structures, operating systems and database labs.",
+          "curriculumSources": [
+            {
+              "url": "https://www.psgcas.ac.in/documents/Curriculum/SF/UG/Bachelor%20of%20Computer%20Application_2025_26_Batch.pdf",
+              "sha256": "6a9b7389725f51f7c64958445a23750c3b12c6a58d2e3ff60dde89edd011eccd",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Reservation split is not a current seat count. The issuer labels this 2026–27 eligibility table provisional, based on 2025–26 guidelines pending updates."
+        },
+        {
+          "title": "B.Com. Computer Application",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling.",
+          "eligibility": "HSC with Accountancy and Commerce/Business Studies.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2025–26-and-onwards scheme includes commerce and accounting subjects, income tax, C++ object-oriented programming and managerial economics.",
+          "curriculumSources": [
+            {
+              "url": "https://www.psgcas.ac.in/documents/Curriculum/SF/UG/B.Com%20Computer%20Applications_2025_26_Batch.pdf",
+              "sha256": "499a6133e8c7442cbe8ebac160c28b46266dbcae8077b1e9c2d4c770026d28b9",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Issuer labels the 2026–27 eligibility table provisional, pending updated guidelines."
+        },
+        {
+          "title": "B.Com. E-Commerce",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling.",
+          "eligibility": "HSC with Accountancy and Commerce/Business Studies.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Issuer labels the 2026–27 eligibility table provisional, pending updated guidelines."
+        },
+        {
+          "title": "B.Com. Professional Accounting",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling.",
+          "eligibility": "HSC with Accountancy and Commerce/Business Studies.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Issuer labels the 2026–27 eligibility table provisional, pending updated guidelines."
+        },
+        {
+          "title": "B.Com. Accounting and Finance",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling.",
+          "eligibility": "HSC with Accountancy and Commerce/Business Studies.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Issuer labels the 2026–27 eligibility table provisional, pending updated guidelines."
+        },
+        {
+          "title": "B.Com. Corporate Secretaryship",
+          "unit": "Self-financing UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 online application, subject-eligibility/merit list and single-window counselling.",
+          "eligibility": "HSC with Accountancy and Commerce/Business Studies.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/admissions/files/UG%20Programme%20Timing%20with%20Eligibilty%202026-2027.pdf",
+              "sha256": "ce8836d70d5d0db65179e732682976037f4351ec3fbb2b3bc122f7fe10fb71de",
+              "method": "pdf",
+              "pages": [
+                6,
+                8
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Issuer labels the 2026–27 eligibility table provisional, pending updated guidelines."
+        },
+        {
+          "title": "Master of Computer Applications (MCA)",
+          "unit": "Self-financing PG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 updated PG eligibility table requires entrance score per AICTE norms; exact exam not inferred.",
+          "eligibility": "Specified BCA/computing or mathematics degrees, B.Com/B.A. or degree with listed mathematics/statistics/operations research/numerical subjects at +2 or degree; mathematics bridge course where not studied; B.Voc as per AICTE norms.",
+          "admissionSources": [
+            {
+              "url": "https://www.psgcas.ac.in/wp-content/uploads/2026/06/PG-Programme-Timing-with-Eligibilty-2026-2027-15.06.2026-1.pdf",
+              "sha256": "ef57355e8cb73f41a38eb667496322db707f02d40a0d6a1852bdf8bd53663aa3",
+              "method": "pdf",
+              "pages": [
+                6
+              ]
+            },
+            {
+              "url": "https://www.psgcas.ac.in/admissions/notice.php",
+              "sha256": "8775d29cc7cae3802e3a77fbe9e777a8d0512e1c4574c75dceb37e11a2dca8a5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": null
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-C-C-41124",
+        "name": "PSG College of Arts and Science",
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "ownership": "Government-Aided",
+        "website": "https://www.psgcas.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. Computer Science (Honours)",
+          "unit": "Park Street campus",
+          "duration": "Four-year honours programme; exit option after three years",
+          "admissionCycle": "2026–27",
+          "route": "Online application after +2 board results; selection by board mark index. Index: twice Mathematics percentage plus aggregate, out of 300.",
+          "eligibility": "Mathematics in +2 (not Business Mathematics or Applied Mathematics), 60% in Mathematics and 45% each in any three other included subjects. English passed at +2 unless an exemption specified by issuer applies. ",
+          "admissionSources": [
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/",
+              "sha256": "5644b97aac4510b59a41d8ecc988b7d6ec4595331e2c6d378d20a2067e57e606",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/EligibilityCriteria.htm",
+              "sha256": "1f3f59f78d96f87156c1e3aaaa965d9b2fdf1cbdae15e829723f9c1b40cbcd21",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Selection criteria as published for 2026, not a cutoff or current admission guarantee."
+        },
+        {
+          "title": "B.Sc. Data Science (Honours)",
+          "unit": "Park Street campus",
+          "duration": "Four-year honours programme; exit option after three years",
+          "admissionCycle": "2026–27",
+          "route": "Online application after +2 board results; selection by board mark index. Index: Mathematics percentage plus aggregate, out of 200.",
+          "eligibility": "Mathematics in +2 (not Business Mathematics or Applied Mathematics), 60% in Mathematics and 45% each in any three other included subjects. English passed at +2 unless an exemption specified by issuer applies. ",
+          "admissionSources": [
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/",
+              "sha256": "5644b97aac4510b59a41d8ecc988b7d6ec4595331e2c6d378d20a2067e57e606",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/EligibilityCriteria.htm",
+              "sha256": "1f3f59f78d96f87156c1e3aaaa965d9b2fdf1cbdae15e829723f9c1b40cbcd21",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Selection criteria as published for 2026, not a cutoff or current admission guarantee."
+        },
+        {
+          "title": "B.Sc. Mathematics (Honours)",
+          "unit": "Park Street campus",
+          "duration": "Four-year honours programme; exit option after three years",
+          "admissionCycle": "2026–27",
+          "route": "Online application after +2 board results; selection by board mark index. Index: twice Mathematics percentage plus aggregate, out of 300.",
+          "eligibility": "Mathematics in +2 (not Business Mathematics or Applied Mathematics), 60% in Mathematics and 45% each in any three other included subjects. English passed at +2 unless an exemption specified by issuer applies. ",
+          "admissionSources": [
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/",
+              "sha256": "5644b97aac4510b59a41d8ecc988b7d6ec4595331e2c6d378d20a2067e57e606",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/EligibilityCriteria.htm",
+              "sha256": "1f3f59f78d96f87156c1e3aaaa965d9b2fdf1cbdae15e829723f9c1b40cbcd21",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Selection criteria as published for 2026, not a cutoff or current admission guarantee."
+        },
+        {
+          "title": "B.Sc. Statistics (Honours)",
+          "unit": "Park Street campus",
+          "duration": "Four-year honours programme; exit option after three years",
+          "admissionCycle": "2026–27",
+          "route": "Online application after +2 board results; selection by board mark index. Index: aggregate plus greater of Mathematics or Statistics percentage, out of 200.",
+          "eligibility": "Mathematics in +2 (not Business Mathematics or Applied Mathematics), 60% in Mathematics and 45% each in any three other included subjects. English passed at +2 unless an exemption specified by issuer applies. ",
+          "admissionSources": [
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/",
+              "sha256": "5644b97aac4510b59a41d8ecc988b7d6ec4595331e2c6d378d20a2067e57e606",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/EligibilityCriteria.htm",
+              "sha256": "1f3f59f78d96f87156c1e3aaaa965d9b2fdf1cbdae15e829723f9c1b40cbcd21",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Selection criteria as published for 2026, not a cutoff or current admission guarantee."
+        },
+        {
+          "title": "B.Sc. Physics (Honours)",
+          "unit": "Park Street campus",
+          "duration": "Four-year honours programme; exit option after three years",
+          "admissionCycle": "2026–27",
+          "route": "Online application after +2 board results; selection by board mark index. Index: three times Physics percentage plus twice Mathematics percentage, out of 500.",
+          "eligibility": "+2 Physics and Mathematics both 60%; 45% each in any other two included subjects; English pass required.",
+          "admissionSources": [
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/",
+              "sha256": "5644b97aac4510b59a41d8ecc988b7d6ec4595331e2c6d378d20a2067e57e606",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/EligibilityCriteria.htm",
+              "sha256": "1f3f59f78d96f87156c1e3aaaa965d9b2fdf1cbdae15e829723f9c1b40cbcd21",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Selection criteria as published for 2026, not a cutoff or current admission guarantee."
+        },
+        {
+          "title": "B.Com. (Honours)",
+          "unit": "Park Street campus",
+          "duration": "Four-year honours programme; exit option after three years",
+          "admissionCycle": "2026–27",
+          "route": "Online application after +2 board results; selection by board mark index. Index: aggregate percentage for listed subjects.",
+          "eligibility": "+2 English and Mathematics/Business Mathematics/Statistics/Applied Mathematics; 45% each in English, required Maths/Stats and two other subjects.",
+          "admissionSources": [
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/",
+              "sha256": "5644b97aac4510b59a41d8ecc988b7d6ec4595331e2c6d378d20a2067e57e606",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://admissions.sxccal.edu/ug2026/EligibilityCriteria.htm",
+              "sha256": "1f3f59f78d96f87156c1e3aaaa965d9b2fdf1cbdae15e829723f9c1b40cbcd21",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Selection criteria as published for 2026, not a cutoff or current admission guarantee."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Computer Science Honours with Mathematics",
+          "scope": [
+            "B.Sc. Computer Science (Honours) with Mathematics; self-financing"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 69900,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 35700,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 36700,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 34200,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        },
+        {
+          "name": "Data Science Honours with Computer Science",
+          "scope": [
+            "B.Sc. Data Science (Honours) with Computer Science; self-financing"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 69400,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 42200,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 46500,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 43400,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        },
+        {
+          "name": "Mathematics Honours with Computer Science",
+          "scope": [
+            "B.Sc. Mathematics (Honours) with Computer Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 37050,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 13350,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 17650,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 14550,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        },
+        {
+          "name": "Statistics Honours with Computer Science",
+          "scope": [
+            "B.Sc. Statistics (Honours) with Computer Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 38950,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 13350,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 17650,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 14550,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        },
+        {
+          "name": "Physics Honours with Computer Science",
+          "scope": [
+            "B.Sc. Physics (Honours) with Computer Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 42050,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 13350,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 17650,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 14550,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        },
+        {
+          "name": "B.Com. Honours morning",
+          "scope": [
+            "B.Com. (Honours) morning"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              1,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 44400,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 19200,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 20200,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 17700,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        },
+        {
+          "name": "B.Com. Honours evening",
+          "scope": [
+            "B.Com. (Honours) evening; self-financing"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://admissions.sxccal.edu/assets/pdf/FEE%20STRUCTURE%20FOR%201ST%20YEAR%20STUDENTS%28U.G%29SESSION%202026-2027%28FINAL%29SENT.pdf",
+            "sha256": "2d60d31865508fb5fe46229fe619654de67dff386f5274a993a5042125a45f26",
+            "method": "pdf",
+            "pages": [
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 instalment 1",
+              "amountINR": 61400,
+              "basis": "At admission, first year"
+            },
+            {
+              "label": "Semester 1 instalment 2",
+              "amountINR": 34200,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 1",
+              "amountINR": 35200,
+              "basis": "First year"
+            },
+            {
+              "label": "Semester 2 instalment 2",
+              "amountINR": 32700,
+              "basis": "First year"
+            }
+          ],
+          "note": "Park Street campus, first year of 2026–27 only. Course/minor combination is part of fee identity, and applicable lab fees may vary. Source notes possible later revisions."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-C-C-11881",
+        "name": "St. Xavier`s College",
+        "city": "Kolkata",
+        "state": "West Bengal",
+        "ownership": "Autonomous",
+        "website": "https://www.sxccal.edu/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Computer Science",
+          "unit": "Acharya Narendra Dev College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET: one List A language + Mathematics/Applied Mathematics + two List B subjects, or two List A languages + Mathematics/Applied Mathematics + one List B subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/prospectus/Viewbook%20ANDC%202026%20%28English%29%20.pdf",
+              "sha256": "391547d9834dbcf7dfdf2d0d50c8c6fa0510129ffbf8b7bccc46cc81a892eaee",
+              "method": "pdf",
+              "pages": [
+                44
+              ]
+            },
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/admission/UG%20CSAS_26062026.pdf",
+              "sha256": "342f13975d39bc7b6b540384b14399d9e1850bac53da98abf9af086a40a154e2",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "curriculum": "Computer systems architecture, data structures, networks, operating systems, algorithms, databases, software engineering and AI.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "University of Delhi 2026 programme-specific requirements; college course offering from official college fee/viewbook table."
+        },
+        {
+          "title": "B.Sc. (Hons.) Mathematics",
+          "unit": "Acharya Narendra Dev College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET: one List A language + Mathematics/Applied Mathematics + two List B subjects, or two List A languages + Mathematics/Applied Mathematics + one List B subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/prospectus/Viewbook%20ANDC%202026%20%28English%29%20.pdf",
+              "sha256": "391547d9834dbcf7dfdf2d0d50c8c6fa0510129ffbf8b7bccc46cc81a892eaee",
+              "method": "pdf",
+              "pages": [
+                44
+              ]
+            },
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/admission/UG%20CSAS_26062026.pdf",
+              "sha256": "342f13975d39bc7b6b540384b14399d9e1850bac53da98abf9af086a40a154e2",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                39,
+                40
+              ]
+            }
+          ],
+          "curriculum": "Calculus, analysis, algebra, differential equations, graph theory, number theory and mathematical programming.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                39,
+                40
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "University of Delhi 2026 programme-specific requirements; college course offering from official college fee/viewbook table."
+        },
+        {
+          "title": "B.Sc. (Hons.) Physics",
+          "unit": "Acharya Narendra Dev College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET Physics + Chemistry + Mathematics/Applied Mathematics; also appear in any List A language.",
+          "admissionSources": [
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/prospectus/Viewbook%20ANDC%202026%20%28English%29%20.pdf",
+              "sha256": "391547d9834dbcf7dfdf2d0d50c8c6fa0510129ffbf8b7bccc46cc81a892eaee",
+              "method": "pdf",
+              "pages": [
+                44
+              ]
+            },
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/admission/UG%20CSAS_26062026.pdf",
+              "sha256": "342f13975d39bc7b6b540384b14399d9e1850bac53da98abf9af086a40a154e2",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                40
+              ]
+            }
+          ],
+          "curriculum": "Mechanics, electromagnetism, thermal/statistical physics, optics, electronics, laboratory methods and computational physics.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                40
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "University of Delhi 2026 programme-specific requirements; college course offering from official college fee/viewbook table."
+        },
+        {
+          "title": "B.Sc. (Hons.) Chemistry",
+          "unit": "Acharya Narendra Dev College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET Physics + Chemistry + Mathematics/Applied Mathematics; also appear in any List A language.",
+          "admissionSources": [
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/prospectus/Viewbook%20ANDC%202026%20%28English%29%20.pdf",
+              "sha256": "391547d9834dbcf7dfdf2d0d50c8c6fa0510129ffbf8b7bccc46cc81a892eaee",
+              "method": "pdf",
+              "pages": [
+                44
+              ]
+            },
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/admission/UG%20CSAS_26062026.pdf",
+              "sha256": "342f13975d39bc7b6b540384b14399d9e1850bac53da98abf9af086a40a154e2",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "curriculum": "Inorganic, organic, physical, materials and analytical chemistry, theory and experimental knowledge.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "University of Delhi 2026 programme-specific requirements; college course offering from official college fee/viewbook table."
+        },
+        {
+          "title": "B.Sc. (Hons.) Electronics",
+          "unit": "Acharya Narendra Dev College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET Physics + Mathematics/Applied Mathematics and Chemistry OR Computer Science/Informatics Practices; also appear in any List A language.",
+          "admissionSources": [
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/prospectus/Viewbook%20ANDC%202026%20%28English%29%20.pdf",
+              "sha256": "391547d9834dbcf7dfdf2d0d50c8c6fa0510129ffbf8b7bccc46cc81a892eaee",
+              "method": "pdf",
+              "pages": [
+                44
+              ]
+            },
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/admission/UG%20CSAS_26062026.pdf",
+              "sha256": "342f13975d39bc7b6b540384b14399d9e1850bac53da98abf9af086a40a154e2",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "curriculum": "Electronics, circuits, systems and associated fundamentals.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "University of Delhi 2026 programme-specific requirements; college course offering from official college fee/viewbook table."
+        },
+        {
+          "title": "B.Com. (Hons.)",
+          "unit": "Acharya Narendra Dev College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET one List A language + Mathematics/Applied Mathematics + two List B subjects OR one List A language + Accountancy/Book Keeping + two List B subjects.",
+          "admissionSources": [
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/prospectus/Viewbook%20ANDC%202026%20%28English%29%20.pdf",
+              "sha256": "391547d9834dbcf7dfdf2d0d50c8c6fa0510129ffbf8b7bccc46cc81a892eaee",
+              "method": "pdf",
+              "pages": [
+                44
+              ]
+            },
+            {
+              "url": "https://www.andcollege.du.ac.in/uploads/admission/UG%20CSAS_26062026.pdf",
+              "sha256": "342f13975d39bc7b6b540384b14399d9e1850bac53da98abf9af086a40a154e2",
+              "method": "pdf",
+              "pages": [
+                10
+              ]
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                47
+              ]
+            }
+          ],
+          "curriculum": "Business, commerce, digital technology and entrepreneurship.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                47
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "University of Delhi 2026 programme-specific requirements; college course offering from official college fee/viewbook table."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "B.Sc. (Hons.) Computer Science",
+          "scope": [
+            "B.Sc. (Hons.) Computer Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.andcollege.du.ac.in/admission/feestructure",
+            "sha256": "fca4aaa6725dc5782a4929b6eec69c7b550dd79917d1a4df1f7a57c3789c8a1f",
+            "method": "html",
+            "pages": []
+          },
+          "fees": [
+            {
+              "label": "Year 1 · UR/SC/ST/OBC/EWS",
+              "amountINR": 39875,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 1 · PwD",
+              "amountINR": 2555,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 2 · UR/SC/ST/OBC/EWS",
+              "amountINR": 38935,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 2 · PwD",
+              "amountINR": 555,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 3 · UR/SC/ST/OBC/EWS",
+              "amountINR": 37635,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 3 · PwD",
+              "amountINR": 655,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 4 · UR/SC/ST/OBC/EWS",
+              "amountINR": 37635,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 4 · PwD",
+              "amountINR": 655,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            }
+          ],
+          "note": "Year columns are as published for 2026–27; not a guarantee of later fees for the 2026 entering batch. Category amounts stay separate."
+        },
+        {
+          "name": "B.Sc. (Hons.) Mathematics / Physics / Chemistry / Electronics and B.Com. (Hons.)",
+          "scope": [
+            "B.Sc. (Hons.) Mathematics",
+            "B.Sc. (Hons.) Physics",
+            "B.Sc. (Hons.) Chemistry",
+            "B.Sc. (Hons.) Electronics",
+            "B.Com. (Hons.)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.andcollege.du.ac.in/admission/feestructure",
+            "sha256": "fca4aaa6725dc5782a4929b6eec69c7b550dd79917d1a4df1f7a57c3789c8a1f",
+            "method": "html",
+            "pages": []
+          },
+          "fees": [
+            {
+              "label": "Year 1 · UR/SC/ST/OBC/EWS",
+              "amountINR": 19555,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 1 · PwD",
+              "amountINR": 2555,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 2 · UR/SC/ST/OBC/EWS",
+              "amountINR": 19505,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 2 · PwD",
+              "amountINR": 555,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 3 · UR/SC/ST/OBC/EWS",
+              "amountINR": 18205,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 3 · PwD",
+              "amountINR": 655,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 4 · UR/SC/ST/OBC/EWS",
+              "amountINR": 18205,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            },
+            {
+              "label": "Year 4 · PwD",
+              "amountINR": 655,
+              "basis": "Published 2026–27 fee table for corresponding study year/category"
+            }
+          ],
+          "note": "Year columns are as published for 2026–27; not a guarantee of later fees for the 2026 entering batch. Category amounts stay separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-C-C-6380",
+        "name": "Acharya Narendra Dev College",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://www.andcollege.du.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Computer Science",
+          "unit": "Hansraj College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET: one List A language + Mathematics/Applied Mathematics + two List B subjects, or two List A languages + Mathematics/Applied Mathematics + one List B subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/admission/undergraduate/26-27/admissionincharges",
+              "sha256": "855042cae58b7763fdd2a469ea6bce8644d32a87529a03896aab5c38ab113859",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "curriculum": "Computer systems architecture, data structures, networks, operating systems, algorithms, databases, software engineering and AI.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "College 2026 programme roster, University of Delhi programme-specific admission bulletin."
+        },
+        {
+          "title": "B.Sc. (Hons.) Mathematics",
+          "unit": "Hansraj College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET: one List A language + Mathematics/Applied Mathematics + two List B subjects, or two List A languages + Mathematics/Applied Mathematics + one List B subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/admission/undergraduate/26-27/admissionincharges",
+              "sha256": "855042cae58b7763fdd2a469ea6bce8644d32a87529a03896aab5c38ab113859",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                39,
+                40
+              ]
+            }
+          ],
+          "curriculum": "Calculus, analysis, algebra, differential equations, graph theory, number theory and mathematical programming.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                39,
+                40
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "College 2026 programme roster, University of Delhi programme-specific admission bulletin."
+        },
+        {
+          "title": "B.Sc. (Hons.) Physics",
+          "unit": "Hansraj College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET Physics + Chemistry + Mathematics/Applied Mathematics; also appear in any List A language.",
+          "admissionSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/admission/undergraduate/26-27/admissionincharges",
+              "sha256": "855042cae58b7763fdd2a469ea6bce8644d32a87529a03896aab5c38ab113859",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                40
+              ]
+            }
+          ],
+          "curriculum": "Mechanics, electromagnetism, thermal/statistical physics, optics, electronics, laboratory methods and computational physics.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                40
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "College 2026 programme roster, University of Delhi programme-specific admission bulletin."
+        },
+        {
+          "title": "B.Sc. (Hons.) Chemistry",
+          "unit": "Hansraj College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET Physics + Chemistry + Mathematics/Applied Mathematics; also appear in any List A language.",
+          "admissionSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/admission/undergraduate/26-27/admissionincharges",
+              "sha256": "855042cae58b7763fdd2a469ea6bce8644d32a87529a03896aab5c38ab113859",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "curriculum": "Inorganic, organic, physical, materials and analytical chemistry, theory and experimental knowledge.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "College 2026 programme roster, University of Delhi programme-specific admission bulletin."
+        },
+        {
+          "title": "B.Sc. (Hons.) Electronics",
+          "unit": "Hansraj College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET Physics + Mathematics/Applied Mathematics and Chemistry OR Computer Science/Informatics Practices; also appear in any List A language.",
+          "admissionSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/admission/undergraduate/26-27/admissionincharges",
+              "sha256": "855042cae58b7763fdd2a469ea6bce8644d32a87529a03896aab5c38ab113859",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "curriculum": "Electronics, circuits, systems and associated fundamentals.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                37
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "College 2026 programme roster, University of Delhi programme-specific admission bulletin."
+        },
+        {
+          "title": "B.Com. (Hons.)",
+          "unit": "Hansraj College UG",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET (UG) 2026 in Class XII subjects, plus DU Common Seat Allocation System (CSAS UG 2026); merit by stated subject combination.",
+          "eligibility": "CUET one List A language + Mathematics/Applied Mathematics + two List B subjects OR one List A language + Accountancy/Book Keeping + two List B subjects.",
+          "admissionSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/admission/undergraduate/26-27/admissionincharges",
+              "sha256": "855042cae58b7763fdd2a469ea6bce8644d32a87529a03896aab5c38ab113859",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                47
+              ]
+            }
+          ],
+          "curriculum": "Business, commerce, digital technology and entrepreneurship.",
+          "curriculumSources": [
+            {
+              "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/bulletininfo/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                47
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "College 2026 programme roster, University of Delhi programme-specific admission bulletin."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Computer Science category",
+          "scope": [
+            "Comp. Sci. fee column"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/Fee%20Structure_2026-27.pdf",
+            "sha256": "662c7b25a8281a0ffa6eb91570e69ee87463a868ab607208056f1656659d37e2",
+            "method": "pdf",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "General/SC/ST/OBC/Other",
+              "amountINR": 63095,
+              "basis": "First-year annual fee total"
+            },
+            {
+              "label": "Foreign students",
+              "amountINR": 87053,
+              "basis": "First-year annual fee total"
+            },
+            {
+              "label": "PwD",
+              "amountINR": 795,
+              "basis": "First-year annual fee total"
+            }
+          ],
+          "note": "2026–27 fee table reported by broad column, not a fee for every course. Totals retain source category scope."
+        },
+        {
+          "name": "Science category",
+          "scope": [
+            "Sciences fee column"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/Fee%20Structure_2026-27.pdf",
+            "sha256": "662c7b25a8281a0ffa6eb91570e69ee87463a868ab607208056f1656659d37e2",
+            "method": "pdf",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "General/SC/ST/OBC/Other",
+              "amountINR": 35945,
+              "basis": "First-year annual fee total"
+            },
+            {
+              "label": "Foreign students",
+              "amountINR": 59903,
+              "basis": "First-year annual fee total"
+            },
+            {
+              "label": "PwD",
+              "amountINR": 795,
+              "basis": "First-year annual fee total"
+            }
+          ],
+          "note": "2026–27 fee table reported by broad column, not a fee for every course. Totals retain source category scope."
+        },
+        {
+          "name": "Economics & Commerce category",
+          "scope": [
+            "Eco & Com fee column"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.hansrajcollege.ac.in/uploads/admission/undergraduate/26-27/Fee%20Structure_2026-27.pdf",
+            "sha256": "662c7b25a8281a0ffa6eb91570e69ee87463a868ab607208056f1656659d37e2",
+            "method": "pdf",
+            "pages": [
+              1,
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "General/SC/ST/OBC/Other",
+              "amountINR": 33035,
+              "basis": "First-year annual fee total"
+            },
+            {
+              "label": "Foreign students",
+              "amountINR": 56993,
+              "basis": "First-year annual fee total"
+            },
+            {
+              "label": "PwD",
+              "amountINR": 795,
+              "basis": "First-year annual fee total"
+            }
+          ],
+          "note": "2026–27 fee table reported by broad column, not a fee for every course. Totals retain source category scope."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-C-C-6425",
+        "name": "Hans Raj College",
+        "city": "Delhi",
+        "state": "Delhi",
+        "ownership": "Government-Aided",
+        "website": "https://www.hansrajcollege.ac.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Sc. Mathematics",
+          "unit": "PUC undergraduate major",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 B.Sc. class-XII merit; separate limited CUET seats per prospectus/notice.",
+          "eligibility": "Qualifying examination merit based on best five subject scores.",
+          "admissionSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "url": "https://pucollege.edu.in/page/ug-admission",
+              "sha256": "3f929d719317d7f595c512e69873f6b66e4ad83c6fa28dd9bbb050a87e64c183",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Listed minor options: Statistics or Physics.",
+          "curriculumSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "CUET Science route separate 50% Class XII and 50 CUET percentile under the limited-seat notice. No current admission status or cutoff claimed."
+        },
+        {
+          "title": "B.Sc. Statistics",
+          "unit": "PUC undergraduate major",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 B.Sc. class-XII merit, plus selected Science departments direct admission with 55% or higher HSSLC; separate limited CUET seats.",
+          "eligibility": "Qualifying merit; Statistics applicants may use Class XII Mathematics.",
+          "admissionSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "url": "https://pucollege.edu.in/page/ug-admission",
+              "sha256": "3f929d719317d7f595c512e69873f6b66e4ad83c6fa28dd9bbb050a87e64c183",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Listed minor options: Mathematics or Physics.",
+          "curriculumSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "CUET Science route separate 50% Class XII and 50 CUET percentile under the limited-seat notice. No current admission status or cutoff claimed."
+        },
+        {
+          "title": "B.Sc. Physics",
+          "unit": "PUC undergraduate major",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 B.Sc. class-XII merit; separate limited CUET seats.",
+          "eligibility": "Qualifying examination merit based on best five subject scores.",
+          "admissionSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "url": "https://pucollege.edu.in/page/ug-admission",
+              "sha256": "3f929d719317d7f595c512e69873f6b66e4ad83c6fa28dd9bbb050a87e64c183",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Listed minor options: Mathematics or Chemistry.",
+          "curriculumSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "CUET Science route separate 50% Class XII and 50 CUET percentile under the limited-seat notice. No current admission status or cutoff claimed."
+        },
+        {
+          "title": "B.Sc. Chemistry",
+          "unit": "PUC undergraduate major",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 B.Sc. class-XII merit; separate limited CUET seats.",
+          "eligibility": "Qualifying examination merit based on best five subject scores.",
+          "admissionSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "url": "https://pucollege.edu.in/page/ug-admission",
+              "sha256": "3f929d719317d7f595c512e69873f6b66e4ad83c6fa28dd9bbb050a87e64c183",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Listed minor options: Mathematics or Environmental Science.",
+          "curriculumSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "CUET Science route separate 50% Class XII and 50 CUET percentile under the limited-seat notice. No current admission status or cutoff claimed."
+        },
+        {
+          "title": "B.Sc. Biotechnology",
+          "unit": "PUC undergraduate major",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 B.Sc. class-XII merit; separate limited CUET seats.",
+          "eligibility": "Qualifying examination merit based on best five subject scores.",
+          "admissionSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "url": "https://pucollege.edu.in/page/ug-admission",
+              "sha256": "3f929d719317d7f595c512e69873f6b66e4ad83c6fa28dd9bbb050a87e64c183",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Listed minor options: Botany or Zoology.",
+          "curriculumSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "CUET Science route separate 50% Class XII and 50 CUET percentile under the limited-seat notice. No current admission status or cutoff claimed."
+        },
+        {
+          "title": "B.Com.",
+          "unit": "PUC undergraduate major",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET UG or PUCET 2026 for Commerce; PUCET merit 70% PUCET score and 30% HSSLC score.",
+          "eligibility": "For separate limited CUET route, Class XII 55% minimum, plus minimum 50 CUET percentile to confirm provisional admission.",
+          "admissionSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11,
+                12
+              ]
+            },
+            {
+              "url": "https://pucollege.edu.in/page/ug-admission",
+              "sha256": "3f929d719317d7f595c512e69873f6b66e4ad83c6fa28dd9bbb050a87e64c183",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Listed minor options: Economics or Political Science.",
+          "curriculumSources": [
+            {
+              "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+              "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+              "method": "pdf",
+              "pages": [
+                11
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "CUET Science route separate 50% Class XII and 50 CUET percentile under the limited-seat notice. No current admission status or cutoff claimed."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Published undergraduate regular-semester fee table",
+          "scope": [
+            "Undergraduate fee table (excluding separately printed BBA and international schedules)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://pucollege.edu.in/storage/pages/April2026/ryfGRIeWiuyir5V9iZ9G.pdf",
+            "sha256": "ccb44a29d0d7a7c40fdbfaad110e2ce496957e001affd17e96b0591a4397f1ec",
+            "method": "pdf",
+            "pages": [
+              16
+            ]
+          },
+          "fees": [
+            {
+              "label": "Semester 1 total",
+              "amountINR": 6530,
+              "basis": "Published total for semester 1"
+            },
+            {
+              "label": "Semester 2 total",
+              "amountINR": 4650,
+              "basis": "Published total for semester 2"
+            },
+            {
+              "label": "Semester 3 total",
+              "amountINR": 5950,
+              "basis": "Published total for semester 3"
+            },
+            {
+              "label": "Semester 4 total",
+              "amountINR": 4650,
+              "basis": "Published total for semester 4"
+            },
+            {
+              "label": "Semester 5 total",
+              "amountINR": 5500,
+              "basis": "Published total for semester 5"
+            },
+            {
+              "label": "Semester 6 total",
+              "amountINR": 4300,
+              "basis": "Published total for semester 6"
+            },
+            {
+              "label": "Practical/laboratory fee",
+              "amountINR": 700,
+              "basis": "Per paper, where applicable"
+            }
+          ],
+          "note": "Source explicitly says semester 7 and 8 fees will be notified separately. No total-degree fee inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-C-C-8308",
+        "name": "Pachhunga University College",
+        "city": "Aizawl",
+        "state": "Mizoram",
+        "ownership": "Government",
+        "website": "https://pucollege.edu.in/",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      }
+    }
+  ]
+}
