@@ -108,7 +108,7 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
     return (
         <nav ref={navRef} aria-label="Primary"
             onBlur={(event) => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) close(); }}
-            className="hidden min-w-0 flex-1 flex-wrap items-center justify-center gap-0.5 xl:flex">
+            className="hidden w-max flex-nowrap items-center justify-center gap-0.5 xl:flex">
             {items.map((item) => {
                 const hasChildren = item.children.length > 0;
                 const open = openId === item.id;
@@ -120,7 +120,7 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
                     close(true);
                 };
                 return (
-                    <div key={item.id} className="relative min-w-0 max-w-full"
+                    <div key={item.id} className="relative shrink-0"
                         onPointerEnter={(event) => {
                             if (event.pointerType !== 'mouse') return;
                             cancelClose();
@@ -147,18 +147,18 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
                                     show(item, 'explicit', event.key === 'ArrowDown' ? 'first' : 'last');
                                 }
                             }}
-                            className={cn('relative flex min-h-16 max-w-full min-w-0 items-center gap-1 px-2 py-2 text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2.5 2xl:text-[13.5px]',
+                            className={cn('relative flex min-h-16 items-center gap-1 whitespace-nowrap px-2 py-2 text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2.5 2xl:text-[13.5px]',
                                 active || open ? 'text-navy-700' : 'text-ink hover:text-navy-700')}>
-                            <span className="max-w-[11rem] min-w-0 break-words [overflow-wrap:anywhere]">{item.label}</span>
+                            <span className="whitespace-nowrap">{item.label}</span>
                             <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden />
                             {active && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-navy-700" aria-hidden />}
                         </button> : href ? <Link href={href} aria-current={isCurrentNavPage(item, pathname) ? 'page' : undefined}
                             target={item.openInNewTab ? '_blank' : undefined} rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                            className={cn('relative flex min-h-16 max-w-[12rem] min-w-0 items-center break-words px-2 py-2 text-[13px] font-semibold leading-tight [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2.5',
+                            className={cn('relative flex min-h-16 items-center whitespace-nowrap px-2 py-2 text-[13px] font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2.5',
                                 active ? 'text-navy-700' : 'text-ink hover:text-navy-700')}>
                             {item.label}
                             {active && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-navy-700" aria-hidden />}
-                        </Link> : <span className="flex min-h-16 items-center px-2 text-xs font-semibold text-ink-soft">{item.label}</span>}
+                        </Link> : <span className="flex min-h-16 items-center whitespace-nowrap px-2 text-xs font-semibold text-ink-soft">{item.label}</span>}
 
                         {hasChildren && open && (
                             <div id={panelId} role="group" aria-label={item.label} data-nav-panel

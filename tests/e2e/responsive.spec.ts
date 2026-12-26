@@ -53,6 +53,56 @@ test.describe('responsive layout', () => {
         });
     }
 
+
+    for (const width of [1280, 1440, 1536, 2048]) {
+        test('desktop navigation keeps every item on one row at ' + width + 'px', async ({ page }) => {
+            await page.setViewportSize({ width, height: 900 });
+            await gotoStable(page, '/');
+            const nav = page.getByRole('navigation', { name: /primary/i });
+            await expect(nav).toBeVisible();
+            await expect(page.getByRole('button', { name: /open menu/i })).toBeHidden();
+            const geometry = await nav.evaluate(element => {
+                const boxes = [...element.children].map(child => child.getBoundingClientRect());
+                return {
+                    count: boxes.length,
+                    rowSpread: Math.max(...boxes.map(box => box.top)) - Math.min(...boxes.map(box => box.top)),
+                    left: Math.min(...boxes.map(box => box.left)),
+                    right: Math.max(...boxes.map(box => box.right)),
+                    slot: element.parentElement!.parentElement!.getBoundingClientRect().toJSON(),
+                };
+            });
+            expect(geometry.count).toBeGreaterThan(0);
+            expect(geometry.rowSpread).toBeLessThanOrEqual(1);
+            expect(geometry.left).toBeGreaterThanOrEqual(geometry.slot.left - 1);
+            expect(geometry.right).toBeLessThanOrEqual(geometry.slot.right + 1);
+            await expectNoHorizontalOverflow(page, 'desktop header @ ' + width);
+        });
+    }
+
+
+    test('the full menu remains available if a desktop CMS navigation is too wide', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await gotoStable(page, '/');
+        const nav = page.getByRole('navigation', { name: /primary/i });
+        const opener = page.getByRole('button', { name: /open menu/i });
+        await expect(nav).toBeVisible();
+        await nav.evaluate(element => { element.parentElement!.style.minWidth = '2000px'; });
+        await expect(opener).toBeVisible();
+        await expect(nav).toBeHidden();
+        await opener.click();
+        const dialog = page.getByRole('dialog', { name: /site menu/i });
+        await expect(dialog).toBeVisible();
+        await expect(dialog.getByRole('navigation', { name: /mobile/i })).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+        await page.locator('nav[aria-label="Primary"]').evaluate(element => {
+            element.parentElement!.style.minWidth = '';
+        });
+        await expect(nav).toBeVisible();
+        await expect(opener).toBeHidden();
+        await expectNoHorizontalOverflow(page, 'desktop navigation after recovery');
+    });
+
     test('the mobile drawer opens and closes', async ({ page }) => {
         await page.setViewportSize({ width: 390, height: 844 });
         await gotoStable(page, '/');

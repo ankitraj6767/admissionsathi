@@ -48,6 +48,7 @@ function MobileNavGroups({ item, pathname, onNavigate }: {
 }
 
 interface MobileNavProps {
+    desktopFallback?: boolean;
     items: NavNode[];
     phone?: string;
     isAuthenticated: boolean;
@@ -63,7 +64,7 @@ export function MobileNav(props: MobileNavProps) {
     return <MobileNavForLocation key={pathname} {...props} pathname={pathname} />;
 }
 
-function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessionLoading, branding, pathname }: MobileNavProps & { pathname: string }) {
+function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessionLoading, branding, pathname, desktopFallback = false }: MobileNavProps & { pathname: string }) {
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState<string | null>(null);
     const [panel, setPanel] = useState<HTMLDivElement | null>(null);
@@ -76,10 +77,10 @@ function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessio
     useEffect(() => {
         if (!open) return;
         const media = window.matchMedia?.('(min-width: 1280px)');
-        const closeForDesktop = (event: MediaQueryListEvent) => { if (event.matches) close(); };
+        const closeForDesktop = (event: MediaQueryListEvent) => { if (event.matches && !desktopFallback) close(); };
         media?.addEventListener?.('change', closeForDesktop);
         return () => media?.removeEventListener?.('change', closeForDesktop);
-    }, [open, close]);
+    }, [open, close, desktopFallback]);
 
     const openMenu = () => {
         if (headerOverlayAlreadyOpen()) return;
@@ -95,12 +96,12 @@ function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessio
         <>
             <button type="button" ref={triggerRef} onClick={openMenu} aria-label="Open menu"
                 aria-controls={open ? menuId : undefined} aria-expanded={open} data-header-overlay-open={open} aria-haspopup="dialog"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-600 xl:hidden">
+                className={cn("inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-600", !desktopFallback && "xl:hidden")}>
                 <Menu className="h-5 w-5" aria-hidden />
             </button>
 
             {open ? <Portal>
-                <div data-header-overlay className="fixed inset-0 z-[70] xl:hidden">
+                <div data-header-overlay className={cn("fixed inset-0 z-[70]", !desktopFallback && "xl:hidden")}>
                     <button type="button" aria-hidden="true" tabIndex={-1} onClick={close}
                         className="absolute inset-0 bg-navy-900/45 backdrop-blur-[2px]" />
                     <div ref={setPanel} id={menuId} role="dialog" aria-modal="true" aria-label="Site menu" tabIndex={-1}

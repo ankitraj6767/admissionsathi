@@ -1,8 +1,9 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarCheck } from 'lucide-react';
 import { useSession } from 'next-auth/react';
+import { cn } from '@/lib/utils';
 import { isStaff } from '@/lib/auth/rbac';
 import type { BrandingConfig } from '@/lib/branding';
 import { filterNavForViewer, type NavNode } from '@/types/navigation';
@@ -22,6 +23,31 @@ export function HeaderNavigation({
     phone: string;
     branding: BrandingConfig;
 }) {
+    const navigationSlot = useRef<HTMLDivElement>(null);
+    const navigationContent = useRef<HTMLDivElement>(null);
+    const [desktopFallback, setDesktopFallback] = useState(false);
+
+    useEffect(() => {
+        const slot = navigationSlot.current;
+        const content = navigationContent.current;
+        if (!slot || !content) return;
+        // Keep every CMS link on a single row. If the complete row cannot
+        // fit beside the brand and actions, expose the full drawer instead.
+        const measure = () => {
+            const available = slot.clientWidth;
+            setDesktopFallback(slot.getClientRects().length > 0 && Math.ceil(content.getBoundingClientRect().width) > available);
+        };
+        measure();
+        const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+        observer?.observe(slot);
+        observer?.observe(content);
+        window.addEventListener('resize', measure);
+        return () => {
+            observer?.disconnect();
+            window.removeEventListener('resize', measure);
+        };
+    }, []);
+
     const items = useMemo(() => JSON.parse(menuJson) as NavNode[], [menuJson]);
     const { data: session, status } = useSession();
     const isAuthenticated = status === 'authenticated';
@@ -44,9 +70,15 @@ export function HeaderNavigation({
 
     return (
         <div className="header-shell flex min-h-16 min-w-0 items-center py-2 xl:py-0 justify-between gap-2 sm:gap-3">
-            <BrandLogo branding={branding} compact />
+            <div className="min-w-0 xl:max-w-[260px] xl:shrink-0">
+                <BrandLogo branding={branding} compact />
+            </div>
 
-            <DesktopNav items={visibleItems} />
+            <div ref={navigationSlot} className={cn('hidden min-w-0 flex-1 overflow-x-auto xl:block', desktopFallback && 'invisible overflow-hidden')}>
+                <div ref={navigationContent} className="mx-auto w-max">
+                    <DesktopNav key={desktopFallback ? 'hidden' : 'desktop'} items={visibleItems} />
+                </div>
+            </div>
 
             <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2">
                 <HeaderSearch />
@@ -62,6 +94,8 @@ export function HeaderNavigation({
                 </Link>
 
                 <MobileNav
+                    key={desktopFallback ? 'drawer' : 'responsive'}
+                    desktopFallback={desktopFallback}
                     items={visibleItems}
                     phone={phone}
                     isAuthenticated={isAuthenticated}
