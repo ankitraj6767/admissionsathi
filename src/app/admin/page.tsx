@@ -1,11 +1,13 @@
+import { Suspense } from 'react';
+import { AdminContentLoading } from '@/components/admin/admin-content-loading';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge, IconTile } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
 import { EventBarChart, LeadTrendChart, SourceBreakdownChart } from '@/components/admin/dashboard-charts-lazy';
 import { requireStaffPage } from '@/lib/auth/session';
-import { can } from '@/lib/auth/rbac';
-import { getOperationsDashboard } from '@/services/admin/operations-dashboard.service';
+import { can, type SessionActor } from '@/lib/auth/rbac';
+import { loadOperationsDashboardPanels } from '@/services/admin/operations-dashboard.service';
 import { formatDate, formatRelativeTime } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
@@ -58,51 +60,16 @@ function MetricCard({ metric }: { metric: Metric }) {
     );
 }
 
+type DashboardPanels = ReturnType<typeof loadOperationsDashboardPanels>;
+
 export default async function AdminDashboardPage() {
     const actor = await requireStaffPage();
-    const data = await getOperationsDashboard(actor);
-
-    const metrics: Metric[] = [
-        { label: 'Users', value: data.users, icon: 'Users', href: '/admin/users', tone: 'navy', detail: 'Registered accounts' },
-        { label: 'College records', value: data.collegeHealth === null ? null : data.collegeHealth?.total, icon: 'Building2', href: '/admin/colleges', tone: 'blue', detail: 'Published records · not a verification claim' },
-        { label: 'Courses', value: data.courses, icon: 'GraduationCap', href: '/admin/courses', tone: 'teal', detail: 'Published courses' },
-        { label: 'Exams', value: data.exams, icon: 'FileText', href: '/admin/exams', tone: 'purple', detail: 'Published exams' },
-        { label: 'New leads', value: data.leadMetrics === null ? null : data.leadMetrics?.newLeads, icon: 'Megaphone', href: '/admin/leads', tone: 'orange', detail: 'Awaiting lead follow-up' },
-        { label: 'Bookings', value: data.bookings === null ? null : data.bookings?.total, icon: 'CalendarCheck', href: '/admin/counselling', tone: 'green', detail: 'Total recorded sessions' },
-        { label: 'Predictor runs', value: data.predictors, icon: 'Target', href: '/admin/predictors', tone: 'pink', detail: 'Recorded predictor sessions' },
-        { label: 'Searches', value: data.searches === null ? null : data.searches?.total, icon: 'Search', href: '/admin/search', tone: 'navy', detail: 'Recorded search queries' },
-    ].filter((metric) => metric.value !== undefined);
-
-    const tasks = [
-        { label: 'Reviews to moderate', detail: 'Approve authentic student feedback', count: data.reviewsPending, icon: 'Star', href: '/admin/reviews?status=pending' },
-        { label: 'Draft / in-review articles', detail: 'Review readiness before publishing', count: data.articleDrafts, icon: 'FileText', href: '/admin/articles?status=draft' },
-        { label: 'Upcoming sessions', detail: 'Prepare for scheduled counselling', count: data.bookings === null ? null : data.bookings?.upcoming, icon: 'CalendarDays', href: '/admin/counselling' },
-        { label: 'Zero-result searches', detail: 'Identify gaps in catalogue coverage', count: data.searches === null ? null : data.searches?.zeroResults, icon: 'Search', href: '/admin/search' },
-    ].filter((task) => task.count !== undefined);
-
-    const recentContent = [
-        ...(data.recentColleges ?? []).map((record) => ({
-            id: String(record._id),
-            label: record.name,
-            status: record.status,
-            href: `/admin/colleges/${String(record._id)}`,
-            type: 'College',
-            updatedAt: new Date(record.updatedAt).toISOString(),
-        })),
-        ...(data.recentArticles ?? []).map((record) => ({
-            id: String(record._id),
-            label: record.title,
-            status: record.status,
-            href: `/admin/articles/${String(record._id)}`,
-            type: 'Article',
-            updatedAt: new Date(record.updatedAt).toISOString(),
-        })),
-    ].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)).slice(0, 7);
-
-    const hasRecentContentAccess = data.recentColleges !== undefined || data.recentArticles !== undefined;
     const hasAnalytics = can(actor, 'analytics.view');
     const hasLeadAccess = can(actor, 'lead.read');
-    const coverage = data.collegeHealth;
+    const hasContent = can(actor, 'college.read') || can(actor, 'article.read') || can(actor, 'exam.read');
+    const hasOverview = (['users.read', 'college.read', 'course.read', 'exam.read', 'lead.read', 'counselling.read', 'predictor.read', 'analytics.view', 'review.moderate', 'article.read'] as const)
+        .some(permission => can(actor, permission));
+    const panels = loadOperationsDashboardPanels(actor);
 
     return (
         <div className="mx-auto max-w-[1500px] space-y-6">
@@ -138,6 +105,49 @@ export default async function AdminDashboardPage() {
                 </div>
             </header>
 
+            {hasOverview ? <Suspense fallback={<AdminContentLoading label="Loading platform overview" height="h-44" />}>
+                <OverviewPanel dataPromise={panels.overview} />
+            </Suspense> : null}
+            {hasLeadAccess ? <Suspense fallback={<AdminContentLoading label="Loading student enquiry pipeline" />}>
+                <CrmPanel dataPromise={panels.crm} />
+            </Suspense> : null}
+            {hasContent ? <Suspense fallback={<AdminContentLoading label="Loading content and calendar" />}>
+                <ContentPanel dataPromise={panels.content} actor={actor} />
+            </Suspense> : null}
+            {hasAnalytics ? <Suspense fallback={<AdminContentLoading label="Loading discovery performance" />}>
+                <AnalyticsPanel dataPromise={panels.analytics} />
+            </Suspense> : null}
+            {!hasOverview ? (
+                <SectionCard title="Your workspace" icon="Shield" description="Modules available to your role are shown in the admin navigation.">
+                    <p className="text-sm text-ink-soft">You have no access to dashboard metrics. Ask an administrator if you need additional module permissions.</p>
+                </SectionCard>
+            ) : null}
+        </div>
+    );
+}
+
+async function OverviewPanel({ dataPromise }: { dataPromise: DashboardPanels['overview'] }) {
+    const data = await dataPromise;
+    const metrics: Metric[] = [
+        { label: 'Users', value: data.users, icon: 'Users', href: '/admin/users', tone: 'navy', detail: 'Registered accounts' },
+        { label: 'College records', value: data.collegeHealth === null ? null : data.collegeHealth?.total, icon: 'Building2', href: '/admin/colleges', tone: 'blue', detail: 'Published records · not a verification claim' },
+        { label: 'Courses', value: data.courses, icon: 'GraduationCap', href: '/admin/courses', tone: 'teal', detail: 'Published courses' },
+        { label: 'Exams', value: data.exams, icon: 'FileText', href: '/admin/exams', tone: 'purple', detail: 'Published exams' },
+        { label: 'New leads', value: data.leadMetrics === null ? null : data.leadMetrics?.newLeads, icon: 'Megaphone', href: '/admin/leads', tone: 'orange', detail: 'Awaiting lead follow-up' },
+        { label: 'Bookings', value: data.bookings === null ? null : data.bookings?.total, icon: 'CalendarCheck', href: '/admin/counselling', tone: 'green', detail: 'Total recorded sessions' },
+        { label: 'Predictor runs', value: data.predictors, icon: 'Target', href: '/admin/predictors', tone: 'pink', detail: 'Recorded predictor sessions' },
+        { label: 'Searches', value: data.searches === null ? null : data.searches?.total, icon: 'Search', href: '/admin/search', tone: 'navy', detail: 'Recorded search queries' },
+    ].filter((metric) => metric.value !== undefined);
+
+    const tasks = [
+        { label: 'Reviews to moderate', detail: 'Approve authentic student feedback', count: data.reviewsPending, icon: 'Star', href: '/admin/reviews?status=pending' },
+        { label: 'Draft / in-review articles', detail: 'Review readiness before publishing', count: data.articleDrafts, icon: 'FileText', href: '/admin/articles?status=draft' },
+        { label: 'Upcoming sessions', detail: 'Prepare for scheduled counselling', count: data.bookings === null ? null : data.bookings?.upcoming, icon: 'CalendarDays', href: '/admin/counselling' },
+        { label: 'Zero-result searches', detail: 'Identify gaps in catalogue coverage', count: data.searches === null ? null : data.searches?.zeroResults, icon: 'Search', href: '/admin/search' },
+    ].filter((task) => task.count !== undefined);
+
+    const coverage = data.collegeHealth;
+    return <>
             {metrics.length > 0 ? (
                 <section aria-labelledby="operations-overview">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -210,7 +220,12 @@ export default async function AdminDashboardPage() {
                 ) : null}
             </div>
 
-            {hasLeadAccess ? (
+    </>;
+}
+
+async function CrmPanel({ dataPromise }: { dataPromise: DashboardPanels['crm'] }) {
+    const data = await dataPromise;
+    return (
                 <section aria-labelledby="operations-crm" className="space-y-3">
                     <h2 id="operations-crm" className="font-display text-lg font-extrabold text-navy-800">Student enquiry pipeline</h2>
                     <div className="grid gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
@@ -241,9 +256,32 @@ export default async function AdminDashboardPage() {
                         )}
                     </SectionCard>
                 </section>
-            ) : null}
+    );
+}
 
-            {hasRecentContentAccess || data.examDates !== undefined ? (
+async function ContentPanel({ dataPromise, actor }: { dataPromise: DashboardPanels['content']; actor: SessionActor }) {
+    const data = await dataPromise;
+    const recentContent = [
+        ...(data.recentColleges ?? []).map((record) => ({
+            id: String(record._id),
+            label: record.name,
+            status: record.status,
+            href: `/admin/colleges/${String(record._id)}`,
+            type: 'College',
+            updatedAt: new Date(record.updatedAt).toISOString(),
+        })),
+        ...(data.recentArticles ?? []).map((record) => ({
+            id: String(record._id),
+            label: record.title,
+            status: record.status,
+            href: `/admin/articles/${String(record._id)}`,
+            type: 'Article',
+            updatedAt: new Date(record.updatedAt).toISOString(),
+        })),
+    ].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)).slice(0, 7);
+
+    const hasRecentContentAccess = data.recentColleges !== undefined || data.recentArticles !== undefined;
+    return (
                 <section aria-labelledby="operations-content" className="space-y-3">
                     <h2 id="operations-content" className="font-display text-lg font-extrabold text-navy-800">Content & calendar</h2>
                     <div className="grid gap-4 xl:grid-cols-2">
@@ -291,9 +329,12 @@ export default async function AdminDashboardPage() {
                         ) : null}
                     </div>
                 </section>
-            ) : null}
+    );
+}
 
-            {hasAnalytics ? (
+async function AnalyticsPanel({ dataPromise }: { dataPromise: DashboardPanels['analytics'] }) {
+    const data = await dataPromise;
+    return (
                 <section aria-labelledby="operations-analytics" className="space-y-3">
                     <h2 id="operations-analytics" className="font-display text-lg font-extrabold text-navy-800">Discovery performance</h2>
                     <div className="grid gap-4 xl:grid-cols-2">
@@ -314,13 +355,5 @@ export default async function AdminDashboardPage() {
                         </SectionCard>
                     </div>
                 </section>
-            ) : null}
-
-            {metrics.length === 0 && tasks.length === 0 && !hasRecentContentAccess && data.examDates === undefined ? (
-                <SectionCard title="Your workspace" icon="Shield" description="Modules available to your role are shown in the admin navigation.">
-                    <p className="text-sm text-ink-soft">You have no access to dashboard metrics. Ask an administrator if you need additional module permissions.</p>
-                </SectionCard>
-            ) : null}
-        </div>
     );
 }

@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { AdminPageLauncher } from '@/components/admin/admin-page-launcher';
 import { visibleAdminNavigation } from '@/lib/admin/navigation';
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ prefetch: vi.fn() }) }));
+
 describe('admin page launcher accessibility', () => {
     it('focuses search, filters live-permission links, supports arrows and restores focus on Escape', () => {
         const onClose = vi.fn();

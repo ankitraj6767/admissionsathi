@@ -144,23 +144,29 @@ const getSearchMetrics = cached(
     cacheOptions,
 );
 
-/** Authorize each query before initiating it. No actor-specific data enters a cache. */
-export async function getOperationsDashboard(actor: Pick<SessionActor, 'permissions'>) {
-    const [
-        users, collegeHealth, courses, exams, leadMetrics, bookings, predictors, searches,
-        reviewsPending, articleDrafts, trend, sources, recentLeads, events, topPages,
-        examDates, recentColleges, recentArticles,
-    ] = await Promise.all([
+/**
+ * Start permission-scoped reads together, but expose independent panel promises.
+ * A slow analytics aggregation must not keep the action inbox or current
+ * catalogue counts hidden. These promise objects are request-local, never a
+ * shared cache of an actor or private records.
+ */
+export function loadOperationsDashboardPanels(actor: Pick<SessionActor, 'permissions'>) {
+    const leadMetrics = permittedRead(actor, 'lead.read', getLeadMetrics);
+    const overview = Promise.all([
         permittedRead(actor, 'users.read', countUsersForDashboard),
         permittedRead(actor, 'college.read', getCollegeHealth),
         permittedRead(actor, 'course.read', countCoursesForDashboard),
         permittedRead(actor, 'exam.read', countExamsForDashboard),
-        permittedRead(actor, 'lead.read', getLeadMetrics),
+        leadMetrics,
         permittedRead(actor, 'counselling.read', getBookingMetrics),
         permittedRead(actor, 'predictor.read', countPredictorsForDashboard),
         permittedRead(actor, 'analytics.view', getSearchMetrics),
         permittedRead(actor, 'review.moderate', countPendingReviewsForDashboard),
         permittedRead(actor, 'article.read', countDraftArticlesForDashboard),
+    ]).then(([users, collegeHealth, courses, exams, leadMetrics, bookings, predictors, searches, reviewsPending, articleDrafts]) =>
+        ({ users, collegeHealth, courses, exams, leadMetrics, bookings, predictors, searches, reviewsPending, articleDrafts }));
+    const crm = Promise.all([
+        leadMetrics,
         permittedRead(actor, 'lead.read', () => leadTrend(14)),
         permittedRead(actor, 'lead.read', () => leadCountsBySource(30)),
         permittedRead(actor, 'lead.read', async () =>
@@ -170,18 +176,23 @@ export async function getOperationsDashboard(actor: Pick<SessionActor, 'permissi
                 source: lead.source,
                 status: lead.status,
                 createdAt: new Date(lead.createdAt).toISOString(),
-            })),
-        ),
-        permittedRead(actor, 'analytics.view', () => getEventCounts(30)),
-        permittedRead(actor, 'analytics.view', () => getTopPages(30, 8)),
+            }))),
+    ]).then(([leadMetrics, trend, sources, recentLeads]) => ({ leadMetrics, trend, sources, recentLeads }));
+    const content = Promise.all([
         permittedRead(actor, 'exam.read', () => listUpcomingExamDates(6).then(toPlain)),
         permittedRead(actor, 'college.read', () => listRecentlyUpdatedColleges(5).then(toPlain)),
         permittedRead(actor, 'article.read', () => listRecentlyUpdatedArticles(5).then(toPlain)),
-    ]);
+    ]).then(([examDates, recentColleges, recentArticles]) => ({ examDates, recentColleges, recentArticles }));
+    const analytics = Promise.all([
+        permittedRead(actor, 'analytics.view', () => getEventCounts(30)),
+        permittedRead(actor, 'analytics.view', () => getTopPages(30, 8)),
+    ]).then(([events, topPages]) => ({ events, topPages }));
+    return { overview, crm, content, analytics };
+}
 
-    return {
-        users, collegeHealth, courses, exams, leadMetrics, bookings, predictors, searches,
-        reviewsPending, articleDrafts, trend, sources, recentLeads, events, topPages,
-        examDates, recentColleges, recentArticles,
-    };
+/** Authorize each query before initiating it. No actor-specific data enters a cache. */
+export async function getOperationsDashboard(actor: Pick<SessionActor, 'permissions'>) {
+    const panels = loadOperationsDashboardPanels(actor);
+    const [overview, crm, content, analytics] = await Promise.all([panels.overview, panels.crm, panels.content, panels.analytics]);
+    return { ...overview, ...crm, ...content, ...analytics };
 }

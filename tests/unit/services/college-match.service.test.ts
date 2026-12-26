@@ -3,6 +3,8 @@ import { markReadFailure } from '@/lib/db-read-context';
 import { loadMatchCatalogueReferences, listMatchedColleges } from '@/db/repositories/college-match.repository';
 import { getCollegeMatchPageData } from '@/services/college-match.service';
 
+vi.mock('next/cache', () => ({ unstable_cache: (load: unknown) => load }));
+
 vi.mock('@/db/repositories/college-match.repository', () => ({
     loadMatchCatalogueReferences: vi.fn(),
     listMatchedColleges: vi.fn(),

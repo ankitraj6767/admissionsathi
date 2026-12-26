@@ -574,24 +574,20 @@ Two rules follow, and every cached loader in `src/services` obeys one of them:
 
 ### Connection warmup (`src/instrumentation.ts`)
 
-A fresh Node process used to spend about 3.5s before it could answer anything, and that cost landed on whichever page the first visitor opened. Measured against Atlas: `mongoose.connect` 1457ms (SRV lookup, TLS, SCRAM), first admin ping 119ms, **first model query 1958ms** — the handshake for a second pool socket — then 91ms for every query after. Nothing in the application was slow; the connection was simply established lazily, inside a request.
+Local long-lived Node instances warm one connection and register models on startup; failures are logged without preventing an otherwise usable public shell. On Vercel, eager startup connections previously delayed even cache hits, so instrumentation skips warmup there and a real database read opens the shared Mongoose connection on demand. Demand-opened sockets use `minPoolSize: 0`; production automatic index creation is disabled.
 
-`register()` now connects, imports the model registry and issues four concurrent pings at startup, which forces `minPoolSize` sockets through their handshakes before any request arrives. It logs `startup.db_warmed` with the elapsed time and never throws: if Atlas is unreachable the first request behaves exactly as it did before the hook existed.
-
-This is why `minPoolSize` is 5 in production and 3 in development rather than 0 — an idle-reaped pool would make the next navigation pay the handshake again.
+The Atlas primary is in AWS `ap-south-1` (Mumbai). Pin the production Vercel functions to `bom1` in `vercel.json` and verify the actual deployed region and database connectivity. This avoids transcontinental database round trips.
 
 ### Navigation performance
 
-Every route under `(public)` renders per request, because `SiteHeader` reads the session. Partial Prerendering is not available as a shortcut: `experimental.ppr` was merged into `cacheComponents` in Next.js 16, which requires every cached read to move to `'use cache'` and every `revalidate` export to become a `cacheLife` profile.
+The public header renders cached, viewer-independent branding/navigation from the server and resolves visible session state client-side. Canonical published pages can therefore be prerendered without sharing a personalized server response. Dynamic or filtered pages remain live. Public cache loaders reject unhealthy reads, and published catalogue data remains separate from per-user state.
 
-The cost of a navigation is therefore whatever the page's uncached queries cost, and four mechanisms keep that near zero:
+- **Data cache:** public settings, menus, geo links, and catalogue data use tagged bounded reads. Arbitrary query shapes and authenticated data do not enter the shared cache.
+- **Streaming:** public loading boundaries and the college-match page show a real shell before catalogue reads. Authorized admin list and dashboard panels stream independently. A loading skeleton is not a completed page.
+- **Router prefetch:** native AUTO prefetch is limited to reviewed canonical public index routes. Other approved catalogue/detail links require deliberate intent; query strings, private/account/admin routes and external or capability URLs never use the public prefetch policy. Admin sidebar intent can warm only its authorized AUTO loading shell, not a full dynamic record request.
+- **Freshness:** dynamic route stale time remains zero; static router cache remains 30 seconds. No cross-request authorization cache or ISR is introduced.
 
-- **Data cache for anything shared.** Chrome that renders on every page (settings, both menus, the footer's SEO links) and the homepage panels are all tagged, cached reads, so a warm public page performs no database round trips at all.
-- **Startup connection warmup**, above.
-- **Suspense boundaries that let the shell flush.** Without one, the server sends nothing until the slowest query resolves, so a fresh page load has no first paint to show. The `(index)` loading states and the college layout's boundary bring time-to-first-byte down to 10-25ms on a cold cache; the content then streams in. They also make prefetching worthwhile — a dynamic route with no boundary gives the router nothing to store.
-- **`experimental.staleTimes` and `experimental.dynamicOnHover` (`next.config.ts`).** Dynamic pages are refreshed on navigation and full prefetches stay fresh for 30 seconds, so an outage screen cannot remain in the browser for five to ten minutes. Public service results use the server data cache. High-volume link groups prefetch the complete destination on hover, keyboard focus, or touch instead of requesting every visible destination.
-
-Measured locally against Atlas with `next start`. Warm cache: homepage 23ms, `/colleges` 122ms (11ms to first byte), a college tab 19ms, `/predictors` 16ms. Cold process **and** empty data cache — the true first-visitor case: listing pages 16-23ms to first byte and 100-220ms complete, detail pages 190-490ms. Before this work the first request to a route cost 3-4s.
+See [navigation performance baseline and verification](performance-navigation.md) for measured live baseline timings and the distinction between warm navigation and complete uncached data loading. Do not treat older local render timings as production browser navigation measurements.
 
 ## Homepage sections
 

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 const mock = vi.hoisted(() => ({ require: vi.fn(), read: vi.fn(), list: vi.fn(), count: vi.fn(), redirect: vi.fn() }));
 vi.mock('@/lib/auth/session', () => ({ requirePermissionPage: mock.require }));
@@ -27,8 +27,11 @@ describe('authorized review screens use dedicated workflow', () => {
         mock.require.mockResolvedValue(actor);
         mock.list.mockResolvedValue({ items: [], total: 0, page: 1, pageSize: 20, totalPages: 1 });
         mock.count.mockResolvedValue({});
-        render(await AdminResourceList({ params: Promise.resolve({ resource: 'reviews' }), searchParams: Promise.resolve({}) }));
-        expect(screen.getByText('Generic write: false / delete: false')).toBeInTheDocument();
+        // The route now streams the records after the authorized heading.
+        await act(async () => {
+            render(await AdminResourceList({ params: Promise.resolve({ resource: 'reviews' }), searchParams: Promise.resolve({}) }));
+        });
+        expect(await screen.findByText('Generic write: false / delete: false')).toBeInTheDocument();
         expect(screen.queryByText('New review')).toBeNull();
         await expect(AdminResourceCreate({ params: Promise.resolve({ resource: 'reviews' }) })).rejects.toThrow('REDIRECT:/admin/reviews');
     });

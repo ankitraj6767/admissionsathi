@@ -5,6 +5,7 @@ import {
 } from '@/db/repositories/college-match.repository';
 import { logger } from '@/lib/logger';
 import { withHealthyReads } from '@/lib/db-read-context';
+import { CACHE_TAGS, CACHE_TTL, cached } from '@/lib/cache';
 import {
     budgetStatus, EMPTY_MATCH_OPTIONS, getVerifiedAnnualFee, MATCH_MAX_PAGE,
     MATCH_PAGE_SIZE, parseCollegeMatchQuery, validateCollegeMatchPreferences,
@@ -34,11 +35,19 @@ function toMatchOptions(references: MatchCatalogueReferences): MatchOptions {
     };
 }
 
+// Public catalogue references have a bounded, query-independent key. Changes
+// to colleges, geography and categories invalidate it. Arbitrary preference
+// queries remain live and never create persistent cache keys.
+const getMatchReferences = cached(loadMatchCatalogueReferences, ['college-match-references-v1'], {
+    tags: [CACHE_TAGS.colleges, CACHE_TAGS.geo, CACHE_TAGS.courseCategories],
+    revalidate: CACHE_TTL.short,
+});
+
 export async function getCollegeMatchPageData(params: MatchQueryParams): Promise<CollegeMatchPageData> {
     const query = parseCollegeMatchQuery(params);
     let references: MatchCatalogueReferences;
     try {
-        references = await withHealthyReads(loadMatchCatalogueReferences);
+        references = await withHealthyReads(getMatchReferences);
     } catch {
         logger.warn('college_match.references_unavailable');
         return { query, options: EMPTY_MATCH_OPTIONS, issues: [], result: null, unavailable: true };

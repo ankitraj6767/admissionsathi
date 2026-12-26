@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdminShell } from '@/components/admin/admin-shell';
 import { DEFAULT_BRANDING } from '@/lib/branding';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/admin/exams' }));
+vi.mock('next/navigation', () => ({ usePathname: () => '/admin/exams', useRouter: () => ({ prefetch: vi.fn() }) }));
 vi.mock('@/actions/auth.actions', () => ({ signOutAction: vi.fn() }));
 const props = {
     actor: { name: 'Exam Reader', email: 'reader@example.invalid', roles: ['content_editor'], permissions: ['exam.read'] },

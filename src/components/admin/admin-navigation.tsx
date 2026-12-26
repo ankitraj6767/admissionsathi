@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { ChevronDown, ChevronLeft } from 'lucide-react';
-import { IntentLink as Link } from '@/components/ui/intent-link';
+import { AdminRouteLink as Link } from './admin-route-link';
 import { BrandLogo } from '@/components/layout/brand-logo';
 import { Icon } from '@/components/ui/icon';
 import { cn } from '@/lib/utils';

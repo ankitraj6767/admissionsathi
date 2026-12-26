@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { IntentLink as Link } from '@/components/ui/intent-link';
+import { AdminRouteLink as Link } from './admin-route-link';
 import { Icon } from '@/components/ui/icon';
 import { searchAdminNavigation } from '@/lib/admin/navigation';
 import type { AdminNavGroup } from '@/config/admin-nav';

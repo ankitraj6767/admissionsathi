@@ -12,6 +12,7 @@ import type { BrandingConfig } from '@/lib/branding';
 import { AdminNavigation, type AdminNavBadges } from './admin-navigation';
 import { AdminPageLauncher } from './admin-page-launcher';
 import { AdminDialog } from './admin-dialog';
+import { AdminRouteLink } from './admin-route-link';
 
 export interface AdminShellProps {
     actor: { name: string; email: string; roles: string[]; permissions: string[] };
@@ -117,10 +118,10 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                                 className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line px-2.5 text-xs font-semibold text-ink hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500">
                                 <Icon name="ExternalLink" className="h-4 w-4" /><span className="hidden md:inline">View site</span>
                             </Link>
-                            {actor.permissions.includes('notification.manage') ? <Link href="/admin/notifications" aria-label="Notifications"
+                            {actor.permissions.includes('notification.manage') ? <AdminRouteLink href="/admin/notifications" aria-label="Notifications"
                                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line text-ink-soft hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
                                 <Icon name="BellRing" className="h-4 w-4" />
-                            </Link> : null}
+                            </AdminRouteLink> : null}
                             <div className="flex min-w-0 items-center gap-1 rounded-xl border border-line p-1 sm:gap-2 sm:px-2">
                                 <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-[10px] font-bold text-white">{initials(actor.name)}</span>
                                 <span className="hidden min-w-0 leading-tight sm:block">
