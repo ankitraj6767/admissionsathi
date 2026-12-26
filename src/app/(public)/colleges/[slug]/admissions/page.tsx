@@ -1,3 +1,4 @@
+import { VocationalProgrammeEvidence } from '@/components/colleges/vocational-programme-evidence';
 import { TeacherSocialProgrammeEvidence } from '@/components/colleges/teacher-social-programme-evidence';
 import { GeneralDegreeProgrammeEvidence } from '@/components/colleges/general-degree-programme-evidence';
 import { DesignAgricultureProgrammeEvidence } from '@/components/colleges/design-agriculture-programme-evidence';
@@ -63,6 +64,7 @@ export default async function CollegeAdmissionsPage({
             <DesignAgricultureProgrammeEvidence college={college} view="admissions" />
             <GeneralDegreeProgrammeEvidence college={college} view="admissions" />
             <TeacherSocialProgrammeEvidence college={college} view="admissions" />
+            <VocationalProgrammeEvidence college={college} view="admissions" />
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Application guide</p>

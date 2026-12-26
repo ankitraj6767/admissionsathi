@@ -2,10 +2,10 @@ import {SectionCard} from '@/components/shared/content-blocks';
 import {nonrankedCampusMediaReviewedOn,type NonrankedCampusMediaReference} from '@/lib/nonranked-campus-references';
 
 const labels:Record<string,string>={'photo-document':'Official photo document','photo-gallery':'Official campus photo page','campus-tour-page':'Official virtual-tour reference','institution-video-page':'Official institutional video reference'};
-export function NonrankedCampusMediaPanel({rows}:{rows:readonly NonrankedCampusMediaReference[]}){
+export function NonrankedCampusMediaPanel({rows,reviewedOn=nonrankedCampusMediaReviewedOn}:{rows:readonly NonrankedCampusMediaReference[];reviewedOn?:string}){
     if(!rows.length)return null;
     return <SectionCard title="Official campus gallery and tour references" icon="Compass">
-        <p className="text-sm leading-relaxed text-ink-soft">Explore original institution pages and historical photo publications. No image reuse licence is verified in this source set; no photo, video or player is copied, embedded or automatically loaded here. Source images and tours do not establish present-day amenities, access or availability. Reviewed <time dateTime={nonrankedCampusMediaReviewedOn}>{nonrankedCampusMediaReviewedOn}</time>.</p>
+        <p className="text-sm leading-relaxed text-ink-soft">Explore original institution pages and historical photo publications. No image reuse licence is verified in this source set; no photo, video or player is copied, embedded or automatically loaded here. Source images and tours do not establish present-day amenities, access or availability. Reviewed <time dateTime={reviewedOn}>{reviewedOn}</time>.</p>
         <div className="mt-3 grid min-w-0 gap-3">
             {rows.map(row=><article key={row.sourceId} className="min-w-0 rounded-xl border border-line bg-white p-4">
                 <p className="text-xs font-bold text-ink-soft">{labels[row.kind]}</p>

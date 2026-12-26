@@ -18,6 +18,7 @@ const publicChecks = [
     ['/official-exam-catalogue', 'issuer'],
     ['/official-exam-catalogue/karnataka-ugcet', 'Official source preview', true],
     ['/official-exam-catalogue/cg-pet', 'Official source preview', true],
+    ['/official-exam-calendar', 'Exam source calendar'],
     ['/official-exam-resources', 'Official'],
     ['/career-explorer', 'Career explorer'],
     ['/scholarship-finder', 'Scholarship'],

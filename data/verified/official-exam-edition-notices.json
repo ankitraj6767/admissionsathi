@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "records": [
+    {
+      "slug": "uid-dat",
+      "baseYear": 2026,
+      "examYear": 2027,
+      "kind": "newer-edition",
+      "sourceUrl": "https://uid.edu.in/admission/",
+      "sourceSha256": "0fae249d0fb141200ecd36673a59a3002e67a1e65a3f377023079954326bad23",
+      "summary": "UID 2027–28 Tier I online design aptitude test is on January 3 and 4. Tier II varies by campus: Ahmedabad offline Situation Test/Portfolio Evaluation March–April 2027; NCR/Bengaluru online Portfolio Evaluation/Personal Interview January 2027 or offline Situation Test/Portfolio Evaluation April 2027. Exact Tier II days are not specified. General-category route requires passing the two-tier process and minimum 50% aggregate last qualifying examination; other applicant routes differ. Check campus-specific requirements and the issuer source; 2027 scholarship details are not announced here.",
+      "events": [
+        {
+          "key": "tier-one",
+          "event": "Tier I online UID DAT",
+          "date": "2027-01-03",
+          "endDate": "2027-01-04",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cmi-entrance",
+      "baseYear": 2027,
+      "examYear": 2027,
+      "kind": "date-precision",
+      "sourceUrl": "https://www.cmi.ac.in//admissions/",
+      "sourceSha256": "601b422acf9537cb8512940dc4ae01da0a8739b62b546b42df426e814c3172a9",
+      "summary": "Issuer confirms 14:00 start for the already recorded May 15 entrance date. Application opening is described as around March 1, 2027, with further details by February; no exact application day is asserted. BS (Hons) has one common entrance; postgraduate and doctoral routes and stated exemptions remain programme-specific. Fees on the site refer to the 2026 brochure, not assumed 2027.",
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2027-05-15T14:00:00+05:30",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

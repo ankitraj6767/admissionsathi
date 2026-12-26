@@ -1,0 +1,1864 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "title": "Diploma in Engineering — Electronics and Communication Engineering",
+          "unit": "Engineering diploma · direct entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 direct diploma entry per dated brochure.",
+          "eligibility": "HSLC or equivalent: 40% aggregate and 40% in Science, Maths/Advanced Maths and English combined; 5% relaxation SC/ST/PwD. Age 1 Aug 2026: OPEN/OBC 19, SC/ST/PwD 24, female 22.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "url": "https://admission.cit.ac.in/diploma",
+              "sha256": "64f5e760ad0cda83cc213358c5c8bcf19bf494c3115f1c992aecfd1637076e60",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Dated brochure direct intake; not lateral capacity/current vacancies. Generic live diploma page mentions PAT, but the specific 2026 brochure identifies CITKEE; confirm any separately issued PAT route."
+        },
+        {
+          "title": "Diploma in Engineering — Electronics and Communication Engineering",
+          "unit": "Engineering diploma · lateral entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "Entry to semester 3 of diploma",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 lateral entry to semester 3. Brochure specifies supernumerary up to 10% intake.",
+          "eligibility": "10+2 with listed science/technical/vocational subjects, or 10th plus 2-year ITI as specified. Age 1 Aug 2026: maximum 40 years general, 45 SC/ST/PwD, 43 OBC/female.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Three lateral seats printed for this branch, not added to current live vacancies or treated as a separate award."
+        },
+        {
+          "title": "Diploma in Engineering — Computer Science and Engineering",
+          "unit": "Engineering diploma · direct entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 direct diploma entry per dated brochure.",
+          "eligibility": "HSLC or equivalent: 40% aggregate and 40% in Science, Maths/Advanced Maths and English combined; 5% relaxation SC/ST/PwD. Age 1 Aug 2026: OPEN/OBC 19, SC/ST/PwD 24, female 22.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "url": "https://admission.cit.ac.in/diploma",
+              "sha256": "64f5e760ad0cda83cc213358c5c8bcf19bf494c3115f1c992aecfd1637076e60",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Dated brochure direct intake; not lateral capacity/current vacancies. Generic live diploma page mentions PAT, but the specific 2026 brochure identifies CITKEE; confirm any separately issued PAT route."
+        },
+        {
+          "title": "Diploma in Engineering — Computer Science and Engineering",
+          "unit": "Engineering diploma · lateral entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "Entry to semester 3 of diploma",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 lateral entry to semester 3. Brochure specifies supernumerary up to 10% intake.",
+          "eligibility": "10+2 with listed science/technical/vocational subjects, or 10th plus 2-year ITI as specified. Age 1 Aug 2026: maximum 40 years general, 45 SC/ST/PwD, 43 OBC/female.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Three lateral seats printed for this branch, not added to current live vacancies or treated as a separate award."
+        },
+        {
+          "title": "Diploma in Engineering — Control and Instrumentation",
+          "unit": "Engineering diploma · direct entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 direct diploma entry per dated brochure.",
+          "eligibility": "HSLC or equivalent: 40% aggregate and 40% in Science, Maths/Advanced Maths and English combined; 5% relaxation SC/ST/PwD. Age 1 Aug 2026: OPEN/OBC 19, SC/ST/PwD 24, female 22.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "url": "https://admission.cit.ac.in/diploma",
+              "sha256": "64f5e760ad0cda83cc213358c5c8bcf19bf494c3115f1c992aecfd1637076e60",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Dated brochure direct intake; not lateral capacity/current vacancies. Generic live diploma page mentions PAT, but the specific 2026 brochure identifies CITKEE; confirm any separately issued PAT route."
+        },
+        {
+          "title": "Diploma in Engineering — Control and Instrumentation",
+          "unit": "Engineering diploma · lateral entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "Entry to semester 3 of diploma",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 lateral entry to semester 3. Brochure specifies supernumerary up to 10% intake.",
+          "eligibility": "10+2 with listed science/technical/vocational subjects, or 10th plus 2-year ITI as specified. Age 1 Aug 2026: maximum 40 years general, 45 SC/ST/PwD, 43 OBC/female.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Three lateral seats printed for this branch, not added to current live vacancies or treated as a separate award."
+        },
+        {
+          "title": "Diploma in Engineering — Food Processing Technology",
+          "unit": "Engineering diploma · direct entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 direct diploma entry per dated brochure.",
+          "eligibility": "HSLC or equivalent: 40% aggregate and 40% in Science, Maths/Advanced Maths and English combined; 5% relaxation SC/ST/PwD. Age 1 Aug 2026: OPEN/OBC 19, SC/ST/PwD 24, female 22.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "url": "https://admission.cit.ac.in/diploma",
+              "sha256": "64f5e760ad0cda83cc213358c5c8bcf19bf494c3115f1c992aecfd1637076e60",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Dated brochure direct intake; not lateral capacity/current vacancies. Generic live diploma page mentions PAT, but the specific 2026 brochure identifies CITKEE; confirm any separately issued PAT route."
+        },
+        {
+          "title": "Diploma in Engineering — Food Processing Technology",
+          "unit": "Engineering diploma · lateral entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "Entry to semester 3 of diploma",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 lateral entry to semester 3. Brochure specifies supernumerary up to 10% intake.",
+          "eligibility": "10+2 with listed science/technical/vocational subjects, or 10th plus 2-year ITI as specified. Age 1 Aug 2026: maximum 40 years general, 45 SC/ST/PwD, 43 OBC/female.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Three lateral seats printed for this branch, not added to current live vacancies or treated as a separate award."
+        },
+        {
+          "title": "Diploma in Engineering — Civil Engineering",
+          "unit": "Engineering diploma · direct entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 direct diploma entry per dated brochure.",
+          "eligibility": "HSLC or equivalent: 40% aggregate and 40% in Science, Maths/Advanced Maths and English combined; 5% relaxation SC/ST/PwD. Age 1 Aug 2026: OPEN/OBC 19, SC/ST/PwD 24, female 22.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "url": "https://admission.cit.ac.in/diploma",
+              "sha256": "64f5e760ad0cda83cc213358c5c8bcf19bf494c3115f1c992aecfd1637076e60",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Dated brochure direct intake; not lateral capacity/current vacancies. Generic live diploma page mentions PAT, but the specific 2026 brochure identifies CITKEE; confirm any separately issued PAT route."
+        },
+        {
+          "title": "Diploma in Engineering — Civil Engineering",
+          "unit": "Engineering diploma · lateral entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "Entry to semester 3 of diploma",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 lateral entry to semester 3. Brochure specifies supernumerary up to 10% intake.",
+          "eligibility": "10+2 with listed science/technical/vocational subjects, or 10th plus 2-year ITI as specified. Age 1 Aug 2026: maximum 40 years general, 45 SC/ST/PwD, 43 OBC/female.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Three lateral seats printed for this branch, not added to current live vacancies or treated as a separate award."
+        },
+        {
+          "title": "Diploma in Animation & Multimedia Technology (AMT)",
+          "unit": "Animation & multimedia · direct entry",
+          "award": "Diploma",
+          "reportedMode": null,
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "CITKEE 2026 direct AMT route in dated brochure.",
+          "eligibility": "10th/SSC minimum 40% (5% relaxation SC/ST/PwD); age on 1 Aug 2026 maximum 19 OPEN/OBC, 24 SC/ST/PwD, 22 female.",
+          "admissionSources": [
+            {
+              "url": "https://citkresult.cit.ac.in/files/doc/prospectus-2026-27.pdf",
+              "sha256": "b5cb0c7ed015a03773eaca034fe8785bbacdff4e36b8514c24282add764a827c",
+              "method": "pdf",
+              "pages": [
+                6,
+                9,
+                12
+              ]
+            },
+            {
+              "url": "https://admission.cit.ac.in/diploma",
+              "sha256": "64f5e760ad0cda83cc213358c5c8bcf19bf494c3115f1c992aecfd1637076e60",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": null
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Diploma (engineering and AMT) counselling-admission amounts",
+          "scope": [
+            "Diploma (Engineering and AMT)"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://citkresult.cit.ac.in/documents/1st-counselling-notice-2026.pdf",
+            "sha256": "995e396a21bc70dd4a1e18722bb93c936656adbe7077103e6b164447d96e05ac",
+            "method": "pdf",
+            "pages": [
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "GEN/OBC-NCL/EWS academic admission fee",
+              "amountINR": 19000,
+              "basis": "At 2026 first-round counselling/admission"
+            },
+            {
+              "label": "SC/ST/PwD academic admission fee",
+              "amountINR": 13000,
+              "basis": "At 2026 first-round counselling/admission"
+            },
+            {
+              "label": "Hostel admission fee",
+              "amountINR": 8000,
+              "basis": "Separate amount, all categories"
+            },
+            {
+              "label": "Mess fee for hostel boarders",
+              "amountINR": 12690,
+              "basis": "Separate mess charge for 5 months"
+            }
+          ],
+          "note": "Source notice 24 June 2026. Academic admission charge, not annual or programme total; hostel and mess are separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "issuer-cit-kokrajhar",
+        "name": "Central Institute of Technology Kokrajhar",
+        "city": "Kokrajhar",
+        "state": "Assam",
+        "ownership": "Government",
+        "website": "https://www.cit.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-cit-kokrajhar): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://cit.ac.in/index.php/institute-contact."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "Postgraduate Diploma in Business Administration (PGDBA)",
+          "unit": "Faculty of Management Studies",
+          "award": "PG Diploma",
+          "reportedMode": "Part time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS069. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "Graduate degree plus at least three years supervisory experience or own business, or in-service BHU teachers/officers.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                22,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 57,
+          "note": "Revised bulletin maximum intake and minimum 5 as printed; no current vacancies. Additional 6 seats reserved for BHU employees per source."
+        },
+        {
+          "title": "Diploma in Microfinance & Entrepreneurship (DME)",
+          "unit": "DMC, Faculty of Management Studies",
+          "award": "Diploma",
+          "reportedMode": "Part time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS070. Group discussion/interview.",
+          "eligibility": "Students pursuing graduation or graduates from a recognised university.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                22,
+                23,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 37,
+          "note": "Revised bulletin maximum intake as printed; no current vacancies. "
+        },
+        {
+          "title": "Diploma in Microfinance & Entrepreneurship (DME)",
+          "unit": "VCW Rajghat, Faculty of Management Studies",
+          "award": "Diploma",
+          "reportedMode": "Part time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS070. Group discussion/interview.",
+          "eligibility": "Students pursuing graduation or graduates from a recognised university.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                22,
+                23,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 37,
+          "note": "Revised bulletin maximum intake and minimum 5 as printed; no current vacancies. "
+        },
+        {
+          "title": "Diploma in Leisure & Hospitality Management (DLHM)",
+          "unit": "Faculty of Management Studies",
+          "award": "Diploma",
+          "reportedMode": "Part time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS071. Group discussion/interview.",
+          "eligibility": "Students pursuing graduation or graduates from a recognised university.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                23,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 37,
+          "note": "Revised bulletin maximum intake and minimum 5 as printed; no current vacancies. "
+        },
+        {
+          "title": "Postgraduate Diploma in Remote Sensing & GIS",
+          "unit": "Department of Geography, Faculty of Science",
+          "award": "PG Diploma",
+          "reportedMode": "Full time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS057. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "Bachelor’s with 50% aggregate: B.Sc./B.Sc.(Ag.)/B.Tech./BE/BCA or BA with Geography.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                25,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 49,
+          "note": "Revised bulletin maximum intake and minimum 10 as printed; no current vacancies. "
+        },
+        {
+          "title": "Diploma in Statistics and Computing",
+          "unit": "Department of Statistics, Faculty of Science",
+          "award": "Diploma",
+          "reportedMode": "Part time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS028. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "Research scholars/personnel in research projects; BHU or affiliated college PG students outside Statistics also eligible. Those who studied a full-term Statistics course at UG or PG level are excluded.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                26,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 77,
+          "note": "Revised bulletin maximum intake and minimum 10 as printed; no current vacancies. "
+        },
+        {
+          "title": "Postgraduate Diploma in Translation Skills for Varied Competencies",
+          "unit": "Faculty of Arts",
+          "award": "PG Diploma",
+          "reportedMode": "Full time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS041. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "Bachelor’s in any discipline with 50% or equivalent; language/literature/linguistics PG degree preferred on tie.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                33,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 30,
+          "note": "Revised bulletin maximum intake and minimum 10 as printed; no current vacancies. "
+        },
+        {
+          "title": "Certificate Course of Study in Bhojpuri Language",
+          "unit": "Bhojpuri Adhyayan Kendra, Faculty of Arts",
+          "award": "Certificate",
+          "reportedMode": "Part time",
+          "duration": "4 months",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS011. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "10+2/equivalent with at least 50% marks.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                33,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 37,
+          "note": "Revised bulletin maximum intake and minimum 5 as printed; no current vacancies. "
+        },
+        {
+          "title": "Diploma in Korean Language",
+          "unit": "Department of Foreign Language, Faculty of Arts",
+          "award": "Diploma",
+          "reportedMode": "Part time",
+          "duration": "2 years (4 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS079. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "10+2 minimum 50%; only registered BHU students and permanent staff.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                34,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 20,
+          "note": "Revised bulletin maximum intake and minimum 5 as printed; no current vacancies. "
+        },
+        {
+          "title": "Postgraduate Diploma in Journalism and Mass Communication",
+          "unit": "Rajiv Gandhi South Campus, Barkachha, Mirzapur",
+          "award": "PG Diploma",
+          "reportedMode": "Full time",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "BHU revised 2026–27 DCC admission, code SCS039. Merit via qualifying marks/test/interview/departmental criteria as specified in general selection rule.",
+          "eligibility": "Bachelor’s degree with minimum 50% aggregate.",
+          "admissionSources": [
+            {
+              "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+              "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+              "method": "pdf",
+              "pages": [
+                36,
+                18
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 49,
+          "note": "Revised bulletin maximum intake and minimum 10 as printed; no current vacancies. "
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Postgraduate Diploma in Business Administration (PGDBA)",
+          "scope": [
+            "Postgraduate Diploma in Business Administration (PGDBA) · Faculty of Management Studies"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              22
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 35000,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 3200,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Diploma in Microfinance & Entrepreneurship (DME)",
+          "scope": [
+            "Diploma in Microfinance & Entrepreneurship (DME) · DMC and VCW Rajghat"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              23
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 7500,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 1200,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Diploma in Leisure & Hospitality Management (DLHM)",
+          "scope": [
+            "Diploma in Leisure & Hospitality Management (DLHM) · Faculty of Management Studies"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              23
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 7500,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 1400,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Postgraduate Diploma in Remote Sensing & GIS",
+          "scope": [
+            "Postgraduate Diploma in Remote Sensing & GIS · Department of Geography, Faculty of Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              25
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 30000,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 1500,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Diploma in Statistics and Computing",
+          "scope": [
+            "Diploma in Statistics and Computing · Department of Statistics, Faculty of Science"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              26
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 5000,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 350,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Postgraduate Diploma in Translation Skills for Varied Competencies",
+          "scope": [
+            "Postgraduate Diploma in Translation Skills for Varied Competencies · Faculty of Arts"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              33
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 1250,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 2800,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Certificate Course of Study in Bhojpuri Language",
+          "scope": [
+            "Certificate Course of Study in Bhojpuri Language · Bhojpuri Adhyayan Kendra, Faculty of Arts"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              33
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 1200,
+              "basis": "Full course"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 2206,
+              "basis": "Full course"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Diploma in Korean Language",
+          "scope": [
+            "Diploma in Korean Language · Department of Foreign Language, Faculty of Arts"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              34
+            ]
+          },
+          "fees": [
+            {
+              "label": "Regular fee",
+              "amountINR": 1500,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        },
+        {
+          "name": "Postgraduate Diploma in Journalism and Mass Communication",
+          "scope": [
+            "Postgraduate Diploma in Journalism and Mass Communication · Rajiv Gandhi South Campus, Barkachha, Mirzapur"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://storage.bhu.ac.in/strapi-media/uploads/Diploma_and_Certificate_Courses_Admission_Information_Bulletin_2026_Revised_01122026_359f2838c2.pdf",
+            "sha256": "216b002fa5bbc529d64293ee6d829eeeff14b6ae9063a2661c03f2d00221a286",
+            "method": "pdf",
+            "pages": [
+              36
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee",
+              "amountINR": 15000,
+              "basis": "Per semester"
+            },
+            {
+              "label": "Regular fee",
+              "amountINR": 3200,
+              "basis": "Per semester"
+            }
+          ],
+          "note": "Revised 1 Dec 2026 bulletin, programme and regular fee columns kept separate. Dash not treated as zero."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-O-U-0500",
+        "name": "Banaras Hindu University",
+        "city": "Varanasi",
+        "state": "Uttar Pradesh",
+        "ownership": "Government",
+        "website": "https://www.bhu.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0500): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "PG Diploma in Addiction Psychology & Rehabilitation Counselling",
+          "unit": "Main campus · regular mode",
+          "award": "PG Diploma",
+          "reportedMode": "Regular",
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Master’s in Psychology/Social Work or MBBS/BDS/BUMS/BAMS, at least 50% from UGC-recognised university.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "PG Diploma in Bioinformatics",
+          "unit": "Main campus · regular mode",
+          "award": "PG Diploma",
+          "reportedMode": "Regular",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Bachelor’s in Sciences (professional/non-professional), B.Tech/BE, BVSc or B.Sc Agriculture.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "PG Diploma in Hindi",
+          "unit": "Main campus · regular mode",
+          "award": "PG Diploma",
+          "reportedMode": "Regular",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Bachelor’s in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "PG Diploma in Persian",
+          "unit": "Main campus · regular mode",
+          "award": "PG Diploma",
+          "reportedMode": "Regular",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Graduate in any subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "Diploma Course in Sanskrit",
+          "unit": "Main campus · regular mode",
+          "award": "Diploma",
+          "reportedMode": "Regular",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Graduate in any subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "Diploma in Manuscriptology & Paleography",
+          "unit": "Main campus · regular mode",
+          "award": "Diploma",
+          "reportedMode": "Regular",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Graduate in any subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "Diploma in Translation Studies",
+          "unit": "Main campus · regular mode",
+          "award": "Diploma",
+          "reportedMode": "Regular",
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 notice 28: selection by KUET; if applicants fewer than available seats, qualifying exam percentage.",
+          "eligibility": "Graduate in any subject.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10903.pdf",
+              "sha256": "0a834b66c9dcb2a029115cc298a86295daa5684c0309b0ec261b9a7ff0f45554",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Degree label follows specific admission notice; broad prospectus lists graduate diploma group separately."
+        },
+        {
+          "title": "Diploma in Computer Applications (DCA)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Web Designing (DWD)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Cyber Law (DCL)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Business Administration (DBA)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Business Entrepreneurship (DBE)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Tourism Management (DTM)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Urdu Journalism (DUJ)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "Graduation in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Diploma in Pre-Primary Teacher Training Programme (DPPTT)",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Diploma",
+          "reportedMode": "Distance",
+          "duration": "1 year",
+          "admissionCycle": "January 2026 session (academic year 2025 as printed)",
+          "route": "Jan–Feb 2026 online application and selection through CDOE; official January notice identifies academic year 2025.",
+          "eligibility": "10+2 in any stream.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+              "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+              "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+              "method": "pdf",
+              "pages": [
+                72,
+                73
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "January notice references Prospectus 2025; 2026 prospectus independently lists diploma duration and eligibility. No 2027 availability inferred."
+        },
+        {
+          "title": "Certificate Course in Kashmiri",
+          "unit": "Centre for Distance and Online Education",
+          "award": "Certificate",
+          "reportedMode": "Distance",
+          "duration": "6 months",
+          "admissionCycle": "2026–27",
+          "route": "November 2026 notification 36: KUET where eligible applicants exceed available seats.",
+          "eligibility": "10+2 in any discipline.",
+          "admissionSources": [
+            {
+              "url": "https://www.kashmiruniversity.net/events/11203.pdf",
+              "sha256": "d31afa7e345e34dfccbdfbddd70caea8b4b5cd3373a9dc3a1292350e03e2e463",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Session 2026, not a currently open application."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "PG Diploma in Addiction Psychology and Rehabilitation Counselling",
+          "scope": [
+            "One Year Diploma in Addiction Psychology and Rehabilitation Counselling; source fee row"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://kashmiruniversity.net/Download/Prospectus-2026.pdf",
+            "sha256": "5e9fb314d72780da558e16228ddffd2c22c1695f02ecad0f0267deb46fc96b53",
+            "method": "pdf",
+            "pages": [
+              31
+            ]
+          },
+          "fees": [
+            {
+              "label": "Published self-finance admission fee total",
+              "amountINR": 50000,
+              "basis": "Per year in published self-finance table"
+            }
+          ],
+          "note": "This source row uses Diploma wording; specific programme notice calls it PG Diploma. Not a general or distance fee."
+        },
+        {
+          "name": "Distance diploma/certificate January application fee",
+          "scope": [
+            "January 2026 CDOE diploma/certificate notice 01/2026"
+          ],
+          "cycle": "January 2026 session (academic year 2025 as printed)",
+          "source": {
+            "url": "https://www.kashmiruniversity.net/events/10466.pdf",
+            "sha256": "f26e84014df9e968f87cf4ba00a56223b67d80518acdc1c6ad07f6c74adce591",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Non-refundable application fee",
+              "amountINR": 550,
+              "basis": "At application; not tuition"
+            }
+          ],
+          "note": "The January session source states academic year 2025. No distance tuition amount verified."
+        },
+        {
+          "name": "Kashmiri certificate application fee",
+          "scope": [
+            "Certificate Course in Kashmiri (Distance Mode), notice 36/2026"
+          ],
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.kashmiruniversity.net/events/11203.pdf",
+            "sha256": "d31afa7e345e34dfccbdfbddd70caea8b4b5cd3373a9dc3a1292350e03e2e463",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Non-refundable application fee",
+              "amountINR": 550,
+              "basis": "At application; not tuition"
+            }
+          ],
+          "note": "Specific November 2026 admission notice. No course tuition inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-O-U-0196",
+        "name": "University of Kashmir",
+        "city": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "ownership": "Government",
+        "website": "https://kashmiruniversity.net/",
+        "exactSourceMarker": "(IR-O-U-0196): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "B.Voc. (Agriculture Sciences) (Honours / Honours with Research)",
+          "unit": "Department of Vocational Education",
+          "award": "B.Voc",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026: General Aptitude Test (501) or Agriculture (302).",
+          "eligibility": "Recognised 10+2 in any discipline, 45% aggregate General/EWS/OBC, 40% SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://igntu.ac.in/Admission/UG_Eligibility_2026-27.pdf",
+              "sha256": "5b06ecc4b66d0d376caffb577a9748518b8406c78472aec8aca53f442570c52b",
+              "method": "pdf",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "url": "https://www.igntu.ac.in/admission",
+              "sha256": "6bf1497bb8b10be036dcaf5046de55a64f128262ca12530dac54bd10d94f409e",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "2026 mapping uses Honours/Honours with Research label. Department older three-year description/syllabus does not establish 2026 honours duration or exit awards."
+        },
+        {
+          "title": "B.Voc. (Software Development) (Honours / Honours with Research)",
+          "unit": "Department of Vocational Education",
+          "award": "B.Voc",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026: General Aptitude Test (501) or Computer Science/Information Practices (308).",
+          "eligibility": "Recognised 10+2 in any discipline, 45% aggregate General/EWS/OBC, 40% SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://igntu.ac.in/Admission/UG_Eligibility_2026-27.pdf",
+              "sha256": "5b06ecc4b66d0d376caffb577a9748518b8406c78472aec8aca53f442570c52b",
+              "method": "pdf",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "url": "https://www.igntu.ac.in/admission",
+              "sha256": "6bf1497bb8b10be036dcaf5046de55a64f128262ca12530dac54bd10d94f409e",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "2026 mapping uses Honours/Honours with Research label. Department older three-year description/syllabus does not establish 2026 honours duration or exit awards."
+        },
+        {
+          "title": "B.Voc. (Theatre, Stagecraft, Film Production and Media Technology) (Honours / Honours with Research)",
+          "unit": "Department of Vocational Education",
+          "award": "B.Voc",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026: General Aptitude Test (501).",
+          "eligibility": "Recognised 10+2 in any discipline, 45% aggregate General/EWS/OBC, 40% SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://igntu.ac.in/Admission/UG_Eligibility_2026-27.pdf",
+              "sha256": "5b06ecc4b66d0d376caffb577a9748518b8406c78472aec8aca53f442570c52b",
+              "method": "pdf",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "url": "https://www.igntu.ac.in/admission",
+              "sha256": "6bf1497bb8b10be036dcaf5046de55a64f128262ca12530dac54bd10d94f409e",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "2026 mapping uses Honours/Honours with Research label. Department older three-year description/syllabus does not establish 2026 honours duration or exit awards."
+        },
+        {
+          "title": "B.Voc. (Tourism and Hospitality Management) (Honours / Honours with Research)",
+          "unit": "Department of Vocational Education",
+          "award": "B.Voc",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026: General Aptitude Test (501).",
+          "eligibility": "Recognised 10+2 in any discipline, 45% aggregate General/EWS/OBC, 40% SC/ST.",
+          "admissionSources": [
+            {
+              "url": "https://igntu.ac.in/Admission/UG_Eligibility_2026-27.pdf",
+              "sha256": "5b06ecc4b66d0d376caffb577a9748518b8406c78472aec8aca53f442570c52b",
+              "method": "pdf",
+              "pages": [
+                5
+              ]
+            },
+            {
+              "url": "https://www.igntu.ac.in/admission",
+              "sha256": "6bf1497bb8b10be036dcaf5046de55a64f128262ca12530dac54bd10d94f409e",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Historical vocational scheme: skill and general education credits, tourism/hospitality learning and computer application lab; older syllabus award exit rules not assigned to 2026 honours degree.",
+          "curriculumSources": [
+            {
+              "url": "https://portal.igntu.ac.in/upload/syllabus/B.Voc-in-Tourism-%26-Hospitality-Management---VOC-TOUR-25jul2025-1212p.pdf",
+              "sha256": "c2fab9e1263831b28eedf3e294c237ec9d0ec89ff8ee0c3a3a40c63c8547a358",
+              "method": "pdf",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2026 mapping uses Honours/Honours with Research label. Department older three-year description/syllabus does not establish 2026 honours duration or exit awards."
+        },
+        {
+          "title": "M.Voc. Media Technology",
+          "unit": "Department of Vocational Education",
+          "award": "M.Voc",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "Official 2026 B.Voc/M.Voc counselling listing; linked PG eligibility sheet states COQP11 but footer older.",
+          "eligibility": "Linked eligibility sheet states B.Voc or graduation in any discipline with 50% General/EWS/OBC, 45% SC/ST/PwD; sheet footer says 2025–26, confirm current rule.",
+          "admissionSources": [
+            {
+              "url": "https://www.igntu.ac.in/admission",
+              "sha256": "6bf1497bb8b10be036dcaf5046de55a64f128262ca12530dac54bd10d94f409e",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://igntu.ac.in/Admission/PG_Eligibility_2026-27.pdf",
+              "sha256": "47d3d565aaf8466792de0df6a9bbe77b3dcaf82a08be3c679c76676e9ffec778",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            },
+            {
+              "url": "https://www.igntu.ac.in/departments/VE",
+              "sha256": "a79f84fdf1af55a54558f14e7f0c07dc6d0aafcb197bce52a5d7b39577565839",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Current course listing and counselling are confirmed for 2026, but linked PG eligibility document footer retains 2025–26. No fee or duration inferred."
+        },
+        {
+          "title": "M.Voc. Software Development",
+          "unit": "Department of Vocational Education",
+          "award": "M.Voc",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "Official 2026 B.Voc/M.Voc counselling listing; linked PG eligibility sheet states COQP11 but footer older.",
+          "eligibility": "Linked eligibility sheet states B.Voc or graduation in any discipline with 50% General/EWS/OBC, 45% SC/ST/PwD; sheet footer says 2025–26, confirm current rule.",
+          "admissionSources": [
+            {
+              "url": "https://www.igntu.ac.in/admission",
+              "sha256": "6bf1497bb8b10be036dcaf5046de55a64f128262ca12530dac54bd10d94f409e",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://igntu.ac.in/Admission/PG_Eligibility_2026-27.pdf",
+              "sha256": "47d3d565aaf8466792de0df6a9bbe77b3dcaf82a08be3c679c76676e9ffec778",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            },
+            {
+              "url": "https://www.igntu.ac.in/departments/VE",
+              "sha256": "a79f84fdf1af55a54558f14e7f0c07dc6d0aafcb197bce52a5d7b39577565839",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Current course listing and counselling are confirmed for 2026, but linked PG eligibility document footer retains 2025–26. No fee or duration inferred."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "issuer-indira-gandhi-national-tribal-university",
+        "name": "Indira Gandhi National Tribal University",
+        "city": "Amarkantak",
+        "state": "Madhya Pradesh",
+        "ownership": "Government",
+        "website": "https://www.igntu.ac.in/",
+        "exactSourceMarker": "Official institution identity (issuer-indira-gandhi-national-tribal-university): https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26. Campus: https://www.igntu.ac.in/contact."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "title": "Postgraduate Diploma in Human Rights & Duties Education",
+          "unit": "University of Jammu main campus",
+          "award": "PG Diploma",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 admission notification lists main-campus PG diploma; programme-specific booklet test paper COQP11. CUET/JUET/academic-merit options as notified.",
+          "eligibility": "Bachelor’s in any discipline, 50% aggregate (45% SC/ST); specified Army/CPO/Police old degree patterns allowed under stated exception.",
+          "admissionSources": [
+            {
+              "url": "https://www.jammuuniversity.ac.in/sites/default/files/inline-files/Information%20Booklet-2026%20%281-43%291.pdf",
+              "sha256": "f5dead6e0195b78c36f39ad8b0cdff8e08f40af92caafae8c55b88afc74eb6b6",
+              "method": "pdf",
+              "pages": [
+                34
+              ]
+            },
+            {
+              "url": "https://jammuuniversity.ac.in/sites/default/files/inline-files/PG%20Admission%20Notification-02.pdf",
+              "sha256": "ee60417a2ce19af22d12c5c49a479d9d0f381bdca7dc5cad2126fa04b2371765",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Course-specific 2026 requirements; no current intake or fee inferred."
+        },
+        {
+          "title": "Postgraduate Diploma in Composite Culture Management",
+          "unit": "University of Jammu main campus",
+          "award": "PG Diploma",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 admission notification lists main-campus PG diploma; programme-specific booklet test paper COQP11. CUET/JUET/academic-merit options as notified.",
+          "eligibility": "Bachelor’s in any discipline with 50% aggregate (45% SC/ST).",
+          "admissionSources": [
+            {
+              "url": "https://www.jammuuniversity.ac.in/sites/default/files/inline-files/Information%20Booklet-2026%20%281-43%291.pdf",
+              "sha256": "f5dead6e0195b78c36f39ad8b0cdff8e08f40af92caafae8c55b88afc74eb6b6",
+              "method": "pdf",
+              "pages": [
+                34
+              ]
+            },
+            {
+              "url": "https://jammuuniversity.ac.in/sites/default/files/inline-files/PG%20Admission%20Notification-02.pdf",
+              "sha256": "ee60417a2ce19af22d12c5c49a479d9d0f381bdca7dc5cad2126fa04b2371765",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Course-specific 2026 requirements; no current intake or fee inferred."
+        },
+        {
+          "title": "Postgraduate Diploma in Yoga",
+          "unit": "University of Jammu main campus",
+          "award": "PG Diploma",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 admission notification lists main-campus PG diploma; programme-specific booklet test paper COQP21. CUET/JUET/academic-merit options as notified.",
+          "eligibility": "Bachelor’s in any discipline with 50% aggregate (45% SC/ST).",
+          "admissionSources": [
+            {
+              "url": "https://www.jammuuniversity.ac.in/sites/default/files/inline-files/Information%20Booklet-2026%20%281-43%291.pdf",
+              "sha256": "f5dead6e0195b78c36f39ad8b0cdff8e08f40af92caafae8c55b88afc74eb6b6",
+              "method": "pdf",
+              "pages": [
+                34
+              ]
+            },
+            {
+              "url": "https://jammuuniversity.ac.in/sites/default/files/inline-files/PG%20Admission%20Notification-02.pdf",
+              "sha256": "ee60417a2ce19af22d12c5c49a479d9d0f381bdca7dc5cad2126fa04b2371765",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Course-specific 2026 requirements; no current intake or fee inferred."
+        },
+        {
+          "title": "Postgraduate Diploma in Museology and Conservation",
+          "unit": "University of Jammu main campus",
+          "award": "PG Diploma",
+          "reportedMode": null,
+          "duration": null,
+          "admissionCycle": "2026–27",
+          "route": "2026 admission notification lists main-campus PG diploma; programme-specific booklet test paper HUQP13. CUET/JUET/academic-merit options as notified.",
+          "eligibility": "Bachelor’s in any discipline with 50% aggregate (45% SC/ST).",
+          "admissionSources": [
+            {
+              "url": "https://www.jammuuniversity.ac.in/sites/default/files/inline-files/Information%20Booklet-2026%20%281-43%291.pdf",
+              "sha256": "f5dead6e0195b78c36f39ad8b0cdff8e08f40af92caafae8c55b88afc74eb6b6",
+              "method": "pdf",
+              "pages": [
+                34
+              ]
+            },
+            {
+              "url": "https://jammuuniversity.ac.in/sites/default/files/inline-files/PG%20Admission%20Notification-02.pdf",
+              "sha256": "ee60417a2ce19af22d12c5c49a479d9d0f381bdca7dc5cad2126fa04b2371765",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Course-specific 2026 requirements; no current intake or fee inferred."
+        },
+        {
+          "title": "PG Diploma in Bioinformatics",
+          "unit": "School of Biotechnology · main campus",
+          "award": "PG Diploma",
+          "reportedMode": null,
+          "duration": "1 year",
+          "admissionCycle": "2026–27",
+          "route": "2026 specific notice: CUET major first; JUET major composite merit 50% academic and 50% JUET second; CUET minor minimum 24 credits third; qualifying academic merit fourth.",
+          "eligibility": "Graduation in any branch of Science. CUET-PG prescribed paper score 40 or above where using that route.",
+          "admissionSources": [
+            {
+              "url": "https://www.jammuuniversity.ac.in/sites/default/files/inline-files/Admission%20PGDBIF%20notice%202.pdf",
+              "sha256": "e8effd869b4374fa1fde65a0fa7abb8694b90aaeeb0a3ff7f94c15a7c0aee58e",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": null,
+          "note": "Source dated notice, not current open status."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-O-U-0195",
+        "name": "University of Jammu",
+        "city": "Jammu",
+        "state": "Jammu and Kashmir",
+        "ownership": "Government",
+        "website": "https://jammuuniversity.ac.in/",
+        "exactSourceMarker": "(IR-O-U-0195): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html."
+      }
+    }
+  ]
+}

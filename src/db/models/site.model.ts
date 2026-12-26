@@ -365,6 +365,7 @@ export const RESERVED_PAGE_SLUGS = [
     'education-funding',
     'college-decision',
     'official-exam-catalogue',
+    'official-exam-calendar',
     'official-exam-resources',
     'career-explorer',
     'scholarship-finder',

@@ -82,6 +82,7 @@ export default async function ExamsPage({
                     <p className="min-w-0 text-sm leading-relaxed text-ink-soft">Use the source-linked calendar for upcoming dates. Directory dates may be historical or unverified.</p>
                     <div className="flex flex-wrap gap-2">
                         <Link href="/admission-calendar" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Official date calendar →</Link>
+                        <Link href="/official-exam-calendar" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Source exam dates →</Link>
                         <Link href="/official-exam-catalogue" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Official examination catalogue →</Link>
                         <Link href="/official-exam-resources" className="inline-flex min-h-11 items-center rounded-xl bg-white px-3 text-sm font-bold text-navy-700">Official preparation sources →</Link>
                     </div>

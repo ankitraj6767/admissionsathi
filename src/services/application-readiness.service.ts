@@ -11,6 +11,8 @@ import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { INSTITUTION_NOTICE_CERTAINTY } from '@/lib/institution-admission-notice-filter';
 import { formatReadinessNoticeTiming, readinessCalendarChoicesForNotice, uniqueReadinessCalendarChoices } from '@/lib/readiness-notice-calendar';
 import { readinessNoteRevision } from '@/lib/readiness-note';
+import { ownerEvidenceResponses } from '@/services/owner-evidence-responses.service';
+import type { OwnerEvidenceResponse } from '@/lib/evidence-responses';
 import { parseStoredEvidenceRequests } from '@/lib/evidence-requests';
 import { parseStoredApplicationProgress } from '@/lib/application-progress';
 import { matchReviewedProgrammeInstitution } from '@/lib/programme-reference-fallback';
@@ -19,7 +21,7 @@ import { logger } from '@/lib/logger';
 
 export function presentReadinessCollege(saved: ReadinessSavedCollege, college: ReadinessLiveCollege | undefined, today: string) {
     const note = typeof saved.note === 'string' ? saved.note : '';
-    const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note), applicationProgress: parseStoredApplicationProgress(saved.applicationProgress), evidenceRequests: parseStoredEvidenceRequests(saved.evidenceRequests) };
+    const shared = { id: String(saved._id), note, noteRevision: readinessNoteRevision(saved.note), applicationProgress: parseStoredApplicationProgress(saved.applicationProgress), evidenceRequests: parseStoredEvidenceRequests(saved.evidenceRequests), evidenceResponses: [] as OwnerEvidenceResponse[] | null };
     const slug = readinessCollegeSlug(college?.slug);
     if (!college || !slug || String(college._id) !== String(saved.entityId) || college.status !== 'published' || college.isDeleted === true
         || (DEMO_COLLEGE_SLUGS.includes(slug) && college.dataSourceNote === DEMO_DATA_NOTICE)) {
@@ -84,9 +86,11 @@ export async function getApplicationReadiness(userId: string, page: number, now:
         const rows = await readSavedReadinessPage(userId, page);
         const byId = new Map(rows.colleges.map(college => [String(college._id), college]));
         const items = rows.items.map(saved => presentReadinessCollege(saved, byId.get(String(saved.entityId)), today));
+        const responses = await ownerEvidenceResponses(rows.items, byId, items);
+        const itemsWithResponses = items.map(item => ({ ...item, evidenceResponses: responses ? responses.get(item.id) ?? [] : null }));
         const milestones = items.flatMap(item => item.available ? item.notices.flatMap(notice => notice.milestones) : []);
         return {
-            status: 'ready' as const, items, page, hasNext: rows.hasNext, today,
+            status: 'ready' as const, items: itemsWithResponses, page, hasNext: rows.hasNext, today,
             futurePublished: milestones.filter(m => m.period === 'future' && m.certainty === 'published').length,
             otherUpcoming: milestones.filter(m => (m.period === 'future' && m.certainty !== 'published') || m.period === 'current-day').length,
             reviewedOn: institutionAdmissionNoticesReviewedOn,

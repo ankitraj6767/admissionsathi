@@ -26,7 +26,7 @@ describe('owner-only evidence request repository',()=>{
   expect(m.update).not.toHaveBeenCalled();
  });
  it('rejects missing programme ID without querying programme records',async()=>{
-  expect(await mutateOwnedEvidenceRequests(owner,{...input,selection:{scope:'programme',programmeId:null}})).toBeNull();
+  expect(await mutateOwnedEvidenceRequests(owner,{...input,selection:{scope:'programme',programmeId:null}} as unknown as typeof input)).toBeNull();
   expect(m.source).not.toHaveBeenCalled();expect(m.update).not.toHaveBeenCalled();
  });
  it('dedupes repeated scope/topic without writing and allows owner removal after public withdrawal',async()=>{

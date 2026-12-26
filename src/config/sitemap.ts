@@ -66,6 +66,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/education-funding', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/college-decision', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/official-exam-catalogue', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/official-exam-calendar', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/official-exam-resources', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/career-explorer', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/scholarship-finder', priority: 0.8, changeFrequency: 'weekly' },

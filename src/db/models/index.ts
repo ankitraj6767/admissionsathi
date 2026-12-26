@@ -22,3 +22,5 @@ export * from './system.model';
 export * from './newsletter.model';
 
 export * from './review-submission-guard.model';
+
+export * from './evidence-response.model';

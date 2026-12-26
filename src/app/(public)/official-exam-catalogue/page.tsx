@@ -4,6 +4,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { buildMetadata } from '@/lib/seo/metadata';
 import {officialExamDetailHref} from '@/lib/official-exam-detail';
+import {getOfficialExamEditionNotice,officialExamDisplayEvents} from '@/lib/official-exam-edition-notices';
 import {
     EXAM_LEVELS, OFFICIAL_EXAM_COUNTS, OFFICIAL_EXAM_ROUTE, OFFICIAL_EXAM_SORTED_CATEGORIES, OFFICIAL_EXAM_YEARS,
     examEditionLabel, formatOfficialExamDate, officialExamPageHref, parseOfficialExamFilters, searchOfficialExamCatalogue,
@@ -23,7 +24,8 @@ function SourceLink({href,children}:{href:string;children:React.ReactNode}){
     </a>;
 }
 function ExamCard({row}:{row:OfficialExamRecord}){
-    const dates=[...row.events].sort((a,b)=>a.date.localeCompare(b.date));
+    const dates=[...officialExamDisplayEvents(row)].sort((a,b)=>a.date.localeCompare(b.date));
+    const notice=getOfficialExamEditionNotice(row.slug);
     const detailHref=officialExamDetailHref(row.slug);
     return <li className="min-w-0 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
         <p className="flex flex-wrap gap-2 text-xs font-semibold text-navy-700">
@@ -34,6 +36,7 @@ function ExamCard({row}:{row:OfficialExamRecord}){
         <h3 className="mt-3 break-words text-base font-extrabold text-ink sm:text-lg">{row.name}</h3>
         <p className="mt-1 text-xs font-semibold text-ink-soft">{row.shortName} · {row.conductingBody}</p>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{row.purpose}</p>
+        {notice?.kind==='newer-edition'&&detailHref&&<p className="mt-2 rounded-xl bg-navy-50 p-3 text-sm font-semibold text-navy-800">Additional {notice.examYear} issuer edition available. <Link href={detailHref} className="inline-flex min-h-11 items-center underline">View newer edition notice</Link></p>}
         {row.mode.length>0&&<p className="mt-2 text-xs text-ink-soft">Issuer-reported mode: {row.mode.join(', ')}</p>}
         <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
             {detailHref&&<Link href={detailHref} className="inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-4">View source record <span className="sr-only">for {row.shortName}</span></Link>}
@@ -77,7 +80,7 @@ export default async function OfficialExamCataloguePage({searchParams}:Props){
             </section>
             <aside className="rounded-2xl border border-line bg-white p-4 text-sm leading-relaxed text-ink-soft shadow-card">
                 <strong className="text-ink">What this source preview means.</strong> This is an independent reviewed source register, not the live published exam count. Each identity is a distinct examination or named selection test; papers, sessions, stages and individual dates are not counted as new exams. Source edition and historical dates are not a guarantee of current application availability or eligibility. Confirm revisions and programme-specific requirements on the issuer portal.
-                <div className="mt-2"><Link href="/exams" className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Browse canonical exam profiles →</Link></div>
+                <div className="mt-2 flex flex-wrap gap-x-4"><Link href="/exams" className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Browse canonical exam profiles →</Link><Link href="/official-exam-calendar" className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Explore official source calendar →</Link></div>
             </aside>
             <form action={OFFICIAL_EXAM_ROUTE} method="get" role="search" aria-label="Search official exam identities" className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

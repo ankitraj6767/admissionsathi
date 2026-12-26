@@ -27,7 +27,7 @@ function CollegeReadinessCard({ item, reviewedOn }: { item: ReadinessCollegeView
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">This is the label from your saved record. No current published college or admission date can be shown. Manage the saved entry from your shortlist.</p>
             {item.note ? <p className="mt-3 whitespace-pre-wrap break-words rounded-xl bg-muted/40 p-3 text-sm"><strong>Previous private next step:</strong> {item.note}</p> : null}
             <ApplicationProgressPanel key={item.id + ":" + (item.applicationProgress?.revision ?? "unavailable")} savedId={item.id} initial={item.applicationProgress} options={[]} />
-            <EvidenceRequestPanel key={item.id + ":requests:" + (item.evidenceRequests?.revision ?? "unavailable")} savedId={item.id} initial={item.evidenceRequests} available={false} />
+            <EvidenceRequestPanel key={item.id + ":requests:" + (item.evidenceRequests?.revision ?? "unavailable")} savedId={item.id} initial={item.evidenceRequests} responses={item.evidenceResponses} available={false} />
             <Link href="/dashboard/saved" className="mt-3 inline-flex text-sm font-semibold text-navy-700 underline">Manage saved items</Link>
         </article>
     );
@@ -106,7 +106,7 @@ function CollegeReadinessCard({ item, reviewedOn }: { item: ReadinessCollegeView
                 </ul>
             </aside>
             <ApplicationProgressPanel key={item.id + ":" + (item.applicationProgress?.revision ?? "unavailable")} savedId={item.id} initial={item.applicationProgress} options={item.progressOptions} />
-            <EvidenceRequestPanel key={item.id + ":requests:" + (item.evidenceRequests?.revision ?? "unavailable")} savedId={item.id} initial={item.evidenceRequests} available options={item.progressOptions} />
+            <EvidenceRequestPanel key={item.id + ":requests:" + (item.evidenceRequests?.revision ?? "unavailable")} savedId={item.id} initial={item.evidenceRequests} responses={item.evidenceResponses} available options={item.progressOptions} />
             <ReadinessNoteEditor key={`${item.id}:${item.noteRevision}`} savedId={item.id} note={item.note} revision={item.noteRevision}/>
         </article>
     );

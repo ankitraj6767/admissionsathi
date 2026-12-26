@@ -49,6 +49,13 @@ export default function AdmissionCalendarPage() {
             </section>
 
             <div className="shell min-w-0 space-y-5 py-6 md:py-8">
+                <section className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
+                    <div className="min-w-0 flex-1">
+                        <h2 className="text-lg font-extrabold text-navy-800">Explore more official entrance exam dates</h2>
+                        <p className="mt-1 text-sm text-ink-soft">Search the separate source-only exam register by edition, exam, subject and exact date range. Its reviewed milestones are not the canonical calendar count.</p>
+                    </div>
+                    <Button asChild variant="outline" size="md"><Link href="/official-exam-calendar">Official exam source calendar →</Link></Button>
+                </section>
                 <AdmissionCalendarBoard data={data} initialNow={initialNow} />
 
                 <section className="flex flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">

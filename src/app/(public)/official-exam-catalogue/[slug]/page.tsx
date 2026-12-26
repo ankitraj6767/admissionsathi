@@ -6,6 +6,7 @@ import {PageHeader} from '@/components/shared/page-header';
 import {buildMetadata} from '@/lib/seo/metadata';
 import {examEditionLabel,formatOfficialExamDate,OFFICIAL_EXAM_ROUTE} from '@/lib/official-exam-catalogue';
 import {getOfficialExamDetail} from '@/lib/official-exam-detail';
+import {getOfficialExamEditionNotice,officialExamDisplayEvents} from '@/lib/official-exam-edition-notices';
 
 type Props={params:Promise<{slug:string}>};
 // Exact source records are tiny server-rendered pages; no DB, no generated
@@ -25,7 +26,8 @@ const section='min-w-0 rounded-2xl border border-line bg-white p-4 shadow-card s
 export default async function OfficialExamDetailPage({params}:Props){
     const row=getOfficialExamDetail((await params).slug);
     if(!row)notFound();
-    const dates=[...row.events].sort((a,b)=>a.date.localeCompare(b.date));
+    const dates=[...officialExamDisplayEvents(row)].sort((a,b)=>a.date.localeCompare(b.date));
+    const notice=getOfficialExamEditionNotice(row.slug);
     const sources=[...new Set([row.identitySource,...row.additionalSources,...row.events.map(e=>e.sourceUrl)])];
     return <>
         <PageHeader variant="directory" eyebrow="Official source preview" title={row.name} description={row.shortName+' · '+row.examYear+' source edition'}
@@ -44,8 +46,20 @@ export default async function OfficialExamDetailPage({params}:Props){
                         </dl>
                         {row.aliases.length>0&&<p className="mt-3 break-words text-sm text-ink-soft">Issuer identity aliases: {row.aliases.join(', ')}</p>}
                     </section>
+                    {notice&&<section className={section} aria-labelledby="additional-edition">
+                        <h2 id="additional-edition" className="text-xl font-extrabold text-ink">{notice.kind==='newer-edition'?'Newer '+notice.examYear+' issuer edition':notice.examYear+' issuer time confirmation'}</h2>
+                        <p className="mt-2 text-xs font-semibold text-navy-700">Supplementary source review · <time dateTime={notice.reviewedOn}>{notice.reviewedOn}</time></p>
+                        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{notice.summary}</p>
+                        {notice.kind==='newer-edition'&&<ol className="mt-3 space-y-2">{notice.events.map(e=><li key={e.key} className="rounded-xl bg-muted p-3">
+                            <h3 className="text-sm font-bold text-ink">{e.event}</h3>
+                            <p className="mt-1 text-sm text-ink-soft"><time dateTime={e.date}>{formatOfficialExamDate(e.date)}</time>{e.endDate&&<> to <time dateTime={e.endDate}>{formatOfficialExamDate(e.endDate)}</time></>} · {e.tentative?'Tentative issuer notice':'Issuer-listed notice'}</p>
+                        </li>)}</ol>}
+                        <p className="mt-2 text-xs text-ink-soft">Source-only supplement; the existing identity is not counted twice. No change to canonical database publication.</p>
+                        <div className="text-sm"><Evidence href={notice.sourceUrl}>Read additional issuer notice</Evidence></div>
+                    </section>}
                     <section className={section} aria-labelledby="timeline">
                         <h2 id="timeline" className="flex items-center gap-2 text-xl font-extrabold text-ink"><CalendarDays className="h-5 w-5 shrink-0" aria-hidden="true"/>Issuer timeline</h2>
+                        {notice?.kind==='newer-edition'&&<p className="mt-2 text-sm text-ink-soft">Base catalogue source: {row.examYear} edition. The separate {notice.examYear} notice above is not counted as a new exam.</p>}
                         {dates.length?<ol className="mt-4 space-y-3">{dates.map(e=><li key={e.key} className="min-w-0 rounded-xl border border-line p-3">
                             <h3 className="break-words text-sm font-bold text-ink">{e.event}</h3>
                             <p className="mt-1 text-sm text-ink-soft"><time dateTime={e.date}>{formatOfficialExamDate(e.date)}</time>{e.endDate&&<> to <time dateTime={e.endDate}>{formatOfficialExamDate(e.endDate)}</time></>}</p>
@@ -70,7 +84,7 @@ export default async function OfficialExamDetailPage({params}:Props){
                     <p className="mt-2 text-sm text-ink-soft">Reviewed <time dateTime={row.reviewedOn}>{row.reviewedOn}</time></p>
                     <p className="mt-2 text-sm"><Evidence href={row.officialWebsite}>Issuer portal</Evidence></p>
                     <ul className="space-y-1 text-sm">{sources.map((u,i)=><li key={u}><Evidence href={u}>{i===0?'Primary identity evidence':'Supporting issuer notice '+i}</Evidence></li>)}</ul>
-                    <div className="mt-3 border-t border-line pt-3"><Link href={OFFICIAL_EXAM_ROUTE} className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Browse all source identities</Link></div>
+                    <div className="mt-3 border-t border-line pt-3">{(dates.length>0||notice?.kind==='newer-edition')&&<Link href={'/official-exam-calendar?exam='+row.slug} className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">All dates for this exam</Link>}<div><Link href={OFFICIAL_EXAM_ROUTE} className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Browse all source identities</Link></div></div>
                 </aside>
             </div>
         </div>
