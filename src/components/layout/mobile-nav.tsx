@@ -94,7 +94,7 @@ function MobileNavForLocation({ items, phone, isAuthenticated, isStaff, isSessio
 
     return (
         <>
-            <button type="button" ref={triggerRef} onClick={openMenu} aria-label="Open menu"
+            <button type="button" ref={triggerRef} onClick={openMenu} aria-label="Open menu" data-header-drawer-trigger
                 aria-controls={open ? menuId : undefined} aria-expanded={open} data-header-overlay-open={open} aria-haspopup="dialog"
                 className={cn("inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-600", !desktopFallback && "xl:hidden")}>
                 <Menu className="h-5 w-5" aria-hidden />

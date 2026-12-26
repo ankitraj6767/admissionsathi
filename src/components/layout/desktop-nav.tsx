@@ -147,14 +147,14 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
                                     show(item, 'explicit', event.key === 'ArrowDown' ? 'first' : 'last');
                                 }
                             }}
-                            className={cn('relative flex min-h-16 items-center gap-1 whitespace-nowrap px-2 py-2 text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2.5 2xl:text-[13.5px]',
+                            className={cn('relative flex min-h-16 items-center gap-1 whitespace-nowrap px-1.5 py-2 text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2 2xl:text-[13.5px]',
                                 active || open ? 'text-navy-700' : 'text-ink hover:text-navy-700')}>
                             <span className="whitespace-nowrap">{item.label}</span>
                             <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden />
                             {active && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-navy-700" aria-hidden />}
                         </button> : href ? <Link href={href} aria-current={isCurrentNavPage(item, pathname) ? 'page' : undefined}
                             target={item.openInNewTab ? '_blank' : undefined} rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                            className={cn('relative flex min-h-16 items-center whitespace-nowrap px-2 py-2 text-[13px] font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2.5',
+                            className={cn('relative flex min-h-16 items-center whitespace-nowrap px-1.5 py-2 text-[13px] font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2',
                                 active ? 'text-navy-700' : 'text-ink hover:text-navy-700')}>
                             {item.label}
                             {active && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-navy-700" aria-hidden />}

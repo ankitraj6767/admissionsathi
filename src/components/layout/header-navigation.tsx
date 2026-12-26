@@ -34,7 +34,13 @@ export function HeaderNavigation({
         // Keep every CMS link on a single row. If the complete row cannot
         // fit beside the brand and actions, expose the full drawer instead.
         const measure = () => {
-            const available = slot.clientWidth;
+            // The drawer consumes space only while it is the fallback. Measure
+            // the width the desktop row would have with that trigger hidden,
+            // so resizing can restore the row at the exact fit threshold.
+            const drawer = slot.parentElement?.querySelector<HTMLElement>('[data-header-drawer-trigger]');
+            const drawerWidth = drawer?.getBoundingClientRect().width ?? 0;
+            const actionGap = drawer?.parentElement ? Number.parseFloat(getComputedStyle(drawer.parentElement).columnGap) || 0 : 0;
+            const available = slot.clientWidth + (drawerWidth ? drawerWidth + actionGap : 0);
             setDesktopFallback(slot.getClientRects().length > 0 && Math.ceil(content.getBoundingClientRect().width) > available);
         };
         measure();
