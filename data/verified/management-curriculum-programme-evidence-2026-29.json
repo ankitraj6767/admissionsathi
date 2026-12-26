@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Post Graduate Programme in Management (PGP)",
+          "title": "Post Graduate Programme in Management (PGP)",
+          "unit": "Indore campus",
+          "duration": "2 years",
+          "admissionCycle": "2027–29",
+          "route": "CAT 2026, 2027–29 policy: eligibility screen, PI shortlist and final selection. Initial thresholds do not guarantee interview.",
+          "eligibility": "Recognised bachelor’s degree or specified professional qualification, minimum 50% or equivalent (45% SC/ST/PwD). Final-year applicants may apply provisionally subject to certificate and degree-completion requirements.",
+          "admissionSources": [
+            {
+              "url": "https://iimidr.ac.in/wp-content/uploads/2026/11/Admissions-Procedure-PGP-2027-29-Batch.pdf",
+              "sha256": "26b79028b2191fe7926e1dec69173a1260b301f5974ccd13d38a38f39b626d19",
+              "method": "pdf",
+              "pages": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "curriculum": "Compulsory core courses exceed half of curriculum; operations, finance, marketing, economics, quantitative techniques, strategy and HR. Second-year electives develop functional depth.",
+          "curriculumSources": [
+            {
+              "url": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-pgp/curriculum/",
+              "sha256": "f5b240fad631f8225cb3a43b7aa6462f03a8947e6420f01474601d95c3c5636f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Existing 2026–28 fees separate; 2027–29 fee not inferred."
+        },
+        {
+          "catalogueProgrammeName": "Post Graduate Programme in Human Resource Management (PGP-HRM)",
+          "title": "Post Graduate Programme in Human Resource Management (PGP-HRM)",
+          "unit": "Indore campus",
+          "duration": "2 years",
+          "admissionCycle": "2027–29",
+          "route": "CAT 2026; select PGP-HRM option in CAT registration; eligibility, PI shortlist and final selection per separate 2027–29 policy.",
+          "eligibility": "Recognised bachelor’s degree or specified professional qualification, minimum 50% or equivalent (45% SC/ST/PwD). Final-year applicants may apply provisionally subject to certificate and degree-completion requirements.",
+          "admissionSources": [
+            {
+              "url": "https://iimidr.ac.in/wp-content/uploads/2026/12/Admissions-Procedure-PGP-HRM-2027-29-Batch.pdf",
+              "sha256": "8fb7793593549dbe13c7ac5cc1b8809ed28489d436abec7ac0011fddcfc9b2a4",
+              "method": "pdf",
+              "pages": [
+                1,
+                2,
+                4,
+                5
+              ]
+            }
+          ],
+          "curriculum": "Common first-year general-management courses with PGP plus HR research, analytics and psychometric skills; organisation development, change management and international HRM in advanced coursework.",
+          "curriculumSources": [
+            {
+              "url": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-human-resource-management-pgp-hrm/curriculum/",
+              "sha256": "9e085dcaf31a2b79f271047d2b97bbe9f40c0fa996a4002c3a9284b9772fff08",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "HRM and PGP policies distinct; previous fee schedules not repeated."
+        },
+        {
+          "catalogueProgrammeName": "Five Year Integrated Programme in Management (IPM)",
+          "title": "Five Year Integrated Programme in Management (IPM)",
+          "unit": "Indore campus",
+          "duration": "5 years (15 terms)",
+          "admissionCycle": "2026–31",
+          "route": "Historical domestic 2026–31 policy: IPM Aptitude Test, PI and category-wise final merit, 65% test score and 35% PI in final composite.",
+          "eligibility": "Class X passed, class XII/equivalent passed 2024/2025 or appearing 2026; born on/after 1 Aug 2006 (1 Aug 2001 SC/ST/PwD).",
+          "admissionSources": [
+            {
+              "url": "https://iimidr.ac.in/wp-content/uploads/2026/01/AdmissionProcedure_IPM-2026-31_-Domestic-Applicants.pdf",
+              "sha256": "aee8f1ab9ca4cedd7693701d97035879ff87f4f14bdea89c9b5bda701f69c272",
+              "method": "pdf",
+              "pages": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "curriculum": "First three years foundations in maths/statistics, social sciences, management and humanities; years four/five PGP course package; social internship after year two, business internship between years four/five. Successful completion awards BA (Foundations of Management) and MBA as dual degree.",
+          "curriculumSources": [
+            {
+              "url": "https://iimidr.ac.in/programmes/academic-programmes/five-year-integrated-programme-in-management-ipm/",
+              "sha256": "59335585b46d7f3cc3ee6abc4f0ff7d48858f805e7ffe67a6ecf47a901681e8e",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2026–31 fees verified; no 2027 IPM eligibility or dates inferred."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "IPM Domestic IPM AT entrants, years 1–3",
+          "catalogueProgrammeNames": [
+            "Five Year Integrated Programme in Management (IPM)"
+          ],
+          "scope": "Domestic IPM AT category, 2026–31 batch AY 2026–27, 2027–28 and 2028–29",
+          "cycle": "2026–31",
+          "source": {
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/03/IPM-Fee-Structure-2026-31.pdf",
+            "sha256": "3efd45f5a87c58c492a46cd1c091a9e50d0ba7415913a08b57d4c1fe1f14e1ec",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Course fee",
+              "amount": 600000,
+              "currency": "INR",
+              "basis": "Per academic year, first three years; three ₹200,000 term instalments"
+            },
+            {
+              "label": "Refundable caution deposit",
+              "amount": 50000,
+              "currency": "INR",
+              "basis": "First-year term I; refundable after completing programme less actual medical insurance deductions"
+            },
+            {
+              "label": "Mess deposit",
+              "amount": 54000,
+              "currency": "INR",
+              "basis": "Per academic year first three years; ₹18,000 each term adjusted to actual bill"
+            }
+          ],
+          "note": "March 2026 amended INR schedule: actual mediclaim deductible from caution deposit; textbooks excluded. Fourth/fifth years prevailing PGP fees, not extrapolated."
+        },
+        {
+          "name": "IPM International entrants, years 1–3",
+          "catalogueProgrammeNames": [
+            "Five Year Integrated Programme in Management (IPM)"
+          ],
+          "scope": "International category, 2026–31 batch AY 2026–27, 2027–28 and 2028–29",
+          "cycle": "2026–31",
+          "source": {
+            "url": "https://iimidr.ac.in/wp-content/uploads/2026/03/IPM-Fee-Structure-2026-31.pdf",
+            "sha256": "3efd45f5a87c58c492a46cd1c091a9e50d0ba7415913a08b57d4c1fe1f14e1ec",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Course fee",
+              "amount": 900000,
+              "currency": "INR",
+              "basis": "Per academic year, first three years; three ₹300,000 term instalments"
+            },
+            {
+              "label": "Refundable caution deposit",
+              "amount": 50000,
+              "currency": "INR",
+              "basis": "First-year term I; refundable after completing programme less actual medical insurance deductions"
+            },
+            {
+              "label": "Mess deposit",
+              "amount": 54000,
+              "currency": "INR",
+              "basis": "Per academic year first three years; ₹18,000 each term adjusted to actual bill"
+            }
+          ],
+          "note": "March 2026 amended INR schedule: actual mediclaim deductible from caution deposit; textbooks excluded. Fourth/fifth years prevailing PGP fees, not extrapolated."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-M-S-8918",
+        "name": "Indian Institute of Management Indore",
+        "city": "Indore",
+        "state": "Madhya Pradesh",
+        "ownership": "Government",
+        "website": "https://www.iimidr.ac.in/",
+        "exactSourceMarker": "(IR-M-S-8918): https://www.nirfindia.org/Rankings/2025/ManagementRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Master of Business Administration (MBA)",
+          "title": "Master of Business Administration (MBA)",
+          "unit": "Bodh Gaya campus",
+          "duration": "2 years",
+          "admissionCycle": "2026–28",
+          "route": "Historical 2026–28 domestic policy: CAT 2025, CAP 2026 personal interview and final merit based on CAT, PI and profile; not a 2027–29 rule.",
+          "eligibility": "Indian citizens with undergraduate degree, minimum 50% marks (45% SC/ST/PwD) as printed.",
+          "admissionSources": [
+            {
+              "url": "https://iimbg.ac.in/wp-content/uploads/2026/04/IIMBG_MBA_Admission-Policy_2026-28.pdf",
+              "sha256": "a5cdf0f5080892fd2f57badf2909a5fe9173ad59e219f45cbc2276dc8f1a7fe3",
+              "method": "pdf",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "curriculum": "Three first-year terms in accounting, marketing, economics, operations, quantitative methods, HR, strategy and business analytics; second-year electives across management fields.",
+          "curriculumSources": [
+            {
+              "url": "https://iimbg.ac.in/programs/mba/",
+              "sha256": "799ded9c0481f2592017a1204c443a9b962ffb245babd01b70e8ed8ea63fdb9d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 300,
+          "note": "2026–28 published seats; gender and other category provisions in policy. Not live vacancies. Prior fee schedule not repeated."
+        },
+        {
+          "catalogueProgrammeName": "MBA – Digital Business and AI",
+          "title": "MBA – Digital Business and AI",
+          "unit": "Bodh Gaya campus",
+          "duration": "2 years",
+          "admissionCycle": "2026–28",
+          "route": "Historical 2026–28 domestic policy: CAT 2025, CAP 2026 personal interview and final merit based on CAT, PI and profile; not a 2027–29 rule.",
+          "eligibility": "Indian citizens with undergraduate degree, minimum 50% marks (45% SC/ST/PwD) as printed.",
+          "admissionSources": [
+            {
+              "url": "https://iimbg.ac.in/wp-content/uploads/2026/04/IIMBG_MBA-DBM_Admission-Policy_2026-28.pdf",
+              "sha256": "55b22e3cd51be6c92986a028d607799f86b8fbb431d486e586d6413c7570debb",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://iimbg.ac.in/programs/mba-dbai/",
+              "sha256": "4fa49ffb212819b4562048b7ac3967a68a764e2dc3480b79abe9a7e0dd90590f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Minimum 108 credits: 54 first-year core, 48 specialisation, 6 industry immersion; four-month corporate project, digital strategy, AI/data analytics, fintech, digital marketing and consulting tracks.",
+          "curriculumSources": [
+            {
+              "url": "https://iimbg.ac.in/programs/mba-dbai/",
+              "sha256": "4fa49ffb212819b4562048b7ac3967a68a764e2dc3480b79abe9a7e0dd90590f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 90,
+          "note": "Current DBAI programme page links policy titled MBA-DBM. Prior terminology explicit; no 2027 policy or fees inferred."
+        },
+        {
+          "catalogueProgrammeName": "MBA – Hospital & Healthcare Management",
+          "title": "MBA – Hospital & Healthcare Management",
+          "unit": "Bodh Gaya campus",
+          "duration": "2 years",
+          "admissionCycle": "2026–28",
+          "route": "Historical 2026–28 domestic policy: CAT 2025, CAP 2026 personal interview and final merit based on CAT, PI and profile; not a 2027–29 rule.",
+          "eligibility": "Indian citizens with UG 50% (45% SC/ST/PwD); specified UG/PG backgrounds healthcare, engineering, science, law/legal studies or BBA healthcare specialisation eligible. BA/BCom/BBA other than healthcare specialisation explicitly ineligible in this policy.",
+          "admissionSources": [
+            {
+              "url": "https://iimbg.ac.in/wp-content/uploads/2026/04/IIMBG_MBA-HHM_Admission-Policy_2026-28.pdf",
+              "sha256": "ba2990b7d6f127d0d8a4d3b08a54eea96c23daa08e1c4b43e4de258248f7d847",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "curriculum": "108–114 credits: 60 core, 39–45 elective, 6 industry immersion and 3 community project exploring local public health issues and schemes.",
+          "curriculumSources": [
+            {
+              "url": "https://iimbg.ac.in/programs/mba-hhm/",
+              "sha256": "cffd19c6073427aa1f7ef11733fcf9e178fe252da389d896b5bc9d3f1844ad8a",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 90,
+          "note": "Historical programme-specific eligibility; not generic MBA or current 2027 rules. Prior fee schedule not repeated."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-M-U-1006",
+        "name": "Indian Institute of Management Bodh Gaya",
+        "city": "Gaya",
+        "state": "Bihar",
+        "ownership": "Government",
+        "website": "https://www.iimbg.ac.in/",
+        "exactSourceMarker": "(IR-M-U-1006): https://www.nirfindia.org/Rankings/2025/ManagementRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Master of Business Administration (MBA)",
+          "title": "Master of Business Administration (MBA)",
+          "unit": "Lucknow campus",
+          "duration": "2 years",
+          "admissionCycle": "2027–29",
+          "route": "CAT 2026 for 2027–29, shortlisting composite and WAT–PI then separate final selection. Initial eligibility screen does not guarantee interview.",
+          "eligibility": "Recognised bachelor’s degree or equivalent, at least 50% marks or equivalent CGPA (45% SC/ST/PwD). Final-year provisional applicants subject to completion certificate by 30 June 2027.",
+          "admissionSources": [
+            {
+              "url": "https://iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf",
+              "sha256": "a2729f545fc14a8cf1f30eaedf4e6b6fcb97147c2d8e723768019463679380bb",
+              "method": "pdf",
+              "pages": [
+                1,
+                3
+              ]
+            },
+            {
+              "url": "https://iiml.ac.in/index.php/master-business-administration",
+              "sha256": "e4881cc230d045d7d8d71e106d779a027f734acee45c164bab2b2e5a4abffd7c",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "First year three terms and 22 compulsory foundation courses; two-month compulsory summer training; advanced second-year courses and electives, independent study or dissertation options.",
+          "curriculumSources": [
+            {
+              "url": "https://iiml.ac.in/index.php/master-business-administration",
+              "sha256": "e4881cc230d045d7d8d71e106d779a027f734acee45c164bab2b2e5a4abffd7c",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "No numeric fees: existing signed 2026–28 fee notice omits currency and 2027 fee not established."
+        },
+        {
+          "catalogueProgrammeName": "Master of Business Administration - Agribusiness Management (MBA-ABM)",
+          "title": "Master of Business Administration - Agribusiness Management (MBA-ABM)",
+          "unit": "Lucknow campus",
+          "duration": "2 years",
+          "admissionCycle": "2027–29",
+          "route": "CAT 2026 for 2027–29 MBA-ABM, separate initial screen and WAT–PI composite/final selection weights.",
+          "eligibility": "Recognised bachelor’s in agriculture/agricultural engineering or listed allied subjects, 50% (45% SC/ST/PwD); other recognised bachelor’s with corresponding marks and at least two years experience OR strong interest in agriculture/allied sector per programme requirements.",
+          "admissionSources": [
+            {
+              "url": "https://iiml.ac.in/sites/default/files/2026-12/IIML%20Admission%20Policy%20Batch%202027-2029.pdf",
+              "sha256": "a2729f545fc14a8cf1f30eaedf4e6b6fcb97147c2d8e723768019463679380bb",
+              "method": "pdf",
+              "pages": [
+                1,
+                3
+              ]
+            },
+            {
+              "url": "https://iiml.ac.in/mba-abm",
+              "sha256": "e54b257d5d011a08cf833a694e80a7c5e4567a3ad07de75c9a20e1c850d15659",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "First-year management foundation; second-year agriculture/rural-context courses, 17.5 credits including 6.5 agribusiness compulsory credits, limited general electives, agribusiness electives, summer training and independent study.",
+          "curriculumSources": [
+            {
+              "url": "https://iiml.ac.in/mba-abm",
+              "sha256": "e54b257d5d011a08cf833a694e80a7c5e4567a3ad07de75c9a20e1c850d15659",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "MBA-ABM distinct from MBA and Noida MBA-SM. No numeric fees because currency unprinted in signed schedule."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-M-S-8959",
+        "name": "Indian Institute of Management Lucknow",
+        "city": "Lucknow",
+        "state": "Uttar Pradesh",
+        "ownership": "Autonomous",
+        "website": "https://www.iiml.ac.in/",
+        "exactSourceMarker": "(IR-M-S-8959): https://www.nirfindia.org/Rankings/2025/ManagementRanking.html."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official issuer-sourced distinct admission exam identities cohort 8 with released 2027 milestones and identified historical editions.",
+  "notes": [
+    "Distinct issuer-labelled test families only; separate rounds and subject papers are not counted as exams.",
+    "Historical TG CPGET pinned to 2025 issuer notice. No guessed 2027 recurrence or fees, current eligibility or rank. Kolhan 2026-labelled exam with 2027 test date omitted because existing edition schema does not support an event after edition year.",
+    "Canonical course matching and institution reference review required. No database write."
+  ],
+  "exams": [
+    {
+      "slug": "pillai-pulse",
+      "name": "Pillai University Level Scholastic Exam",
+      "shortName": "PULSE",
+      "examYear": 2027,
+      "conductingBody": "Pillai University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pillai.edu.in/",
+      "identitySource": "https://pillai.edu.in/pulse",
+      "purpose": "Issuer lists four dates for engineering, design, business, computing and planning admissions; May locations pending.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        },
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        },
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        },
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Pillai University",
+          "programmes": "B.Tech, M.Tech, B.Des, BBA, BCA, MBA, MCA and M.Plan",
+          "sourceUrl": "https://pillai.edu.in/pulse"
+        }
+      ],
+      "events": [
+        {
+          "key": "dec12",
+          "event": "On-campus test",
+          "date": "2026-12-12",
+          "sourceUrl": "https://pillai.edu.in/pulse",
+          "tentative": false
+        },
+        {
+          "key": "dec26",
+          "event": "On-campus test",
+          "date": "2026-12-26",
+          "sourceUrl": "https://pillai.edu.in/pulse",
+          "tentative": false
+        },
+        {
+          "key": "jan23",
+          "event": "On-campus test",
+          "date": "2027-01-23",
+          "sourceUrl": "https://pillai.edu.in/pulse",
+          "tentative": false
+        },
+        {
+          "key": "may23",
+          "event": "All India entrance exam",
+          "date": "2027-05-23",
+          "sourceUrl": "https://pillai.edu.in/pulse",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "wpu-goa-entrance",
+      "name": "WPU Goa Entrance Examination",
+      "shortName": "WPU Goa Entrance Exam",
+      "examYear": 2027,
+      "conductingBody": "WPU GOA",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://wpugoa.edu.in/",
+      "identitySource": "https://wpugoa.edu.in/apply/",
+      "purpose": "Alternative to SAT 2027 for applicable undergraduate programmes. Cannot replace JEE Main. Distinct from MIT-WPU.",
+      "aliases": [],
+      "additionalSources": [
+        "https://wpugoa.edu.in/eligibility-criteria/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://wpugoa.edu.in/apply/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "WPU GOA",
+          "programmes": "B.Des, BMS (Hons.) and B.Clin.Psy.",
+          "sourceUrl": "https://wpugoa.edu.in/apply/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iemjee",
+      "name": "IEM-UEM IEMJEE Entrance Examination",
+      "shortName": "IEMJEE",
+      "examYear": 2027,
+      "conductingBody": "IEM-UEM Group",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://exam.iem.edu.in/",
+      "identitySource": "https://exam.iem.edu.in/",
+      "purpose": "Separately issued B.Tech and lateral-entry assessment; date depends on selected slot.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Institute of Engineering & Management and University of Engineering & Management",
+          "programmes": "B.Tech and B.Tech lateral entry at IEM and UEM campuses",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iemcet",
+      "name": "IEM-UEM IEMCET Entrance Examination",
+      "shortName": "IEMCET",
+      "examYear": 2027,
+      "conductingBody": "IEM-UEM Group",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://exam.iem.edu.in/",
+      "identitySource": "https://exam.iem.edu.in/",
+      "purpose": "Separately issued exam for other courses, not subject papers or rounds of IEMJEE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        },
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Institute of Engineering & Management and University of Engineering & Management",
+          "programmes": "BBA, BCA, BBA LLB, BHM, MCA and M.Tech at named IEM/UEM campuses",
+          "sourceUrl": "https://exam.iem.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "snu-chennai-snucee",
+      "name": "Shiv Nadar University Chennai Entrance Examination",
+      "shortName": "SNUCEE",
+      "examYear": 2027,
+      "conductingBody": "Shiv Nadar University Chennai",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.snuchennai.edu.in/",
+      "identitySource": "https://www.snuchennai.edu.in/ug-admissions/",
+      "purpose": "Chennai 2027 intake entrance exam distinct from Delhi-NCR SNUSAT. City-specific slots and phased dates; no nationwide date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.snuchennai.edu.in/wp-content/uploads/2026/11/SNU-Chennai-Brochure-2027.pdf#page=8"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.snuchennai.edu.in/ug-admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Shiv Nadar University Chennai",
+          "programmes": "Applicable B.Tech, Economics and Data Science undergraduate programmes",
+          "sourceUrl": "https://www.snuchennai.edu.in/ug-admissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "st-aloysius-sau-et",
+      "name": "St Aloysius University Entrance Test",
+      "shortName": "SAU-ET",
+      "examYear": 2027,
+      "conductingBody": "St Aloysius (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://apply.staloysius.edu.in/",
+      "identitySource": "https://apply.staloysius.edu.in/",
+      "purpose": "Official 2027–28 portal specifies online UG entrance and individual test schedules; no 2026 dates reused.",
+      "aliases": [],
+      "additionalSources": [
+        "https://staloysius.edu.in/admission-enquiry"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St Aloysius (Deemed to be University)",
+          "programmes": "Applicable undergraduate and postgraduate programmes",
+          "sourceUrl": "https://apply.staloysius.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vgu-cet",
+      "name": "Vivekananda Global University Common Entrance Test",
+      "shortName": "VGUCET",
+      "examYear": 2027,
+      "conductingBody": "Vivekananda Global University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://vgu.ac.in/",
+      "identitySource": "https://vgu.ac.in/admission/",
+      "purpose": "Issuer specifies 2027–28 admission via VGUCET. Programme requirements and other national test routes vary.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vivekananda Global University",
+          "programmes": "Applicable UG and PG programmes",
+          "sourceUrl": "https://vgu.ac.in/admission/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "pdeu-sollace",
+      "name": "School of Law Law Admission Common Exam",
+      "shortName": "SOLLACE",
+      "examYear": 2027,
+      "conductingBody": "Pandit Deendayal Energy University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.pdeu.ac.in/",
+      "identitySource": "https://www.pdeu.ac.in/admissions",
+      "purpose": "Law admission 2027 identifies SOLLACE; valid CLAT scores can exempt it. Application form to be released; date not inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pandit Deendayal Energy University",
+          "programmes": "Five-year integrated law programmes",
+          "sourceUrl": "https://www.pdeu.ac.in/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kiit-k-lat",
+      "name": "KIIT School of Law Admission Test",
+      "shortName": "K-LAT",
+      "examYear": 2027,
+      "conductingBody": "KIIT School of Law",
+      "level": "University",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://law.kiit.ac.in/",
+      "identitySource": "https://law.kiit.ac.in/k-lat/",
+      "purpose": "Separate law school admission test, neither CLAT nor general KIITEE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "KIIT School of Law",
+          "programmes": "Notified law school programmes",
+          "sourceUrl": "https://law.kiit.ac.in/k-lat/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration window",
+          "date": "2026-11-10",
+          "sourceUrl": "https://law.kiit.ac.in/k-lat/",
+          "tentative": false,
+          "endDate": "2027-01-04"
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2027-01-10",
+          "sourceUrl": "https://law.kiit.ac.in/k-lat/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result publication",
+          "date": "2027-01-20",
+          "sourceUrl": "https://law.kiit.ac.in/k-lat/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "flame-feat",
+      "name": "FLAME Entrance Aptitude Test",
+      "shortName": "FEAT",
+      "examYear": 2027,
+      "conductingBody": "FLAME University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.flame.edu.in/",
+      "identitySource": "https://www.flame.edu.in/admissions/ug/admission-procedure",
+      "purpose": "UG entrance aptitude test; separate B.Des FDAT. Alternative SAT/ACT/JEE Main where applicable. Schedule subject to change.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.flame.edu.in/admissions/ug/admission-schedule"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "FLAME University",
+          "programmes": "Applicable undergraduate programmes except separate B.Des route",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-procedure"
+        }
+      ],
+      "events": [
+        {
+          "key": "early-apply",
+          "event": "Application deadline (early)",
+          "date": "2026-11-29",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "early-test",
+          "event": "Entrance test window (early)",
+          "date": "2026-12-04",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true,
+          "endDate": "2026-12-06"
+        },
+        {
+          "key": "cycle1-apply",
+          "event": "Application deadline (cycle1)",
+          "date": "2027-01-03",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle1-test",
+          "event": "Entrance test window (cycle1)",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "cycle2-apply",
+          "event": "Application deadline (cycle2)",
+          "date": "2027-02-01",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle2-test",
+          "event": "Entrance test window (cycle2)",
+          "date": "2027-02-05",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-02-07"
+        },
+        {
+          "key": "cycle3-apply",
+          "event": "Application deadline (cycle3)",
+          "date": "2027-03-28",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle3-test",
+          "event": "Entrance test window (cycle3)",
+          "date": "2027-04-02",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-04-04"
+        },
+        {
+          "key": "cycle4-apply",
+          "event": "Application deadline (cycle4)",
+          "date": "2027-05-02",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle4-test",
+          "event": "Entrance test window (cycle4)",
+          "date": "2027-05-04",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-05-07"
+        },
+        {
+          "key": "cycle4-early-test",
+          "event": "Cycle IV optional earlier test window",
+          "date": "2027-04-16",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-04-18"
+        }
+      ]
+    },
+    {
+      "slug": "flame-fdat",
+      "name": "FLAME Design Aptitude Test",
+      "shortName": "FDAT",
+      "examYear": 2027,
+      "conductingBody": "FLAME University",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.flame.edu.in/",
+      "identitySource": "https://www.flame.edu.in/admissions/ug-bdes/admission-procedure",
+      "purpose": "B.Des aptitude test distinct from FEAT; UCEED/NID/NIFT scores may exempt. Schedule subject to change.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-procedure"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "FLAME University",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-procedure"
+        }
+      ],
+      "events": [
+        {
+          "key": "early-apply",
+          "event": "Application deadline (early)",
+          "date": "2026-11-29",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "early-test",
+          "event": "Entrance test window (early)",
+          "date": "2026-12-04",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true,
+          "endDate": "2026-12-06"
+        },
+        {
+          "key": "cycle1-apply",
+          "event": "Application deadline (cycle1)",
+          "date": "2027-01-03",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle1-test",
+          "event": "Entrance test window (cycle1)",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "cycle2-apply",
+          "event": "Application deadline (cycle2)",
+          "date": "2027-02-01",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle2-test",
+          "event": "Entrance test window (cycle2)",
+          "date": "2027-02-05",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-02-07"
+        },
+        {
+          "key": "cycle3-apply",
+          "event": "Application deadline (cycle3)",
+          "date": "2027-03-28",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle3-test",
+          "event": "Entrance test window (cycle3)",
+          "date": "2027-04-02",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-04-04"
+        },
+        {
+          "key": "cycle4-apply",
+          "event": "Application deadline (cycle4)",
+          "date": "2027-05-02",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true
+        },
+        {
+          "key": "cycle4-test",
+          "event": "Entrance test window (cycle4)",
+          "date": "2027-05-04",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-05-07"
+        },
+        {
+          "key": "cycle4-early-test",
+          "event": "Cycle IV optional earlier test window",
+          "date": "2027-04-16",
+          "sourceUrl": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+          "tentative": true,
+          "endDate": "2027-04-18"
+        }
+      ]
+    },
+    {
+      "slug": "azim-premji-net",
+      "name": "Azim Premji University National Entrance Test",
+      "shortName": "APU NET",
+      "examYear": 2027,
+      "conductingBody": "Azim Premji University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://azimpremjiuniversity.edu.in/",
+      "identitySource": "https://azimpremjiuniversity.edu.in/undergraduate/application-process-and-timelines",
+      "purpose": "National Entrance Test for BA/BSc, alternative external test routes where applicable. ITEP uses NCET, not this test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Azim Premji University",
+          "programmes": "BA and BSc",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/application-process-and-timelines"
+        }
+      ],
+      "events": [
+        {
+          "key": "round1-apply",
+          "event": "Round 1 application deadline",
+          "date": "2026-11-24",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+          "tentative": false
+        },
+        {
+          "key": "round1-exam",
+          "event": "Round 1 entrance test",
+          "date": "2026-12-20",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+          "tentative": false
+        },
+        {
+          "key": "round1-interview",
+          "event": "Round 1 interviews",
+          "date": "2027-01-04",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+          "tentative": false,
+          "endDate": "2027-01-08"
+        },
+        {
+          "key": "round2-apply",
+          "event": "Round 2 application deadline",
+          "date": "2027-04-02",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "Round 2 entrance test",
+          "date": "2027-05-02",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+          "tentative": false
+        },
+        {
+          "key": "round2-interview",
+          "event": "Round 2 interviews",
+          "date": "2027-05-17",
+          "sourceUrl": "https://azimpremjiuniversity.edu.in/undergraduate/admissions-calendar",
+          "tentative": false,
+          "endDate": "2027-05-21"
+        }
+      ]
+    },
+    {
+      "slug": "tg-polycet",
+      "name": "Telangana Polytechnic Common Entrance Test",
+      "shortName": "TG POLYCET",
+      "examYear": 2026,
+      "conductingBody": "State Board of Technical Education and Training, Telangana",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://sbtet.telangana.gov.in/",
+      "identitySource": "https://sbtet.telangana.gov.in/downloads/Circular/Brief%20Notification.pdf#page=1",
+      "purpose": "Historical notice for admission to diploma courses in engineering, nonengineering, agriculture, horticulture, animal husbandry and fisheries. No 2027 date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Regular registration window",
+          "date": "2026-02-02",
+          "sourceUrl": "https://sbtet.telangana.gov.in/downloads/Circular/Brief%20Notification.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-20"
+        },
+        {
+          "key": "late",
+          "event": "Late fee deadline",
+          "date": "2026-04-21",
+          "sourceUrl": "https://sbtet.telangana.gov.in/downloads/Circular/Brief%20Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "tatkal",
+          "event": "Tatkal fee deadline",
+          "date": "2026-04-22",
+          "sourceUrl": "https://sbtet.telangana.gov.in/downloads/Circular/Brief%20Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Exam date as announced",
+          "date": "2026-05-13",
+          "sourceUrl": "https://sbtet.telangana.gov.in/downloads/Circular/Brief%20Notification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tg-cpget",
+      "name": "Telangana Common Post Graduate Entrance Tests",
+      "shortName": "TG CPGET",
+      "examYear": 2025,
+      "conductingBody": "Osmania University",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admissions.osmania.ac.in/",
+      "identitySource": "https://admissions.osmania.ac.in/Pdf/202506171217_TG%20CPGET%20Paper%20Notification%20-%202025.pdf#page=1",
+      "purpose": "2025 official state-level postgraduate and integrated programme entrance family; 2026 participant confirms pathway but no 2027 schedule inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.vciwu.ac.in/admission-process.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Osmania University",
+          "programmes": "Notified PG and integrated programmes",
+          "sourceUrl": "https://admissions.osmania.ac.in/Pdf/202506171217_TG%20CPGET%20Paper%20Notification%20-%202025.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jindal-jsat",
+      "name": "Jindal Scholastic Aptitude Test",
+      "shortName": "JSAT",
+      "examYear": 2026,
+      "conductingBody": "O.P. Jindal Global University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://jgu.edu.in/",
+      "identitySource": "https://jgu.edu.in/jsbf/jindal-scholastic-aptitude-test",
+      "purpose": "Online screening test; 2026 B.Com route identifies JSAT alongside alternative external scores. Candidate-specific slot, no 2027 date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.jgu.edu.in/b-com-hons-application"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "O.P. Jindal Global University",
+          "programmes": "Applicable undergraduate programmes including B.Com (Hons.)",
+          "sourceUrl": "https://jgu.edu.in/jsbf/jindal-scholastic-aptitude-test"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jindal-jaat",
+      "name": "Jindal Arts Aptitude Test",
+      "shortName": "JAAT",
+      "examYear": 2026,
+      "conductingBody": "O.P. Jindal Global University",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://jgu.edu.in/",
+      "identitySource": "https://jgu.edu.in/bfa/ApplyforUG/",
+      "purpose": "Distinct online arts aptitude test in BFA admissions labelled 2026–27; no inferred 2027 exam date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "O.P. Jindal Global University",
+          "programmes": "BFA (Hons.)",
+          "sourceUrl": "https://jgu.edu.in/bfa/ApplyforUG/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "krea-kat",
+      "name": "Krea Assessment Test",
+      "shortName": "Krea KAT",
+      "examYear": 2026,
+      "conductingBody": "Krea University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://krea.edu.in/",
+      "identitySource": "https://krea.edu.in/wp-content/uploads/2026/10/Krea-Annual-Report-2026.pdf#page=30",
+      "purpose": "SIAS annual report describes the 2026 Krea Assessment Test, score waivers and personal interaction; one family despite earlier name and rounds.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Krea University",
+          "programmes": "School of Interwoven Arts and Sciences undergraduate programmes",
+          "sourceUrl": "https://krea.edu.in/wp-content/uploads/2026/10/Krea-Annual-Report-2026.pdf#page=30"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gla-glaet",
+      "name": "GLA Entrance Test",
+      "shortName": "GLAET",
+      "examYear": 2026,
+      "conductingBody": "GLA University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.gla.ac.in/",
+      "identitySource": "https://www.gla.ac.in/admissions/admission-process",
+      "purpose": "Historical GLAET 2026 admission procedure with individual centre and date options.",
+      "aliases": [],
+      "additionalSources": [
+        "https://noida.gla.ac.in/admissions"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "GLA University",
+          "programmes": "Applicable Mathura and Greater Noida programmes",
+          "sourceUrl": "https://www.gla.ac.in/admissions/admission-process"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "manav-rachna-mrnat",
+      "name": "Manav Rachna National Aptitude Test",
+      "shortName": "MRNAT",
+      "examYear": 2027,
+      "conductingBody": "Manav Rachna Educational Institutions",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://manavrachna.edu.in/",
+      "identitySource": "https://manavrachna.edu.in/index.php/admissions/mrnat",
+      "purpose": "Entrance-cum-scholarship test for specified programmes. Phase I in schedule; Phase II and III explicitly in issuer FAQ.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat"
+        },
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Manav Rachna Educational Institutions",
+          "programmes": "Applicable undergraduate and postgraduate programmes",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1",
+          "event": "Phase I test",
+          "date": "2027-01-16",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat",
+          "tentative": false
+        },
+        {
+          "key": "phase2",
+          "event": "Phase II test",
+          "date": "2027-04-23",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat",
+          "tentative": false,
+          "endDate": "2027-04-26"
+        },
+        {
+          "key": "phase3",
+          "event": "Phase III test",
+          "date": "2027-05-22",
+          "sourceUrl": "https://manavrachna.edu.in/index.php/admissions/mrnat",
+          "tentative": false,
+          "endDate": "2027-05-25"
+        }
+      ]
+    },
+    {
+      "slug": "manav-rachna-mrst",
+      "name": "Manav Rachna Screening Test",
+      "shortName": "MRST",
+      "examYear": 2026,
+      "conductingBody": "Manav Rachna Educational Institutions",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://manavrachna.edu.in/",
+      "identitySource": "https://manavrachna.edu.in/assets/campus/mru/pdf/MANAV%20RACHNA%20UNIVERSITY.pdf#page=82",
+      "purpose": "Institution prospectus published in 2026 distinguishes MRST admission route for candidates without accepted national test score or MRNAT. No later dates inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manav Rachna Educational Institutions",
+          "programmes": "Applicable programmes per admission committee",
+          "sourceUrl": "https://manavrachna.edu.in/assets/campus/mru/pdf/MANAV%20RACHNA%20UNIVERSITY.pdf#page=82"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bmu-sat",
+      "name": "BML Munjal University BMU-SAT Admission Test",
+      "shortName": "BMU-SAT",
+      "examYear": 2027,
+      "conductingBody": "BML Munjal University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admissions.bmu.edu.in/",
+      "identitySource": "https://admissions.bmu.edu.in/",
+      "purpose": "2027 portal identifies BMU-SAT as an internal undergraduate entry pathway. Not College Board SAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bmu.edu.in/admission/admission-process/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.bmu.edu.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "BML Munjal University",
+          "programmes": "B.Tech and applicable law programmes",
+          "sourceUrl": "https://admissions.bmu.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bmu-mat",
+      "name": "BML Munjal University BMU-MAT Admission Test",
+      "shortName": "BMU-MAT",
+      "examYear": 2027,
+      "conductingBody": "BML Munjal University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://admissions.bmu.edu.in/",
+      "identitySource": "https://admissions.bmu.edu.in/",
+      "purpose": "2027 MBA route accepts internal BMU-MAT as alternative to CAT and specified national scores. No national MAT equivalence.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admissions.bmu.edu.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "BML Munjal University",
+          "programmes": "MBA",
+          "sourceUrl": "https://admissions.bmu.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "guru-kashi-phd-entrance",
+      "name": "Guru Kashi University Ph.D. Entrance Examination",
+      "shortName": "GKU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Guru Kashi University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://entrance.gku.ac.in/",
+      "identitySource": "https://entrance.gku.ac.in/",
+      "purpose": "January 2027 doctoral admission examination; fee not yet announced in portal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Kashi University",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://entrance.gku.ac.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration window",
+          "date": "2026-10-28T09:00:00+05:30",
+          "sourceUrl": "https://entrance.gku.ac.in/",
+          "tentative": false,
+          "endDate": "2027-01-05T23:59:00+05:30"
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2027-01-10",
+          "sourceUrl": "https://entrance.gku.ac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "medicaps-phd-test",
+      "name": "Medicaps University Ph.D. Entrance Test",
+      "shortName": "Medicaps PhD Test",
+      "examYear": 2027,
+      "conductingBody": "Medicaps University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.medicaps.ac.in/",
+      "identitySource": "https://www.medicaps.ac.in/uploads/images/phd-entrance-test-2027-notice.pdf#page=1",
+      "purpose": "Issuer labels Jan–May 2027 doctoral intake; December 2026 selection dates are not another exam family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Medicaps University",
+          "programmes": "PhD programmes in notified departments",
+          "sourceUrl": "https://www.medicaps.ac.in/uploads/images/phd-entrance-test-2027-notice.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application deadline",
+          "date": "2026-12-07",
+          "sourceUrl": "https://www.medicaps.ac.in/uploads/images/phd-entrance-test-2027-notice.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online entrance test",
+          "date": "2026-12-13T11:00:00+05:30",
+          "sourceUrl": "https://www.medicaps.ac.in/uploads/images/phd-entrance-test-2027-notice.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-13T11:45:00+05:30"
+        },
+        {
+          "key": "interview",
+          "event": "Interviews commence",
+          "date": "2026-12-21",
+          "sourceUrl": "https://www.medicaps.ac.in/uploads/images/phd-entrance-test-2027-notice.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "brainware-bet",
+      "name": "Brainware Entrance Test",
+      "shortName": "Brainware BET",
+      "examYear": 2027,
+      "conductingBody": "Brainware University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.brainwareuniversity.ac.in/",
+      "identitySource": "https://www.brainwareuniversity.ac.in/degree-programmes/btech-artificial-intelligence-and-machine-learning",
+      "purpose": "University entrance assessment for specified 2027 engineering admissions; other courses may use qualifying merit or scholarship-only BET. Distinct from Biotechnology Eligibility Test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.brainwareuniversity.ac.in/degree-programmes/bsc-animation-vfx-gaming"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.brainwareuniversity.ac.in/degree-programmes/btech-artificial-intelligence-and-machine-learning"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Brainware University",
+          "programmes": "Applicable B.Tech and other programme-specific routes",
+          "sourceUrl": "https://www.brainwareuniversity.ac.in/degree-programmes/btech-artificial-intelligence-and-machine-learning"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "integral-iuet",
+      "name": "Integral University Entrance Test",
+      "shortName": "IUET",
+      "examYear": 2027,
+      "conductingBody": "Integral University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.iul.ac.in/",
+      "identitySource": "https://www.iul.ac.in/admissions/index",
+      "purpose": "2027 university test; separate NEET route for medical admissions and no inferred schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Integral University",
+          "programmes": "Applicable university programmes",
+          "sourceUrl": "https://www.iul.ac.in/admissions/index"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kiitee-management",
+      "name": "KIITEE Management Entrance Examination",
+      "shortName": "KIITEE Management",
+      "examYear": 2027,
+      "conductingBody": "KIIT School of Management",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://ksom.ac.in/",
+      "identitySource": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5",
+      "purpose": "2027 business-school bulletin explicitly distinguishes this entrance examination from general KIITEE and nationally recognised tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "KIIT School of Management",
+          "programmes": "MBA",
+          "sourceUrl": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application deadline",
+          "date": "2027-01-04",
+          "sourceUrl": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Admit card download",
+          "date": "2027-01-06",
+          "sourceUrl": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test window",
+          "date": "2027-01-09",
+          "sourceUrl": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5",
+          "tentative": false,
+          "endDate": "2027-01-11"
+        },
+        {
+          "key": "result",
+          "event": "Result publication",
+          "date": "2027-01-20",
+          "sourceUrl": "https://ksom.ac.in/wp-content/uploads/2026/11/KIITEE-Management-Bulletin-2027.pdf#page=5",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "meghalaya-bsc-nursing-cee",
+      "name": "Meghalaya B.Sc Nursing State Common Entrance Examination",
+      "shortName": "Meghalaya BSc Nursing CEE",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Health Services Medical Education and Research, Meghalaya",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.meghealth.gov.in/",
+      "identitySource": "https://www.meghealth.gov.in/news/Advertisement%20CEE%202026.pdf#page=1",
+      "purpose": "Historical 2026 state quota and private B.Sc Nursing CEE. Dates as announced in March; no 2027 forecast.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as announced",
+          "date": "2026-04-01T10:00:00+05:30",
+          "sourceUrl": "https://www.meghealth.gov.in/news/Advertisement%20CEE%202026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-23T15:00:00+05:30"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card as announced",
+          "date": "2026-05-29",
+          "sourceUrl": "https://www.meghealth.gov.in/news/Advertisement%20CEE%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Test date as announced",
+          "date": "2026-06-06",
+          "sourceUrl": "https://www.meghealth.gov.in/news/Advertisement%20CEE%202026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "osmania-radiological-physics-entrance",
+      "name": "Osmania University Post M.Sc Diploma Radiological Physics Entrance Test",
+      "shortName": "OU Radiological Physics Test",
+      "examYear": 2026,
+      "conductingBody": "Osmania University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.osmania.ac.in/",
+      "identitySource": "https://admissions.osmania.ac.in/Pdf/202611111345_Press%20Note%20%20Date%20Ectended%20Post%20M.Sc.%20Diploma%20in%20Radiological%20Physics-2026.pdf#page=1",
+      "purpose": "Specialized separate entrance test for Post M.Sc Diploma in Radiological Physics, issuer press note 11 November 2026.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Osmania University",
+          "programmes": "Post M.Sc Diploma in Radiological Physics",
+          "sourceUrl": "https://admissions.osmania.ac.in/Pdf/202611111345_Press%20Note%20%20Date%20Ectended%20Post%20M.Sc.%20Diploma%20in%20Radiological%20Physics-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "late",
+          "event": "Extended application deadline with late fee",
+          "date": "2026-11-18",
+          "sourceUrl": "https://admissions.osmania.ac.in/Pdf/202611111345_Press%20Note%20%20Date%20Ectended%20Post%20M.Sc.%20Diploma%20in%20Radiological%20Physics-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2026-11-21T11:00:00+05:30",
+          "sourceUrl": "https://admissions.osmania.ac.in/Pdf/202611111345_Press%20Note%20%20Date%20Ectended%20Post%20M.Sc.%20Diploma%20in%20Radiological%20Physics-2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-11-21T12:30:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "madurai-kamaraj-pg-entrance",
+      "name": "Madurai Kamaraj University Postgraduate Entrance Examination",
+      "shortName": "MKU PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Madurai Kamaraj University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.mkuniversity.ac.in/",
+      "identitySource": "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=12",
+      "purpose": "2026–27 PG prospectus separates entrance-based from merit-based courses. One family rather than each subject paper; no common date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Madurai Kamaraj University",
+          "programmes": "Notified entrance-based PG programmes",
+          "sourceUrl": "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=12"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { getInstitutionScholarshipSourcesCohort5, institutionScholarshipSourcesCohort5ReviewedOn } from '@/lib/institution-scholarship-sources-cohort5';
 import { getInstitutionScholarshipSourcesCohort4, institutionScholarshipSourcesCohort4ReviewedOn } from '@/lib/institution-scholarship-sources-cohort4';
 import { NirfStudentStrengthPanel } from '@/components/colleges/nirf-student-strength-evidence';
 import { getNirfStudentStrengthEvidence } from '@/lib/nirf-student-strength-evidence';
@@ -41,6 +42,7 @@ export default async function CollegeScholarshipsPage({
             <InstitutionScholarshipSources rows={institutionSources} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort3(college)} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort4(college)} reviewedOn={institutionScholarshipSourcesCohort4ReviewedOn} />
+            <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort5(college)} reviewedOn={institutionScholarshipSourcesCohort5ReviewedOn} />
 
             <SectionCard
                 title="Scholarships to explore"

@@ -1,5 +1,100 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "PULSE": [
+        "pillai.edu.in"
+    ],
+    "WPU Goa Entrance Exam": [
+        "wpugoa.edu.in"
+    ],
+    "IEMJEE": [
+        "exam.iem.edu.in"
+    ],
+    "IEMCET": [
+        "exam.iem.edu.in"
+    ],
+    "SNUCEE": [
+        "www.snuchennai.edu.in"
+    ],
+    "SAU-ET": [
+        "apply.staloysius.edu.in",
+        "staloysius.edu.in"
+    ],
+    "VGUCET": [
+        "vgu.ac.in"
+    ],
+    "SOLLACE": [
+        "www.pdeu.ac.in"
+    ],
+    "K-LAT": [
+        "law.kiit.ac.in"
+    ],
+    "FEAT": [
+        "www.flame.edu.in"
+    ],
+    "FDAT": [
+        "www.flame.edu.in"
+    ],
+    "APU NET": [
+        "azimpremjiuniversity.edu.in"
+    ],
+    "TG POLYCET": [
+        "sbtet.telangana.gov.in"
+    ],
+    "TG CPGET": [
+        "admissions.osmania.ac.in",
+        "www.vciwu.ac.in"
+    ],
+    "JSAT": [
+        "admissions.jgu.edu.in",
+        "jgu.edu.in"
+    ],
+    "JAAT": [
+        "jgu.edu.in"
+    ],
+    "Krea KAT": [
+        "krea.edu.in"
+    ],
+    "GLAET": [
+        "noida.gla.ac.in",
+        "www.gla.ac.in"
+    ],
+    "MRNAT": [
+        "manavrachna.edu.in"
+    ],
+    "MRST": [
+        "manavrachna.edu.in"
+    ],
+    "BMU-SAT": [
+        "admissions.bmu.edu.in",
+        "www.bmu.edu.in"
+    ],
+    "BMU-MAT": [
+        "admissions.bmu.edu.in"
+    ],
+    "GKU PhD Entrance": [
+        "entrance.gku.ac.in"
+    ],
+    "Medicaps PhD Test": [
+        "www.medicaps.ac.in"
+    ],
+    "Brainware BET": [
+        "www.brainwareuniversity.ac.in"
+    ],
+    "IUET": [
+        "www.iul.ac.in"
+    ],
+    "KIITEE Management": [
+        "ksom.ac.in"
+    ],
+    "Meghalaya BSc Nursing CEE": [
+        "www.meghealth.gov.in"
+    ],
+    "OU Radiological Physics Test": [
+        "admissions.osmania.ac.in"
+    ],
+    "MKU PG Entrance": [
+        "admissions.mkuniversity.ac.in"
+    ],
     "MAH B.Design CET": [
         "cetcell.mahacet.org"
     ],
@@ -727,6 +822,36 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "pillai-pulse": "PULSE",
+    "wpu-goa-entrance": "WPU Goa Entrance Exam",
+    "iemjee": "IEMJEE",
+    "iemcet": "IEMCET",
+    "snu-chennai-snucee": "SNUCEE",
+    "st-aloysius-sau-et": "SAU-ET",
+    "vgu-cet": "VGUCET",
+    "pdeu-sollace": "SOLLACE",
+    "kiit-k-lat": "K-LAT",
+    "flame-feat": "FEAT",
+    "flame-fdat": "FDAT",
+    "azim-premji-net": "APU NET",
+    "tg-polycet": "TG POLYCET",
+    "tg-cpget": "TG CPGET",
+    "jindal-jsat": "JSAT",
+    "jindal-jaat": "JAAT",
+    "krea-kat": "Krea KAT",
+    "gla-glaet": "GLAET",
+    "manav-rachna-mrnat": "MRNAT",
+    "manav-rachna-mrst": "MRST",
+    "bmu-sat": "BMU-SAT",
+    "bmu-mat": "BMU-MAT",
+    "guru-kashi-phd-entrance": "GKU PhD Entrance",
+    "medicaps-phd-test": "Medicaps PhD Test",
+    "brainware-bet": "Brainware BET",
+    "integral-iuet": "IUET",
+    "kiitee-management": "KIITEE Management",
+    "meghalaya-bsc-nursing-cee": "Meghalaya BSc Nursing CEE",
+    "osmania-radiological-physics-entrance": "OU Radiological Physics Test",
+    "madurai-kamaraj-pg-entrance": "MKU PG Entrance",
     "mah-b-design-cet": "MAH B.Design CET",
     "mah-aac-cet": "MAH AAC CET",
     "mh-dpn-phn-cet": "MH DPN/PHN CET",

@@ -1,3 +1,4 @@
+import { ManagementCurriculumProgrammeEvidence } from '@/components/colleges/management-curriculum-programme-evidence';
 import { ArchitectureDesignProgrammeEvidence } from '@/components/colleges/architecture-design-programme-evidence';
 import { SpecializedFoodProgrammeEvidence } from '@/components/colleges/specialized-food-programme-evidence';
 import { ActiveClinicalProgrammeEvidence } from '@/components/colleges/active-clinical-programme-evidence';
@@ -79,6 +80,7 @@ export default async function CollegeCoursesPage({
             <ActiveClinicalProgrammeEvidence college={college} view="courses" />
             <SpecializedFoodProgrammeEvidence college={college} view="courses" />
             <ArchitectureDesignProgrammeEvidence college={college} view="courses" />
+            <ManagementCurriculumProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>
