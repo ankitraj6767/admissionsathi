@@ -65,6 +65,8 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
     const menu = menus.find((item) => item.key === activeMenu);
     const roots = (menu?.items ?? []).filter((item) => !item.parentId);
     const childrenOf = (id: string) => (menu?.items ?? []).filter((item) => item.parentId === id);
+    const visibleIds = new Set(roots.flatMap(root => [root.id, ...childrenOf(root.id).map(child => child.id)]));
+    const repairRows = (menu?.items ?? []).filter(item => !visibleIds.has(item.id));
 
     const save = async (values: Partial<NavItemRow> & { menuKey: string }) => {
         const result = await upsertNavigationItemAction({
@@ -95,7 +97,7 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
 
     const remove = (id: string) =>
         startTransition(async () => {
-            if (!window.confirm('Delete this item and its children?')) return;
+            if (!window.confirm('Delete this navigation item? Items with children must be reviewed and unlinked first.')) return;
             const result = await deleteNavigationItemAction(id);
             setNotice(result.ok ? (result.message ?? 'Deleted.') : result.error);
             router.refresh();
@@ -108,7 +110,7 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                     <button
                         key={item.key}
                         type="button"
-                        onClick={() => setActiveMenu(item.key)}
+                        onClick={() => { setActiveMenu(item.key); setEditing(null); }}
                         className={cn(
                             'inline-flex h-8 items-center gap-1.5 rounded-[8px] px-3 text-[12px] font-bold transition-colors',
                             activeMenu === item.key ? 'bg-navy text-white' : 'text-ink hover:bg-muted',
@@ -140,12 +142,22 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
 
             {editing ? (
                 <NavItemForm
+                    key={editing.menuKey + ':' + (editing.id ?? 'new') + ':' + (editing.parentId ?? '')}
                     value={editing}
                     onCancel={() => setEditing(null)}
                     onSubmit={save}
-                    parentOptions={roots.map((item) => ({ label: item.label, value: item.id }))}
+                    parentOptions={roots.filter(item => item.id !== editing.id && (!editing.id || !childrenOf(editing.id).length)).map((item) => ({ label: item.label, value: item.id }))}
                 />
             ) : null}
+
+            {repairRows.length ? <section className="rounded-panel border border-orange-200 bg-orange-50 p-4">
+                <h2 className="font-bold text-navy-800">Hierarchy needs review</h2>
+                <p className="mt-1 text-xs text-ink-soft">These loaded items are not reachable through a top-level item and its direct children. They are not promoted into public navigation. Edit an item and choose Top level or a valid parent; items with children must be top level. Nothing is automatically removed.</p>
+                <ul className="mt-2 space-y-2">{repairRows.map(item => <li key={item.id} className="flex items-center gap-2 rounded-lg bg-white p-2 text-sm">
+                    <span className="min-w-0 flex-1 break-words">{item.label}</span>
+                    <Button variant="outline" size="xs" onClick={() => setEditing({ ...item, menuKey: activeMenu, parentId: null })}>Review</Button>
+                </li>)}</ul>
+            </section> : null}
 
             <div className="rounded-panel border border-line bg-white shadow-card">
                 {roots.length === 0 ? (

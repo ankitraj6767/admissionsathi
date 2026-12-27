@@ -1,0 +1,6 @@
+# Official exam identities cohort 19
+Reviewed 27 December 2026. 26 additional documented exam identities: 1 explicitly 2027 admission edition and 25 historical 2026 identities. 22 milestones in 12 families, 7 candidate course links and 26 contextual institution references. Combined: 627 distinct exam families, 900 base/901 official calendar notices, 335 families with dated notices, 291 candidate canonical course associations and 461 institutional references (not unique institutions).
+
+New education, sports and regional pathways: Khalsa education entrance, MBSPSU B.P.Ed common entrance, MDU PG entrance, AKU M.Ed JET, Karnatak University PG, Assam Women's University AWUET (only specified MA pathways, not merit or SSUHS alternatives), Aliah AUAT, UBKV MSc reserved-category November cycle, Sister Nivedita SNUET, Manipur MIT admission test and MUET, HPU PG entrance. Doctoral pathways: AKU PAT, GNSU GPAT (not national pharmacy GPAT), SVSU, Central Haryana, NIILMU PET, Sanskaram, Purnea, Khalsa, Uttarakhand Open University CRET, KKHSOU, XIM XRAT, JSPM, Assam University and SITYOG SURET. No future date extrapolated from historical cycle, no counting rounds or subject papers, no individual candidate information copied.
+
+Source-only reviewed manifest and dry-run candidates, not a canonical database import. Offline validator and all 12 focused tests passed.

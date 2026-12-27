@@ -1,3 +1,4 @@
+import { getRankedCampusLibraryEvidenceCohort9, rankedCampusLibraryEvidenceCohort9ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort9';
 import { getRankedCampusLibraryEvidenceCohort8, rankedCampusLibraryEvidenceCohort8ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort8';
 import { getRankedCampusLibraryEvidenceCohort7, rankedCampusLibraryEvidenceCohort7ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort7';
 import { getRankedCampusLibraryEvidenceCohort6, rankedCampusLibraryEvidenceCohort6ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort6';
@@ -39,6 +40,7 @@ export default async function CollegeFacilitiesPage({
     const rankedCampusLibrary6 = getRankedCampusLibraryEvidenceCohort6(college);
     const rankedCampusLibrary7 = getRankedCampusLibraryEvidenceCohort7(college);
     const rankedCampusLibrary8 = getRankedCampusLibraryEvidenceCohort8(college);
+    const rankedCampusLibrary9 = getRankedCampusLibraryEvidenceCohort9(college);
     const hasResidenceSource = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
     return (
@@ -71,6 +73,7 @@ export default async function CollegeFacilitiesPage({
             <RankedCampusServicesPanel rows={rankedCampusLibrary6} reviewedOn={rankedCampusLibraryEvidenceCohort6ReviewedOn} />
             <RankedCampusServicesPanel rows={rankedCampusLibrary7} reviewedOn={rankedCampusLibraryEvidenceCohort7ReviewedOn} />
             <RankedCampusServicesPanel rows={rankedCampusLibrary8} reviewedOn={rankedCampusLibraryEvidenceCohort8ReviewedOn} />
+            <RankedCampusServicesPanel rows={rankedCampusLibrary9} reviewedOn={rankedCampusLibraryEvidenceCohort9ReviewedOn} />
             <NonrankedStudentSupportReferencesPanel rows={getNonrankedStudentSupportReferences(college,'facility')} />
             <NirfAccessibilityPanel evidence={getNirfAccessibilityEvidence(college)} />
             <SectionCard title="Hostel & accommodation" icon="Home">

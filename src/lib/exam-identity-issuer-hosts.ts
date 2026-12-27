@@ -1,5 +1,86 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "Khalsa Education Entrance": [
+        "khalsauniversity.ac.in"
+    ],
+    "MBSPSU B.P.Ed CET": [
+        "mbspsu.ac.in",
+        "www.mbspsu.ac.in"
+    ],
+    "MDU PG Entrance": [
+        "mdu.ac.in"
+    ],
+    "AKU M.Ed JET": [
+        "adms.akubihar.ac.in",
+        "www.akubihar.ac.in"
+    ],
+    "AKU PAT": [
+        "adms.akubihar.ac.in"
+    ],
+    "GNSU GPAT": [
+        "gnsu.ac.in"
+    ],
+    "SVSU PhD Entrance": [
+        "svsu.ac.in"
+    ],
+    "CUH PhD Entrance": [
+        "cuh.ac.in"
+    ],
+    "NIILMU PET": [
+        "rdc.niilmuniversity.ac.in"
+    ],
+    "Sanskaram PhD Entrance": [
+        "sanskaramuniversity.ac.in"
+    ],
+    "Purnea PAT": [
+        "purneau.ac.in"
+    ],
+    "Khalsa PhD Entrance": [
+        "khalsauniversity.ac.in"
+    ],
+    "KUD PG Entrance": [
+        "notifications.kud.ac.in"
+    ],
+    "AWUET": [
+        "administration.awu.ac.in"
+    ],
+    "AUAT": [
+        "aliah.ac.in"
+    ],
+    "UBKV MSc Entrance": [
+        "www.ubkv.ac.in"
+    ],
+    "SNUET": [
+        "www.snuniv.ac.in"
+    ],
+    "Manipur MIT Admission Test": [
+        "www.manipuruniv.ac.in"
+    ],
+    "Manipur MUET": [
+        "www.manipuruniv.ac.in"
+    ],
+    "UOU CRET": [
+        "entrance.uou.ac.in"
+    ],
+    "KKHSOU PhD Entrance": [
+        "adm.kkhsou.ac.in"
+    ],
+    "XIM XRAT": [
+        "xim.edu.in"
+    ],
+    "JSPM Research Entrance": [
+        "jspmuni.ac.in"
+    ],
+    "Assam University PhD Entrance": [
+        "ausexamination.ac.in"
+    ],
+    "HPU PG Entrance": [
+        "hpuniv.ac.in",
+        "www.hpuniv.ac.in"
+    ],
+    "SITYOG SURET": [
+        "sityoguniv.ac.in"
+    ],
     "JD GAT": [
         "jdinstitute.ac.in"
     ],
@@ -1685,6 +1766,32 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "khalsa-bed-entrance": "Khalsa Education Entrance",
+    "mbspsu-bped-cet": "MBSPSU B.P.Ed CET",
+    "mdu-pg-entrance": "MDU PG Entrance",
+    "aku-med-jet": "AKU M.Ed JET",
+    "aku-phd-pat": "AKU PAT",
+    "gnsu-phd-gpat": "GNSU GPAT",
+    "svsu-phd-entrance": "SVSU PhD Entrance",
+    "cuh-phd-entrance": "CUH PhD Entrance",
+    "niilmu-pet": "NIILMU PET",
+    "sanskaram-phd-entrance": "Sanskaram PhD Entrance",
+    "purnea-pat": "Purnea PAT",
+    "khalsa-phd-entrance": "Khalsa PhD Entrance",
+    "karnatak-university-pg-entrance": "KUD PG Entrance",
+    "awuet": "AWUET",
+    "aliah-auat": "AUAT",
+    "ubkv-msc-entrance": "UBKV MSc Entrance",
+    "sister-nivedita-snuet": "SNUET",
+    "manipur-mit-admission-test": "Manipur MIT Admission Test",
+    "manipur-muet": "Manipur MUET",
+    "uou-cret": "UOU CRET",
+    "kkhsou-phd-entrance": "KKHSOU PhD Entrance",
+    "xim-xrat": "XIM XRAT",
+    "jspm-rpet": "JSPM Research Entrance",
+    "assam-university-phd-entrance": "Assam University PhD Entrance",
+    "hpu-pg-entrance": "HPU PG Entrance",
+    "sityog-suret": "SITYOG SURET",
     "jd-gat": "JD GAT",
     "parul-goa-pucet": "PU Goa PUCET",
     "manuu-entrance": "MANUU ET",

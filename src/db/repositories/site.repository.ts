@@ -1,6 +1,7 @@
 import 'server-only';
 import { Types, type AnyBulkWriteOperation, type FilterQuery } from 'mongoose';
 import { connectToDatabase } from '@/db/connect';
+import { StaleDataError } from '@/lib/action-helpers';
 import {
     HomepageSection,
     MediaAsset,
@@ -39,6 +40,7 @@ const SITEMAP_FILTER = {
 
 type PublicMenuItems = Record<'header' | 'footer' | 'legal', NavigationItemDoc[]> & {
     configuredStudentTools: { menuKey: 'header' | 'footer'; url: string }[];
+    configuredMenus: { _id: 'header' | 'footer' | 'legal' }[];
 };
 
 /** A single read on cache refresh, with an independent limit for each menu. */
@@ -47,7 +49,7 @@ export async function listPublicMenuItems(): Promise<PublicMenuItems> {
     const [menus] = await aggregateLean<PublicMenuItems>(NavigationItem, [
         { $match: {
             menuKey: { $in: ['header', 'footer', 'legal'] },
-            $or: [{ status: 'active' }, { menuKey: { $in: ['header', 'footer'] }, url: studentToolUrl }],
+            $expr: { $in: ['$menuKey', ['header', 'footer', 'legal']] },
         } },
         { $sort: { displayOrder: 1, _id: 1 } },
         { $facet: {
@@ -56,17 +58,20 @@ export async function listPublicMenuItems(): Promise<PublicMenuItems> {
             legal: [{ $match: { menuKey: 'legal', status: 'active' } }, { $limit: 400 }],
             // Hidden entries must also count as an explicit CMS decision. Only
             // route and menu are returned; no hidden copy or permissions leave the DB.
+            // An explicit menu with no visible roots is not an absent menu.
+            // Do not resurrect fallback links when its admin hid the branch.
+            configuredMenus: [{ $group: { _id: '$menuKey' } }],
             configuredStudentTools: [
                 { $match: { menuKey: { $in: ['header', 'footer'] }, url: studentToolUrl } },
                 { $project: { _id: 0, menuKey: 1, url: 1 } },
             ],
         } },
     ]);
-    return menus ?? { header: [], footer: [], legal: [], configuredStudentTools: [] };
+    return menus ?? { header: [], footer: [], legal: [], configuredStudentTools: [], configuredMenus: [] };
 }
 
 export async function listAllNavigationItems(limit = 500): Promise<NavigationItemDoc[]> {
-    return findLean<NavigationItemDoc>(NavigationItem, {}, { sort: { displayOrder: 1 }, limit });
+    return findLean<NavigationItemDoc>(NavigationItem, {}, { sort: { displayOrder: 1, _id: 1 }, limit });
 }
 
 /** Single item by id, including inactive rows (the admin edits those too). */
@@ -82,31 +87,50 @@ export async function findNavigationMenuByKey(key: string): Promise<NavigationMe
     return findOneLean<NavigationMenuDoc>(NavigationMenu, { key });
 }
 
+/** Live bounded existence check for an existing root before reparenting.
+ * Unlike public read fallbacks, a DB failure cannot imply no children. */
+export async function hasNavigationChildren(id: string): Promise<boolean> {
+    await connectToDatabase();
+    return Boolean(await NavigationItem.exists({ parent: id }).maxTimeMS(5_000).exec());
+}
+
+export type NavigationItemEditSnapshot = Pick<NavigationItemDoc, 'menu' | 'menuKey' | 'parent' | 'updatedAt'>;
+
 export async function upsertNavigationItem(
     id: string | undefined,
     values: Record<string, unknown>,
+    expected?: NavigationItemEditSnapshot,
 ): Promise<string> {
     await connectToDatabase();
     if (id) {
-        await NavigationItem.updateOne({ _id: id }, { $set: values }).exec();
+        if (!expected) throw new StaleDataError('Reload and review the navigation item before editing.');
+        const result = await NavigationItem.updateOne({
+            _id: id, menu: expected.menu, menuKey: expected.menuKey,
+            updatedAt: expected.updatedAt ?? { $exists: false },
+            $expr: { $eq: [{ $ifNull: ['$parent', null] }, { $literal: expected.parent ?? null }] },
+        }, { $set: values }, { runValidators: true }).exec();
+        if (!result.acknowledged || result.matchedCount !== 1) throw new StaleDataError('Navigation item changed or no longer exists. Reload and review it.');
         return id;
     }
     const created = await NavigationItem.create(values);
     return String(created._id);
 }
 
-export async function deleteNavigationItem(id: string): Promise<number> {
+/** Delete the reviewed item only. Cascading multiple independent writes
+ * could remove links outside the reviewed branch or partially orphan it. */
+export async function deleteNavigationItem(id: string, expected: NavigationItemEditSnapshot): Promise<number> {
     await connectToDatabase();
-    // Children would otherwise be orphaned in a dropdown that no longer exists.
-    const [child, own] = await Promise.all([
-        NavigationItem.deleteMany({ parent: id }).exec(),
-        NavigationItem.deleteOne({ _id: id }).exec(),
-    ]);
-    return (child.deletedCount ?? 0) + (own.deletedCount ?? 0);
+    const result = await NavigationItem.deleteOne({
+        _id: id, menu: expected.menu, menuKey: expected.menuKey,
+        updatedAt: expected.updatedAt ?? { $exists: false },
+        $expr: { $eq: [{ $ifNull: ['$parent', null] }, { $literal: expected.parent ?? null }] },
+    }).exec();
+    if (!result.acknowledged || result.deletedCount !== 1) throw new StaleDataError('Navigation item changed or no longer exists. Reload and review it.');
+    return result.deletedCount;
 }
 
 export async function setNavigationItemOrder(
-    entries: { id: string; displayOrder: number; parent?: string | null }[],
+    entries: { id: string; displayOrder: number }[],
     actorId?: string,
 ): Promise<void> {
     if (entries.length === 0) return;
@@ -120,7 +144,6 @@ export async function setNavigationItemOrder(
                 update: {
                     $set: {
                         displayOrder: entry.displayOrder,
-                        ...(entry.parent !== undefined ? { parent: entry.parent } : {}),
                         ...(actorId ? { updatedBy: actorId } : {}),
                     },
                 },

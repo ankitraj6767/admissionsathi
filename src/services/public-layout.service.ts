@@ -24,8 +24,9 @@ const loadLayout = cached(
             listStates({ featuredOnly: true, limit: 20 }),
             listCities({ featuredOnly: true, limit: 20 }),
         ]);
-        const menu = (key: 'header' | 'footer' | 'legal') => menus[key].length ? menus[key] : FALLBACK_MENUS[key] ?? [];
-        const toolMenu = (key: 'header' | 'footer') => studentToolNavigation(menu(key), key, (menus.configuredStudentTools ?? []).filter((item) => item.menuKey === key).map((item) => item.url), menus[key].length === 0);
+        const usingFallback = (key: 'header' | 'footer' | 'legal') => !menus[key].length && !(menus.configuredMenus ?? []).includes(key);
+        const menu = (key: 'header' | 'footer' | 'legal') => usingFallback(key) ? FALLBACK_MENUS[key] ?? [] : menus[key];
+        const toolMenu = (key: 'header' | 'footer') => studentToolNavigation(menu(key), key, (menus.configuredStudentTools ?? []).filter((item) => item.menuKey === key).map((item) => item.url), usingFallback(key));
         // Serialize the large navigation tree once per tagged refresh. The
         // client still filters it for the current viewer, including after login.
         return {
@@ -37,7 +38,7 @@ const loadLayout = cached(
             cities: cities.map(geoLink),
         };
     },
-    ['public-layout-v9-official-source-registry-links'],
+    ['public-layout-v10-navigation-hierarchy'],
     { tags: [CACHE_TAGS.navigation, CACHE_TAGS.settings, CACHE_TAGS.geo], revalidate: CACHE_TTL.long },
 );
 

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech. in Computer Science and Engineering",
+          "title": "B.Tech. in Computer Science and Engineering",
+          "unit": "IIT Madras, Chennai",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 110, programme code 4110.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and applicable allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=110",
+              "sha256": "49781e99beebc94b51f5fda570c045952b5a4a8cfd171f5d0e5a61d718215cf8",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Official 2024-batch CSE branch curriculum 405 credits, with foundations of computer systems, programming/data structures, graph theory, operating systems, architecture, labs, entrepreneurship, electives and training. Undated CSE department table separately displays 406 programme credits.",
+          "curriculumSources": [
+            {
+              "url": "https://www.iitm.ac.in/sites/default/files/Academic%20Curricula%20Files/Curriculum_-_2024_Batch_B.Tech_Version_1.pdf",
+              "sha256": "48e3b801578625b1053415849d17a27a5bdd40bd9303b140648ea41a0d1f7db5",
+              "method": "pdf",
+              "pages": [
+                3,
+                15,
+                16,
+                17
+              ]
+            },
+            {
+              "url": "https://www.cse.iitm.ac.in/btech.php",
+              "sha256": "53e0a347966f7df3d8b88c202ef64fd3f1dad49904a6bd0d5099b271318aba0d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Historical 2024 degree structure differs from undated department total; no exact 2026/2027 graduation requirement reconciled or asserted. No transfer of 3-year exit credit requirement to full degree."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Aerospace Engineering",
+          "title": "B.Tech. in Aerospace Engineering",
+          "unit": "IIT Madras, Chennai",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 110, programme code 4101.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and applicable allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=110",
+              "sha256": "49781e99beebc94b51f5fda570c045952b5a4a8cfd171f5d0e5a61d718215cf8",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Official 2024-batch Aerospace curriculum includes mathematical/science and engineering foundations, aerospace introductions/labs, aerodynamics, structures, propulsion, flight dynamics, elective baskets, and optional project.",
+          "curriculumSources": [
+            {
+              "url": "https://www.iitm.ac.in/sites/default/files/Academic%20Curricula%20Files/Curriculum_-_2024_Batch_B.Tech_Version_1.pdf",
+              "sha256": "48e3b801578625b1053415849d17a27a5bdd40bd9303b140648ea41a0d1f7db5",
+              "method": "pdf",
+              "pages": [
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Historical 2024 official branch summary lists 404 credits, while semester table lists 405. Internal discrepancy retained transparently; no final graduation-credit requirement inferred or 2026/2027 module schedule asserted."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Mechanical Engineering",
+          "title": "B.Tech. in Mechanical Engineering",
+          "unit": "IIT Madras, Chennai",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 110, programme code 4125.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and applicable allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=110",
+              "sha256": "49781e99beebc94b51f5fda570c045952b5a4a8cfd171f5d0e5a61d718215cf8",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Official Mechanical Engineering 2026-batch curriculum PDF states core programme 401 credits (27 engineering, 190 professional, 27 humanities, 64 sciences, 18 general, 9 management, 12 computing, 54 unallocated). Optional honours adds 27 credits (428 total), with department B.Tech project and specified academic requirements. Selected areas include thermodynamics, manufacturing, design, fluid mechanics and laboratory work.",
+          "curriculumSources": [
+            {
+              "url": "https://mech.iitm.ac.in/b.tech_curriculum.php",
+              "sha256": "bc37a340455b3f1ba59b5849a1db753557b545ffb7a3c0ec2bc3098b9b05fda0",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://mech.iitm.ac.in/btech_2026.pdf",
+              "sha256": "e628829828d34423ac5c12f6fd3095b0d234478e71b3213936ba0f792c1168ae",
+              "method": "pdf",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2026 entry standard B.Tech, optional honours distinct; department 3-year B.Sc general engineering exit not inferred as equivalent. No guaranteed later module offering."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Jan–May 2027 existing UG institute fee",
+          "catalogueProgrammeNames": [
+            "B.Tech. in Computer Science and Engineering",
+            "B.Tech. in Aerospace Engineering",
+            "B.Tech. in Mechanical Engineering"
+          ],
+          "scope": "1 December 2026 institute circular Annexure IA: existing B.Tech/B.S./bachelors, admission batches 2024–2026, Jan–May 2027 only",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://fees.iitm.ac.in/assets/circular/Institute_fee_circular_jan_may_2027.pdf",
+            "sha256": "9c9c593f4e878ecdedfe212b7276b616d3405ce3d1d89431131d4eb6b1c6d556",
+            "method": "pdf",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Domestic statutory tuition",
+              "amount": 100000,
+              "currency": "INR",
+              "basis": "Semester component before applicable waivers/remission"
+            },
+            {
+              "label": "Tuition exemption",
+              "amount": 0,
+              "currency": "INR",
+              "basis": "SC/ST/PwD Indian students; also GE/OBC-NCL/EWS family income below ₹1 lakh subject to applicable rules"
+            },
+            {
+              "label": "Enrolment fee",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "Semester component, 2024–26 entry"
+            },
+            {
+              "label": "Medical fee",
+              "amount": 1500,
+              "currency": "INR",
+              "basis": "Semester component, 2024–26 entry"
+            },
+            {
+              "label": "Seat rent",
+              "amount": 7500,
+              "currency": "INR",
+              "basis": "Semester institute fee component, separate from hostel-management schedule"
+            },
+            {
+              "label": "Extra-curricular fee",
+              "amount": 2000,
+              "currency": "INR",
+              "basis": "Semester component, 2024–26 entry"
+            },
+            {
+              "label": "Student wellness fee",
+              "amount": 500,
+              "currency": "INR",
+              "basis": "Semester component, 2024–26 entry"
+            },
+            {
+              "label": "Published domestic total, GE/OBC/EWS income above ₹5 lakh",
+              "amount": 113000,
+              "currency": "INR",
+              "basis": "Semester aggregate before any applicable separate exemption"
+            },
+            {
+              "label": "Published domestic total, GE/OBC/EWS income ₹1–5 lakh",
+              "amount": 46333,
+              "currency": "INR",
+              "basis": "Semester aggregate with income-based tuition remission"
+            },
+            {
+              "label": "Published domestic total, GE/OBC/EWS income below ₹1 lakh",
+              "amount": 13000,
+              "currency": "INR",
+              "basis": "Semester aggregate after tuition remission"
+            },
+            {
+              "label": "Published domestic total, SC/ST/PwD",
+              "amount": 13000,
+              "currency": "INR",
+              "basis": "Semester aggregate after tuition exemption"
+            },
+            {
+              "label": "Foreign national tuition",
+              "amount": 500000,
+              "currency": "INR",
+              "basis": "Semester tuition component, 2024–26 entry, subject to applicable PIO/OCI note"
+            },
+            {
+              "label": "Published foreign national total",
+              "amount": 513000,
+              "currency": "INR",
+              "basis": "Semester aggregate, 2024–26 entry, subject to applicable PIO/OCI note"
+            }
+          ],
+          "note": "Explicit rupees. GE/OBC-NCL/EWS income ₹1–5 lakh annual may qualify for two-thirds tuition remission; eligible PIO/OCI cards issued before 04 March 2021 pay maximum Indian fees under source note. Student insurance premium is not listed as numeric in schedule. Existing Jan–May hostel/dining and July 2026 new-admission fees not duplicated. No future annual or whole-degree price inferred."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-E-U-0456",
+        "name": "Indian Institute of Technology Madras",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "website": "https://www.iitm.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0456): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    }
+  ]
+}

@@ -1,9 +1,11 @@
 import 'server-only';
+import { Types } from 'mongoose';
 import type { NavigationItemDoc } from '@/db/models/site.model';
 import {
     deleteNavigationItem,
     findNavigationItemById,
     findNavigationMenuByKey,
+    hasNavigationChildren,
     listAllNavigationItems,
     listPublicMenuItems,
     listNavigationMenus,
@@ -12,7 +14,7 @@ import {
 } from '@/db/repositories/site.repository';
 import type { NavNode } from '@/types/navigation';
 import { safeCmsDestination } from '@/lib/url';
-import { ConflictError } from '@/lib/action-helpers';
+import { ConflictError, NotFoundError } from '@/lib/action-helpers';
 export { filterNavForViewer } from '@/types/navigation';
 export type { NavNode } from '@/types/navigation';
 
@@ -36,23 +38,21 @@ function toNode(item: NavigationItemDoc): NavNode {
 }
 
 function buildTree(items: NavigationItemDoc[]): NavNode[] {
-    const byId = new Map<string, NavNode>();
-    const roots: NavNode[] = [];
-
-    items.forEach((item) => byId.set(String(item._id), toNode(item)));
-
-    items.forEach((item) => {
-        const node = byId.get(String(item._id));
-        if (!node) return;
-        const parentId = item.parent ? String(item.parent) : null;
-        if (parentId && byId.has(parentId)) {
-            byId.get(parentId)!.children.push(node);
-        } else {
-            roots.push(node);
-        }
-    });
-
-    return roots;
+    const roots = new Map<string, { node: NavNode; item: NavigationItemDoc }>();
+    // Only true roots can become top-level links. A missing or inactive
+    // ancestor never promotes an active child to a public root, and legacy
+    // deep or cyclic graphs are not rendered recursively.
+    for (const item of items) {
+        if (item.parent !== undefined && item.parent !== null) continue;
+        roots.set(String(item._id), { node: toNode(item), item });
+    }
+    for (const item of items) {
+        if (item.parent === undefined || item.parent === null) continue;
+        const parent = roots.get(String(item.parent));
+        if (!parent || String(parent.item.menu) !== String(item.menu) || parent.item.menuKey !== item.menuKey) continue;
+        parent.node.children.push(toNode(item));
+    }
+    return [...roots.values()].map(row => row.node);
 }
 
 export async function readPublicMenus() {
@@ -62,6 +62,7 @@ export async function readPublicMenus() {
         footer: buildTree(items.footer),
         legal: buildTree(items.legal),
         configuredStudentTools: items.configuredStudentTools ?? [],
+        configuredMenus: (items.configuredMenus ?? []).map(row => row._id),
     };
 }
 
@@ -98,8 +99,27 @@ export async function saveNavigationItem(
 ): Promise<{ id: string } | null> {
     const destination = safeCmsDestination(input.url);
     if (!destination) throw new ConflictError('Enter a safe internal path or HTTP(S) navigation destination.');
+    const validId = (value: string) => /^[a-f0-9]{24}$/i.test(value) && Types.ObjectId.isValid(value);
+    if (input.id && !validId(input.id)) throw new ConflictError('Choose a valid navigation item.');
+    if (input.parentId && !validId(input.parentId)) throw new ConflictError('Choose a valid parent item.');
+    if (input.id && input.parentId && input.id.toLowerCase() === input.parentId.toLowerCase()) throw new ConflictError('An item cannot be its own parent.');
     const menu = await findNavigationMenuByKey(input.menuKey);
     if (!menu) return null;
+    const existing = input.id ? await findNavigationItemById(input.id) : null;
+    if (input.id && !existing) throw new NotFoundError('Navigation item not found.');
+    if (existing && (String(existing.menu) !== String(menu._id) || existing.menuKey !== input.menuKey)) {
+        throw new ConflictError('Edit this item within its existing menu.');
+    }
+    if (input.parentId) {
+        const parent = await findNavigationItemById(input.parentId);
+        if (!parent || String(parent.menu) !== String(menu._id) || parent.menuKey !== input.menuKey
+            || (parent.parent !== null && parent.parent !== undefined)) {
+            throw new ConflictError('Choose a top-level parent in the same menu.');
+        }
+        if (existing && await hasNavigationChildren(String(existing._id))) {
+            throw new ConflictError('Move this item’s children first. An item with children must remain top level.');
+        }
+    }
 
     const payload: Record<string, unknown> = {
         menu: menu._id,
@@ -121,10 +141,9 @@ export async function saveNavigationItem(
         updatedBy: input.actorId,
     };
 
-    const id = await upsertNavigationItem(
-        input.id,
-        input.id ? payload : { ...payload, createdBy: input.actorId },
-    );
+    const id = existing && input.id
+        ? await upsertNavigationItem(input.id, payload, existing)
+        : await upsertNavigationItem(undefined, { ...payload, createdBy: input.actorId });
 
     return { id };
 }
@@ -135,15 +154,19 @@ export interface RemovedNavigationItem {
 }
 
 /**
- * Deletes an item and its children.
+ * Deletes a reviewed leaf only. An item with any children must be repaired
+ * or have its reviewed children removed individually first.
  * Returns the removed labels so the caller can write a meaningful audit record,
  * or `null` when the item is already gone.
  */
 export async function removeNavigationItem(id: string): Promise<RemovedNavigationItem | null> {
+    if (!/^[a-f0-9]{24}$/i.test(id) || !Types.ObjectId.isValid(id)) throw new ConflictError('Choose a valid navigation item.');
     const item = await findNavigationItemById(id);
     if (!item) return null;
-
-    await deleteNavigationItem(id);
+    if (await hasNavigationChildren(id)) {
+        throw new ConflictError('This item has child links. Review, remove or move those links before deleting it.');
+    }
+    await deleteNavigationItem(id, item);
     return { menuKey: item.menuKey, label: item.label };
 }
 

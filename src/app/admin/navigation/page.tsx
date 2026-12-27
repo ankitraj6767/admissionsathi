@@ -36,10 +36,10 @@ export default async function AdminNavigationPage() {
                         names.
                     </li>
                     <li>
-                        Visibility <strong className="text-ink">staff</strong> or a required permission hides the item from
-                        students — enforced when the menu is built on the server.
+                        Visibility <strong className="text-ink">staff</strong> or a required permission controls whether a viewer sees the menu link.
+                        Destination pages enforce their own access permissions.
                     </li>
-                    <li>Footer top-level items act as column headings; their children become the column links.</li>
+                    <li>Footer top-level items act as column headings; their children become the column links. Menus support two levels; hidden parents hide their descendants.</li>
                 </ul>
             </SectionCard>
         </>

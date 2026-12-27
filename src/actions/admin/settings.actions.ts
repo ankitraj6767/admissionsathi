@@ -131,7 +131,7 @@ export async function deleteNavigationItemAction(id: string): Promise<ActionResu
     return runAction({ action: 'admin.navigation.delete' }, async () => {
         const actor = await requirePermission('navigation.manage');
 
-        // Children are removed with the parent so nothing is orphaned.
+        // Delete only a reviewed leaf; existing child links must be reviewed and unlinked first.
         const removed = await removeNavigationItem(id);
         if (!removed) throw new NotFoundError('Navigation item not found.');
 

@@ -3,6 +3,7 @@ import { markReadFailure } from '@/lib/db-read-context';
 import { getPublicLayout, getLayoutSettings, getFeaturedStateLinks } from '@/services/public-layout.service';
 import { readPublicSettings } from '@/services/settings.service';
 import { listCities } from '@/db/repositories/geo.repository';
+import { readPublicMenus } from '@/services/navigation.service';
 
 const { entries, tags } = vi.hoisted(() => ({
     entries: new Map<string, unknown>(),
@@ -21,7 +22,7 @@ vi.mock('next/cache', () => ({
 }));
 vi.mock('@/services/settings.service', () => ({ readPublicSettings: vi.fn(async () => ({ title: 'Initial' })) }));
 vi.mock('@/services/navigation.service', () => ({
-    readPublicMenus: async () => ({ header: [], footer: [], legal: [] }),
+    readPublicMenus: vi.fn(async () => ({ header: [], footer: [], legal: [], configuredMenus: [], configuredStudentTools: [] })),
 }));
 vi.mock('@/db/repositories/geo.repository', () => ({
     listCities: vi.fn(async () => []),
@@ -47,4 +48,12 @@ it('refreshes public layout data for each admin tag and never caches partial fai
         vi.mocked(readPublicSettings).mockResolvedValueOnce({ title: tag });
         expect(await getLayoutSettings()).toEqual({ title: tag });
     }
+});
+
+it('does not resurrect fallback navigation when stored menu rows have no visible roots, but absent menus retain fallback', async () => {
+    entries.clear();
+    vi.mocked(readPublicMenus).mockResolvedValueOnce({ header: [], footer: [], legal: [], configuredMenus: ['header'], configuredStudentTools: [] });
+    expect(JSON.parse((await getPublicLayout()).header)).toEqual([]);
+    entries.clear();
+    expect(JSON.parse((await getPublicLayout()).header).length).toBeGreaterThan(0);
 });
