@@ -1,0 +1,596 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026, 2026–27 and 2026–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "Assam Women’s University registry address is preserved; issuer explicitly confirms move to permanent Teok campus. MIT ADT old listed domain not reachable and withheld, IGIDR current admission detail not accessible and withheld. No candidate result sheets linked.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-1172",
+      "registryRowId": "1172",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1172",
+        "Adani University",
+        "Shantigram Township, Near Vaishnodevi Circle, Ahmedabad",
+        "382421",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "https://www.adaniuni.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Adani University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.adaniuni.ac.in/",
+      "locationSource": "https://www.adaniuni.ac.in/contact-us/",
+      "locationNote": "Shantigram township, Sarkhej-Gandhinagar Highway, Ahmedabad.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Integrated B.Tech. in Computer Science & Applied Mathematics and M.Tech. in Cloud Computing",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.adaniuni.ac.in/programs/fos/integrated-btech-csam-mtech-cc/",
+          "scope": "Issuer AY 2026–27 programme fee-section heading identifies cycle; single integrated qualification pathway, not two independently mapped degrees.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "Vacancy-only institutional AUET as explicitly notified, subject to seat category."
+        },
+        {
+          "title": "M.Tech. in Construction Engineering and Management",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.adaniuni.ac.in/programs/fest/construction-engineering-management/",
+          "scope": "AY 2026–27 postgraduate programme page and full-time delivery reference.",
+          "durationLabel": "2 years (full-time)",
+          "admissionRouteNote": "Admission following ACPC eligibility criteria."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1347",
+      "registryRowId": "1347",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1347",
+        "Aditya University",
+        "Aditya Nagar, ADB Road, Surampalem, Kakinada",
+        "533437",
+        "Andhra Pradesh",
+        "2(f)",
+        "Private",
+        "https://adityauniversity.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Aditya University",
+      "city": "Surampalem",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.adityauniversity.in/",
+      "locationSource": "https://www.adityauniversity.in/contact-us",
+      "locationNote": "University campus Aditya Nagar, ADB Road, Surampalem, Kakinada district 533437; issuer says evolved from Aditya Engineering College, not an additional university.",
+      "aliases": [
+        "Aditya Engineering College"
+      ],
+      "programmes": [
+        {
+          "title": "B.Tech. Electrical and Electronics Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.adityauniversity.in/admissions/programs-eligibility",
+          "scope": "2026–27 eligibility and programme notice names branch; no current open status asserted.",
+          "additionalSources": [
+            "https://apply.adityauniversity.in/"
+          ]
+        },
+        {
+          "title": "B.Tech. Computer Science and Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.adityauniversity.in/admissions/programs-eligibility",
+          "scope": "Issuer eligibility lists branch; not a claim about particular external partner or specialisation.",
+          "additionalSources": [
+            "https://apply.adityauniversity.in/"
+          ]
+        },
+        {
+          "title": "Bachelor of Business Administration (FinTech)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://apply.adityauniversity.in/",
+          "scope": "Issuer national admissions page for 2026–27 names programme; partner marketing claims omitted."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-189",
+      "registryRowId": "189",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "189",
+        "Aliah University",
+        "IIA/27, New Town, KolkataNew Town, Kolkata",
+        "700160",
+        "West Bengal",
+        "2(f) & 12B",
+        "State",
+        "http://www.aliah.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Aliah University",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://aliah.ac.in/",
+      "locationSource": "https://aliah.ac.in/contact-us",
+      "locationNote": "New Town, Kolkata 700160, exact listed administrative campus. Programme-specific teaching location not inferred.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech. in Computer Science and Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://aliah.ac.in/undergraduate",
+          "scope": "University undergraduate programme listing paired with 2026 admission notice and published B.Tech test schedule.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "Aliah University Admission Test (AUAT) 2026, where applicable.",
+          "additionalSources": [
+            "https://aliah.ac.in/admission-2026"
+          ]
+        },
+        {
+          "title": "B.Tech. in Mechanical Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://aliah.ac.in/undergraduate",
+          "scope": "University undergraduate programme listing paired with 2026 admission notice.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "Aliah University Admission Test (AUAT) 2026, where applicable.",
+          "additionalSources": [
+            "https://aliah.ac.in/admission-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-765",
+      "registryRowId": "765",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "765",
+        "Assam Women's University",
+        "Jamuguri, Rowriah, Jorhat",
+        "785004",
+        "Assam",
+        "2(f)",
+        "State",
+        "https://awu.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Assam Women's University",
+      "city": "Jorhat",
+      "state": "Assam",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://awu.ac.in/",
+      "locationSource": "https://www.awu.ac.in/people.php?uc=A20260021",
+      "locationNote": "UGC listing records former Jamuguri, Rowriah address. University Vice-Chancellor explicitly reports transition to permanent campus at Teok, Kaliapani, Jorhat 785112; issuer July 2026 notice gives new address. Same university, not another campus counted.",
+      "aliases": [
+        "AWU"
+      ],
+      "programmes": [
+        {
+          "title": "M.A. in Education",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://administration.awu.ac.in/storage/notifications/Admission/2026/Admission_20260710114716.pdf#page=1",
+          "scope": "Specified 2026 postgraduate admission programme; no future opening inferred.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "AWUET 2026; issuer also states reserved CUET-PG qualified route.",
+          "additionalSources": [
+            "https://awu.ac.in/programmes.html"
+          ]
+        },
+        {
+          "title": "Master of Computer Application (MCA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://administration.awu.ac.in/storage/notifications/Admission/2026/Admission_20260710114716.pdf#page=1",
+          "scope": "Specified July 2026 postgraduate programme; exact programme-specific selection details not inferred from flattened notice."
+        },
+        {
+          "title": "Integrated Master of Arts in Education",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://awu.ac.in/docs/admissions/2026-27/prospectus2026-27.pdf#page=22",
+          "scope": "Integrated PG scheme, separate from postgraduate-only MA.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "Issuer prospectus directs integrated PG applicants to Assam state higher education admission portal.",
+          "additionalSources": [
+            "https://administration.awu.ac.in/storage/notifications/Admission/2026/Admission_20260424162130.pdf#page=1",
+            "https://www.awu.ac.in/docs/admissions/2026-27/prospectus2026-27.pdf#page=20"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-632",
+      "registryRowId": "632",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "632",
+        "AURO University, Surat",
+        "Earthspace, Hazira RoadOpposite ONGC, Surat, Gujarat.",
+        "394510",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "http://aurouniversity.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "AURO University, Surat",
+      "city": "Surat",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.aurouniversity.edu.in/",
+      "locationSource": "https://www.aurouniversity.edu.in/contact-us/",
+      "locationNote": "Earthspace, Hazira Road, Surat 394510 Gujarat.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Business Administration",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.aurouniversity.edu.in/master-of-business-administration/",
+          "scope": "Programme-specific official page; 2026 academic schedule also lists this award.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "University procedure identifies AET among MBA selection requirements.",
+          "additionalSources": [
+            "https://www.aurouniversity.edu.in/auro-fees-structure/",
+            "https://www.aurouniversity.edu.in/admission-process-guidelines/"
+          ]
+        },
+        {
+          "title": "BBA Financial Analytics (Hons.)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.aurouniversity.edu.in/auro-fees-structure/",
+          "scope": "Official 2026 programme-specific published schedule; no tuition copied or inferred.",
+          "additionalSources": [
+            "https://www.aurouniversity.edu.in/details-of-academic-programs/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-131",
+      "registryRowId": "131",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "131",
+        "Avinashilingam Institute for Home Science & Higher Education for Women",
+        "Bharathi Park Rd, Saibaba Colony, Coimbatore",
+        "641043",
+        "Tamil Nadu",
+        "Section-III & 12B",
+        "Deemed to be Universities",
+        "https://avinuty.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Avinashilingam Institute for Home Science and Higher Education for Women",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://avinuty.ac.in/",
+      "locationSource": "https://www.avinuty.ac.in/admission/admission-charge",
+      "locationNote": "Institution at Coimbatore 641043. Only named institutional MBA policies, no claim about other campus.",
+      "aliases": [
+        "Avinashilingam Institute for Home Science & Higher Education for Women"
+      ],
+      "programmes": [
+        {
+          "title": "MBA (Aided programme)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.avinuty.ac.in/admission/mba-admission",
+          "scope": "Issuer states aided MBA route differs from self-supported specialisations.",
+          "admissionRouteNote": "One of MAT/CMAT/CAT/XAT/TANCET/ATMA score mandatory."
+        },
+        {
+          "title": "MBA Information Technology & Systems Management",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.avinuty.ac.in/admission/mba-admission",
+          "scope": "Named self-supported MBA route; separate from aided programme.",
+          "admissionRouteNote": "Institute entrance exam considered.",
+          "additionalSources": [
+            "https://avinuty.ac.in/sites/avinuty.ac.in/files/2026-01/MBA%20Prospectus%202026.pdf#page=1"
+          ]
+        },
+        {
+          "title": "MBA (HRM)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.avinuty.ac.in/admission/mba-admission",
+          "scope": "Named self-supported human resource management route.",
+          "admissionRouteNote": "Institute entrance exam considered."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-213",
+      "registryRowId": "213",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "213",
+        "Biju Patnaik University of Technology",
+        "Chhend Colony, Rourkela",
+        "769015",
+        "Odisha",
+        "2(f)",
+        "State",
+        "https://www.bput.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Biju Patnaik University of Technology",
+      "city": "Rourkela",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.bput.ac.in/",
+      "locationSource": "https://www.bput.ac.in/phd.html",
+      "locationNote": "Issuer Chhend Colony, Raurkela 769015 Odisha, same registry Rourkela campus. University research centres/affiliated colleges not independently mapped.",
+      "aliases": [
+        "BPUT"
+      ],
+      "programmes": [
+        {
+          "title": "Doctor of Philosophy (Ph.D.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.bput.ac.in/research-development.php",
+          "scope": "Official research notice archive identifies 2026–27 doctoral entrance, including second-phase notice. No discipline/centre or candidate details extracted.",
+          "admissionRouteNote": "University Ph.D. entrance examination, phase-specific historical schedule.",
+          "additionalSources": [
+            "https://www.bput.ac.in/phd.html"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-369",
+      "registryRowId": "369",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "registryRawRow": [
+        "369",
+        "Sambalpur University",
+        "Jyoti Vihar, Burla, Sambalpur",
+        "768019",
+        "Odisha",
+        "2(f) & 12B",
+        "State",
+        "https://www.suniv.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Sambalpur University",
+      "city": "Burla",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.suniv.ac.in/",
+      "locationSource": "https://eadmission.suniv.ac.in/pg/",
+      "locationNote": "PG admission portal identifies Jyoti Vihar, Burla, Sambalpur campus. Distinct from Gangadhar Meher University in Sambalpur.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master in Performing Arts (Dance & Drama)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.suniv.ac.in/images/documents/doc_1777875494.pdf#page=1",
+          "scope": "Regular course expressly listed in May 2026 entrance admission notice.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "Sambalpur University Entrance Test (SUET) 2026.",
+          "additionalSources": [
+            "https://www.suniv.ac.in/images/documents/doc_1777875438.pdf#page=4"
+          ]
+        },
+        {
+          "title": "Executive MBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.suniv.ac.in/images/documents/doc_1777875494.pdf#page=1",
+          "scope": "Self-financing course specifically notified for SUET, not ordinary MBA policy.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "SUET 2026; additional work-experience eligibility described in prospectus.",
+          "additionalSources": [
+            "https://www.suniv.ac.in/images/documents/doc_1777875438.pdf#page=4",
+            "https://www.suniv.ac.in/images/documents/doc_1777875438.pdf#page=8"
+          ]
+        },
+        {
+          "title": "M.Tech. in Environmental Science and Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.suniv.ac.in/images/documents/doc_1777875494.pdf#page=1",
+          "scope": "Self-financing course expressly notified in May 2026 university entrance notice.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "SUET 2026.",
+          "additionalSources": [
+            "https://www.suniv.ac.in/images/documents/doc_1777875438.pdf#page=4"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-309",
+      "registryRowId": "309",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "309",
+        "Madurai Kamraj University",
+        "Palkainagar,Madurai-625 021.(T.N.).",
+        "",
+        "Tamil Nadu",
+        "2(f) & 12B",
+        "State",
+        "https://mkuniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Madurai Kamaraj University",
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://mkuniversity.ac.in/",
+      "locationSource": "https://mkuniversity.ac.in/new/contact.php",
+      "locationNote": "Official name Kamaraj, UGC snapshot spelling Kamraj; campus Palkalai Nagar, Madurai 625021. UGC PIN field remains empty, independently sourced location not substituted into registry.",
+      "aliases": [
+        "Madurai Kamraj University",
+        "MKU"
+      ],
+      "programmes": [
+        {
+          "title": "M.Sc. Earth Remote Sensing & Geo-Information Technology",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=6",
+          "scope": "University PG programme entrance category in 2026–27 prospectus.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "MKU PG entrance score and UG marks weighted equally.",
+          "additionalSources": [
+            "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=11"
+          ]
+        },
+        {
+          "title": "M.Sc. Computer Science with Specialization in Data Analytics",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=6",
+          "scope": "University 2026–27 prospectus lists this programme under non-entrance category.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "Merit based on specified UG marks; no entrance claim.",
+          "additionalSources": [
+            "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=11"
+          ]
+        },
+        {
+          "title": "M.B.A. Entrepreneurship",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=6",
+          "scope": "University 2026–27 prospectus lists entrepreneurship MBA under entrance category.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "MKU PG entrance score and UG marks weighted equally.",
+          "additionalSources": [
+            "https://admissions.mkuniversity.ac.in/Prospectus.pdf#page=11"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-901",
+      "registryRowId": "901",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "901",
+        "JSS Science & Technology University",
+        "JSS Science and Technology University, JSS Technical Institutions Campus, MysuruMysuru",
+        "570006",
+        "Karnataka",
+        "2(f)",
+        "Private",
+        "https://jssstuniv.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "JSS Science and Technology University",
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://jssstuniv.in/",
+      "locationSource": "https://oldsite.jssstuniv.in/wp-content/uploads/2024/07/Mandatory-Disclosure-2024_compressed.pdf#page=2",
+      "locationNote": "JSS Technical Institutions Campus, Mysuru 570006. Distinct from health-focused JSS Academy of Higher Education and Research. Existing university teaching campus only.",
+      "aliases": [
+        "JSS Science & Technology University",
+        "JSS STU"
+      ],
+      "programmes": [
+        {
+          "title": "Master of Computer Applications",
+          "academicCycle": "2026-28",
+          "sourceUrl": "https://oldsite.jssstuniv.in/wp-content/uploads/2026/10/MCA-Syllabus-2026-28-Final-10-09-26.pdf#page=1",
+          "scope": "Actual university-issued 2026–28 MCA handbook identifies SJCE teaching campus; issuer announced October 2026 first-year PG class commencement. No admissions route inferred.",
+          "additionalSources": [
+            "https://jssstuniv.in/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-850",
+      "registryRowId": "850",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "850",
+        "Khallikote Unitary University",
+        "Sundar Nagar, Ganjam, Berhampur",
+        "760001",
+        "Odisha",
+        "2(f)",
+        "State",
+        "https://kuu.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Khallikote Unitary University",
+      "city": "Berhampur",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://kuu.ac.in/",
+      "locationSource": "https://kuu.ac.in/wp-content/uploads/2026/08/ADMISSION-PROSPECTUS-of-Self-Financing-Revised.pdf#page=1",
+      "locationNote": "Berhampur, Ganjam 760001. University 2026–27 prospectus explicitly identifies issuer; distinct from Berhampur University itself.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Computer Application (BCA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://kuu.ac.in/wp-content/uploads/2026/08/ADMISSION-PROSPECTUS-of-Self-Financing-Revised.pdf#page=3",
+          "scope": "Self-financing programme in revised 2026–27 prospectus.",
+          "durationLabel": "3 years (6 semesters)",
+          "admissionRouteNote": "Selection based on 10th and higher secondary/equivalent marks."
+        },
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://kuu.ac.in/wp-content/uploads/2026/08/ADMISSION-PROSPECTUS-of-Self-Financing-Revised.pdf#page=3",
+          "scope": "Self-financing programme in revised 2026–27 prospectus.",
+          "durationLabel": "2 years (4 semesters)",
+          "admissionRouteNote": "Entrance examination and academic performance."
+        },
+        {
+          "title": "Master of Science in Electronics and Telecommunication",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://kuu.ac.in/wp-content/uploads/2026/08/ADMISSION-PROSPECTUS-of-Self-Financing-Revised.pdf#page=3",
+          "scope": "Self-financing programme in revised 2026–27 prospectus.",
+          "durationLabel": "2 years (4 semesters)",
+          "admissionRouteNote": "Entrance examination and academic performance."
+        }
+      ]
+    }
+  ]
+}

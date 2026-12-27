@@ -91,6 +91,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/institution-verification', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/neet-historical-ranks', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/maharashtra-cap-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/maharashtra-mba-cap-historical-cutoffs', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/maharashtra-health-historical-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/wbjee-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/institution-admission-notices', priority: 0.8, changeFrequency: 'weekly' },

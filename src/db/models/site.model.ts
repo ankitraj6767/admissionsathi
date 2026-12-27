@@ -416,6 +416,8 @@ export const RESERVED_PAGE_SLUGS = [
     'telangana-eapcet-cutoffs',
     'gujarat-acpc-cutoffs',
     'gujarat-medical-historical-ranks',
+    'gujarat-medical-historical-drift',
+    'maharashtra-mba-cap-historical-cutoffs',
     'tnea-vocational-cutoffs',
     'karnataka-pgcet-historical-ranks',
     'karnataka-kcet-cutoffs',

@@ -1,9 +1,13 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import raw from '../../data/verified/ugc-institution-programme-candidates-cohort1.json';
+import raw2 from '../../data/verified/ugc-institution-programme-candidates-cohort2.json';
+import raw3 from '../../data/verified/ugc-institution-programme-candidates-cohort3.json';
 import { getUgcRegistrySourceRecord, UGC_REGISTRY_SOURCE, ugcRegistryDetailHref, type UgcRegistryRecord } from './ugc-registry-data';
 
 const digest = 'b7032ae5ca9bd6646d9b6a8675e0c45ee1b463851449aaf8be81a2cc48fe26e5';
+const digest2 = '4082bc7d2da90d95291b8ca4cec2fd59ec98d5ff9dcb01299578d06abedef637';
+const digest3 = 'cc1fa76e0e866cefd3b62995cde293d3dc21a8d0bb9ad39609ed47599138ea79';
 export const UGC_REVIEWED_PROGRAMME_SECTION = 'reviewed-university-programme-references';
 type Manifest = typeof raw;
 type Programme = { title: string; academicCycle: string; sourceUrl: string; scope: string; durationLabel?: string; admissionRouteNote?: string; additionalSources?: string[] };
@@ -14,6 +18,20 @@ export function validateUgcProgrammeCandidateManifest(input: unknown): Manifest 
     const serialized = JSON.stringify(input);
     if (!serialized || createHash('sha256').update(serialized).digest('hex') !== digest) throw new Error('Unreviewed UGC programme candidate snapshot');
     return structuredClone(raw);
+}
+
+/** Independent hash pin for the second reviewed source cohort; first pin is unchanged. */
+export function validateUgcProgrammeCandidateManifest2(input: unknown): typeof raw2 {
+    const serialized=JSON.stringify(input);
+    if (!serialized || createHash('sha256').update(serialized).digest('hex') !== digest2) throw new Error('Unreviewed UGC programme candidate snapshot cohort 2');
+    return structuredClone(raw2);
+}
+
+/** Independent pin for cohort 3; earlier reviewed snapshots are unchanged. */
+export function validateUgcProgrammeCandidateManifest3(input: unknown): typeof raw3 {
+    const serialized=JSON.stringify(input);
+    if (!serialized || createHash('sha256').update(serialized).digest('hex') !== digest3) throw new Error('Unreviewed UGC programme candidate snapshot cohort 3');
+    return structuredClone(raw3);
 }
 
 function matchesRegistryRow(candidate: Candidate, row: Readonly<UgcRegistryRecord>, retrievedOn: unknown): boolean {
@@ -30,8 +48,12 @@ function matchesRegistryRow(candidate: Candidate, row: Readonly<UgcRegistryRecor
 const manifest = validateUgcProgrammeCandidateManifest(raw);
 const candidates = new Map<string, Candidate>();
 const duplicateIds = new Set<string>();
-for (const candidate of manifest.institutions) {
-    if (candidates.has(candidate.candidateId)) duplicateIds.add(candidate.candidateId);
+const seenIds = new Set<string>();
+const manifest2 = validateUgcProgrammeCandidateManifest2(raw2);
+const manifest3 = validateUgcProgrammeCandidateManifest3(raw3);
+for (const candidate of [...manifest.institutions,...manifest2.institutions,...manifest3.institutions]) {
+    if (seenIds.has(candidate.candidateId)) duplicateIds.add(candidate.candidateId);
+    seenIds.add(candidate.candidateId);
     const row = getUgcRegistrySourceRecord('university', candidate.candidateId);
     if (row && candidate.candidateId !== 'ugc-university-4' && matchesRegistryRow(candidate, row, UGC_REGISTRY_SOURCE.retrievedOn)) candidates.set(candidate.candidateId,candidate);
 }

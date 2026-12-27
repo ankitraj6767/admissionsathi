@@ -102,3 +102,68 @@ describe('exact supplemental issuer evidence for UGC registry university candida
         expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
     });
 });
+
+describe('second independent registry source programme cohort',()=>{
+    it('renders twenty additional references only in nine exact source detail routes; preserves noindex',async()=>{
+        const expected=[['99',3],['101',1],['1426',2],['1025',2],['206',3],['676',3],['804',3],['799',2],['258',1]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='804')expect(within(section).getAllByText('2026–28')).toHaveLength(3);
+            if(id==='1426')expect(within(section).getByText(/Science stream PG classes at Birjhora Mahavidyalaya/)).toBeInTheDocument();
+            if(id==='799')expect(within(section).getByRole('link',{name:/Reviewed official university website/})).toHaveAttribute('href','https://www.gsfcuniversity.ac.in/');
+            cleanup();
+        }
+    });
+    it('links the exact candidate directory card and withholds the ambiguous Bengaluru row',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Bhattadev University'})}));
+        expect(screen.getByRole('link',{name:'2 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-1025#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-914'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});
+
+describe('third independent registry source programme cohort',()=>{
+    it('renders 26 additional references only in eleven exact source detail routes; preserves noindex',async()=>{
+        const expected=[['1172',2],['1347',3],['189',2],['765',3],['632',2],['131',3],['213',1],['369',3],['309',3],['901',1],['850',3]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='765')expect(within(section).getByText(/former Jamuguri, Rowriah address/)).toBeInTheDocument();
+            if(id==='309')expect(within(section).getByText(/UGC snapshot spelling Kamraj/)).toBeInTheDocument();
+            if(id==='901')expect(within(section).getByText('2026–28')).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact additional directory cards and withholds unclear MIT ADT/IGIDR source rows',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Adani University'})}));
+        expect(screen.getByRole('link',{name:'2 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-1172#reviewed-university-programme-references');
+        cleanup();
+        for(const id of ['827','103']){
+            render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})}));
+            expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+            cleanup();
+        }
+    });
+});

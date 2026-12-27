@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026 and 2026–27/2026–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "Two exact HTTPS legacy domain redirects to official current university domains independently observed (Bongaigaon and GSFC), not a broad host/name alias. Bengaluru City University withheld because registry address differs from issuer central campus. No public candidate result sheets linked.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-99",
+      "registryRowId": "99",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "99",
+        "Deccan College Postgraduate & Research Institute",
+        "Deccan College Road, Yerawada, Pune",
+        "411006",
+        "Maharashtra",
+        "Section-III",
+        "Deemed to be Universities",
+        "https://www.dcpune.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Deccan College Post-Graduate & Research Institute",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://www.dcpune.ac.in/",
+      "locationSource": "https://www.dcpune.ac.in/Enquiry.html",
+      "locationNote": "Deccan College Road, Yerawada, Pune 411006. Deemed university, distinct from any affiliated college.",
+      "aliases": [
+        "Deccan College Postgraduate & Research Institute"
+      ],
+      "programmes": [
+        {
+          "title": "M.A. (A.I.H.C. & Archaeology)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dcpune.ac.in/CMS/Notice/56b12ac4-c83b-45fb-ab60-7a88ed3a3a91Admission%20notice%202026-2027.pdf#page=1",
+          "scope": "Regular M.A. subject in March 2026 admission notice; applicants must have qualifying graduation.",
+          "durationLabel": "2 years (4 semesters)",
+          "admissionRouteNote": "University entrance examination and interview under applicable rules."
+        },
+        {
+          "title": "M.A. (Linguistics)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dcpune.ac.in/CMS/Notice/56b12ac4-c83b-45fb-ab60-7a88ed3a3a91Admission%20notice%202026-2027.pdf#page=1",
+          "scope": "Regular M.A. subject in March 2026 admission notice; qualifying graduation.",
+          "durationLabel": "2 years (4 semesters)",
+          "admissionRouteNote": "University entrance examination and interview under applicable rules."
+        },
+        {
+          "title": "M.A. (Sanskrit & Lexicography)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dcpune.ac.in/CMS/Notice/56b12ac4-c83b-45fb-ab60-7a88ed3a3a91Admission%20notice%202026-2027.pdf#page=1",
+          "scope": "Regular M.A. subject in March 2026 admission notice; Sanskrit-specific degree/subject prerequisite.",
+          "durationLabel": "2 years (4 semesters)",
+          "admissionRouteNote": "University entrance examination and interview under applicable rules."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-101",
+      "registryRowId": "101",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "101",
+        "Gokhale Institute of Politics & Economics",
+        "846 Shivajinagar, BMCC Road, Pune",
+        "411004",
+        "Maharashtra",
+        "Section-III & 12B",
+        "Deemed to be Universities",
+        "http://www.gipe.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Gokhale Institute of Politics and Economics",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://www.gipe.ac.in/",
+      "locationSource": "https://www.gipe.ac.in/contact-us",
+      "locationNote": "846 Shivajinagar, Deccan, Pune 411004. Registry uses ampersand in name; issuer uses and.",
+      "aliases": [
+        "Gokhale Institute of Politics & Economics",
+        "GIPE"
+      ],
+      "programmes": [
+        {
+          "title": "Executive Ph.D. Programme for Working Professionals (Part Time)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.gipe.ac.in/admissions",
+          "scope": "Explicitly notified 2026 executive doctoral programme; separate from ordinary doctoral entry.",
+          "admissionRouteNote": "Institutional written examination and interview; November 2026 schedule."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1426",
+      "registryRowId": "1426",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "1426",
+        "Bongaigaon University",
+        "Bongaigaon,",
+        "783380",
+        "Assam",
+        "2(f)",
+        "State",
+        "https://www.bongaigaoncollege.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Bongaigaon University",
+      "city": "Bongaigaon",
+      "state": "Assam",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.bongaigaonuniversity.ac.in/",
+      "locationSource": "https://www.bongaigaonuniversity.ac.in/",
+      "locationNote": "Bongaigaon, Assam 783380. Listed former college domain redirects to university official website; constituent Birjhora Mahavidyalaya separately located.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Postgraduate programme in Economics",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://bongaigaonuniversity.ac.in/upload/notice/1784980299.pdf#page=1",
+          "scope": "Economics explicitly named in issuer common PG notice; precise award nomenclature not specified here.",
+          "admissionRouteNote": "Priority to qualified Bongaigaon University PGEE 2026 applicants; other admission criteria apply."
+        },
+        {
+          "title": "Postgraduate programme in Physics",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://bongaigaonuniversity.ac.in/upload/notice/1784980299.pdf#page=1",
+          "scope": "Physics explicitly in PG notice; Science stream PG classes at Birjhora Mahavidyalaya, constituent college, not asserted at main campus.",
+          "admissionRouteNote": "Priority to qualified Bongaigaon University PGEE 2026 applicants.",
+          "additionalSources": [
+            "https://www.bongaigaonuniversity.ac.in/online/reg.php"
+          ]
+        }
+      ],
+      "legacyWebsiteRedirectObservedFrom": "https://www.bongaigaoncollege.ac.in/"
+    },
+    {
+      "candidateId": "ugc-university-1025",
+      "registryRowId": "1025",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1025",
+        "Bhattadev University",
+        "Pathsala,Barpeta",
+        "781325",
+        "Assam",
+        "2(f)",
+        "State",
+        "http://www.bhattadevuniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Bhattadev University",
+      "city": "Pathsala",
+      "state": "Assam",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.bhattadevuniversity.ac.in/",
+      "locationSource": "https://www.bhattadevuniversity.ac.in/docs/notifications/PG_Admission_Notification_2026-27_836.pdf#page=1",
+      "locationNote": "Academic Registrar notice identifies Bajali, Pathsala 781325; only university department rows, not affiliated-college tables.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.Sc. in Statistics",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.bhattadevuniversity.ac.in/docs/notifications/PG_Admission_Notification_2026-27_836.pdf#page=1",
+          "scope": "Statistics named in university-campus PG admission table; exact degree designation corroborated in annual report and duration in 2026–27 prospectus.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "Offline university PG entrance test, subject to qualifying degree criteria.",
+          "additionalSources": [
+            "https://www.bhattadevuniversity.ac.in/docs/anual_reports/Annual%20Report%202024-25.pdf#page=50",
+            "https://www.bhattadevuniversity.ac.in/docs/prospectus/prospectus2026-27.pdf#page=26"
+          ]
+        },
+        {
+          "title": "M.Sc. in Botany",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.bhattadevuniversity.ac.in/docs/notifications/PG_Admission_Notification_2026-27_836.pdf#page=1",
+          "scope": "Botany listed for university-campus PG admission; award designation corroborated in university annual report.",
+          "admissionRouteNote": "Offline university PG entrance test, subject to qualifying degree criteria.",
+          "additionalSources": [
+            "https://www.bhattadevuniversity.ac.in/docs/anual_reports/Annual%20Report%202024-25.pdf#page=50"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-206",
+      "registryRowId": "206",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "206",
+        "Berhampur University",
+        "Berhampur, Bhanja Bihar, Dt. Ganjam",
+        "760007",
+        "Odisha",
+        "2(f) & 12B",
+        "State",
+        "https://www.buodisha.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Berhampur University",
+      "city": "Berhampur",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://buodisha.edu.in/",
+      "locationSource": "https://buodisha.edu.in/academic-programmes/",
+      "locationNote": "Bhanja Bihar, Berhampur, Ganjam district, 760007 Odisha. University academic programmes only.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.Sc. Biotechnology",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://buodisha.edu.in/pg-admission-2026/",
+          "scope": "2026 PG admissions page identifies DBT-supported biotechnology route; only this specific intake.",
+          "admissionRouteNote": "GAT-B 2026 qualified admission route; separate from general CPET."
+        },
+        {
+          "title": "Master of Computer Applications (MCA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://buodisha.edu.in/academic-programmes/",
+          "scope": "University Department of Computer Science regular programme; general 2026 PG admission page.",
+          "durationLabel": "4 semesters",
+          "admissionRouteNote": "Department specifies CPET administered by Odisha higher education department.",
+          "additionalSources": [
+            "https://buodisha.edu.in/pg-admission-2026/",
+            "https://buodisha.edu.in/pg_departments/department-of-computer-science/"
+          ]
+        },
+        {
+          "title": "M.Sc. Computer Science",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://buodisha.edu.in/pg_departments/m-sc-in-computer-science/",
+          "scope": "University Department of Computer Science self-financing programme, introduced 2024; general 2026 PG intake evidence.",
+          "admissionRouteNote": "Department identifies CPET as admission route.",
+          "additionalSources": [
+            "https://buodisha.edu.in/pg-admission-2026/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-676",
+      "registryRowId": "676",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "676",
+        "Indus University",
+        "Vill. Rancharda, Via: Shilaj, AhmedabadRancharda, Via-ThaltejAhmedabad",
+        "382115",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "http://indusuni.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Indus University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://indusuni.ac.in/",
+      "locationSource": "https://indusuni.ac.in/contact-us",
+      "locationNote": "Rancharda via Shilaj, Ahmedabad 382115 Gujarat. University site only.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech in Cyber Security",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.indusuni.ac.in/admission/undergraduate.php",
+          "scope": "Undergraduate 2026 admission page names this branch directly.",
+          "durationLabel": "4 years"
+        },
+        {
+          "title": "B.Sc. Computer Science",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.indusuni.ac.in/admission/undergraduate.php",
+          "scope": "Undergraduate 2026 admission page names this programme directly.",
+          "durationLabel": "3 years"
+        },
+        {
+          "title": "Bachelor of Computer Applications (BCA)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.indusuni.ac.in/admission/undergraduate.php",
+          "scope": "Undergraduate 2026 admission page names this programme."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-804",
+      "registryRowId": "804",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "804",
+        "Bankura University",
+        "Main Campus, Bankura Block-II, P.O.-PurandarpurPO Bhagabandh,Dist. Bankura",
+        "722155",
+        "West Bengal",
+        "2(f) & 12B",
+        "State",
+        "https://bankurauniv.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Bankura University",
+      "city": "Bankura",
+      "state": "West Bengal",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.bankurauniv.ac.in/",
+      "locationSource": "https://www.bankurauniv.ac.in/uploads/tempimagepdflink/1783962429.pdf#page=1",
+      "locationNote": "Main Campus, Bankura Block-II, P.O. Purandarpur, Bankura 722155; university notice not affiliated profile.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "LL.M. (Master of Laws)",
+          "academicCycle": "2026-28",
+          "sourceUrl": "https://www.bankurauniv.ac.in/uploads/tempimagepdflink/1783962429.pdf#page=1",
+          "scope": "University 2026–28 admission notification lists this programme. Admission catalogue currently labels 2026–27 intake closed.",
+          "additionalSources": [
+            "https://www.bankurauniv.ac.in/get-page-details-sub-category-item/admission/p-g-courses/9"
+          ]
+        },
+        {
+          "title": "M.A. in Journalism & Mass Communication",
+          "academicCycle": "2026-28",
+          "sourceUrl": "https://www.bankurauniv.ac.in/uploads/tempimagepdflink/1783962429.pdf#page=1",
+          "scope": "Self-financing programme, university 2026–28 notification; historical intake."
+        },
+        {
+          "title": "Integrated Bachelor of Library & Information Science – Master of Library & Information Science",
+          "academicCycle": "2026-28",
+          "sourceUrl": "https://www.bankurauniv.ac.in/uploads/tempimagepdflink/1783962429.pdf#page=1",
+          "scope": "Self-financing integrated award, not two separately offered programmes."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-799",
+      "registryRowId": "799",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "799",
+        "GSFC University",
+        "Vigyan BhavanPO FertilizernagarDist. Vadodara",
+        "391750",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "http://www.gsfcuni.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "GSFC University",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.gsfcuniversity.ac.in/",
+      "locationSource": "https://www.gsfcuniversity.ac.in/contact-us-304",
+      "locationNote": "Fertilizernagar, Vadodara 391750. Legacy registry host on HTTPS redirects directly to issuer current website.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.gsfcuniversity.ac.in/upload/ckfiles/EC_MBA.pdf#page=1",
+          "scope": "2026–27 management quota eligibility notice; state quota ACPC differs from management route.",
+          "admissionRouteNote": "CMAT/CAT/MAT/XAT 2026 or UG-qualified candidates may take UMAT-GSFCU, with specified institutional thresholds. State quota handled by ACPC.",
+          "additionalSources": [
+            "https://www.gsfcuniversity.ac.in/upload/ckfiles/MBA%20-%20Academic%20Regulation.pdf#page=1"
+          ]
+        },
+        {
+          "title": "BBA–MBA Integrated with AI in Business",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.gsfcuniversity.ac.in/bba-mba_integrated",
+          "scope": "Integrated 2026–27 curriculum; no separate BBA and MBA entries counted.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "Merit or first-come first-served subject to availability and stated qualifying marks."
+        }
+      ],
+      "legacyWebsiteRedirectObservedFrom": "https://www.gsfcuni.edu.in/"
+    },
+    {
+      "candidateId": "ugc-university-258",
+      "registryRowId": "258",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "258",
+        "Gulbarga University",
+        "GULBARGA UNIVERSITY, KALBURGI, KARNATKAPIN - 585 106, KARNATAKA",
+        "585106",
+        "Karnataka",
+        "2(f) & 12B",
+        "State",
+        "https://gug.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Gulbarga University",
+      "city": "Kalaburagi",
+      "state": "Karnataka",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://gug.ac.in/",
+      "locationSource": "https://gug.ac.in/page/contact",
+      "locationNote": "Registry Kalburgi and issuer Kalaburagi denote same postal location 585106; direct university issuer.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Ph.D. (notified subjects)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1",
+          "scope": "Revised September 2026 doctoral admission notice includes listed humanities, law, social science and science subjects; one doctoral programme reference with discipline scope, not separate synthetic degrees.",
+          "admissionRouteNote": "University entrance examination in revised admission schedule."
+        }
+      ]
+    }
+  ]
+}

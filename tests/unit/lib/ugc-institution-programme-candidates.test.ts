@@ -2,15 +2,17 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe,expect,it } from 'vitest';
 import raw from '../../../data/verified/ugc-institution-programme-candidates-cohort1.json';
+import raw2 from '../../../data/verified/ugc-institution-programme-candidates-cohort2.json';
+import raw3 from '../../../data/verified/ugc-institution-programme-candidates-cohort3.json';
 import { getUgcRegistrySourceRows,getUgcRegistrySourceRecord,UGC_REGISTRY_SOURCE } from '@/lib/ugc-registry-data';
 import { matchUgcRegistryProgrammeCandidate, ugcRegistryProgrammeCandidateLink, validateUgcProgrammeCandidateManifest } from '@/lib/ugc-institution-programme-candidates';
 
 describe('reviewed UGC institution programme references',()=>{
-    it('matches exactly the eight pinned snapshot rows and 18 references, verifies actual registry part bytes',()=>{
+    it('matches exactly the twenty-eight pinned snapshot rows and 64 references, verifies actual registry part bytes',()=>{
         const rows=getUgcRegistrySourceRows();
         const matches=rows.flatMap(row=>matchUgcRegistryProgrammeCandidate(row,UGC_REGISTRY_SOURCE.retrievedOn)??[]);
-        expect(matches).toHaveLength(8);expect(matches.reduce((a,b)=>a+b.programmes.length,0)).toBe(18);
-        expect(matches.map(r=>r.candidateId).sort()).toEqual(raw.institutions.map(r=>r.candidateId).sort());
+        expect(matches).toHaveLength(28);expect(matches.reduce((a,b)=>a+b.programmes.length,0)).toBe(64);
+        expect(matches.map(r=>r.candidateId).sort()).toEqual([...raw.institutions,...raw2.institutions,...raw3.institutions].map(r=>r.candidateId).sort());
         for(const candidate of matches){
             const part=readFileSync(new URL('../../../data/verified/ugc-registry/'+candidate.registryFile,import.meta.url));
             expect(createHash('sha256').update(part).digest('hex')).toBe(candidate.registryFileSha256);

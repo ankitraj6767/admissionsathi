@@ -12,7 +12,7 @@ export function UgcRegistryProgrammeCandidates({row,retrievedOn}:{row:Row;retrie
             <div className="rounded-xl border border-navy-100 bg-muted/30 p-3 text-sm leading-relaxed">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Independent issuer evidence · reviewed 2026-12-28</p>
                 <p className="mt-2 font-semibold text-ink">{candidate.programmes.length} selected programme references from official university sources, not a complete course catalogue or a published Admissionsathi college profile.</p>
-                <p className="mt-2 text-ink-soft">2026–27 and Winter 2026 notices are historical intake references; 2027–28 notices are issuer-announced, not confirmation of application availability. No live course links, admission guarantee, programme approval, fees, seat counts or placements established by this review.</p>
+                <p className="mt-2 text-ink-soft">2026, 2026–27, 2026–28 and Winter 2026 notices describe earlier intake references; 2027–28 notices are issuer-announced, not confirmation of application availability. No live course links, admission guarantee, programme approval, fees, seat counts or placements established by this review.</p>
                 <p className="mt-2 text-ink">{candidate.locationNote}</p>
                 <div className="mt-1 flex flex-wrap gap-x-4">
                     <a className={sourceLink} href={candidate.officialWebsite} target="_blank" rel="noopener noreferrer">Reviewed official university website<span className="sr-only"> (opens in a new tab)</span></a>
