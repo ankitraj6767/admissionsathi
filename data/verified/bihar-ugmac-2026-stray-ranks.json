@@ -1,0 +1,1265 @@
+{
+  "schemaVersion": 1,
+  "issuer": "Bihar Combined Entrance Competitive Examination Board",
+  "exam": "UGMAC-2026",
+  "metric": "NEET rank (source columns)",
+  "reviewedOn": "2026-12-28",
+  "portal": "https://www.bceceboard.bihar.gov.in/",
+  "rounds": [
+    {
+      "key": "stray",
+      "label": "Stray Vacancy Round",
+      "title": "STRAY VACANCY ROUND OPENING AND CLOSING RANK OF UGMAC-2026",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R4.pdf",
+      "sourceSha256": "e06d3e34cec063f0a1c88dec6b018c3d55ac02ea2e1c2cf3d57e1ecc8c404fa2",
+      "sourcePages": 2,
+      "sourceRows": 63,
+      "sourceColumns": 10,
+      "courseRows": {
+        "M.B.B.S.": 38,
+        "B.V.Sc. & A.H.": 12,
+        "B.D.S.": 6,
+        "B.F.Sc.": 6,
+        "B.F.Sc.(Self Finance)": 1
+      },
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "B.M.I.M.S,PAWAPURI, NALANDA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 842992,
+          "closingNeetRank": 1167349
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "B.V.C. (SELF FINANCE) PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 352816,
+          "closingNeetRank": 352816
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "B.V.C. (SELF FINANCE) PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 114508,
+          "closingNeetRank": 114508
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "EBC",
+          "openingNeetRank": 59512,
+          "closingNeetRank": 59512
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "RCG",
+          "openingNeetRank": 64804,
+          "closingNeetRank": 64804
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 161335,
+          "closingNeetRank": 211424
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 31284,
+          "closingNeetRank": 55539
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "BUDDHA HOSPITAL AND RESEARCH INSTITUTE, GAYA-DOBHI ROAD, NH-22, KHARANTI MORE, GAYA-823004",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 342154,
+          "closingNeetRank": 983349
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 307785,
+          "closingNeetRank": 407431
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 164317,
+          "closingNeetRank": 223323
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "EBC",
+          "openingNeetRank": 130898,
+          "closingNeetRank": 267967
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 181968,
+          "closingNeetRank": 269523
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "RCG",
+          "openingNeetRank": 228721,
+          "closingNeetRank": 228721
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 260835,
+          "closingNeetRank": 344869
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 56325,
+          "closingNeetRank": 197626
+        },
+        {
+          "page": 1,
+          "row": 16,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.(Self Finance)",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 1052755,
+          "closingNeetRank": 1052755
+        },
+        {
+          "page": 1,
+          "row": 17,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 56296,
+          "closingNeetRank": 73801
+        },
+        {
+          "page": 1,
+          "row": 18,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "EBC",
+          "openingNeetRank": 66486,
+          "closingNeetRank": 83624
+        },
+        {
+          "page": 1,
+          "row": 19,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 59749,
+          "closingNeetRank": 91053
+        },
+        {
+          "page": 1,
+          "row": 20,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "RCG",
+          "openingNeetRank": 66597,
+          "closingNeetRank": 80804
+        },
+        {
+          "page": 1,
+          "row": 21,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 162833,
+          "closingNeetRank": 248258
+        },
+        {
+          "page": 1,
+          "row": 22,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 58011,
+          "closingNeetRank": 59976
+        },
+        {
+          "page": 1,
+          "row": 23,
+          "institute": "ESIC MC & H, BIHTA, PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 478325,
+          "closingNeetRank": 966563
+        },
+        {
+          "page": 1,
+          "row": 24,
+          "institute": "G.M.C. PURNEA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 1189812,
+          "closingNeetRank": 1189812
+        },
+        {
+          "page": 1,
+          "row": 25,
+          "institute": "G.M.C. PURNEA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 46265,
+          "closingNeetRank": 46265
+        },
+        {
+          "page": 1,
+          "row": 26,
+          "institute": "G.M.C., BETTIAH",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 587935,
+          "closingNeetRank": 587935
+        },
+        {
+          "page": 1,
+          "row": 27,
+          "institute": "Government Medical College Chapra, Saran",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 942957,
+          "closingNeetRank": 942957
+        },
+        {
+          "page": 1,
+          "row": 28,
+          "institute": "HIMALAYA MEDICAL COLLEGE & HOSPITAL, PALIGANJ, PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 345486,
+          "closingNeetRank": 694580
+        },
+        {
+          "page": 1,
+          "row": 29,
+          "institute": "I.G.I.M.S. PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 1011125,
+          "closingNeetRank": 1011125
+        },
+        {
+          "page": 1,
+          "row": 30,
+          "institute": "J.K.T.M.C.& H. MADHEPURA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 1152404,
+          "closingNeetRank": 1152404
+        },
+        {
+          "page": 1,
+          "row": 31,
+          "institute": "J.K.T.M.C.& H. MADHEPURA",
+          "course": "M.B.B.S.",
+          "seatType": "Female",
+          "category": "EWS",
+          "openingNeetRank": 30818,
+          "closingNeetRank": 30818
+        },
+        {
+          "page": 1,
+          "row": 32,
+          "institute": "J.K.T.M.C.& H. MADHEPURA",
+          "course": "M.B.B.S.",
+          "seatType": "Female",
+          "category": "UR",
+          "openingNeetRank": 28680,
+          "closingNeetRank": 28680
+        },
+        {
+          "page": 1,
+          "row": 33,
+          "institute": "J.L.N.M.C. BHAGALPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 337588,
+          "closingNeetRank": 1017219
+        },
+        {
+          "page": 1,
+          "row": 34,
+          "institute": "K K MEDICAL COLLEGE AND HOSPITAL , LODIPUR, CHHABILAPUR, RAJGIR, NALANDA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 608252,
+          "closingNeetRank": 991321
+        },
+        {
+          "page": 1,
+          "row": 35,
+          "institute": "K.M.C. KATIHAR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 38582,
+          "closingNeetRank": 38582
+        },
+        {
+          "page": 1,
+          "row": 36,
+          "institute": "KURMA SANSKRITI MEDICAL COLLEGE AND HOSPITAL KURMA JEHANABAD",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 374966,
+          "closingNeetRank": 591530
+        },
+        {
+          "page": 1,
+          "row": 37,
+          "institute": "LORD BUDHA KOSHI MEDICAL COLLEGE & HOSPITAL, SAHARSA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "NRI",
+          "openingNeetRank": 903335,
+          "closingNeetRank": 903335
+        },
+        {
+          "page": 1,
+          "row": 38,
+          "institute": "LORD BUDHA KOSHI MEDICAL COLLEGE & HOSPITAL, SAHARSA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 132370,
+          "closingNeetRank": 153377
+        },
+        {
+          "page": 1,
+          "row": 39,
+          "institute": "MADHUBANI MEDICAL COLLEGE , MADHUBANI",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "MM",
+          "openingNeetRank": 238448,
+          "closingNeetRank": 271992
+        },
+        {
+          "page": 1,
+          "row": 40,
+          "institute": "MADHUBANI MEDICAL COLLEGE , MADHUBANI",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 183775,
+          "closingNeetRank": 188459
+        },
+        {
+          "page": 1,
+          "row": 41,
+          "institute": "Mahabodhi Medical College and Hospital, Naknupa, Sherghati, GAYAJI",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 413417,
+          "closingNeetRank": 1099985
+        },
+        {
+          "page": 1,
+          "row": 42,
+          "institute": "MAMTA MEDICAL COLLEGE AND HOSPITAL,CHINTAMANPUR, DURUNDHA, SIWAN",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 768129,
+          "closingNeetRank": 1102765
+        },
+        {
+          "page": 1,
+          "row": 43,
+          "institute": "MGMMC & LSK HOS, KISHANGANJ",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "NRI",
+          "openingNeetRank": 1029584,
+          "closingNeetRank": 1029584
+        },
+        {
+          "page": 1,
+          "row": 44,
+          "institute": "MGMMC & LSK HOS, KISHANGANJ",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "SM",
+          "openingNeetRank": 461250,
+          "closingNeetRank": 461250
+        },
+        {
+          "page": 1,
+          "row": 45,
+          "institute": "MGMMC & LSK HOS, KISHANGANJ",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 29898,
+          "closingNeetRank": 29898
+        },
+        {
+          "page": 1,
+          "row": 46,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 535328,
+          "closingNeetRank": 784590
+        },
+        {
+          "page": 1,
+          "row": 47,
+          "institute": "N.M.C &.H, SASARAM",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 65594,
+          "closingNeetRank": 66499
+        },
+        {
+          "page": 1,
+          "row": 48,
+          "institute": "N.M.C. PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 825644,
+          "closingNeetRank": 864400
+        },
+        {
+          "page": 1,
+          "row": 49,
+          "institute": "N.M.C. PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 20118,
+          "closingNeetRank": 20118
+        },
+        {
+          "page": 1,
+          "row": 50,
+          "institute": "N.M.C. PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "Female",
+          "category": "UR",
+          "openingNeetRank": 27066,
+          "closingNeetRank": 27066
+        },
+        {
+          "page": 1,
+          "row": 51,
+          "institute": "NETAJI SUBHAS MEDICAL COLLEGE & HOSPITAL",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 198595,
+          "closingNeetRank": 303408
+        },
+        {
+          "page": 1,
+          "row": 52,
+          "institute": "P.D.C, Patna",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 30037,
+          "closingNeetRank": 30037
+        },
+        {
+          "page": 1,
+          "row": 53,
+          "institute": "P.D.C, Patna",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 32254,
+          "closingNeetRank": 32254
+        },
+        {
+          "page": 1,
+          "row": 54,
+          "institute": "P.D.C, Patna",
+          "course": "B.D.S.",
+          "seatType": "Female",
+          "category": "UR",
+          "openingNeetRank": 31434,
+          "closingNeetRank": 31434
+        },
+        {
+          "page": 1,
+          "row": 55,
+          "institute": "P.M.C.PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 329209,
+          "closingNeetRank": 572955
+        },
+        {
+          "page": 1,
+          "row": 56,
+          "institute": "RDJM MEDICAL COLLEGE & HOSPITAL, TURKI, MUZAFFARPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 181604,
+          "closingNeetRank": 281642
+        },
+        {
+          "page": 1,
+          "row": 57,
+          "institute": "S.K.M.C. MUZAFFARPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 967910,
+          "closingNeetRank": 967910
+        },
+        {
+          "page": 2,
+          "row": 1,
+          "institute": "SARJUG DENTAL COLLEGE & HOSPITAL LAHERIASARAI",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 474043,
+          "closingNeetRank": 485055
+        },
+        {
+          "page": 2,
+          "row": 2,
+          "institute": "SHRI NARAYAN MEDICAL INSTITUTE & HOSPITAL, SAHARSA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 32147,
+          "closingNeetRank": 188208
+        },
+        {
+          "page": 2,
+          "row": 3,
+          "institute": "Shri Ram Janki Medical College and Hospital , Samastipur",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 693888,
+          "closingNeetRank": 929853
+        },
+        {
+          "page": 2,
+          "row": 4,
+          "institute": "SHRINIVAS (G) EDUCATIONAL & RESEARCH INSTITUTE OF MEDICAL SCIENCES, CHAPRA -GARKHA HIGHWAY, SARAN -841311",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 773106,
+          "closingNeetRank": 792584
+        },
+        {
+          "page": 2,
+          "row": 5,
+          "institute": "SHYAMLAL CHANDRASHEKHAR MEDICAL COLLEGE, KHAGARIA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 435146,
+          "closingNeetRank": 867267
+        },
+        {
+          "page": 2,
+          "row": 6,
+          "institute": "VIRAAT RAMAYAN INSTITUTE OF MEDICAL SCIENCES,KOYLA BELWA, PS CHAKIA, EAST CHAMPARAN",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 74244,
+          "closingNeetRank": 1109960
+        }
+      ]
+    },
+    {
+      "key": "special",
+      "label": "Special Stray Vacancy Round",
+      "title": "SPECIAL STRAY VACANCY ROUND OPENING AND CLOSING RANK OF UGMAC-2026",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R5.pdf",
+      "sourceSha256": "3cf6fa1288c10f074f93e7c11c9b87077730fa24372f55de3c72d215958ca1d9",
+      "sourcePages": 1,
+      "sourceRows": 36,
+      "sourceColumns": 10,
+      "courseRows": {
+        "M.B.B.S.": 20,
+        "B.V.Sc. & A.H.": 6,
+        "B.F.Sc.": 6,
+        "B.F.Sc.(Self Finance)": 2,
+        "B.D.S.": 2
+      },
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "B.M.I.M.S,PAWAPURI, NALANDA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 1146398,
+          "closingNeetRank": 1146398
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "B.V.C. (SELF FINANCE) PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 352816,
+          "closingNeetRank": 352816
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 37169,
+          "closingNeetRank": 59976
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 179172,
+          "closingNeetRank": 216946
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "BUDDHA HOSPITAL AND RESEARCH INSTITUTE, GAYA-DOBHI ROAD, NH- 22, KHARANTI MORE, GAYA-823004",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 557370,
+          "closingNeetRank": 1141453
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 64304,
+          "closingNeetRank": 273456
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 367403,
+          "closingNeetRank": 419212
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 287005,
+          "closingNeetRank": 288914
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "EBC",
+          "openingNeetRank": 351103,
+          "closingNeetRank": 388844
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "RCG",
+          "openingNeetRank": 331489,
+          "closingNeetRank": 331489
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 269523,
+          "closingNeetRank": 372499
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.(Self Finance)",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 1052755,
+          "closingNeetRank": 1052755
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.(Self Finance)",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 1167892,
+          "closingNeetRank": 1167892
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 58482,
+          "closingNeetRank": 60161
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 182010,
+          "closingNeetRank": 240643
+        },
+        {
+          "page": 1,
+          "row": 16,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "EBC",
+          "openingNeetRank": 66486,
+          "closingNeetRank": 66486
+        },
+        {
+          "page": 1,
+          "row": 17,
+          "institute": "ESIC MC & H, BIHTA, PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 260210,
+          "closingNeetRank": 902662
+        },
+        {
+          "page": 1,
+          "row": 18,
+          "institute": "G.M.C. PURNEA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 155693,
+          "closingNeetRank": 155693
+        },
+        {
+          "page": 1,
+          "row": 19,
+          "institute": "G.M.C., BETTIAH",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 955477,
+          "closingNeetRank": 955477
+        },
+        {
+          "page": 1,
+          "row": 20,
+          "institute": "HIMALAYA MEDICAL COLLEGE & HOSPITAL, PALIGANJ, PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 433430,
+          "closingNeetRank": 592706
+        },
+        {
+          "page": 1,
+          "row": 21,
+          "institute": "J.K.T.M.C.& H. MADHEPURA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 28517,
+          "closingNeetRank": 28517
+        },
+        {
+          "page": 1,
+          "row": 22,
+          "institute": "J.L.N.M.C. BHAGALPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 850474,
+          "closingNeetRank": 1165755
+        },
+        {
+          "page": 1,
+          "row": 23,
+          "institute": "K K MEDICAL COLLEGE AND HOSPITAL , LODIPUR, CHHABILAPUR, RAJGIR, NALANDA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 816666,
+          "closingNeetRank": 816666
+        },
+        {
+          "page": 1,
+          "row": 24,
+          "institute": "KURMA SANSKRITI MEDICAL COLLEGE AND HOSPITAL KURMA JEHANABAD",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 890017,
+          "closingNeetRank": 890017
+        },
+        {
+          "page": 1,
+          "row": 25,
+          "institute": "LORD BUDHA KOSHI MEDICAL COLLEGE & HOSPITAL, SAHARSA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 219096,
+          "closingNeetRank": 219096
+        },
+        {
+          "page": 1,
+          "row": 26,
+          "institute": "LORD BUDHA KOSHI MEDICAL COLLEGE & HOSPITAL, SAHARSA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "NRI",
+          "openingNeetRank": 1168053,
+          "closingNeetRank": 1168053
+        },
+        {
+          "page": 1,
+          "row": 27,
+          "institute": "Mahabodhi Medical College and Hospital, Naknupa, Sherghati, GAYAJI",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 640314,
+          "closingNeetRank": 1165708
+        },
+        {
+          "page": 1,
+          "row": 28,
+          "institute": "MAMTA MEDICAL COLLEGE AND HOSPITAL,CHINTAMANPUR, DURUNDHA, SIWAN",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 172628,
+          "closingNeetRank": 1111221
+        },
+        {
+          "page": 1,
+          "row": 29,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 601793,
+          "closingNeetRank": 601793
+        },
+        {
+          "page": 1,
+          "row": 30,
+          "institute": "NETAJI SUBHAS MEDICAL COLLEGE & HOSPITAL",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 179332,
+          "closingNeetRank": 333041
+        },
+        {
+          "page": 1,
+          "row": 31,
+          "institute": "P.D.C, Patna",
+          "course": "B.D.S.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 31686,
+          "closingNeetRank": 31686
+        },
+        {
+          "page": 1,
+          "row": 32,
+          "institute": "P.M.C.PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 845859,
+          "closingNeetRank": 845859
+        },
+        {
+          "page": 1,
+          "row": 33,
+          "institute": "RDJM MEDICAL COLLEGE & HOSPITAL, TURKI, MUZAFFARPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 279639,
+          "closingNeetRank": 279639
+        },
+        {
+          "page": 1,
+          "row": 34,
+          "institute": "SHRI NARAYAN MEDICAL INSTITUTE & HOSPITAL, SAHARSA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 204835,
+          "closingNeetRank": 204835
+        },
+        {
+          "page": 1,
+          "row": 35,
+          "institute": "SHYAMLAL CHANDRASHEKHAR MEDICAL COLLEGE, KHAGARIA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 827091,
+          "closingNeetRank": 875642
+        },
+        {
+          "page": 1,
+          "row": 36,
+          "institute": "VIRAAT RAMAYAN INSTITUTE OF MEDICAL SCIENCES,KOYLA BELWA, PS CHAKIA, EAST CHAMPARAN",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 397471,
+          "closingNeetRank": 1060708
+        }
+      ]
+    },
+    {
+      "key": "special2",
+      "label": "Special Stray Vacancy Round-II",
+      "title": "OPENING AND CLOSING RANKOF UGMAC-2026 SPECIAL STRAY VACANCY ROUND-II",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGMAC26_OCR_R6.pdf",
+      "sourceSha256": "54b40a7adf1687dd9d5847ad0ee2b5416b0baf878de7023bcdda0759efe22595",
+      "sourcePages": 1,
+      "sourceRows": 21,
+      "sourceColumns": 10,
+      "courseRows": {
+        "B.V.Sc. & A.H.": 6,
+        "M.B.B.S.": 9,
+        "B.F.Sc.": 6
+      },
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 35265,
+          "closingNeetRank": 59976
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "B.V.C. PATNA",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 216946,
+          "closingNeetRank": 216946
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "BUDDHA HOSPITAL AND RESEARCH INSTITUTE, GAYA-DOBHI ROAD, NH-22, KHARANTI MORE, GAYA-823004",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 174043,
+          "closingNeetRank": 673242
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 112680,
+          "closingNeetRank": 329015
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 344157,
+          "closingNeetRank": 533874
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 341610,
+          "closingNeetRank": 341610
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "EBC",
+          "openingNeetRank": 358850,
+          "closingNeetRank": 360773
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "RCG",
+          "openingNeetRank": 331489,
+          "closingNeetRank": 331489
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "COLLEGE OF FISHERIES, KISHANGANJ",
+          "course": "B.F.Sc.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 269523,
+          "closingNeetRank": 402096
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 55205,
+          "closingNeetRank": 73588
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "SC",
+          "openingNeetRank": 185285,
+          "closingNeetRank": 239828
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "BC",
+          "openingNeetRank": 56296,
+          "closingNeetRank": 56296
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "COVAS KISHANGAJ",
+          "course": "B.V.Sc. & A.H.",
+          "seatType": "General",
+          "category": "EWS",
+          "openingNeetRank": 59749,
+          "closingNeetRank": 59749
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "ESIC MC & H, BIHTA, PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 730551,
+          "closingNeetRank": 730551
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "HIMALAYA MEDICAL COLLEGE & HOSPITAL, PALIGANJ, PATNA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 310313,
+          "closingNeetRank": 310313
+        },
+        {
+          "page": 1,
+          "row": 16,
+          "institute": "J.L.N.M.C. BHAGALPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "DQ",
+          "openingNeetRank": 987727,
+          "closingNeetRank": 987727
+        },
+        {
+          "page": 1,
+          "row": 17,
+          "institute": "Mahabodhi Medical College and Hospital, Naknupa, Sherghati, GAYAJI",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 489393,
+          "closingNeetRank": 968492
+        },
+        {
+          "page": 1,
+          "row": 18,
+          "institute": "MAMTA MEDICAL COLLEGE AND HOSPITAL,CHINTAMANPUR, DURUNDHA, SIWAN",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 118139,
+          "closingNeetRank": 928932
+        },
+        {
+          "page": 1,
+          "row": 19,
+          "institute": "RDJM MEDICAL COLLEGE & HOSPITAL, TURKI, MUZAFFARPUR",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 225156,
+          "closingNeetRank": 225156
+        },
+        {
+          "page": 1,
+          "row": 20,
+          "institute": "SHYAMLAL CHANDRASHEKHAR MEDICAL COLLEGE, KHAGARIA",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 621485,
+          "closingNeetRank": 621485
+        },
+        {
+          "page": 1,
+          "row": 21,
+          "institute": "VIRAAT RAMAYAN INSTITUTE OF MEDICAL SCIENCES,KOYLA BELWA, PS CHAKIA, EAST CHAMPARAN",
+          "course": "M.B.B.S.",
+          "seatType": "General",
+          "category": "UR",
+          "openingNeetRank": 72818,
+          "closingNeetRank": 900223
+        }
+      ]
+    }
+  ]
+}

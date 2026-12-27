@@ -1,6 +1,7 @@
 /** @vitest-environment jsdom */
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import raw3 from '../../../data/verified/bhu-pg-programme-catalogue-cohort3-2026-27.json';
 import raw2 from '../../../data/verified/bhu-pg-programme-catalogue-cohort2-2026-27.json';
 import raw from '../../../data/verified/bhu-pg-programme-catalogue-2026-27.json';
 import { getBhuPgProgrammePage, bhuPgPageHref, validateBhuPgProgrammeCatalogue } from '@/lib/bhu-pg-programme-catalogue';
@@ -22,14 +23,14 @@ describe('reviewed BHU 2026–27 historical programme catalogue',()=>{
         expect(()=>validateBhuPgProgrammeCatalogue(changed)).toThrow();
     });
     it('bounds all pages and rejects malformed or multivalued page input',()=>{
-        expect(['1','2','3','4','5','6'].flatMap(page=>getBhuPgProgrammePage(page).records)).toEqual([...raw.records,...raw2.records]);
-        expect(['1','2','3','4','5','6'].map(page=>getBhuPgProgrammePage(page).records.length)).toEqual([12,12,12,12,12,6]);
-        for(const invalid of [undefined,'0','7','01','1.2','1e0','2 ','1&x=2',['2'],['2','3'],999])expect(getBhuPgProgrammePage(invalid).page).toBe(1);
+        expect(['1','2','3','4','5','6','7','8'].flatMap(page=>getBhuPgProgrammePage(page).records)).toEqual([...raw.records,...raw2.records,...raw3.records]);
+        expect(['1','2','3','4','5','6','7','8'].map(page=>getBhuPgProgrammePage(page).records.length)).toEqual([12,12,12,12,12,12,12,12]);
+        for(const invalid of [undefined,'0','9','01','1.2','1e0','2 ','1&x=2',['2'],['2','3'],999])expect(getBhuPgProgrammePage(invalid).page).toBe(1);
         expect(bhuPgPageHref(2)).toBe('/official-bhu-pg-programmes?page=2');
     });
     it('renders historical institution and test codes distinctly, mode abstention and source pages',async()=>{
         render(await BhuPgProgrammesPage({searchParams:Promise.resolve({page:'1'})}));
-        expect(screen.getByText(/Showing 1–12 of 66 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 1–12 of 96 source records/)).toBeInTheDocument();
         expect(screen.getByText(/Not canonical course records, current 2027 eligibility/)).toBeInTheDocument();
         expect(screen.getByText(/foreign nationals are exempt from CUET-PG/)).toBeInTheDocument();
         expect(screen.getAllByText('Not verified from programme row')).toHaveLength(12);
@@ -49,7 +50,7 @@ describe('reviewed BHU 2026–27 historical programme catalogue',()=>{
         expect(within(cims).getByRole('link',{name:/Bulletin PDF p49/})).toHaveAttribute('href',raw.prospectusUrl+'#page=49');
         cleanup();
         render(await BhuPgProgrammesPage({searchParams:Promise.resolve({page:'3'})}));
-        expect(screen.getByText(/Showing 25–36 of 66 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 25–36 of 96 source records/)).toBeInTheDocument();
         expect(screen.getAllByText(/Group discussion and personal interview also specified/)).toHaveLength(2);
         expect(within(screen.getByRole('navigation',{name:'BHU programme catalogue pages'})).getByRole('link',{name:'Page 3'})).toHaveAttribute('aria-current','page');
     });

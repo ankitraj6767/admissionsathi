@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { changedLeadFollowUpInput, leadFollowUpInputValue } from '@/lib/admin/lead-follow-up';
 import { Field, Select, Textarea } from '@/components/ui/field';
@@ -27,52 +27,112 @@ export interface LeadWorkflowState {
  * internal note, because a counsellor typically changes several of those in the
  * same breath after a call. The action records each as its own timeline entry.
  */
-export function LeadWorkflowForm({
-    lead,
-    counsellors,
-    canAssign,
-}: {
+interface LeadWorkflowFormProps {
     lead: LeadWorkflowState;
     counsellors: CounsellorOption[];
     canAssign: boolean;
-}) {
+}
+const workflowValues = (lead: LeadWorkflowState, canAssign: boolean) => ({
+    status: lead.status, priority: lead.priority,
+    assignedTo: canAssign ? lead.assignedTo ?? '' : '',
+    followUpAt: leadFollowUpInputValue(lead.followUpAt), lostReason: lead.lostReason ?? '',
+});
+type WorkflowValues = ReturnType<typeof workflowValues>;
+const workflowFields = ['status', 'priority', 'assignedTo', 'followUpAt', 'lostReason'] as const;
+
+export function LeadWorkflowForm(props: LeadWorkflowFormProps) {
+    // Never let an old lead's local drafts or unresolved request states become
+    // the next lead's form after navigation.
+    return <WorkflowEditor key={props.lead.id} {...props} />;
+}
+
+function WorkflowEditor({ lead, counsellors, canAssign }: LeadWorkflowFormProps) {
     const router = useRouter();
     const [pending, startTransition] = useTransition();
     const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
+    const saveState = useRef<'idle' | 'saving' | 'uncertain'>('idle');
+    const [uncertain, setUncertain] = useState(false);
+    const incoming = workflowValues(lead, canAssign);
+    const incomingKey = JSON.stringify([canAssign, incoming]);
+    const [form, setForm] = useState({ incomingKey, canAssign, baseline: incoming, draft: incoming });
 
-    const [status, setStatus] = useState(lead.status);
-    const [priority, setPriority] = useState(lead.priority);
-    const [assignedTo, setAssignedTo] = useState(lead.assignedTo ?? '');
-    const [followUpAt, setFollowUpAt] = useState(leadFollowUpInputValue(lead.followUpAt));
-    const [savedFollowUpDisplay, setSavedFollowUpDisplay] = useState(leadFollowUpInputValue(lead.followUpAt));
+    // Rebase pristine controls on committed server props, preserving only
+    // actual local edits. A read/assignment permission change clears the
+    // local assignment even if it had been edited.
+    let current = form;
+    if (form.incomingKey !== incomingKey) {
+        const draft = { ...form.draft };
+        for (const field of workflowFields) {
+            if (form.draft[field] === form.baseline[field] || (field === 'assignedTo' && !canAssign)) {
+                draft[field] = incoming[field];
+            }
+        }
+        current = { incomingKey, canAssign, baseline: incoming, draft };
+        setForm(current);
+    }
+    const { status, priority, assignedTo, followUpAt, lostReason } = current.draft;
+    const editField = (field: keyof WorkflowValues, value: string) =>
+        setForm(previous => ({ ...previous, draft: { ...previous.draft, [field]: value } }));
     const [callOutcome, setCallOutcome] = useState('');
     const [note, setNote] = useState('');
-    const [lostReason, setLostReason] = useState(lead.lostReason ?? '');
+    const noteRevision = useRef(0);
+    const callRevision = useRef(0);
 
     const submit = (event: React.FormEvent) => {
         event.preventDefault();
+        if (saveState.current !== 'idle') return;
+        const { baseline, draft } = current;
+        // Only intentional changes may overwrite current server values.
+        // An unrelated note or call must never restore a stale stage,
+        // priority, counsellor or reason from the initial form snapshot.
+        const changed: Partial<WorkflowValues> = {
+            ...(status !== baseline.status ? { status } : {}),
+            ...(priority !== baseline.priority ? { priority } : {}),
+            ...(canAssign && assignedTo !== baseline.assignedTo ? { assignedTo } : {}),
+            ...(changedLeadFollowUpInput(followUpAt, baseline.followUpAt) !== undefined ? { followUpAt } : {}),
+            // Preserve the existing nonempty reason semantics of this editor.
+            ...(lostReason && lostReason !== baseline.lostReason ? { lostReason } : {}),
+        };
+        const submittedNoteRevision = noteRevision.current;
+        const submittedCallRevision = callRevision.current;
+        saveState.current = 'saving';
+        setNotice(null);
         startTransition(async () => {
-            const result = await updateLeadWorkflowAction({
-                id: lead.id,
-                status,
-                priority,
-                // Only send assignment when the actor may change it, so a
-                // lead.update-only role never trips the lead.assign check.
-                ...(canAssign ? { assignedTo } : {}),
-                ...(changedLeadFollowUpInput(followUpAt, savedFollowUpDisplay) !== undefined ? { followUpAt } : {}),
-                callOutcome: callOutcome || undefined,
-                note: note || undefined,
-                lostReason: lostReason || undefined,
-            });
+            try {
+                const result = await updateLeadWorkflowAction({
+                    id: lead.id,
+                    ...changed,
+                    ...(callOutcome ? { callOutcome } : {}),
+                    ...(note ? { note } : {}),
+                });
 
-            if (result.ok) {
-                setNotice({ tone: 'ok', text: result.message ?? 'Lead updated.' });
-                setNote('');
-                setCallOutcome('');
-                setSavedFollowUpDisplay(followUpAt);
-                router.refresh();
-            } else {
-                setNotice({ tone: 'error', text: result.error });
+                if (result.ok) {
+                    setNotice({ tone: 'ok', text: result.message ?? 'Lead updated.' });
+                    if (noteRevision.current === submittedNoteRevision) setNote('');
+                    if (callRevision.current === submittedCallRevision) setCallOutcome('');
+                    setForm(previous => {
+                        const nextBaseline = { ...previous.baseline };
+                        const nextDraft = { ...previous.draft };
+                        for (const field of workflowFields) {
+                            if (!Object.hasOwn(changed, field) || (field === 'assignedTo' && !previous.canAssign)) continue;
+                            // A newer observed server change is not replaced by
+                            // an older local baseline. A changed user draft
+                            // remains dirty; the submitted value isn't replayed.
+                            if (previous.baseline[field] === baseline[field]) nextBaseline[field] = draft[field];
+                            else if (previous.draft[field] === draft[field]) nextDraft[field] = previous.baseline[field];
+                        }
+                        return { ...previous, baseline: nextBaseline, draft: nextDraft };
+                    });
+                    router.refresh();
+                } else {
+                    setNotice({ tone: 'error', text: result.error });
+                }
+            } catch {
+                saveState.current = 'uncertain';
+                setUncertain(true);
+                setNotice(null);
+            } finally {
+                if (saveState.current === 'saving') saveState.current = 'idle';
             }
         });
     };
@@ -84,7 +144,7 @@ export function LeadWorkflowForm({
                     <Select
                         id="lead-status"
                         value={status}
-                        onChange={(event) => setStatus(event.target.value)}
+                        onChange={(event) => editField('status', event.target.value)}
                         options={LEAD_STATUS_OPTIONS}
                     />
                 </Field>
@@ -93,7 +153,7 @@ export function LeadWorkflowForm({
                     <Select
                         id="lead-priority"
                         value={priority}
-                        onChange={(event) => setPriority(event.target.value)}
+                        onChange={(event) => editField('priority', event.target.value)}
                         options={LEAD_PRIORITIES.map((value) => ({ label: value, value }))}
                     />
                 </Field>
@@ -107,7 +167,7 @@ export function LeadWorkflowForm({
                         <Select
                             id="lead-assigned"
                             value={assignedTo}
-                            onChange={(event) => setAssignedTo(event.target.value)}
+                            onChange={(event) => editField('assignedTo', event.target.value)}
                             placeholder="Unassigned"
                             options={counsellors.map((counsellor) => ({
                                 label: `${counsellor.name} (${counsellor.activeLeadCount})`,
@@ -123,7 +183,7 @@ export function LeadWorkflowForm({
                         id="lead-followup"
                         type="datetime-local"
                         value={followUpAt}
-                        onChange={(event) => setFollowUpAt(event.target.value)}
+                        onChange={(event) => editField('followUpAt', event.target.value)}
                         className="h-11 w-full rounded-[10px] border border-line bg-white px-3.5 text-sm text-ink outline-none focus:border-navy-300 focus:ring-2 focus:ring-navy-100"
                     />
                 </Field>
@@ -132,7 +192,7 @@ export function LeadWorkflowForm({
                     <Select
                         id="lead-call"
                         value={callOutcome}
-                        onChange={(event) => setCallOutcome(event.target.value)}
+                        onChange={(event) => { callRevision.current += 1; setCallOutcome(event.target.value); }}
                         placeholder="No call to log"
                         options={CALL_OUTCOMES.map((value) => ({ label: value.replace(/_/g, ' '), value }))}
                     />
@@ -143,7 +203,7 @@ export function LeadWorkflowForm({
                         <Select
                             id="lead-lost"
                             value={lostReason}
-                            onChange={(event) => setLostReason(event.target.value)}
+                            onChange={(event) => editField('lostReason', event.target.value)}
                             placeholder="Select a reason"
                             options={[
                                 'Not reachable',
@@ -163,7 +223,7 @@ export function LeadWorkflowForm({
                     id="lead-note"
                     rows={3}
                     value={note}
-                    onChange={(event) => setNote(event.target.value)}
+                    onChange={(event) => { noteRevision.current += 1; setNote(event.target.value); }}
                     placeholder="What did the student say? What is the next step?"
                     maxLength={4000}
                 />
@@ -183,7 +243,13 @@ export function LeadWorkflowForm({
                 ) : null}
             </div>
 
-            <Button type="submit" loading={pending} loadingText="Saving…" className="w-full sm:w-auto">
+            {uncertain ? <div role="alert" className="space-y-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The lead update could not be confirmed. The note or call may already be recorded. Review the current timeline before retrying. Your local edits are still shown; reloading discards unsaved edits.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Reload lead and discard unsaved local edits?')) window.location.reload();
+                }}>Reload current lead</Button>
+            </div> : null}
+            <Button type="submit" disabled={pending || uncertain} loading={pending} loadingText="Saving…" className="w-full sm:w-auto">
                 Save update
             </Button>
         </form>

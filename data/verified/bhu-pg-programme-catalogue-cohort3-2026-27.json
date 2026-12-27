@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Banaras Hindu University",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://storage.bhu.ac.in/strapi-media/uploads/PG_Bulletin_2026_Final_compressed_51f86ccb53.pdf",
+  "prospectusSha256": "f3f6b3d99cdcff6e74e897ee3d9875ca89614bb39109785f06b783ea32f390ba",
+  "admissionsUrl": "https://admission.bhu.ac.in/",
+  "scope": "Historical 2026–27 PG admission bulletin, 30 additional distinct programme codes from selected Agricultural Sciences, Medical Sciences, Environment, Management, Mahila Mahavidyalaya, Arts and Vocational sections. Physical pages 26–38, 52, 63–73. Literal codes/durations only; one Agriculture/Horticulture shared code grouped; alternative admission paths not counted. No current availability or programme mode inferred.",
+  "records": [
+    {
+      "code": "PG0340",
+      "title": "MASTER OF SCIENCE IN AGRICULTURE / MASTER OF SCIENCE IN HORTICULTURE",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Institute of Agricultural Sciences",
+      "section": "3.1.1 / 3.1.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP01"
+      ],
+      "pdfPages": [
+        26,
+        27
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The bulletin assigns one code to Agriculture and Horticulture, with separate qualification and preference conditions. Counted once; review both exact source sections.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0354",
+      "title": "MASTER OF TECHNOLOGY IN FOOD PROCESSING TECHNOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Dairy Science and Food Technology",
+      "section": "3.1.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "MTQP06"
+      ],
+      "pdfPages": [
+        28,
+        29
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0715",
+      "title": "MASTER OF TECHNOLOGY IN DAIRY TECHNOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Dairy Science and Food Technology",
+      "section": "3.1.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "MTQP03"
+      ],
+      "pdfPages": [
+        29
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0355S",
+      "title": "MASTER OF TECHNOLOGY IN AGRICULTURAL ENGINEERING (SOIL AND WATER CONSERVATION ENGINEERING)",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Farm Engineering",
+      "section": "3.1.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "MTQP11"
+      ],
+      "pdfPages": [
+        29
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0356S",
+      "title": "MASTER OF SCIENCE IN AGRICULTURE - MOLECULAR BIOLOGY AND BIOTECHNOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Rajiv Gandhi South Campus",
+      "section": "3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP25"
+      ],
+      "pdfPages": [
+        30
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0702S",
+      "title": "MASTER OF SCIENCE IN AGRICULTURE - SOIL SCIENCE - SOIL AND WATER CONSERVATION",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Rajiv Gandhi South Campus",
+      "section": "3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP26"
+      ],
+      "pdfPages": [
+        30
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0473S",
+      "title": "MASTER OF SCIENCE (FORESTRY) SILVICULTURE AND AGROFORESTRY",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Rajiv Gandhi South Campus",
+      "section": "3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP02"
+      ],
+      "pdfPages": [
+        30,
+        31
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0275",
+      "title": "MASTER OF SCIENCE IN BIO-STATISTICS",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Bio-Statistics",
+      "section": "3.2.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP27"
+      ],
+      "pdfPages": [
+        33
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0303",
+      "title": "Master of Arts in Psychiatric Social Works (Mental Health)",
+      "level": "Postgraduate",
+      "programmeType": "Special Fee Program",
+      "department": "Department of Psychiatry",
+      "section": "3.2.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP22"
+      ],
+      "pdfPages": [
+        34
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Review exact historical qualification conditions and any professional requirements in the current issuer guidance; the bulletin alone does not establish current professional recognition.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0713",
+      "title": "MASTER OF SCIENCE IN ENVIRONMENTAL SCIENCES",
+      "level": "Postgraduate",
+      "programmeType": "General /Special Program",
+      "department": "Department of Environment and Sustainable Development",
+      "section": "3.3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP11"
+      ],
+      "pdfPages": [
+        36
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The bulletin lists multiple departmental specializations and a separate campus preference under this one code. Check the exact preference table; alternatives are not counted separately.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0381S",
+      "title": "MASTER OF BUSINESS ADMINISTRATION IN AGRIBUSINESS",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Institute of Management Studies",
+      "section": "3.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP12"
+      ],
+      "pdfPages": [
+        38
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin also specifies group discussion and personal interview; CUET paper alone does not determine selection."
+    },
+    {
+      "code": "PG0493",
+      "title": "MASTER OF SCIENCE IN BIO-INFORMATICS",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Mahila Mahavidyalaya",
+      "section": "4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP06"
+      ],
+      "pdfPages": [
+        52
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The 2026–27 bulletin explicitly restricts this Mahila Mahavidyalaya programme to female candidates. Review exact degree, marks and school-subject requirements and the current edition.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0447",
+      "title": "MASTER OF ARTS IN LINGUISTICS",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Linguistics",
+      "section": "5.1.12",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP04"
+      ],
+      "pdfPages": [
+        63
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0442",
+      "title": "MASTER OF ARTS IN MARATHI",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Marathi",
+      "section": "5.1.13",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP25"
+      ],
+      "pdfPages": [
+        63
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0453",
+      "title": "MASTER OF ARTS IN MUSEOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Museology",
+      "section": "5.1.14",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP13"
+      ],
+      "pdfPages": [
+        63,
+        64
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0445",
+      "title": "MASTER OF ARTS IN PALI",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Pali & Buddhist Studies",
+      "section": "5.1.15",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP28"
+      ],
+      "pdfPages": [
+        64
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0437",
+      "title": "MASTER OF ARTS IN PERSIAN",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Persian",
+      "section": "5.1.16",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP30"
+      ],
+      "pdfPages": [
+        64
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0458",
+      "title": "MASTER OF ARTS IN MANUSCRIPTOLOGY AND PALEOGRAPHY",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Persian",
+      "section": "5.1.16",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        65
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0451",
+      "title": "MASTER OF ARTS IN PHILOSOPHY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Philosophy and Religion",
+      "section": "5.1.17",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP16"
+      ],
+      "pdfPages": [
+        65,
+        66
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions. A separate non-subject graduate pathway is not counted again here.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0450",
+      "title": "MASTER OF ARTS IN INDIAN PHILOSOPHY AND RELIGION",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Philosophy and Religion",
+      "section": "5.1.17",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP16"
+      ],
+      "pdfPages": [
+        66,
+        67
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions. A separate non-subject graduate pathway is not counted again here.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0457",
+      "title": "MASTER OF PHYSICAL EDUCATION",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Physical Education",
+      "section": "5.1.18",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP18"
+      ],
+      "pdfPages": [
+        69
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The 2026 bulletin requires both a CBT and physical fitness test; consult exact selection and medical fitness requirements."
+    },
+    {
+      "code": "PG0446",
+      "title": "MASTER OF ARTS IN SANSKRIT",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Sanskrit",
+      "section": "5.1.19",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP03"
+      ],
+      "pdfPages": [
+        70
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0443",
+      "title": "MASTER OF ARTS IN TELUGU",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Telugu",
+      "section": "5.1.20",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP36"
+      ],
+      "pdfPages": [
+        70,
+        71
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0444",
+      "title": "MASTER OF ARTS IN URDU",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Urdu",
+      "section": "5.1.21",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP37"
+      ],
+      "pdfPages": [
+        71
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0721",
+      "title": "Master of Arts in Hindu Studies",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Bharat Adhyayan Kendra",
+      "section": "5.1.22",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP08"
+      ],
+      "pdfPages": [
+        71
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0704S",
+      "title": "MASTER OF VOCATION IN RETAIL AND LOGISTICS MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Vocational Program",
+      "department": "Faculty of Arts - Rajiv Gandhi South Campus",
+      "section": "5.1.23",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        72
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin specifies GD/PI, practical tests or physical fitness as applicable and describes composite merit; confirm the exact selection route before applying."
+    },
+    {
+      "code": "PG0705S",
+      "title": "MASTER OF VOCATION IN FOOD PROCESSING AND MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Vocational Program",
+      "department": "Faculty of Arts - Rajiv Gandhi South Campus",
+      "section": "5.1.23",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP12"
+      ],
+      "pdfPages": [
+        72
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin specifies GD/PI, practical tests or physical fitness as applicable and describes composite merit; confirm the exact selection route before applying."
+    },
+    {
+      "code": "PG0706S",
+      "title": "MASTER OF VOCATION IN HOSPITALITY AND TOURISM MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Vocational Program",
+      "department": "Faculty of Arts - Rajiv Gandhi South Campus",
+      "section": "5.1.23",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        72,
+        73
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin specifies GD/PI, practical tests or physical fitness as applicable and describes composite merit; confirm the exact selection route before applying."
+    },
+    {
+      "code": "PG0710S",
+      "title": "MASTER OF VOCATION IN MEDICAL LABORATORY TECHNOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Vocational Program",
+      "department": "Faculty of Arts - Rajiv Gandhi South Campus",
+      "section": "5.1.23",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP20"
+      ],
+      "pdfPages": [
+        72,
+        73
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin specifies GD/PI, practical tests or physical fitness as applicable and describes composite merit; confirm the exact selection route before applying."
+    },
+    {
+      "code": "PG0723S",
+      "title": "MASTER OF VOCATION IN FASHION TECHNOLOGY AND APPAREL DESIGN",
+      "level": "Postgraduate",
+      "programmeType": "Vocational Program",
+      "department": "Faculty of Arts - Rajiv Gandhi South Campus",
+      "section": "5.1.23",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        72,
+        73
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin specifies GD/PI, practical tests or physical fitness as applicable and describes composite merit; confirm the exact selection route before applying."
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { UgcRegistryIdentityEvidence } from '@/components/colleges/ugc-registry-identity-evidence';
 import { UgcRegistryProgrammeCandidates } from '@/components/colleges/ugc-registry-programme-candidates';
 import { UniversityHyderabadRegistryProgrammeReview } from '@/components/colleges/university-hyderabad-programme-review';
 import { notFound } from 'next/navigation';
@@ -91,6 +92,7 @@ export default async function SourceInstitutionPage(props:Props) {
                     <Link href="/institution-verification" className={button}>Check other official authorities</Link>
                 </div>
             </section>
+            <UgcRegistryIdentityEvidence row={row} retrievedOn={UGC_REGISTRY_SOURCE.retrievedOn} />
             <UniversityHyderabadRegistryProgrammeReview row={row} retrievedOn={UGC_REGISTRY_SOURCE.retrievedOn} />
             <UgcRegistryProgrammeCandidates row={row} retrievedOn={UGC_REGISTRY_SOURCE.retrievedOn} />
             <section className="min-w-0 rounded-panel border border-line bg-navy-50 p-4 sm:p-6" aria-labelledby="coverage-title">

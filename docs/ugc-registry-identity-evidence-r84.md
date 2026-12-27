@@ -1,0 +1,6 @@
+# Reviewed UGC university identity references
+The 8 + 10 + 12 previous official-source reviews are now individually visible on their exact university registry detail routes. The original UGC source listing remains unchanged; the separate panel corroborates the issuer name, legal type, postal locality/PIN and three official links. The user-facing panel is intentionally limited to identity evidence, not a programme or campus-availability claim.
+
+The server-only bounded lookup verifies each reviewed report digest, the pinned registry-manifest digest, exact file digest recorded in that manifest, exact source tuple digest and exact identity fields. The existing offline report tests also validate the actual source part bytes. Links allow HTTPS on the exact reviewed issuer host (or a named subdomain), no credentials, ports, query or non-page fragment. A missing/mismatched report, source identity or unsupported link fails closed. Other source records, including withheld reviews, do not receive a panel.
+
+No live database checks, records, IDs, migrations, import or publication controls are included. Existing source routes remain noindex and preserve programme evidence and missing-section explanations.
