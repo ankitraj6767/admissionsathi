@@ -1,5 +1,87 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "IIMB Test": [
+        "www.iimb.ac.in"
+    ],
+    "IIMK EMAT": [
+        "apply.iimk.ac.in"
+    ],
+    "IIML PGPWE Entrance": [
+        "www.iiml.ac.in"
+    ],
+    "IIMSAT": [
+        "application.iimsambalpur.ac.in",
+        "iimsambalpur.ac.in"
+    ],
+    "IIM Amritsar RAT": [
+        "iimamritsar.ac.in"
+    ],
+    "IIM Rohtak RAT": [
+        "iimrohtak.ac.in"
+    ],
+    "IIMT Aptitude Test": [
+        "www.iimtrichy.ac.in"
+    ],
+    "IIM Jammu eBBA Test": [
+        "www.iimj.ac.in"
+    ],
+    "ADEPT": [
+        "www.anu.edu.in"
+    ],
+    "BIT Mesra PhD Entrance": [
+        "bitmesra.ac.in"
+    ],
+    "RSAT": [
+        "apply.rishihood.edu.in",
+        "rishihood.edu.in"
+    ],
+    "V-SAT": [
+        "www.vignan.ac.in"
+    ],
+    "DSAT": [
+        "dsu.edu.in"
+    ],
+    "SU-SAT": [
+        "shooliniuniversity.com"
+    ],
+    "AUSAT": [
+        "apply.alliance.edu.in",
+        "www.alliance.edu.in"
+    ],
+    "KALSEE": [
+        "admissions.kalingauniversity.ac.in"
+    ],
+    "DBUU CET": [
+        "www.dbuu.ac.in"
+    ],
+    "MATS Entrance": [
+        "www.matsuniversity.ac.in"
+    ],
+    "Meghalaya GNM/ANM CEE": [
+        "meghalaya.gov.in",
+        "www.meghealth.gov.in"
+    ],
+    "CSEET": [
+        "test.icsi.edu",
+        "www.icsi.edu"
+    ],
+    "SAT": [
+        "international.collegeboard.org",
+        "satsuite.collegeboard.org"
+    ],
+    "MRSPTU PET": [
+        "mrsptu.ac.in",
+        "www.mrsptu.ac.in"
+    ],
+    "Nagaland University PhD Entrance": [
+        "nagalanduniversity.ac.in"
+    ],
+    "MGMU PET": [
+        "admissions.mgmu.ac.in"
+    ],
+    "Sharda PhD Entrance": [
+        "admissions.sharda.ac.in"
+    ],
     "NEET MDS": [
         "mcc.nic.in",
         "www.natboard.edu.in"
@@ -1205,6 +1287,31 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "iimb-pgpem-phd-test": "IIMB Test",
+    "iimk-emat": "IIMK EMAT",
+    "iiml-pgpwe-entrance": "IIML PGPWE Entrance",
+    "iimsambalpur-iimsat": "IIMSAT",
+    "iimamritsar-rat": "IIM Amritsar RAT",
+    "iimrohtak-rat": "IIM Rohtak RAT",
+    "iimtrichy-aptitude": "IIMT Aptitude Test",
+    "iimj-ebba-admission-test": "IIM Jammu eBBA Test",
+    "anant-adept": "ADEPT",
+    "bit-mesra-phd-entrance": "BIT Mesra PhD Entrance",
+    "rishihood-rsat": "RSAT",
+    "vignan-vsat": "V-SAT",
+    "dsu-dsat": "DSAT",
+    "shoolini-susat": "SU-SAT",
+    "alliance-ausat": "AUSAT",
+    "kalinga-kalsee": "KALSEE",
+    "dbuu-cet": "DBUU CET",
+    "mats-admission-entrance": "MATS Entrance",
+    "meghalaya-gnm-anm-cee": "Meghalaya GNM/ANM CEE",
+    "icsi-cseet": "CSEET",
+    "collegeboard-sat": "SAT",
+    "mrsptu-phd-pet": "MRSPTU PET",
+    "nagaland-university-phd-entrance": "Nagaland University PhD Entrance",
+    "mgm-phd-pet": "MGMU PET",
+    "sharda-phd-entrance": "Sharda PhD Entrance",
     "neet-mds": "NEET MDS",
     "neet-ss": "NEET SS",
     "dnb-pdcet": "DNB PDCET",

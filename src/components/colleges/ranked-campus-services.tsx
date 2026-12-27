@@ -1,10 +1,10 @@
 import {SectionCard} from '@/components/shared/content-blocks';
 import {rankedCampusServicesReviewedOn,type RankedCampusService} from '@/lib/ranked-campus-services';
 
-export function RankedCampusServicesPanel({rows}:{rows:readonly RankedCampusService[]}){
+export function RankedCampusServicesPanel({rows,reviewedOn=rankedCampusServicesReviewedOn}:{rows:readonly RankedCampusService[];reviewedOn?:string}){
     if(!rows.length)return null;
     return <SectionCard title="Official campus service references" icon="Building2">
-        <p className="text-sm leading-relaxed text-ink-soft">Institution-issued descriptions, including historical material where marked. Current operation, room allotment, fees, service hours, accessibility and personal suitability are not independently verified. Check the institution directly. Reviewed <time dateTime={rankedCampusServicesReviewedOn}>{rankedCampusServicesReviewedOn}</time>.</p>
+        <p className="text-sm leading-relaxed text-ink-soft">Institution-issued descriptions, including historical material where marked. Current operation, room allotment, fees, service hours, accessibility and personal suitability are not independently verified. Check the institution directly. Reviewed <time dateTime={reviewedOn}>{reviewedOn}</time>.</p>
         <div className="mt-3 grid min-w-0 gap-3">
             {rows.map(row=><article key={row.sourceId} className="min-w-0 rounded-xl border border-line bg-white p-4">
                 <h3 className="break-words text-sm font-extrabold text-navy-900">{row.sourceKind}</h3>

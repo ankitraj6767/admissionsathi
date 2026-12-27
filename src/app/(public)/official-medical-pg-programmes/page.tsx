@@ -1,4 +1,5 @@
 import { ArrowUpRight, Search } from 'lucide-react';
+import Form from 'next/form';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -35,7 +36,7 @@ export default async function OfficialMedicalPgPage({searchParams}:{searchParams
                 <div className="flex flex-wrap gap-x-4"><a className={link} href={NMC_PG_SOURCE+'#page=1'} target="_blank" rel="noopener noreferrer">NMC circular and scope</a><a className={link} href={NBEMS_NEET_PG_SOURCE} target="_blank" rel="noopener noreferrer">NBEMS NEET-PG information</a><a className={link} href={MCC_PG_COUNSELLING_SOURCE} target="_blank" rel="noopener noreferrer">MCC PG counselling</a></div>
                 <p className="text-xs text-ink-soft">Reviewed <time dateTime={nmcPgSummary.retrievedOn}>27 December 2026</time>.</p>
             </aside>
-            <form action={NMC_PG_ROUTE} method="get" role="search" aria-label="Search official NMC postgraduate matrix" className="space-y-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
+            <Form key={nmcPgPageHref(f,f.page)} action={NMC_PG_ROUTE} prefetch={false} role="search" aria-label="Search official NMC postgraduate matrix" className="space-y-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
                 {f.code&&<><input type="hidden" name="code" value={f.code}/><p className="text-sm font-semibold text-ink">Exact source code: {f.code}</p></>}
                 <div className="grid min-w-0 gap-3 md:grid-cols-3">
                     <label className="min-w-0 text-xs font-bold text-ink">Institution, source code or course title<input type="search" name="q" maxLength={160} defaultValue={f.q} placeholder="e.g. MD, Lucknow, general medicine" className={field}/></label>
@@ -44,7 +45,7 @@ export default async function OfficialMedicalPgPage({searchParams}:{searchParams
                 </div>
                 <div className="flex flex-wrap items-center gap-3"><button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white"><Search className="h-4 w-4" aria-hidden="true"/>Search source rows</button>
                     {(f.q||f.state||f.type||f.code)&&<Link href={NMC_PG_ROUTE} className={link}>Clear filters</Link>}</div>
-            </form>
+            </Form>
             <section aria-labelledby="nmc-pg-results" className="space-y-4">
                 <div><h2 id="nmc-pg-results" className="text-xl font-extrabold text-ink">Official source rows</h2><p role="status" className="mt-1 text-sm text-ink-soft">Showing {r.first.toLocaleString('en-IN')}–{r.last.toLocaleString('en-IN')} of {r.total.toLocaleString('en-IN')} matching rows.</p></div>
                 {!r.rows.length?<p className="rounded-xl border border-dashed border-line bg-white p-5 text-sm text-ink-soft">No rows match these filters. Try a shorter term, or remove the selected state or type.</p>:

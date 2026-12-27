@@ -1,3 +1,4 @@
+import { getRankedCampusLibraryEvidenceCohort3, rankedCampusLibraryEvidenceCohort3ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort3';
 import { NonrankedStudentSupportReferencesPanel } from '@/components/colleges/nonranked-student-support-references';
 import { getNonrankedStudentSupportReferences } from '@/lib/nonranked-student-support-references';
 import { getNonrankedCampusFacilityGap6 } from '@/lib/nonranked-campus-references';
@@ -27,6 +28,7 @@ export default async function CollegeFacilitiesPage({
     const facilityEvidence = getCampusFacilityFallback(college) ?? getNonrankedCampusLibraryGap(college) ?? getNonrankedCampusFacilityGap6(college);
     const publishedFacilities = hasAdminFacilities(college);
     const rankedCampusServices = facilityEvidence?.items.length ? [] : getRankedCampusServices(college);
+    const rankedCampusLibrary = getRankedCampusLibraryEvidenceCohort3(college);
     const hasResidenceSource = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
     return (
@@ -45,7 +47,7 @@ export default async function CollegeFacilitiesPage({
                     </ul>
                 ) : facilityEvidence?.items.length ? (
                     <CampusFacilityEvidenceList evidence={facilityEvidence} />
-                ) : rankedCampusServices.length ? (
+                ) : (rankedCampusServices.length || rankedCampusLibrary.length) ? (
                     <p className="text-[13px] text-ink-soft">Review the institution-issued campus information below.</p>
                 ) : (
                     <p className="text-[13px] text-ink-soft">Verified facility details are not published on this profile. Check the institution’s official website for campus facilities.</p>
@@ -53,6 +55,7 @@ export default async function CollegeFacilitiesPage({
             </SectionCard>
 
             <RankedCampusServicesPanel rows={rankedCampusServices} />
+            <RankedCampusServicesPanel rows={rankedCampusLibrary} reviewedOn={rankedCampusLibraryEvidenceCohort3ReviewedOn} />
             <NonrankedStudentSupportReferencesPanel rows={getNonrankedStudentSupportReferences(college,'facility')} />
             <NirfAccessibilityPanel evidence={getNirfAccessibilityEvidence(college)} />
             <SectionCard title="Hostel & accommodation" icon="Home">

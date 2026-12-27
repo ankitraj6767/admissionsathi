@@ -1,0 +1,908 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Distinct official admission test identities cohort 13 including IIM executive/research admissions, undergraduate tests and professional entrance pathways.",
+  "notes": [
+    "One IIMB Test identity across PGPEM and doctoral routes and two sessions, not an alias of IIMB undergraduate admission test. IIM institute-level research/aptitude exams distinct from common CAT. IIMK and IIML test month/day not inferred when unavailable.",
+    "CSEET retained as genuine executive-programme entrance, not ordinary professional final exam. SAT included as international admissions test with dates only (no fabricated local examination time).",
+    "Arunachal APJEE diploma 2026 suspended and Nagaland NSEE replaced by CUET/NEET routes; intentionally excluded from new identities. No fake recurring dates, duplicate papers, or guessed admissions availability."
+  ],
+  "exams": [
+    {
+      "slug": "iimb-pgpem-phd-test",
+      "name": "IIM Bangalore Admission Test for PGPEM and PhD",
+      "shortName": "IIMB Test",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Bangalore",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.iimb.ac.in/",
+      "identitySource": "https://www.iimb.ac.in/admission-pgpem-phd-test",
+      "purpose": "Official 2026–27 IIMB Test is common across PGPEM and PhD admissions, distinct from undergraduate DBE test and CAT. Two sessions are one examination family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iimb.ac.in/admissions/pgpem-admissions/admission-process"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.iimb.ac.in/admission-pgpem-phd-test"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Bangalore",
+          "programmes": "PGPEM (MBA) and applicable PhD routes",
+          "sourceUrl": "https://www.iimb.ac.in/admission-pgpem-phd-test"
+        }
+      ],
+      "events": [
+        {
+          "key": "test1-registration",
+          "event": "Test 1 registration deadline",
+          "date": "2026-10-22T17:00:00+05:30",
+          "sourceUrl": "https://www.iimb.ac.in/admission-pgpem-phd-test",
+          "tentative": false
+        },
+        {
+          "key": "test1",
+          "event": "Test 1 as announced",
+          "date": "2026-10-25T10:00:00+05:30",
+          "sourceUrl": "https://www.iimb.ac.in/admission-pgpem-phd-test",
+          "tentative": false,
+          "endDate": "2026-10-25T12:00:00+05:30"
+        },
+        {
+          "key": "test2-registration",
+          "event": "Test 2 registration deadline",
+          "date": "2027-01-23T17:00:00+05:30",
+          "sourceUrl": "https://www.iimb.ac.in/admission-pgpem-phd-test",
+          "tentative": false
+        },
+        {
+          "key": "test2",
+          "event": "Test 2 as announced",
+          "date": "2027-01-31T10:00:00+05:30",
+          "sourceUrl": "https://www.iimb.ac.in/admission-pgpem-phd-test",
+          "tentative": false,
+          "endDate": "2027-01-31T12:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "iimk-emat",
+      "name": "IIM Kozhikode Executive Management Aptitude Test",
+      "shortName": "IIMK EMAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Kozhikode",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://apply.iimk.ac.in/",
+      "identitySource": "https://apply.iimk.ac.in/admissions/epgpkochi/admissionportal",
+      "purpose": "Official Kochi executive MBA 2027 admission page identifies EMAT and external-score exceptions. Application dates specific to Kochi; test date to be announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://apply.iimk.ac.in/admissions/epgpkochi/admissionportal"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Kozhikode",
+          "programmes": "Executive MBA EPGP Kochi",
+          "sourceUrl": "https://apply.iimk.ac.in/admissions/epgpkochi/admissionportal"
+        }
+      ],
+      "events": [
+        {
+          "key": "kochi-application",
+          "event": "Kochi programme application window",
+          "date": "2026-12-07",
+          "sourceUrl": "https://apply.iimk.ac.in/admissions/epgpkochi/admissionportal",
+          "tentative": false,
+          "endDate": "2027-01-31"
+        }
+      ]
+    },
+    {
+      "slug": "iiml-pgpwe-entrance",
+      "name": "IIM Lucknow PGPWE Entrance Examination",
+      "shortName": "IIML PGPWE Entrance",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Lucknow",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iiml.ac.in/",
+      "identitySource": "https://www.iiml.ac.in/wmp",
+      "purpose": "2027–29 programme admission names PGPWE entrance exam as alternative to external scores; December/January tentative month only, exact exam date not invented.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Lucknow",
+          "programmes": "PGPWE management programme",
+          "sourceUrl": "https://www.iiml.ac.in/wmp"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-apply",
+          "event": "Phase 1 application deadline as announced",
+          "date": "2026-10-15T17:00:00+05:30",
+          "sourceUrl": "https://www.iiml.ac.in/wmp",
+          "tentative": true
+        },
+        {
+          "key": "phase2-apply",
+          "event": "Phase 2 application deadline as announced",
+          "date": "2026-12-31T17:00:00+05:30",
+          "sourceUrl": "https://www.iiml.ac.in/wmp",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "iimsambalpur-iimsat",
+      "name": "IIM Sambalpur Aptitude Test",
+      "shortName": "IIMSAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Sambalpur",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://application.iimsambalpur.ac.in/",
+      "identitySource": "https://application.iimsambalpur.ac.in/programmes/phd-management",
+      "purpose": "2027 doctoral admission explicitly identifies IIMSAT as internal research aptitude test option, including applicable exemptions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iimsambalpur.ac.in/programmes/phd-management/contact"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Sambalpur",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://application.iimsambalpur.ac.in/programmes/phd-management"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iimamritsar-rat",
+      "name": "IIM Amritsar Research Aptitude Test",
+      "shortName": "IIM Amritsar RAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Amritsar",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://iimamritsar.ac.in/",
+      "identitySource": "https://iimamritsar.ac.in/academics/ph-d/admission-process",
+      "purpose": "2027 PhD admission page describes internal RAT and written analysis stage for shortlisted candidates. March/April month range not assigned artificial day.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Amritsar",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://iimamritsar.ac.in/academics/ph-d/admission-process"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iimrohtak-rat",
+      "name": "IIM Rohtak Research Aptitude Test",
+      "shortName": "IIM Rohtak RAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Rohtak",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://iimrohtak.ac.in/",
+      "identitySource": "https://iimrohtak.ac.in/dpm-admission.php",
+      "purpose": "Official 2027 doctoral programme admission identifies internal RAT distinct from IPMAT. Schedule explicitly tentative.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Rohtak",
+          "programmes": "Doctoral Programme in Management",
+          "sourceUrl": "https://iimrohtak.ac.in/dpm-admission.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative application window",
+          "date": "2026-11-07",
+          "sourceUrl": "https://iimrohtak.ac.in/dpm-admission.php",
+          "tentative": true,
+          "endDate": "2027-02-17"
+        },
+        {
+          "key": "shortlist",
+          "event": "Tentative application shortlisting",
+          "date": "2027-04-06",
+          "sourceUrl": "https://iimrohtak.ac.in/dpm-admission.php",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative DPM RAT",
+          "date": "2027-04-16",
+          "sourceUrl": "https://iimrohtak.ac.in/dpm-admission.php",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "iimtrichy-aptitude",
+      "name": "IIM Tiruchirappalli Aptitude Test",
+      "shortName": "IIMT Aptitude Test",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Tiruchirappalli",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimtrichy.ac.in/",
+      "identitySource": "https://www.iimtrichy.ac.in/en/policy_PGPBM",
+      "purpose": "PGPBM 2026–28 official policy describes own aptitude test and CAT/GMAT/GRE alternatives; no date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Tiruchirappalli",
+          "programmes": "Post Graduate Programme in Business Management",
+          "sourceUrl": "https://www.iimtrichy.ac.in/en/policy_PGPBM"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iimj-ebba-admission-test",
+      "name": "IIM Jammu eBBA Admission Test",
+      "shortName": "IIM Jammu eBBA Test",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Jammu",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimj.ac.in/",
+      "identitySource": "https://www.iimj.ac.in/programs/ebba/ebba-admission-policy.php",
+      "purpose": "2026–30 eBBA policy explicitly names internal eBBA test among national-score options, distinct from ordinary campus BBA and JIPMAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.iimj.ac.in/programs/ebba/ebba-admission-policy.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Jammu",
+          "programmes": "eBBA Honours",
+          "sourceUrl": "https://www.iimj.ac.in/programs/ebba/ebba-admission-policy.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "anant-adept",
+      "name": "Anant Design Entrance and Proficiency Test",
+      "shortName": "ADEPT",
+      "examYear": 2027,
+      "conductingBody": "Anant National University",
+      "level": "National",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.anu.edu.in/",
+      "identitySource": "https://www.anu.edu.in/admissions/admission-process/b-des/",
+      "purpose": "Official 2027 B.Des admissions identify nationwide design entrance and subsequent situational/portfolio assessment. No test day inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.anu.edu.in/admissions/admission-process/b-des/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Anant National University",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.anu.edu.in/admissions/admission-process/b-des/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bit-mesra-phd-entrance",
+      "name": "Birla Institute of Technology Mesra PhD Entrance Test",
+      "shortName": "BIT Mesra PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Birla Institute of Technology Mesra",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bitmesra.ac.in/",
+      "identitySource": "https://bitmesra.ac.in/UploadedDocuments/admadmission/files/Guidelines%20for%20Ph_D_%20Entrance%20Test%20SP-2027.pdf#page=1",
+      "purpose": "Official spring 2027 doctoral entrance instructions specify aptitude and subject test together, not separate exam identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bitmesra.ac.in/print_Brochure_a/138/138"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Birla Institute of Technology Mesra",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://bitmesra.ac.in/UploadedDocuments/admadmission/files/Guidelines%20for%20Ph_D_%20Entrance%20Test%20SP-2027.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Spring 2027 entrance test as announced",
+          "date": "2026-12-05T10:00:00+05:30",
+          "sourceUrl": "https://bitmesra.ac.in/UploadedDocuments/admadmission/files/Guidelines%20for%20Ph_D_%20Entrance%20Test%20SP-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-05T12:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "rishihood-rsat",
+      "name": "Rishihood Scholastic Aptitude Test",
+      "shortName": "RSAT",
+      "examYear": 2027,
+      "conductingBody": "Rishihood University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://rishihood.edu.in/",
+      "identitySource": "https://rishihood.edu.in/admissions",
+      "purpose": "Official 2027 admission page identifies own RSAT as alternative to national scores. Application rounds, not test dates.",
+      "aliases": [],
+      "additionalSources": [
+        "https://apply.rishihood.edu.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Rishihood University",
+          "programmes": "Applicable undergraduate admission programmes",
+          "sourceUrl": "https://rishihood.edu.in/admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "round1",
+          "event": "Early decision application window",
+          "date": "2026-11-15",
+          "sourceUrl": "https://rishihood.edu.in/admissions",
+          "tentative": false,
+          "endDate": "2027-01-31"
+        },
+        {
+          "key": "round2",
+          "event": "Round 2 application window",
+          "date": "2027-02-01",
+          "sourceUrl": "https://rishihood.edu.in/admissions",
+          "tentative": false,
+          "endDate": "2027-03-31"
+        },
+        {
+          "key": "round3",
+          "event": "Round 3 application window",
+          "date": "2027-04-01",
+          "sourceUrl": "https://rishihood.edu.in/admissions",
+          "tentative": false,
+          "endDate": "2027-06-30"
+        }
+      ]
+    },
+    {
+      "slug": "vignan-vsat",
+      "name": "Vignan Scholastic Aptitude Test",
+      "shortName": "V-SAT",
+      "examYear": 2027,
+      "conductingBody": "Vignan Foundation for Science Technology and Research",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.vignan.ac.in/",
+      "identitySource": "https://www.vignan.ac.in/admissions.php",
+      "purpose": "Official 2027 admissions identify V-SAT for notified UG admissions, alongside external examination/merit alternatives.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.vignan.ac.in/admissions.php"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.vignan.ac.in/admissions.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Vignan Foundation for Science Technology and Research",
+          "programmes": "Applicable B.Tech, B.Pharm, Agriculture, Pharm.D programmes",
+          "sourceUrl": "https://www.vignan.ac.in/admissions.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dsu-dsat",
+      "name": "Dayananda Sagar Scholarship Admission Test",
+      "shortName": "DSAT",
+      "examYear": 2027,
+      "conductingBody": "Dayananda Sagar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dsu.edu.in/",
+      "identitySource": "https://dsu.edu.in/dsat/",
+      "purpose": "Official 2027 programme brochure and admission procedure show DSAT is actual admission eligibility route under scholarship quota, not scholarship-only test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dsu.edu.in/uploads/b_pharm_brochure_2027.pdf#page=12",
+        "https://dsu.edu.in/admission/admission-process"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://dsu.edu.in/dsat/"
+        },
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://dsu.edu.in/dsat/"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://dsu.edu.in/dsat/"
+        },
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://dsu.edu.in/dsat/"
+        },
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://dsu.edu.in/dsat/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dayananda Sagar University",
+          "programmes": "Applicable M.Tech, BBA, MBA, LL.B, B.Pharm programmes",
+          "sourceUrl": "https://dsu.edu.in/dsat/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "shoolini-susat",
+      "name": "Shoolini University Entrance Test",
+      "shortName": "SU-SAT",
+      "examYear": 2027,
+      "conductingBody": "Shoolini University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://shooliniuniversity.com/",
+      "identitySource": "https://shooliniuniversity.com/entrance-test",
+      "purpose": "Official entrance test site lists 2027 admissions and issuer disclosure identifies SU-SAT for specified UG/PG/PhD routes. Separate programme-specific exceptions apply, no blanket eligibility.",
+      "aliases": [],
+      "additionalSources": [
+        "https://shooliniuniversity.com/media/Self-Disclosure/Admissions-and-Fee/Student-Admission-Process.pdf#page=1",
+        "https://shooliniuniversity.com/shoolini-admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shoolini University",
+          "programmes": "Notified university programmes",
+          "sourceUrl": "https://shooliniuniversity.com/entrance-test"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "alliance-ausat",
+      "name": "Alliance University Scholastic Aptitude Test",
+      "shortName": "AUSAT",
+      "examYear": 2026,
+      "conductingBody": "Alliance University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.alliance.edu.in/",
+      "identitySource": "https://www.alliance.edu.in/undergraduate_programs/ausat/",
+      "purpose": "Official 2026–27 scholarship policy and 2026 application page identify AUSAT; undergraduate programme BCA page expressly names it as an admissions step.",
+      "aliases": [],
+      "additionalSources": [
+        "https://apply.alliance.edu.in/ausat",
+        "https://www.alliance.edu.in/program/bca-hons/",
+        "https://www.alliance.edu.in/wp-content/uploads/2026/02/scholarship-policy-2026-27.pdf#page=4"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.alliance.edu.in/undergraduate_programs/ausat/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Alliance University",
+          "programmes": "Applicable undergraduate programmes",
+          "sourceUrl": "https://www.alliance.edu.in/undergraduate_programs/ausat/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kalinga-kalsee",
+      "name": "Kalinga Scholastic Entrance Examination",
+      "shortName": "KALSEE",
+      "examYear": 2026,
+      "conductingBody": "Kalinga University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admissions.kalingauniversity.ac.in/",
+      "identitySource": "https://admissions.kalingauniversity.ac.in/",
+      "purpose": "Official 2026–27 admissions portal names KALSEE for applicable UG/PG programmes; no precise test date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kalinga University",
+          "programmes": "Notified UG and PG programmes",
+          "sourceUrl": "https://admissions.kalingauniversity.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dbuu-cet",
+      "name": "Dev Bhoomi Uttarakhand University Common Entrance Test",
+      "shortName": "DBUU CET",
+      "examYear": 2026,
+      "conductingBody": "Dev Bhoomi Uttarakhand University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dbuu.ac.in/",
+      "identitySource": "https://www.dbuu.ac.in/admission/admission-process.php",
+      "purpose": "Official 2026–27 application process identifies own CET route distinct from direct admission and other tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dev Bhoomi Uttarakhand University",
+          "programmes": "Applicable notified programmes",
+          "sourceUrl": "https://www.dbuu.ac.in/admission/admission-process.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mats-admission-entrance",
+      "name": "MATS University Admission Entrance Examination",
+      "shortName": "MATS Entrance",
+      "examYear": 2026,
+      "conductingBody": "MATS University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.matsuniversity.ac.in/",
+      "identitySource": "https://www.matsuniversity.ac.in/admission_guidelines",
+      "purpose": "Official 2026 calendar describes entrance as an admission pathway. Exact April and June dates as originally listed; first February week-only date omitted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "second-test",
+          "event": "Second entrance test as listed",
+          "date": "2026-04-05",
+          "sourceUrl": "https://www.matsuniversity.ac.in/admission_guidelines",
+          "tentative": false
+        },
+        {
+          "key": "final-test",
+          "event": "Third and final entrance test as listed",
+          "date": "2026-06-07",
+          "sourceUrl": "https://www.matsuniversity.ac.in/admission_guidelines",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "meghalaya-gnm-anm-cee",
+      "name": "Meghalaya General Nursing and Midwifery and ANM Common Entrance Examination",
+      "shortName": "Meghalaya GNM/ANM CEE",
+      "examYear": 2026,
+      "conductingBody": "Department of Health and Family Welfare Meghalaya",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.meghealth.gov.in/",
+      "identitySource": "https://www.meghealth.gov.in/news.html",
+      "purpose": "Government notification archive names one State CEE for admission to GNM and ANM training 2026–27, distinct from B.Sc Nursing CEE. No candidate-level results retained or examination day inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://meghalaya.gov.in/e-district"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "icsi-cseet",
+      "name": "Company Secretary Executive Entrance Test",
+      "shortName": "CSEET",
+      "examYear": 2027,
+      "conductingBody": "Institute of Company Secretaries of India",
+      "level": "National",
+      "category": "Commerce",
+      "mode": [],
+      "officialWebsite": "https://test.icsi.edu/",
+      "identitySource": "https://test.icsi.edu/academic-portal/cseet/",
+      "purpose": "Official February 2027 entrance registration notice; qualifying CSEET leads to executive programme entry subject to eligibility. Not professional final or employment exam.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.icsi.edu/media/filer_public/19/7a/197ac9b9-7761-4914-85a0-996137c71337/announcement_restructured_cseet.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Company Secretaries of India",
+          "programmes": "CS Executive Programme",
+          "sourceUrl": "https://test.icsi.edu/academic-portal/cseet/"
+        }
+      ],
+      "events": [
+        {
+          "key": "feb-registration",
+          "event": "February 2027 session registration deadline",
+          "date": "2026-10-31",
+          "sourceUrl": "https://test.icsi.edu/academic-portal/cseet/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "collegeboard-sat",
+      "name": "SAT",
+      "shortName": "SAT",
+      "examYear": 2027,
+      "conductingBody": "College Board",
+      "level": "International",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://international.collegeboard.org/",
+      "identitySource": "https://international.collegeboard.org/media/pdf/sat-overview-international-counselors.pdf#page=4",
+      "purpose": "International 2026–27 SAT calendar for undergraduate admissions; exact 2027 test dates only, local time is not converted to IST. Test centres and institutional acceptance vary.",
+      "aliases": [],
+      "additionalSources": [
+        "https://satsuite.collegeboard.org/dates/march-6-2027-sat-test-date",
+        "https://satsuite.collegeboard.org/dates/may-1-2027-sat-test-date",
+        "https://satsuite.collegeboard.org/dates/june-5-2027-sat-test-date"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "mar-test",
+          "event": "March international scheduled test day",
+          "date": "2027-03-06",
+          "sourceUrl": "https://satsuite.collegeboard.org/dates/march-6-2027-sat-test-date",
+          "tentative": false
+        },
+        {
+          "key": "may-test",
+          "event": "May international scheduled test day",
+          "date": "2027-05-01",
+          "sourceUrl": "https://satsuite.collegeboard.org/dates/may-1-2027-sat-test-date",
+          "tentative": false
+        },
+        {
+          "key": "june-test",
+          "event": "June international scheduled test day",
+          "date": "2027-06-05",
+          "sourceUrl": "https://satsuite.collegeboard.org/dates/june-5-2027-sat-test-date",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mrsptu-phd-pet",
+      "name": "Maharaja Ranjit Singh Punjab Technical University PhD Entrance Test",
+      "shortName": "MRSPTU PET",
+      "examYear": 2027,
+      "conductingBody": "Maharaja Ranjit Singh Punjab Technical University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mrsptu.ac.in/",
+      "identitySource": "https://mrsptu.ac.in/uploads2026/rnd/PhDJanJune2027/06_Instructions_PhD_aspirants_PET.pdf#page=1",
+      "purpose": "Official Jan–June 2027 PhD admission cycle instructions specify December 2026 written test, with test exemptions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mrsptu.ac.in/PhD_Admissions.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Maharaja Ranjit Singh Punjab Technical University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://mrsptu.ac.in/uploads2026/rnd/PhDJanJune2027/06_Instructions_PhD_aspirants_PET.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Written examination as notified",
+          "date": "2026-12-08",
+          "sourceUrl": "https://mrsptu.ac.in/uploads2026/rnd/PhDJanJune2027/06_Instructions_PhD_aspirants_PET.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nagaland-university-phd-entrance",
+      "name": "Nagaland University PhD Entrance Examination",
+      "shortName": "Nagaland University PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Nagaland University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nagalanduniversity.ac.in/",
+      "identitySource": "https://nagalanduniversity.ac.in/file/documents/edu-winterphd-notif26.pdf#page=1",
+      "purpose": "2026 winter PhD admission official education department notice documents university doctoral entrance. Exact dates scoped to Education, not every department.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Nagaland University",
+          "programmes": "Notified PhD programme in Education",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/edu-winterphd-notif26.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "education-apply",
+          "event": "Education application deadline",
+          "date": "2026-11-27",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/edu-winterphd-notif26.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "education-exam",
+          "event": "Education entrance test day",
+          "date": "2026-12-04",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/edu-winterphd-notif26.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgm-phd-pet",
+      "name": "MGM University PhD Entrance Test",
+      "shortName": "MGMU PET",
+      "examYear": 2026,
+      "conductingBody": "MGM University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.mgmu.ac.in/",
+      "identitySource": "https://admissions.mgmu.ac.in/phd/",
+      "purpose": "Official December 2026 doctoral PET under PhD ordinance, distinct from general MGMU CET/design DAT. Grouped across subject papers.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.mgmu.ac.in/phd/assets/docs/Updated%20Instruction%20for%20Student%20PET%20Dec%202026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MGM University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://admissions.mgmu.ac.in/phd/"
+        }
+      ],
+      "events": [
+        {
+          "key": "mock",
+          "event": "Mock test as announced",
+          "date": "2026-12-23T11:00:00+05:30",
+          "sourceUrl": "https://admissions.mgmu.ac.in/phd/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "PET as announced",
+          "date": "2026-12-24T11:00:00+05:30",
+          "sourceUrl": "https://admissions.mgmu.ac.in/phd/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sharda-phd-entrance",
+      "name": "Sharda University PhD Entrance Test",
+      "shortName": "Sharda PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Sharda University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.sharda.ac.in/",
+      "identitySource": "https://admissions.sharda.ac.in/phd/",
+      "purpose": "Official January 2027 doctoral admission page specifies internal entrance for applicable nonexempt candidates; distinct from regular SUAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sharda University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://admissions.sharda.ac.in/phd/"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

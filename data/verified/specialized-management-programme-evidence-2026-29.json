@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Post Graduate Programme in Management (PGP) – MBA",
+          "title": "Post Graduate Programme in Management (PGP) – MBA",
+          "unit": "IIM Ahmedabad, Ahmedabad",
+          "duration": "2 years, full-time",
+          "admissionCycle": "2027–29",
+          "route": "Domestic 2027–29: CAT 2026 composite shortlisting then writing test and personal interview; separate foreign passport supernumerary GMAT selection route, published deadline 31 Dec 2026 (verify current notice).",
+          "eligibility": "Domestic recognised bachelor degree ≥50% (45% SC/ST/PwD), Indian nationality, age ≥19 by 30 June 2027. Foreign passport supernumerary route: bachelor ≥50%, GMAT old format ≥700 and IR ≥5 or Focus ≥645, test-centre only. Other source-specific requirements apply.",
+          "admissionSources": [
+            {
+              "url": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_PGP_1109_2026.pdf",
+              "sha256": "7729da58bc6bcaedf6f7475c9c93f8a9436380cc78655827398ed69f42b2b19a",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_SNQ_PGP_1009_2026.pdf",
+              "sha256": "a15edca8b7f4b1ef7a40afeec6d79e775d37be5190c005710f3a745195562151",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "curriculum": "General issuer curriculum describes year-one core across three terms (23.80 credits), intervening summer training and year-two three terms with 19–22 credits of elective study. Selected foundations include finance, economics, marketing, operations, quantitative methods and organisation. First-year table is tentative and historical elective offerings are not guaranteed.",
+          "curriculumSources": [
+            {
+              "url": "https://www.iima.ac.in/academics/mba/about-program",
+              "sha256": "39d18dbaf8064188fb22a71cbecb55270697f8c79b290ad3a98b57a15bc64ed1",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Distinct domestic and foreign passport policies; foreign route 10% additional seats, not a total seat count. Published foreign-route programme fee for 2026–28 is historical only; 2027–29 programme fee not announced in the cited policy."
+        },
+        {
+          "catalogueProgrammeName": "One Year MBA (MBA-PGPX)",
+          "title": "One Year MBA (MBA-PGPX)",
+          "unit": "IIM Ahmedabad, Ahmedabad",
+          "duration": "1 year, full-time residential",
+          "admissionCycle": "2027–28",
+          "route": "2027–28 two-round GMAT/GRE screening, shortlisted applicants submit essays and attend faculty interview. Candidate may apply only once across both rounds.",
+          "eligibility": "Bachelor or equivalent in any discipline, minimum 15 years formal study; age ≥25 and ≥4 years full-time post-graduation work by 31 March 2027; valid test-centre GMAT/GRE, home tests not accepted.",
+          "admissionSources": [
+            {
+              "url": "https://www.iima.ac.in/academics/MBA-PGPX/admission",
+              "sha256": "9dc6044220ba105d0a7a736f685fbef5b73a26265657285841eeba6c5807759d",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Six-term programme framework: managerial foundations, senior management preparation, compulsory international immersion, electives, optional individual research and a final capstone simulation; term schedule explicitly tentative.",
+          "curriculumSources": [
+            {
+              "url": "https://www.iima.ac.in/academics/MBA-PGPX/about-program",
+              "sha256": "7ee27f069b6e9a701b4e115fed4a7d431cd458889d494cecb01fd24ed5e2b3b3",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Distinct one-year executive MBA route; existing 2027–28 packaged fee already sourced, not repeated."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Foreign national supernumerary application fee",
+          "catalogueProgrammeNames": [
+            "Post Graduate Programme in Management (PGP) – MBA"
+          ],
+          "scope": "2027–29 foreign passport supernumerary application, not domestic CAT",
+          "cycle": "2027–29",
+          "source": {
+            "url": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_SNQ_PGP_1009_2026.pdf",
+            "sha256": "a15edca8b7f4b1ef7a40afeec6d79e775d37be5190c005710f3a745195562151",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Nonrefundable application fee",
+              "amount": 200,
+              "currency": "USD",
+              "basis": "USD or equivalent INR at prevailing transfer exchange rate"
+            }
+          ],
+          "note": "No inferred INR conversion; distinct application charge. Policy states future programme fee to be announced; not a tuition figure."
+        },
+        {
+          "name": "Foreign national PGP previous batch programme fee",
+          "catalogueProgrammeNames": [
+            "Post Graduate Programme in Management (PGP) – MBA"
+          ],
+          "scope": "2026–28 foreign passport programme fee disclosed in later supernumerary policy (historical)",
+          "cycle": "2026–28",
+          "source": {
+            "url": "https://iima.ac.in/sites/default/files/2026-09/AdmissionProcedure_SNQ_PGP_1009_2026.pdf",
+            "sha256": "a15edca8b7f4b1ef7a40afeec6d79e775d37be5190c005710f3a745195562151",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Programme fee including tuition",
+              "amount": 50000,
+              "currency": "USD",
+              "basis": "Historical 2026–28 foreign route programme aggregate, not pure tuition"
+            }
+          ],
+          "note": "Excluded personal expenses such as onboarding, computer, travel and laundry. Do not infer a 2027–29 fee or INR conversion."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-M-S-8890",
+        "name": "Indian Institute of Management Ahmedabad",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "ownership": "Autonomous",
+        "website": "https://www.iima.ac.in/",
+        "exactSourceMarker": "(IR-M-S-8890): https://www.nirfindia.org/Rankings/2025/ManagementRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Post Graduate Programme in Management (PGP)",
+          "title": "Post Graduate Programme in Management (PGP)",
+          "unit": "IIM Kozhikode, Kozhikode",
+          "duration": "2 years, residential",
+          "admissionCycle": "2027–29",
+          "route": "2027–29 CAT 2026 with positive scaled scores in all sections; eligible applicants opt in and register, shortlisted candidates progress to selection.",
+          "eligibility": "Bachelor degree ≥60% aggregate (minimum three years after 10+2), or CA/CMA/CS ≥50% for candidates without degree or with graduation below 60%. CAT minimum overall/sectional percentiles GEN 85/75, OBC-NCL/EWS 75/65, SC 65/55, ST/PwD 55/45; classes X/XII aggregate minimum 60% GEN/OBC-NCL/EWS, 55% SC/ST/PwD (policy exceptions apply).",
+          "admissionSources": [
+            {
+              "url": "https://www.iimk.ac.in/uploads/programsmenu/PGP%20Admissions%20Policy%2027-29%20%281%29_20261208042925.pdf",
+              "sha256": "1ac8ca816a77ac1d88bf4117df01acf669d1c05f547a454c93eff4c32749b3fa",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "curriculum": "Official 2026 recruiter guide describes a first-year management foundation and second-year specialisation/elective choices, spanning economics, accounting/finance, marketing, operations, organisation and HR, information systems, humanities and strategy. No guaranteed elective or module schedule.",
+          "curriculumSources": [
+            {
+              "url": "https://iimk.ac.in/uploads/userfiles/RECRUITERS%20GUIDE%202026.pdf",
+              "sha256": "a44a7731f6733b0b9bf854a622cbdaab01eae9c69accd1ccb0c728a1645dd869",
+              "method": "pdf",
+              "pages": [
+                19
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Stage-one minimum thresholds do not guarantee interview or seat; distinct from PGP-Finance. Existing 2026–28 fees not repeated or projected."
+        },
+        {
+          "catalogueProgrammeName": "Post Graduate Programme in Finance (PGP-Finance)",
+          "title": "Post Graduate Programme in Finance (PGP-Finance)",
+          "unit": "IIM Kozhikode, Kozhikode",
+          "duration": "2 years (6 terms)",
+          "admissionCycle": "2027–29",
+          "route": "2027–29 CAT/GRE/GMAT test dates in calendar 2026, stage-one registration then personal-interview shortlist; test-centre GRE/GMAT only. Policy anticipates GRE/GMAT registration link by second week January 2027, not an opening confirmation.",
+          "eligibility": "Bachelor degree ≥60% aggregate (minimum three years after 10+2), or CA/CMA/CS ≥50% for candidates without degree or with graduation below 60%. QA/DI/verbal minimum percentile (applicable test sections per Table 1): GEN 85/80/70, OBC-NCL/EWS 75/70/65, SC 65/60/60, ST/PwD 60/55/55. Classes X/XII thresholds 60% GEN/OBC-NCL/EWS and 55% SC/ST/PwD. CAT positive scaled scores all sections.",
+          "admissionSources": [
+            {
+              "url": "https://www.iimk.ac.in/uploads/programsmenu/PGP-Finance%20Admissions%20Policy_2027-2029%20Batch_20261208041642.pdf",
+              "sha256": "0fc379acac7c3077eaad334f17f694ae96617e91081a012ab82d6efb707ac4e1",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "curriculum": "2023 admission course listing (historical): first-year three 18-credit terms in accounting, financial markets, economics, econometrics, finance and law; second-year 18,18,12 credits with valuation, fixed income, fintech, risk, strategy, leadership and electives. One credit is 10 hours in the source.",
+          "curriculumSources": [
+            {
+              "url": "https://iimk.ac.in/academic-programmes/Post-Graduate-Programme-in-Finance-/course-structure-pgpf",
+              "sha256": "185545e8c3064bf46ccb375e15a5dcbce190672ba095317db5df7e997d77ce10",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2023 curriculum, not a confirmed 2027 syllabus. 2027–29 programme admission rules separate from dated course listing; no 2027 fee inferred from existing 2026–28 schedule."
+        }
+      ],
+      "schedules": [],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-M-S-8909",
+        "name": "Indian Institute of Management Kozhikode",
+        "city": "Kozhikode",
+        "state": "Kerala",
+        "ownership": "Autonomous",
+        "website": "https://www.iimk.ac.in/",
+        "exactSourceMarker": "(IR-M-S-8909): https://www.nirfindia.org/Rankings/2025/ManagementRanking.html."
+      }
+    }
+  ]
+}

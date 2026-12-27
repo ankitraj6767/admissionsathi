@@ -1,3 +1,4 @@
+import { SpecializedManagementProgrammeEvidence } from '@/components/colleges/specialized-management-programme-evidence';
 import { IitKanpurUgProgrammeEvidence } from '@/components/colleges/iit-kanpur-ug-programme-evidence';
 import { AgricultureUgProgrammeEvidence } from '@/components/colleges/agriculture-ug-programme-evidence';
 import { LegalUgProgrammeEvidence } from '@/components/colleges/legal-ug-programme-evidence';
@@ -70,6 +71,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             <LegalUgProgrammeEvidence college={college} view="fees" />
             <AgricultureUgProgrammeEvidence college={college} view="fees" />
             <IitKanpurUgProgrammeEvidence college={college} view="fees" />
+            <SpecializedManagementProgrammeEvidence college={college} view="fees" />
             <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
             {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Source-linked programme fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · recorded amounts retain their stated academic cycle, category, currency and fee basis. Check the cited notice for current costs.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />

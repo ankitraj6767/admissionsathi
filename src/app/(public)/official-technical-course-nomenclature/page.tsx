@@ -1,4 +1,5 @@
 import { ArrowUpRight, Search } from 'lucide-react';
+import Form from 'next/form';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -36,7 +37,7 @@ export default async function TechnicalNomenclaturePage({searchParams}:{searchPa
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">This independent review of the official 2024–2027 edition contains {technicalSummary.levelTitleCount.toLocaleString('en-IN')} level-specific entries and {technicalSummary.titleStringCount.toLocaleString('en-IN')} distinct title strings from the selected engineering and technology sections, after removing duplicate title/level cells. It omits mixed-level tables and an inconsistent continuation heading. Titles retain source spelling and footnote markers where present. Reviewed <time dateTime={technicalSummary.retrievedOn}>27 December 2026</time>.</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">A nomenclature in this edition does not establish that a college offers it, that the college currently holds approval, that an application is open, or that a candidate qualifies. Check the handbook’s relevant notes and current AICTE approval and institution-specific admissions details. Fees, duration, eligibility, exam requirements and outcomes are not inferred from the naming table.</p>
             </aside>
-            <form action={AICTE_NOMENCLATURE_ROUTE} method="get" role="search" aria-label="Search technical course nomenclature" className="space-y-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
+            <Form key={technicalPageHref(filters,filters.page)} action={AICTE_NOMENCLATURE_ROUTE} prefetch={false} role="search" aria-label="Search technical course nomenclature" className="space-y-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
                 <div className="grid min-w-0 gap-3 sm:grid-cols-2">
                     <label className="min-w-0 text-xs font-bold text-ink">Course title
                         <input type="search" name="q" maxLength={160} defaultValue={filters.q} placeholder="e.g. civil or computer science" className={field}/>
@@ -51,7 +52,7 @@ export default async function TechnicalNomenclaturePage({searchParams}:{searchPa
                     <button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2"><Search className="h-4 w-4" aria-hidden="true"/>Search course names</button>
                     {(filters.q||filters.section)&&<Link href={AICTE_NOMENCLATURE_ROUTE} className="inline-flex min-h-11 items-center text-sm font-semibold text-navy-700 underline">Clear filters</Link>}
                 </div>
-            </form>
+            </Form>
             <section aria-labelledby="technical-results" className="space-y-4">
                 <div><h2 id="technical-results" className="text-xl font-extrabold text-ink">Reviewed course title references</h2>
                     <p role="status" className="mt-1 text-sm text-ink-soft">Showing {result.first.toLocaleString('en-IN')}–{result.last.toLocaleString('en-IN')} of {result.total.toLocaleString('en-IN')} matching level-specific titles.</p>
