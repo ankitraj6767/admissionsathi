@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "notes": [
+    "Five exact public courses pages returned 200 and reported zero published programme records; exact official website and source marker also checked on the public overview. No live DB or all-status relation claim.",
+    "Gauhati B.Tech scanned original and SPPU annexure and CUTN schedule physical pages visually reviewed. Earlier admission cycles not current vacancy claims.",
+    "SPPU PUMBA and OEE scopes separate; CAU references only at constituent College of Agriculture Imphal. Gujarat event management route conflicting date references explicitly withheld.",
+    "Withheld Dibrugarh direct programme page was client loading in review, IGKV exact campus/date details lacked clarity, Anna University slug 404. No fee, ranking, eligibility, or current admission claim."
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0052",
+        "name": "Gauhati University",
+        "city": "Guwahati",
+        "state": "Assam",
+        "website": "https://gauhati.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+      },
+      "profileSlug": "gauhati-university-guwahati",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/gauhati-university-guwahati/courses",
+        "sourceNote": "(IR-O-U-0052): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Tech. Electronics and Communication Engineering (ECE)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Signed 29 June 2026 notice from Gauhati University Institute of Science and Technology (GUIST), Guwahati; historical admission cycle only.",
+          "route": "The notice specifies Assam CEE and JEE Main 2026 merit, with Assam permanent-resident certificate restriction; check full historic criteria.",
+          "sources": [
+            {
+              "url": "https://gauhati.ac.in/wp-content/uploads/2026/07/btech-admission-2026-27.pdf#page=1",
+              "label": "GUIST signed admission notice, page 1"
+            }
+          ]
+        },
+        {
+          "title": "M.Ed.",
+          "level": "Postgraduate",
+          "duration": "2 years (4 semesters)",
+          "cycle": "2027-28",
+          "scope": "25 November 2026 notice includes G.U. Department of Education and affiliated colleges; this reference is to university department only, not a claim of remaining seats.",
+          "route": "Issuer scheduled an offline entrance test for the 2027–28 cycle; no guarantee of eligibility or application window.",
+          "sources": [
+            {
+              "url": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf#page=1",
+              "label": "M.Ed. admission notification, page 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0449",
+        "name": "Central University of Tamil Nadu",
+        "city": "Tiruvarur",
+        "state": "Tamil Nadu",
+        "website": "https://cutn.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+      },
+      "profileSlug": "central-university-of-tamil-nadu-tiruvarur",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/central-university-of-tamil-nadu-tiruvarur/courses",
+        "sourceNote": "(IR-O-U-0449): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "M.Sc. Computer Science",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": "2026-27",
+          "scope": "Issuer PG programme table and signed 2026–27 first-year schedule both name this award at Neelakudi campus, Thiruvarur. No fee figures or next-cycle intake inferred.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://cutn.ac.in/pg-programmes-2-years-offered/",
+              "label": "Two-year postgraduate programme list"
+            },
+            {
+              "url": "https://cutn.ac.in/wp-content/uploads/2026/06/Fee-Structure-for-the-First-Year-students-and-PhD-Scholars-for-the-Academic-Year-2026-2027_01062026.pdf#page=2",
+              "label": "Historical first-year schedule, page 2"
+            }
+          ]
+        },
+        {
+          "title": "M.A. Economics",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": "2026-27",
+          "scope": "Same issuer programme table and first-year schedule name exact Economics award, not an integrated programme. Historical 2026–27 scope.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://cutn.ac.in/pg-programmes-2-years-offered/",
+              "label": "Two-year postgraduate programme list"
+            },
+            {
+              "url": "https://cutn.ac.in/wp-content/uploads/2026/06/Fee-Structure-for-the-First-Year-students-and-PhD-Scholars-for-the-Academic-Year-2026-2027_01062026.pdf#page=2",
+              "label": "Historical first-year schedule, page 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0323",
+        "name": "Savitribai Phule Pune University",
+        "city": "Pune",
+        "state": "Maharashtra",
+        "website": "https://www.unipune.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+      },
+      "profileSlug": "savitribai-phule-pune-university-pune",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/savitribai-phule-pune-university-pune/courses",
+        "sourceNote": "(IR-O-U-0323): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "M.Sc. Computer Science",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": "2026-27",
+          "scope": "Revised 2026–27 university department annexure identifies Department of Computer Science, not affiliated colleges or a separate centre.",
+          "route": "Historical SPPU Online Entrance Examination (OEE), subject to full programme-specific rules.",
+          "sources": [
+            {
+              "url": "https://campus.unipune.ac.in/CCEP/Documents_2026_27/Notification_OEE_2026_06May2026.pdf#page=5",
+              "label": "University department annexure, page 5"
+            },
+            {
+              "url": "https://campus.unipune.ac.in/CCEP/Documents_2026_27/Notification_OEE_2026_06May2026.pdf#page=1",
+              "label": "Historical OEE policy, page 1"
+            }
+          ]
+        },
+        {
+          "title": "M.Tech. (Energy Technology)",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": "2026-27",
+          "scope": "Revised university department annexure identifies School of Energy Studies and two-year programme.",
+          "route": "Historical SPPU OEE policy, not a current admission or seat claim.",
+          "sources": [
+            {
+              "url": "https://campus.unipune.ac.in/CCEP/Documents_2026_27/Notification_OEE_2026_06May2026.pdf#page=5",
+              "label": "University department annexure, page 5"
+            },
+            {
+              "url": "https://campus.unipune.ac.in/CCEP/Documents_2026_27/Notification_OEE_2026_06May2026.pdf#page=1",
+              "label": "Historical OEE policy, page 1"
+            }
+          ]
+        },
+        {
+          "title": "MBA",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Institute-level round after CAP for Department of Management Sciences (PUMBA), 6001, Ganeshkhind Pune only, not Nashik sub-centre.",
+          "route": "Historical post-CAP institutional round under Maharashtra CET Cell/DTE rules; no current vacancy or score prediction.",
+          "sources": [
+            {
+              "url": "https://campus.unipune.ac.in/CCEP/Documents_2026_27/Instructions_for_Institute_level_round_2026.pdf#page=1",
+              "label": "PUMBA historical institute-level round, page 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0136",
+        "name": "Gujarat University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "website": "https://www.gujaratuniversity.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+      },
+      "profileSlug": "gujarat-university-ahmedabad",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/gujarat-university-ahmedabad/courses",
+        "sourceNote": "(IR-O-U-0136): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "MBA in Event Management",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Historical 2026–27 vacancy notice names B. K. School Department of Public Policy and Governance (DPPG). It refers to ACPC merit in 2026 but CMAT 2025 for a subsequent priority, so category/route and numeric selection criteria are withheld.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://beta.gujaratuniversity.ac.in/data/pdfs/admissionseatmetrix/MBA%20ADMISSION_0909.pdf#page=1",
+              "label": "DPPG historical admission notice, page 1"
+            },
+            {
+              "url": "https://gujaratuniversity.ac.in/admissions",
+              "label": "University admissions archive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0336",
+        "name": "Central Agricultural University",
+        "city": "Imphal West",
+        "state": "Manipur",
+        "website": "https://cau.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "central-agricultural-university-imphal-west",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/central-agricultural-university-imphal-west/courses",
+        "sourceNote": "(IR-G-U-0336): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Exact issuer programme page identifies College of Agriculture, Imphal, a constituent college of Central Agricultural University. No intake edition or duration stated on that page.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://cau.ac.in/programs-offered-coa-imphal/",
+              "label": "College of Agriculture Imphal programme list"
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Agriculture",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Same constituent College of Agriculture, Imphal programme page lists M.Sc. Agriculture and disciplines; no independent award, campus transfer or current intake inferred.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://cau.ac.in/programs-offered-coa-imphal/",
+              "label": "College of Agriculture Imphal programme list"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

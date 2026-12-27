@@ -8,7 +8,8 @@ import {SectionCard} from '@/components/shared/content-blocks';
 import {requirePermissionPage} from '@/lib/auth/session';
 import {can} from '@/lib/auth/rbac';
 import {safeCatalogueEvidenceUrl} from '@/lib/catalogue-quality';
-import {getUgcCollegePilotRows,UGC_COLLEGE_PILOT_ROUTE,type UgcCollegePilotResult} from '@/lib/admin/ugc-college-pilot-readiness';
+import {getUgcCollegePilotRows,getUgcCollegePilotSourceHandoff,UGC_COLLEGE_PILOT_ROUTE,type UgcCollegePilotResult} from '@/lib/admin/ugc-college-pilot-readiness';
+import {UgcCollegePilotDownload} from '@/components/admin/ugc-college-pilot-download';
 import {getUgcCollegePilotReadiness} from '@/services/admin/ugc-college-pilot-readiness.service';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'UGC university pilot readiness',robots:{index:false,follow:false}};
@@ -28,6 +29,7 @@ export default async function UgcCollegePilotPage({searchParams}:{searchParams:P
  if(!can(actor,'college.create'))redirect('/403');
  const checked=(await searchParams).check==='1';
  const comparison=checked?getUgcCollegePilotReadiness(actor):Promise.resolve(null);
+ const sourceHandoff=getUgcCollegePilotSourceHandoff();
  return <div className="space-y-4">
   <AdminPageHeader title="UGC university pilot readiness" description="Read-only comparison of 13 fixed reviewed source identities against protected catalogue identities and geography." icon="ShieldCheck" breadcrumbs={[{label:'Catalogue quality',href:'/admin/catalogue-quality'},{label:'UGC intake',href:'/admin/catalogue-quality/ugc-intake'},{label:'Pilot readiness'}]}/>
   <SectionCard title="Explicit read-only comparison" icon="Database">
@@ -38,6 +40,10 @@ export default async function UgcCollegePilotPage({searchParams}:{searchParams:P
     {checked?<Link href={UGC_COLLEGE_PILOT_ROUTE} className={link}>Close comparison</Link>:null}
     <Link href="/admin/catalogue-quality/ugc-intake" className={link}>All UGC source records</Link>
    </form>
+  </SectionCard>
+  <SectionCard title="Source-only review handoff" icon="Download">
+   <p className="text-sm leading-relaxed text-ink-soft">Download the fixed public source evidence for these 13 reviewed identities, including issuer labels, evidence URLs, source-row checksums and unresolved review requirements. The file never includes the optional database comparison. It is not an import file, apply token, publication approval or live catalogue record.</p>
+   {sourceHandoff?<UgcCollegePilotDownload sourceJson={sourceHandoff}/>:<p role="status" className="mt-2 text-sm text-ink-soft">The exact packaged source review download is unavailable.</p>}
   </SectionCard>
   <Suspense fallback={<AdminContentLoading label={checked?'Checking identities and geography':'Loading reviewed pilot'}/>}><Contents checked={checked} comparison={comparison}/></Suspense>
  </div>;

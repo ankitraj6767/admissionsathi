@@ -31,6 +31,41 @@ describe('admin shell mobile and compact navigation', () => {
         expect(screen.queryByRole('dialog', { name: 'Admin menu' })).not.toBeInTheDocument();
         expect(trigger).toHaveFocus();
     });
+    it('isolates the background and restores original attributes and trigger focus across drawer-to-launcher switch', () => {
+        render(<AdminShell {...props}><p>Admin content</p></AdminShell>);
+        const trigger = screen.getByRole('button', { name: 'Open admin menu' });
+        const header = screen.getByRole('banner');
+        const background=header.parentElement!;
+        background.setAttribute('aria-hidden','false');
+        const aside=screen.getByRole('complementary');
+        aside.setAttribute('inert','original');
+        trigger.focus();
+        fireEvent.click(trigger);
+        const drawer=screen.getByRole('dialog',{name:'Admin menu'});
+        expect(background).toHaveAttribute('inert','');
+        expect(background).toHaveAttribute('aria-hidden','true');
+        expect(aside).toHaveAttribute('aria-hidden','true');
+        expect(screen.queryByRole('banner')).not.toBeInTheDocument();
+        trigger.focus();
+        expect(drawer.contains(document.activeElement)).toBe(true);
+        fireEvent.keyDown(document,{key:'k',ctrlKey:true});
+        const launcher=screen.getByRole('dialog',{name:'Find an admin page'});
+        expect(within(launcher).getByRole('searchbox')).toHaveFocus();
+        expect(screen.getAllByRole('dialog')).toHaveLength(1);
+        expect(background).toHaveAttribute('inert','');
+        fireEvent.keyDown(document,{key:'Escape'});
+        expect(background).not.toHaveAttribute('inert');
+        expect(background).toHaveAttribute('aria-hidden','false');
+        expect(aside).toHaveAttribute('inert','original');
+        expect(aside).not.toHaveAttribute('aria-hidden');
+        expect(trigger).toHaveFocus();
+    });
+    it('does not stack the launcher over another active modal',()=>{
+        render(<AdminShell {...props}><div role="dialog" aria-modal="true" aria-label="Media picker">Synthetic modal</div></AdminShell>);
+        fireEvent.keyDown(document,{key:'k',ctrlKey:true});
+        expect(screen.getAllByRole('dialog')).toHaveLength(1);
+        expect(screen.queryByRole('dialog',{name:'Find an admin page'})).not.toBeInTheDocument();
+    });
     it('uses larger mobile header controls without changing permission-gated routes or desktop density', () => {
         const { rerender } = render(<AdminShell {...props} actor={{ ...props.actor, permissions: ['exam.read', 'notification.manage'] }}><p>Admin content</p></AdminShell>);
         const header = screen.getByRole('banner');

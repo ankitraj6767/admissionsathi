@@ -56,6 +56,7 @@ export default async function AdminResourceListPage({
                     <>
                     {dedicatedReview ? <span className="text-sm font-semibold text-ink-soft">Open a submitted review to moderate</span> : null}
                     {resource.key === 'predictors' && can(actor, 'cutoff.import') ? <Link href="/admin/cutoff-datasets" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Manage cutoff datasets</Link> : null}
+                    {resource.key === 'courses' && can(actor, 'course.manage') ? <Link href="/admin/courses/source-readiness" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Course source readiness</Link> : null}
                     {resource.key === 'counselling' ? <Link href="/admin/follow-ups?family=bookings" className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700">Booking work queue</Link> : null}
                     {canCreate ? (
                         <Link

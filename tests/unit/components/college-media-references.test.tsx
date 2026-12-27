@@ -6,6 +6,7 @@ import manifest6 from '../../../data/verified/institution-campus-photo-preview-6
 import manifest7 from '../../../data/verified/institution-campus-photo-preview-7.json';
 import manifest8 from '../../../data/verified/institution-campus-photo-preview-8.json';
 import ranked5 from '../../../data/verified/ranked-campus-media-5.json';
+import ranked6 from '../../../data/verified/ranked-campus-media-6.json';
 import CollegeGalleryPage from '@/app/(public)/colleges/[slug]/gallery/page';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, validateInstitutionMediaReferences } from '@/lib/institution-media-references';
@@ -148,6 +149,28 @@ describe('cohort5 official source-only campus media pages',()=>{
   render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
   expect(screen.getByRole('heading',{name:row.title})).toBeVisible();
   expect(screen.getByRole('link',{name:/Open institution source/})).toHaveAttribute('href',row.sourceUrl);
+  expect(screen.getByRole('link',{name:/Open institution source/})).toHaveAttribute('rel','noopener noreferrer');
+  expect(screen.getByText('2026-12-28')).toBeVisible();
+  expect(screen.getByText('No editor-uploaded gallery media')).toBeVisible();
+  expect(screen.queryByText('No published campus media available')).toBeNull();
+  expect(screen.queryByRole('img')).toBeNull();
+  expect(document.querySelectorAll('iframe,video,audio')).toHaveLength(0);
+  expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);
+  cleanup();
+  mock.getCollegeDetail.mockResolvedValue({college:{...p,dataSourceNote:'Unreviewed'}});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.queryByRole('heading',{name:row.title})).toBeNull();
+ });
+});
+
+describe('cohort6 historical issuer photograph-document pages',()=>{
+ it.each(ranked6.rows)('links exact historical issuer PDF page without a claimed local photo for $institutionName',async row=>{
+  const p={_id:'reviewed-profile',slug:'reviewed-college',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
+   contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
+  mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.getByRole('heading',{name:row.title})).toBeVisible();
+  expect(screen.getByRole('link',{name:'Open institution source (PDF)'})).toHaveAttribute('href',row.sourceUrl);
   expect(screen.getByRole('link',{name:/Open institution source/})).toHaveAttribute('rel','noopener noreferrer');
   expect(screen.getByText('2026-12-28')).toBeVisible();
   expect(screen.getByText('No editor-uploaded gallery media')).toBeVisible();

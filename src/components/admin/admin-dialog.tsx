@@ -4,9 +4,25 @@ import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-const focusables = (node: HTMLElement) => Array.from(node.querySelectorAll<HTMLElement>(
-    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
-)).filter((element) => !element.hidden && !element.closest('[hidden]') && element.getAttribute('tabindex') !== '-1');
+function focusables(node: HTMLElement) {
+    const measure = node.getClientRects().length > 0;
+    return Array.from(node.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    )).filter(element => element.tabIndex >= 0 && !element.closest('[hidden], [inert], [aria-hidden="true"]')
+        && (!measure || element.getClientRects().length > 0) && getComputedStyle(element).visibility !== 'hidden');
+}
+
+/** AdminDialog is inline rather than portalled. Isolate sibling branches up
+ * the ancestor chain without ever making the dialog's own ancestor inert. */
+function backgroundBranches(panel: HTMLElement) {
+    const branches: HTMLElement[] = [];
+    for (let branch: HTMLElement | null = panel.parentElement; branch && branch !== document.body; branch = branch.parentElement) {
+        for (const sibling of Array.from(branch.parentElement?.children ?? [])) {
+            if (sibling instanceof HTMLElement && sibling !== branch && !['SCRIPT', 'STYLE', 'LINK'].includes(sibling.tagName)) branches.push(sibling);
+        }
+    }
+    return branches;
+}
 
 /** Modal navigation surface: one focus scope, Escape, focus restore and scroll lock. */
 export function AdminDialog({ title, id, onClose, drawer, children }: {
@@ -25,7 +41,17 @@ export function AdminDialog({ title, id, onClose, drawer, children }: {
         const overflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
         (panel.querySelector<HTMLElement>('[data-admin-focus]') ?? focusables(panel)[0] ?? panel).focus();
+        const prior = backgroundBranches(panel).map(element => ({
+            element, inert: element.getAttribute('inert'), aria: element.getAttribute('aria-hidden'),
+        }));
+        for (const { element } of prior) {
+            element.setAttribute('inert', '');
+            element.setAttribute('aria-hidden', 'true');
+        }
 
+        const onFocus = (event: FocusEvent) => {
+            if (event.target instanceof Node && !panel.contains(event.target)) (focusables(panel)[0] ?? panel).focus();
+        };
         const onKey = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 event.preventDefault();
@@ -36,16 +62,22 @@ export function AdminDialog({ title, id, onClose, drawer, children }: {
             const items = focusables(panel);
             const first = items[0], last = items.at(-1);
             if (!first || !last) { event.preventDefault(); panel.focus(); return; }
-            if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+            if (event.shiftKey && (document.activeElement === first || document.activeElement === panel || !panel.contains(document.activeElement))) {
                 event.preventDefault(); last.focus();
             } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
                 event.preventDefault(); first.focus();
             }
         };
         document.addEventListener('keydown', onKey);
+        document.addEventListener('focusin', onFocus);
         return () => {
             document.body.style.overflow = overflow;
             document.removeEventListener('keydown', onKey);
+            document.removeEventListener('focusin', onFocus);
+            for (const { element, inert, aria } of prior) {
+                if (inert === null) element.removeAttribute('inert'); else element.setAttribute('inert', inert);
+                if (aria === null) element.removeAttribute('aria-hidden'); else element.setAttribute('aria-hidden', aria);
+            }
             if (previous?.isConnected) previous.focus();
         };
     }, [onClose]);
@@ -56,6 +88,7 @@ export function AdminDialog({ title, id, onClose, drawer, children }: {
             <div
                 ref={panelRef}
                 role="dialog"
+                data-admin-dialog
                 aria-modal="true"
                 aria-labelledby={id + '-title'}
                 tabIndex={-1}

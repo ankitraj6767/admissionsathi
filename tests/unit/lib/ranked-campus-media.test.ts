@@ -1,7 +1,8 @@
 import {describe,expect,it} from 'vitest';
 import data from '../../../data/verified/ranked-campus-media-4.json';
 import data5 from '../../../data/verified/ranked-campus-media-5.json';
-import {getRankedCampusMedia,getRankedCampusMediaReviewedOn,validateRankedCampusMedia5} from '@/lib/ranked-campus-media';
+import data6 from '../../../data/verified/ranked-campus-media-6.json';
+import {getRankedCampusMedia,getRankedCampusMediaReviewedOn,validateRankedCampusMedia5,validateRankedCampusMedia6} from '@/lib/ranked-campus-media';
 const college=(row:typeof data.rows[number])=>({name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,contact:{website:row.officialWebsite},dataSourceNote:'NIRF 2025 ('+row.sourceId+'): '+row.rankingSource+'.'});
 describe('ranked campus media source links',()=>{
     it('resolves all 25 exact published fingerprints only',()=>{
@@ -56,5 +57,36 @@ describe('independent exact source-only campus media cohort5',()=>{
             const altered=structuredClone(data5);mutate(altered);expect(validateRankedCampusMedia5(altered)).toBe(false);
         }
         expect(data5.rows.every(r=>!('photos'in r)&&!('thumbnail'in r)&&!('embed'in r))).toBe(true);
+    });
+});
+
+describe('cohort6 exact historical issuer photograph-document references',()=>{
+    it('resolves four exact profiles and four precise historical PDF pages, no claimed media asset',()=>{
+        expect(validateRankedCampusMedia6(data6)).toBe(true);
+        expect(data6.rows.map(r=>r.sourceId)).toEqual(['IR-E-U-0906','IR-G-U-0336','IR-O-U-0050','IR-O-U-0196']);
+        for(const row of data6.rows){
+            const p=college(row),matches=getRankedCampusMedia(p);
+            expect(matches).toEqual([row]);
+            expect(getRankedCampusMediaReviewedOn(matches[0]!)).toBe('2026-12-28');
+            expect(row.kind).toBe('photo-document');
+            expect(row.sourceUrl).toMatch(/\.pdf#page=[14]$/);
+            expect(row.sourceScope).toContain('Historical');
+            expect(getRankedCampusMedia({...p,dataSourceNote:'No marker'})).toEqual([]);
+            expect(getRankedCampusMedia({...p,cityName:'Other city'})).toEqual([]);
+            expect(getRankedCampusMedia({...p,contact:{website:'https://wrong.example/'}})).toEqual([]);
+            expect(getRankedCampusMedia({...p,status:'draft'})).toEqual([]);
+            expect(getRankedCampusMedia({...p,isDeleted:true})).toEqual([]);
+        }
+        expect(data6.rows.every(r=>!('photos'in r)&&!('thumbnail'in r)&&!('embed'in r))).toBe(true);
+    });
+    it('rejects altered exact page, unapproved asset, duplicate and another campus',()=>{
+        for(const mutate of [
+            (m:typeof data6)=>{m.rows[0]!.sourceUrl=m.rows[0]!.sourceUrl.replace('#page=4','#page=5');},
+            (m:typeof data6)=>{m.rows[0]!.sourceUrl='https://iitjammu.ac.in/campus.jpg';},
+            (m:typeof data6)=>{m.rows[0]!.city='Paloura';},
+            (m:typeof data6)=>{m.rows[1]=m.rows[0]!;}
+        ]){
+            const altered=structuredClone(data6);mutate(altered);expect(validateRankedCampusMedia6(altered)).toBe(false);
+        }
     });
 });

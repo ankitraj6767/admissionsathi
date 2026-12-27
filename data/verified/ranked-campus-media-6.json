@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Four exact published previously-empty gallery profiles; precise historical issuer photograph-document physical page links only. No copied or embedded media, no independently licensed local photographs."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0906",
+      "institutionName": "Indian Institute of Technology Jammu",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://iitjammu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://iitjammu.ac.in/pdf/department/hss/BS_Program_Brochure_26-27.pdf#page=4",
+      "kind": "photo-document",
+      "title": "IIT Jammu permanent Jagti campus photograph",
+      "sourceScope": "Historical academic-year 2026–27 Bachelor of Science programme brochure, physical page 4 identifies Jagti, Nagrota permanent campus and presents its elevated campus photograph. Not the former Paloura campus or a current programme availability claim."
+    },
+    {
+      "sourceId": "IR-G-U-0336",
+      "institutionName": "Central Agricultural University",
+      "city": "Imphal West",
+      "state": "Manipur",
+      "ownership": "Government",
+      "officialWebsite": "https://cau.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "sourceUrl": "https://cau.ac.in/wp-content/uploads/2025/07/FINAL-CAU-PROFILE_2025.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Central Agricultural University Imphal campus profile photograph",
+      "sourceScope": "Historical 2025 institutional profile cover (physical page 1) depicts the Imphal campus administrative building. Does not represent all constituent campuses, current availability or a current facilities claim."
+    },
+    {
+      "sourceId": "IR-O-U-0050",
+      "institutionName": "Assam University-Silchar",
+      "city": "Silchar",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aus.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "sourceUrl": "https://www.aus.ac.in/iqac/wp-content/uploads/sites/88/2019/12/M-Phil-Ph.-D-Proectus-2016.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Assam University Silchar historical campus panorama",
+      "sourceScope": "Historical 2016 integrated pre-PhD prospectus cover (physical page 1) shows the Silchar institution buildings and green campus. Not the Diphu campus, present programme availability or current admission guidance."
+    },
+    {
+      "sourceId": "IR-O-U-0196",
+      "institutionName": "University of Kashmir",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://kashmiruniversity.net/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "sourceUrl": "https://www.kashmiruniversity.net/Download/Prospectus-2025.pdf#page=1",
+      "kind": "photo-document",
+      "title": "University of Kashmir Hazratbal campus photograph",
+      "sourceScope": "Historical 2025 admission prospectus cover (physical page 1) depicts Hazratbal, Srinagar landscaped university campus. Not satellite campus, current admissions, or facility-access evidence."
+    }
+  ]
+}

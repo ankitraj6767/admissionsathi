@@ -29,7 +29,8 @@ function tokens(name:string,city:string,state:string){
  return [...new Set([name,stripped,...(atoms.length>1&&terminal&&[fold(city),fold(state)].includes(fold(terminal))?[atoms.slice(0,-1).join(',')]:[])].map(norm).filter(Boolean))];
 }
 type PublicRow={sourceId:string;name:string;state:string;city:string;ownership:string;website:string;locationSource:string;registrySource:string;retrievedOn:string};
-type Candidate={publicRow:PublicRow;keys:Set<string>;domain:string;expectedId:string;slug:string};
+type PublicSourceEvidence={sourceId:string;issuerName:string;issuerCity:string;issuerState:string;registryInstitutionType:string;registryListedPostalPin:string;issuerWebsite:string;issuerLocationEvidenceUrl:string;registryTableUrl:string;registrySnapshot:string;registryFile:string;registryFileSha256:string;reviewedSourceRowSha256:string;reviewedAliases:string[]};
+type Candidate={publicRow:PublicRow;sourceEvidence:PublicSourceEvidence;keys:Set<string>;domain:string;expectedId:string;slug:string};
 function load():Candidate[]{
  if(hash(JSON.stringify(review))!==digest||review.length!==81)throw new Error('Review digest drift');
  const selected=review.filter(p=>p.legacySource==='eligible'&&p.legacyCity===p.city&&p.legacyWebsite===p.reviewedWebsite&&p.sourceNameExact);
@@ -41,7 +42,8 @@ function load():Candidate[]{
   const exact=matchUgcRegistryProgrammeCandidate(row,UGC_REGISTRY_SOURCE.retrievedOn);
   if(!exact||hash(JSON.stringify(exact))!==p.sourceHash||exact.name!==p.name||row.name!==p.name||exact.city!==p.city||exact.state!==p.state||row.state!==p.state||exact.officialWebsite!==p.reviewedWebsite||legacy.candidate.website!==p.reviewedWebsite||legacy.candidate.city.city!==p.city||legacy.candidate.city.state!==p.state||legacy.candidate.ownership!==p.ownership||legacy.candidate.city.pin!==row.pincode||!/^\d{6}$/.test(row.pincode)||slug(p.name+' '+p.city)!==p.slug)throw new Error('Exact source drift');
   const keys=new Set([...tokens(p.name,p.city,p.state),...exact.aliases.flatMap(a=>tokens(a,p.city,p.state)),norm(p.slug)]);
-  return {publicRow:{sourceId:p.id,name:p.name,state:p.state,city:p.city,ownership:p.ownership,website:p.reviewedWebsite,locationSource:exact.locationSource,registrySource:exact.registrySource,retrievedOn:exact.registrySnapshot},keys,domain:domain(p.reviewedWebsite),expectedId:hash('ugc-registry-v1:'+p.id).slice(0,24),slug:p.slug};
+  const sourceEvidence:PublicSourceEvidence={sourceId:p.id,issuerName:exact.name,issuerCity:exact.city,issuerState:exact.state,registryInstitutionType:exact.registryInstitutionType,registryListedPostalPin:row.pincode,issuerWebsite:exact.officialWebsite,issuerLocationEvidenceUrl:exact.locationSource,registryTableUrl:exact.registrySource,registrySnapshot:exact.registrySnapshot,registryFile:exact.registryFile,registryFileSha256:exact.registryFileSha256,reviewedSourceRowSha256:p.sourceHash,reviewedAliases:[...exact.aliases]};
+  return {publicRow:{sourceId:p.id,name:p.name,state:p.state,city:p.city,ownership:p.ownership,website:p.reviewedWebsite,locationSource:exact.locationSource,registrySource:exact.registrySource,retrievedOn:exact.registrySnapshot},sourceEvidence,keys,domain:domain(p.reviewedWebsite),expectedId:hash('ugc-registry-v1:'+p.id).slice(0,24),slug:p.slug};
  });
  if(new Set(rows.map(r=>r.expectedId)).size!==13||new Set(rows.flatMap(r=>[...r.keys])).size!==rows.reduce((s,r)=>s+r.keys.size,0))throw new Error('Pilot internal identity collision');
  return rows;
@@ -50,6 +52,31 @@ let candidates:Candidate[]|null=null;
 try{candidates=load();}catch{/* Fail closed on source drift. */}
 export const getUgcCollegePilotRows=()=>candidates?.map(r=>({...r.publicRow}))??null;
 export const getUgcCollegePilotMarkerIds=()=>candidates?.map(r=>r.publicRow.sourceId)??null;
+/** Deterministic public-source review packet. Never accepts an online diagnostic,
+ * database document, internal identifier, caller-supplied scope, or apply data. */
+export function getUgcCollegePilotSourceHandoff():string|null{
+ if(!candidates)return null;
+ const payload={
+  schemaVersion:1,
+  kind:'SOURCE_EVIDENCE_REVIEW_ONLY_NOT_IMPORT',
+  sourceScope:'Fixed 13 UGC university identity evidence records',
+  offlineReportSha256:digest,
+  candidateCount:candidates.length,
+  noImportOrPublication:true,
+  onlineComparisonIncluded:false,
+  unresolvedRequirements:[
+   'Re-review current issuer identity, postal locality, registry source revisions and exact aliases.',
+   'Resolve unique active canonical State and City references with matching scalar state relationship.',
+   'Reconcile all protected canonical identities, aliases, prior slugs, domains, source markers and references.',
+   'Review structured immutable source provenance, all writer paths and uniqueness/concurrency discipline.',
+   'Complete separate privilege/index/validator review and explicit additive transaction, private backup and recovery review.',
+   'Current offering, programme, fees, courses, exams, category and admission facts require independent evidence.',
+  ],
+  evidence:candidates.map(c=>({...c.sourceEvidence,reviewedAliases:[...c.sourceEvidence.reviewedAliases]})),
+ };
+ return JSON.stringify({...payload,sourceReviewChecksum:hash(JSON.stringify(payload)),checksumMeaning:'Source-only reproducibility checksum, not an apply token or database snapshot.'},null,2)+'\n';
+}
+
 export type PilotProjection=Record<string,unknown>;
 export type PilotDocuments=Record<keyof typeof UGC_COLLEGE_PILOT_LIMITS,readonly PilotProjection[]>;
 type Reason='expected_college_id'|'protected_name_alias_or_slug'|'protected_website_domain'|'protected_source_marker'|'protected_ranking_identity'|'missing_ambiguous_or_inactive_state'|'missing_ambiguous_or_inactive_city';

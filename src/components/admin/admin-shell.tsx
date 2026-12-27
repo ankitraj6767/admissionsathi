@@ -60,6 +60,7 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
     useEffect(() => {
         const onShortcut = (event: KeyboardEvent) => {
             if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k' || event.altKey) return;
+            if (document.querySelector('[aria-modal="true"]:not([data-admin-dialog])')) return;
             const target = event.target;
             if (target instanceof HTMLElement && (target.isContentEditable || target.closest('textarea, input, [contenteditable="true"]'))) return;
             event.preventDefault();
