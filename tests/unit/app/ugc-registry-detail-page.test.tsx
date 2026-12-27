@@ -318,3 +318,33 @@ describe('eighth independent registry source programme cohort',()=>{
         expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
     });
 });
+
+describe('ninth independent registry source programme cohort',()=>{
+    it('renders twenty further references only on eleven exact detail routes, retaining noindex',async()=>{
+        const expected=[['930',2],['542',2],['620',2],['703',1],['815',2],['647',2],['623',2],['1266',2],['942',2],['1315',1],['1066',2]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='1315')expect(within(section).getByText(/separate university from Sharda Greater Noida/)).toBeInTheDocument();
+            if(id==='703')expect(within(section).getByText('2026–27')).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact Quantum source card and does not map Chitkara Himachal Pradesh by shared name',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Quantum University'})}));
+        expect(screen.getByRole('link',{name:'2 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-930#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-431'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-7",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "b6bba6a52472f1a9abe1cba1baaada23e4b0adc4",
+  "scope": "Four exact historical campus architecture photographs across Assam, Punjab and Tamil Nadu. No current facility or admission availability inference.",
+  "previewPolicy": "Commons-generated 500px JPEG unchanged bytes; no APP/COM, EXIF, XMP or private metadata. Three CC BY-SA 4.0 and one exact CC0 1.0 dedication (TNAU), all attributed. No original, reencoding or hotlink.",
+  "rows": [
+    {
+      "sourceId": "IR-G-U-0381",
+      "institutionName": "Punjab Agricultural University",
+      "city": "Ludhiana",
+      "state": "Punjab",
+      "ownership": "Government",
+      "officialWebsite": "https://pau.edu/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Thapar Hall PAU.jpg",
+          "caption": "Thapar Hall at Punjab Agricultural University, Ludhiana (2017)",
+          "author": "Jagmit Singh Brar",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thapar_Hall_PAU.jpg",
+          "filePageId": 61736757,
+          "filePageRevisionId": 1112766832,
+          "filePageRevisionTimestamp": "2025-11-10T19:56:52Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AThapar_Hall_PAU.jpg&oldid=1112766832",
+          "imageRevisionTimestamp": "2017-08-17T09:01:56Z",
+          "originalSha1": "91f47022ecb69bdc787efdbe66f413164301006d",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 6000,
+            "height": 4000
+          },
+          "sourceDateLabel": "2017-08-17",
+          "issuerProofUrl": "https://pau.edu/content/registrar/ssra_2024.pdf#page=152",
+          "issuerProofScope": "Institution 2024 self-study report p152 identifies Thapar Hall photograph on the main campus.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Thapar_Hall_PAU.jpg/500px-Thapar_Hall_PAU.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort7/ir-g-u-0381.jpg",
+            "bytes": 48028,
+            "sha256": "139ebc6a9fe478df4150de01f0b91d22c5c549c06565494c9de05f2befca29f9",
+            "width": 500,
+            "height": 333
+          },
+          "reviewedVisualNote": "Historical red-brick facade and palm-lined gardens; no identifiable people, traffic or watermark."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-G-U-0485",
+      "institutionName": "Tamil Nadu Agricultural University",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.agritech.tnau.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Tamilnadu Agriculture University 1.jpg",
+          "caption": "Historic Agriculture College and Research Institute building at TNAU, Coimbatore (2024 file date)",
+          "author": "SAFISRT",
+          "license": "CC0 1.0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tamilnadu_Agriculture_University_1.jpg",
+          "filePageId": 152455400,
+          "filePageRevisionId": 923132002,
+          "filePageRevisionTimestamp": "2024-09-12T01:02:24Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ATamilnadu_Agriculture_University_1.jpg&oldid=923132002",
+          "imageRevisionTimestamp": "2024-09-10T08:29:29Z",
+          "originalSha1": "38195b022df3280db79ade23cefd13e99417e34a",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 680,
+            "height": 451
+          },
+          "sourceDateLabel": "2024-09-10",
+          "issuerProofUrl": "https://agritech.tnau.ac.in/pdf/souvenir.pdf#page=39",
+          "issuerProofScope": "Issuer souvenir p39 describes Coimbatore Research Institute heritage red-brick architecture and clock tower.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Tamilnadu_Agriculture_University_1.jpg/500px-Tamilnadu_Agriculture_University_1.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort7/ir-g-u-0485.jpg",
+            "bytes": 53097,
+            "sha256": "d6bc17f3128e7cb68768c1d6a13a0728586c3e7e98dc2288f3e3143f130b601e",
+            "width": 500,
+            "height": 332
+          },
+          "reviewedVisualNote": "Historic red-brick clock-tower facade and lawns; only distant indistinguishable incidental figures, no plate or watermark."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0052",
+      "institutionName": "Gauhati University",
+      "city": "Guwahati",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://gauhati.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Gauhati-University-gate.jpg",
+          "caption": "Historic ornate entrance gate at Gauhati University, Assam (2017)",
+          "author": "Gonitpankaj",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gauhati-University-gate.jpg",
+          "filePageId": 124341533,
+          "filePageRevisionId": 1268302594,
+          "filePageRevisionTimestamp": "2026-08-27T14:35:14Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AGauhati-University-gate.jpg&oldid=1268302594",
+          "imageRevisionTimestamp": "2022-10-18T16:41:41Z",
+          "originalSha1": "ccfedf58192e796db54a002b3f050f9168e4d972",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 1444,
+            "height": 1083
+          },
+          "sourceDateLabel": "2017-06-12",
+          "issuerProofUrl": "https://web.gauhati.ac.in/landscapes/the-campus",
+          "issuerProofScope": "Issuer campus landscapes distinguish the old gate near Main Academic Block/BKB Auditorium and newer main entrance. The historical Commons image shows the ornate Assamese-labelled gate; present entrance role is not asserted.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Gauhati-University-gate.jpg/500px-Gauhati-University-gate.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort7/ir-o-u-0052.jpg",
+            "bytes": 58231,
+            "sha256": "7bde1feada50618325960d4f0d9605a01c97aa20ff4aa487710157943b91a468",
+            "width": 500,
+            "height": 375
+          },
+          "reviewedVisualNote": "Night architecture; campus signage in Assamese; no identifiable people, plate details or watermark."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0056",
+      "institutionName": "Tezpur University",
+      "city": "Tezpur",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.tezu.ernet.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Tezpur University, HSS Building.jpg",
+          "caption": "Humanities and Social Sciences building at Tezpur University, Assam (2023)",
+          "author": "Konistha1269",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tezpur_University,_HSS_Building.jpg",
+          "filePageId": 138899277,
+          "filePageRevisionId": 980977155,
+          "filePageRevisionTimestamp": "2025-01-08T05:54:03Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ATezpur_University%2C_HSS_Building.jpg&oldid=980977155",
+          "imageRevisionTimestamp": "2023-10-14T16:21:10Z",
+          "originalSha1": "d430b530a3d9c081eba7b2f638d5a9a42cfac114",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 3120,
+            "height": 4160
+          },
+          "sourceDateLabel": "13 October 2023 (according to   Exif   data)",
+          "issuerProofUrl": "https://www.tezu.ernet.in/Annual_Reports/2015-16/Annual_Report_English_15_16.compressed.pdf#page=107",
+          "issuerProofScope": "Issuer 2015–16 annual report p107 shows School of Humanities and Social Sciences white/red-trimmed building; historic architectural context, not current offerings.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Tezpur_University%2C_HSS_Building.jpg/500px-Tezpur_University%2C_HSS_Building.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort7/ir-o-u-0056.jpg",
+            "bytes": 135354,
+            "sha256": "c7db15794d02fb5062f89f4e1dcd1043f29f9070c9cb5decd9b267bd49a61663",
+            "width": 500,
+            "height": 667
+          },
+          "reviewedVisualNote": "Portrait courtyard architecture under trees; no individuals, vehicles or watermark; no identity claim about facility availability."
+        }
+      ]
+    }
+  ]
+}

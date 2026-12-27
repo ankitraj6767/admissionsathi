@@ -10,6 +10,26 @@ describe('MP DTE MBA historical source page',()=>{
   const {unmount}=render(await Page({searchParams:Promise.resolve({page:'9'})}));expect(screen.getAllByRole('article')).toHaveLength(6);expect(screen.getByText('PDF page 8 · serial 198')).toBeInTheDocument();unmount();
   render(await Page({searchParams:Promise.resolve({page:['1','2']})}));expect(screen.queryAllByRole('article')).toHaveLength(0);expect(screen.getByText(/Invalid public source page/)).toBeInTheDocument();
  });
+ it('exposes exact selected source row scope even when the native option is too long, and removes it when cleared',async()=>{
+  render(await Page({searchParams:Promise.resolve({page:'7'})}));
+  const select=screen.getByLabelText('Source serial');
+  expect(select).not.toHaveAttribute('aria-describedby');
+  fireEvent.change(select,{target:{value:'163'}});
+  const summary=document.getElementById(select.getAttribute('aria-describedby')!);
+  expect(summary).toHaveTextContent('Selected literal source row · PDF p.6, serial 163');
+  expect(summary).toHaveTextContent('PT. Jawahrlal Nehru Institute of Business Management, Vikram University, Ujjain');
+  expect(summary).toHaveTextContent('MBA(BUSINESS MANAGEMENT)');
+  expect(summary).toHaveTextContent('Institute typeS.F.I.');
+  expect(summary).toHaveTextContent('FWY');
+  expect(summary).toHaveTextContent('Eligible categoryEWS/X/F');
+  expect(summary).toHaveTextContent('Allotted categoryFW/OP');
+  expect(summary).toHaveTextContent('DomicileY');
+  expect(summary).toHaveTextContent('Printed opening259');
+  expect(summary).toHaveTextContent('Printed closing259');
+  fireEvent.click(screen.getByRole('button',{name:'Clear local inputs'}));
+  expect(select).not.toHaveAttribute('aria-describedby');
+  expect(screen.queryByText(/Selected literal source row/)).not.toBeInTheDocument();
+ });
  it('browser-local whole rank and confirmation, reset on row/value edits',async()=>{
   const f=vi.spyOn(globalThis,'fetch'),s=vi.spyOn(Storage.prototype,'setItem');
   try{

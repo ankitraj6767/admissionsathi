@@ -468,6 +468,7 @@ export const RESERVED_PAGE_SLUGS = [
     'ccmn-jam-historical-results',
     'iit-jam-historical-ranks',
     'comedk-historical-cutoffs',
+    'comedk-gm-historical-drift',
     'comedk-architecture-historical-ranks',
     'historical-admission-ranks',
     'verify-email',

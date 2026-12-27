@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026–27 / 2027–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "Punjab Chitkara distinct from Himachal Pradesh; ICFAI Baddi distinct from other ICFAI universities; Sonepat SRM, Manipal Jaipur, CUTM AP, TIUT, Sharda Agra and Barrackpore universities explicitly scoped. Quantum issuer PIN differs from registry. KLE legacy URL and current 2027–28 body distinguished. No candidate results.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-930",
+      "registryRowId": "930",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "930",
+        "Quantum University",
+        "22km Milestone, Roorkee-Dehradun highway (NH-73), Roorkee",
+        "247167",
+        "Uttarakhand",
+        "2(f)",
+        "Private",
+        "https://quantumuniversity.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Quantum University",
+      "city": "Roorkee",
+      "state": "Uttarakhand",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://quantumuniversity.edu.in/",
+      "locationSource": "https://quantumuniversity.edu.in/contacts/how-to-reach-quantum/",
+      "locationNote": "Roorkee–Dehradun highway, same locality; issuer PIN 247667 differs from registry 247167. Exact source row retained.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech - Computer Science",
+          "academicCycle": "2027",
+          "sourceUrl": "https://quantumuniversity.edu.in/downloads/Fee_Structure/Quantum_School_of_Technology.pdf#page=1",
+          "scope": "2027 issuer School of Technology schedule names degree. No fee amounts or branch-specific availability inferred.",
+          "admissionRouteNote": "Q-CARE, JEE Main or state entrance merit given preference under published criteria."
+        },
+        {
+          "title": "BCA / BCA (Hons)",
+          "academicCycle": "2027",
+          "sourceUrl": "https://quantumuniversity.edu.in/downloads/Fee_Structure/Quantum_School_of_Technology.pdf#page=1",
+          "scope": "Same 2027 schedule names BCA award and Honours option, not separate canonical course claims."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-542",
+      "registryRowId": "542",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "542",
+        "Chitkara University",
+        "Chandigarh-Patiala National Highway, Village Jhansla, Tehsil Rajpura, District Patiala",
+        "140401",
+        "Punjab",
+        "2(f) & 12B",
+        "Private",
+        "http://www.chitkara.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Chitkara University, Punjab",
+      "city": "Rajpura",
+      "state": "Punjab",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.chitkara.edu.in/",
+      "locationSource": "https://www.chitkara.edu.in/rti/",
+      "locationNote": "Village Jhansla, Rajpura, Patiala, Punjab 140401; statutory disclosure confirms Punjab university, distinct from Chitkara Himachal Pradesh.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA with Minor in AI in Business",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.chitkara.edu.in/admissions/",
+          "scope": "2027 Indian-student admission page names programme and specialisation options; no requirement inferred from inconsistent test descriptions.",
+          "durationLabel": "2 years",
+          "additionalSources": [
+            "https://chitkara.edu.in/pdf/2027/fee-structure/Fees-Structure-MBA-2027.pdf#page=2"
+          ]
+        },
+        {
+          "title": "BBA in Digital Sciences & Business Management",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://chitkara.edu.in/pdf/2027/fee-structure/chitkara-Fee-structure-2027.pdf#page=10",
+          "scope": "2027 Punjab issuer programme schedule, no fee figures or partner award inferred.",
+          "durationLabel": "3 years; optional honours extension under issuer rules."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-620",
+      "registryRowId": "620",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "620",
+        "ICFAI University",
+        "Plot no. 5 Atal Shiksha Kunj Village kalujhanda P.o Mandhal tel Baddi Distt. Solan H.P",
+        "174103",
+        "Himachal Pradesh",
+        "2(f)",
+        "Private",
+        "https://www.iuhimachal.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The ICFAI University, Himachal Pradesh",
+      "city": "Baddi",
+      "state": "Himachal Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.iuhimachal.edu.in/",
+      "locationSource": "https://iuhimachal.edu.in/Admissions/2026/",
+      "locationNote": "HIMUDA Education Hub, Kalujhinda, Mandhala, Baddi, Solan; historic closed registration page verifies campus address, not a current application link.",
+      "aliases": [
+        "ICFAI University Himachal Pradesh"
+      ],
+      "programmes": [
+        {
+          "title": "Bachelor of Technology (B.Tech)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.iuhimachal.edu.in/programs/ugprograms/btech",
+          "scope": "2027–28 programme page states existing/proposed courses subject to approval; no guaranteed launch claim.",
+          "admissionRouteNote": "JEE Main / HPCET 2027 score card, per issuer document list."
+        },
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.iuhimachal.edu.in/programs/pgprograms/mba",
+          "scope": "Programme-specific 2027 calendar and approval caveat.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "CMAT or other eligibility criteria under relevant regulatory rules; no score threshold inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-703",
+      "registryRowId": "703",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "703",
+        "SRM University",
+        "Plot No - 39, Rajiv Gandhi Education City, Post office - P.SRai,Sonepat",
+        "131029",
+        "Haryana",
+        "2(f) & 12B Category-II",
+        "Private",
+        "http://www.srmuniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "SRM University Delhi-NCR, Sonepat",
+      "city": "Sonepat",
+      "state": "Haryana",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.srmuniversity.ac.in/",
+      "locationSource": "https://www.srmuniversity.ac.in/contact-us/",
+      "locationNote": "Plot 39, Rajiv Gandhi Education City, Sonepat 131029; separate university from SRM AP and Chennai institutions.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech. Computer Science & Engineering with specialization in Artificial Intelligence & Machine Learning",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.srmuniversity.ac.in/admission-procedure",
+          "scope": "Accessible 2026–27 issuer admission procedure names exact programme; general 2027 banner does not establish a new programme-specific intake."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-815",
+      "registryRowId": "815",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "815",
+        "KLE Technological University",
+        "B.V. Bhoomarddi College Campus,Vidyanagar,Hubballi",
+        "580031",
+        "Karnataka",
+        "2(f) & 12B",
+        "Private",
+        "http://kletech.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "KLE Technological University",
+      "city": "Hubballi",
+      "state": "Karnataka",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.kletech.ac.in/",
+      "locationSource": "https://www.kletech.ac.in/hubballi/contact-us",
+      "locationNote": "B V Bhoomaraddi campus, Vidyanagar, Hubballi. Distinct from other campuses in Belagavi and Bengaluru, and KLE health university.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.E. Automation & Robotics",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.kletech.ac.in/admission2026",
+          "scope": "Issuer page title URL is legacy 2026, body names 2027–28 intake and explicitly marks Hubballi campus.",
+          "durationLabel": "4 years (8 semesters)"
+        },
+        {
+          "title": "B.E. Biotechnology",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.kletech.ac.in/admission2026",
+          "scope": "Same campus-specific table expressly identifies award.",
+          "durationLabel": "4 years (8 semesters)"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-647",
+      "registryRowId": "647",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "registryRawRow": [
+        "647",
+        "Vivekananda Global University",
+        "Sector 36, Sisyawas, NRI RoadJagatpura Jaipur",
+        "303 012",
+        "Rajasthan",
+        "2(f)",
+        "Private",
+        "http://www.vgu.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Vivekananda Global University",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://vgu.ac.in/",
+      "locationSource": "https://vgu.ac.in/contact",
+      "locationNote": "Sisyawas, NRI Road, Jagatpura, Jaipur 303012; not other Vivekananda universities.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Business Administration",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://vgu.ac.in/admission/pg-admission",
+          "scope": "2027–28 programme table names MBA and specialisation variants; no fee amount extracted.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "CAT / MAT / XAT / VGUCET and GD/PI as indicated by general admission policy.",
+          "additionalSources": [
+            "https://vgu.ac.in/admission/"
+          ]
+        },
+        {
+          "title": "Master of Hotel Management (MHM)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://vgu.ac.in/admission/pg-admission",
+          "scope": "Same postgraduate programme table identifies independent hospitality award.",
+          "durationLabel": "2 years"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-623",
+      "registryRowId": "623",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "623",
+        "Manipal University",
+        "Manipal University Jaipur , Dehmi Kalan, Off Jaipur-Ajmer Expressway, Jaipur, (Raj.) Rajasthan 303007.Jaipur-Ajmer ExpressJaipur",
+        "303007",
+        "Rajasthan",
+        "2(f)",
+        "Private",
+        "http://www.jaipur.manipal.edu"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Manipal University Jaipur",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.jaipur.manipal.edu/",
+      "locationSource": "https://jaipur.manipal.edu/contact-university.php",
+      "locationNote": "Dehmi Kalan, Jaipur–Ajmer Expressway, Jaipur 303007. This is Jaipur university, not Manipal Academy of Higher Education or Sikkim Manipal University.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.jaipur.manipal.edu/indian-program-offered-eligibility.php",
+          "scope": "Issuer programme eligibility table identifies MET 2026 and first-year engineering options; excludes lateral-entry and foreign partner awards.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "MET 2026 rank holders and qualifying academic requirements."
+        },
+        {
+          "title": "MBA",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.jaipur.manipal.edu/indian-program-offered-eligibility.php",
+          "scope": "Regular MBA management/HR/finance/technology table with October 2026 academic evidence requirement; not business analytics separate route.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "Valid CAT / MAT / CMAT / XAT / GMAT score under programme-specific criteria."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1266",
+      "registryRowId": "1266",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "1266",
+        "Techno India University",
+        "Maheshkhola, Village Anandanagar, PS- Amtali, dist-West Tripura,",
+        "799004",
+        "Tripura",
+        "2(f)",
+        "Private",
+        "https://www.tiut.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Techno India University, Tripura",
+      "city": "Agartala",
+      "state": "Tripura",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.tiut.ac.in/",
+      "locationSource": "https://www.tiut.ac.in/contact",
+      "locationNote": "Maheshkhola, Anandanagar, Agartala 799004; exact university, distinct from Techno India University West Bengal.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://admissions.tiut.ac.in/",
+          "scope": "Issuer 2026–27 admission page names full-time management programme."
+        },
+        {
+          "title": "BBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://admissions.tiut.ac.in/",
+          "scope": "Same School of Commerce and Management page names full-time undergraduate award; specialisation tracks not counted separately."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-942",
+      "registryRowId": "942",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "942",
+        "Centurion University of Technology and Management",
+        "Tekkali Village, Nelimarla Mandal, Anandapuram Mandal, Visakhapatnam",
+        "535003",
+        "Andhra Pradesh",
+        "2(f)",
+        "Private",
+        "https://cutmap.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Centurion University of Technology and Management, Andhra Pradesh",
+      "city": "Vizianagaram",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://cutmap.ac.in/",
+      "locationSource": "https://cutmap.ac.in/contact-us/",
+      "locationNote": "Tekkali Village, Nelimarla, Vizianagaram 535003; AP university source. UGC row uses different district/locality strings, exact village and PIN match. Not CUTM Odisha or Visakhapatnam admissions office.",
+      "aliases": [
+        "CUTM Andhra Pradesh"
+      ],
+      "programmes": [
+        {
+          "title": "B.Tech in Computer Science and Engineering (Software Engineering)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://cutmap.ac.in/eligibility/",
+          "scope": "Academic year 2026–27 eligibility table explicitly names software engineering programme. No general cross-programme exam conversion inferred.",
+          "durationLabel": "4 years (8 semesters)",
+          "additionalSources": [
+            "https://cutmap.ac.in/courses/b-tech-in-computer-science-and-engineering-software-engineering/"
+          ]
+        },
+        {
+          "title": "Bachelor of Science in Forensic Science",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://cutmap.ac.in/eligibility/",
+          "scope": "Same dated AP-campus admission eligibility table names award, no inferred professional approval or route."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1315",
+      "registryRowId": "1315",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "registryRawRow": [
+        "1315",
+        "Sharda University Agra",
+        "18 Km. Stone on Agra-Delhi Highway (NH-19), Keetham, Agra",
+        "282007",
+        "Uttar Pradesh",
+        "2(f)",
+        "Private",
+        "https://www.agra.sharda.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Sharda University Agra",
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.agra.sharda.ac.in/",
+      "locationSource": "https://www.agra.sharda.ac.in/contact",
+      "locationNote": "Keetham, Agra–Delhi Highway, Agra 282007; separate university from Sharda Greater Noida, no Noida programme data copied.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Computer Application",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.agra.sharda.ac.in/department/computer-science-application",
+          "scope": "Department-specific table names 2027–28 programme; AI specialisation not separate award.",
+          "durationLabel": "3 years",
+          "additionalSources": [
+            "https://www.agra.sharda.ac.in/programmes/bca-bachelor-of-computer-application"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1066",
+      "registryRowId": "1066",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "1066",
+        "Swami Vivekananda University",
+        "Sewli, Telinipara, Bara Kanthalia, Barasat - Barrackpore Rd., Kolkata, West BengalNorth 24 Paraganas, Barrackpore, Kolkata",
+        "700121",
+        "West Bengal",
+        "2(f)",
+        "Private",
+        "http://www.swamivivekanandauniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Swami Vivekananda University",
+      "city": "Barrackpore",
+      "state": "West Bengal",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.swamivivekanandauniversity.ac.in/",
+      "locationSource": "https://www.swamivivekanandauniversity.ac.in/contact/",
+      "locationNote": "Telinipara, Barasat–Barrackpore Road, Bara Kanthalia 700121; not Subharti or other similarly named universities.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech in Computer Science & Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.swamivivekanandauniversity.ac.in/admission/",
+          "scope": "2026–27 university admission page names engineering programme; outdated intake banner not evidence of open seats today."
+        },
+        {
+          "title": "Bachelor of Business Administration (BBA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.swamivivekanandauniversity.ac.in/admission/",
+          "scope": "Same historical programme page names BBA; no entrance threshold or availability inferred."
+        }
+      ]
+    }
+  ]
+}

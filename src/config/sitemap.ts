@@ -152,6 +152,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/ccmn-jam-historical-results', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/iit-jam-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/comedk-historical-cutoffs', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/comedk-gm-historical-drift', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/comedk-architecture-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/historical-admission-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/college-reviews', priority: 0.6, changeFrequency: 'daily' },

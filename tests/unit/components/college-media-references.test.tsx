@@ -3,6 +3,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import manifest from '../../../data/verified/institution-media-references-1.json';
 import manifest6 from '../../../data/verified/institution-campus-photo-preview-6.json';
+import manifest7 from '../../../data/verified/institution-campus-photo-preview-7.json';
 import CollegeGalleryPage from '@/app/(public)/colleges/[slug]/gallery/page';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, validateInstitutionMediaReferences } from '@/lib/institution-media-references';
@@ -92,5 +93,26 @@ describe('cohort6 exact licensed photos on actual gallery page',()=>{
   render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
   expect(screen.queryByRole('img')).toBeNull();
   expect(screen.getByText('No published campus media available')).toBeInTheDocument();
+ });
+});
+
+describe('cohort7 exact dedicated campus photo on actual gallery page',()=>{
+ it('TNAU shows one local CC0 dedication with attribution, no false empty state or extra detail read',async()=>{
+  const row=manifest7.rows.find(r=>r.sourceId==='IR-G-U-0485')!,photo=row.photos[0]!;
+  const p={_id:'reviewed-profile',slug:'tamil-nadu-agricultural-university-coimbatore',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
+   contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
+  mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.getByRole('img',{name:photo.caption})).toHaveAttribute('src',photo.preview.path);
+  expect(screen.getByRole('link',{name:/CC0 1.0/})).toHaveAttribute('href',photo.licenseUrl);
+  expect(screen.getByText(/Photograph: SAFISRT/)).toBeVisible();
+  expect(screen.getByRole('link',{name:/Reviewed file revision/})).toHaveAttribute('href',photo.filePageRevisionUrl);
+  expect(screen.queryByText('No published campus media available')).toBeNull();
+  expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);
+  expect(document.querySelectorAll('iframe,video,audio')).toHaveLength(0);
+  cleanup();
+  mock.getCollegeDetail.mockResolvedValue({college:{...p,dataSourceNote:'Unreviewed',gallery:[{kind:'image',url:photo.preview.path,caption:'Unreviewed local attachment',displayOrder:0}]}});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.queryByRole('img')).toBeNull();
  });
 });
