@@ -428,6 +428,7 @@ export const RESERVED_PAGE_SLUGS = [
     'mp-medical-round2-historical-ranks',
     'chhattisgarh-medical-historical-ranks',
     'nift-2023-historical-cmr',
+    'icar-ug-ap-2025-historical-cutoffs',
     'maharashtra-law-glc-historical-cutoffs',
     'kerala-llb-historical-ranks',
     'tnea-vocational-cutoffs',

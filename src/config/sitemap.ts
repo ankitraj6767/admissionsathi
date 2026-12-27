@@ -96,6 +96,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/mp-medical-round2-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/chhattisgarh-medical-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/nift-2023-historical-cmr', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/icar-ug-ap-2025-historical-cutoffs', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/maharashtra-health-historical-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/wbjee-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/institution-admission-notices', priority: 0.8, changeFrequency: 'weekly' },

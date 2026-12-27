@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "notes": [
+    "Five exact published profile courses pages returned 200 and reported zero published programme records; exact overview source marker and listed website checked. No DB access or all-status stored relation claim.",
+    "Main campus IARI New Delhi matrices distinguish off-campus and outreach offerings; PG seat table does not disaggregate degree title. BAC Sabour historical offer and upcoming State Quota entrance policy distinct.",
+    "SKUAST-Jammu historical 2025 cycle not Kashmir; no query exceptions introduced for Kashmir source. Presidency BCA explicitly hearing-impaired only. Coimbatore 2026 first-year table names programme without copying fee facts.",
+    "No eligibility guarantee, current availability, canonical course link, fees, seats, placement or ranking claim."
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0101",
+        "name": "Indian Agricultural Research Institute",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "website": "https://www.iari.res.in/en/about-iari.php",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "indian-agricultural-research-institute-new-delhi",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/indian-agricultural-research-institute-new-delhi/courses",
+        "sourceNote": "(IR-G-U-0101): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "Agricultural Economics — postgraduate discipline",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "2026–27 bulletin section 8.1 identifies Agricultural Economics under the New Delhi PG matrix; exact degree title is not separately stated in that table. No off-campus offering inferred.",
+          "route": "Issuer admission page specifies NTA/ICAR entrance and merit process for M.Sc./M.Tech.; check exact discipline rules.",
+          "sources": [
+            {
+              "url": "https://iari.res.in/files/Information_Bulletin_30072026.pdf#page=38",
+              "label": "New Delhi PG matrix, page 38"
+            },
+            {
+              "url": "https://www.iari.res.in/en/admission.php",
+              "label": "Issuer admission system"
+            }
+          ]
+        },
+        {
+          "title": "Ph.D. Agricultural Economics",
+          "level": "Doctoral",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "2026–27 bulletin section 8.2 identifies Ph.D. discipline specifically at IARI New Delhi; historical cycle, not outreach centre or current vacancy.",
+          "route": "Issuer admission page identifies NTA/ICAR entrance and merit process for Ph.D.; no eligibility threshold asserted.",
+          "sources": [
+            {
+              "url": "https://iari.res.in/files/Information_Bulletin_30072026.pdf#page=39",
+              "label": "New Delhi Ph.D. matrix, page 39"
+            },
+            {
+              "url": "https://www.iari.res.in/en/admission.php",
+              "label": "Issuer admission system"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0060",
+        "name": "Bihar Agriculture University",
+        "city": "Bhagalpur",
+        "state": "Bihar",
+        "website": "https://bausabour.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "bihar-agriculture-university-bhagalpur",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/bihar-agriculture-university-bhagalpur/courses",
+        "sourceNote": "(IR-G-U-0060): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "M.Sc. (Agri.)",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Historical 2026–27 prospectus lists this award at Bihar Agricultural College, Sabour, Bhagalpur (not other constituent colleges). 2027–28 policy announcement is not a new programme-specific intake guarantee.",
+          "route": "Issuer notice dated 25 November 2026 discontinues its separate M.Sc. entrance from 2027–28; State Quota admissions will use ICAR AIEEA (PG), subject to announced rules.",
+          "sources": [
+            {
+              "url": "https://www.bausabour.ac.in/pdf/Final%20Prospectus-PG-PhD-%202026-27.pdf#page=4",
+              "label": "BAC Sabour programme table, page 4"
+            },
+            {
+              "url": "https://bausabour.ac.in/album/file05_12_202611_11_27PIMG1.pdf#page=1",
+              "label": "2027–28 State Quota entrance policy, page 1"
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. (Hort.)",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Same historical prospectus table identifies M.Sc. Horticulture at BAC Sabour. Do not conflate with Noorsarai or promise 2027–28 intake.",
+          "route": "Issuer 2027–28 change to ICAR AIEEA (PG) applies to M.Sc. State Quota; final counselling and seat rules are to be separately notified.",
+          "sources": [
+            {
+              "url": "https://www.bausabour.ac.in/pdf/Final%20Prospectus-PG-PhD-%202026-27.pdf#page=4",
+              "label": "BAC Sabour programme table, page 4"
+            },
+            {
+              "url": "https://bausabour.ac.in/album/file05_12_202611_11_27PIMG1.pdf#page=1",
+              "label": "2027–28 State Quota entrance policy, page 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0199",
+        "name": "Sher-e-Kashmir University of Agricultural Science and Technology of Jammu",
+        "city": "Jammu",
+        "state": "Jammu and Kashmir",
+        "website": "https://skuast.org/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "sher-e-kashmir-university-of-agricultural-science-and-technology-of-jammu-jammu",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/sher-e-kashmir-university-of-agricultural-science-and-technology-of-jammu-jammu/courses",
+        "sourceNote": "(IR-G-U-0199): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons) Agriculture",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2025-26",
+          "scope": "Historical SKUAST-Jammu CET 2025 brochure undergraduate matrix names programme; not SKUAST-Kashmir. No later cycle or exact campus seat allocation inferred.",
+          "route": "Historical SKUAST-J CET and separate ICAR quota process under issuer rules; no current route guaranteed.",
+          "sources": [
+            {
+              "url": "https://skuast.org/admin/backend/news/1745841048Information%20Brochure%20CET%202025%2024.04.2025.pdf.pdf#page=33",
+              "label": "Historical 2025 undergraduate programme matrix, page 33"
+            }
+          ]
+        },
+        {
+          "title": "B.Tech. Biotechnology",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2025-26",
+          "scope": "Same SKUAST-Jammu historical matrix names Biotechnology separately and the brochure describes self-financing category. No fee figure, seat availability or current approval inferred.",
+          "route": "Historical SKUAST-J CET programme scope; check latest issuer rules.",
+          "sources": [
+            {
+              "url": "https://skuast.org/admin/backend/news/1745841048Information%20Brochure%20CET%202025%2024.04.2025.pdf.pdf#page=33",
+              "label": "Historical 2025 undergraduate programme matrix, page 33"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-C-C-43921",
+        "name": "Presidency College",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "website": "https://www.pcc.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      },
+      "profileSlug": "presidency-college-chennai",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/presidency-college-chennai/courses",
+        "sourceNote": "(IR-C-C-43921): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.C.A. Computer Application (Hearing Impaired only)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Issuer course table explicitly limits this B.C.A. listing to hearing-impaired students in Shift II. Do not present as an unrestricted general BCA offering. Intake cycle not stated.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://pcc.ac.in/Academia/CoursesOffered",
+              "label": "Presidency College course table"
+            }
+          ]
+        },
+        {
+          "title": "Master of Social Work (MSW)",
+          "level": "Postgraduate",
+          "duration": "4 semesters",
+          "cycle": null,
+          "scope": "Issuer postgraduate table lists programme and four semesters in Shift I; no dated intake or admission route stated.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://pcc.ac.in/Academia/CoursesOffered",
+              "label": "Presidency College postgraduate course table"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-C-C-41035",
+        "name": "Government Arts College",
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "website": "https://gacbe.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      },
+      "profileSlug": "government-arts-college-coimbatore",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/government-arts-college-coimbatore/courses",
+        "sourceNote": "(IR-C-C-41035): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. Computer Science",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Signed 2026–27 UG counselling document first-year table names programme, supported by issuer course list. No fee figures or course-specific counselling cutoff copied.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.gacbe.ac.in/pdf/Counselling%20Schedule%202026.pdf#page=2",
+              "label": "Historical 2026–27 first-year programme table, page 2"
+            },
+            {
+              "url": "https://gacbe.ac.in/ug-courses.html",
+              "label": "UG programme table"
+            }
+          ]
+        },
+        {
+          "title": "B.Sc. Information Technology",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Same 2026–27 first-year programme table explicitly names this separate award. No inference from a department alone or current application availability.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.gacbe.ac.in/pdf/Counselling%20Schedule%202026.pdf#page=2",
+              "label": "Historical 2026–27 first-year programme table, page 2"
+            },
+            {
+              "url": "https://gacbe.ac.in/ug-courses.html",
+              "label": "UG programme table"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

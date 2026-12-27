@@ -70,4 +70,33 @@ describe('admin table operational controls', () => {
         expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'View College A' })).toHaveAttribute('href', '/admin/rankings/a');
     });
+    it('clears committed page/filter selection including browser return and same visible IDs without remounting focus', () => {
+        const { rerender } = render(<DataTable {...base} />);
+        const search = screen.getByRole('textbox', { name: 'Search records' });
+        search.focus();
+        const select = () => screen.getByRole('checkbox', { name: 'Select College A' });
+        fireEvent.click(select());
+        fireEvent.change(screen.getByRole('combobox', { name: 'Bulk set status' }), { target: { value: 'inactive' } });
+        rerender(<DataTable {...base} page={2} rows={[{ _id: 'c', collegeName: 'College C' }]} />);
+        rerender(<DataTable {...base} />);
+        expect(select()).not.toBeChecked();
+        expect(screen.queryByRole('button', { name: 'Apply to selected' })).not.toBeInTheDocument();
+        fireEvent.click(select());
+        rerender(<DataTable {...base} filters={{ status: 'active' }} />);
+        expect(select()).not.toBeChecked();
+        expect(screen.getByRole('textbox', { name: 'Search records' })).toBe(search);
+        expect(mock.bulk).not.toHaveBeenCalled();
+    });
+    it('announces both first selection and clear via one persistent live region and never revives a revoked row', () => {
+        const { rerender, container } = render(<DataTable {...base} />);
+        const live = container.querySelector('[aria-live="polite"][aria-atomic="true"]');
+        expect(live).toHaveTextContent('No records selected');
+        fireEvent.click(screen.getByRole('checkbox', { name: 'Select College A' }));
+        expect(live).toHaveTextContent('1 selected on this page');
+        rerender(<DataTable {...base} rows={[{ ...base.rows[0], historicalRankingLocked: true }, base.rows[1]]} />);
+        expect(live).toHaveTextContent('No records selected');
+        rerender(<DataTable {...base} />);
+        expect(screen.getByRole('checkbox', { name: 'Select College A' })).not.toBeChecked();
+        expect(container.querySelector('[aria-live="polite"][aria-atomic="true"]')).toBe(live);
+    });
 });

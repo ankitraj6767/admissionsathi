@@ -8,7 +8,7 @@ const linkClass='inline-flex min-h-11 max-w-full items-center break-words text-x
 export function GeneralZeroLinkProgrammeReference({college,activeProgrammeCount,view}:{college:College;activeProgrammeCount:number|null;view:'courses'|'admissions'}){
     const match=matchGeneralZeroLinkProgrammeReference(college,activeProgrammeCount);
     if(!match)return null;
-    return <SectionCard title="Official university programme references" icon="BookOpenCheck">
+    return <SectionCard title={match.identity.sourceId.startsWith('IR-C-C-')?'Official institution programme references':'Official university programme references'} icon="BookOpenCheck">
         <div className="space-y-3">
             <p className="text-sm leading-relaxed text-ink-soft">Reviewed 28 December 2026 (India). These {match.programmes.length} selected institution-issued programme references supplement a profile with zero published programme records. They are separate from all-status catalogue relations and do not establish current admission availability, eligibility, fees, seats, or a live college-course relationship. Unspecified cycles and duration remain unverified.</p>
             <div className="grid min-w-0 gap-3 sm:grid-cols-2">{match.programmes.map(p=><article key={p.title} className="min-w-0 rounded-xl border border-line bg-white p-3">

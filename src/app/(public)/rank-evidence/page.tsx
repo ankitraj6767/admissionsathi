@@ -38,6 +38,7 @@ export default function RankEvidencePage() {
             <Link href="/comedk-gm-historical-drift" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Compare exact GM 2025–2026 historical rank changes →</Link>
             <Link href="/comedk-architecture-historical-ranks" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Separate COMEDK architecture, design and planning rank lists →</Link>
             <Link href="/nift-2023-historical-cmr" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore official NIFT 2023 historical CMR archive →</Link>
+            <Link href="/icar-ug-ap-2025-historical-cutoffs" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore ICAR UG 2025 Andhra Pradesh domicile First Round source cutoffs →</Link>
             <section aria-labelledby="other-rank-evidence">
                 <h2 id="other-rank-evidence" className="text-xl font-extrabold text-ink">Find evidence for your exam</h2>
                 <p className="mt-2 text-sm text-ink-soft">These are pathways to historical admission records or official criteria, not interchangeable trained marks-to-rank models.</p>

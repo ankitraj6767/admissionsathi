@@ -2,6 +2,8 @@ import 'server-only';
 import {createHash} from 'node:crypto';
 import raw from '../../data/verified/general-zero-link-programme-reference-r74.json';
 import raw2 from '../../data/verified/general-zero-link-programme-reference-r75.json';
+import raw3 from '../../data/verified/general-zero-link-programme-reference-r76.json';
+import ranked2 from '../../data/verified/nirf-2025-cohort-2.json';
 import ranked5 from '../../data/verified/nirf-2025-cohort-5.json';
 import ranked from '../../data/verified/nirf-2025-cohort-3.json';
 import nongovernment from '../../data/verified/official-nongovernment-institution-identities-1.json';
@@ -9,8 +11,10 @@ import {matchesReviewedInstitutionIdentity,rankedSourceMarker} from './reviewed-
 
 const digest='b7362b134c222c567facad30993c62843d4de48c611e7a0d83494b37782d1fce';
 const digest2='82b8e17ef3bd1087cd62331163f7df024265c23662333e7aed372d735b4317e5';
+const digest3='28e1f5e4a30da8ef48adb34fc45777b04786c07d061f496138d1ec7385924370';
 type Snapshot=typeof raw;
 type Snapshot2=typeof raw2;
+type Snapshot3=typeof raw3;
 type College={_id?:unknown;slug?:unknown;name:string;cityName?:string|null;stateName?:string|null;ownership?:string|null;status?:string;isDeleted?:boolean;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 const sourcePart=(u:string)=>new URL(u).hostname.replace(/^www\./,'');
 function assertIssuerSource(url:string,website:string){
@@ -55,15 +59,36 @@ export function validateGeneralZeroLinkProgrammeReference2(input:unknown):Snapsh
     }
     return structuredClone(raw2);
 }
+export function validateGeneralZeroLinkProgrammeReference3(input:unknown):Snapshot3{
+    const serialized=JSON.stringify(input);
+    if(!serialized||createHash('sha256').update(serialized).digest('hex')!==digest3)throw Error('Reviewed general programme snapshot cohort 3 differs');
+    const ids=new Set([...raw.institutions,...raw2.institutions].map(g=>g.identity.sourceId));
+    const slugs=new Set([...raw.institutions,...raw2.institutions].map(g=>g.profileSlug));
+    for(const {identity:i,profileSlug,publicEvidence:e,programmes} of raw3.institutions){
+        const identities=[...ranked2.institutions,...ranked5.institutions].filter(x=>x.sourceId===i.sourceId);
+        if(identities.length!==1||!Object.entries(i).every(([k,v])=>identities[0][k as keyof typeof identities[0]]===v)||ids.has(i.sourceId)||slugs.has(profileSlug))throw Error('Reviewed cohort 3 institution identity differs');
+        ids.add(i.sourceId);slugs.add(profileSlug);
+        if(e.sourceNote!==rankedSourceMarker(i.sourceId,i.rankingSource)||e.publishedProgrammeCount!==0||e.coursesUrl!=='https://admissionsathi-sepia.vercel.app/colleges/'+profileSlug+'/courses')throw Error('Public cohort 3 profile reference differs');
+        const titles=new Set<string>();
+        for(const p of programmes){
+            if(titles.has(p.title)||!p.sources.length)throw Error('Duplicate or absent programme source');
+            titles.add(p.title);
+            for(const s of p.sources)assertIssuerSource(s.url,i.website);
+        }
+    }
+    return structuredClone(raw3);
+}
 let reviewed:Snapshot|null=null;
 try{reviewed=validateGeneralZeroLinkProgrammeReference(raw);}catch{/* fail closed */}
 let reviewed2:Snapshot2|null=null;
 try{reviewed2=validateGeneralZeroLinkProgrammeReference2(raw2);}catch{/* fail closed */}
+let reviewed3:Snapshot3|null=null;
+try{reviewed3=validateGeneralZeroLinkProgrammeReference3(raw3);}catch{/* fail closed */}
 /** Only the exact published profile with a known zero published programme count;
  * not a claim that all-status stored relations are absent. No additional read. */
 export function matchGeneralZeroLinkProgrammeReference(college:College,activeProgrammeCount:number|null){
     if(activeProgrammeCount!==0||!college._id||college.status!=='published'||college.isDeleted!==false)return null;
-    const matches=[...(reviewed?.institutions??[]),...(reviewed2?.institutions??[])].filter(({identity:i,profileSlug,publicEvidence:e})=>college.slug===profileSlug&&matchesReviewedInstitutionIdentity(college,i,e.sourceNote)&&
+    const matches=[...(reviewed?.institutions??[]),...(reviewed2?.institutions??[]),...(reviewed3?.institutions??[])].filter(({identity:i,profileSlug,publicEvidence:e})=>college.slug===profileSlug&&matchesReviewedInstitutionIdentity(college,i,e.sourceNote)&&
         ('rankingSource' in i&&i.rankingSource?true:college.dataSourceNote===e.sourceNote));
     return matches.length===1?matches[0]:null;
 }

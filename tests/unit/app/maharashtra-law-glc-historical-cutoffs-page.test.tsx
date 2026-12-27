@@ -5,6 +5,11 @@ import Page from '@/app/(public)/maharashtra-law-glc-historical-cutoffs/page';
 describe('Exact GLC historical law cutoff page',()=>{
  it('renders all exact source table rows, limited scope disclosure and observed source links',async()=>{
   render(await Page({searchParams:Promise.resolve({division:'2401710112',round:'1'})}));
+  expect(screen.getByRole('link',{name:/Jump to local cutoff comparison/})).toHaveAttribute('href','#glc-local-comparison');
+  expect(screen.getByRole('region',{name:'Inspect one exact printed cutoff cell locally'})).toHaveAttribute('tabindex','-1');
+  expect(screen.getByText('Active source: Round-I · 2401710112 · LL.B. (3 Yrs.), Government, English, Co-Education')).toBeInTheDocument();
+  expect(screen.getByRole('region',{name:'Exact captured source table'})).toHaveAttribute('tabindex','-1');
+  expect(screen.getByRole('link',{name:/Return to exact source table/})).toHaveAttribute('href','#glc-source-table');
   expect(screen.getAllByRole('article')).toHaveLength(11);expect(screen.getByText('99.7157637(MH - 175)')).toBeInTheDocument();
   expect(screen.getByRole('link',{name:/Official 3-year cutoff form/})).toHaveAttribute('href','https://llb3cap26.mahacet.org/Public/InstituteWiseCutOffList.aspx');
   expect(screen.getByText(/same printed 84.5432323 score/)).toBeInTheDocument();expect(screen.getByText(/not a statewide download/)).toBeInTheDocument();
@@ -12,7 +17,7 @@ describe('Exact GLC historical law cutoff page',()=>{
  it('exact five-year self-financed source and unsupported scope fail closed',async()=>{
   const {unmount}=render(await Page({searchParams:Promise.resolve({division:'2401310212',round:'3'})}));
   expect(screen.getAllByRole('article')).toHaveLength(3);expect(screen.getByText('99.3639014(MH - 1)')).toBeInTheDocument();unmount();
-  render(await Page({searchParams:Promise.resolve({division:'2401710112',round:'4'})}));expect(screen.getByText(/Invalid or unsupported source scope/)).toBeInTheDocument();expect(screen.queryAllByRole('article')).toHaveLength(0);
+  render(await Page({searchParams:Promise.resolve({division:'2401710112',round:'4'})}));expect(screen.getByText(/Invalid or unsupported source scope/)).toBeInTheDocument();expect(screen.queryAllByRole('article')).toHaveLength(0);expect(screen.queryByRole('link',{name:/Jump to local cutoff comparison/})).not.toBeInTheDocument();
  });
  it('local exact row/seat/metric confirmation, no form/network/URL/storage, blank and zero withholding',async()=>{
   const f=vi.spyOn(globalThis,'fetch'),s=vi.spyOn(Storage.prototype,'setItem');

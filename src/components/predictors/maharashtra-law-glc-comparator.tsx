@@ -1,16 +1,16 @@
 'use client';
 import {useState} from 'react';
-import {LAW_GLC_CELL_COLUMNS,parseGlcCell,parseGlcRank,parseGlcScore,compareGlcCell} from '@/lib/maharashtra-law-glc-scope';
-type Props={rows:string[][]};
-export function GlcCutoffComparator({rows}:Props){
+import {LAW_GLC_CELL_COLUMNS,LAW_GLC_DIVISION_LABELS,LAW_GLC_ROUND_LABELS,type LawGlcScope,parseGlcCell,parseGlcRank,parseGlcScore,compareGlcCell} from '@/lib/maharashtra-law-glc-scope';
+type Props={rows:string[][];scope:LawGlcScope};
+export function GlcCutoffComparator({rows,scope}:Props){
  const [row,setRow]=useState(''),[column,setColumn]=useState(''),[metric,setMetric]=useState<'rank'|'score'|''>(''),[value,setValue]=useState(''),[confirmed,setConfirmed]=useState(false);
  const selected=row!==''&&column!==''?rows[Number(row)]?.[Number(column)+3]:undefined,cell=selected?parseGlcCell(selected):null,quota=row!==''?rows[Number(row)]?.[1]:'';
  const usable=cell?.status==='printed'&&cell.rank>0&&['MS','MH','OMS'].includes(quota),valid=metric==='rank'?parseGlcRank(value)!==null:metric==='score'?parseGlcScore(value)!==null:false;
  const result=selected?compareGlcCell(selected,quota,metric,value,confirmed):null;
  const ctrl='min-h-12 min-w-0 rounded-xl border border-line bg-card px-3 focus-visible:ring-2 focus-visible:ring-navy-500';
  function change(){setConfirmed(false);setValue('');setMetric('');}
- return <section className="rounded-2xl border border-line bg-card p-4 sm:p-6" aria-labelledby="glc-compare">
- <h2 id="glc-compare" className="text-xl font-extrabold text-ink">Inspect one exact printed cutoff cell locally</h2><p className="mt-2 text-sm text-ink-soft">Choose the literal quota/category row and seat column, then optionally inspect either the printed score or merit number in this exact historical division and round. No general rank prediction or admission decision. Your values stay only in browser state.</p><div className="mt-4 grid gap-3 sm:grid-cols-2">
+ return <section id="glc-local-comparison" tabIndex={-1} className="scroll-mt-28 rounded-2xl border border-line bg-card p-4 focus-visible:outline-2 focus-visible:outline-navy-600 sm:p-6" aria-labelledby="glc-compare">
+ <h2 id="glc-compare" className="text-xl font-extrabold text-ink">Inspect one exact printed cutoff cell locally</h2><p className="mt-2 break-words text-sm font-bold text-ink [overflow-wrap:anywhere]">Active source: {LAW_GLC_ROUND_LABELS[scope.round]} · {scope.division} · {LAW_GLC_DIVISION_LABELS[scope.division]}</p><a href="#glc-source-table" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline focus-visible:outline-2 focus-visible:outline-navy-600">Return to exact source table ↑</a><p className="mt-2 text-sm text-ink-soft">Choose the literal quota/category row and seat column, then optionally inspect either the printed score or merit number in this exact historical division and round. No general rank prediction or admission decision. Your values stay only in browser state.</p><div className="mt-4 grid gap-3 sm:grid-cols-2">
  <label className="grid gap-1 text-sm font-bold">Printed quota and category<select className={ctrl} value={row} onChange={e=>{setRow(e.target.value);setColumn('');change();}}><option value="">Select exact source row</option>{rows.map((r,i)=><option value={i} key={r[1]+'|'+r[2]}>{r[1]} · {r[2]}</option>)}</select></label>
  <label className="grid gap-1 text-sm font-bold">Printed seat column<select className={ctrl} value={column} disabled={row===''} onChange={e=>{setColumn(e.target.value);change();}}><option value="">Select column</option>{LAW_GLC_CELL_COLUMNS.map((c,i)=><option key={c} value={i}>{c}</option>)}</select></label>
  {selected&&<p className="rounded-xl bg-muted p-3 text-sm font-semibold sm:col-span-2">Printed cell: {selected}. {cell?.status==='blank'?'Not reported. No comparison.':usable?'Exact source value only.':'Rank zero or unsupported source quota; comparison withheld.'}</p>}

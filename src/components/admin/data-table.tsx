@@ -94,7 +94,21 @@ export function DataTable({
     const isClosedRow = (row: Record<string, unknown>) => resourceKey === 'users' && row.closedAccount === true;
     const isHistoricalRanking = (row: Record<string, unknown>) => resourceKey === 'rankings' && row.historicalRankingLocked === true;
     const rowIds = rows.filter(row => !isClosedRow(row) && !isHistoricalRanking(row)).map((row) => String(row._id));
-    const selectedIds = bulkEnabled ? selected.filter((id) => rowIds.includes(id)) : [];
+    // The same mounted table can receive a different committed result from
+    // pagination links, browser history or permission/record changes. Never
+    // revive a bulk selection from an older result, even if its IDs reappear.
+    const selectionScope = JSON.stringify([
+        resourceKey, page, pageSize, filters.q ?? '', filters.status ?? '',
+        filters.sort ?? '', filters.order ?? '', bulkEnabled, bulkStatusOptions, rowIds,
+    ]);
+    const [previousSelectionScope, setPreviousSelectionScope] = useState(selectionScope);
+    if (previousSelectionScope !== selectionScope) {
+        setPreviousSelectionScope(selectionScope);
+        setSelected([]);
+        setBulkStatus('');
+        setNotice(null);
+    }
+    const selectedIds = bulkEnabled && previousSelectionScope === selectionScope ? selected.filter((id) => rowIds.includes(id)) : [];
     const allSelected = rowIds.length > 0 && selectedIds.length === rowIds.length;
     const columnCount = columns.length + (bulkEnabled ? 1 : 0) + 1;
 
@@ -155,10 +169,11 @@ export function DataTable({
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-page/30 px-3 py-2 text-xs text-ink-soft">
                 <span>{total.toLocaleString('en-IN')} matching record{total === 1 ? '' : 's'} · {sorted ? 'Sorted by ' + sorted.label + ' (' + (filters.order === 'desc' ? 'descending' : 'ascending') + ')' : 'Default order'}</span>
+                {bulkEnabled ? <span className="sr-only" aria-live="polite" aria-atomic="true">{selectedIds.length ? selectedIds.length + ' selected on this page' : 'No records selected'}</span> : null}
                 {sorted ? <button type="button" onClick={() => navigate((params) => { params.delete('sort'); params.delete('order'); })} className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline lg:min-h-0">Reset sort</button> : null}
             </div>
             {bulkEnabled && selectedIds.length > 0 ? <div className="flex flex-wrap items-center gap-2 border-b border-orange-100 bg-orange-50 px-3 py-2">
-                <span aria-live="polite" className="text-xs font-bold text-orange-700">{selectedIds.length} selected on this page</span>
+                <span className="text-xs font-bold text-orange-700">{selectedIds.length} selected on this page</span>
                 <select aria-label="Bulk set status" value={bulkStatus} onChange={(event) => setBulkStatus(event.target.value)} disabled={pending}
                     className="h-11 max-w-full rounded-xl border border-orange-200 lg:h-9 bg-white px-2 text-xs"><option value="">Choose status…</option>{bulkStatusOptions.map((status) => <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>)}</select>
                 <Button type="button" size="sm" className="h-11 lg:h-9" onClick={applyBulk} disabled={!bulkStatus || pending}>Apply to selected</Button>
