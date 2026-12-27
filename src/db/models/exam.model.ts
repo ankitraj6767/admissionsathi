@@ -1,6 +1,7 @@
 import 'server-only';
 import { Schema, type Model, type Types } from 'mongoose';
 import { EXAM_CATEGORIES, EXAM_LEVELS, EXAM_MODES } from '@/config/constants';
+import {examSourceIdentityMatchesRecord,type ExamSourceIdentityDraft} from '@/lib/exam-source-identity-provenance';
 import {
     auditPlugin,
     baseSchemaOptions,
@@ -25,6 +26,8 @@ export interface ExamDoc {
     shortName: string;
     slug: string;
     slugHistory: { slug: string; changedAt: Date }[];
+    /** Optional exact reviewed pilot provenance; no generic publication path. */
+    sourceIdentityDraft?: ExamSourceIdentityDraft;
     conductingBody: string;
     level: string;
     category: string;
@@ -88,6 +91,13 @@ const examSchema = new Schema<ExamDoc>(
         shortName: { type: String, required: true, trim: true, maxlength: 40, index: true },
         slug: { ...slugField, unique: true },
         slugHistory: { type: [slugHistorySchema], default: [] },
+        sourceIdentityDraft: {
+            type: Schema.Types.Mixed, immutable: true, default: undefined,
+            validate: { validator: function(this: ExamDoc & {isNew?:boolean}, value:unknown){
+                return examSourceIdentityMatchesRecord(value,this as unknown as Record<string,unknown>)&&
+                    (this.isNew?this.status==='in_review':['draft','in_review','archived'].includes(this.status))&&this.publishedAt===undefined;
+            },message:'Invalid exact reviewed exam identity draft provenance.' },
+        },
         conductingBody: { type: String, required: true, trim: true, maxlength: 200 },
         level: { type: String, enum: EXAM_LEVELS, required: true, index: true },
         category: { type: String, enum: EXAM_CATEGORIES, required: true, index: true },

@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-P-C-35006",
+        "name": "JSS College of Pharmacy",
+        "city": "Ooty",
+        "state": "Tamil Nadu",
+        "website": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-home.html",
+        "ownership": "Private",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+      },
+      "profileSlug": "jss-college-of-pharmacy-ooty",
+      "programmes": [
+        {
+          "title": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Pharmacy (Lateral Entry)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Pharmacy Practice (B.Pharm Practice)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "Diploma in Pharmacy (D. Pharm)",
+          "level": "Diploma",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmacology",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmacognosy",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmaceutical Chemistry",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmaceutical Analysis",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmacy Practice",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Industrial Pharmacy",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmaceutical Regulatory Affairs",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmaceutical Quality Assurance",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmaceutics",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Pharm - Pharmaceutical Biotechnology",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-academics.html",
+              "label": "Ooty campus academic programme list",
+              "sha256": "ff5a105e161e9c560d9d068d6962ee8ecb006d9bc83f49540dd62d2de001007f",
+              "pages": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-S-58036",
+        "name": "National Institute Of Pharmaceutical Education And Research Hajipur",
+        "city": "Hajipur",
+        "state": "Bihar",
+        "website": "https://niperhajipur.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+      },
+      "profileSlug": "national-institute-of-pharmaceutical-education-and-research-hajipur-hajipur",
+      "programmes": [
+        {
+          "title": "M. Pharm. in Pharmacy Practice",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.S. (Pharm.) in Pharmacology & Toxicology",
+          "level": "Postgraduate",
+          "duration": "2 years (4 semesters)",
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/department-of-pharmacology-and-toxicology/",
+              "label": "Department programme duration",
+              "sha256": "1b6e656c82ffce9907d35d747e6fa04795d98467a8c31059b1b51a584fc4ea41",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.S. (Pharm.) in Pharmaceutical Analysis",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.S. (Pharm.) in Pharmaceutics",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Tech. in Biotechnology",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Tech. in Biopharmaceuticals",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.S. (Pharm.) in Pharmaceutical Regulatory Science",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2026–27 historical programme list",
+          "route": "Institution admission page names NIPER JEE; check archived cycle-specific qualification and admission route. No individual eligibility inference.",
+          "sources": [
+            {
+              "url": "https://niperhajipur.ac.in/about-niper/",
+              "label": "2026–27 academic programme list",
+              "sha256": "2e7a60d94d93e12ed265bbfd50b7c69acfe76daa100af301b0351d81630664d9",
+              "pages": []
+            },
+            {
+              "url": "https://niperhajipur.ac.in/admission/",
+              "label": "General admission page and 2026 cohort notices",
+              "sha256": "5d86113eaa48ebcc1477da7d5ee474671f047512939d7974660333c51b9f7c50",
+              "pages": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0085",
+        "name": "Guru Ghasidas Vishwavidyalaya",
+        "city": "Bilaspur",
+        "state": "Chhattisgarh",
+        "website": "https://ggu.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+      },
+      "profileSlug": "guru-ghasidas-vishwavidyalaya-bilaspur",
+      "programmes": [
+        {
+          "title": "B. Pharm.",
+          "level": "Undergraduate",
+          "duration": "8 semesters",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://ggu.ac.in/department/pharmacy/programs/",
+              "label": "Department programme and duration list",
+              "sha256": "ec97f1da9d915f8bfb89a474094b01202329214e2b6f8ef402609b221f51e0f0",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "D. Pharm.",
+          "level": "Diploma",
+          "duration": "2 years",
+          "cycle": "2026–27 historical admission notice",
+          "route": "University notice specifies CUET UG 2026 for Diploma in Pharmacy.",
+          "sources": [
+            {
+              "url": "https://ggu.ac.in/department/pharmacy/programs/",
+              "label": "Department programme and duration list",
+              "sha256": "ec97f1da9d915f8bfb89a474094b01202329214e2b6f8ef402609b221f51e0f0",
+              "pages": []
+            },
+            {
+              "url": "https://ggu.ac.in/media/notices/cuet-ug-2026-admission-notice-courses-etc/CUET_UG_Admission_Notice_2026_8.1.26.pdf",
+              "label": "CUET UG 2026–27 university notice",
+              "sha256": "5901faa0af5d2cf90a2ecdf44a550b8e52e990605ad6cbf91e9e835ac01aea80",
+              "pages": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "title": "M. Pharm. (Pharmaceutics)",
+          "level": "Postgraduate",
+          "duration": "4 semesters",
+          "cycle": null,
+          "route": "Undated department page mentions valid GPAT score or VET for non-GPAT candidates; confirm the current admission cycle.",
+          "sources": [
+            {
+              "url": "https://ggu.ac.in/department/pharmacy/programs/",
+              "label": "Department programme and duration list",
+              "sha256": "ec97f1da9d915f8bfb89a474094b01202329214e2b6f8ef402609b221f51e0f0",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M. Pharm. (Pharm. Chemistry)",
+          "level": "Postgraduate",
+          "duration": "4 semesters",
+          "cycle": null,
+          "route": "Undated department page mentions valid GPAT score or VET for non-GPAT candidates; confirm the current admission cycle.",
+          "sources": [
+            {
+              "url": "https://ggu.ac.in/department/pharmacy/programs/",
+              "label": "Department programme and duration list",
+              "sha256": "ec97f1da9d915f8bfb89a474094b01202329214e2b6f8ef402609b221f51e0f0",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M. Pharm. (Pharmacology)",
+          "level": "Postgraduate",
+          "duration": "4 semesters",
+          "cycle": null,
+          "route": "Undated department page mentions valid GPAT score or VET for non-GPAT candidates; confirm the current admission cycle.",
+          "sources": [
+            {
+              "url": "https://ggu.ac.in/department/pharmacy/programs/",
+              "label": "Department programme and duration list",
+              "sha256": "ec97f1da9d915f8bfb89a474094b01202329214e2b6f8ef402609b221f51e0f0",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M. Pharm. (Pharmacognosy)",
+          "level": "Postgraduate",
+          "duration": "4 semesters",
+          "cycle": null,
+          "route": "Undated department page mentions valid GPAT score or VET for non-GPAT candidates; confirm the current admission cycle.",
+          "sources": [
+            {
+              "url": "https://ggu.ac.in/department/pharmacy/programs/",
+              "label": "Department programme and duration list",
+              "sha256": "ec97f1da9d915f8bfb89a474094b01202329214e2b6f8ef402609b221f51e0f0",
+              "pages": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-C-30858",
+        "name": "Goa College of Pharmacy",
+        "city": "Panaji",
+        "state": "Goa",
+        "website": "https://gcp.goa.gov.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+      },
+      "profileSlug": "goa-college-of-pharmacy-panaji",
+      "programmes": [
+        {
+          "title": "Diploma of Pharmacy",
+          "level": "Diploma",
+          "duration": "2 years",
+          "cycle": null,
+          "route": "Institution lists Directorate of Technical Education, Goa as admission authority.",
+          "sources": [
+            {
+              "url": "https://gcp.goa.gov.in/courses/",
+              "label": "Institution course table and admission authority",
+              "sha256": "8d87c91bf344ca10d6ec3e20624c86605abb0cdadbee327e2e5be310a93db7e2",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Pharmacy",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "cycle": null,
+          "route": "Institution lists Directorate of Technical Education, Goa as admission authority.",
+          "sources": [
+            {
+              "url": "https://gcp.goa.gov.in/courses/",
+              "label": "Institution course table and admission authority",
+              "sha256": "8d87c91bf344ca10d6ec3e20624c86605abb0cdadbee327e2e5be310a93db7e2",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "Master of Pharmacy in Pharmaceutical Quality Assurance",
+          "level": "Postgraduate",
+          "duration": "24 months",
+          "cycle": "2026–27 historical prospectus",
+          "route": "College prospectus refers to qualifying GPAT 2025/2026 and explicitly notes non-GPAT merit consideration when GPAT-qualified candidates are unavailable. Check full applicant-specific rules.",
+          "sources": [
+            {
+              "url": "https://gcp.goa.gov.in/wp-content/uploads/2026/06/M.-Pharm.-Prospectus-2026-2027.pdf",
+              "label": "M.Pharm 2026–27 prospectus",
+              "sha256": "d94352b572db642d1d1116b7bb746c5a6e09ad964a537efb14781cf3e64ae72c",
+              "pages": [
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Master of Pharmacy in Pharmacology",
+          "level": "Postgraduate",
+          "duration": "24 months",
+          "cycle": "2026–27 historical prospectus",
+          "route": "College prospectus refers to qualifying GPAT 2025/2026 and explicitly notes non-GPAT merit consideration when GPAT-qualified candidates are unavailable. Check full applicant-specific rules.",
+          "sources": [
+            {
+              "url": "https://gcp.goa.gov.in/wp-content/uploads/2026/06/M.-Pharm.-Prospectus-2026-2027.pdf",
+              "label": "M.Pharm 2026–27 prospectus",
+              "sha256": "d94352b572db642d1d1116b7bb746c5a6e09ad964a537efb14781cf3e64ae72c",
+              "pages": [
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Master of Pharmacy in Pharmacognosy",
+          "level": "Postgraduate",
+          "duration": "24 months",
+          "cycle": "2026–27 historical prospectus",
+          "route": "College prospectus refers to qualifying GPAT 2025/2026 and explicitly notes non-GPAT merit consideration when GPAT-qualified candidates are unavailable. Check full applicant-specific rules.",
+          "sources": [
+            {
+              "url": "https://gcp.goa.gov.in/wp-content/uploads/2026/06/M.-Pharm.-Prospectus-2026-2027.pdf",
+              "label": "M.Pharm 2026–27 prospectus",
+              "sha256": "d94352b572db642d1d1116b7bb746c5a6e09ad964a537efb14781cf3e64ae72c",
+              "pages": [
+                2,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Master of Pharmacy in Pharmaceutical Chemistry",
+          "level": "Postgraduate",
+          "duration": "24 months",
+          "cycle": "2026–27 historical prospectus",
+          "route": "College prospectus refers to qualifying GPAT 2025/2026 and explicitly notes non-GPAT merit consideration when GPAT-qualified candidates are unavailable. Check full applicant-specific rules.",
+          "sources": [
+            {
+              "url": "https://gcp.goa.gov.in/wp-content/uploads/2026/06/M.-Pharm.-Prospectus-2026-2027.pdf",
+              "label": "M.Pharm 2026–27 prospectus",
+              "sha256": "d94352b572db642d1d1116b7bb746c5a6e09ad964a537efb14781cf3e64ae72c",
+              "pages": [
+                2,
+                4
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { PharmacyRankedProgrammeReference } from '@/components/colleges/pharmacy-ranked-programme-reference';
 import { UniversityHyderabadProgrammeReview } from '@/components/colleges/university-hyderabad-programme-review';
 import { RankedProgrammeFeeReview } from '@/components/colleges/ranked-programme-fee-review';
 import { RlbcauUgProgrammeEvidence } from '@/components/colleges/rlbcau-ug-programme-evidence';
@@ -81,6 +82,7 @@ export default async function CollegeAdmissionsPage({
             <NmcPgProgrammeEvidence college={college} view="admissions" />
             <ManagementProgrammeEvidence college={college} view="admissions" />
             <RankedProgrammeFeeReview college={college} view="admissions" activeProgrammeCount={courseResult.status === "fulfilled" ? courses.length : null} />
+            <PharmacyRankedProgrammeReference college={college} view="admissions" activeProgrammeCount={courseResult.status === "fulfilled" ? courses.length : null} />
             <LawProgrammeEvidenceCohort2 college={college} view="admissions" />
             <PharmacyAlliedProgrammeEvidence college={college} view="admissions" />
             <DesignAgricultureProgrammeEvidence college={college} view="admissions" />

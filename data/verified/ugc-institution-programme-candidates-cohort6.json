@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026–27 / 2027–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "NLU Tripura and PEC issuer PINs differ from registry; same exact locality shown. RPNLUP temporary and other university addresses explicitly distinguished. NLU Meghalaya domicile and non-domicile routes kept separate. KIET and MITS current university identities verified; common Jaypee counselling not treated as shared institution. No candidate results.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-1203",
+      "registryRowId": "1203",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "1203",
+        "National Law University Tripura",
+        "Narsingarh,Tripura",
+        "799 009",
+        "Tripura",
+        "2(f)",
+        "State",
+        "https://www.nlutripura.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "National Law University Tripura",
+      "city": "Agartala",
+      "state": "Tripura",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://nlutripura.ac.in/",
+      "locationSource": "https://nlutripura.ac.in/wp-content/uploads/2026/04/SNIQ.pdf#page=1",
+      "locationNote": "Narsingarh, Agartala, West Tripura. Registrar’s April 2026 notice confirms the same locality but PIN 799015 differs from UGC snapshot 799009; raw row remains unchanged.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.A.LL.B. (Hons.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://nlutripura.ac.in/ug-pg-admission-for-ay-2026-27/",
+          "scope": "Exact UG admission cycle page; not a current seat or cutoff claim.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "CLAT 2026, subject to published eligibility and counselling.",
+          "additionalSources": [
+            "https://nlutripura.ac.in/undergraduate-programme/"
+          ]
+        },
+        {
+          "title": "LL.M.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://nlutripura.ac.in/ug-pg-admission-for-ay-2026-27/",
+          "scope": "Exact PG admission cycle page; specialisations are not separate programmes.",
+          "durationLabel": "1 year",
+          "admissionRouteNote": "CLAT 2026, subject to published eligibility and counselling.",
+          "additionalSources": [
+            "https://nlutripura.ac.in/postgraduate-programme/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1322",
+      "registryRowId": "1322",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "1322",
+        "Dr. Rajendra Prasad National Law University",
+        "Gaddopur, Phaphamau, Prayagraj",
+        "211013",
+        "Uttar Pradesh",
+        "2(f)",
+        "State",
+        "https://www.rpnlup.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dr. Rajendra Prasad National Law University",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.rpnlup.ac.in/",
+      "locationSource": "https://www.rpnlup.ac.in/contact/",
+      "locationNote": "Registry Gaddopur, Phaphamau 211013 matches issuer’s current temporary address. Gram Devghat 211011 is the separately listed university address; no relocation date inferred.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.rpnlup.ac.in/information-about-admission-for-the-academic-year-2025-26/",
+          "scope": "January 12, 2026 notice title and body explicitly state 2026–27 despite legacy 2025-26 URL slug.",
+          "admissionRouteNote": "CLAT UG 2026."
+        },
+        {
+          "title": "LL.M. (Public Law)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.rpnlup.ac.in/information-about-admission-for-the-academic-year-2025-26/",
+          "scope": "Same issuer notice names distinct postgraduate award.",
+          "durationLabel": "1 year",
+          "admissionRouteNote": "CLAT PG 2026.",
+          "additionalSources": [
+            "https://www.rpnlup.ac.in/notification-for-the-ll-m-in-public-law-one-year-programme-through-spot-admission/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1016",
+      "registryRowId": "1016",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "1016",
+        "Dr. B.R. Ambedkar National Law University",
+        "Dr. B.R. Ambedkar National Law University, Plot No. 5, Rajiv Gandhi Education City (RGEC), National Capital Region, P.O. Rai, Sonipat, HaryanaSonipat,",
+        "131029",
+        "Haryana",
+        "2(f)",
+        "State",
+        "http://dbranlu.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dr. B.R. Ambedkar National Law University",
+      "city": "Sonepat",
+      "state": "Haryana",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.dbranlu.ac.in/",
+      "locationSource": "https://www.dbranlu.ac.in/contact-us",
+      "locationNote": "Plot 5, Rajiv Gandhi Education City, Rai, Sonepat 131029; not similarly named universities.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dbranlu.ac.in/ballbhons",
+          "scope": "Program-specific admissions notice page.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "CLAT 2026 general route; separate NRI and other rules apply.",
+          "additionalSources": [
+            "https://dbranlu.ac.in/ACADEMICS/ba_llb_eligibility"
+          ]
+        },
+        {
+          "title": "B.B.A. LL.B. (Hons.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dbranlu.ac.in/bballbhons",
+          "scope": "Separate programme notice, not a B.A. LL.B. synonym.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "CLAT 2026 under the programme admission notice.",
+          "additionalSources": [
+            "https://dbranlu.ac.in/pdf/Admission%20Notification%20B.B.A.%20LL.B.%20%28Hons.%29%202026-27%20190626.pdf#page=2"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1260",
+      "registryRowId": "1260",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "1260",
+        "The National Law University of Meghalaya",
+        "Mayurbhanj Complex, Nongthymmai, Shillong",
+        "793014",
+        "Meghalaya",
+        "2(f)",
+        "State",
+        "https://www.nlumeg.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The National Law University of Meghalaya",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://nlumeg.ac.in/",
+      "locationSource": "https://nlumeg.ac.in/contact-us",
+      "locationNote": "Mayurbhanj Complex, Nongthymmai, Shillong 793014; source matches registry.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Arts (Policy Science) and Bachelor of Laws (Honours)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://nlumeg.ac.in/content?q=undergradaute-admissions",
+          "scope": "March 30, 2026 issuer UG admissions page. Separate domicile paths, not central consortium counselling.",
+          "admissionRouteNote": "Non-domicile: CLAT 2026 and university-managed counselling; Meghalaya domicile: MEG UAT. Shortlisted candidates proceed to the stated interview."
+        },
+        {
+          "title": "Bachelor of Business Administration (FinTech) and Bachelor of Laws (Honours)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://nlumeg.ac.in/content?q=undergradaute-admissions",
+          "scope": "Same issuer UG admissions page, distinct degree award.",
+          "admissionRouteNote": "Non-domicile: CLAT 2026 and university-managed counselling; Meghalaya domicile: MEG UAT. Shortlisted candidates proceed to the stated interview."
+        },
+        {
+          "title": "Bachelor of Science (Data Science) and Bachelor of Laws (Honours)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://nlumeg.ac.in/content?q=undergradaute-admissions",
+          "scope": "Same issuer UG admissions page, distinct degree award.",
+          "admissionRouteNote": "Non-domicile: CLAT 2026 and university-managed counselling; Meghalaya domicile: MEG UAT. Shortlisted candidates proceed to the stated interview."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1415",
+      "registryRowId": "1415",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "1415",
+        "Krishna Institute of Engineering & Technology (KIET)",
+        "Ghaziabad, Delhi-NCR, Ghaziabad-Meerut Road, Ghaziabad",
+        "201206",
+        "Uttar Pradesh",
+        "Section-III",
+        "Deemed to be Universities",
+        "https://www.kiet.edu/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Krishna Institute of Engineering & Technology (KIET)",
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://www.kiet.edu/",
+      "locationSource": "https://www.kiet.edu/contact-us/",
+      "locationNote": "Ghaziabad–Meerut Road, Ghaziabad 201206; deemed university issuer, not Gurgaon office.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.kiet.edu/admissions/KEE/",
+          "scope": "Issuer explicitly announces continuation of new three-route B.Tech admission policy for 2027–28 after leaving AKTU–UPTAC counselling.",
+          "admissionRouteNote": "Class XII PCM percentage or JEE Main percentile threshold, or KEE merit list. No branch cutoff or seat promise inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1410",
+      "registryRowId": "1410",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "1410",
+        "Madanapalle Institute of Technology & Science (MITS )",
+        "Angallu, Madanapalle",
+        "517325",
+        "Andhra Pradesh",
+        "Section-III",
+        "Deemed to be Universities",
+        "https://mits.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Madanapalle Institute of Technology & Science",
+      "city": "Madanapalle",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://mits.ac.in/",
+      "locationSource": "https://mits.ac.in/contactus",
+      "locationNote": "Angallu area, Madanapalle 517325; issuer describes transition from autonomous institute to deemed university. Distinct from Madhav Institute Gwalior and MIT ADT Pune.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mits.ac.in/national-admissions-procedure",
+          "scope": "Regular national admission policy names degree; separate branch and lateral-entry routes not treated as new degrees.",
+          "admissionRouteNote": "MITSUCET, JEE, other national/state entrance tests or qualifying marks, per issuer policy."
+        },
+        {
+          "title": "MBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mits.ac.in/national-admissions-procedure",
+          "scope": "Same dated policy names postgraduate award.",
+          "admissionRouteNote": "CAT, MAT, other national/state tests, MITSUCET or undergraduate merit, subject to policy."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-440",
+      "registryRowId": "440",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "440",
+        "Jaypee University of Engineering & Technology",
+        "Raghogarh, Guna MPRaghogarhDistt, Guna",
+        "473226",
+        "Madhya Pradesh",
+        "2(f)",
+        "Private",
+        "http://www.juet.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Jaypee University of Engineering & Technology",
+      "city": "Guna",
+      "state": "Madhya Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.juet.ac.in/",
+      "locationSource": "https://www.juet.ac.in/jaypee/admission",
+      "locationNote": "Raghogarh, Guna 473226; JUET campus only. Common Jaypee counselling includes other independently named institutions; those are excluded.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/JUET-SupplAdmbrochure2026.pdf#page=7",
+          "scope": "JUET-specific 2026 admission brochure distinguishes JEE Main and 10+2 merit based admissions. No branch-specific award or cutoff guessed.",
+          "admissionRouteNote": "JEE Main or Class XII merit under distinct counselling procedures."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-747",
+      "registryRowId": "747",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "747",
+        "Madan Mohan Malaviya University of Technology",
+        "Deoria Road Gorakhpur",
+        "273010",
+        "Uttar Pradesh",
+        "2(f) & 12B",
+        "State",
+        "http://www.mmmut.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Madan Mohan Malaviya University of Technology",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://mmmut.ac.in/",
+      "locationSource": "https://mmmut.ac.in/Contact_Us",
+      "locationNote": "Deoria Road, Gorakhpur, exact university identity only.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mmmut.ac.in/pdf/PGAdmissionBrochure-2026-27.pdf",
+          "scope": "2026–27 postgraduate admission brochure names MBA under Management Studies; no general exam route inferred from undated older policy.",
+          "durationLabel": "2 years"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1208",
+      "registryRowId": "1208",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "registryRawRow": [
+        "1208",
+        "University of Visvesvaraya College of Engineering",
+        "K. R. Circle, Dr Ambedkar Veedhi, Bengaluru",
+        "560001",
+        "Karnataka",
+        "2(f)",
+        "State",
+        "https://uvce.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "University of Visvesvaraya College of Engineering",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://uvce.ac.in/",
+      "locationSource": "https://www.uvce.ac.in/contact.php",
+      "locationNote": "K R Circle, Dr Ambedkar Veedhi, Bengaluru 560001; university contact, programme-specific teaching campus not inferred.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.uvce.ac.in/admission_process_26.php",
+          "scope": "AY 2026–27 first-semester document instructions explicitly identify degree; no branch-specific offer inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-53",
+      "registryRowId": "53",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "53",
+        "Punjab Engineering College",
+        "Sector 12, Chandigarh",
+        "160009",
+        "Chandigarh",
+        "Section-III",
+        "Deemed to be Universities",
+        "https://pec.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Punjab Engineering College",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://pec.ac.in/",
+      "locationSource": "https://pec.ac.in/pecadmissions/",
+      "locationNote": "Sector 12, Chandigarh. Admissions portal lists current PIN 160012; UGC snapshot 160009 retained. Issuer confirms former PEC University of Technology name.",
+      "aliases": [
+        "PEC University of Technology"
+      ],
+      "programmes": [
+        {
+          "title": "M.Tech.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://pec.ac.in/pecadmissions/",
+          "scope": "M.Tech admission portal with 2026–27 brochure and dated 2026 registration close. Includes distinct vacancy and sponsored pathways; no universal GATE-only assertion.",
+          "additionalSources": [
+            "https://pec.ac.in/pecadmissions/general-instructions"
+          ]
+        }
+      ]
+    }
+  ]
+}

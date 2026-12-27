@@ -167,7 +167,7 @@ export function DataTable({
 
             {notice ? <p role={notice.ok ? 'status' : 'alert'} className={cn('border-b px-3 py-2 text-xs font-semibold', notice.ok ? 'border-green/25 bg-green-50 text-green' : 'border-red-100 bg-red-50 text-red-alert')}>{notice.text}</p> : null}
 
-            <p className="border-b border-line bg-page/30 px-3 py-2 text-xs text-ink-soft lg:hidden">Swipe across the table or use the arrow keys when the table is focused to see more columns.</p>
+            <p className="border-b border-line bg-page/30 px-3 py-2 text-xs text-ink-soft lg:hidden">Swipe across the table or use the arrow keys when the table is focused to see more columns and the actions on the right.</p>
             <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy-500" role="region" tabIndex={0} aria-label="Records table, scroll horizontally for more columns">
                 <table className="w-full min-w-[540px] text-left text-[12.5px]">
                     <caption className="sr-only">Matching records. Column headers sort all matching records, not just the current page.</caption>
@@ -192,7 +192,7 @@ export function DataTable({
                                 </button>
                             </th>;
                         })}
-                        <th scope="col" className="sticky right-0 z-[1] bg-page px-3 py-3 text-right text-[10.5px] font-extrabold uppercase tracking-wide text-ink-soft">Actions</th>
+                        <th scope="col" className="lg:sticky lg:right-0 lg:z-[1] bg-page px-3 py-3 text-right text-[10.5px] font-extrabold uppercase tracking-wide text-ink-soft">Actions</th>
                     </tr></thead>
                     <tbody>
                         {rows.length === 0 ? <tr><td colSpan={columnCount} className="px-5 py-12 text-center">
@@ -212,17 +212,17 @@ export function DataTable({
                                     onChange={(event) => setSelected((previous) => event.target.checked ? [...new Set([...previous.filter((key) => rowIds.includes(key)), id])] : previous.filter((key) => key !== id))}
                                     className="h-4 w-4 accent-orange" /></label></td> : null}
                                 {columns.map((column) => <td key={column.name} className="max-w-[250px] break-words px-3 py-3">{renderCell(column, row)}</td>)}
-                                <td className="sticky right-0 bg-white px-2 py-2 text-right">
+                                <td className="lg:sticky lg:right-0 bg-white px-2 py-2 text-right">
                                     <span className="inline-flex items-center gap-1">
                                         <Link href={'/admin/' + resourceKey + '/' + id} aria-label={(rowEditable ? 'Edit ' : 'View ') + label}
-                                            className="inline-flex h-9 items-center gap-1 rounded-lg border border-line px-2 font-semibold text-navy-700 hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500">
+                                            className="inline-flex h-11 min-w-11 items-center justify-center gap-1 rounded-lg border border-line px-2 font-semibold lg:h-9 lg:min-w-0 text-navy-700 hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500">
                                             {rowEditable ? <Pencil className="h-3.5 w-3.5" aria-hidden /> : <Eye className="h-3.5 w-3.5" aria-hidden />}
                                             <span className="hidden sm:inline">{rowEditable ? 'Edit' : 'View'}</span>
                                         </Link>
                                         {closed ? <Badge tone="red">Self-closed</Badge> : null}
                                         {pinned ? <Badge tone="neutral">Source-pinned</Badge> : null}
                                         {canDelete && !closed && !pinned ? <button type="button" aria-label={'Delete ' + label} title={'Delete ' + label} disabled={pending} onClick={() => remove(row, label)}
-                                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line text-ink-soft hover:border-red-alert/40 hover:text-red-alert disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-alert">
+                                            className="inline-flex h-11 w-11 items-center justify-center rounded-lg lg:h-9 lg:w-9 border border-line text-ink-soft hover:border-red-alert/40 hover:text-red-alert disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-alert">
                                             <Trash2 className="h-4 w-4" aria-hidden />
                                         </button> : null}
                                     </span>

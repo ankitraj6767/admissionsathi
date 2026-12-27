@@ -228,3 +228,33 @@ describe('fifth independent registry source programme cohort',()=>{
         expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
     });
 });
+
+describe('sixth independent registry source programme cohort',()=>{
+    it('renders 16 further programme references on ten exact detail routes, with noindex',async()=>{
+        const expected=[['1203',2],['1322',2],['1016',2],['1260',3],['1415',1],['1410',2],['440',1],['747',1],['1208',1],['53',1]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='1260')expect(within(section).getAllByText(/Meghalaya domicile: MEG UAT/)).toHaveLength(3);
+            if(id==='1322')expect(within(section).getByText(/current temporary address/)).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact NLU Meghalaya source card and does not add unrelated affiliated rows',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'National Law University of Meghalaya'})}));
+        expect(screen.getByRole('link',{name:'3 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-1260#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-1068'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});

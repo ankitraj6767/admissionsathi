@@ -21,6 +21,7 @@ import { preserveOmittedSourceClaimFields } from '@/lib/admin/source-claims';
 import { preserveOmittedEditorialDates } from '@/lib/admin/editorial-publication-date';
 import { preserveOmittedHistoricalRankFields, historicalValue } from '@/lib/admin/historical-nirf-integrity';
 import { EXAM_SCHEDULE_FIELDS, preserveOmittedExamScheduleFields, sameExamScheduleField } from '@/lib/admin/exam-base-schedule-mutation';
+import {preserveOmittedExamSourceIdentityFields,rejectExamSourceIdentityMarkerInput} from '@/lib/admin/exam-source-identity-mutation';
 import { NotFoundError, fail, runAction, succeed, zodFieldErrors } from '@/lib/action-helpers';
 import { invalidateTags } from '@/lib/revalidate';
 import { CACHE_TAGS } from '@/lib/cache';
@@ -60,6 +61,7 @@ export async function createResourceAction(
         const actor = await requirePermission(resource.permissions.create);
         ensureAdminStaff(actor);
         rejectOfficialResourceMarkerInput(resource.model,values);
+        rejectExamSourceIdentityMarkerInput(resource.model,values);
 
         const parsed = buildResourceSchema(resource).safeParse(values);
         if (!parsed.success) {
@@ -95,13 +97,14 @@ export async function updateResourceAction(
         const actor = await requirePermission(resource.permissions.update);
         ensureAdminStaff(actor);
         rejectOfficialResourceMarkerInput(resource.model,values);
+        rejectExamSourceIdentityMarkerInput(resource.model,values);
 
         const parsed = buildResourceSchema(resource, 'update').safeParse(values);
         if (!parsed.success) {
             return fail('Please correct the highlighted fields.', 'VALIDATION', zodFieldErrors(parsed.error));
         }
 
-        const data = preserveOmittedOfficialResourceFields(resource.model,values,preserveOmittedExamScheduleFields(resource.model, values, preserveOmittedHistoricalRankFields(resource.model, values, preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update')))))));
+        const data = preserveOmittedExamSourceIdentityFields(resource.model,values,preserveOmittedOfficialResourceFields(resource.model,values,preserveOmittedExamScheduleFields(resource.model, values, preserveOmittedHistoricalRankFields(resource.model, values, preserveOmittedEditorialDates(resource.model, values, preserveOmittedReferenceFields(resource, values, preserveOmittedSourceClaimFields(resource.model, values, prepareAdminMutationValues(resource, values, parsed.data, 'update'))))))));
         const { label, previous, appointmentDispatch } = await updateResourceDoc(resource, id, data, actor);
         scheduleAppointmentConfirmationDispatch(appointmentDispatch);
 

@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "mode": "REVIEWED_PILOT13_PROVENANCE_PINS_NO_APPLY",
+  "sourceReviewDigest": "99f8a548921303379e091e6c976cc898ccebb519705e0c3b0dee5f50989154b1",
+  "rows": [
+    {
+      "slug": "cmat",
+      "expectedExamId": "aa64e9f7b1de612ba9e87588",
+      "proofDigest": "0c7736add3d097e1741964276744ebcab377d75553b1c4c109dcfcf1e9a876c3",
+      "identityTupleDigest": "2f7dd50ef3037073f7b65b950571781c158db23cd22cdde38d23351a9e4d3a85"
+    },
+    {
+      "slug": "ceed",
+      "expectedExamId": "2ee408b11ad9e45706420611",
+      "proofDigest": "2db9d488970b65f7566f6e30dc8fae106f59a83d037a18051c71cd5d929099dc",
+      "identityTupleDigest": "d72eb59dc044a354d00dc545d0d405d86877662ea02ee64f7845efea6a34e6fe"
+    },
+    {
+      "slug": "niftee",
+      "expectedExamId": "97cdc97378c488c39d896d39",
+      "proofDigest": "bd009bc16e27c1971581b4b0806a373c8f4b4efb7d2c324a10addadba78936cc",
+      "identityTupleDigest": "e3a592adc8ca5af5a04c424e5c4a74ca5f51a3f096f5946cf7c1efa77872d180"
+    },
+    {
+      "slug": "comedk-uget",
+      "expectedExamId": "09bfa25c6a9f7016d922251e",
+      "proofDigest": "e7b76dfd12160b578b3b9e4edaaa32d7c332fbc9d6fe06fe8aa1dabcd1d5e0af",
+      "identityTupleDigest": "971d7520b76f04b317bd610d8b8eff619d91030379e694f81b6488633591678e"
+    },
+    {
+      "slug": "nest",
+      "expectedExamId": "7e1b82bcb81315c300e87313",
+      "proofDigest": "63cb239182f31d34cb42639ef29d975ff7bd1ce5a5da544bb796d9e78b15eb9e",
+      "identityTupleDigest": "e52ec0e2d7ed8254c1adb2d2d8330b7aab6b365c76607e90d5062a93b64378f4"
+    },
+    {
+      "slug": "iat",
+      "expectedExamId": "9f217dcf71a8172c6a1535c0",
+      "proofDigest": "d5c85d04f6cb254d168c7de304ec75e20956004863c212e147ceaaa02734601c",
+      "identityTupleDigest": "903b36de3012ece51c7dd2e2b56822faf26e68f927d1bdda9b2a9ff60b604694"
+    },
+    {
+      "slug": "aifset",
+      "expectedExamId": "0002800d0b0b4d30d4a57fd9",
+      "proofDigest": "2aca6fa660227e1f40b0f327ef9a70df5819a59262e5f30edfe3ee488f96c008",
+      "identityTupleDigest": "2d2a8d66297cd102e511b0a4894857480efbdd402401aa78740262cc7b5302af"
+    },
+    {
+      "slug": "nta-acc-cee",
+      "expectedExamId": "2a7d682af0a0c171716b06f4",
+      "proofDigest": "21b6a67e559cee75bdea1db4a54e98bb3b27265b66a7c92ef76279f9680d3436",
+      "identityTupleDigest": "a4942f759509a4c13e205a7e6923e7b57e010729114b14d9082e373d836151ca"
+    },
+    {
+      "slug": "xim-xgmt",
+      "expectedExamId": "2c31359a760fc8b6ff3f7d36",
+      "proofDigest": "2d9af8b2a4bcfb117f03c62adece395eec00ae99f5060b2f6052f52cba2c46b2",
+      "identityTupleDigest": "c52b4a71abf00d5f1836bd2f4a45978c0c553cddde45861567f6dc3805b36e31"
+    },
+    {
+      "slug": "anant-adept",
+      "expectedExamId": "eff36a34d5b7413a77a4db1f",
+      "proofDigest": "934cbb2672f733d62821d3deb9d9395aaa3f42878d60eda27093cea531250a61",
+      "identityTupleDigest": "07862c524b5cb19d32cfd9741f316dbc973d5e953c87d92f9620715a2807f759"
+    },
+    {
+      "slug": "vignan-vsat",
+      "expectedExamId": "c7c4a057b11ac51e6195617f",
+      "proofDigest": "3f3e4c7e39923c224b690f338fe360d59dd65e733b11174f7ddd48790f162bb2",
+      "identityTupleDigest": "9fe9dd23a3ce6019fef168813fcc1e0d4a64e285b90e4d818f21a895ca43b513"
+    },
+    {
+      "slug": "sathyabama-saeee",
+      "expectedExamId": "89fb57ee5f3fccae8a590dfd",
+      "proofDigest": "9173a255cb02fc3e67b3e1a2318cd3ec100c57eb2859b7ee5076d002cca6b753",
+      "identityTupleDigest": "3f9f8ed96f965504b5cec0a189f6f906c290dc2fea8c8384156834978c0c7483"
+    },
+    {
+      "slug": "iihm-echat",
+      "expectedExamId": "12fc1aff899130223eed06d3",
+      "proofDigest": "3e11fb3aa9ce0605b3ca0e2c6b03c4060fc918a7b7d96780cae459ef20810304",
+      "identityTupleDigest": "ef52ab7d37a802d98e786e7f75b4865f69b658dcbd6ab2dda97efe133c995415"
+    }
+  ],
+  "digest": "4d8685d53142ee52eed1ae7cea1a478491ef444e00a972829bd66e73f9ce20ff"
+}

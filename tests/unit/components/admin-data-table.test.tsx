@@ -36,6 +36,20 @@ describe('admin table operational controls', () => {
         expect(pinned).toBeDisabled();
         expect(pinned).not.toBeChecked();
     });
+    it('keeps row actions in their own navigable column, with source-pinned deletion withheld', () => {
+        render(<DataTable {...base} canDelete rows={[...base.rows, { _id: 'p', collegeName: 'Pinned', historicalRankingLocked: true }]} />);
+        const edit = screen.getByRole('link', { name: 'Edit College A' });
+        const remove = screen.getByRole('button', { name: 'Delete College A' });
+        expect(screen.getByRole('columnheader', { name: 'Actions' })).toHaveClass('lg:sticky');
+        expect(edit.closest('td')).toHaveClass('lg:sticky');
+        expect(edit.closest('td')).not.toHaveClass('sticky');
+        expect(edit).toHaveClass('min-w-11', 'h-11', 'lg:h-9');
+        expect(remove).toHaveClass('w-11', 'h-11', 'lg:h-9');
+        expect(edit).toHaveAttribute('href', '/admin/rankings/a');
+        expect(screen.getByRole('link', { name: 'Edit Pinned' })).toHaveAttribute('href', '/admin/rankings/p');
+        expect(screen.queryByRole('button', { name: 'Delete Pinned' })).not.toBeInTheDocument();
+        expect(mock.remove).not.toHaveBeenCalled();
+    });
     it('only bulk applies explicit confirmed selected visible rows', async () => {
         const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
         render(<DataTable {...base} />);
