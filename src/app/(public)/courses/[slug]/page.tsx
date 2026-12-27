@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DuHistoricalProgrammeCoverage } from '@/components/courses/du-historical-programme-coverage';
+import { JosaaHistoricalCourseCoverage } from '@/components/courses/josaa-historical-course-coverage';
 import { notFound, redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import {
@@ -146,6 +147,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                         </SectionCard>
 
                         <DuHistoricalProgrammeCoverage course={course} />
+                        <JosaaHistoricalCourseCoverage course={course} />
                         <SectionCard title="Recorded course fee range" icon="IndianRupee" description="Indicative catalogue amounts, not a current institutional fee quote. Verify the applicable academic cycle, fee basis and category.">
                             <GuideFacts
                                 items={[

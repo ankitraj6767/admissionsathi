@@ -8,12 +8,12 @@ const {formatOfficialExamDate,OFFICIAL_EXAM_COUNTS}=catalogueModule.default??cat
 const {exactExamIssuerQueryUrls}=hostsModule.default??hostsModule;
 const now=new Date('2026-12-26T23:00:00Z'); // 27 Dec in India
 const search=params=>searchOfficialExamCalendar(parseOfficialExamCalendarFilters(params),now);
-test('exact 1091 base + 1 UID supplement, same CMI identity and exact time, bounded 36-row pages',()=>{
- assert.deepEqual(OFFICIAL_EXAM_CALENDAR_COUNTS,{baseMilestones:1091,editionSupplementMilestones:1,refinedMilestones:1,total:1092,examsWithDates:407});
- assert.equal(OFFICIAL_EXAM_COUNTS.events,1091);
- const first=search({});assert.equal(first.today,'2026-12-27');assert.equal(first.total,1092);assert.equal(first.rows.length,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE);assert.equal(first.start,1);assert.equal(first.end,36);
+test('exact 1194 base + 1 UID supplement, same CMI identity and exact time, bounded 36-row pages',()=>{
+ assert.deepEqual(OFFICIAL_EXAM_CALENDAR_COUNTS,{baseMilestones:1194,editionSupplementMilestones:1,refinedMilestones:1,total:1195,examsWithDates:438});
+ assert.equal(OFFICIAL_EXAM_COUNTS.events,1194);
+ const first=search({});assert.equal(first.today,'2026-12-27');assert.equal(first.total,1195);assert.equal(first.rows.length,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE);assert.equal(first.start,1);assert.equal(first.end,36);
  const all=Array.from({length:first.pageCount},(_,i)=>search({page:String(i+1)})).flatMap(p=>p.rows);
- assert.equal(all.length,1092);assert.equal(new Set(all.map(r=>r.id)).size,1092);
+ assert.equal(all.length,1195);assert.equal(new Set(all.map(r=>r.id)).size,1195);
  const queryRows=all.filter(row=>new URL(row.sourceUrl).search);
  assert.equal(queryRows.length,23);
  for(const row of all){
@@ -38,7 +38,7 @@ test('bounded exact exam/edition filters, interval overlap and no reverse date r
 });
 test('source date relation split is exhaustive, future first, never application open status',()=>{
  const future=search({timing:'today-or-later'}),past=search({timing:'past'});
- assert.equal(future.total+past.total,1092);
+ assert.equal(future.total+past.total,1195);
  assert(future.rows.every(r=>(r.endDate??r.date).slice(0,10)>=future.today));
  assert(past.rows.every(r=>(r.endDate??r.date).slice(0,10)<past.today));
  assert.equal(sourceCalendarDateLabel(search({exam:'uid-dat'}).rows[0],future.today),'Future dated notice');

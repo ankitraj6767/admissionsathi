@@ -107,6 +107,27 @@ describe('source-first guide journeys', () => {
         expect(screen.queryByRole('heading', { name: 'Exact DU historical allocation evidence' })).not.toBeInTheDocument();
     });
 
+    it('course overview exposes exact reviewed JoSAA scope links without conflating DU or live programme relationships', async () => {
+        controls.pathname = '/courses/b-tech-cse';
+        controls.course = {
+            ...controls.course, slug: 'b-tech-cse', name: 'B.Tech Computer Science & Engineering',
+            categoryName: 'Engineering', level: 'Undergraduate', durationMonths: 48,
+            status: 'published', isDeleted: false,
+        };
+        const { rerender } = render(await CourseDetailPage({ params: Promise.resolve({ slug: 'b-tech-cse' }) }));
+        expect(screen.getByRole('heading', { name: 'Exact JoSAA historical engineering ranks' })).toBeInTheDocument();
+        expect(screen.getByText(/No exact programme examples are linked to this particular course record/)).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: 'Exact DU historical allocation evidence' })).not.toBeInTheDocument();
+        const link = screen.getByRole('link', { name: /Explore exact NIT rank rows/ });
+        const url = new URL(link.getAttribute('href')!, 'https://fixture.invalid');
+        expect(url.searchParams.get('scope')).toBe('NIT');
+        expect(url.searchParams.get('programme')).toBe('Computer Science and Engineering (4 Years, Bachelor of Technology)');
+        expect(url.searchParams.has('quota')).toBe(false);
+        controls.course = { ...controls.course, level: 'Integrated' };
+        rerender(await CourseDetailPage({ params: Promise.resolve({ slug: 'b-tech-cse' }) }));
+        expect(screen.queryByRole('heading', { name: 'Exact JoSAA historical engineering ranks' })).not.toBeInTheDocument();
+    });
+
     it('an exact college fee link is reachable and an unknown annual fee is not formatted as an amount', async () => {
         controls.collegeRows = [{ _id: 'college', collegeSlug: 'example-college', collegeName: 'Example college', totalSeats: 0 }];
         render(await CourseDetailPage({ params: Promise.resolve({ slug: 'fixture' }) }));

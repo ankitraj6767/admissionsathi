@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "year": 2026,
+  "academicCycle": "2026-27",
+  "round": 5,
+  "sourcePortal": "https://josaa.nic.in/or-cr/",
+  "sourceTable": "https://josaa.admissions.nic.in/Applicant/seatallotmentresult/currentorcr.aspx",
+  "canonicalFamilyManifest": "course-degree-families-1.json",
+  "exactProgrammeTitleBridgeManifest": "josaa-2026-round5-mapping-plan.json",
+  "scope": "Source-only exact qualification-title cross-reference for selected NIT, IIIT and GFTI historical rank pairs. The older reviewed IIT mapping plan is used only for qualification title identity, never to transfer its JEE Advanced exam relationship to these non-IIT scopes.",
+  "entries": [
+    {
+      "canonicalCandidate": {
+        "slug": "b-tech-cse",
+        "name": "B.Tech Computer Science & Engineering",
+        "level": "Undergraduate",
+        "categoryName": "Engineering",
+        "durationMonths": 48
+      },
+      "issuerProgrammeLabel": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+      "reviewedIdentityProof": {
+        "exactRelationProgrammeNames": [
+          "B.Tech. in Computer Science & Engineering",
+          "B.Tech. in Computer Science and Engineering"
+        ],
+        "mappingSourceIds": [
+          "IR-E-I-1074",
+          "IR-E-I-1075",
+          "IR-E-U-0306",
+          "IR-E-U-0456"
+        ]
+      },
+      "scopes": [
+        {
+          "scope": "NIT",
+          "rankPairs": 250,
+          "institutionLabels": 10,
+          "quotaCodes": [
+            "GO",
+            "HS",
+            "JK",
+            "LA",
+            "OS"
+          ],
+          "seatTypes": [
+            "EWS",
+            "EWS (PwD)",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "SC (PwD)",
+            "ST",
+            "ST (PwD)"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-nit-cse.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "83d93f663b2847e17f5ab6d84f9cd4036068b589341447cc493df7785e461702",
+              "sourceTableRowCount": 6642
+            }
+          ]
+        },
+        {
+          "scope": "IIIT",
+          "rankPairs": 140,
+          "institutionLabels": 10,
+          "quotaCodes": [
+            "AI"
+          ],
+          "seatTypes": [
+            "EWS",
+            "EWS (PwD)",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "SC (PwD)",
+            "ST",
+            "ST (PwD)"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-iiit-gfti-cse.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "4be63ac5758f936fceb12e4c6b40d21c040e8ee8c31837ad712ac1dc5b33e59b",
+              "sourceTableRowCount": 1363
+            }
+          ]
+        },
+        {
+          "scope": "GFTI",
+          "rankPairs": 108,
+          "institutionLabels": 10,
+          "quotaCodes": [
+            "AI",
+            "HS",
+            "OS"
+          ],
+          "seatTypes": [
+            "EWS",
+            "EWS (PwD)",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "SC (PwD)",
+            "ST"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-iiit-gfti-cse.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "a4c1cc1417718ea2e1c6caef5bb12c7f585451eb568dd4d6960d6c66c27d8f73",
+              "sourceTableRowCount": 1551
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "canonicalCandidate": {
+        "slug": "b-tech-electrical",
+        "name": "B.Tech. in Electrical Engineering",
+        "level": "Undergraduate",
+        "categoryName": "Engineering",
+        "durationMonths": 48
+      },
+      "issuerProgrammeLabel": "Electrical Engineering (4 Years, Bachelor of Technology)",
+      "reviewedIdentityProof": {
+        "exactRelationProgrammeNames": [
+          "B.Tech. in Electrical Engineering"
+        ],
+        "mappingSourceIds": [
+          "IR-E-I-1074",
+          "IR-E-I-1075",
+          "IR-E-U-0306"
+        ]
+      },
+      "scopes": [
+        {
+          "scope": "NIT",
+          "rankPairs": 48,
+          "institutionLabels": 2,
+          "quotaCodes": [
+            "HS",
+            "OS"
+          ],
+          "seatTypes": [
+            "EWS",
+            "EWS (PwD)",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "ST",
+            "ST (PwD)"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-nit-other-programmes.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "83d93f663b2847e17f5ab6d84f9cd4036068b589341447cc493df7785e461702",
+              "sourceTableRowCount": 6642
+            }
+          ]
+        },
+        {
+          "scope": "GFTI",
+          "rankPairs": 10,
+          "institutionLabels": 1,
+          "quotaCodes": [
+            "HS",
+            "OS"
+          ],
+          "seatTypes": [
+            "EWS",
+            "OBC-NCL",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "ST"
+          ],
+          "genderPools": [
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-gfti-other-programmes.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "a4c1cc1417718ea2e1c6caef5bb12c7f585451eb568dd4d6960d6c66c27d8f73",
+              "sourceTableRowCount": 1551
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "canonicalCandidate": {
+        "slug": "b-tech-mechanical",
+        "name": "B.Tech. in Mechanical Engineering",
+        "level": "Undergraduate",
+        "categoryName": "Engineering",
+        "durationMonths": 48
+      },
+      "issuerProgrammeLabel": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+      "reviewedIdentityProof": {
+        "exactRelationProgrammeNames": [
+          "B.Tech. in Mechanical Engineering"
+        ],
+        "mappingSourceIds": [
+          "IR-E-I-1074",
+          "IR-E-U-0306",
+          "IR-E-U-0456"
+        ]
+      },
+      "scopes": [
+        {
+          "scope": "NIT",
+          "rankPairs": 47,
+          "institutionLabels": 2,
+          "quotaCodes": [
+            "HS",
+            "OS"
+          ],
+          "seatTypes": [
+            "EWS",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "ST"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-nit-other-programmes.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "83d93f663b2847e17f5ab6d84f9cd4036068b589341447cc493df7785e461702",
+              "sourceTableRowCount": 6642
+            }
+          ]
+        },
+        {
+          "scope": "IIIT",
+          "rankPairs": 27,
+          "institutionLabels": 2,
+          "quotaCodes": [
+            "AI"
+          ],
+          "seatTypes": [
+            "EWS",
+            "EWS (PwD)",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "SC (PwD)",
+            "ST"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-iiit-other-programmes.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "4be63ac5758f936fceb12e4c6b40d21c040e8ee8c31837ad712ac1dc5b33e59b",
+              "sourceTableRowCount": 1363
+            }
+          ]
+        },
+        {
+          "scope": "GFTI",
+          "rankPairs": 50,
+          "institutionLabels": 5,
+          "quotaCodes": [
+            "AI",
+            "HS",
+            "OS"
+          ],
+          "seatTypes": [
+            "EWS",
+            "OBC-NCL",
+            "OBC-NCL (PwD)",
+            "OPEN",
+            "OPEN (PwD)",
+            "SC",
+            "ST"
+          ],
+          "genderPools": [
+            "Female-only (including Supernumerary)",
+            "Gender-Neutral"
+          ],
+          "rankLists": [
+            "Category rank",
+            "Common Rank List",
+            "PwD category rank"
+          ],
+          "sources": [
+            {
+              "file": "josaa-2026-round5-gfti-other-programmes.json",
+              "reviewedOn": "2026-12-26",
+              "sourceTableSha256": "a4c1cc1417718ea2e1c6caef5bb12c7f585451eb568dd4d6960d6c66c27d8f73",
+              "sourceTableRowCount": 1551
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "issuerProgrammeLabel": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+      "rankPairs": 412,
+      "reason": "No exact canonical Course identity established by the reviewed seed/import/family mappings for this programme. Preserve the literal JoSAA scope and do not map to Electrical Engineering, another course or the generic B.Tech family."
+    },
+    {
+      "issuerProgrammeLabel": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+      "rankPairs": 49,
+      "reason": "No exact canonical Course identity established by the reviewed seed/import/family mappings for this programme. Preserve the literal JoSAA scope and do not map to Electrical Engineering, another course or the generic B.Tech family."
+    }
+  ],
+  "limitations": [
+    "Source counts represent historical published rank pairs and distinct issuer institution/campus labels within each programme and scope, not published canonical colleges or active programme relationships.",
+    "Quota, seat type, gender pool and rank-list values are literal labels observed in source rows, not a Cartesian product or a student eligibility decision. Personal matching requires independently choosing and confirming the applicable exact source scope.",
+    "No future admission, current seat availability, fee, mode or exam acceptance is asserted. The JEE Main historical matcher is a source guide; no scorecard rank or seat pool is inferred."
+  ]
+}

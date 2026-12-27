@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional distinct state and institution entrance examinations in nursing, medical, pharmaceutical and allied health sciences, with exact issuer evidence.",
+  "notes": [
+    "Historical notices are not proof of present availability. Joint examination pathways, test papers, rounds, quotas and sessions are never counted separately.",
+    "No candidate identifiers, login URLs, inferred canonical course links or new query-string exceptions are retained. Where original and revised dates differ, the source scope is stated or the disputed date omitted."
+  ],
+  "exams": [
+    {
+      "slug": "punjab-pmnet",
+      "name": "Punjab Master of Sciences (Nursing) Entrance Test",
+      "shortName": "PMNET",
+      "examYear": 2025,
+      "conductingBody": "Baba Farid University of Health Sciences, Faridkot",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://bfuhs.ac.in/",
+      "identitySource": "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=4",
+      "purpose": "Separate Punjab postgraduate nursing examination from PPMET and PPBNET. Historical prospectus dates, not proof of current availability.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=21"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Baba Farid University of Health Sciences, Faridkot",
+          "programmes": "M.Sc. Nursing in affiliated colleges",
+          "sourceUrl": "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "prospectus",
+          "event": "Prospectus available",
+          "date": "2025-05-22",
+          "sourceUrl": "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2025-06-16",
+          "sourceUrl": "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card download",
+          "date": "2025-06-23",
+          "sourceUrl": "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2025-06-28",
+          "sourceUrl": "https://bfuhs.ac.in/mscn25/prospectus.pdf#page=4",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "punjab-ppbnet",
+      "name": "Punjab Post Basic Nursing Entrance Test",
+      "shortName": "PPBNET",
+      "examYear": 2024,
+      "conductingBody": "Baba Farid University of Health Sciences, Faridkot",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://bfuhs.ac.in/",
+      "identitySource": "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=4",
+      "purpose": "Separate state Post Basic nursing test, using the directly hosted 2024 university prospectus rather than an unverified current edition.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=17"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Baba Farid University of Health Sciences, Faridkot",
+          "programmes": "Post Basic B.Sc. Nursing in affiliated colleges",
+          "sourceUrl": "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "prospectus",
+          "event": "Prospectus available",
+          "date": "2024-06-14",
+          "sourceUrl": "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2024-06-30",
+          "sourceUrl": "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card download",
+          "date": "2024-07-07",
+          "sourceUrl": "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2024-07-14",
+          "sourceUrl": "https://bfuhs.ac.in/postbasic24/Prospectus.pdf#page=4",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bfuhs-phdet",
+      "name": "Baba Farid University of Health Sciences Ph.D. Entrance Test",
+      "shortName": "BFUHS PHDET",
+      "examYear": 2025,
+      "conductingBody": "Baba Farid University of Health Sciences, Faridkot",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://bfuhs.ac.in/",
+      "identitySource": "https://bfuhs.ac.in/phd/16-7-25/Ph.D.pdf#page=1",
+      "purpose": "Registrar notice schedules the medical, dental, physiotherapy, pharmaceutical and allied health faculty entrance for 25 July 2025; separate nursing faculty day was unspecified and is not counted as another family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Baba Farid University of Health Sciences, Faridkot",
+          "programmes": "Ph.D. in named health sciences faculties",
+          "sourceUrl": "https://bfuhs.ac.in/phd/16-7-25/Ph.D.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test for specified faculties",
+          "date": "2025-07-25",
+          "sourceUrl": "https://bfuhs.ac.in/phd/16-7-25/Ph.D.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tn-dmer-mpharm-entrance",
+      "name": "Tamil Nadu Medical Selection Committee M.Pharmacy Entrance Examination",
+      "shortName": "Tamil Nadu M.Pharm Entrance",
+      "examYear": 2026,
+      "conductingBody": "Selection Committee, Directorate of Medical Education and Research, Tamil Nadu",
+      "level": "State",
+      "category": "Pharmacy",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://tnmedicalselection.net/",
+      "identitySource": "https://tnmedicalselection.net/news/20082026055211.pdf",
+      "purpose": "Separate M.Pharmacy entrance notice dated 20 August 2026, distinct from the later allied health examination.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Exam schedule notice published",
+          "date": "2026-08-20",
+          "sourceUrl": "https://tnmedicalselection.net/news/20082026055211.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled offline entrance examination",
+          "date": "2026-08-23T10:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/20082026055211.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tn-dmer-pg-ahs-entrance",
+      "name": "Tamil Nadu Medical Selection Committee PG Allied Health Sciences Entrance",
+      "shortName": "Tamil Nadu PG AHS Entrance",
+      "examYear": 2026,
+      "conductingBody": "Selection Committee, Directorate of Medical Education and Research, Tamil Nadu",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://tnmedicalselection.net/",
+      "identitySource": "https://stgaccbarathi.blob.core.windows.net/docs/pgahslist/01102026135011.pdf",
+      "purpose": "The single issuer hall-ticket notice groups MPT, MOT, medical radiology and imaging, laboratory science, optometry, nutrition and dietetics and nuclear medicine technology for the 4 October examination. Counted conservatively as one family, not seven course papers.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Exam schedule notice published",
+          "date": "2026-10-01",
+          "sourceUrl": "https://stgaccbarathi.blob.core.windows.net/docs/pgahslist/01102026135011.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-04T10:00:00+05:30",
+          "sourceUrl": "https://stgaccbarathi.blob.core.windows.net/docs/pgahslist/01102026135011.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tn-dmer-medical-physics-entrance",
+      "name": "Tamil Nadu Medical Selection Committee M.Sc. Medical Physics Entrance",
+      "shortName": "Tamil Nadu Medical Physics Entrance",
+      "examYear": 2026,
+      "conductingBody": "Selection Committee, Directorate of Medical Education and Research, Tamil Nadu",
+      "level": "State",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://tnmedicalselection.net/",
+      "identitySource": "https://tnmedicalselection.net/news/27102026023325.pdf#page=1",
+      "purpose": "Separate application window and exam date for Medical Physics, distinct from the 4 October collective PG AHS notice.",
+      "aliases": [],
+      "additionalSources": [
+        "https://tnmedicalselection.net/news/27102026023325.pdf#page=2",
+        "https://tnmedicalselection.net/news/28102026001309.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Government Medical College, Chengalpattu (Government Arignar Anna Memorial Cancer Hospital and Research Institute)",
+          "programmes": "M.Sc. Medical Physics",
+          "sourceUrl": "https://tnmedicalselection.net/news/27102026023325.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-10-27T10:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/27102026023325.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-10-28T10:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/27102026023325.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "notice",
+          "event": "Exam schedule notice published",
+          "date": "2026-10-28",
+          "sourceUrl": "https://tnmedicalselection.net/news/28102026001309.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-29T14:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/28102026001309.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tn-dmer-mphil-clinical-psychology-entrance",
+      "name": "Tamil Nadu Institute of Mental Health M.Phil. Clinical Psychology Entrance",
+      "shortName": "TN M.Phil Clinical Psychology Entrance",
+      "examYear": 2026,
+      "conductingBody": "Selection Committee, Directorate of Medical Education and Research, Tamil Nadu",
+      "level": "State",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://tnmedicalselection.net/",
+      "identitySource": "https://tnmedicalselection.net/news/07062026233537.pdf#page=2",
+      "purpose": "Historical prospectus for 2025–26 academic session, issued June 2026. Entrance and interview dates explicitly tentative; no current programme eligibility inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://tnmedicalselection.net/news/07062026233537.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Mental Health, Kilpauk, Chennai",
+          "programmes": "M.Phil. Clinical Psychology",
+          "sourceUrl": "https://tnmedicalselection.net/news/07062026233537.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "notification",
+          "event": "Notification",
+          "date": "2026-06-07",
+          "sourceUrl": "https://tnmedicalselection.net/news/07062026233537.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Application opens",
+          "date": "2026-06-08T12:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/07062026233537.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-06-15T17:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/07062026233537.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2026-06-21T10:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/07062026233537.pdf#page=5",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Tentative interview",
+          "date": "2026-06-22T10:00:00+05:30",
+          "sourceUrl": "https://tnmedicalselection.net/news/07062026233537.pdf#page=5",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "svims-msc-nursing-entrance",
+      "name": "SVIMS M.Sc. Nursing Entrance Examination",
+      "shortName": "SVIMS M.Sc Nursing Entrance",
+      "examYear": 2025,
+      "conductingBody": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://svimstpt.ap.nic.in/",
+      "identitySource": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=9",
+      "purpose": "Separate nursing entrance at B.Sc. Nursing standard, separately scheduled in the issuer calendar; one family for nursing specialisations.",
+      "aliases": [],
+      "additionalSources": [
+        "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+          "programmes": "M.Sc. Nursing",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=9"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application available",
+          "date": "2025-08-01",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application receipt deadline",
+          "date": "2025-08-25",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-09-06",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled merit/ranking publication",
+          "date": "2025-09-09",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "svims-mpt-entrance",
+      "name": "SVIMS Master of Physiotherapy Entrance Examination",
+      "shortName": "SVIMS MPT Entrance",
+      "examYear": 2025,
+      "conductingBody": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://svimstpt.ap.nic.in/",
+      "identitySource": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=9",
+      "purpose": "Distinct BPT-standard examination with separate MPT hall-ticket form and different test date. All MPT specialisations kept together.",
+      "aliases": [],
+      "additionalSources": [
+        "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MPT-appl25-26.pdf#page=4",
+        "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+          "programmes": "Master of Physiotherapy",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=9"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application available",
+          "date": "2025-08-01",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application receipt deadline",
+          "date": "2025-08-25",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-10-10",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled merit/ranking publication",
+          "date": "2025-10-13",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "svims-pg-ahs-cet",
+      "name": "SVIMS Postgraduate Allied Health Sciences Common Entrance Test",
+      "shortName": "SVIMS PG AHS CET",
+      "examYear": 2025,
+      "conductingBody": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://svimstpt.ap.nic.in/",
+      "identitySource": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=10",
+      "purpose": "The prospectus explicitly groups AHS and clinical virology in a common entrance. Counted as one family, never per course or quota.",
+      "aliases": [],
+      "additionalSources": [
+        "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+          "programmes": "M.Sc. Allied Health Sciences and M.Sc. Clinical Virology",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=10"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application available",
+          "date": "2025-08-01",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application receipt deadline",
+          "date": "2025-08-25",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-09-06",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled merit/ranking publication",
+          "date": "2025-09-09",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "svims-msc-clinical-psychology-entrance",
+      "name": "SVIMS M.Sc. Clinical Psychology Entrance Examination",
+      "shortName": "SVIMS M.Sc Clinical Psychology",
+      "examYear": 2025,
+      "conductingBody": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://svimstpt.ap.nic.in/",
+      "identitySource": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=12",
+      "purpose": "Separate group in the admission calendar, with course-specific degree-standard entrance and merit criteria instead of the AHS shared test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+          "programmes": "M.Sc. Clinical Psychology",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/APC-MSc-Prospectus-2025.pdf#page=12"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application available",
+          "date": "2025-08-01",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application receipt deadline",
+          "date": "2025-08-25",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-09-06",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled merit/ranking publication",
+          "date": "2025-09-09",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/msc/AIC-MSc-Prospectus-2025-26.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "svims-phd-entrance",
+      "name": "SVIMS Ph.D. Entrance Examination",
+      "shortName": "SVIMS PhD Entrance",
+      "examYear": 2025,
+      "conductingBody": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://svimstpt.ap.nic.in/",
+      "identitySource": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/Ph.D/PhD-AIC-Pros2025.pdf#page=3",
+      "purpose": "Single doctoral entrance with applicable JRF exemptions. State and all-India eligibility documents do not count as separate examinations.",
+      "aliases": [],
+      "additionalSources": [
+        "https://svimstpt.ap.nic.in/adm/adm2025-26_files/Ph.D/PhD-AIC-Pros2025.pdf#page=11"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Venkateswara Institute of Medical Sciences, Tirupati",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/Ph.D/PhD-AIC-Pros2025.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Notification and application available",
+          "date": "2025-10-13",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/Ph.D/PhD-AIC-Pros2025.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application receipt deadline",
+          "date": "2025-11-08",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/Ph.D/PhD-AIC-Pros2025.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-11-26",
+          "sourceUrl": "https://svimstpt.ap.nic.in/adm/adm2025-26_files/Ph.D/PhD-AIC-Pros2025.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "rguhs-phd-entrance",
+      "name": "Rajiv Gandhi University of Health Sciences Ph.D. Entrance Test",
+      "shortName": "RGUHS PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Rajiv Gandhi University of Health Sciences, Karnataka",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.rguhs.ac.in/",
+      "identitySource": "https://www.rguhs.ac.in/PreviousWebsite/phd/2025/Revised%20Notification-Online%20Application%20for%20Ph.D%20Entrance%20Test%202026-27.pdf",
+      "purpose": "Revised university notice confirms extended deadline and examination date for medical, dental, pharmacy, nursing, AYUSH, physiotherapy and allied health faculties. One doctoral family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Rajiv Gandhi University of Health Sciences, Karnataka",
+          "programmes": "Ph.D. in named health-science faculties at affiliated institutes",
+          "sourceUrl": "https://www.rguhs.ac.in/PreviousWebsite/phd/2025/Revised%20Notification-Online%20Application%20for%20Ph.D%20Entrance%20Test%202026-27.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "prospectus",
+          "event": "Brochure and form hosted",
+          "date": "2026-03-05",
+          "sourceUrl": "https://www.rguhs.ac.in/PreviousWebsite/phd/2025/Revised%20Notification-Online%20Application%20for%20Ph.D%20Entrance%20Test%202026-27.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-04-24",
+          "sourceUrl": "https://www.rguhs.ac.in/PreviousWebsite/phd/2025/Revised%20Notification-Online%20Application%20for%20Ph.D%20Entrance%20Test%202026-27.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-05-07",
+          "sourceUrl": "https://www.rguhs.ac.in/PreviousWebsite/phd/2025/Revised%20Notification-Online%20Application%20for%20Ph.D%20Entrance%20Test%202026-27.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "uhsr-nursing-allied-cet",
+      "name": "Haryana UHSR Nursing, Physiotherapy and Paramedical Common Entrance Test",
+      "shortName": "UHSR Nursing/Allied CET",
+      "examYear": 2026,
+      "conductingBody": "Pt. B.D. Sharma University of Health Sciences, Rohtak",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://uhsr.ac.in/",
+      "identitySource": "https://uhsr.ac.in/sites/default/files/2026-12/3rd-edition.pdf#page=5",
+      "purpose": "University newsletter confirms joint CET held 13 September 2026. State counselling notice covers nursing, physiotherapy and allied-health routes; not separate course papers.",
+      "aliases": [],
+      "additionalSources": [
+        "https://uhsr.ac.in/sites/default/files/2026-10/public-notice-for-schedule-of-round-2-of-counselling-for-admission-to-nursing-physiotherapy-allied-and-healthcare-courses-for-the-academic-session-2026-2027.pdf#page=1",
+        "https://www.pgimsrohtak.ac.in/admissions.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pt. B.D. Sharma University of Health Sciences, Rohtak",
+          "programmes": "Nursing, physiotherapy and paramedical courses at affiliated institutions",
+          "sourceUrl": "https://uhsr.ac.in/sites/default/files/2026-12/3rd-edition.pdf#page=5"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Common entrance test held",
+          "date": "2026-09-13",
+          "sourceUrl": "https://uhsr.ac.in/sites/default/files/2026-12/3rd-edition.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "round-two-registration",
+          "event": "Round 2 counselling registration",
+          "date": "2026-10-06",
+          "sourceUrl": "https://uhsr.ac.in/sites/default/files/2026-10/public-notice-for-schedule-of-round-2-of-counselling-for-admission-to-nursing-physiotherapy-allied-and-healthcare-courses-for-the-academic-session-2026-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-10-10"
+        }
+      ]
+    },
+    {
+      "slug": "cmc-ludhiana-bsc-nursing-awt",
+      "name": "Christian Medical College Ludhiana B.Sc. Nursing Admission Written Test",
+      "shortName": "CMC Ludhiana B.Sc Nursing AWT",
+      "examYear": 2026,
+      "conductingBody": "Christian Medical College, Ludhiana",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.cmcludhiana.in/",
+      "identitySource": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Prospectus-BSc_Nursing-2026.pdf#page=3",
+      "purpose": "Distinct college-specific B.Sc. Nursing AWT, not Punjab PPMET or CMC Vellore. Subsequent vacancy sitting and category Bible assessment are not separate exam families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.cmcludhiana.in/wp-content/uploads/2026/03/NOTICE_Date-of-Admission-Test-II.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Christian Medical College, Ludhiana",
+          "programmes": "B.Sc. Nursing",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Prospectus-BSc_Nursing-2026.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Tentative application availability",
+          "date": "2026-04-25",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Prospectus-BSc_Nursing-2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "application-deadline",
+          "event": "Tentative online application deadline",
+          "date": "2026-05-23",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Prospectus-BSc_Nursing-2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "admit-card",
+          "event": "Tentative admit card availability",
+          "date": "2026-06-11",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Prospectus-BSc_Nursing-2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative primary admission written test",
+          "date": "2026-06-12T14:00:00+05:30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Prospectus-BSc_Nursing-2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "test-two",
+          "event": "Scheduled later vacancy admission written test",
+          "date": "2026-10-29T12:00:00+05:30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/NOTICE_Date-of-Admission-Test-II.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cmc-ludhiana-msc-nursing-awt",
+      "name": "Christian Medical College Ludhiana M.Sc. Nursing Admission Written Test",
+      "shortName": "CMC Ludhiana M.Sc Nursing AWT",
+      "examYear": 2026,
+      "conductingBody": "Christian Medical College, Ludhiana",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.cmcludhiana.in/",
+      "identitySource": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Extension-of-last-date-of-Application-form_MSc-Nursing-2026.pdf",
+      "purpose": "Separate MSc nursing admission written test with revised June notice and later vacancy sitting. All later sittings remain one test family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Revised-dates-for-AWT-III-and-Counselling.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Christian Medical College, Ludhiana",
+          "programmes": "M.Sc. Nursing",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Extension-of-last-date-of-Application-form_MSc-Nursing-2026.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Revised tentative application availability",
+          "date": "2026-05-30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Extension-of-last-date-of-Application-form_MSc-Nursing-2026.pdf",
+          "tentative": true
+        },
+        {
+          "key": "application-deadline",
+          "event": "Revised tentative application deadline",
+          "date": "2026-07-03",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Extension-of-last-date-of-Application-form_MSc-Nursing-2026.pdf",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Revised tentative admission written test",
+          "date": "2026-07-10T14:00:00+05:30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Extension-of-last-date-of-Application-form_MSc-Nursing-2026.pdf",
+          "tentative": true
+        },
+        {
+          "key": "test-three-deadline",
+          "event": "Extended vacancy-test application deadline",
+          "date": "2026-11-12T14:00:00+05:30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Revised-dates-for-AWT-III-and-Counselling.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "test-three",
+          "event": "Scheduled third admission written test",
+          "date": "2026-11-13T09:30:00+05:30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Revised-dates-for-AWT-III-and-Counselling.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "test-three-counselling",
+          "event": "Scheduled counselling for qualified candidates",
+          "date": "2026-11-14T10:00:00+05:30",
+          "sourceUrl": "https://www.cmcludhiana.in/wp-content/uploads/2026/03/Notice_Revised-dates-for-AWT-III-and-Counselling.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "stjohns-bsc-ahs-entrance",
+      "name": "St. John's B.Sc. Allied Health Sciences Entrance Examination",
+      "shortName": "St John's B.Sc AHS Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. John's National Academy of Health Sciences, Bengaluru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/",
+      "identitySource": "https://www.stjohns.in/announcements/bsc-allied-health-sciences-entrance-exam-and-interview-cum-seat-counselling-for-the-academic-year-2026-2027",
+      "purpose": "Single B.Sc. AHS entrance grouping eight programme choices. Later counselling and lateral entry interviews do not constitute extra exam families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=17",
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. John's National Academy of Health Sciences, Bengaluru",
+          "programmes": "B.Sc. Allied Health Sciences programme group",
+          "sourceUrl": "https://www.stjohns.in/announcements/bsc-allied-health-sciences-entrance-exam-and-interview-cum-seat-counselling-for-the-academic-year-2026-2027"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application availability in bulletin",
+          "date": "2026-03-16",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-30",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "notice",
+          "event": "Exam instructions published",
+          "date": "2026-06-04",
+          "sourceUrl": "https://www.stjohns.in/announcements/bsc-allied-health-sciences-entrance-exam-and-interview-cum-seat-counselling-for-the-academic-year-2026-2027",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-06-16",
+          "sourceUrl": "https://www.stjohns.in/announcements/bsc-allied-health-sciences-entrance-exam-and-interview-cum-seat-counselling-for-the-academic-year-2026-2027",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "stjohns-bot-bpt-entrance",
+      "name": "St. John's BOT and BPT Common Entrance Examination",
+      "shortName": "St John's BOT/BPT Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. John's National Academy of Health Sciences, Bengaluru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/",
+      "identitySource": "https://www.stjohns.in/announcements/admissions-open-for-allied-health-sciences-2026-27",
+      "purpose": "Issuer explicitly states common online application and common examination for occupational therapy and physiotherapy; one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. John's National Academy of Health Sciences, Bengaluru",
+          "programmes": "Bachelor of Occupational Therapy and Bachelor of Physiotherapy",
+          "sourceUrl": "https://www.stjohns.in/announcements/admissions-open-for-allied-health-sciences-2026-27"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application availability in bulletin",
+          "date": "2026-03-16",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-19",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-06-02",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=5",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "stjohns-msc-mlt-entrance",
+      "name": "St. John's M.Sc. Medical Laboratory Technology Entrance Examination",
+      "shortName": "St John's M.Sc MLT Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. John's National Academy of Health Sciences, Bengaluru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/",
+      "identitySource": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=20",
+      "purpose": "Bulletin identifies separate course forms/fees and different entrance syllabi for MLT and MIT, though dates coincide. Individual MLT specialisations are not counted. The announcement contains inconsistent original and later deadline entries, so no deadline asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.stjohns.in/announcements/admissions-open-for-allied-health-sciences-2026-27",
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=7",
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=6"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. John's National Academy of Health Sciences, Bengaluru",
+          "programmes": "M.Sc. Medical Laboratory Technology",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=20"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application availability in bulletin",
+          "date": "2026-03-16",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=6",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-07-21T09:00:00+05:30",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=6",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "stjohns-msc-mit-entrance",
+      "name": "St. John's M.Sc. Medical Imaging Technology Entrance Examination",
+      "shortName": "St John's M.Sc MIT Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. John's National Academy of Health Sciences, Bengaluru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/",
+      "identitySource": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=20",
+      "purpose": "Bulletin identifies separate course forms/fees and different entrance syllabi for MLT and MIT, though dates coincide. Individual MLT specialisations are not counted. The announcement contains inconsistent original and later deadline entries, so no deadline asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.stjohns.in/announcements/admissions-open-for-allied-health-sciences-2026-27",
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=7",
+        "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=6"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. John's National Academy of Health Sciences, Bengaluru",
+          "programmes": "M.Sc. Medical Imaging Technology",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=20"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application availability in bulletin",
+          "date": "2026-03-16",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=6",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-07-21T09:00:00+05:30",
+          "sourceUrl": "https://www.stjohns.in/Healthscience/pdf/AdmissionBulletin2026-2027.pdf#page=6",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "stjohns-mpt-entrance",
+      "name": "St. John's Master of Physiotherapy Entrance Examination",
+      "shortName": "St John's MPT Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. John's National Academy of Health Sciences, Bengaluru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/",
+      "identitySource": "https://www.stjohns.in/healthscience/announcements/mpt-admissions-202627-entrance-examination-interview",
+      "purpose": "Separate MPT course examination and interview notice; undergraduate BOT/BPT remains one independent common test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.stjohns.in/announcements/admissions-open-for-allied-health-sciences-2026-27"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. John's National Academy of Health Sciences, Bengaluru",
+          "programmes": "Master of Physiotherapy",
+          "sourceUrl": "https://www.stjohns.in/healthscience/announcements/mpt-admissions-202627-entrance-examination-interview"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-06-27",
+          "sourceUrl": "https://www.stjohns.in/announcements/admissions-open-for-allied-health-sciences-2026-27",
+          "tentative": false
+        },
+        {
+          "key": "notice",
+          "event": "Exam schedule notice published",
+          "date": "2026-06-30",
+          "sourceUrl": "https://www.stjohns.in/healthscience/announcements/mpt-admissions-202627-entrance-examination-interview",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-07-07",
+          "sourceUrl": "https://www.stjohns.in/healthscience/announcements/mpt-admissions-202627-entrance-examination-interview",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "stjohns-gnm-entrance",
+      "name": "St. John's General Nursing and Midwifery Entrance Examination",
+      "shortName": "St John's GNM Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. John's National Academy of Health Sciences, Bengaluru",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/",
+      "identitySource": "https://www.stjohns.in/nursing/uploads/courses-admission/courses/nursing-admission-bulletin26-27-3.pdf#page=3",
+      "purpose": "Nursing admission bulletin specifies GNM entrance and interview. Basic B.Sc. Nursing uses KCET; application review and interview-only other nursing courses are excluded.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. John's National Academy of Health Sciences, Bengaluru",
+          "programmes": "General Nursing and Midwifery",
+          "sourceUrl": "https://www.stjohns.in/nursing/uploads/courses-admission/courses/nursing-admission-bulletin26-27-3.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-03-20",
+          "sourceUrl": "https://www.stjohns.in/nursing/uploads/courses-admission/courses/nursing-admission-bulletin26-27-3.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-15",
+          "sourceUrl": "https://www.stjohns.in/nursing/uploads/courses-admission/courses/nursing-admission-bulletin26-27-3.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination and interview",
+          "date": "2026-05-25",
+          "sourceUrl": "https://www.stjohns.in/nursing/uploads/courses-admission/courses/nursing-admission-bulletin26-27-3.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result announcement",
+          "date": "2026-05-30",
+          "sourceUrl": "https://www.stjohns.in/nursing/uploads/courses-admission/courses/nursing-admission-bulletin26-27-3.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

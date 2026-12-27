@@ -1,3 +1,4 @@
+import { RankedProgrammeFeeReview } from '@/components/colleges/ranked-programme-fee-review';
 import { IitMadrasUgProgrammeEvidence } from '@/components/colleges/iit-madras-ug-programme-evidence';
 import { IitBombayUgProgrammeEvidence } from '@/components/colleges/iit-bombay-ug-programme-evidence';
 import { IitDelhiUgProgrammeEvidence } from '@/components/colleges/iit-delhi-ug-programme-evidence';
@@ -63,6 +64,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             <EngineeringFeeCohort2Evidence college={college} />
             <ClatProgrammeProspectusEvidence college={college} view="fees" />
             <ManagementProgrammeEvidence college={college} view="fees" />
+            <RankedProgrammeFeeReview college={college} view="fees" activeProgrammeCount={courses.length} />
             <LawProgrammeEvidenceCohort2 college={college} view="fees" />
             <PharmacyAlliedProgrammeEvidence college={college} view="fees" />
             <DesignAgricultureProgrammeEvidence college={college} view="fees" />

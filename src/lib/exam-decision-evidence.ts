@@ -21,6 +21,7 @@ const specs:Readonly<Record<string,Spec>>={
     bitsat:{shortName:'BITSAT',links:[{label:'BITSAT official final campus and programme cutoffs',href:'/bitsat-historical-cutoffs',source:'BITS Pilani • 2025–26 and 2026–27',detail:'Published final score thresholds out of 390, with tie conditions and missing prior-year entries; no rank conversion or forecast.'}]},
     'neet-ug':{shortName:'NEET UG',primary:'neet-ug-college-predictor',links:[
         {label:'NTA historical score and AIR bounds',href:'/neet-ug-score-evidence',source:'NTA • 2026 aggregate score counts',detail:'Published historical aggregate bounds and 2024–2026 qualifying minima; not future AIR, eligibility or admission cutoffs.'},
+        {label:'NTA 2025 strict aggregate AIR anchor bounds',href:'/neet-ug-2025-rank-anchors',source:'NTA • 2025 original result-release aggregate selected rank/score anchors',detail:'Strict historical above/below score anchors conditional on assigned AIR, with ties and insufficient evidence disclosed; no interpolation or future rank.'},
         {label:'MCC UG historical counselling sources',href:'/neet-historical-ranks',detail:'Historical official MCC documents, not a current rank or seat forecast.'},
         {label:'MCC UG second special stray MBBS evidence',href:'/neet-ug-mcc-second-special-stray-ranks',source:'MCC • 2026 final second special stray',detail:'Restricted later-round observed groups only; do not mix with Round 1.'},
     ],policy:{href:'/medical-admission-routes',label:'Official medical admission routes'}},

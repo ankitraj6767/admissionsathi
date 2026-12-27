@@ -1,0 +1,601 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official separately identified institutional entrance tests for engineering, management, design and law, including exact historical notices and newer issuer admissions cycles.",
+  "notes": [
+    "Unknown dates and modes are left absent. Scheduled notices do not prove occurrence or current availability.",
+    "Count each entrance mechanism once regardless of programmes, papers, sessions or selection stages. No canonical course links or candidate-level data.",
+    "Preserve distinct source editions, optional pathways and explicitly scoped institutional campuses."
+  ],
+  "exams": [
+    {
+      "slug": "iitism-emba-entrance",
+      "name": "IIT (ISM) Dhanbad Executive MBA Written Entrance Test",
+      "shortName": "IIT ISM Executive MBA Test",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.iitism.ac.in/",
+      "identitySource": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+      "purpose": "Separate institutional written entrance for the 2026–28 Executive MBA, with further interview. The original published timetable is historical; it does not establish actual occurrence or current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+          "programmes": "Executive MBA",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application form availability",
+          "date": "2026-03-15",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-05-31",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online written test",
+          "date": "2026-06-14",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled online interview",
+          "date": "2026-06-16",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-17"
+        },
+        {
+          "key": "result",
+          "event": "Tentative result publication",
+          "date": "2026-07-03",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "admission",
+          "event": "Admission of selected candidates",
+          "date": "2026-07-06",
+          "sourceUrl": "https://www.iitism.ac.in/storage/notice-documents/notice_69b7822f554c71773634095.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-07-13"
+        }
+      ]
+    },
+    {
+      "slug": "pimr-admission-test",
+      "name": "Prestige Institute of Management and Research Admission Test",
+      "shortName": "PIMR Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Prestige Institute of Management and Research, Indore",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://pimrindore.ac.in/",
+      "identitySource": "https://pimrindore.ac.in/wp-content/uploads/2026/03/Admission-Policy-2026.pdf#page=2",
+      "purpose": "Mandatory institute admission test in the 2026–28 MBA policy. The policy uses the higher percentile between the institutional test and eligible external management tests for its composite evaluation; no separate identities by MBA specialization.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pimrindore.ac.in/wp-content/uploads/2026/03/Admission-Policy-2026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Prestige Institute of Management and Research, Indore",
+          "programmes": "MBA",
+          "sourceUrl": "https://pimrindore.ac.in/wp-content/uploads/2026/03/Admission-Policy-2026.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bennett-bumat",
+      "name": "Bennett University Management Aptitude Test",
+      "shortName": "Bennett BU-MAT",
+      "examYear": 2027,
+      "conductingBody": "Bennett University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.bennett.edu.in/",
+      "identitySource": "https://www.bennett.edu.in/programs/mba/",
+      "purpose": "University in-house management aptitude test offered to MBA applicants without national-level test scores in the 2027 admissions information. No exact sitting date established. Not the doctoral BRAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bennett University",
+          "programmes": "MBA",
+          "sourceUrl": "https://www.bennett.edu.in/programs/mba/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jaipuria-ghaziabad-mba-entrance",
+      "name": "Jaipuria Institute of Management Ghaziabad MBA Entrance Test",
+      "shortName": "Jaipuria Ghaziabad MBA Entrance",
+      "examYear": 2027,
+      "conductingBody": "Jaipuria Institute of Management, Indirapuram, Ghaziabad",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.jaipuriamba.edu.in/",
+      "identitySource": "https://www.jaipuriamba.edu.in/admissions",
+      "purpose": "Institute-specific entrance test option for applicants without preferred external exam scores for 2027–29 MBA admission; the source explicitly identifies this campus as separate from other Jaipuria campuses.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.jaipuriamba.edu.in/news/mba-admissions-2027-29-at-jaipuria-institute-of-management-ghaziabad-step-by-step-process"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jaipuria Institute of Management, Indirapuram, Ghaziabad",
+          "programmes": "MBA",
+          "sourceUrl": "https://www.jaipuriamba.edu.in/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dpu-gbsrc-entrance",
+      "name": "DPU All India Entrance Test for GBSRC",
+      "shortName": "DPU GBSRC Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Dr. D. Y. Patil Vidyapeeth, Pimpri, Pune",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://gbsrc.dpu.edu.in/",
+      "identitySource": "https://gbsrc.dpu.edu.in/admissions.aspx",
+      "purpose": "Named online proctored aptitude test for the Global Business School and Research Centre 2027 management intake. Separate from the design iDAT; do not infer separate tests by programme.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Global Business School and Research Centre, Dr. D. Y. Patil Vidyapeeth",
+          "programmes": "MBA; Executive MBA; BBA (Hons.)",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date to apply",
+          "date": "2027-02-28",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2027-04-11",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "alliance-adat",
+      "name": "Alliance Design Aptitude Test",
+      "shortName": "Alliance ADAT",
+      "examYear": 2027,
+      "conductingBody": "Alliance University",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.alliance.edu.in/",
+      "identitySource": "https://www.alliance.edu.in/program/bdes-in-interaction-design/",
+      "purpose": "Independently named design aptitude test listed for 2027–28 B.Des admission, followed by portfolio submission and interview. Not the existing general AUSAT or management AMAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.alliance.edu.in/program/bdes-in-visual-communication-and-brand-identity/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Alliance University",
+          "programmes": "B.Des Interaction Design",
+          "sourceUrl": "https://www.alliance.edu.in/program/bdes-in-interaction-design/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "cmru-dat",
+      "name": "CMR University Design Aptitude Test",
+      "shortName": "CMRU DAT",
+      "examYear": 2026,
+      "conductingBody": "CMR University",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://cmr.edu.in/",
+      "identitySource": "https://cmr.edu.in/blog/b-des-at-cmr-university-is-the-fashion-or-communication-design-programme-worth-it-for-bangalore-jobs/",
+      "purpose": "Institutional admission-test mechanism documented by the university editorial team on 23 April 2026. This dated notice establishes the historical design test route, not a specific test sitting or later cycle. Other recognized test scores may be considered.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "CMR University",
+          "programmes": "B.Des programmes",
+          "sourceUrl": "https://cmr.edu.in/blog/b-des-at-cmr-university-is-the-fashion-or-communication-design-programme-worth-it-for-bangalore-jobs/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mahindra-mulet",
+      "name": "Mahindra University Law Entrance Test",
+      "shortName": "MULET",
+      "examYear": 2026,
+      "conductingBody": "Mahindra University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.mahindrauniversity.edu.in/",
+      "identitySource": "https://www.mahindrauniversity.edu.in/programs/bba-llb-hons/",
+      "purpose": "Separately named 2026 admission test option for integrated BBA LL.B. The issuer lists the test date as to be announced; exact exam date withheld.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mahindra University",
+          "programmes": "BBA LL.B. (Hons.)",
+          "sourceUrl": "https://www.mahindrauniversity.edu.in/programs/bba-llb-hons/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed next-round application deadline",
+          "date": "2026-05-09",
+          "sourceUrl": "https://www.mahindrauniversity.edu.in/programs/bba-llb-hons/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "khalsa-llm-entrance",
+      "name": "Khalsa University LL.M. Entrance Test",
+      "shortName": "Khalsa LL.M. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Khalsa University, Amritsar",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://khalsauniversity.ac.in/",
+      "identitySource": "https://khalsauniversity.ac.in/upload/2026/enterance/Entrance-llm-oyc.pdf",
+      "purpose": "One separately scheduled LL.M. entrance test for both one-year and two-year courses, distinct from KUCET undergraduate and education/doctoral entrances. The historical schedule gives the test day only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.khalsauniversity.ac.in/entrance-test"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Khalsa University, Amritsar",
+          "programmes": "LL.M. (one-year and two-year courses)",
+          "sourceUrl": "https://khalsauniversity.ac.in/upload/2026/enterance/Entrance-llm-oyc.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled LL.M. entrance test",
+          "date": "2026-08-19",
+          "sourceUrl": "https://khalsauniversity.ac.in/upload/2026/enterance/Entrance-llm-oyc.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "khalsa-kucet",
+      "name": "Khalsa University Common Entrance Test",
+      "shortName": "Khalsa KUCET",
+      "examYear": 2026,
+      "conductingBody": "Khalsa University, Amritsar",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://khalsauniversity.ac.in/",
+      "identitySource": "https://khalsauniversity.ac.in/upload/2026/enterance/enterance-exam-socialscis-bscess.pdf#page=1",
+      "purpose": "Named KUCET undergraduate admission test with a common and subject-specific section. Programme sections are not separate exams. The source separately schedules this entrance from LL.M. and B.Ed/PhD families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.khalsauniversity.ac.in/entrance-test"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Khalsa University, Amritsar",
+          "programmes": "Undergraduate programmes under Arts and Social Sciences, Languages, Commerce and Management, Basic and Applied Sciences, Life Sciences and Computer Science",
+          "sourceUrl": "https://khalsauniversity.ac.in/upload/2026/enterance/enterance-exam-socialscis-bscess.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-06-27",
+          "sourceUrl": "https://khalsauniversity.ac.in/upload/2026/enterance/enterance-exam-socialscis-bscess.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled KUCET",
+          "date": "2026-06-30",
+          "sourceUrl": "https://khalsauniversity.ac.in/upload/2026/enterance/enterance-exam-socialscis-bscess.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mjpru-llm-entrance",
+      "name": "Mahatma Jyotiba Phule Rohilkhand University LL.M. Entrance Examination",
+      "shortName": "MJPRU LL.M. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Mahatma Jyotiba Phule Rohilkhand University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://mjpru.ac.in/",
+      "identitySource": "https://mjpru.ac.in/noticeboard/admission/2026/allllmcounsellinletter16072026.pdf#page=1",
+      "purpose": "The 2026–27 admission notice identifies a university-administered LL.M. entrance examination; only the dated counselling schedule is available in the reviewed evidence. One family across LL.M. programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mjpru.ac.in/noticeboard/admission/2026/allllmcounsellinletter16072026.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mahatma Jyotiba Phule Rohilkhand University",
+          "programmes": "LL.M. programmes",
+          "sourceUrl": "https://mjpru.ac.in/noticeboard/admission/2026/allllmcounsellinletter16072026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "counselling-rank-1-300",
+          "event": "Counselling for open ranks 1–300",
+          "date": "2026-07-22",
+          "sourceUrl": "https://mjpru.ac.in/noticeboard/admission/2026/allllmcounsellinletter16072026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "counselling-rank-301-onwards",
+          "event": "Counselling for open ranks 301 onward",
+          "date": "2026-07-23",
+          "sourceUrl": "https://mjpru.ac.in/noticeboard/admission/2026/allllmcounsellinletter16072026.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "madras-university-llm-entrance",
+      "name": "University of Madras LL.M. Admission Entrance Test",
+      "shortName": "Madras University LL.M. Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Madras",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://unom.ac.in/",
+      "identitySource": "https://egovernance.unom.ac.in/CBCS2627/Syllabus/11003.pdf#page=1",
+      "purpose": "The university legal studies department publishes a 2026 entrance-test syllabus for LL.M. Constitutional Law and Legal Order. No separate identity for each branch syllabus. No date or mode inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Madras",
+          "programmes": "LL.M. Constitutional Law and Legal Order",
+          "sourceUrl": "https://egovernance.unom.ac.in/CBCS2627/Syllabus/11003.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bpsmv-llm-entrance",
+      "name": "Bhagat Phool Singh Mahila Vishwavidyalaya LL.M. Entrance Test",
+      "shortName": "BPSMV LL.M. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bhagat Phool Singh Mahila Vishwavidyalaya",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://bpsmv.ac.in/",
+      "identitySource": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/11_05-16-2026_18-42-38_admissin%20notice%202026-27.pdf#page=2",
+      "purpose": "The 2026–27 admission notice explicitly distinguishes LL.M. entrance-test admission from qualifying-merit routes for other programmes. Historical dates are from the separately linked schedule.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/10_05-20-2026_10-57-30_admission-merit-list-sachedule-2026-27.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bhagat Phool Singh Mahila Vishwavidyalaya",
+          "programmes": "LL.M.",
+          "sourceUrl": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/11_05-16-2026_18-42-38_admissin%20notice%202026-27.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-05-28",
+          "sourceUrl": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/11_05-16-2026_18-42-38_admissin%20notice%202026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application closes",
+          "date": "2026-06-25",
+          "sourceUrl": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/11_05-16-2026_18-42-38_admissin%20notice%202026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability begins",
+          "date": "2026-06-29",
+          "sourceUrl": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/10_05-20-2026_10-57-30_admission-merit-list-sachedule-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled LL.M. entrance test",
+          "date": "2026-07-01",
+          "sourceUrl": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/10_05-20-2026_10-57-30_admission-merit-list-sachedule-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result declaration",
+          "date": "2026-07-03",
+          "sourceUrl": "https://bpsmv.ac.in/UpFiles/UpPdfFiles/2026/May/10_05-20-2026_10-57-30_admission-merit-list-sachedule-2026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "juet-pget",
+      "name": "Jaypee University of Engineering and Technology Postgraduate Entrance Test",
+      "shortName": "JUET-PGET",
+      "examYear": 2026,
+      "conductingBody": "Jaypee University of Engineering and Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.juet.ac.in/",
+      "identitySource": "https://www.juet.ac.in/uploads/2026/JUET-MTAdmProcedure2026.pdf#page=1",
+      "purpose": "Named PGET admission route for M.Tech programmes in 2026–27, alternative to eligible national test scores. Not Jammu University JUET or the existing doctoral test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.juet.ac.in/uploads/2026/JUET-MTAdmProcedure2026.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jaypee University of Engineering and Technology",
+          "programmes": "M.Tech programmes",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/JUET-MTAdmProcedure2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "PGET application deadline",
+          "date": "2026-06-27",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/JUET-MTAdmProcedure2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled PGET",
+          "date": "2026-07-04",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/JUET-MTAdmProcedure2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admission-offer",
+          "event": "Scheduled admission offer by",
+          "date": "2026-07-06",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/JUET-MTAdmProcedure2026.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mtu-mtech-entrance",
+      "name": "Manipur Technical University M.Tech Entrance Test",
+      "shortName": "MTU M.Tech Entrance",
+      "examYear": 2026,
+      "conductingBody": "Manipur Technical University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://mtu.ac.in/",
+      "identitySource": "https://mtu.ac.in/m-tech-programme-2026-27/",
+      "purpose": "Separate written test and interview for remaining M.Tech seats under the non-GATE/NET route, per revised 17 June 2026 schedule. Do not count each engineering specialization separately; earlier MBA entrance is distinct.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manipur Technical University",
+          "programmes": "M.Tech programmes",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Non-GATE/NET application opens",
+          "date": "2026-06-08",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Non-GATE/NET application closes",
+          "date": "2026-06-22",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card download window",
+          "date": "2026-06-23",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/",
+          "tentative": false,
+          "endDate": "2026-06-24"
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written test and interview",
+          "date": "2026-06-25",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "selection-list",
+          "event": "Scheduled final selected list",
+          "date": "2026-06-26",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Non-GATE/NET selected candidate admission",
+          "date": "2026-06-29",
+          "sourceUrl": "https://mtu.ac.in/m-tech-programme-2026-27/",
+          "tentative": false,
+          "endDate": "2026-07-07"
+        }
+      ]
+    }
+  ]
+}

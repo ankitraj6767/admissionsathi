@@ -1,3 +1,4 @@
+import { RankedProgrammeFeeReview } from '@/components/colleges/ranked-programme-fee-review';
 import { RlbcauUgProgrammeEvidence } from '@/components/colleges/rlbcau-ug-programme-evidence';
 import { IitMadrasUgProgrammeEvidence } from '@/components/colleges/iit-madras-ug-programme-evidence';
 import { IitBombayUgProgrammeEvidence } from '@/components/colleges/iit-bombay-ug-programme-evidence';
@@ -83,6 +84,7 @@ export default async function CollegeCoursesPage({
             <ClatProgrammeProspectusEvidence college={college} view="courses" />
             <NmcPgProgrammeEvidence college={college} view="courses" />
             <ManagementProgrammeEvidence college={college} view="courses" />
+            <RankedProgrammeFeeReview college={college} view="courses" activeProgrammeCount={courses.length} />
             <LawProgrammeEvidenceCohort2 college={college} view="courses" />
             <PharmacyAlliedProgrammeEvidence college={college} view="courses" />
             <DesignAgricultureProgrammeEvidence college={college} view="courses" />

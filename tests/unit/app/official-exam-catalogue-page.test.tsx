@@ -11,7 +11,7 @@ describe('official source catalogue page',()=>{
         const props={searchParams:Promise.resolve({})};
         const {container}=render(await Page(props));
         expect(screen.getByRole('heading',{name:'Exam identity catalogue'})).toBeInTheDocument();
-        expect(screen.getByRole('heading',{name:'1–24 of 720 source exam identities'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'1–24 of 757 source exam identities'})).toBeInTheDocument();
         expect(screen.getAllByRole('heading',{level:3})).toHaveLength(24);
         expect(screen.getByText(/not the live published exam count/)).toBeInTheDocument();
         expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href','/official-exam-catalogue?page=2');
@@ -46,6 +46,13 @@ describe('official source catalogue page',()=>{
             expect(link).toHaveAttribute('href','https://woxsen.edu.in/admissions/eligibilty');
             expect(link).toHaveAttribute('rel','noopener noreferrer');
         }
+    });
+    it('shows distinct Khalsa LL.M. and KUCET source mechanisms with exact historical notices',async()=>{
+        render(await Page({searchParams:Promise.resolve({q:'Khalsa KUCET'})}));
+        expect(screen.getByRole('heading',{name:'1–1 of 1 source exam identities'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'Khalsa University Common Entrance Test'})).toBeInTheDocument();
+        expect(screen.getByText('2 issuer calendar milestones')).toBeInTheDocument();
+        expect(screen.getByRole('link',{name:'Read issuer evidence (opens in new tab)'})).toHaveAttribute('href','https://khalsauniversity.ac.in/upload/2026/enterance/enterance-exam-socialscis-bscess.pdf#page=1');
     });
     it('empty exact filter explains missing coverage without generating fabricated exam',async()=>{
         render(await Page({searchParams:Promise.resolve({q:'not-an-exam-record'})}));

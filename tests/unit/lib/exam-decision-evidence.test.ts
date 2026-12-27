@@ -5,7 +5,7 @@ describe('exact exam identity to reviewed evidence routes',()=>{
     const cases=[
         ['jee-main','JEE Main',['/jee-main-historical-rank-match','/josaa-nit-historical-ranks','/josaa-iiit-gfti-historical-ranks','/josaa-final-stage-backtest']],
         ['jee-advanced','JEE Advanced',['/josaa-cutoffs','/rank-evidence']],
-        ['neet-ug','NEET UG',['/neet-ug-mcc-historical-ranks','/neet-ug-score-evidence','/neet-historical-ranks','/neet-ug-mcc-second-special-stray-ranks']],
+        ['neet-ug','NEET UG',['/neet-ug-mcc-historical-ranks','/neet-ug-score-evidence','/neet-ug-2025-rank-anchors','/neet-historical-ranks','/neet-ug-mcc-second-special-stray-ranks']],
         ['neet-pg','NEET PG',['/neet-pg-mcc-historical-ranks','/official-medical-pg-programmes','/neet-pg-mcc-round2-historical-ranks','/neet-pg-historical-qualification']],
         ['cuet-ug','CUET UG',['/du-cuet-historical-scores','/du-cuet-economics-yearly-evidence']],
         ['cuet-pg','CUET PG',['/du-cuet-pg-historical-scores']],

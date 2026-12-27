@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": 1,
+  "mode": "OFFLINE_SOURCE_REVIEW_ONLY_NOT_RUNTIME_OR_IMPORT",
+  "reviewedOn": "2026-12-28",
+  "identityBaselineCommit": "56304933d516f6cd25877a6f69a14ba43597c4ad",
+  "scope": "Five exact NIRF identities; issuer programme, admissions and fee schedules. Distinguish upcoming and historical cohorts; no inferred totals or probability. No live profile state inspected.",
+  "sourceBytesPolicy": "Primary official documents reviewed through web-retrieved text; selected Rohtak fee PDF page visually checked. Original file bytes not fetched/hashed; explicit null. No document copies or external private data retained.",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0490",
+        "name": "Vellore Institute of Technology",
+        "city": "Vellore",
+        "state": "Tamil Nadu",
+        "website": "https://vit.ac.in/",
+        "ownership": "Deemed",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "identityManifest": "nirf-2025-cohort-3.json",
+        "identityManifestBytesSha256": "657e647c7bdd642a8b7d8633e46cd890cb0799ce472c6f85bc1cbc5d9612bf78",
+        "identityRowSha256": "29853415fc355ceeba113df7c7eb70c19c189beeba56d284917cecf357df6580"
+      },
+      "programmes": [
+        {
+          "title": "B.Tech - Computer Science and Engineering",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "mode": "Campus programme",
+          "programmeSources": [
+            {
+              "url": "https://vit.ac.in/admissions/programmes-offered",
+              "scope": "Campus-labelled programme listing includes Vellore",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://vit.ac.in/sites/default/files/programmes-offered-ug.pdf#page=1",
+              "scope": "UG programme list with 4-year engineering duration; Vellore campus code 1",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "VITEEE 2027; campus and programme selected in counselling subject to merit and availability.",
+            "source": {
+              "url": "https://viteee.vit.ac.in/",
+              "scope": "2027 VITEEE official portal; admission across four campuses not proof of specific seats",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–27",
+              "source": {
+                "url": "https://vit.ac.in/admission/ug/fee-structure",
+                "scope": "Academic fee 2026–27, B.Tech scholarship category table; group-specific programme row",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "historical_for_next_intake",
+              "facts": [
+                {
+                  "label": "Tuition fee",
+                  "amount": 0,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group B, Scholarship Fee Category-0",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Category 0 is a published conditional scholarship tier, not free admission; category allocation depends on counselling."
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 195000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group B, Scholarship Fee Category-1",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 304000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group B, Scholarship Fee Category-2",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 402000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group B, Scholarship Fee Category-3",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 445000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group B, Scholarship Fee Category-4",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 490000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group B, No Scholarship Fee Category-5",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution deposit",
+                  "amount": 5000,
+                  "currency": "INR",
+                  "basis": "One-time with first-year tuition at admission",
+                  "category": "Group B B.Tech",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                }
+              ],
+              "note": "Literally published scholarship tiers 0–5; fee basis is tuition table, do not infer annual/multi-year total, unconditional zero fee or rank-to-fee mapping."
+            }
+          ],
+          "note": "Vellore campus only; no current seat or category assignment claim."
+        },
+        {
+          "title": "B.Tech - Civil Engineering",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "mode": "Campus programme",
+          "programmeSources": [
+            {
+              "url": "https://vit.ac.in/admissions/programmes-offered",
+              "scope": "Campus-labelled programme listing includes Vellore",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://vit.ac.in/sites/default/files/programmes-offered-ug.pdf#page=1",
+              "scope": "UG programme list with 4-year engineering duration; Vellore campus code 1",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "VITEEE 2027; campus and programme selected in counselling subject to merit and availability.",
+            "source": {
+              "url": "https://viteee.vit.ac.in/",
+              "scope": "2027 VITEEE official portal; admission across four campuses not proof of specific seats",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–27",
+              "source": {
+                "url": "https://vit.ac.in/admission/ug/fee-structure",
+                "scope": "Academic fee 2026–27, B.Tech scholarship category table; group-specific programme row",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "historical_for_next_intake",
+              "facts": [
+                {
+                  "label": "Tuition fee",
+                  "amount": 0,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group A, Scholarship Fee Category-0",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Category 0 is a published conditional scholarship tier, not free admission; category allocation depends on counselling."
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 173000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group A, Scholarship Fee Category-1",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 232000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group A, Scholarship Fee Category-2",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 340000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group A, Scholarship Fee Category-3",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 365000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group A, Scholarship Fee Category-4",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 395000,
+                  "currency": "INR",
+                  "basis": "AY 2026–27 B.Tech tuition table; collection cadence not separately labelled",
+                  "category": "Group A, No Scholarship Fee Category-5",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution deposit",
+                  "amount": 5000,
+                  "currency": "INR",
+                  "basis": "One-time with first-year tuition at admission",
+                  "category": "Group A B.Tech",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                }
+              ],
+              "note": "Literally published scholarship tiers 0–5; fee basis is tuition table, do not infer annual/multi-year total, unconditional zero fee or rank-to-fee mapping."
+            }
+          ],
+          "note": "Vellore campus only; no current seat or category assignment claim."
+        },
+        {
+          "title": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "duration": "3 years",
+          "mode": "Campus programme",
+          "programmeSources": [
+            {
+              "url": "https://vit.ac.in/files/prospectus/UG-Science-Humanities.pdf#page=1",
+              "scope": "2026–27 science/humanities prospectus cover, BCA and 3-year duration",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://vit.ac.in/ug-science-and-humanities",
+              "scope": "Official institution programme/admission listing identifies Vellore",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "Class 12-based merit and counselling; no entrance test for BCA.",
+            "source": {
+              "url": "https://vit.ac.in/ug-science-and-humanities",
+              "scope": "Current admission section; legacy page material may remain, avoid old dates",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            "applicationFee": {
+              "label": "Non-refundable application fee",
+              "amount": 600,
+              "currency": "INR",
+              "basis": "2027 application only",
+              "category": "Vellore programme application",
+              "issuerPrintedAggregate": false,
+              "refundable": false
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–27",
+              "source": {
+                "url": "https://vit.ac.in/admission/ug/fee-structure",
+                "scope": "Academic fee 2026–27; exact Vellore non-engineering programme table",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "historical_for_next_intake",
+              "facts": [
+                {
+                  "label": "Tuition fee",
+                  "amount": 90000,
+                  "currency": "INR",
+                  "basis": "Per annum; AY 2026–27 fee table",
+                  "category": "Vellore programme, category not separately labelled",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution deposit",
+                  "amount": 5000,
+                  "currency": "INR",
+                  "basis": "One-time; AY 2026–27 fee table",
+                  "category": "Vellore programme",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                }
+              ],
+              "note": "Annual tuition and separately refundable one-time deposit; not a multi-year estimate. Undated FAQ repeats amounts, but only the explicitly dated fee table is used."
+            }
+          ],
+          "note": "No new eligibility, accreditation, current tuition or seat guarantee."
+        },
+        {
+          "title": "Bachelor of Architecture (B.Arch)",
+          "level": "Undergraduate",
+          "duration": "5 years",
+          "mode": "Full-time",
+          "programmeSources": [
+            {
+              "url": "https://vit.ac.in/all-courses/ug/b.arch",
+              "scope": "Vellore V-SPARC five-year full-time programme",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://vit.ac.in/all-courses/ug/b.arch",
+              "scope": "Official institution programme/admission listing identifies Vellore",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "Qualifying exam and valid NATA score, allocation subject to merit and seats.",
+            "source": {
+              "url": "https://vit.ac.in/all-courses/ug/b.arch",
+              "scope": "Current admission section; legacy page material may remain, avoid old dates",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            "applicationFee": {
+              "label": "Non-refundable application fee",
+              "amount": 1350,
+              "currency": "INR",
+              "basis": "2027 application only",
+              "category": "Vellore programme application",
+              "issuerPrintedAggregate": false,
+              "refundable": false
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–27",
+              "source": {
+                "url": "https://vit.ac.in/admission/ug/fee-structure",
+                "scope": "Academic fee 2026–27; exact Vellore non-engineering programme table",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "historical_for_next_intake",
+              "facts": [
+                {
+                  "label": "Tuition fee",
+                  "amount": 310000,
+                  "currency": "INR",
+                  "basis": "Per annum; AY 2026–27 fee table",
+                  "category": "Vellore programme, category not separately labelled",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution deposit",
+                  "amount": 5000,
+                  "currency": "INR",
+                  "basis": "One-time; AY 2026–27 fee table",
+                  "category": "Vellore programme",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                }
+              ],
+              "note": "Annual tuition and separately refundable one-time deposit; not a multi-year estimate. Undated FAQ repeats amounts, but only the explicitly dated fee table is used."
+            }
+          ],
+          "note": "No new eligibility, accreditation, current tuition or seat guarantee."
+        },
+        {
+          "title": "Bachelor of Design (B.Des)",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "mode": "Full-time",
+          "programmeSources": [
+            {
+              "url": "https://vit.ac.in/schools/vsign",
+              "scope": "Vellore V-SIGN four-year B.Des.",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://vit.ac.in/all-courses/ug/bachelor-of-design-programme",
+              "scope": "Official institution programme/admission listing identifies Vellore",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "Qualified UCEED 2027 or institutional VIT-DAT 2027 route; rules and selection in issuer page.",
+            "source": {
+              "url": "https://vit.ac.in/all-courses/ug/bachelor-of-design-programme",
+              "scope": "Current admission section; legacy page material may remain, avoid old dates",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            "applicationFee": {
+              "label": "Non-refundable application fee",
+              "amount": 1350,
+              "currency": "INR",
+              "basis": "2027 application only",
+              "category": "Vellore programme application",
+              "issuerPrintedAggregate": false,
+              "refundable": false
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–27",
+              "source": {
+                "url": "https://vit.ac.in/admission/ug/fee-structure",
+                "scope": "Academic fee 2026–27; exact Vellore non-engineering programme table",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "historical_for_next_intake",
+              "facts": [
+                {
+                  "label": "Tuition fee",
+                  "amount": 173000,
+                  "currency": "INR",
+                  "basis": "Per annum; AY 2026–27 fee table",
+                  "category": "Vellore programme, category not separately labelled",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution deposit",
+                  "amount": 5000,
+                  "currency": "INR",
+                  "basis": "One-time; AY 2026–27 fee table",
+                  "category": "Vellore programme",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                }
+              ],
+              "note": "Annual tuition and separately refundable one-time deposit; not a multi-year estimate. Undated FAQ repeats amounts, but only the explicitly dated fee table is used."
+            }
+          ],
+          "note": "No new eligibility, accreditation, current tuition or seat guarantee."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-M-S-8895",
+        "name": "Indian Institute of Management Rohtak",
+        "city": "Rohtak",
+        "state": "Haryana",
+        "website": "https://www.iimrohtak.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+        "identityManifest": "nirf-2025-cohort-3.json",
+        "identityManifestBytesSha256": "657e647c7bdd642a8b7d8633e46cd890cb0799ce472c6f85bc1cbc5d9612bf78",
+        "identityRowSha256": "c18cef3bf8a414da8240fb8cb3ca656333633d3b6a72cd336de7f6b2f15f6a3e"
+      },
+      "programmes": [
+        {
+          "title": "Post Graduate Programme in Management (PGP), leading to MBA",
+          "level": "Postgraduate",
+          "duration": "2 academic years",
+          "mode": "Full-time programme",
+          "programmeSources": [
+            {
+              "url": "https://www.iimrohtak.ac.in/pgp.php",
+              "scope": "Two academic years, three terms per year",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://admission.iimrohtak.ac.in/public/FAQ_Admission_2027-29.pdf#page=1",
+              "scope": "FAQ explicitly identifies MBA degree after two-year PGP",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–29",
+            "status": "announced_tentative_dates",
+            "route": "CAT 2026, institute registration, shortlisted PI, merit based on CAT, PI and diversity, provisional offer and joining.",
+            "source": {
+              "url": "https://www.iimrohtak.ac.in/panel/assets/images/prospectus/17982697367201.pdf#page=6",
+              "scope": "Batch 18 2027–29 prospectus, Stage I/Table 1",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 6,
+              "sourceBytesSha256": null
+            },
+            "applicationFee": {
+              "label": "Non-refundable registration fee",
+              "amount": 3095,
+              "currency": "INR",
+              "basis": "Batch 18 application",
+              "category": "PGP registration",
+              "issuerPrintedAggregate": false,
+              "refundable": false
+            },
+            "tentativeRegistrationOpens": "2026-12-26",
+            "tentativeRegistrationCloses": "2027-01-09T23:59:00+05:30"
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–28",
+              "source": {
+                "url": "https://www.iimrohtak.ac.in/panel/assets/images/programme-fee/17670761259967.pdf#page=1",
+                "scope": "PGP 17th batch fee structure, exact table and other fees",
+                "reviewMethod": "issuer_pdf_visual_and_text_review",
+                "pdfPage": 1,
+                "sourceBytesSha256": null
+              },
+              "status": "prior_intake_schedule",
+              "facts": [
+                {
+                  "label": "Total charges",
+                  "amount": 355000,
+                  "currency": "INR",
+                  "basis": "Term I; PGP I 2026–27",
+                  "category": "17th PGP Batch, 2026–28",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Currency read from same PDF’s explicit Rs context; individual table cells have no currency header."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 270000,
+                  "currency": "INR",
+                  "basis": "Term II; PGP I 2026–27",
+                  "category": "17th PGP Batch, 2026–28",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Currency read from same PDF’s explicit Rs context; individual table cells have no currency header."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 270000,
+                  "currency": "INR",
+                  "basis": "Term III; PGP I 2026–27",
+                  "category": "17th PGP Batch, 2026–28",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Currency read from same PDF’s explicit Rs context; individual table cells have no currency header."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 355000,
+                  "currency": "INR",
+                  "basis": "Term IV; PGP II 2027–28",
+                  "category": "17th PGP Batch, 2026–28",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Currency read from same PDF’s explicit Rs context; individual table cells have no currency header."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 270000,
+                  "currency": "INR",
+                  "basis": "Term V; PGP II 2027–28",
+                  "category": "17th PGP Batch, 2026–28",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Currency read from same PDF’s explicit Rs context; individual table cells have no currency header."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 270000,
+                  "currency": "INR",
+                  "basis": "Term VI; PGP II 2027–28",
+                  "category": "17th PGP Batch, 2026–28",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Currency read from same PDF’s explicit Rs context; individual table cells have no currency header."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 895000,
+                  "currency": "INR",
+                  "basis": "PGP I 2026–27 annual printed aggregate",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": true,
+                  "notes": "Overlaps Term I–III; not an additional charge."
+                },
+                {
+                  "label": "Total charges",
+                  "amount": 895000,
+                  "currency": "INR",
+                  "basis": "PGP II 2027–28 annual printed aggregate",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": true,
+                  "notes": "Overlaps Term IV–VI; not an additional charge."
+                },
+                {
+                  "label": "Mess fee",
+                  "amount": 48000,
+                  "currency": "INR",
+                  "basis": "Per year",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Placement facility charge",
+                  "amount": 40000,
+                  "currency": "INR",
+                  "basis": "Additional charge; individual cadence not separately explicit",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Development charge",
+                  "amount": 10000,
+                  "currency": "INR",
+                  "basis": "Per year",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Alumni membership fee",
+                  "amount": 6500,
+                  "currency": "INR",
+                  "basis": "First year",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution money",
+                  "amount": 10000,
+                  "currency": "INR",
+                  "basis": "First year",
+                  "category": "17th Batch",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                }
+              ],
+              "note": "Different batch from 2027–29. Printed annual totals overlap term rows and are not additive. Development annual cadence explicit; placement charge cadence not assumed."
+            }
+          ],
+          "note": "Minimum CAT registration threshold is not a shortlist or admission probability. No 2027–29 tuition schedule inferred."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-M-S-8937",
+        "name": "Indian Institute of Management Shillong",
+        "city": "Shillong",
+        "state": "Meghalaya",
+        "website": "https://www.iimshillong.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+        "identityManifest": "nirf-2025-cohort-5.json",
+        "identityManifestBytesSha256": "76f3b5a4be8e36311c044b0c0ab3fe811d3459dbd2e4dee6583a69413262ab63",
+        "identityRowSha256": "f423efcae1b67d9cc318574f92c448d6ed40f90beb83a8cb6182f40fea4ff8cc"
+      },
+      "programmes": [
+        {
+          "title": "Post Graduate Program in Management (PGP), leading to MBA",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "mode": "Full-time residential",
+          "programmeSources": [
+            {
+              "url": "https://www.iimshillong.ac.in/pgp/faq",
+              "scope": "FAQ states two-year MBA degree",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://www.iimshillong.ac.in/wp-content/uploads/2026/03/Annual-Report-2024-25_IIM-SHILLONG.pdf#page=14",
+              "scope": "Official annual report exact programme and duration",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 14,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2026–28",
+            "status": "historical_domestic_closed",
+            "route": "Domestic CAT 2025; overseas route separately GMAT; official page domestic PGP 2026–28 closed. No 2027–29 current open assertion.",
+            "source": {
+              "url": "https://www.iimshillong.ac.in/admission-process/",
+              "scope": "2026–28 admission process; domestic and overseas routes kept separate",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [],
+          "note": "Historical fee page labelled PGP 2024–26 but numeric values have no explicit currency; source reference retained, amounts withheld pending currency-authoritative publication. No estimated or current fee."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-M-S-87",
+        "name": "Goa Institute of Management",
+        "city": "Sanquelim",
+        "state": "Goa",
+        "website": "https://gim.ac.in/",
+        "ownership": "Private",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+        "identityManifest": "nirf-2025-cohort-5.json",
+        "identityManifestBytesSha256": "76f3b5a4be8e36311c044b0c0ab3fe811d3459dbd2e4dee6583a69413262ab63",
+        "identityRowSha256": "14387d9b1b5edce2e25c794a2690b1d07a7a482b1c16e8f6d5bfa028918e5d85"
+      },
+      "programmes": [
+        {
+          "title": "Post Graduate Diploma in Management (PGDM)",
+          "level": "Postgraduate Diploma",
+          "duration": "2 years",
+          "mode": "Full-time residential",
+          "programmeSources": [
+            {
+              "url": "https://gim.ac.in/programmes/pgdm",
+              "scope": "Programme-specific institutional page with postgraduate diploma and duration",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–29",
+            "status": "announced",
+            "route": "CAT 2026, XAT 2027 or in-person GMAT within stated date range; staged selection.",
+            "source": {
+              "url": "https://gim.ac.in/sites/default/files/inline-files/GIM%20Admission%20brochure%202027-29.pdf#page=6",
+              "scope": "2027–29 official admission brochure; full-time PGDM family, GAAT only BDA",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 6,
+              "sourceBytesSha256": null
+            },
+            "publishedLastDate": "2027-01-04"
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2027–29",
+              "source": {
+                "url": "https://gim.ac.in/admission/fees-and-financial-aid",
+                "scope": "PGDM flagship separate 2027–29 academic fee instalment schedule",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "announced",
+              "facts": [
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 50000,
+                  "currency": "INR",
+                  "basis": "Instalment 1a March–June 2027",
+                  "category": "PGDM flagship full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 500000,
+                  "currency": "INR",
+                  "basis": "Instalment 1b March–June 2027",
+                  "category": "PGDM flagship full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 550000,
+                  "currency": "INR",
+                  "basis": "Instalment 2 October 2027",
+                  "category": "PGDM flagship full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 1100000,
+                  "currency": "INR",
+                  "basis": "Instalment 3 June 2028",
+                  "category": "PGDM flagship full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Total academic fee",
+                  "amount": 2200000,
+                  "currency": "INR",
+                  "basis": "Printed batch 2027–29 academic fee aggregate",
+                  "category": "PGDM flagship full-time 2027–29",
+                  "issuerPrintedAggregate": true,
+                  "notes": "Overlaps all listed instalments; not an additional fee nor total living cost."
+                }
+              ],
+              "note": "Each degree has separate identically priced schedule; not interchangeable with hybrid/IDA/FPM or deposits; no further total or living cost."
+            }
+          ],
+          "note": "Postgraduate diploma, not renamed to MBA. No advertised salary, rank or guaranteed seat."
+        },
+        {
+          "title": "PGDM (Healthcare Management)",
+          "level": "Postgraduate Diploma",
+          "duration": "2 years",
+          "mode": "Full-time residential",
+          "programmeSources": [
+            {
+              "url": "https://gim.ac.in/programmes/pgdm-in-healthcare-management",
+              "scope": "Programme-specific institutional page with postgraduate diploma and duration",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–29",
+            "status": "announced",
+            "route": "CAT 2026, XAT 2027 or in-person GMAT within stated date range; staged selection.",
+            "source": {
+              "url": "https://gim.ac.in/sites/default/files/inline-files/GIM%20Admission%20brochure%202027-29.pdf#page=6",
+              "scope": "2027–29 official admission brochure; full-time PGDM family, GAAT only BDA",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 6,
+              "sourceBytesSha256": null
+            },
+            "publishedLastDate": "2027-01-04"
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2027–29",
+              "source": {
+                "url": "https://gim.ac.in/admission/fees-and-financial-aid",
+                "scope": "HCM separate 2027–29 academic fee instalment schedule",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "announced",
+              "facts": [
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 50000,
+                  "currency": "INR",
+                  "basis": "Instalment 1a March–June 2027",
+                  "category": "HCM full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 500000,
+                  "currency": "INR",
+                  "basis": "Instalment 1b March–June 2027",
+                  "category": "HCM full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 550000,
+                  "currency": "INR",
+                  "basis": "Instalment 2 October 2027",
+                  "category": "HCM full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 1100000,
+                  "currency": "INR",
+                  "basis": "Instalment 3 June 2028",
+                  "category": "HCM full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Total academic fee",
+                  "amount": 2200000,
+                  "currency": "INR",
+                  "basis": "Printed batch 2027–29 academic fee aggregate",
+                  "category": "HCM full-time 2027–29",
+                  "issuerPrintedAggregate": true,
+                  "notes": "Overlaps all listed instalments; not an additional fee nor total living cost."
+                }
+              ],
+              "note": "Each degree has separate identically priced schedule; not interchangeable with hybrid/IDA/FPM or deposits; no further total or living cost."
+            }
+          ],
+          "note": "Postgraduate diploma, not renamed to MBA. No advertised salary, rank or guaranteed seat."
+        },
+        {
+          "title": "PGDM (Big Data Analytics)",
+          "level": "Postgraduate Diploma",
+          "duration": "2 years",
+          "mode": "Full-time residential",
+          "programmeSources": [
+            {
+              "url": "https://gim.ac.in/programmes/pgdm-in-big-data-analytics",
+              "scope": "Programme-specific institutional page with postgraduate diploma and duration",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–29",
+            "status": "announced",
+            "route": "CAT 2026, XAT 2027 or in-person GMAT within stated date range; BDA GAAT on 31 January 2027 as per brochure.",
+            "source": {
+              "url": "https://gim.ac.in/sites/default/files/inline-files/GIM%20Admission%20brochure%202027-29.pdf#page=6",
+              "scope": "2027–29 official admission brochure; full-time PGDM family, GAAT only BDA",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 6,
+              "sourceBytesSha256": null
+            },
+            "publishedLastDate": "2027-01-04"
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2027–29",
+              "source": {
+                "url": "https://gim.ac.in/admission/fees-and-financial-aid",
+                "scope": "BDA separate 2027–29 academic fee instalment schedule",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "announced",
+              "facts": [
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 50000,
+                  "currency": "INR",
+                  "basis": "Instalment 1a March–June 2027",
+                  "category": "BDA full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 500000,
+                  "currency": "INR",
+                  "basis": "Instalment 1b March–June 2027",
+                  "category": "BDA full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 550000,
+                  "currency": "INR",
+                  "basis": "Instalment 2 October 2027",
+                  "category": "BDA full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 1100000,
+                  "currency": "INR",
+                  "basis": "Instalment 3 June 2028",
+                  "category": "BDA full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Total academic fee",
+                  "amount": 2200000,
+                  "currency": "INR",
+                  "basis": "Printed batch 2027–29 academic fee aggregate",
+                  "category": "BDA full-time 2027–29",
+                  "issuerPrintedAggregate": true,
+                  "notes": "Overlaps all listed instalments; not an additional fee nor total living cost."
+                }
+              ],
+              "note": "Each degree has separate identically priced schedule; not interchangeable with hybrid/IDA/FPM or deposits; no further total or living cost."
+            }
+          ],
+          "note": "Postgraduate diploma, not renamed to MBA. No advertised salary, rank or guaranteed seat."
+        },
+        {
+          "title": "PGDM (Banking, Insurance & Financial Services)",
+          "level": "Postgraduate Diploma",
+          "duration": "2 years",
+          "mode": "Full-time residential",
+          "programmeSources": [
+            {
+              "url": "https://gim.ac.in/programmes/pgdm-in-banking-insurance-and-financial-services",
+              "scope": "Programme-specific institutional page with postgraduate diploma and duration",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–29",
+            "status": "announced",
+            "route": "CAT 2026, XAT 2027 or in-person GMAT within stated date range; staged selection.",
+            "source": {
+              "url": "https://gim.ac.in/sites/default/files/inline-files/GIM%20Admission%20brochure%202027-29.pdf#page=6",
+              "scope": "2027–29 official admission brochure; full-time PGDM family, GAAT only BDA",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 6,
+              "sourceBytesSha256": null
+            },
+            "publishedLastDate": "2027-01-04"
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2027–29",
+              "source": {
+                "url": "https://gim.ac.in/admission/fees-and-financial-aid",
+                "scope": "BIFS separate 2027–29 academic fee instalment schedule",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "status": "announced",
+              "facts": [
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 50000,
+                  "currency": "INR",
+                  "basis": "Instalment 1a March–June 2027",
+                  "category": "BIFS full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 500000,
+                  "currency": "INR",
+                  "basis": "Instalment 1b March–June 2027",
+                  "category": "BIFS full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 550000,
+                  "currency": "INR",
+                  "basis": "Instalment 2 October 2027",
+                  "category": "BIFS full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Academic fee instalment",
+                  "amount": 1100000,
+                  "currency": "INR",
+                  "basis": "Instalment 3 June 2028",
+                  "category": "BIFS full-time 2027–29",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Total academic fee",
+                  "amount": 2200000,
+                  "currency": "INR",
+                  "basis": "Printed batch 2027–29 academic fee aggregate",
+                  "category": "BIFS full-time 2027–29",
+                  "issuerPrintedAggregate": true,
+                  "notes": "Overlaps all listed instalments; not an additional fee nor total living cost."
+                }
+              ],
+              "note": "Each degree has separate identically priced schedule; not interchangeable with hybrid/IDA/FPM or deposits; no further total or living cost."
+            }
+          ],
+          "note": "Postgraduate diploma, not renamed to MBA. No advertised salary, rank or guaranteed seat."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0686",
+        "name": "All India Institute of Medical Sciences Patna",
+        "city": "Patna",
+        "state": "Bihar",
+        "website": "https://aiimspatna.edu.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "identityManifest": "nirf-2025-cohort-3.json",
+        "identityManifestBytesSha256": "657e647c7bdd642a8b7d8633e46cd890cb0799ce472c6f85bc1cbc5d9612bf78",
+        "identityRowSha256": "1d1ca6d5653a8d5c6c2ddbb5be4de9c5c3dc298d0401793008118644c5a52928"
+      },
+      "programmes": [
+        {
+          "title": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "duration": "5½ years including internship (historical 2017–18 institutional duration reference)",
+          "mode": "Campus medical programme",
+          "programmeSources": [
+            {
+              "url": "https://aiimspatna.edu.in/courses",
+              "scope": "Official institution course listing identifies MBBS",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://aiimspatna.edu.in/annual_reports/Annual_Report_2017_2018.pdf#page=72",
+              "scope": "2017–18 annual report, MBBS duration and internship only; historical structure",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 72,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2025",
+            "status": "historical_reporting",
+            "route": "2025 MBBS reporting guidelines for allotted applicants request MCC allotment and NTA NEET documents; not current application availability.",
+            "source": {
+              "url": "https://api.aiimspatna.edu.in/advertisement/MBBS%202025%20Guidelines%20for%20Reporting%20and%20Admission-13082025-edited2.pdf#page=1",
+              "scope": "Dean (Academics) 2025 reporting/admission guideline",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2025",
+              "source": {
+                "url": "https://api.aiimspatna.edu.in/advertisement/MBBS%202025%20Guidelines%20for%20Reporting%20and%20Admission-13082025-edited2.pdf#page=1",
+                "scope": "Dean 2025 MBBS reporting notice, item 11",
+                "reviewMethod": "issuer_pdf_text_review",
+                "pdfPage": 1,
+                "sourceBytesSha256": null
+              },
+              "status": "historical_reporting",
+              "facts": [
+                {
+                  "label": "Admission fees",
+                  "amount": 5856,
+                  "currency": "INR",
+                  "basis": "At reporting/admission 2025; fee components not itemised",
+                  "category": "MBBS allotted students",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Mess fees",
+                  "amount": 8100,
+                  "currency": "INR",
+                  "basis": "Two months at 2025 reporting",
+                  "category": "MBBS allotted students",
+                  "issuerPrintedAggregate": false
+                }
+              ],
+              "note": "Do not imply full-course tuition, annual mess, current fee, or identical fees at other AIIMS."
+            }
+          ],
+          "note": "Existing repository 2026–27 MCC route evidence remains separate: medical-admission-routes-2026-27.json, aiims-patna-mbbs. No course intake or new current eligibility claim."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "sourceId": "IR-M-S-8937",
+      "scope": "PGP 2024–26 historical fees",
+      "source": {
+        "url": "https://www.iimshillong.ac.in/finances/",
+        "scope": "Combined historical acceptance/deposit/mess and term/mess fee table; currency not printed",
+        "reviewMethod": "issuer_html_text_review",
+        "pdfPage": null,
+        "sourceBytesSha256": null
+      },
+      "reason": "Currency not explicitly shown on the reviewed table. No numeric currency value or approximate total promoted; retain source link and historical cycle only."
+    },
+    {
+      "sourceId": "IR-E-U-0490",
+      "scope": "B.Tech 2027–28 tuition",
+      "reason": "Explicit 2026–27 fee table cannot establish 2027–28 category price; avoid replacing historical fee with current intake inference."
+    },
+    {
+      "sourceId": "IR-M-S-8895",
+      "scope": "2027–29 tuition",
+      "reason": "Latest linked actual programme fee PDF is 17th Batch 2026–28; next batch 18 admission prospectus does not establish same tuition."
+    },
+    {
+      "sourceId": "IR-D-U-0686",
+      "scope": "2026–27/2027 joining fees",
+      "reason": "2025 official guideline has exact amounts; no new matching official fee notice retrieved."
+    }
+  ],
+  "stats": {
+    "institutionIdentities": 5,
+    "programmeReferences": 12,
+    "feeSchedules": 11,
+    "feeFacts": 55,
+    "withheldFeeScopes": 4
+  },
+  "offlineReviewDigest": "5028f18df18f3783fc0e9f0925966723366dd98e824c33f9894ca8c214afa40d"
+}
