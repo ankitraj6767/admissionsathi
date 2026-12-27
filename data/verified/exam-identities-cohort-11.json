@@ -1,0 +1,1175 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official admission exam identities cohort 11; management, sport, regional public university and separate documented doctoral tests.",
+  "notes": [
+    "MICAT two sessions and IBSAT weekends form one identity each. Neither course count nor dates inflate identity counts.",
+    "Historical state selection exams from MP schedule marked tentative; no current admissions availability inferred.",
+    "Doctoral tests recorded only for issuer-specific admission examinations, not routine academic exams. CRU is Children’s Research University, not Central University of Gujarat. Separate documented PG pathways and sports tests identified; no identity duplicated by paper, campus or sport."
+  ],
+  "exams": [
+    {
+      "slug": "mp-postbasic-msc-nursing-selection",
+      "name": "Madhya Pradesh Post Basic BSc and MSc Nursing Selection Test",
+      "shortName": "MP PBBSc/MSc Nursing",
+      "examYear": 2025,
+      "conductingBody": "Madhya Pradesh Employees Selection Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://esb.mp.gov.in/",
+      "identitySource": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+      "purpose": "Official 2025 schedule groups post-basic and master’s nursing selection test. One family; historical schedule listed as tentative.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative application window",
+          "date": "2025-05-23",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true,
+          "endDate": "2025-06-06"
+        },
+        {
+          "key": "correction",
+          "event": "Tentative correction deadline",
+          "date": "2025-06-11",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative test",
+          "date": "2025-07-01",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Result date in historical schedule",
+          "date": "2025-07-31",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "mp-anmtst",
+      "name": "Madhya Pradesh ANM Training Selection Test",
+      "shortName": "MP ANMTST",
+      "examYear": 2025,
+      "conductingBody": "Madhya Pradesh Employees Selection Board",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://esb.mp.gov.in/",
+      "identitySource": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+      "purpose": "2025 official schedule separately names ANM training selection, distinct from PNST and postgraduate nursing.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative application window",
+          "date": "2025-05-15",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true,
+          "endDate": "2025-05-29"
+        },
+        {
+          "key": "correction",
+          "event": "Tentative correction deadline",
+          "date": "2025-06-03",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative test days",
+          "date": "2025-06-18",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true,
+          "endDate": "2025-06-19"
+        },
+        {
+          "key": "result",
+          "event": "Result date in historical schedule",
+          "date": "2025-07-25",
+          "sourceUrl": "https://esb.mp.gov.in/Exams_Schedule/exams_schedule_ESB26.htm",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "gndu-entrance",
+      "name": "Guru Nanak Dev University Admission Entrance Test",
+      "shortName": "GNDU Entrance",
+      "examYear": 2026,
+      "conductingBody": "Guru Nanak Dev University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://iqac.gndu.ac.in/",
+      "identitySource": "https://iqac.gndu.ac.in/Pdf/prospectus/Prospectus2026_27.pdf#page=21",
+      "purpose": "2026–27 prospectus describes university-conducted admissions tests where prescribed; other programmes use national/state entrance or merit. Grouped together.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iqac.gndu.ac.in/Pdf/prospectus/Prospectus2026_27.pdf#page=31"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Nanak Dev University",
+          "programmes": "Notified admission programmes",
+          "sourceUrl": "https://iqac.gndu.ac.in/Pdf/prospectus/Prospectus2026_27.pdf#page=21"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "punjabi-university-patiala-entrance",
+      "name": "Punjabi University Patiala Entrance Test",
+      "shortName": "Punjabi University Entrance",
+      "examYear": 2026,
+      "conductingBody": "Punjabi University Patiala",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://handbook.pupadmissions.ac.in/",
+      "identitySource": "https://handbook.pupadmissions.ac.in/files/Hand%20Book%20of%20Information_16_06_2026.pdf#page=47",
+      "purpose": "Official 2026–27 handbook separately marks programmes admitted via university entrance test, distinct from merit or state counselling. Not Panjab University Chandigarh.",
+      "aliases": [],
+      "additionalSources": [
+        "https://handbook.pupadmissions.ac.in/",
+        "https://www.pupadmissions.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Punjabi University Patiala",
+          "programmes": "Notified entrance-test programmes",
+          "sourceUrl": "https://handbook.pupadmissions.ac.in/files/Hand%20Book%20of%20Information_16_06_2026.pdf#page=47"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kurukshetra-university-entrance",
+      "name": "Kurukshetra University Admission Entrance Tests",
+      "shortName": "KUK Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kurukshetra University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://kuk.ac.in/",
+      "identitySource": "https://kuk.ac.in/admission-notices/index.html",
+      "purpose": "2026 admission notice archive expressly names entrance tests for specified programmes and postponements; no superseded date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kurukshetra University",
+          "programmes": "Notified university admission programmes",
+          "sourceUrl": "https://kuk.ac.in/admission-notices/index.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mangalore-physical-education-entrance",
+      "name": "Mangalore University Physical Education Entrance Examination",
+      "shortName": "Mangalore BPEd/MPEd Entrance",
+      "examYear": 2026,
+      "conductingBody": "Mangalore University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.mangaloreuniversity.ac.in/",
+      "identitySource": "https://www.mangaloreuniversity.ac.in/latest-home-news",
+      "purpose": "2026 university archive identifies B.P.Ed and M.P.Ed entrance examination; grouped into single physical education test family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mangalore University",
+          "programmes": "B.P.Ed and M.P.Ed",
+          "sourceUrl": "https://www.mangaloreuniversity.ac.in/latest-home-news"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "xavier-patna-xuet",
+      "name": "Xavier University Patna Eligibility Test",
+      "shortName": "XUET",
+      "examYear": 2026,
+      "conductingBody": "Xavier University Patna",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://xup.ac.in/",
+      "identitySource": "https://xup.ac.in/faq/",
+      "purpose": "Official FAQ 2026–27 expressly names Xavier University Eligibility Test followed by interview; no dates inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Xavier University Patna",
+          "programmes": "Applicable UG and PG programmes",
+          "sourceUrl": "https://xup.ac.in/faq/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vivek-vuvet",
+      "name": "Vivek University Veterinary Entrance Test",
+      "shortName": "VUVET",
+      "examYear": 2026,
+      "conductingBody": "Vivek University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://vivekuniversity.ac.in/",
+      "identitySource": "https://vivekuniversity.ac.in/PDF/Vivek%20University%20Veterinary%20Entrance%20Test.pdf#page=1",
+      "purpose": "Official notice identifies B.V.Sc. and A.H. 2026–27 entrance; admission without test not allowed under the stated notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vivek University",
+          "programmes": "B.V.Sc. and Animal Husbandry",
+          "sourceUrl": "https://vivekuniversity.ac.in/PDF/Vivek%20University%20Veterinary%20Entrance%20Test.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-09-15",
+          "sourceUrl": "https://vivekuniversity.ac.in/PDF/Vivek%20University%20Veterinary%20Entrance%20Test.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-09-26"
+        },
+        {
+          "key": "exam",
+          "event": "Examination as notified",
+          "date": "2026-09-27",
+          "sourceUrl": "https://vivekuniversity.ac.in/PDF/Vivek%20University%20Veterinary%20Entrance%20Test.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result as notified",
+          "date": "2026-09-28",
+          "sourceUrl": "https://vivekuniversity.ac.in/PDF/Vivek%20University%20Veterinary%20Entrance%20Test.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Counselling and document verification as notified",
+          "date": "2026-09-29",
+          "sourceUrl": "https://vivekuniversity.ac.in/PDF/Vivek%20University%20Veterinary%20Entrance%20Test.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-09-30"
+        }
+      ]
+    },
+    {
+      "slug": "central-jammu-pg-cet",
+      "name": "Central University of Jammu Postgraduate Common Entrance Test",
+      "shortName": "CU Jammu PG CET",
+      "examYear": 2026,
+      "conductingBody": "Central University of Jammu",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cujammu.ac.in/",
+      "identitySource": "https://cujammu.ac.in/en/pgadmissions/",
+      "purpose": "Issuer 2026–27 admission archive and non-CUET Hindi notice identify university entrance route for vacant seats. Distinct from JUET of Jammu University.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cujammu.ac.in/static/homepage/admissions/2026_27/PG/non_cuet_hnd.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Central University of Jammu",
+          "programmes": "Notified non-CUET PG admission seats",
+          "sourceUrl": "https://cujammu.ac.in/en/pgadmissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "hau-admission-entrance",
+      "name": "Chaudhary Charan Singh Haryana Agricultural University Admission Entrance Tests",
+      "shortName": "CCS HAU Entrance",
+      "examYear": 2026,
+      "conductingBody": "CCS Haryana Agricultural University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://admissions.hau.ac.in/",
+      "identitySource": "https://admissions.hau.ac.in/Online/Documents/HAU%20Prospectus%202026-27.pdf#page=38",
+      "purpose": "Official 2026 prospectus specifies university entrance, aptitude and common entrance pathways; grouped across papers, not counted per programme. MHU also refers applicants to HAU scoring.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.hau.ac.in/",
+        "https://mhu.ac.in/downloads/files/n6a1e773a1ed93.pdf#page=9"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "CCS Haryana Agricultural University",
+          "programmes": "Applicable agricultural UG/PG admission programmes",
+          "sourceUrl": "https://admissions.hau.ac.in/Online/Documents/HAU%20Prospectus%202026-27.pdf#page=38"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ubkv-phd-entrance",
+      "name": "Uttar Banga Krishi Viswavidyalaya PhD Entrance Test",
+      "shortName": "UBKV PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Uttar Banga Krishi Viswavidyalaya",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://www.ubkv.ac.in/",
+      "identitySource": "https://www.ubkv.ac.in/admission/",
+      "purpose": "Official 2026 admissions archive identifies research entrance for agriculture, horticulture and forestry. No candidate lists or examination day inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Uttar Banga Krishi Viswavidyalaya",
+          "programmes": "Applicable PhD disciplines",
+          "sourceUrl": "https://www.ubkv.ac.in/admission/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "xim-xgmt",
+      "name": "XIM General Management Test",
+      "shortName": "XGMT",
+      "examYear": 2027,
+      "conductingBody": "XIM University",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://xim.edu.in/",
+      "identitySource": "https://xim.edu.in/admission/mba-bm",
+      "purpose": "Official MBA-BM 2027 admission instructions identify XGMT as one management admissions route; CAT/XAT/GMAT alternatives. Application deadline is specific to MBA-BM.",
+      "aliases": [],
+      "additionalSources": [
+        "https://xim.edu.in/x-gmt",
+        "https://apply.xim.edu.in/instruction/mba-bm.html"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://xim.edu.in/admission/mba-bm"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "XIM University",
+          "programmes": "MBA-BM and other applicable notified management programmes",
+          "sourceUrl": "https://xim.edu.in/admission/mba-bm"
+        }
+      ],
+      "events": [
+        {
+          "key": "mba-bm-apply",
+          "event": "MBA-BM application deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://xim.edu.in/admission/mba-bm",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "XGMT examination",
+          "date": "2027-01-17",
+          "sourceUrl": "https://xim.edu.in/admission/mba-bm",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mica-micat",
+      "name": "MICA Admission Test",
+      "shortName": "MICAT",
+      "examYear": 2027,
+      "conductingBody": "MICA",
+      "level": "National",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.mica.ac.in/",
+      "identitySource": "https://www.mica.ac.in/admissions/",
+      "purpose": "Issuer 2027 calendar identifies MICAT I and II as two sessions of one exam; other test requirements vary by programme. No inferred September opening day.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MICA",
+          "programmes": "Notified PGDM, PGDM-C, certificate and fellow programmes",
+          "sourceUrl": "https://www.mica.ac.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "i-apply",
+          "event": "MICAT I registration deadline",
+          "date": "2026-11-21T23:50:00+05:30",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "i-admit",
+          "event": "MICAT I admit card",
+          "date": "2026-12-03",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "i-test",
+          "event": "MICAT I examination",
+          "date": "2026-12-05",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "i-score",
+          "event": "MICAT I score declaration",
+          "date": "2026-12-18",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "ii-apply",
+          "event": "MICAT II registration window",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false,
+          "endDate": "2027-01-30"
+        },
+        {
+          "key": "ii-admit",
+          "event": "MICAT II admit card",
+          "date": "2027-02-10",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "ii-test",
+          "event": "MICAT II examination",
+          "date": "2027-02-12",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "ii-score",
+          "event": "MICAT II score declaration",
+          "date": "2027-02-28",
+          "sourceUrl": "https://www.mica.ac.in/admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ibs-ibsat",
+      "name": "ICFAI Business School Aptitude Test",
+      "shortName": "IBSAT",
+      "examYear": 2026,
+      "conductingBody": "ICFAI Foundation for Higher Education",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://general.ibsindia.org/",
+      "identitySource": "https://general.ibsindia.org/mba-pgpm/",
+      "purpose": "IBSAT 2026 December national management test for MBA/PGPM 2027–29 intake. One family across weekends. Extended final registration and exact last-week test days recorded.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.ibsindia.org/ibsat/assets/pdfs/CandidateUserManual-IBSAT-2026.pdf#page=3"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://general.ibsindia.org/mba-pgpm/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "ICFAI Foundation for Higher Education",
+          "programmes": "Applicable MBA/PGPM programmes",
+          "sourceUrl": "https://general.ibsindia.org/mba-pgpm/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Extended registration deadline",
+          "date": "2026-12-24",
+          "sourceUrl": "https://general.ibsindia.org/mba-pgpm/",
+          "tentative": false
+        },
+        {
+          "key": "final-test",
+          "event": "Final weekend examination days",
+          "date": "2026-12-26",
+          "endDate": "2026-12-27",
+          "sourceUrl": "https://admissions.ibsindia.org/ibsat/assets/pdfs/CandidateUserManual-IBSAT-2026.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "xlri-xset",
+      "name": "Xavier Scholar Entrance Test",
+      "shortName": "XSET",
+      "examYear": 2027,
+      "conductingBody": "XLRI Xavier School of Management",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://fpm.xlri.ac.in/",
+      "identitySource": "https://fpm.xlri.ac.in/",
+      "purpose": "Issuer FPM and EFPM 2027 admissions specify XSET, distinct from XAT and other doctoral admission alternatives.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.xlri.ac.in/academic-programmes/admission-procedure/overview/xset"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "XLRI Xavier School of Management",
+          "programmes": "FPM and EFPM",
+          "sourceUrl": "https://fpm.xlri.ac.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration deadline as announced",
+          "date": "2026-12-03",
+          "sourceUrl": "https://fpm.xlri.ac.in/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online remote-proctored examination",
+          "date": "2026-12-20",
+          "sourceUrl": "https://fpm.xlri.ac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ussu-et",
+      "name": "Uttarakhand State Sports University Entrance Test",
+      "shortName": "USSU-ET",
+      "examYear": 2026,
+      "conductingBody": "Uttarakhand State Sports University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ukssu.ac.in/",
+      "identitySource": "https://www.ukssu.ac.in/admissions/programs-eligibility",
+      "purpose": "Official 2026–27 prospectus identifies one written admission examination covering UG and Diploma in Sports Coaching, then sport-specific selection stages.",
+      "aliases": [],
+      "additionalSources": [
+        "https://staging.ukssu.ac.in/prospectus.pdf#page=15"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Uttarakhand State Sports University",
+          "programmes": "Notified UG and sports coaching diploma programmes",
+          "sourceUrl": "https://www.ukssu.ac.in/admissions/programs-eligibility"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "du-music-practical-entrance",
+      "name": "University of Delhi Music Practical Entrance Test",
+      "shortName": "DU Music Practical Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Delhi Department of Music",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://music.du.ac.in/",
+      "identitySource": "https://music.du.ac.in/pdf/2026/APPLICANTS%20AUDITION%20NOTICE%20FOR%20UG%20ADMISSION%20-%202026-27.pdf#page=1",
+      "purpose": "2026 department notice requires practical entrance audition for BA Honours music, not a replacement general CUET score or separate exams per music style.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Delhi Department of Music",
+          "programmes": "BA Honours Music (Hindustani, Karnatak, Percussion)",
+          "sourceUrl": "https://music.du.ac.in/pdf/2026/APPLICANTS%20AUDITION%20NOTICE%20FOR%20UG%20ADMISSION%20-%202026-27.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dibrugarh-bped-entrance",
+      "name": "Dibrugarh University Physical Education Entrance Test",
+      "shortName": "DU BPEd Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/posts/admission-notice-for-bachelor-of-physical-education-bped-programme-for-the-academic-session-2026-2027",
+      "purpose": "Distinct 2026 B.P.Ed specialist physical education entrance notice, not general PG DUAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "B.P.Ed",
+          "sourceUrl": "https://www.dibru.ac.in/posts/admission-notice-for-bachelor-of-physical-education-bped-programme-for-the-academic-session-2026-2027"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance test days as notified",
+          "date": "2026-07-16",
+          "sourceUrl": "https://www.dibru.ac.in/posts/admission-notice-for-bachelor-of-physical-education-bped-programme-for-the-academic-session-2026-2027",
+          "tentative": false,
+          "endDate": "2026-07-17"
+        }
+      ]
+    },
+    {
+      "slug": "lnct-cet",
+      "name": "LNCT University Common Entrance Test",
+      "shortName": "LNCT CET",
+      "examYear": 2026,
+      "conductingBody": "LNCT University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://lnctu.ac.in/",
+      "identitySource": "https://lnctu.ac.in/application-procedure/",
+      "purpose": "Official 2026–27 quality criteria/admission process identifies own entrance as alternative to JEE Main for B.Tech.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://lnctu.ac.in/application-procedure/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "LNCT University",
+          "programmes": "Applicable B.Tech programmes",
+          "sourceUrl": "https://lnctu.ac.in/application-procedure/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "cdlu-law-entrance",
+      "name": "Chaudhary Devi Lal University Integrated Law Entrance Test",
+      "shortName": "CDLU Law Entrance",
+      "examYear": 2026,
+      "conductingBody": "Chaudhary Devi Lal University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.cdlu.ac.in/",
+      "identitySource": "https://www.cdlu.ac.in/index.php/admissions/14.html",
+      "purpose": "2026 archive explicitly names BA.LLB entrance schedule and counselling. No exact examination day derived from archive.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chaudhary Devi Lal University",
+          "programmes": "BA.LLB",
+          "sourceUrl": "https://www.cdlu.ac.in/index.php/admissions/14.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dharanidhar-duret",
+      "name": "Dharanidhar University Research Eligibility Test",
+      "shortName": "DURET",
+      "examYear": 2026,
+      "conductingBody": "Dharanidhar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dduniversity.ac.in/",
+      "identitySource": "https://dduniversity.ac.in/wp-content/uploads/2026/05/DURET_PROSPECTUS-2026-27.pdf#page=2",
+      "purpose": "Official 2026–27 prospectus names entrance-cum-research eligibility test for full-time PhD; no automatic admission on clearing test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dharanidhar University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://dduniversity.ac.in/wp-content/uploads/2026/05/DURET_PROSPECTUS-2026-27.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application commencement to receipt deadline",
+          "date": "2026-05-18",
+          "sourceUrl": "https://dduniversity.ac.in/wp-content/uploads/2026/05/DURET_PROSPECTUS-2026-27.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-17"
+        },
+        {
+          "key": "written",
+          "event": "Written session as notified",
+          "date": "2026-07-13T10:00:00+05:30",
+          "sourceUrl": "https://dduniversity.ac.in/wp-content/uploads/2026/05/DURET_PROSPECTUS-2026-27.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-07-13T12:00:00+05:30"
+        },
+        {
+          "key": "viva",
+          "event": "Viva begins as notified",
+          "date": "2026-07-13T14:00:00+05:30",
+          "sourceUrl": "https://dduniversity.ac.in/wp-content/uploads/2026/05/DURET_PROSPECTUS-2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "qualified",
+          "event": "Qualified candidates list date as notified",
+          "date": "2026-07-17",
+          "sourceUrl": "https://dduniversity.ac.in/wp-content/uploads/2026/05/DURET_PROSPECTUS-2026-27.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vishwakarma-vupet",
+      "name": "Vishwakarma University PhD Entrance Test",
+      "shortName": "VUPET",
+      "examYear": 2026,
+      "conductingBody": "Vishwakarma University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.vupune.ac.in/",
+      "identitySource": "https://www.vupune.ac.in/academics/phd-programmes",
+      "purpose": "Official current 2026–27 doctoral entrance schedule explicitly tentative; one institution test across disciplines.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vishwakarma University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative form submission window",
+          "date": "2026-09-07",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes",
+          "tentative": true,
+          "endDate": "2026-10-05"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance test",
+          "date": "2026-10-25",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative Paper II result",
+          "date": "2026-11-05",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Tentative interview schedule announcement",
+          "date": "2026-11-20",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes",
+          "tentative": true
+        },
+        {
+          "key": "interview-result",
+          "event": "Tentative interview result",
+          "date": "2026-12-10",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes",
+          "tentative": true
+        },
+        {
+          "key": "admission",
+          "event": "Tentative selected-candidate deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://www.vupune.ac.in/academics/phd-programmes",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "kbp-phd-pet",
+      "name": "Karmaveer Bhaurao Patil University PhD Entrance Test",
+      "shortName": "KBP University PET",
+      "examYear": 2026,
+      "conductingBody": "Karmaveer Bhaurao Patil University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://unikbp.ac.in/",
+      "identitySource": "https://unikbp.ac.in/pdf/Ph.DEntranc2026-27_new.pdf#page=1",
+      "purpose": "2026–27 state public university notification specifies doctoral PET and interview, with exemption routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Karmaveer Bhaurao Patil University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://unikbp.ac.in/pdf/Ph.DEntranc2026-27_new.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-05-28",
+          "sourceUrl": "https://unikbp.ac.in/pdf/Ph.DEntranc2026-27_new.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-13"
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test as notified",
+          "date": "2026-06-28",
+          "sourceUrl": "https://unikbp.ac.in/pdf/Ph.DEntranc2026-27_new.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nsu-nsuee",
+      "name": "National Sports University Entrance Examination",
+      "shortName": "NSUEE",
+      "examYear": 2026,
+      "conductingBody": "National Sports University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.nsu.ac.in/",
+      "identitySource": "https://www.nsu.ac.in/sites/default/files/Instructions%20for%20Online%20Application%20for%20NSU%20Admission%20Test%20for%20Academic%20Session%202026-2027.pdf#page=4",
+      "purpose": "Official 2026–27 instructions identify NSUEE across UG and PG sport programmes. Admission includes applicable skill/fitness stages; no separate identity per sport. Later archive extended applications.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.nsu.ac.in/admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Sports University",
+          "programmes": "Notified sports coaching, physical education and sport sciences programmes",
+          "sourceUrl": "https://www.nsu.ac.in/sites/default/files/Instructions%20for%20Online%20Application%20for%20NSU%20Admission%20Test%20for%20Academic%20Session%202026-2027.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance examination as announced",
+          "date": "2026-07-14",
+          "sourceUrl": "https://www.nsu.ac.in/sites/default/files/Instructions%20for%20Online%20Application%20for%20NSU%20Admission%20Test%20for%20Academic%20Session%202026-2027.pdf#page=4",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Result date as announced",
+          "date": "2026-07-27",
+          "sourceUrl": "https://www.nsu.ac.in/sites/default/files/Instructions%20for%20Online%20Application%20for%20NSU%20Admission%20Test%20for%20Academic%20Session%202026-2027.pdf#page=4",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "ustm-phd-entrance",
+      "name": "University of Science and Technology Meghalaya PhD Entrance Test",
+      "shortName": "USTM PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "University of Science and Technology Meghalaya",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ustm.ac.in/",
+      "identitySource": "https://www.ustm.ac.in/admission/admission-schedule",
+      "purpose": "Official 2027 admissions schedule explicitly lists PhD application date and entrance date; general UG/PG dates pending.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Science and Technology Meghalaya",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://www.ustm.ac.in/admission/admission-schedule"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "PhD application deadline as announced",
+          "date": "2027-01-25",
+          "sourceUrl": "https://www.ustm.ac.in/admission/admission-schedule",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "PhD entrance test as announced",
+          "date": "2027-01-28",
+          "sourceUrl": "https://www.ustm.ac.in/admission/admission-schedule",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "rama-phd-entrance",
+      "name": "Rama University PhD Entrance Test",
+      "shortName": "Rama PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Rama University Kanpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ramauniversity.ac.in/",
+      "identitySource": "https://www.ramauniversity.ac.in/phd-admission/",
+      "purpose": "Official 2027–28 page includes January registration and entrance dates; final admission notification controls exemptions and timing.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Rama University Kanpur",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://www.ramauniversity.ac.in/phd-admission/"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration deadline as listed",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.ramauniversity.ac.in/phd-admission/",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test as listed",
+          "date": "2027-01-16",
+          "sourceUrl": "https://www.ramauniversity.ac.in/phd-admission/",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cru-phd-pet",
+      "name": "Children’s Research University PhD Entrance Test",
+      "shortName": "CRU PET",
+      "examYear": 2026,
+      "conductingBody": "Children’s Research University Gandhinagar",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.cugujarat.ac.in/",
+      "identitySource": "https://www.cugujarat.ac.in/Uploads/LatestNews/fbcf67f5-f683-46aa-93d1-3933a1bb323d_20261215115638.pdf#page=9",
+      "purpose": "2026–27 first-session prospectus identifies CRU PET, not Central University of Gujarat. Entire schedule explicitly tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admission.cugujarat.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Children’s Research University Gandhinagar",
+          "programmes": "Notified child-centric PhD research disciplines",
+          "sourceUrl": "https://www.cugujarat.ac.in/Uploads/LatestNews/fbcf67f5-f683-46aa-93d1-3933a1bb323d_20261215115638.pdf#page=9"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative application window",
+          "date": "2026-11-16",
+          "sourceUrl": "https://www.cugujarat.ac.in/Uploads/LatestNews/fbcf67f5-f683-46aa-93d1-3933a1bb323d_20261215115638.pdf#page=9",
+          "tentative": true,
+          "endDate": "2026-11-30T23:59:00+05:30"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance test",
+          "date": "2026-12-13",
+          "sourceUrl": "https://www.cugujarat.ac.in/Uploads/LatestNews/fbcf67f5-f683-46aa-93d1-3933a1bb323d_20261215115638.pdf#page=9",
+          "tentative": true
+        },
+        {
+          "key": "qualified",
+          "event": "Tentative qualified list date",
+          "date": "2026-12-21",
+          "sourceUrl": "https://www.cugujarat.ac.in/Uploads/LatestNews/fbcf67f5-f683-46aa-93d1-3933a1bb323d_20261215115638.pdf#page=9",
+          "tentative": true
+        },
+        {
+          "key": "pi",
+          "event": "Tentative interview start",
+          "date": "2026-12-23",
+          "sourceUrl": "https://www.cugujarat.ac.in/Uploads/LatestNews/fbcf67f5-f683-46aa-93d1-3933a1bb323d_20261215115638.pdf#page=9",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "ipu-phd-pet",
+      "name": "Guru Gobind Singh Indraprastha University PhD Entrance Test",
+      "shortName": "GGSIPU PET",
+      "examYear": 2026,
+      "conductingBody": "Guru Gobind Singh Indraprastha University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ipu.ac.in/",
+      "identitySource": "https://ipu.ac.in/Pubinfo2027/nt2710261820.pdf#page=2",
+      "purpose": "Winter session 2026–27 official PhD admission notice explicitly identifies separate doctoral PET, distinct from common IPU CET. National eligibility exemptions apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Gobind Singh Indraprastha University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://ipu.ac.in/Pubinfo2027/nt2710261820.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application deadline",
+          "date": "2026-11-25T17:30:00+05:30",
+          "sourceUrl": "https://ipu.ac.in/Pubinfo2027/nt2710261820.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "csmu-cet",
+      "name": "Chhatrapati Shivaji Maharaj University Common Entrance Test",
+      "shortName": "CSMUCET",
+      "examYear": 2026,
+      "conductingBody": "Chhatrapati Shivaji Maharaj University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://csmu.ac.in/",
+      "identitySource": "https://csmu.ac.in/admission-policy/",
+      "purpose": "2026–27 official admission policy specifies internal CSMUCET for diploma, UG and PG, with national score exemptions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chhatrapati Shivaji Maharaj University",
+          "programmes": "Applicable diploma, UG and PG programmes",
+          "sourceUrl": "https://csmu.ac.in/admission-policy/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "csmu-phd-pet",
+      "name": "Chhatrapati Shivaji Maharaj University PhD Entrance Test",
+      "shortName": "CSMU PET",
+      "examYear": 2026,
+      "conductingBody": "Chhatrapati Shivaji Maharaj University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://csmu.ac.in/",
+      "identitySource": "https://csmu.ac.in/phdadmission/",
+      "purpose": "2026–27 official doctoral admission page identifies separate PhD PET and interview, not the regular admissions CSMUCET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chhatrapati Shivaji Maharaj University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://csmu.ac.in/phdadmission/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sgbau-phd-pet",
+      "name": "Sant Gadge Baba Amravati University PhD Entrance Test",
+      "shortName": "SGBAU PET",
+      "examYear": 2026,
+      "conductingBody": "Sant Gadge Baba Amravati University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sgbau.ac.in/",
+      "identitySource": "https://www.sgbau.ac.in/Publications/GazetteNotifications.aspx",
+      "purpose": "Official gazette index identifies PET-2026 notification for doctoral admissions and allied subject mapping; no test date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sant Gadge Baba Amravati University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://www.sgbau.ac.in/Publications/GazetteNotifications.aspx"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

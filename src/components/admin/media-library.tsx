@@ -10,23 +10,11 @@ import { Badge, EmptyState } from '@/components/ui/primitives';
 import { deleteMediaAction } from '@/actions/admin/media.actions';
 import { formatDate } from '@/lib/utils';
 import { IMAGE_ACCEPT, DOCUMENT_ACCEPT } from '@/lib/storage/policy';
+import type { MediaRow } from '@/lib/admin/media-library-query';
 
-export interface MediaRow {
-    id: string;
-    url: string;
-    fileName: string;
-    originalName: string;
-    kind: string;
-    mimeType: string;
-    sizeBytes: number;
-    folder: string;
-    altText?: string;
-    tags: string[];
-    usageCount: number;
-    createdAt: string;
-}
-
-export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canManage: boolean }) {
+export function MediaLibrary({ assets, canManage, total, page, pageSize, filtered }: {
+    assets: MediaRow[]; canManage: boolean; total: number | null; page: number; pageSize: number; filtered: boolean;
+}) {
     const router = useRouter();
     const [folder, setFolder] = useState('/');
     const [altText, setAltText] = useState('');
@@ -54,7 +42,7 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
             const data = (await response.json()) as { error?: string };
             if (!response.ok) setError(data.error ?? 'Upload failed.');
             else {
-                setNotice(`${file.name} uploaded.`);
+                setNotice(`${file.name} uploaded.${page > 1 || filtered ? ' Open the newest page or adjust filters to find it.' : ''}`);
                 setAltText('');
                 router.refresh();
             }
@@ -125,16 +113,18 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
             <section className="rounded-panel border border-line bg-white p-4 shadow-card">
                 <div className="mb-3 flex items-center gap-2">
                     <h2 className="text-[14px] font-extrabold text-navy-800">Library</h2>
-                    <Badge tone="neutral">{assets.length} assets</Badge>
+                    {total !== null ? <Badge tone="neutral">{total.toLocaleString('en-IN')} {filtered ? 'matching assets' : 'assets'}</Badge> : null}
                     {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-hidden /> : null}
                 </div>
 
-                {assets.length === 0 ? (
-                    <EmptyState icon="Palette" title="No media uploaded yet" />
-                ) : (
+                {total === null ? <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm text-ink-soft">The media library could not be read. No asset count has been inferred. Retry or change filters.</p>
+                    : assets.length === 0 ? (
+                    <EmptyState icon="Palette" title={total > 0 ? 'No assets on this page' : filtered ? 'No media match these filters' : 'No media uploaded yet'} />
+                ) : (<>
+                    <p className="mb-3 text-xs text-ink-soft">Showing {((page-1)*pageSize+1).toLocaleString('en-IN')}–{((page-1)*pageSize+assets.length).toLocaleString('en-IN')} of {total.toLocaleString('en-IN')} assets.</p>
                     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                        {assets.map((asset) => (
-                            <li key={asset.id} className="overflow-hidden rounded-[12px] border border-line">
+                        {assets.map((asset,index) => (
+                            <li key={asset.id ?? 'legacy-'+index} className="overflow-hidden rounded-[12px] border border-line">
                                 <div className="relative aspect-[4/3] bg-muted">
                                     {asset.kind === 'image' && asset.url ? (
                                         <Image
@@ -154,7 +144,7 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
                                 <div className="p-2">
                                     <p className="truncate text-[11.5px] font-bold text-ink">{asset.originalName}</p>
                                     <p className="text-[10px] text-ink-soft">
-                                        {(asset.sizeBytes / 1024).toFixed(0)} KB • {formatDate(asset.createdAt)}
+                                        {asset.sizeBytes === null ? 'Unknown size' : (asset.sizeBytes / 1024).toFixed(0) + ' KB'} • {formatDate(asset.createdAt)}
                                     </p>
                                     {!asset.url ? <Badge tone="amber" className="mt-1">Legacy URL unavailable</Badge> : null}
                                     {asset.usageCount > 0 ? (
@@ -163,9 +153,9 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
                                         </Badge>
                                     ) : null}
 
-                                    <Link href={'/admin/media/references?id=' + encodeURIComponent(asset.id)} prefetch={false} aria-label={`Review references for ${asset.originalName}`} className="mt-1.5 inline-flex min-h-8 items-center text-[11px] font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-navy-600">
+                                    {asset.id !== null ? <Link href={'/admin/media/references?id=' + encodeURIComponent(asset.id)} prefetch={false} aria-label={`Review references for ${asset.originalName}`} className="mt-1.5 inline-flex min-h-8 items-center text-[11px] font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-navy-600">
                                         Review references
-                                    </Link>
+                                    </Link> : <p className="mt-1 text-xs text-ink-soft">Legacy identifier unavailable</p>}
                                     <div className="mt-1.5 flex items-center gap-1">
                                         <button
                                             type="button"
@@ -183,12 +173,12 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
                                             <Copy className="h-3 w-3" aria-hidden />
                                             Copy URL
                                         </button>
-                                        {canManage ? <button
+                                        {canManage && asset.id !== null ? <button
                                             type="button"
                                             disabled={pending}
                                             title="Archive from library"
                                             aria-label={`Archive ${asset.originalName}`}
-                                            onClick={() => remove(asset.id)}
+                                            onClick={() => { if (asset.id) remove(asset.id); }}
                                             className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] border border-line text-ink-soft hover:border-red-alert/40 hover:text-red-alert"
                                         >
                                             <Trash2 className="h-3 w-3" aria-hidden />
@@ -198,7 +188,7 @@ export function MediaLibrary({ assets, canManage }: { assets: MediaRow[]; canMan
                             </li>
                         ))}
                     </ul>
-                )}
+                </>)}
             </section>
         </div>
     );

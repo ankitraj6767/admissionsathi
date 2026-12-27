@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Sc. (Hons.) Agriculture",
+          "title": "B.Sc. (Hons.) Agriculture",
+          "unit": "AC & RI, Coimbatore",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "2026–27 common TNAU/Annamalai online application, qualifying-mark rank, counselling, allotment and certificate verification. TNAU programme allocation is separate from Annamalai.",
+          "eligibility": "Pass all recognised 10+2 academic-stream subjects. Category I A: mathematics, physics, chemistry and biology; OR biology, physics and chemistry plus an approved fourth elective (see Table 7); OR physics, chemistry, botany and zoology. Other eligibility and reservation conditions apply.",
+          "admissionSources": [
+            {
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+              "method": "pdf",
+              "pages": [
+                20,
+                21,
+                22,
+                11
+              ]
+            },
+            {
+              "url": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf",
+              "sha256": "910da39f9e334de4aa46a5eab169123527e838683afd31c7f485617ea2ec5696",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://tnau.ucanapply.com/univer/public/secure?app_id=UElZMDAwMDA2NQ%3D%3D",
+              "sha256": "6047042770fd6e9c2b9ed15606134a372ba95f3bc1f83abcaa5e9e2b97560da3",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2026–27 brochure section 4 specifies semester-credit evaluation, completion of prescribed credits and minimum overall grade-point average of 6.50/10 for graduation. Detailed disciplinary semester modules are not established by this source.",
+          "curriculumSources": [
+            {
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "reportedIntake": 124,
+          "note": "Coimbatore 2026–27 general quota sanctioned strength 124; total including separately listed supernumerary quotas 231, subject to approval/revision. No vacancy or other campus count inferred. English-medium Agriculture, science fee column; Tamil-medium programme separate."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. (Biotechnology)",
+          "title": "B.Tech. (Biotechnology)",
+          "unit": "AC & RI, Coimbatore",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "2026–27 common TNAU/Annamalai online application, qualifying-mark rank, counselling, allotment and certificate verification. TNAU programme allocation is separate from Annamalai.",
+          "eligibility": "Pass all recognised 10+2 academic-stream subjects. Category I A: mathematics, physics, chemistry and biology; OR biology, physics and chemistry plus an approved fourth elective (see Table 7); OR physics, chemistry, botany and zoology. Other eligibility and reservation conditions apply.",
+          "admissionSources": [
+            {
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+              "method": "pdf",
+              "pages": [
+                20,
+                21,
+                22,
+                12
+              ]
+            },
+            {
+              "url": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf",
+              "sha256": "910da39f9e334de4aa46a5eab169123527e838683afd31c7f485617ea2ec5696",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://tnau.ucanapply.com/univer/public/secure?app_id=UElZMDAwMDA2NQ%3D%3D",
+              "sha256": "6047042770fd6e9c2b9ed15606134a372ba95f3bc1f83abcaa5e9e2b97560da3",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2026–27 brochure section 4 specifies semester-credit evaluation, completion of prescribed credits and minimum overall grade-point average of 6.50/10 for graduation. Detailed disciplinary semester modules are not established by this source.",
+          "curriculumSources": [
+            {
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "reportedIntake": 78,
+          "note": "Coimbatore 2026–27 general quota sanctioned strength 78; total including separately listed supernumerary quotas 104, subject to approval/revision. No vacancy or other campus count inferred. Self-supporting technology programme."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. (Bioinformatics)",
+          "title": "B.Tech. (Bioinformatics)",
+          "unit": "AC & RI, Coimbatore",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "2026–27 common TNAU/Annamalai online application, qualifying-mark rank, counselling, allotment and certificate verification. TNAU programme allocation is separate from Annamalai.",
+          "eligibility": "Pass all recognised 10+2 academic-stream subjects. Category I A: mathematics, physics, chemistry and biology; OR biology, physics and chemistry plus an approved fourth elective (see Table 7); OR physics, chemistry, botany and zoology. Other eligibility and reservation conditions apply.",
+          "admissionSources": [
+            {
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+              "method": "pdf",
+              "pages": [
+                20,
+                21,
+                22,
+                12
+              ]
+            },
+            {
+              "url": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf",
+              "sha256": "910da39f9e334de4aa46a5eab169123527e838683afd31c7f485617ea2ec5696",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://tnau.ucanapply.com/univer/public/secure?app_id=UElZMDAwMDA2NQ%3D%3D",
+              "sha256": "6047042770fd6e9c2b9ed15606134a372ba95f3bc1f83abcaa5e9e2b97560da3",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "2026–27 brochure section 4 specifies semester-credit evaluation, completion of prescribed credits and minimum overall grade-point average of 6.50/10 for graduation. Detailed disciplinary semester modules are not established by this source.",
+          "curriculumSources": [
+            {
+              "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+              "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+              "method": "pdf",
+              "pages": [
+                36
+              ]
+            }
+          ],
+          "reportedIntake": 30,
+          "note": "Coimbatore 2026–27 general quota sanctioned strength 30; total including separately listed supernumerary quotas 40, subject to approval/revision. No vacancy or other campus count inferred. Self-supporting technology programme."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Common UG application payment",
+          "catalogueProgrammeNames": [
+            "B.Sc. (Hons.) Agriculture",
+            "B.Tech. (Biotechnology)",
+            "B.Tech. (Bioinformatics)"
+          ],
+          "scope": "2026–27 TNAU/Annamalai common UG online application, not tuition",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://agritech.tnau.ac.in/tnaupressnotes/pdf/2026/Undergraduate%20and%20Diploma%20Admissions%202026-2027%20-%20Eng.pdf",
+            "sha256": "910da39f9e334de4aa46a5eab169123527e838683afd31c7f485617ea2ec5696",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "General, BC, BCM, MBC/DNC applicants",
+              "amount": 600,
+              "currency": "INR",
+              "basis": "Application fee"
+            },
+            {
+              "label": "SC, SCA, ST applicants",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Application fee"
+            }
+          ],
+          "note": "Historical application-stage fee; does not assert applications are open."
+        },
+        {
+          "name": "Science programme — constituent college fee",
+          "catalogueProgrammeNames": [
+            "B.Sc. (Hons.) Agriculture"
+          ],
+          "scope": "Coimbatore constituent programme, TNAU 2026–27 information brochure section 6.1 and Table 11",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+            "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+            "method": "pdf",
+            "pages": [
+              36,
+              38
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition",
+              "amount": 4500,
+              "currency": "INR",
+              "basis": "Published semester tuition component"
+            },
+            {
+              "label": "Semester fee total",
+              "amount": 23000,
+              "currency": "INR",
+              "basis": "Published entrance-semester aggregate; includes listed components"
+            },
+            {
+              "label": "Academic calendar",
+              "amount": 100,
+              "currency": "INR",
+              "basis": "Every odd semester"
+            },
+            {
+              "label": "Study tour/outdoor classes",
+              "amount": 2500,
+              "currency": "INR",
+              "basis": "Every odd semester"
+            },
+            {
+              "label": "Study tour/outdoor classes",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Every even semester"
+            },
+            {
+              "label": "Caution money deposit",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "One-time component"
+            },
+            {
+              "label": "Total at admission, TNHSC",
+              "amount": 33925,
+              "currency": "INR",
+              "basis": "Published admission total including semester and one-time charges"
+            },
+            {
+              "label": "Total at admission, CBSE or ISCE equivalent",
+              "amount": 34325,
+              "currency": "INR",
+              "basis": "Published admission total including semester and one-time charges"
+            },
+            {
+              "label": "Sports development fee",
+              "amount": 750,
+              "currency": "INR",
+              "basis": "Additional one-time after first-semester registration"
+            },
+            {
+              "label": "Admission payment at seat allotment",
+              "amount": 20000,
+              "currency": "INR",
+              "basis": "Credited toward semester fee; not additional"
+            }
+          ],
+          "note": "Separate admission totals by qualifying board; no hostel rent, mess bill or four-year total inferred. The published first-semester aggregate includes odd-semester items; do not extrapolate to later semesters. ₹20,000 seat-allotment payment is adjusted against semester fee."
+        },
+        {
+          "name": "Self-supporting technology programmes — constituent college fee",
+          "catalogueProgrammeNames": [
+            "B.Tech. (Biotechnology)",
+            "B.Tech. (Bioinformatics)"
+          ],
+          "scope": "Coimbatore constituent programme, TNAU 2026–27 information brochure section 6.1 and Table 11",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://ucanapplym.s3.ap-south-1.amazonaws.com/TNAU+UG+Brochure+2026-2027+-+(13.05.2026).pdf",
+            "sha256": "2ca5e1239a24d6eb63c48bb9dbe51ee0e045cb60b9d429aa72b5fdd37b094bc3",
+            "method": "pdf",
+            "pages": [
+              36,
+              38
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition",
+              "amount": 4500,
+              "currency": "INR",
+              "basis": "Published semester tuition component"
+            },
+            {
+              "label": "Self-supporting charge",
+              "amount": 40000,
+              "currency": "INR",
+              "basis": "Published semester component, included in semester total"
+            },
+            {
+              "label": "Semester fee total",
+              "amount": 63000,
+              "currency": "INR",
+              "basis": "Published entrance-semester aggregate; includes listed components"
+            },
+            {
+              "label": "Academic calendar",
+              "amount": 100,
+              "currency": "INR",
+              "basis": "Every odd semester"
+            },
+            {
+              "label": "Study tour/outdoor classes",
+              "amount": 2500,
+              "currency": "INR",
+              "basis": "Every odd semester"
+            },
+            {
+              "label": "Study tour/outdoor classes",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Every even semester"
+            },
+            {
+              "label": "Caution money deposit",
+              "amount": 5000,
+              "currency": "INR",
+              "basis": "One-time component"
+            },
+            {
+              "label": "Total at admission, TNHSC",
+              "amount": 73925,
+              "currency": "INR",
+              "basis": "Published admission total including semester and one-time charges"
+            },
+            {
+              "label": "Total at admission, CBSE or ISCE equivalent",
+              "amount": 74325,
+              "currency": "INR",
+              "basis": "Published admission total including semester and one-time charges"
+            },
+            {
+              "label": "Sports development fee",
+              "amount": 750,
+              "currency": "INR",
+              "basis": "Additional one-time after first-semester registration"
+            },
+            {
+              "label": "Admission payment at seat allotment",
+              "amount": 20000,
+              "currency": "INR",
+              "basis": "Credited toward semester fee; not additional"
+            }
+          ],
+          "note": "Separate admission totals by qualifying board; no hostel rent, mess bill or four-year total inferred. The published first-semester aggregate includes odd-semester items; do not extrapolate to later semesters. ₹20,000 seat-allotment payment is adjusted against semester fee."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-G-U-0485",
+        "name": "Tamil Nadu Agricultural University",
+        "city": "Coimbatore",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "website": "https://www.agritech.tnau.ac.in/",
+        "exactSourceMarker": "(IR-G-U-0485): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html."
+      }
+    }
+  ]
+}

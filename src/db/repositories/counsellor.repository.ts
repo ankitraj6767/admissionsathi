@@ -47,6 +47,21 @@ export async function listCounsellors(options?: {
     );
 }
 
+/** Existing CRM picker eligibility/order, without private contact details,
+ * meeting templates, availability, or other unrelated counsellor fields. */
+export type LeadCounsellorPickerRow = Pick<CounsellorDoc, '_id' | 'name' | 'activeLeadCount' | 'isAcceptingLeads'>;
+export function listLeadCounsellorOptions(): Promise<LeadCounsellorPickerRow[]> {
+    return findLean<CounsellorDoc>(Counsellor, {
+        status: 'active',
+        isDeleted: { $ne: true },
+        ...EXCLUDE_DEMO_COUNSELLORS,
+    }, {
+        sort: { displayOrder: 1, 'rating.average': -1 },
+        limit: 60,
+        projection: { _id: 1, name: 1, activeLeadCount: 1, isAcceptingLeads: 1 },
+    });
+}
+
 /** Public discovery projection excludes private contacts, auth identity,
  * meeting templates, reservations, CRM counters and internal staff notes. */
 const PUBLIC_COUNSELLOR_DIRECTORY_PROJECTION = {

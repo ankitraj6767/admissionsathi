@@ -24,7 +24,7 @@ import { createLead, generateLeadReference } from '@/db/repositories/lead.reposi
 import {
     getAssignableCounsellorById,
     incrementCounsellorLoad,
-    listCounsellors,
+    listLeadCounsellorOptions,
 } from '@/db/repositories/counsellor.repository';
 import { cancelQueuedLeadFollowUpReminders } from '@/db/repositories/lead-follow-up-reminder.repository';
 import { leadFollowUpHasChanged, parseLeadFollowUpInput, recordedLeadFollowUpDate } from '@/lib/admin/lead-follow-up';
@@ -49,7 +49,7 @@ export interface CounsellorOption {
 }
 
 async function counsellorOptions(): Promise<CounsellorOption[]> {
-    const rows = await listCounsellors({ limit: 60 });
+    const rows = await listLeadCounsellorOptions();
     return rows.map((row) => ({
         id: String(row._id),
         name: row.name,
@@ -478,11 +478,21 @@ export async function applyBulkLeadUpdate(
     return modified;
 }
 
+/** Manual creation must never serialize hidden assignment options to a
+ * staff actor without lead.assign, or query them before authorization. */
+export type LeadCreateCounsellorOption = Pick<CounsellorOption, 'id' | 'name' | 'activeLeadCount'>;
+export async function getLeadCreateCounsellorOptions(actor: SessionActor): Promise<LeadCreateCounsellorOption[]> {
+    if (!isStaff(actor) || !can(actor, 'lead.create')) throw new AuthorizationError();
+    if (!can(actor, 'lead.assign')) return [];
+    return (await counsellorOptions()).map(({ id, name, activeLeadCount }) => ({ id, name, activeLeadCount }));
+}
+
 /** Creates a lead by hand — phone enquiries, walk-ins and events. */
 export async function createLeadManually(
     input: AdminLeadCreateInput,
     actor: SessionActor,
 ): Promise<{ leadId: string; reference: string }> {
+    if (!isStaff(actor) || !can(actor, 'lead.create') || (input.assignedTo && !can(actor, 'lead.assign'))) throw new AuthorizationError();
     const counsellor = input.assignedTo ? await getAssignableCounsellorById(input.assignedTo) : null;
     if(input.assignedTo&&!counsellor)throw new ConflictError('The selected counsellor is not available for assignment. Choose an available active counsellor.');
     const payload: Partial<LeadDoc> = {

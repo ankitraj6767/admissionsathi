@@ -1,3 +1,4 @@
+import { AgricultureUgProgrammeEvidence } from '@/components/colleges/agriculture-ug-programme-evidence';
 import { LegalUgProgrammeEvidence } from '@/components/colleges/legal-ug-programme-evidence';
 import { HealthSciencesProgrammeEvidence } from '@/components/colleges/health-sciences-programme-evidence';
 import { ManagementCurriculumProgrammeEvidence } from '@/components/colleges/management-curriculum-programme-evidence';
@@ -66,6 +67,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             <ManagementCurriculumProgrammeEvidence college={college} view="fees" />
             <HealthSciencesProgrammeEvidence college={college} view="fees" />
             <LegalUgProgrammeEvidence college={college} view="fees" />
+            <AgricultureUgProgrammeEvidence college={college} view="fees" />
             <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
             {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Source-linked programme fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · recorded amounts retain their stated academic cycle, category, currency and fee basis. Check the cited notice for current costs.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />

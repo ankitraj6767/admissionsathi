@@ -6,7 +6,7 @@ import { Field, Input, Select, Textarea } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
 import { createLeadAction } from '@/actions/admin/lead.actions';
 import { LEAD_PRIORITIES, LEAD_SOURCES } from '@/config/constants';
-import type { CounsellorOption } from '@/services/admin/lead-admin.service';
+import type { LeadCreateCounsellorOption } from '@/services/admin/lead-admin.service';
 import type { FieldErrors } from '@/types/common';
 
 export interface GeoOption {
@@ -20,7 +20,7 @@ export function LeadCreateForm({
     states,
     canAssign,
 }: {
-    counsellors: CounsellorOption[];
+    counsellors: LeadCreateCounsellorOption[];
     states: GeoOption[];
     canAssign: boolean;
 }) {

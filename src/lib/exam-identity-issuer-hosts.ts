@@ -1,5 +1,106 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "MP PBBSc/MSc Nursing": [
+        "esb.mp.gov.in"
+    ],
+    "MP ANMTST": [
+        "esb.mp.gov.in"
+    ],
+    "GNDU Entrance": [
+        "iqac.gndu.ac.in",
+        "www.iqac.gndu.ac.in"
+    ],
+    "Punjabi University Entrance": [
+        "handbook.pupadmissions.ac.in",
+        "www.pupadmissions.ac.in"
+    ],
+    "KUK Entrance": [
+        "kuk.ac.in"
+    ],
+    "Mangalore BPEd/MPEd Entrance": [
+        "www.mangaloreuniversity.ac.in"
+    ],
+    "XUET": [
+        "xup.ac.in"
+    ],
+    "VUVET": [
+        "vivekuniversity.ac.in"
+    ],
+    "CU Jammu PG CET": [
+        "cujammu.ac.in"
+    ],
+    "CCS HAU Entrance": [
+        "admissions.hau.ac.in",
+        "mhu.ac.in"
+    ],
+    "UBKV PhD Entrance": [
+        "www.ubkv.ac.in"
+    ],
+    "XGMT": [
+        "apply.xim.edu.in",
+        "xim.edu.in"
+    ],
+    "MICAT": [
+        "www.mica.ac.in"
+    ],
+    "IBSAT": [
+        "admissions.ibsindia.org",
+        "general.ibsindia.org"
+    ],
+    "XSET": [
+        "fpm.xlri.ac.in",
+        "www.xlri.ac.in"
+    ],
+    "USSU-ET": [
+        "staging.ukssu.ac.in",
+        "www.ukssu.ac.in"
+    ],
+    "DU Music Practical Entrance": [
+        "music.du.ac.in"
+    ],
+    "DU BPEd Entrance": [
+        "www.dibru.ac.in"
+    ],
+    "LNCT CET": [
+        "lnctu.ac.in"
+    ],
+    "CDLU Law Entrance": [
+        "www.cdlu.ac.in"
+    ],
+    "DURET": [
+        "dduniversity.ac.in"
+    ],
+    "VUPET": [
+        "www.vupune.ac.in"
+    ],
+    "KBP University PET": [
+        "unikbp.ac.in"
+    ],
+    "NSUEE": [
+        "www.nsu.ac.in"
+    ],
+    "USTM PhD Entrance": [
+        "www.ustm.ac.in"
+    ],
+    "Rama PhD Entrance": [
+        "www.ramauniversity.ac.in"
+    ],
+    "CRU PET": [
+        "admission.cugujarat.ac.in",
+        "www.cugujarat.ac.in"
+    ],
+    "GGSIPU PET": [
+        "ipu.ac.in"
+    ],
+    "CSMUCET": [
+        "csmu.ac.in"
+    ],
+    "CSMU PET": [
+        "csmu.ac.in"
+    ],
+    "SGBAU PET": [
+        "www.sgbau.ac.in"
+    ],
     "TJEE": [
         "tbjee.tripura.gov.in"
     ],
@@ -1011,6 +1112,37 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "mp-postbasic-msc-nursing-selection": "MP PBBSc/MSc Nursing",
+    "mp-anmtst": "MP ANMTST",
+    "gndu-entrance": "GNDU Entrance",
+    "punjabi-university-patiala-entrance": "Punjabi University Entrance",
+    "kurukshetra-university-entrance": "KUK Entrance",
+    "mangalore-physical-education-entrance": "Mangalore BPEd/MPEd Entrance",
+    "xavier-patna-xuet": "XUET",
+    "vivek-vuvet": "VUVET",
+    "central-jammu-pg-cet": "CU Jammu PG CET",
+    "hau-admission-entrance": "CCS HAU Entrance",
+    "ubkv-phd-entrance": "UBKV PhD Entrance",
+    "xim-xgmt": "XGMT",
+    "mica-micat": "MICAT",
+    "ibs-ibsat": "IBSAT",
+    "xlri-xset": "XSET",
+    "ussu-et": "USSU-ET",
+    "du-music-practical-entrance": "DU Music Practical Entrance",
+    "dibrugarh-bped-entrance": "DU BPEd Entrance",
+    "lnct-cet": "LNCT CET",
+    "cdlu-law-entrance": "CDLU Law Entrance",
+    "dharanidhar-duret": "DURET",
+    "vishwakarma-vupet": "VUPET",
+    "kbp-phd-pet": "KBP University PET",
+    "nsu-nsuee": "NSUEE",
+    "ustm-phd-entrance": "USTM PhD Entrance",
+    "rama-phd-entrance": "Rama PhD Entrance",
+    "cru-phd-pet": "CRU PET",
+    "ipu-phd-pet": "GGSIPU PET",
+    "csmu-cet": "CSMUCET",
+    "csmu-phd-pet": "CSMU PET",
+    "sgbau-phd-pet": "SGBAU PET",
     "tjee": "TJEE",
     "tripura-deeet": "DEEET",
     "nagaland-dee": "Nagaland DEE",

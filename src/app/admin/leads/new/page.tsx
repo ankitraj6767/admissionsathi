@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { LeadCreateForm } from '@/components/admin/lead-create-form';
 import { listStates } from '@/db/repositories/geo.repository';
-import { listCounsellors } from '@/db/repositories/counsellor.repository';
+import { getLeadCreateCounsellorOptions } from '@/services/admin/lead-admin.service';
 import { requirePermissionPage } from '@/lib/auth/session';
 import { can } from '@/lib/auth/rbac';
 
@@ -13,9 +13,9 @@ export const metadata: Metadata = { title: 'New lead' };
 export default async function AdminNewLeadPage() {
     const actor = await requirePermissionPage('lead.create');
 
-    const [states, counsellorDocs] = await Promise.all([
+    const [states, counsellors] = await Promise.all([
         listStates({ limit: 40 }),
-        listCounsellors({ limit: 60 }),
+        getLeadCreateCounsellorOptions(actor),
     ]);
 
     return (
@@ -28,12 +28,7 @@ export default async function AdminNewLeadPage() {
             />
 
             <LeadCreateForm
-                counsellors={counsellorDocs.map((counsellor) => ({
-                    id: String(counsellor._id),
-                    name: counsellor.name,
-                    activeLeadCount: counsellor.activeLeadCount ?? 0,
-                    isAcceptingLeads: Boolean(counsellor.isAcceptingLeads),
-                }))}
+                counsellors={counsellors}
                 states={states.map((state) => ({ id: String(state._id), name: state.name }))}
                 canAssign={can(actor, 'lead.assign')}
             />

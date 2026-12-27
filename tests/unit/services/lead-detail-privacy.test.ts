@@ -4,7 +4,7 @@ vi.mock('@/db/repositories/lead.repository',()=>({
     getLeadById:mock.lead,listLeadActivities:mock.activities,
 }));
 vi.mock('@/db/repositories/counsellor.repository',()=>({
-    listCounsellors:mock.counsellors,
+    listLeadCounsellorOptions:mock.counsellors,
 }));
 import { getLeadDetailData } from '@/services/admin/lead-admin.service';
 const id='507f1f77bcf86cd799439011';
@@ -26,7 +26,7 @@ describe('private lead detail authorization and read minimization',()=>{
         const data=await getLeadDetailData(actor,id);
         expect(mock.lead).toHaveBeenCalledExactlyOnceWith(id);
         expect(mock.activities).toHaveBeenCalledExactlyOnceWith(id,60);
-        expect(mock.counsellors).toHaveBeenCalledExactlyOnceWith({limit:60});
+        expect(mock.counsellors).toHaveBeenCalledExactlyOnceWith();
         expect(data?.lead.reference).toBe(lead.reference);
         expect(data?.activities).toHaveLength(1);
         expect(data?.counsellors).toEqual([{id:'507f1f77bcf86cd799439012',name:'Synthetic counsellor',activeLeadCount:2,isAcceptingLeads:true}]);

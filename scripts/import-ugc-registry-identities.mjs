@@ -11,7 +11,8 @@ import { createHash } from 'node:crypto';
 import { MongoClient, ObjectId, BSON } from 'mongodb';
 import { backupCollegeSnapshot } from './import-verified-colleges.mjs';
 import * as ugcRegistryModule from '../src/lib/ugc-registry-data.ts';
-const { UGC_REGISTRY_SOURCE, getUgcRegistrySourceRows, safeUgcListedWebsite } = ugcRegistryModule.default ?? ugcRegistryModule;
+const { UGC_REGISTRY_SOURCE, getUgcRegistrySourceRows, getUgcRegistrySourceRecord, safeUgcListedWebsite } = ugcRegistryModule.default ?? ugcRegistryModule;
+import {buildUgcIntakeHandoff} from '../src/lib/admin/ugc-intake-handoff.mjs';
 import {buildUgcSourcePolicy,buildUgcCollisionIndex,checkUgcCandidate,advanceUgcCollisionIndex,ugcCandidateSourceNote} from '../src/lib/admin/ugc-intake-policy.mjs';
 
 const hash = value=>createHash('sha256').update(value).digest('hex');
@@ -67,8 +68,95 @@ export function ugcRegistryDigest(plan,docs,database){
   return hash(encode({version:1,database,source:UGC_REGISTRY_SOURCE,plan,snapshot:selectedSnapshot}));
 }
 async function readSnapshot(db,session){const docs={};for(const n of snapshotNames)docs[n]=await db.collection(n).find({},{session}).sort({_id:1}).toArray();return docs;}
+// Exact selector is an independent read-only mode. Keeping the original batch
+// path unchanged protects its historical plan, digest and apply semantics.
+const EXACT_PREVIEW_CAP=20_000;
+const selectorRequested=args=>args.some(a=>a.startsWith('--source-kind')||a.startsWith('--source-id'));
+export function parseUgcExactPreviewArgs(args){
+  const values=new Map();
+  for(const arg of args){
+    if(arg==='--validate-only'){if(values.has('validate-only'))throw new Error('Duplicate exact-preview flag');values.set('validate-only',true);continue;}
+    const match=/^--(source-kind|source-id|database)=(.+)$/.exec(arg);
+    if(!match||values.has(match[1]))throw new Error('Exact source preview is read-only; unsupported, duplicate or apply flag');
+    values.set(match[1],match[2]);
+  }
+  const kind=values.get('source-kind'),sourceId=values.get('source-id'),database=values.get('database');
+  if((kind!=='college'&&kind!=='university')||typeof sourceId!=='string'||!getUgcRegistrySourceRecord(kind,sourceId))throw new Error('Exact source type and ID must match a current snapshot row');
+  const validateOnly=values.has('validate-only');
+  if(validateOnly&&database!==undefined||!validateOnly&&(!database||!/^[A-Za-z0-9_-]+$/.test(database)))throw new Error('Choose offline --validate-only or an explicit database for read-only collision preview');
+  return {kind,sourceId,database,validateOnly};
+}
+export function selectUgcExactSourceReview(kind,sourceId){
+  const row=getUgcRegistrySourceRecord(kind,sourceId);
+  if(!row)throw new Error('Exact source type and ID must match a current snapshot row');
+  const {candidates,sourceOnly}=preparedUgcCandidates();
+  const candidate=candidates.find(c=>c.row.sourceId===sourceId)??null;
+  const sourceBlocker=sourceOnly.find(c=>c.sourceId===sourceId)?.reason??null;
+  if(Boolean(candidate)===Boolean(sourceBlocker))throw new Error('Inconsistent source policy result');
+  return {row,candidate,sourceBlocker};
+}
+const exactProjection={
+  colleges:['_id','name','shortName','aliases','slug','cityName','stateName','contact.website','dataSourceNote'],
+  states:['_id','name','status'],
+  cities:['_id','name','state','stateName','status'],
+  rankings:['_id','collegeName'],
+};
+function exactProjectedSnapshot(docs){
+  return Object.fromEntries(snapshotNames.map(name=>[name,docs[name].map(row=>{
+    const projected=Object.fromEntries(exactProjection[name].filter(k=>k!=='contact.website'&&row[k]!==undefined).map(k=>[k,row[k]]));
+    if(name==='colleges'&&row.contact?.website!==undefined)projected.contact={website:row.contact.website};
+    return projected;
+  }).sort((a,b)=>String(a._id).localeCompare(String(b._id)))]));
+}
+/** Public source handoff plus a non-apply review digest. Private projection
+ * values can inform checks/hash but never enter this returned report. */
+export function ugcExactSourcePreview(review,{docs,database}={}){
+  const handoff=buildUgcIntakeHandoff(review,UGC_REGISTRY_SOURCE);
+  if(!review.candidate)return {mode:'exact-source-read-only',readOnly:true,collisionSnapshotComplete:false,handoff,collisionReview:{state:'source_only',blocker:review.sourceBlocker,reviewDigest:null}};
+  if(docs===undefined)return {mode:'exact-source-read-only',readOnly:true,collisionSnapshotComplete:false,handoff,collisionReview:{state:'not_checked',blocker:null,reviewDigest:null}};
+  if(!docs||snapshotNames.some(name=>!Array.isArray(docs[name])||docs[name].length>EXACT_PREVIEW_CAP))return {mode:'exact-source-read-only',readOnly:true,collisionSnapshotComplete:false,handoff,collisionReview:{state:'unavailable',blocker:null,reviewDigest:null}};
+  if(typeof database!=='string'||!/^[A-Za-z0-9_-]+$/.test(database))throw new Error('Explicit database scope is required for collision review digest');
+  const snapshot=exactProjectedSnapshot(docs);
+  const checked=checkUgcCandidate(review.candidate,snapshot,buildUgcCollisionIndex(snapshot));
+  const blocker=checked.reason??null;
+  const state=blocker?'protected':'reviewable';
+  const reviewDigest=hash(encode({version:'ugc-exact-preview-v1',database,sourceDigest:handoff.sourceDigest,state,blocker,snapshot}));
+  return {mode:'exact-source-read-only',readOnly:true,collisionSnapshotComplete:true,handoff,collisionReview:{state,blocker,reviewDigest}};
+}
+async function readExactCollisionSnapshot(db,session){
+  const docs={};
+  for(const name of snapshotNames){
+    const projection=Object.fromEntries(exactProjection[name].map(k=>[k,1]));
+    docs[name]=await db.collection(name).find({},{session,projection,maxTimeMS:5000}).sort({_id:1}).limit(EXACT_PREVIEW_CAP+1).toArray();
+    if(docs[name].length>EXACT_PREVIEW_CAP)return null;
+  }
+  return docs;
+}
+async function runUgcExactPreview(args){
+  const selection=parseUgcExactPreviewArgs(args);
+  const review=selectUgcExactSourceReview(selection.kind,selection.sourceId);
+  if(selection.validateOnly||!review.candidate){console.log(JSON.stringify(ugcExactSourcePreview(review),null,2));return;}
+  // Do not print a connection error or raw MongoDB docs in exact selector mode.
+  // This branch has no insert/update/delete/index/backup/apply operation.
+  if(!process.env.MONGODB_URI)throw new Error('An explicit temporary MONGODB_URI is required for read-only collision preview');
+  let client;
+  try{
+    client=new MongoClient(process.env.MONGODB_URI,{serverSelectionTimeoutMS:15000});
+    await client.connect();
+    const session=client.startSession();
+    try{
+      session.startTransaction({readConcern:{level:'snapshot'},readPreference:'primary'});
+      const docs=await readExactCollisionSnapshot(client.db(selection.database),session);
+      const report=ugcExactSourcePreview(review,{docs,database:selection.database});
+      await session.abortTransaction();
+      console.log(JSON.stringify(report,null,2));
+    }finally{if(session.inTransaction())await session.abortTransaction();await session.endSession();}
+  }catch{throw new Error('Exact source collision preview unavailable; no write attempted');}
+  finally{if(client)try{await client.close();}catch{throw new Error('Exact source collision preview cleanup failed; no write attempted');}}
+}
 async function main(){
   const args=process.argv.slice(2),get=k=>args.find(a=>a.startsWith('--'+k+'='))?.slice(k.length+3);
+  if(selectorRequested(args)){await runUgcExactPreview(args);return;}
   if(args.some(a=>!/^--(?:database|backup-dir|expect-digest|limit)=/.test(a)&&!['--apply','--validate-only'].includes(a)))throw new Error('Unknown CLI flag');
   const apply=args.includes('--apply');
   if(args.includes('--validate-only')){

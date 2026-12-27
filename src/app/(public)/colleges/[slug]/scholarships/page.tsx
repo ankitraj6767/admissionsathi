@@ -1,3 +1,4 @@
+import { getRankNeutralInstitutionScholarshipSourcesCohort4, rankNeutralInstitutionScholarshipSourcesCohort4ReviewedOn } from '@/lib/rank-neutral-institution-scholarship-sources-cohort4';
 import { getInstitutionScholarshipSourcesCohort7, institutionScholarshipSourcesCohort7ReviewedOn } from '@/lib/institution-scholarship-sources-cohort7';
 import { getInstitutionScholarshipSourcesCohort6, institutionScholarshipSourcesCohort6ReviewedOn } from '@/lib/institution-scholarship-sources-cohort6';
 import { getInstitutionScholarshipSourcesCohort5, institutionScholarshipSourcesCohort5ReviewedOn } from '@/lib/institution-scholarship-sources-cohort5';
@@ -42,6 +43,7 @@ export default async function CollegeScholarshipsPage({
 
             <NirfStudentStrengthPanel evidence={getNirfStudentStrengthEvidence(college)} view="scholarships" />
             <InstitutionScholarshipSources rows={institutionSources} />
+            <InstitutionScholarshipSources rows={getRankNeutralInstitutionScholarshipSourcesCohort4(college)} reviewedOn={rankNeutralInstitutionScholarshipSourcesCohort4ReviewedOn} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort3(college)} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort4(college)} reviewedOn={institutionScholarshipSourcesCohort4ReviewedOn} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort5(college)} reviewedOn={institutionScholarshipSourcesCohort5ReviewedOn} />

@@ -2,8 +2,8 @@ import { SectionCard } from '@/components/shared/content-blocks';
 import { SafeLink } from '@/components/shared/safe-link';
 import { institutionScholarshipSourcesReviewedOn, type InstitutionScholarshipSource } from '@/lib/institution-scholarship-sources';
 
-export function InstitutionScholarshipSources({rows}:{rows:readonly InstitutionScholarshipSource[]}) {
-    if(!rows.length||!institutionScholarshipSourcesReviewedOn) return null;
+export function InstitutionScholarshipSources({rows,reviewedOn=institutionScholarshipSourcesReviewedOn}:{rows:readonly InstitutionScholarshipSource[];reviewedOn?:string}) {
+    if(!rows.length||!reviewedOn) return null;
     return (
         <SectionCard title="Official institution financial aid references" icon="Award">
             <div className="space-y-3">
@@ -11,7 +11,7 @@ export function InstitutionScholarshipSources({rows}:{rows:readonly InstitutionS
                     These are direct institution-issued information and support links, separate from our scholarship catalogue.
                     They do not establish your eligibility, an open application period, an award amount or a guarantee of financial assistance.
                     Confirm applicable programme, batch, conditions and deadlines directly with the institution or scheme issuer.
-                    Reviewed <time dateTime={institutionScholarshipSourcesReviewedOn}>{institutionScholarshipSourcesReviewedOn}</time>.
+                    Reviewed <time dateTime={reviewedOn}>{reviewedOn}</time>.
                 </p>
                 <ul className="grid gap-3">
                     {rows.map(row=>(

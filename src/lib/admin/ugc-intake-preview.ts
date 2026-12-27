@@ -1,5 +1,6 @@
 import 'server-only';
 import {getUgcRegistrySourceRecord,getUgcRegistrySourceRows,safeUgcListedWebsite,UGC_REGISTRY_SOURCE,type UgcRegistryRecord} from '@/lib/ugc-registry-data';
+import {buildUgcIntakeHandoff,type UgcIntakeHandoff} from './ugc-intake-handoff.mjs';
 import {buildUgcSourcePolicy,buildUgcCollisionIndex,checkUgcCandidate,ugcCandidateSourceNote,type UgcCollisionDocuments,type UgcPriorIdentity,type UgcSourceBlocker,type UgcLiveBlocker} from './ugc-intake-policy.mjs';
 import nirf1 from '../../../data/verified/nirf-2025-cohort.json';
 import nirf2 from '../../../data/verified/nirf-2025-cohort-2.json';
@@ -39,17 +40,18 @@ export function getUgcIntakeSourceReview(kind:unknown,id:unknown){
 
 type SourceReview=NonNullable<ReturnType<typeof getUgcIntakeSourceReview>>;
 export type UgcIntakeBlocker=UgcSourceBlocker|UgcLiveBlocker|'unknown_source_policy';
-export type UgcIntakePreview={state:'source_only'|'protected'|'reviewable'|'unavailable';source:{kind:UgcRegistryRecord['kind'];sourceId:string;name:string;state:string;address:string;tableDesignation:string;sourceUrl:string;retrievedOn:string;institutionType:string};blocker:UgcIntakeBlocker|null;candidate?:{city:string;pin:string;ownership:string;website:string|null;addressAtom:string;slug:string;sourceNote:string}};
+export type UgcIntakePreview={handoff:UgcIntakeHandoff;state:'source_only'|'protected'|'reviewable'|'unavailable';source:{kind:UgcRegistryRecord['kind'];sourceId:string;name:string;state:string;address:string;tableDesignation:string;sourceUrl:string;retrievedOn:string;institutionType:string};blocker:UgcIntakeBlocker|null;candidate?:{city:string;pin:string;ownership:string;website:string|null;addressAtom:string;slug:string;sourceNote:string}};
 export function makeUgcIntakePreview(review:SourceReview,docs:UgcCollisionDocuments|null):UgcIntakePreview{
     const row=review.row;
+    const handoff=buildUgcIntakeHandoff(review,UGC_REGISTRY_SOURCE);
     const source={kind:row.kind,sourceId:row.sourceId,name:row.name,state:row.state,address:row.address,tableDesignation:row.status,
         sourceUrl:row.kind==='college'?UGC_REGISTRY_SOURCE.sources.collegeTable:UGC_REGISTRY_SOURCE.sources.universityTableEndpoint,
         retrievedOn:UGC_REGISTRY_SOURCE.retrievedOn,institutionType:row.kind==='college'?row.management+' · '+row.aid:row.universityType};
-    if(!review.candidate)return {state:'source_only',source,blocker:review.sourceBlocker};
+    if(!review.candidate)return {handoff,state:'source_only',source,blocker:review.sourceBlocker};
     // No positive recommendation from an unavailable or incomplete DB.
-    if(!docs)return {state:'unavailable',source,blocker:null};
+    if(!docs)return {handoff,state:'unavailable',source,blocker:null};
     const result=checkUgcCandidate(review.candidate,docs,buildUgcCollisionIndex(docs));
-    if(result.reason)return {state:'protected',source,blocker:result.reason};
+    if(result.reason)return {handoff,state:'protected',source,blocker:result.reason};
     const {city,ownership,website}=review.candidate;
-    return {state:'reviewable',source,blocker:null,candidate:{city:city.city,pin:city.pin,ownership,website,addressAtom:city.addressAtom,slug:result.collegeSlug,sourceNote:ugcCandidateSourceNote(row,UGC_REGISTRY_SOURCE).note}};
+    return {handoff,state:'reviewable',source,blocker:null,candidate:{city:city.city,pin:city.pin,ownership,website,addressAtom:city.addressAtom,slug:result.collegeSlug,sourceNote:ugcCandidateSourceNote(row,UGC_REGISTRY_SOURCE).note}};
 }

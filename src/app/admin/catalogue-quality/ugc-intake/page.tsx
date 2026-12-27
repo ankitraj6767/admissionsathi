@@ -36,7 +36,8 @@ const blockers:Record<UgcIntakeBlocker,string>={
  unknown_source_policy:'The source record did not receive a consistent eligibility result.',
 };
 function Preview({value}:{value:UgcIntakePreview}){
- const {source,candidate}=value;
+ const {source,candidate,handoff}=value;
+ const command='node --import tsx --conditions=react-server scripts/import-ugc-registry-identities.mjs --validate-only --source-kind='+source.kind+' --source-id='+source.sourceId;
  return <section aria-labelledby="ugc-intake-preview" className="min-w-0 space-y-3 rounded-xl border border-line bg-white p-4">
   <h2 id="ugc-intake-preview" className="text-base font-extrabold text-navy-900">Selected source: {source.name}</h2>
   <p className="break-words text-xs font-semibold text-ink-soft">{source.sourceId} · Retrieved {source.retrievedOn} · {source.tableDesignation}</p>
@@ -50,6 +51,13 @@ function Preview({value}:{value:UgcIntakePreview}){
      {[['Exact postal city',candidate.city],['PIN',candidate.pin],['Ownership',candidate.ownership],['Proposed slug',candidate.slug],['Source address segment',candidate.addressAtom],['UGC-listed website (not independently verified)',candidate.website??'Not listed']].map(([label,data])=><div key={label} className="min-w-0 rounded-lg bg-white p-2"><dt className="text-xs font-semibold text-ink-soft">{label}</dt><dd className="break-all text-sm font-bold text-ink">{data}</dd></div>)}
     </dl><p className="mt-3 font-semibold text-sm">Provisional source note (read-only)</p><p className="mt-1 break-words text-sm leading-relaxed text-ink-soft">{candidate.sourceNote}</p><p className="mt-2 text-xs text-ink-soft">A single current snapshot check does not reserve an identity or guarantee batch eligibility. Repeat the reviewed operator preview before any future import.</p></>:null}
   </div>
+  <details className="min-w-0 rounded-xl border border-line p-3">
+   <summary className="min-h-11 cursor-pointer py-2 text-sm font-bold text-navy-800">Exact read-only operator handoff</summary>
+   <p className="text-sm leading-relaxed text-ink-soft">Share the exact source tuple and source-only digest with the authorised operator. The offline command below revalidates the selected source; it does not connect to the database, reserve an identity or approve an import.</p>
+   <p className="mt-3 text-xs font-bold">Source digest</p><code className="block break-all rounded-lg bg-page p-2 text-xs">{handoff.sourceDigest}</code>
+   <p className="mt-3 text-xs font-bold">Offline exact source check (copy as one command)</p><pre className="whitespace-pre-wrap break-all rounded-lg bg-page p-3 text-xs">{command}</pre>
+   <p className="mt-2 text-xs leading-relaxed text-ink-soft">The operator may separately request an exact read-only collision preview using the configured database. The selector rejects apply; review all collisions through the existing migration process. Do not include database credentials in the handoff.</p>
+  </details>
   <p className="text-xs leading-relaxed text-ink-soft">This page creates, updates and publishes nothing. A UGC listing does not establish current programme approval, eligibility, fees, seats, admissions or a canonical public profile.</p>
  </section>;
 }
