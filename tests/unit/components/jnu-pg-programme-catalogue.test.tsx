@@ -1,6 +1,7 @@
 /** @vitest-environment jsdom */
 import {cleanup,render,screen,within} from '@testing-library/react';
 import {afterEach,describe,expect,it,vi} from 'vitest';
+import raw2 from '../../../data/verified/jnu-pg-programme-catalogue-cohort2-2026-27.json';
 import raw from '../../../data/verified/jnu-pg-programme-catalogue-2026-27.json';
 import {getJnuPgProgrammePage,jnuPgCatalogueInfo,jnuPgPageHref,validateJnuPgProgrammeCatalogue} from '@/lib/jnu-pg-programme-catalogue';
 import JnuPgProgrammesPage from '@/app/(public)/official-jnu-pg-programmes/page';
@@ -9,7 +10,7 @@ afterEach(cleanup);
 describe('reviewed JNU historical PG programme catalogue',()=>{
     it('pins distinct literal code pairs, source and eight school groups without mode or award inference',()=>{
         expect(validateJnuPgProgrammeCatalogue(raw)).toEqual(raw);
-        expect(jnuPgCatalogueInfo.total).toBe(31);
+        expect(jnuPgCatalogueInfo.total).toBe(42);
         expect(new Set(raw.records.map(r=>r.code)).size).toBe(31);
         expect(new Set(raw.records.map(r=>r.codeNumber)).size).toBe(31);
         expect(new Set(raw.records.map(r=>r.school)).size).toBe(8);
@@ -22,14 +23,14 @@ describe('reviewed JNU historical PG programme catalogue',()=>{
         expect(()=>validateJnuPgProgrammeCatalogue(changed)).toThrow();
     });
     it('bounds all pages and rejects arbitrary, malformed or repeated page inputs',()=>{
-        expect(['1','2','3'].flatMap(page=>getJnuPgProgrammePage(page).records)).toEqual(raw.records);
-        expect(['1','2','3'].map(page=>getJnuPgProgrammePage(page).records.length)).toEqual([12,12,7]);
-        for(const invalid of [undefined,'0','4','01','1.2','1e0','2 ','1&x=2',['2'],['2','3'],999])expect(getJnuPgProgrammePage(invalid).page).toBe(1);
+        expect(['1','2','3','4'].flatMap(page=>getJnuPgProgrammePage(page).records)).toEqual([...raw.records,...raw2.records]);
+        expect(['1','2','3','4'].map(page=>getJnuPgProgrammePage(page).records.length)).toEqual([12,12,12,6]);
+        for(const invalid of [undefined,'0','5','01','1.2','1e0','2 ','1&x=2',['2'],['2','3'],999])expect(getJnuPgProgrammePage(invalid).page).toBe(1);
         expect(jnuPgPageHref(2)).toBe('/official-jnu-pg-programmes?page=2');
     });
     it('distinguishes JNU subject code / NTA paper and retains source duration coordinates',async()=>{
         render(await JnuPgProgrammesPage({searchParams:Promise.resolve({page:'1'})}));
-        expect(screen.getByText(/Showing 1–12 of 31 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 1–12 of 42 source records/)).toBeInTheDocument();
         expect(screen.getByText(/not canonical course records, a prediction/)).toBeInTheDocument();
         expect(screen.getByText(/Language School table also restricts applicants/)).toBeInTheDocument();
         const japanese=screen.getByRole('heading',{name:'M.A. in Japanese Studies'}).closest('li')!;
@@ -54,8 +55,8 @@ describe('reviewed JNU historical PG programme catalogue',()=>{
         expect(screen.getAllByText('MTQP04')).toHaveLength(2);
         cleanup();
         render(await JnuPgProgrammesPage({searchParams:Promise.resolve({page:'3'})}));
-        expect(screen.getByText(/Showing 25–31 of 31 source records/)).toBeInTheDocument();
-        expect(screen.getAllByText('Not verified for this programme reference')).toHaveLength(7);
+        expect(screen.getByText(/Showing 25–36 of 42 source records/)).toBeInTheDocument();
+        expect(screen.getAllByText('Not verified for this programme reference')).toHaveLength(12);
         expect(within(screen.getByRole('navigation',{name:'JNU programme catalogue pages'})).getByRole('link',{name:'Page 3'})).toHaveAttribute('aria-current','page');
     });
 });

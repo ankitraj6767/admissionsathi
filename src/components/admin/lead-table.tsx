@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { Badge } from '@/components/ui/primitives';
+import { Button } from '@/components/ui/button';
 import { Pagination } from '@/components/shared/pagination';
 import { bulkUpdateLeadsAction } from '@/actions/admin/lead.actions';
 import { LEAD_PRIORITIES } from '@/config/constants';
@@ -46,21 +47,57 @@ export function LeadTable({
     const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
     const [pending, startTransition] = useTransition();
 
+    type BulkChoice = { field: 'status' | 'priority' | 'assignedTo'; value: string };
+    const [choice, setChoice] = useState<BulkChoice | null>(null);
+    const [uncertain, setUncertain] = useState(false);
+    const mutationState = useRef<'idle' | 'saving' | 'uncertain'>('idle');
     const editableRows = rows.filter(row => row.ownerWithdrawnAt == null);
-    const selectedIds = editableRows.filter(row => selected[row._id]).map(row => row._id);
+    const eligibleIds = editableRows.map(row => row._id);
+    const scope = JSON.stringify([page, pageSize, searchParams?.toString() ?? '', canUpdate, canAssign, eligibleIds]);
+    const [previousScope, setPreviousScope] = useState(scope);
+    if (previousScope !== scope) {
+        setPreviousScope(scope);
+        setSelected({});
+        setChoice(null);
+        setNotice(null);
+    }
+    const selectedIds = canUpdate && previousScope === scope ? eligibleIds.filter(id => selected[id]) : [];
+    const allSelected = eligibleIds.length > 0 && selectedIds.length === eligibleIds.length;
+    const controlsDisabled = pending || uncertain || !canUpdate;
+    const choiceLabel = !choice ? undefined
+        : choice.field === 'status' ? LEAD_STATUS_OPTIONS.find(option => option.value === choice.value)?.label
+        : choice.field === 'priority' ? LEAD_PRIORITIES.find(priority => priority === choice.value)
+        : canAssign ? counsellors.find(counsellor => counsellor.id === choice.value)?.name : undefined;
+    const choiceFieldLabel = choice?.field === 'status' ? 'stage' : choice?.field === 'priority' ? 'priority' : 'counsellor';
+    const choose = (field: BulkChoice['field'], value: string) => {
+        if (controlsDisabled || mutationState.current !== 'idle' || (field === 'assignedTo' && !canAssign)) return;
+        setChoice(value ? { field, value } : null);
+    };
 
-    const allSelected = editableRows.length > 0 && editableRows.every((row) => selected[row._id]);
-
-    const applyBulk = (patch: { status?: string; priority?: string; assignedTo?: string }) => {
+    const applyBulk = () => {
+        if (controlsDisabled || mutationState.current !== 'idle' || !selectedIds.length || !choice || !choiceLabel) return;
+        if (!window.confirm(`Set ${choiceFieldLabel} to ${choiceLabel} for ${selectedIds.length} selected lead(s) on this page?`)) return;
+        mutationState.current = 'saving';
+        setNotice(null);
         startTransition(async () => {
-            const result = await bulkUpdateLeadsAction({ ids: selectedIds, ...patch });
-            setNotice(
-                result.ok
-                    ? { tone: 'ok', text: result.message ?? 'Updated.' }
-                    : { tone: 'error', text: result.error },
-            );
-            setSelected({});
-            router.refresh();
+            try {
+                const result = await bulkUpdateLeadsAction({ ids: selectedIds, [choice.field]: choice.value });
+                setNotice(
+                    result.ok
+                        ? { tone: 'ok', text: result.message ?? 'Updated.' }
+                        : { tone: 'error', text: result.error },
+                );
+                if (result.ok) { setSelected({}); setChoice(null); }
+                router.refresh();
+            } catch {
+                mutationState.current = 'uncertain';
+                setUncertain(true);
+                setSelected({});
+                setChoice(null);
+                setNotice(null);
+            } finally {
+                if (mutationState.current === 'saving') mutationState.current = 'idle';
+            }
         });
     };
 
@@ -71,12 +108,13 @@ export function LeadTable({
         <div className="rounded-panel border border-line bg-white shadow-card">
             {selectedIds.length > 0 && canUpdate ? (
                 <div className="flex flex-wrap items-center gap-2 border-b border-line bg-orange-50/50 p-3">
-                    <span className="text-[11.5px] font-bold text-orange-700">{selectedIds.length} selected</span>
+                    <span className="text-[11.5px] font-bold text-orange-700">{selectedIds.length} selected. Choose one change, then review and apply.</span>
 
                     <select
                         aria-label="Bulk set stage"
-                        defaultValue=""
-                        onChange={(event) => event.target.value && applyBulk({ status: event.target.value })}
+                        value={choice?.field === 'status' ? choice.value : ''}
+                        disabled={controlsDisabled}
+                        onChange={(event) => choose('status', event.target.value)}
                         className={bulkSelectClass}
                     >
                         <option value="">Set stage…</option>
@@ -89,8 +127,9 @@ export function LeadTable({
 
                     <select
                         aria-label="Bulk set priority"
-                        defaultValue=""
-                        onChange={(event) => event.target.value && applyBulk({ priority: event.target.value })}
+                        value={choice?.field === 'priority' ? choice.value : ''}
+                        disabled={controlsDisabled}
+                        onChange={(event) => choose('priority', event.target.value)}
                         className={bulkSelectClass}
                     >
                         <option value="">Set priority…</option>
@@ -104,8 +143,9 @@ export function LeadTable({
                     {canAssign ? (
                         <select
                             aria-label="Bulk assign counsellor"
-                            defaultValue=""
-                            onChange={(event) => event.target.value && applyBulk({ assignedTo: event.target.value })}
+                            value={choice?.field === 'assignedTo' ? choice.value : ''}
+                            disabled={controlsDisabled}
+                            onChange={(event) => choose('assignedTo', event.target.value)}
                             className={bulkSelectClass}
                         >
                             <option value="">Assign to…</option>
@@ -117,13 +157,19 @@ export function LeadTable({
                         </select>
                     ) : null}
 
+                    <Button type="button" size="sm" disabled={controlsDisabled || !choiceLabel} onClick={applyBulk}>Apply to selected leads</Button>
+                    <Button type="button" variant="ghost" size="sm" disabled={controlsDisabled} onClick={() => { setSelected({}); setChoice(null); }}>Clear selection</Button>
                     {pending ? <Loader2 className="h-4 w-4 animate-spin text-orange-700" aria-hidden /> : null}
                 </div>
             ) : null}
 
+            {uncertain ? <div role="alert" className="space-y-2 border-b border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The bulk change could not be confirmed. Some leads may already have changed. Reload and review the current records before trying again.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => window.location.reload()}>Reload current leads</Button>
+            </div> : null}
             {notice ? (
                 <p
-                    role="status"
+                    role={notice.tone === 'ok' ? 'status' : 'alert'}
                     className={
                         notice.tone === 'ok'
                             ? 'border-b border-line bg-green-50 px-3 py-2 text-[12px] font-semibold text-green'
@@ -144,6 +190,7 @@ export function LeadTable({
                                     type="checkbox"
                                     aria-label="Select all rows"
                                     checked={allSelected}
+                                    disabled={controlsDisabled || !eligibleIds.length}
                                     onChange={(event) =>
                                         setSelected(
                                             event.target.checked
@@ -181,8 +228,8 @@ export function LeadTable({
                                         <input
                                             type="checkbox"
                                             aria-label={`Select ${lead.name}`}
-                                            disabled={lead.ownerWithdrawnAt != null}
-                                            checked={lead.ownerWithdrawnAt == null && Boolean(selected[lead._id])}
+                                            disabled={controlsDisabled || lead.ownerWithdrawnAt != null}
+                                            checked={selectedIds.includes(lead._id)}
                                             onChange={(event) =>
                                                 setSelected((prev) => ({ ...prev, [lead._id]: event.target.checked }))
                                             }

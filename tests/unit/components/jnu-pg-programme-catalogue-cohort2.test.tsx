@@ -1,0 +1,60 @@
+/** @vitest-environment jsdom */
+import {cleanup,render,screen,within} from '@testing-library/react';
+import {afterEach,describe,expect,it,vi} from 'vitest';
+import raw from '../../../data/verified/jnu-pg-programme-catalogue-2026-27.json';
+import raw2 from '../../../data/verified/jnu-pg-programme-catalogue-cohort2-2026-27.json';
+import {getJnuPgProgrammePage,jnuPgCatalogueInfo,validateJnuPgProgrammeCatalogue2} from '@/lib/jnu-pg-programme-catalogue';
+import JnuPgProgrammesPage from '@/app/(public)/official-jnu-pg-programmes/page';
+vi.mock('next/navigation',()=>({useRouter:()=>({prefetch:vi.fn(),push:vi.fn()}),usePathname:()=>'/official-jnu-pg-programmes'}));
+afterEach(cleanup);
+describe('additional exact JNU historical PG and dedicated diploma codes',()=>{
+    it('pins eleven genuine additional codes and no fabricated number or unrelated route',()=>{
+        expect(validateJnuPgProgrammeCatalogue2(raw2)).toEqual(raw2);
+        expect(raw2.prospectusSha256).toBe(raw.prospectusSha256);
+        const combined=[...raw.records,...raw2.records];
+        expect(new Set(combined.map(r=>r.code)).size).toBe(42);
+        expect(new Set(combined.filter(r=>r.codeNumber!==null).map(r=>r.codeNumber)).size).toBe(41);
+        expect(jnuPgCatalogueInfo.total).toBe(42);
+        expect(raw2.records.map(r=>r.code)).toEqual(['EILM','GEOM','SOCM','MPHT','SAAM','RBTM','CMMM','RMMM','MSTT','PGDT','URDA']);
+        expect(raw2.records.filter(r=>r.codeNumber===null).map(r=>r.code)).toEqual(['MSTT']);
+        for(const withheld of ['WSPM','TROM','TRTM','PDLT','BITM','CSET','ECET'])expect(combined.map(r=>r.code)).not.toContain(withheld);
+        const altered=structuredClone(raw2);altered.records[0].durationSource!.url='https://www.jnu.ac.in/sis/cswe_MA?other=1';
+        expect(()=>validateJnuPgProgrammeCatalogue2(altered)).toThrow();
+        const invented=structuredClone(raw2);invented.records[8].codeNumber=777;
+        expect(()=>validateJnuPgProgrammeCatalogue2(invented)).toThrow();
+    });
+    it('links distinct official dated curricula and keeps historical admission table independently cited',async()=>{
+        render(await JnuPgProgrammesPage({searchParams:Promise.resolve({page:'3'})}));
+        const economy=screen.getByRole('heading',{name:'M.A. in Economics (with specialization in World Economy)'}).closest('li')!;
+        expect(within(economy).getByText('JNU EILM (202)')).toBeInTheDocument();
+        expect(within(economy).getByText('2 years · 4 semesters')).toBeInTheDocument();
+        expect(within(economy).getByRole('link',{name:/Duration curriculum.*updated 2025-06-20/})).toHaveAttribute('href','https://www.jnu.ac.in/sis/cswe_MA');
+        expect(within(economy).getByRole('link',{name:/Subject code and eligibility, PDF p9/})).toHaveAttribute('href',raw.prospectusUrl+'#page=9');
+        const soc=screen.getByRole('heading',{name:'M.A. in Sociology'}).closest('li')!;
+        expect(within(soc).getByText('4 semesters')).toBeInTheDocument();
+        expect(within(soc).queryByText('2 years')).not.toBeInTheDocument();
+        expect(within(soc).getByRole('link',{name:/Duration curriculum.*updated 2026-07-30/})).toHaveAttribute('href','https://www.jnu.ac.in/sss/csss-ma_programme');
+        const mph=screen.getByRole('heading',{name:'Master of Public Health (M.P.H.)'}).closest('li')!;
+        expect(within(mph).getByText('COQP19')).toBeInTheDocument();
+        expect(within(mph).getByRole('link',{name:/Duration source, PDF p22/})).toHaveAttribute('href',raw.prospectusUrl+'#page=22');
+    });
+    it('preserves research alternative test papers and diplomas as labelled codes, no invented numeric or delivery mode',async()=>{
+        render(await JnuPgProgrammesPage({searchParams:Promise.resolve({page:'4'})}));
+        expect(screen.getByText(/Showing 37–42 of 42 source records/)).toBeInTheDocument();
+        const research=screen.getByRole('heading',{name:'M.Sc. (Research) in Biotechnology (One Year)'}).closest('li')!;
+        expect(within(research).getByText(/SCQP01 \/ SCQP03.*SCQP25 \/ SCQP28/)).toBeInTheDocument();
+        const material=screen.getByRole('heading',{name:'M.Tech. in Material Science and Technology'}).closest('li')!;
+        expect(within(material).getByText('JNU MSTT · numeric code not listed')).toBeInTheDocument();
+        expect(within(material).getByText('SCQP18 / MTQP07')).toBeInTheDocument();
+        const diploma=screen.getByRole('heading',{name:'Post-Graduate Diploma in Big Data Analytics'}).closest('li')!;
+        expect(within(diploma).getByText('JNU PGDT (191)')).toBeInTheDocument();
+        expect(within(diploma).getByText('2 semesters')).toBeInTheDocument();
+        expect(within(diploma).getByText(/own direct admission table and code/)).toBeInTheDocument();
+        const adop=screen.getByRole('heading',{name:'Advance Diploma of Proficiency in Mass Media in Urdu'}).closest('li')!;
+        expect(within(adop).getByText('JNU URDA (502)')).toBeInTheDocument();
+        expect(within(adop).getByText('1 year · 2 semesters')).toBeInTheDocument();
+        expect(within(adop).getByText('Part-time (2026–27 prospectus)')).toBeInTheDocument();
+        expect(within(adop).getByText('Not verified for this programme reference')).toBeInTheDocument();
+        expect(getJnuPgProgrammePage('5').page).toBe(1);
+    });
+});

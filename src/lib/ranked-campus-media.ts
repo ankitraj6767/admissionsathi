@@ -3,6 +3,7 @@ import data from '../../data/verified/ranked-campus-media-4.json';
 import data5 from '../../data/verified/ranked-campus-media-5.json';
 import data6 from '../../data/verified/ranked-campus-media-6.json';
 import data7 from '../../data/verified/ranked-campus-media-7.json';
+import data8 from '../../data/verified/ranked-campus-media-8.json';
 import {createHash} from 'node:crypto';
 import cohort3 from '../../data/verified/nirf-2025-cohort-3.json';
 import cohort2 from '../../data/verified/nirf-2025-cohort-2.json';
@@ -100,10 +101,29 @@ export function validateRankedCampusMedia7(value:typeof data7):boolean{
     return true;
 }
 const reviewed7=validateRankedCampusMedia7(data7)?data7.rows:[];
-export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
-    return reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+// Cohort8 adds four exact historical issuer photograph-document pages only.
+const approved8Ids=new Set(['IR-P-U-0085','IR-C-C-8308','IR-D-U-0686','IR-P-C-30858']);
+const cohort8Pin='43f1554543ea8311e08b2c5ae21eb5c41602160a8717f500a9aa202d0706b0c5';
+export function validateRankedCampusMedia8(value:typeof data8):boolean{
+    if(!validateRankedCampusMedia7(data7)||value.schemaVersion!==1||value.reviewedOn!=='2026-12-28'||value.rows.length!==4
+        ||createHash('sha256').update(JSON.stringify(value,null,2)+'\n').digest('hex')!==cohort8Pin)return false;
+    const previousIds=new Set([...existingIds,...reviewed5.map(r=>r.sourceId),...reviewed6.map(r=>r.sourceId),...reviewed7.map(r=>r.sourceId)]);
+    const ids=new Set<string>(),urls=new Set<string>();
+    for(const row of value.rows){
+        const matches=[...cohort3.institutions,...cohort5.institutions].filter(i=>i.sourceId===row.sourceId),i=matches[0];
+        if(!approved8Ids.has(row.sourceId)||previousIds.has(row.sourceId)||ids.has(row.sourceId)||urls.has(row.sourceUrl)
+            ||!i||matches.length!==1||i.name!==row.institutionName||i.city!==row.city||i.state!==row.state
+            ||i.ownership!==row.ownership||i.website!==row.officialWebsite||i.rankingSource!==row.rankingSource
+            ||row.kind!=='photo-document'||!sourceLinkAllowed(row))return false;
+        ids.add(row.sourceId);urls.add(row.sourceUrl);
+    }
+    return true;
 }
-for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7]){
+const reviewed8=validateRankedCampusMedia8(data8)?data8.rows:[];
+export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
+    return reviewed8.includes(row)?data8.reviewedOn:reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+}
+for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7,...reviewed8]){
     if(!sourceLinkAllowed(row))continue;
     const key=exactKey(row.institutionName,row.city,row.state),existing=byIdentity.get(key)??[];
     existing.push(row);byIdentity.set(key,existing);

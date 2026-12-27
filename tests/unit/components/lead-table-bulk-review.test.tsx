@@ -1,0 +1,73 @@
+// @vitest-environment jsdom
+import {act,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+const mocks=vi.hoisted(()=>({bulk:vi.fn(),refresh:vi.fn()}));
+vi.mock('@/actions/admin/lead.actions',()=>({bulkUpdateLeadsAction:mocks.bulk}));
+vi.mock('next/navigation',()=>({useRouter:()=>({refresh:mocks.refresh}),useSearchParams:()=>new URLSearchParams()}));
+import {LeadTable} from '@/components/admin/lead-table';
+import type {BoardLead} from '@/components/admin/lead-board';
+const a:BoardLead={_id:'a',reference:'AS-A',name:'Synthetic A',phone:'Fixture',source:'admin_manual',status:'new',priority:'medium',createdAt:'2026-12-25'};
+const b={...a,_id:'b',reference:'AS-B',name:'Synthetic B'};
+const withdrawn={...a,_id:'withdrawn',name:'Withdrawn',ownerWithdrawnAt:'2026-12-26'};
+const props={rows:[a,b,withdrawn],page:1,totalPages:2,total:4,pageSize:3,counsellors:[{id:'counsellor',name:'Counsellor',activeLeadCount:1,isAcceptingLeads:true}],canUpdate:true,canAssign:true};
+beforeEach(()=>{vi.resetAllMocks();mocks.bulk.mockResolvedValue({ok:true,message:'Updated'});});
+const selectAll=()=>fireEvent.click(screen.getByRole('checkbox',{name:'Select all rows'}));
+const choose=(name:string,value:string)=>fireEvent.change(screen.getByRole('combobox',{name}),{target:{value}});
+const apply=()=>fireEvent.click(screen.getByRole('button',{name:'Apply to selected leads'}));
+describe('CRM lead bulk review controls',()=>{
+    it('dropdown is draft only, cancels without write, explicit confirmation sends one field and only eligible IDs',async()=>{
+        const confirm=vi.spyOn(window,'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+        render(<LeadTable {...props}/>);
+        selectAll();
+        expect(screen.getByRole('checkbox',{name:'Select Withdrawn'})).toBeDisabled();
+        choose('Bulk set stage','qualified');expect(mocks.bulk).not.toHaveBeenCalled();
+        choose('Bulk set priority','high');expect(screen.getByRole('combobox',{name:'Bulk set stage'})).toHaveValue('');
+        apply();expect(mocks.bulk).not.toHaveBeenCalled();
+        apply();await waitFor(()=>expect(mocks.bulk).toHaveBeenCalledExactlyOnceWith({ids:['a','b'],priority:'high'}));
+        expect(confirm).toHaveBeenLastCalledWith('Set priority to high for 2 selected lead(s) on this page?');
+        confirm.mockRestore();
+    });
+    it('does not revive stale selected IDs or a staged assignment across result/read permission changes',()=>{
+        const {rerender}=render(<LeadTable {...props}/>);
+        selectAll();choose('Bulk assign counsellor','counsellor');
+        rerender(<LeadTable {...props} page={2} rows={[{...a,_id:'c'}]}/>);
+        rerender(<LeadTable {...props}/>);
+        expect(screen.getByRole('checkbox',{name:'Select Synthetic A'})).not.toBeChecked();
+        expect(screen.queryByRole('button',{name:'Apply to selected leads'})).not.toBeInTheDocument();
+        selectAll();choose('Bulk assign counsellor','counsellor');
+        rerender(<LeadTable {...props} canAssign={false}/>);
+        expect(screen.queryByRole('button',{name:'Apply to selected leads'})).not.toBeInTheDocument();
+        selectAll();expect(screen.queryByRole('combobox',{name:'Bulk assign counsellor'})).not.toBeInTheDocument();
+        rerender(<LeadTable {...props} canUpdate={false}/>);
+        expect(screen.getByRole('checkbox',{name:'Select all rows'})).toBeDisabled();
+        expect(screen.getByRole('checkbox',{name:'Select Synthetic A'})).toBeDisabled();
+        expect(mocks.bulk).not.toHaveBeenCalled();
+    });
+    it('single-flight and pending disabled, typed rejection preserves confirmed selection for retry',async()=>{
+        let resolve!:(result:unknown)=>void;
+        mocks.bulk.mockReturnValueOnce(new Promise(result=>{resolve=result;}));
+        const confirm=vi.spyOn(window,'confirm').mockReturnValue(true);
+        render(<LeadTable {...props}/>);
+        selectAll();choose('Bulk set stage','qualified');apply();apply();
+        expect(mocks.bulk).toHaveBeenCalledOnce();
+        expect(screen.getByRole('combobox',{name:'Bulk set stage'})).toBeDisabled();
+        expect(screen.getByRole('checkbox',{name:'Select Synthetic A'})).toBeDisabled();
+        await act(async()=>resolve({ok:false,error:'Protected'}));
+        expect(screen.getByRole('alert')).toHaveTextContent('Protected');
+        await waitFor(()=>expect(screen.getByRole('button',{name:'Apply to selected leads'})).not.toBeDisabled());
+        expect(screen.getByRole('checkbox',{name:'Select Synthetic A'})).toBeChecked();
+        apply();await waitFor(()=>expect(mocks.bulk).toHaveBeenCalledTimes(2));confirm.mockRestore();
+    });
+    it('ambiguous response blocks every further bulk change pending explicit review',async()=>{
+        mocks.bulk.mockRejectedValueOnce(new Error('Private response error'));
+        const confirm=vi.spyOn(window,'confirm').mockReturnValue(true);
+        render(<LeadTable {...props}/>);
+        selectAll();choose('Bulk set stage','qualified');apply();
+        await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('may already have changed'));
+        expect(screen.getByRole('alert')).not.toHaveTextContent('Private response error');
+        expect(screen.getByRole('checkbox',{name:'Select all rows'})).toBeDisabled();
+        expect(screen.queryByRole('button',{name:'Apply to selected leads'})).not.toBeInTheDocument();
+        expect(screen.getByRole('button',{name:'Reload current leads'})).toBeInTheDocument();
+        expect(mocks.bulk).toHaveBeenCalledOnce();expect(mocks.refresh).not.toHaveBeenCalled();confirm.mockRestore();
+    });
+});

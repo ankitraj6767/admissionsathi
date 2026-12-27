@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Four exact previously-empty published gallery profiles, precise historical official issuer photograph-document physical-page links only. No copied media, no local previews, no facility or current availability inference."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-P-U-0085",
+      "institutionName": "Guru Ghasidas Vishwavidyalaya",
+      "city": "Bilaspur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://ggu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "sourceUrl": "https://ggu.ac.in/media/attachments/department/GGU_InfoBrochure_1-23_updated.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Guru Ghasidas Vishwavidyalaya Bilaspur entrance photograph",
+      "sourceScope": "Historical 2024–25 Chemical Engineering information brochure, physical page 1 shows the signposted university entrance at Bilaspur. A colour-treated photograph in a brochure design, not evidence of current facilities or admissions."
+    },
+    {
+      "sourceId": "IR-C-C-8308",
+      "institutionName": "Pachhunga University College",
+      "city": "Aizawl",
+      "state": "Mizoram",
+      "ownership": "Government",
+      "officialWebsite": "https://pucollege.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "sourceUrl": "https://pucollege.edu.in/storage/pages/June2025/w395rSlh9pncecYeEfLe.pdf#page=26",
+      "kind": "photo-document",
+      "title": "Pachhunga University College Aizawl campus courtyard",
+      "sourceScope": "Historical 2025 postgraduate prospectus, physical page 26 shows the college courtyard and adjoining buildings, with the Aizawl college address. Not another Mizoram University constituent institution or a current admission notice."
+    },
+    {
+      "sourceId": "IR-D-U-0686",
+      "institutionName": "All India Institute of Medical Sciences Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimspatna.edu.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+      "sourceUrl": "https://aiimspatna.edu.in/advertisement/FIPS_ASSOPICON_2024_BROCHURE_22072024.pdf#page=7",
+      "kind": "photo-document",
+      "title": "AIIMS Patna main campus building photograph",
+      "sourceScope": "Historical 2024 physiology conference brochure, physical page 7 shows the signposted AIIMS Patna main building. No current healthcare service, facility-access or admission claim."
+    },
+    {
+      "sourceId": "IR-P-C-30858",
+      "institutionName": "Goa College of Pharmacy",
+      "city": "Panaji",
+      "state": "Goa",
+      "ownership": "Government",
+      "officialWebsite": "https://gcp.goa.gov.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "sourceUrl": "https://gcp.goa.gov.in/wp-content/uploads/2025/08/PharmaEchoes2023.pdf#page=119",
+      "kind": "photo-document",
+      "title": "Goa College of Pharmacy Panaji entrance photograph",
+      "sourceScope": "Historical Pharma Echoes 2023 college magazine, physical page 119 shows the signposted Goa College of Pharmacy entrance, with the Panaji campus address. Publication is historical, not a current facilities or course-availability claim."
+    }
+  ]
+}

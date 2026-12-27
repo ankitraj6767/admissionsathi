@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Jawaharlal Nehru University",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+  "prospectusSha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+  "admissionsUrl": "https://www.jnu.ac.in/admissions",
+  "scope": "Historical 2026–27 additional distinct institutional admission codes, excluding current availability, unverified durations, ambiguous alternate routes and exit-only diplomas. Two programme-specific official curriculum pages establish duration independently, with displayed update dates; not a current admission claim.",
+  "records": [
+    {
+      "code": "EILM",
+      "codeNumber": 202,
+      "title": "M.A. in Economics (with specialization in World Economy)",
+      "school": "School of International Studies",
+      "centre": "Centre for the Study of the World Economy",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "COQP10"
+      ],
+      "tablePage": 9,
+      "durationPage": null,
+      "durationSource": {
+        "url": "https://www.jnu.ac.in/sis/cswe_MA",
+        "lastUpdated": "2025-06-20",
+        "reviewedOn": "2026-12-28",
+        "sha256": "9c83889228d3720747b87c30b0a7738b5d4ec3c176154abb690dbdd190fbf95e",
+        "label": "CSWE M.A. course structure"
+      },
+      "pdfPages": [
+        9
+      ],
+      "eligibilityReference": "Historical Economics honours bachelor’s degree with 50% aggregate, or another bachelor’s degree with Economics as a subject and 60% aggregate. Mathematics at 12th standard is compulsory."
+    },
+    {
+      "code": "GEOM",
+      "codeNumber": 221,
+      "title": "M.A. in Geography",
+      "school": "School of Social Sciences",
+      "centre": "Centre for the Study of Regional Development",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "HUQP08"
+      ],
+      "tablePage": 25,
+      "durationPage": 22,
+      "durationSource": null,
+      "pdfPages": [
+        22,
+        25
+      ],
+      "eligibilityReference": "Historical bachelor’s degree (10+2+3) in any discipline, at least 45% marks. The fourth semester is described as the final semester."
+    },
+    {
+      "code": "SOCM",
+      "codeNumber": 222,
+      "title": "M.A. in Sociology",
+      "school": "School of Social Sciences",
+      "centre": "Centre for the Study of Social Systems",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "HUQP22"
+      ],
+      "tablePage": 25,
+      "durationPage": null,
+      "durationSource": {
+        "url": "https://www.jnu.ac.in/sss/csss-ma_programme",
+        "lastUpdated": "2026-07-30",
+        "reviewedOn": "2026-12-28",
+        "sha256": "99fbf4f4d2661174240508df76839a58570905258abe622b04b6a07f1eb3991b",
+        "label": "CSSS M.A. course requirements"
+      },
+      "pdfPages": [
+        25
+      ],
+      "eligibilityReference": "Historical bachelor’s degree (10+2+3) in any discipline, at least 45% marks. The curriculum separately describes a four-semester permissible period and exceptional extension."
+    },
+    {
+      "code": "MPHT",
+      "codeNumber": 145,
+      "title": "Master of Public Health (M.P.H.)",
+      "school": "School of Social Sciences",
+      "centre": "Centre of Social Medicine and Community Health",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "COQP19"
+      ],
+      "tablePage": 27,
+      "durationPage": 22,
+      "durationSource": null,
+      "pdfPages": [
+        22,
+        27
+      ],
+      "eligibilityReference": "Historical qualifying listed medical/allied professional bachelor’s degree of at least four years with 55% marks and council registration where applicable; or relevant master’s degree with 50%. The fourth semester completes field study."
+    },
+    {
+      "code": "SAAM",
+      "codeNumber": 235,
+      "title": "M.A. in Arts and Aesthetics",
+      "school": "School of Arts & Aesthetics",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "HUQP04"
+      ],
+      "tablePage": 37,
+      "durationPage": 37,
+      "durationSource": null,
+      "pdfPages": [
+        37
+      ],
+      "eligibilityReference": "Historical bachelor’s degree (10+2+3) with at least 50% marks. Integrated visual, cinema and performing studies streams are one institution programme code."
+    },
+    {
+      "code": "RBTM",
+      "codeNumber": 250,
+      "title": "M.Sc. (Research) in Biotechnology (One Year)",
+      "school": "School of Biotechnology",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 1,
+      "durationSemesters": null,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "SCQP01",
+        "SCQP03",
+        "SCQP05",
+        "SCQP06",
+        "SCQP07",
+        "SCQP08",
+        "SCQP17",
+        "SCQP23",
+        "SCQP24",
+        "SCQP25",
+        "SCQP28"
+      ],
+      "tablePage": 39,
+      "durationPage": 39,
+      "durationSource": null,
+      "pdfPages": [
+        39
+      ],
+      "eligibilityReference": "Historical relevant four-year UG or qualifying one-year M.Sc. pathway; at least 75% aggregate and specified prerequisite courses plus practicals. Consult exact listed qualifications and test-paper options."
+    },
+    {
+      "code": "CMMM",
+      "codeNumber": 233,
+      "title": "M.Sc. in Molecular Medicine (Two Year)",
+      "school": "Special Centre for Molecular Medicine",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "SCQP17",
+        "SCQP05",
+        "SCQP28"
+      ],
+      "tablePage": 44,
+      "durationPage": 43,
+      "durationSource": null,
+      "pdfPages": [
+        43,
+        44
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in basic or applied sciences, including specified medical and allied qualifications, with at least 55% marks."
+    },
+    {
+      "code": "RMMM",
+      "codeNumber": 251,
+      "title": "M.Sc. (Research) in Molecular Medicine (One Year)",
+      "school": "Special Centre for Molecular Medicine",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 1,
+      "durationSemesters": null,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "SCQP17",
+        "SCQP05",
+        "SCQP28"
+      ],
+      "tablePage": 44,
+      "durationPage": 44,
+      "durationSource": null,
+      "pdfPages": [
+        44
+      ],
+      "eligibilityReference": "Historical research entry requires the precise one-year M.Sc. or four-year UG qualification conditions and 75% marks specified in the prospectus. Refer to the exact numbered clauses; do not infer alternative eligibility."
+    },
+    {
+      "code": "MSTT",
+      "codeNumber": null,
+      "title": "M.Tech. in Material Science and Technology",
+      "school": "School of Engineering",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "SCQP18",
+        "MTQP07"
+      ],
+      "tablePage": 41,
+      "durationPage": 41,
+      "durationSource": null,
+      "pdfPages": [
+        41
+      ],
+      "eligibilityReference": "Historical B.E./B.Tech in listed mechanical/material or allied branches, or M.Sc. in listed physics/chemistry/material/nanoscience subjects, with at least 55% marks. The issuer table publishes an alphabetic code only."
+    },
+    {
+      "code": "PGDT",
+      "codeNumber": 191,
+      "title": "Post-Graduate Diploma in Big Data Analytics",
+      "school": "School of Computational and Integrative Sciences",
+      "centre": null,
+      "level": "Postgraduate Diploma",
+      "durationYears": null,
+      "durationSemesters": 2,
+      "studyMode": null,
+      "historicalSchedule": null,
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "tablePage": 36,
+      "durationPage": 35,
+      "durationSource": null,
+      "pdfPages": [
+        35,
+        36
+      ],
+      "eligibilityReference": "Historical M.Sc./B.Tech/B.E./four-year graduation in specified science, engineering or allied subjects; at least 55% marks. The diploma has its own direct admission table and code; the M.Sc. exit route is not counted again."
+    },
+    {
+      "code": "URDA",
+      "codeNumber": 502,
+      "title": "Advance Diploma of Proficiency in Mass Media in Urdu",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Indian Languages",
+      "level": "Advanced Diploma of Proficiency",
+      "durationYears": 1,
+      "durationSemesters": 2,
+      "studyMode": null,
+      "historicalSchedule": "Part-time (2026–27 prospectus)",
+      "admissionRoute": "CUET-PG 2026",
+      "cuetPgPaperCodes": [
+        "LAQP38"
+      ],
+      "tablePage": 16,
+      "durationPage": 14,
+      "durationSource": null,
+      "pdfPages": [
+        14,
+        16
+      ],
+      "eligibilityReference": "Historical bachelor’s degree (10+2+3) with 45% aggregate and Urdu as a subject at high school, intermediate or bachelor’s level. The source describes the one-year part-time programme."
+    }
+  ]
+}
