@@ -10,15 +10,16 @@ import raw6 from '../../../data/verified/ugc-institution-programme-candidates-co
 import raw7 from '../../../data/verified/ugc-institution-programme-candidates-cohort7.json';
 import raw8 from '../../../data/verified/ugc-institution-programme-candidates-cohort8.json';
 import raw9 from '../../../data/verified/ugc-institution-programme-candidates-cohort9.json';
+import raw10 from '../../../data/verified/ugc-institution-programme-candidates-cohort10.json';
 import { getUgcRegistrySourceRows,getUgcRegistrySourceRecord,UGC_REGISTRY_SOURCE } from '@/lib/ugc-registry-data';
 import { matchUgcRegistryProgrammeCandidate, ugcRegistryProgrammeCandidateLink, validateUgcProgrammeCandidateManifest } from '@/lib/ugc-institution-programme-candidates';
 
 describe('reviewed UGC institution programme references',()=>{
-    it('matches exactly the ninety-two pinned snapshot rows and 183 references, verifies actual registry part bytes',()=>{
+    it('matches exactly the one hundred pinned snapshot rows and 196 references, verifies actual registry part bytes',()=>{
         const rows=getUgcRegistrySourceRows();
         const matches=rows.flatMap(row=>matchUgcRegistryProgrammeCandidate(row,UGC_REGISTRY_SOURCE.retrievedOn)??[]);
-        expect(matches).toHaveLength(92);expect(matches.reduce((a,b)=>a+b.programmes.length,0)).toBe(183);
-        expect(matches.map(r=>r.candidateId).sort()).toEqual([...raw.institutions,...raw2.institutions,...raw3.institutions,...raw4.institutions,...raw5.institutions,...raw6.institutions,...raw7.institutions,...raw8.institutions,...raw9.institutions].map(r=>r.candidateId).sort());
+        expect(matches).toHaveLength(100);expect(matches.reduce((a,b)=>a+b.programmes.length,0)).toBe(196);
+        expect(matches.map(r=>r.candidateId).sort()).toEqual([...raw.institutions,...raw2.institutions,...raw3.institutions,...raw4.institutions,...raw5.institutions,...raw6.institutions,...raw7.institutions,...raw8.institutions,...raw9.institutions,...raw10.institutions].map(r=>r.candidateId).sort());
         for(const candidate of matches){
             const part=readFileSync(new URL('../../../data/verified/ugc-registry/'+candidate.registryFile,import.meta.url));
             expect(createHash('sha256').update(part).digest('hex')).toBe(candidate.registryFileSha256);

@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-8",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "b6bba6a52472f1a9abe1cba1baaada23e4b0adc4",
+  "scope": "Four exact historical campus architecture photographs across Himachal Pradesh, Rajasthan and Jharkhand. No current facility or admission availability inference.",
+  "previewPolicy": "Commons-generated 500px JPEG unchanged bytes; no APP/COM, EXIF, XMP or private metadata. All CC BY-SA 4.0 own-work declarations, visibly attributed. No originals, reencoding or hotlinks.",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0184",
+      "institutionName": "Indian Institute of Technology Mandi",
+      "city": "Mandi",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://iitmandi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIT Mandi Campus.jpg",
+          "caption": "IIT Mandi North Campus in the Himalayan valley (2024)",
+          "author": "Gannu03",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIT_Mandi_Campus.jpg",
+          "filePageId": 170445045,
+          "filePageRevisionId": 1307345143,
+          "filePageRevisionTimestamp": "2026-11-27T10:47:18Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AIIT_Mandi_Campus.jpg&oldid=1307345143",
+          "imageRevisionTimestamp": "2025-07-21T11:14:05Z",
+          "originalSha1": "61a1d53f89720540d485d6d12e9128111d3a7cf1",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 6000,
+            "height": 4000
+          },
+          "sourceDateLabel": "2024-09-07 16:47:05",
+          "issuerProofUrl": "https://infra.iitmandi.ac.in/north.php",
+          "issuerProofScope": "IIT Mandi infrastructure page explicitly identifies North Campus.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/IIT_Mandi_Campus.jpg/500px-IIT_Mandi_Campus.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort8/ir-e-u-0184.jpg",
+            "bytes": 76892,
+            "sha256": "8cb1d6d2fc2e01812c494decbe49a7abbaefca468de6ca0c92026dd846f9fdd1",
+            "width": 500,
+            "height": 333
+          },
+          "reviewedVisualNote": "Hillside architecture, no identifiable people or vehicle plates."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0410",
+      "institutionName": "Malaviya National Institute of Technology",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "ownership": "Government",
+      "officialWebsite": "https://www.mnit.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:MNIT North East View of Campus and Lecture Theatre Complex.jpg",
+          "caption": "North-east view of MNIT Jaipur campus and lecture theatre complex (2017, source date)",
+          "author": "Chitransh Gaurav",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:MNIT_North_East_View_of_Campus_and_Lecture_Theatre_Complex.jpg",
+          "filePageId": 56535037,
+          "filePageRevisionId": 1208029518,
+          "filePageRevisionTimestamp": "2026-05-04T00:39:15Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AMNIT_North_East_View_of_Campus_and_Lecture_Theatre_Complex.jpg&oldid=1208029518",
+          "imageRevisionTimestamp": "2017-02-23T11:04:30Z",
+          "originalSha1": "dcad74bdd939be5b2fff462c54974b9f89bb5707",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 4864,
+            "height": 2736
+          },
+          "sourceDateLabel": "2017-02-23 21:55:56",
+          "issuerProofUrl": "https://examination.mnit.ac.in/cms/uploads/2026/08/UG_-_Registration_Guide_2026.pdf#page=30",
+          "issuerProofScope": "MNIT UG Registration Guide 2026 p30 identifies campus map and depicts Vivekananda Lecture Theatre Complex.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/MNIT_North_East_View_of_Campus_and_Lecture_Theatre_Complex.jpg/500px-MNIT_North_East_View_of_Campus_and_Lecture_Theatre_Complex.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort8/ir-e-u-0410.jpg",
+            "bytes": 27485,
+            "sha256": "05e0d42ff34c7ca52209f83c9cba237f358bd7bb4cab6c0aea5344b8689455d1",
+            "width": 500,
+            "height": 281
+          },
+          "reviewedVisualNote": "Historical elevated campus buildings and roadway; no identifiable people or vehicle plates."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-M-S-8904",
+      "institutionName": "Indian Institute of Management Ranchi",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimranchi.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIM Ranchi Academic Building Permanent Campus.jpg",
+          "caption": "IIM Ranchi permanent campus academic building (2022, source date)",
+          "author": "SidAg001",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIM_Ranchi_Academic_Building_Permanent_Campus.jpg",
+          "filePageId": 125801606,
+          "filePageRevisionId": 1180838960,
+          "filePageRevisionTimestamp": "2026-03-14T12:00:07Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AIIM_Ranchi_Academic_Building_Permanent_Campus.jpg&oldid=1180838960",
+          "imageRevisionTimestamp": "2022-11-22T07:30:58Z",
+          "originalSha1": "d623ddb2a582c4030a7b64432f99fdd3a66cc7aa",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 1600,
+            "height": 1001
+          },
+          "sourceDateLabel": "2022-11-22",
+          "issuerProofUrl": "https://iimranchi.ac.in/media/2025/04/English_Annual-Report_2022-23_compressed.pdf#page=108",
+          "issuerProofScope": "IIM Ranchi annual report 2022–23 p108 documents operational permanent campus.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/IIM_Ranchi_Academic_Building_Permanent_Campus.jpg/500px-IIM_Ranchi_Academic_Building_Permanent_Campus.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort8/ir-m-s-8904.jpg",
+            "bytes": 44627,
+            "sha256": "bc596767cc17cfa49edb4fd3f096ce3fb8fc20d1e42ca8880a707bbe8baf3ee1",
+            "width": 500,
+            "height": 313
+          },
+          "reviewedVisualNote": "Academic building facade with institutional emblem as architectural feature; no identifiable people or plates."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0190",
+      "institutionName": "Shoolini University of Biotechnology and Management Sciences",
+      "city": "Solan",
+      "state": "Himachal Pradesh",
+      "ownership": "Private",
+      "officialWebsite": "https://shooliniuniversity.com/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Shoolini University2.jpg",
+          "caption": "Shoolini University Solan hill campus (2016)",
+          "author": "Dreamz abhi",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shoolini_University2.jpg",
+          "filePageId": 53761245,
+          "filePageRevisionId": 1249837069,
+          "filePageRevisionTimestamp": "2026-07-20T18:45:01Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AShoolini_University2.jpg&oldid=1249837069",
+          "imageRevisionTimestamp": "2016-12-04T08:23:22Z",
+          "originalSha1": "a2bf0316302dc31af78c5cfffc179b7c0ff13210",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 620,
+            "height": 331
+          },
+          "sourceDateLabel": "2016-05-20 18:24:52",
+          "issuerProofUrl": "https://shooliniuniversity.com/frequently-asked-questions",
+          "issuerProofScope": "Issuer identifies campus in Kasauli Hills, Solan, Himachal Pradesh.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Shoolini_University2.jpg/500px-Shoolini_University2.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort8/ir-o-u-0190.jpg",
+            "bytes": 71112,
+            "sha256": "98801a7ee29f58602df4d219fd74d201d59c2ff90440c1c8df48fd9af23c8158",
+            "width": 500,
+            "height": 267
+          },
+          "reviewedVisualNote": "Distant hillside architecture among forested slopes; no recognizable people or vehicle plates."
+        }
+      ]
+    }
+  ]
+}

@@ -32,7 +32,11 @@ describe('ComparisonMatrix', () => {
         render(<ComparisonMatrix comparison={comparison} />);
         expect(screen.getByText('3 of 3 fields reported')).toBeInTheDocument();
         expect(screen.getByText('2 of 3 fields reported')).toBeInTheDocument();
-        expect(screen.getAllByRole('link', { name: 'fees' }).map((link) => link.getAttribute('href'))).toEqual(['/colleges/a/fees', '/colleges/b/fees']);
+        for(const [slug,name] of [['a','College A'],['b','College B']])for(const topic of ['courses','fees','placements','reviews']){
+            expect(screen.getByRole('link',{name:topic+' for '+name})).toHaveAttribute('href','/colleges/'+slug+'/'+topic);
+        }
+        expect(screen.getByRole('region',{name:'Comparison metric filters'})).toHaveAttribute('tabindex','-1');
+        expect(screen.getByRole('link',{name:'Edit shortlist'})).toHaveAttribute('href','#comparison-selection');
         expect(screen.getByRole('region', { name: 'Scrollable college comparison table' })).toHaveAttribute('tabindex', '0');
         expect(screen.getAllByRole('table')).toHaveLength(1);
     });

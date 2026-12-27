@@ -348,3 +348,33 @@ describe('ninth independent registry source programme cohort',()=>{
         expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
     });
 });
+
+describe('tenth independent registry source programme cohort',()=>{
+    it('renders thirteen further references only on eight exact detail routes, retaining noindex',async()=>{
+        const expected=[['619',2],['621',2],['478',2],['467',1],['464',1],['627',1],['762',2],['541',2]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='762')expect(within(section).getByText(/not Noida satellite campus/)).toBeInTheDocument();
+            if(id==='541')expect(within(section).getAllByText('2025–26')).toHaveLength(2);
+            cleanup();
+        }
+    });
+    it('links exact Maharishi source card and does not map distinct unsupported identity',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Maharishi University of Information Technology'})}));
+        expect(screen.getByRole('link',{name:'2 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-762#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-431'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});

@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, issuer website/location and selected programme references for 2025–26, 2026 or 2027–28 cycles. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact normalized website hosts checked against 286 reviewed source identities and all nine prior cohorts; no live database access.",
+    "Five ICFAI institutions have distinct state campus addresses and domains. No generic ICFAI aliases or cross-campus admission routes.",
+    "Historical sources do not establish current availability. Odisha CUTM annual report kept distinct from Andhra Pradesh university. GEHU Dehradun and MUIT Lucknow precise campus scope.",
+    "No inferred fees, ranking, recognition, placement, seat, canonical relationship or full catalogue completeness."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-619",
+      "registryRowId": "619",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "619",
+        "ICFAI University",
+        "Khasra No. 505/1 Village Jamdoli, Agra Road Jaipur-302 031 RajasthanVillage: Jamdoli,Agra Road Jaipur",
+        "302031",
+        "Rajasthan",
+        "2(f)",
+        "Private",
+        "https://www.iujaipur.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The ICFAI University, Jaipur",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.iujaipur.edu.in/",
+      "locationSource": "https://www.iujaipur.edu.in/programs/ugprograms/btech",
+      "locationNote": "Jamdoli, Agra Road, Jaipur 302031; distinct from other ICFAI universities. MBA selection venue is Hyderabad, not the degree-awarding campus.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.iujaipur.edu.in/programs/ugprograms/btech",
+          "scope": "Campus-based programme-specific eligibility deadlines in September 2027.",
+          "admissionRouteNote": "Application and interview under issuer policy."
+        },
+        {
+          "title": "Master of Business Administration",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.iujaipur.edu.in/programs/pgprograms/mba",
+          "scope": "IBS Jaipur programme explicitly awards the Jaipur university MBA, with tentative 2027 selection calendar.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "IBSAT 2026 shown in the tentative selection calendar."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-621",
+      "registryRowId": "621",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "621",
+        "ICFAI University",
+        "KUMHARI",
+        "490042",
+        "Chhattisgarh",
+        "2(f)",
+        "Private",
+        "https://www.iuraipur.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The ICFAI University, Raipur",
+      "city": "Kumhari",
+      "state": "Chhattisgarh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.iuraipur.edu.in/",
+      "locationSource": "https://iuraipur.edu.in/contact-us",
+      "locationNote": "Kumhari, Durg district, Raipur–Bhilai Road 490042. Main campus, not Raipur or Bhilai city offices.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "BBA",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.iuraipur.edu.in/programs/ugprograms/bba",
+          "scope": "Programme-specific August 2027 eligibility date; conflicting scholarship installment counts not used.",
+          "admissionRouteNote": "Application and personal interview at campus."
+        },
+        {
+          "title": "MBA",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.iuraipur.edu.in/programs/pgprograms/mba",
+          "scope": "Campus-based MBA programme and August 2027 eligibility date.",
+          "admissionRouteNote": "Application and interview according to issuer policy."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-478",
+      "registryRowId": "478",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "478",
+        "The ICFAI University",
+        "The ICFAI University, Dehradun Rajawala Road, Central Hope Town, Selaqui, Dehradun , UttarakhandSelaqui,Dehradun",
+        "248011",
+        "Uttarakhand",
+        "2(f)",
+        "Private",
+        "http://www.iudehradun.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The ICFAI University, Dehradun",
+      "city": "Selaqui",
+      "state": "Uttarakhand",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.iudehradun.edu.in/",
+      "locationSource": "https://iudehradun.edu.in/contact",
+      "locationNote": "Rajawala Road, Central Hope Town, Selaqui, Dehradun 248011. Independent university in Uttarakhand.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "BBA",
+          "academicCycle": "2027",
+          "sourceUrl": "https://iudehradun.edu.in/admissions/admission-calendar",
+          "scope": "Issuer 2027 calendar explicitly identifies BBA. Separate variants not counted."
+        },
+        {
+          "title": "MCA",
+          "academicCycle": "2027",
+          "sourceUrl": "https://iudehradun.edu.in/admissions/admission-calendar",
+          "scope": "Issuer 2027 technology programme calendar identifies MCA, not a generic entrance route."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-467",
+      "registryRowId": "467",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "467",
+        "The ICFAI University",
+        "Agartala -Simna Road,PO: Kamalghat,West Tripura",
+        "799210",
+        "Tripura",
+        "2(f)",
+        "Private",
+        "https://www.iutripura.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The ICFAI University Tripura",
+      "city": "Agartala",
+      "state": "Tripura",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.iutripura.edu.in/",
+      "locationSource": "https://www.iutripura.edu.in/programs/pgprograms/mba",
+      "locationNote": "Agartala–Simna Road, Kamalghat, Mohanpur, 799210. Programme admission page itself identifies this exact campus.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.iutripura.edu.in/programs/pgprograms/mba",
+          "scope": "Historical 2026 programme-specific selection and documentary eligibility conditions.",
+          "admissionRouteNote": "Issuer specifies ICFAI University Tripura Admission Test followed by group discussion and personal interview; see full conditions."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-464",
+      "registryRowId": "464",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "464",
+        "The ICFAI University Sikkim",
+        "(ICFAI), Sikkim, Ranka Road, Lower Sichey, Gangtok",
+        "737101",
+        "Sikkim",
+        "2(f)",
+        "Private",
+        "https://www.iusikkim.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The ICFAI University Sikkim",
+      "city": "Gangtok",
+      "state": "Sikkim",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.iusikkim.edu.in/",
+      "locationSource": "https://www.iusikkim.edu.in/programs/contact-details",
+      "locationNote": "Ranka Road, Lower Sichey, Gangtok 737101. Separate university from other ICFAI institutions.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA",
+          "academicCycle": "2026",
+          "sourceUrl": "https://iusikkim.edu.in/programs/pgprograms/mba",
+          "scope": "Historical 2026 calendar with two pathways based on prior degree duration; no separate award or current availability inferred.",
+          "durationLabel": "1 or 2 years according to prior undergraduate degree under issuer policy."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-627",
+      "registryRowId": "627",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "627",
+        "Graphic Era Hill University",
+        "510, Society Area, Clement TownDehradun (Main campus at Dehradun, Second campus at Garhwal Region (Belkhet Gram, District Pauri Garwal) and Third campus at Bhimtal Area of District Nanital, Dehradun (Uttarakhand)",
+        "248002",
+        "Uttarakhand",
+        "2(f)",
+        "Private",
+        "http://www.gehu.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Graphic Era Hill University",
+      "city": "Dehradun",
+      "state": "Uttarakhand",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.gehu.ac.in/",
+      "locationSource": "https://gehu.ac.in/dehradun/wp-content/uploads/2025/03/jrf-evs.pdf#page=1",
+      "locationNote": "Historic issuer document confirms 510 Society Area, Clement Town, Dehradun. Programme schedule expressly identifies Dehradun, not Graphic Era deemed university or other GEHU campuses.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech Computer Science and Engineering",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.gehu.ac.in/fee/ddn/btech-cse",
+          "scope": "Dehradun-campus 2027 intake schedule names programme; specialisations not counted separately, fee amounts and scholarship score bands not used."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-762",
+      "registryRowId": "762",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "762",
+        "Maharishi University of Information Technology",
+        "Maharishi Bal Vidya Mandir & University CampusSitapur Road, Post-DiburiaLucknow",
+        "226020",
+        "Uttar Pradesh",
+        "2(f)",
+        "Private",
+        "https://www.maharishiuniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Maharishi University of Information Technology",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.maharishiuniversity.ac.in/",
+      "locationSource": "https://lucknow.maharishiuniversity.ac.in/Contact",
+      "locationNote": "Sitapur Road, Maharishi Vidya Mandir, Lucknow. Issuer PIN 226013 differs from registry 226020; same locality. Lucknow campus only, not Noida satellite campus.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Computer Application (BCA)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://lucknow.maharishiuniversity.ac.in/bachelor-of-computer-applications",
+          "scope": "Lucknow programme-specific page identifies 2027–28 cycle and Honours extension.",
+          "durationLabel": "3 years or 4 years for Honours under issuer framework."
+        },
+        {
+          "title": "Bachelor of Science (B.Sc.)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://lucknow.maharishiuniversity.ac.in/bachelor-of-science",
+          "scope": "Lucknow programme-specific 2027–28 source, specialisations not counted as separate awards.",
+          "durationLabel": "3 years or 4 years for Honours with Research under issuer framework."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-541",
+      "registryRowId": "541",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "541",
+        "Centurion University of Technolgy and Management",
+        "AT: ALLURI NAGAR, PO: R.SITAPUR, VIA: UPPALADA, PARALAKHEMUNDI, GAJAPATI, ODISHAVia-Uppalada, ParalakhemundiNULL",
+        "761211",
+        "Odisha",
+        "2(f) & 12B",
+        "Private",
+        "https://cutm.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Centurion University of Technology and Management, Odisha",
+      "city": "Paralakhemundi",
+      "state": "Odisha",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://cutm.ac.in/",
+      "locationSource": "https://cutm.ac.in/contact/",
+      "locationNote": "Alluri Nagar, R. Sitapur, Gajapati 761211. Separate university from CUTM Andhra Pradesh; issuer civil engineering department operates at both Paralakhemundi and Bhubaneswar.",
+      "aliases": [
+        "CUTM Odisha"
+      ],
+      "programmes": [
+        {
+          "title": "B.Tech Civil Engineering",
+          "academicCycle": "2025-26",
+          "sourceUrl": "https://cutm.ac.in/schools/soeat/",
+          "scope": "School programme table and admissions heading name 2025–26 intake; no current admission or campus allocation inferred.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "JEE Main or CUEE under historical school criteria.",
+          "additionalSources": [
+            "https://cutm.ac.in/wp-content/uploads/2026/05/Annual-Report-CUTM-Odisha-2025-26.pdf#page=25"
+          ]
+        },
+        {
+          "title": "M.Tech Structural Engineering",
+          "academicCycle": "2025-26",
+          "sourceUrl": "https://cutm.ac.in/schools/soeat/",
+          "scope": "Historical school programme table expressly names Structural Engineering; no individual campus allocation inferred.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "GATE or merit under historical school criteria.",
+          "additionalSources": [
+            "https://cutm.ac.in/wp-content/uploads/2026/05/Annual-Report-CUTM-Odisha-2025-26.pdf#page=25"
+          ]
+        }
+      ]
+    }
+  ]
+}

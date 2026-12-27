@@ -18,6 +18,8 @@ describe('ComparisonToolbar URL selection', () => {
     it('does not merge a saved tray with a shared URL and removes exactly the displayed college', () => {
         render(<ComparisonToolbar initialSlugs={['first', 'second']} names={{ first: 'First College', second: 'Second College' }} canRestore={false} />);
         expect(screen.getByText('2/4 selected')).toBeInTheDocument();
+        expect(screen.getByRole('region',{name:'Choose colleges to compare'})).toHaveAttribute('tabindex','-1');
+        expect(screen.getByRole('link',{name:'Jump to metrics'})).toHaveAttribute('href','#comparison-metrics');
         expect(screen.queryByText('saved college')).not.toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Remove First College from comparison' }));
         expect(mocks.replace).toHaveBeenCalledWith(['second']);

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import manifest from '../../../data/verified/institution-media-references-1.json';
 import manifest6 from '../../../data/verified/institution-campus-photo-preview-6.json';
 import manifest7 from '../../../data/verified/institution-campus-photo-preview-7.json';
+import manifest8 from '../../../data/verified/institution-campus-photo-preview-8.json';
 import CollegeGalleryPage from '@/app/(public)/colleges/[slug]/gallery/page';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, validateInstitutionMediaReferences } from '@/lib/institution-media-references';
@@ -106,6 +107,27 @@ describe('cohort7 exact dedicated campus photo on actual gallery page',()=>{
   expect(screen.getByRole('img',{name:photo.caption})).toHaveAttribute('src',photo.preview.path);
   expect(screen.getByRole('link',{name:/CC0 1.0/})).toHaveAttribute('href',photo.licenseUrl);
   expect(screen.getByText(/Photograph: SAFISRT/)).toBeVisible();
+  expect(screen.getByRole('link',{name:/Reviewed file revision/})).toHaveAttribute('href',photo.filePageRevisionUrl);
+  expect(screen.queryByText('No published campus media available')).toBeNull();
+  expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);
+  expect(document.querySelectorAll('iframe,video,audio')).toHaveLength(0);
+  cleanup();
+  mock.getCollegeDetail.mockResolvedValue({college:{...p,dataSourceNote:'Unreviewed',gallery:[{kind:'image',url:photo.preview.path,caption:'Unreviewed local attachment',displayOrder:0}]}});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.queryByRole('img')).toBeNull();
+ });
+});
+
+describe('cohort8 exact architecture photos on actual gallery page',()=>{
+ it.each(manifest8.rows)('shows local attributed photograph for $institutionName and no extra read',async row=>{
+  const photo=row.photos[0]!;
+  const p={_id:'reviewed-profile',slug:'reviewed-college',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
+   contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
+  mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.getByRole('img',{name:photo.caption})).toHaveAttribute('src',photo.preview.path);
+  expect(screen.getByRole('link',{name:/CC BY-SA 4.0/})).toHaveAttribute('href',photo.licenseUrl);
+  expect(screen.getByText(new RegExp('Photograph: '+photo.author))).toBeVisible();
   expect(screen.getByRole('link',{name:/Reviewed file revision/})).toHaveAttribute('href',photo.filePageRevisionUrl);
   expect(screen.queryByText('No published campus media available')).toBeNull();
   expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);

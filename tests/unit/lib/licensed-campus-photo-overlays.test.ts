@@ -5,8 +5,9 @@ import manifest from '../../../data/verified/institution-campus-photo-preview-4.
 import manifest5 from '../../../data/verified/institution-campus-photo-preview-5.json';
 import manifest6 from '../../../data/verified/institution-campus-photo-preview-6.json';
 import manifest7 from '../../../data/verified/institution-campus-photo-preview-7.json';
-import {getLicensedCampusPhotoOverlay,validateLicensedCampusPhotoOverlays,validateLicensedCampusPhotoOverlaysCohort5,validateLicensedCampusPhotoOverlaysCohort6,validateLicensedCampusPhotoOverlaysCohort7,withoutDuplicateLicensedPhoto} from '@/lib/licensed-campus-photo-overlays';
-const profile=(row:typeof manifest.rows[number]|typeof manifest5.rows[number]|typeof manifest6.rows[number]|typeof manifest7.rows[number])=>({_id:'public-profile',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,contact:{website:row.officialWebsite},status:'published',isDeleted:false,dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}. Independent evidence.`});
+import manifest8 from '../../../data/verified/institution-campus-photo-preview-8.json';
+import {getLicensedCampusPhotoOverlay,validateLicensedCampusPhotoOverlays,validateLicensedCampusPhotoOverlaysCohort5,validateLicensedCampusPhotoOverlaysCohort6,validateLicensedCampusPhotoOverlaysCohort7,validateLicensedCampusPhotoOverlaysCohort8,withoutDuplicateLicensedPhoto} from '@/lib/licensed-campus-photo-overlays';
+const profile=(row:typeof manifest.rows[number]|typeof manifest5.rows[number]|typeof manifest6.rows[number]|typeof manifest7.rows[number]|typeof manifest8.rows[number])=>({_id:'public-profile',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,contact:{website:row.officialWebsite},status:'published',isDeleted:false,dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}. Independent evidence.`});
 /** JPEG APP metadata before the first scan. Exact pinned blobs additionally prevent drift. */
 function metadataMarkers(bytes:Buffer):number[]{
  const markers:number[]=[];let i=2;
@@ -134,5 +135,35 @@ describe('exact cohort7 local photo previews',()=>{
   const row=manifest7.rows[0]!,p=row.photos[0]!,overlay=getLicensedCampusPhotoOverlay(profile(row))!,other={kind:'image' as const,url:'/uploads/editor.jpg'};
   expect(withoutDuplicateLicensedPhoto([{kind:'image',url:p.preview.path},{kind:'image',url:p.previewSourceUrl},{kind:'image',url:p.previewSourceUrl.replace('500px-','800px-')},{kind:'image',url:manifest6.rows[0]!.photos[0]!.preview.path},other],overlay)).toEqual([other]);
   expect(withoutDuplicateLicensedPhoto([{kind:'image',url:p.preview.path},other],null)).toEqual([other]);
+ });
+});
+
+describe('cohort8 exact unchanged historical campus photos',()=>{
+ it('pins four new exact identities and byte-identical 500px JPEG assets with no APP/COM segments',()=>{
+  expect(validateLicensedCampusPhotoOverlaysCohort8(manifest8).rows).toHaveLength(4);
+  expect(manifest8.rows.reduce((n,r)=>n+r.photos[0]!.preview.bytes,0)).toBe(220116);
+  expect(manifest8.rows.map(r=>r.sourceId).sort()).toEqual(['IR-E-U-0184','IR-E-U-0410','IR-M-S-8904','IR-O-U-0190']);
+  for(const row of manifest8.rows){
+   const p=row.photos[0]!,b=fs.readFileSync('public'+p.preview.path);
+   expect(b.length).toBe(p.preview.bytes);expect(createHash('sha256').update(b).digest('hex')).toBe(p.preview.sha256);
+   expect(b.subarray(0,2).toString('hex')).toBe('ffd8');expect(b.subarray(-2).toString('hex')).toBe('ffd9');
+   expect(metadataMarkers(b)).toEqual([]);expect(getLicensedCampusPhotoOverlay(profile(row))?.photo.preview.path).toBe(p.preview.path);
+  }
+  expect(fs.readdirSync('public/media/verified-campus-cohort8').sort()).toEqual(['ir-e-u-0184.jpg','ir-e-u-0410.jpg','ir-m-s-8904.jpg','ir-o-u-0190.jpg']);
+ });
+ it('rejects altered author, campus marker and arbitrary licensed paths or source revision',()=>{
+  for(const modify of [
+   (m:typeof manifest8)=>{m.rows[0]!.photos[0]!.author='Unreviewed';},
+   (m:typeof manifest8)=>{m.rows[0]!.photos[0]!.license='CC0 1.0';m.rows[0]!.photos[0]!.licenseUrl='https://creativecommons.org/publicdomain/zero/1.0/';},
+   (m:typeof manifest8)=>{m.rows[0]!.photos[0]!.filePageRevisionId++;},
+   (m:typeof manifest8)=>{m.rows[0]!.photos[0]!.preview.path='/media/verified-campus-cohort5/ir-o-u-0500.jpg';},
+  ]){const m=structuredClone(manifest8);modify(m);expect(()=>validateLicensedCampusPhotoOverlaysCohort8(m)).toThrow();}
+  const c=profile(manifest8.rows[0]!);expect(getLicensedCampusPhotoOverlay({...c,status:'draft'})).toBeNull();expect(getLicensedCampusPhotoOverlay({...c,dataSourceNote:'Unreviewed'})).toBeNull();
+ });
+ it('reserves cohort8 local paths and exact original/variant duplicates; prior cohorts and other editor media preserved',()=>{
+  const row=manifest8.rows[0]!,photo=row.photos[0]!,overlay=getLicensedCampusPhotoOverlay(profile(row))!;
+  const other={kind:'image' as const,url:'/uploads/other.jpg'};
+  expect(withoutDuplicateLicensedPhoto([{kind:'image',url:photo.preview.path},{kind:'image',url:photo.preview.path+'?v=2'},{kind:'image',url:photo.previewSourceUrl},{kind:'image',url:photo.previewSourceUrl.replace('500px-','800px-')},{kind:'image',url:manifest5.rows[0]!.photos[0]!.preview.path},other],overlay)).toEqual([other]);
+  expect(withoutDuplicateLicensedPhoto([{kind:'image',url:photo.preview.path},other],null)).toEqual([other]);
  });
 });

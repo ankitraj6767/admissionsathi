@@ -139,7 +139,7 @@ export function ComparisonToolbar({
     }
 
     return (
-        <section ref={toolbarRef} id="comparison-selection" aria-label="Choose colleges to compare" aria-busy={busy} className="min-w-0 scroll-mt-28 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5 print:hidden">
+        <section ref={toolbarRef} id="comparison-selection" tabIndex={-1} aria-label="Choose colleges to compare" aria-busy={busy} className="min-w-0 scroll-mt-28 rounded-panel border border-line bg-white p-4 shadow-card focus-visible:outline-2 focus-visible:outline-navy-600 sm:p-5 print:hidden">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h2 className="text-lg font-extrabold text-navy-800">Your comparison shortlist</h2>

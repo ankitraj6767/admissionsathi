@@ -70,6 +70,7 @@ export default async function UgcIntakePage({searchParams}:{searchParams:Promise
  const preview=selected?await getUgcIntakePreview(actor,params.sourceKind,params.sourceId):null;
  return <div className="space-y-5">
   <AdminPageHeader title="UGC source intake preview" description="Review one exact institution source record against protected catalogue identities. Nothing is created or published." icon="BookOpenCheck" breadcrumbs={[{label:'Catalogue quality',href:'/admin/catalogue-quality'},{label:'UGC source intake'}]}/>
+  <Link href="/admin/catalogue-quality/ugc-intake/pilot" className={button}>Review exact 13-university readiness pilot</Link>
   <section className="rounded-xl border border-line bg-white p-4 space-y-3">
    <h2 className="font-extrabold text-navy-900">Find an exact UGC source row</h2>
    <p className="text-xs leading-relaxed text-ink-soft">Snapshot reviewed {UGC_REGISTRY_SOURCE.retrievedOn}. Source IDs identify records within this snapshot; the college table serial is not a permanent regulator institution ID.</p>

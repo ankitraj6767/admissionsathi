@@ -64,7 +64,7 @@ export function ComparisonMatrix({comparison}:{comparison:ComparisonPayload}) {
                         <span className="text-xs font-medium text-ink-soft">{coverage} of {evidenceRows.length} fields reported</span>
                     </div>
                     <p className="mt-2 text-xs text-ink-soft">{linkedRanks} rank field{linkedRanks===1?'':'s'} with exact source links</p>
-                    <div className="mt-2 flex flex-wrap gap-x-3 border-t border-line pt-1">{['courses','fees','placements','reviews'].map(topic=><Link key={topic} href={`/colleges/${college.slug}/${topic}`} className="inline-flex min-h-11 items-center gap-1 text-xs font-bold capitalize text-navy-700 hover:underline">{topic}<ArrowUpRight className="h-3 w-3" aria-hidden/></Link>)}</div>
+                    <div className="mt-2 flex flex-wrap gap-x-3 border-t border-line pt-1">{['courses','fees','placements','reviews'].map(topic=><Link key={topic} href={`/colleges/${college.slug}/${topic}`} className="inline-flex min-h-11 items-center gap-1 text-xs font-bold capitalize text-navy-700 hover:underline">{topic}<span className="sr-only"> for {college.name}</span><ArrowUpRight className="h-3 w-3" aria-hidden/></Link>)}</div>
                 </article>;
             })}
         </div>
@@ -74,7 +74,7 @@ export function ComparisonMatrix({comparison}:{comparison:ComparisonPayload}) {
             Amounts labelled INR require recorded currency where applicable; programme fees and placement cohorts may differ. Coverage is recorded information, not quality or admission likelihood.
             {colleges.some(college=>college.sourceStatus==='demonstration')?<p className="mt-2 font-bold text-orange-700">Demonstration entries have institutional figures hidden.</p>:null}
         </aside>
-        <div id="comparison-metrics" className="min-w-0 scroll-mt-28 space-y-2 rounded-xl bg-muted p-3 print:hidden">
+        <div id="comparison-metrics" role="region" aria-label="Comparison metric filters" tabIndex={-1} className="min-w-0 scroll-mt-28 space-y-2 rounded-xl bg-muted p-3 focus-visible:outline-2 focus-visible:outline-navy-600 print:hidden">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" checked={differencesOnly&&colleges.length>=2} disabled={colleges.length<2} onChange={event=>setDifferencesOnly(event.target.checked)} className="h-5 w-5 shrink-0 accent-navy-700"/>Only show differences</label>
                 <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold text-ink"><input type="checkbox" checked={reportedOnly} onChange={event=>setReportedOnly(event.target.checked)} className="h-5 w-5 shrink-0 accent-navy-700"/>Only fields reported for all</label>
