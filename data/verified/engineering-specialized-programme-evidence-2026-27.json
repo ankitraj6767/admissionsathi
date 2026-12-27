@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B. Tech in Artificial Intelligence",
+          "title": "B. Tech in Artificial Intelligence",
+          "unit": "IIT Hyderabad, Sangareddy",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 107, programme code 4185; separate from UCEED design admission.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, 75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile, plus JEE Advanced qualification and applicable allocation conditions.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=107",
+              "sha256": "09f77ed1c65ed139f5f1d1c606a5833fbcf98ad36535f4a1d419cbd226a8b889",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            },
+            {
+              "url": "https://iith.ac.in/academics/under-graduate/",
+              "sha256": "9bfb6c123c00e086869e5b48b0c55731e7d11ce344677d9fcf726fd3a4ccba08",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Department 2025-onward B.Tech AI curriculum totals 128 credits across eight semesters. Selected areas include probability, optimisation, programming, machine learning, reinforcement learning, language and vision, robotics, AI project and elective baskets.",
+          "curriculumSources": [
+            {
+              "url": "https://ai.iith.ac.in/btech-curriculum/",
+              "sha256": "3724af52ab95ce59e6a3795f9fc5427815f38a58bc96658ab77c5e34f22cfc57",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Department page text and table differ in elective subtotal figures; 128 total is shown explicitly, no inferred elective split. The optional internship/project arrangements are subject to department approval. Prior B.Tech tuition schedule and B.Design evidence not repeated."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech in Chemical Engineering",
+          "title": "B.Tech in Chemical Engineering",
+          "unit": "IIT Hyderabad, Sangareddy",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 107, programme code 4107; separate from UCEED design admission.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, 75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile, plus JEE Advanced qualification and applicable allocation conditions.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=107",
+              "sha256": "09f77ed1c65ed139f5f1d1c606a5833fbcf98ad36535f4a1d419cbd226a8b889",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            },
+            {
+              "url": "https://iith.ac.in/academics/under-graduate/",
+              "sha256": "9bfb6c123c00e086869e5b48b0c55731e7d11ce344677d9fcf726fd3a4ccba08",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Department 2025-onward curriculum totals 127 credits: 54 core, 16 basic engineering, 16 basic science, 10 liberal arts, 18 department elective and 13 free elective. Includes biological engineering, transport phenomena, thermodynamics, reaction engineering, heat/mass transfer, process control and design/simulation labs.",
+          "curriculumSources": [
+            {
+              "url": "https://che.iith.ac.in/academics/curriculum",
+              "sha256": "880eec1c3efa93d278f0ffa14d7de496682dfc90c653c206dc70f10517edd658",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://che.iith.ac.in/minio/Curriculum-25-on07-26.pdf?v=1789341048541",
+              "sha256": "86c7f8ae195b043d5644efd49374f271e208985a1d7a1b0473c0f20917cb6f12",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2025+ standard B.Tech curriculum, honours/minor/double major distinct; not an inferred 2027 offer. PDF credit table visually verified. Existing fee schedule not repeated."
+        }
+      ],
+      "schedules": [],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-E-U-0013",
+        "name": "Indian Institute of Technology Hyderabad",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "ownership": "Government",
+        "website": "https://iith.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0013): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech in Civil Engineering",
+          "title": "B.Tech in Civil Engineering",
+          "unit": "College of Engineering Trivandrum, Thiruvananthapuram",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "2026 KEAM engineering exam and CEE Centralised Allotment Process, institution TVE. Normalised exam and qualifying-board portions weighted 50:50; board mathematics, physics and chemistry (or approved substitute) ratio 5:3:2.",
+          "eligibility": "Kerala HSE/equivalent with physics and mathematics compulsory, chemistry optional; combined marks ≥45%. If chemistry not studied, CEE permits substitution in order computer science, biotechnology, biology. Category concessions/other conditions per prospectus.",
+          "admissionSources": [
+            {
+              "url": "https://cee.kerala.gov.in/keam2026/pdf/Prospectus.pdf",
+              "sha256": "48685825c071e095a9010cafd46d91316ae8f360c214bcbbb292bd673a6c5dab",
+              "method": "pdf",
+              "pages": [
+                44,
+                60,
+                61,
+                105
+              ]
+            },
+            {
+              "url": "https://www.cet.ac.in/ug-programmes/",
+              "sha256": "6a47f5b70f5e4cf6170f6a45575025f83158f37b8dc1a321ccb60e25d808ea5f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Department teaching-resource page lists study material for foundations, engineering mechanics, steel structures, geotechnical engineering and computing. This is teaching-resource context only, not a dated civil engineering curriculum or semester/module prescription.",
+          "curriculumSources": [
+            {
+              "url": "https://ce.cet.ac.in/studymaterial.php",
+              "sha256": "89000f0b6132572558b5a47c68e3d045ab43e84246026bacfa4241300fb39dcc",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://ce.cet.ac.in/",
+              "sha256": "bc4df18f9480b44f7ae70a286a3f745e4e8fc193ebe444561d540aa21c055084",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 120,
+          "note": "2026 KEAM Annexure II Government DTE institution TVE CE-120. Published intake, not vacancy. Distinct regular course from working-professionals offering. Detailed current Civil degree syllabus not established."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech in Industrial Engineering",
+          "title": "B.Tech in Industrial Engineering",
+          "unit": "College of Engineering Trivandrum, Thiruvananthapuram",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "2026 KEAM engineering exam and CEE Centralised Allotment Process, institution TVE. Normalised exam and qualifying-board portions weighted 50:50; board mathematics, physics and chemistry (or approved substitute) ratio 5:3:2.",
+          "eligibility": "Kerala HSE/equivalent with physics and mathematics compulsory, chemistry optional; combined marks ≥45%. If chemistry not studied, CEE permits substitution in order computer science, biotechnology, biology. Category concessions/other conditions per prospectus.",
+          "admissionSources": [
+            {
+              "url": "https://cee.kerala.gov.in/keam2026/pdf/Prospectus.pdf",
+              "sha256": "48685825c071e095a9010cafd46d91316ae8f360c214bcbbb292bd673a6c5dab",
+              "method": "pdf",
+              "pages": [
+                44,
+                60,
+                61,
+                105
+              ]
+            },
+            {
+              "url": "https://www.cet.ac.in/ug-programmes/",
+              "sha256": "6a47f5b70f5e4cf6170f6a45575025f83158f37b8dc1a321ccb60e25d808ea5f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "KTU 2024 Industrial Engineering scheme posted on CET Mechanical department downloads: 170 credits across eight semesters, including 52 professional core, 16 project-based core, 18 programme electives and 12 mini/project/internship/seminar credits. Selected themes include operations, supply chain, quality, engineering labs and project work.",
+          "curriculumSources": [
+            {
+              "url": "https://www.me.cet.ac.in/downloads/26-09-2025/B.%20Tech.%20Curriculum%202024%20Industrial%20Engineering%20-APJAKTU.pdf",
+              "sha256": "3402c6061f19be8a0f8a19d49862626a1a0ed0bf75db97f4298abcad612c1e9c",
+              "method": "pdf",
+              "pages": [
+                1,
+                4,
+                6,
+                14
+              ]
+            },
+            {
+              "url": "https://me.cet.ac.in/downloads.php",
+              "sha256": "401e03a3399643b5bf94fbec046c4ccd0a5254bccfb3d5a783399eca15af613b",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 60,
+          "note": "2026 CEE Annexure II Government DTE TVE IE-60. Dated source-listed capacity not current vacancy; distinct from other engineering pathways."
+        }
+      ],
+      "schedules": [],
+      "feeReferences": [
+        {
+          "name": "2026 B.Tech spot payment instructions (source only)",
+          "catalogueProgrammeNames": [
+            "B.Tech in Civil Engineering",
+            "B.Tech in Industrial Engineering"
+          ],
+          "scope": "CET 11 August 2026 B.Tech spot admission",
+          "source": {
+            "url": "https://www.cet.ac.in/2026/08/07/b-tech-spot-admission-2026/",
+            "sha256": "a8251cdb63b13420cfca8bce6d75cc75dcbb03b6ad2612034de0b836e37a2d34",
+            "method": "html",
+            "pages": []
+          },
+          "note": "Historical specific spot instructions discuss full tuition, possible refund of fees remitted to CEE and approximate additional PTA/bus charges. The printed amount and annual basis are not unambiguously tied to a tuition-only figure; no numeric fee repeated or inferred. Earlier B.Arch-specific evidence separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-A-C-43708",
+        "name": "College of Engineering Trivandrum",
+        "city": "Thiruvananthapuram",
+        "state": "Kerala",
+        "ownership": "Government",
+        "website": "https://www.cet.ac.in/",
+        "exactSourceMarker": "(IR-A-C-43708): https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html."
+      }
+    }
+  ]
+}

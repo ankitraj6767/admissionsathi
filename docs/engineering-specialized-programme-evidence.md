@@ -1,0 +1,8 @@
+# IITH and CET Trivandrum technical programme detail, 2026–27
+Source-only exact profiles IR-E-U-0013 and IR-A-C-43708, four existing programmes-3 B.Tech. titles. Thirteen raw issuer source URLs; no DB import/activation. Previously covered B.Des and B.Arch excluded, including from optional relation matching. No duplicate tuition rows.
+
+IITH AI department 2025-onward eight-semester 128-credit table, avoid inconsistent elective subcounts. Chemical Engineering 2025+ 127-credit structure in issuer web page and visually checked PDF pages 1–2. JoSAA 2026 institute 107 programme 4185 and 4107, qualification annexure page 88; no design/UCEED equivalence. Earlier B.Tech fee and B.Des panel already sourced.
+
+CET Trivandrum: KEAM 2026 government DTE institution TVE, CE-120/IE-60, duration from official institutional catalogue. Historical capacity, not vacancies. KEAM 2026 prospectus pages 44, 60–61, 105 confirm educational criteria, rank weighting and institution intake. Industrial Engineering 2024 APJAKTU 170-credit curriculum published by CET Mechanical department. Civil department teaching-material page is labelled undated teaching resource only, not confirmed curriculum or module requirements. Separate working-professionals pathway excluded.
+
+Historical 11 August 2026 B.Tech spot admission instructions retained as fee reference only, printed amount ambiguous in tuition/refund basis and PTA/bus approximate; no estimated or repeated numeric cost. CEE separate fee circular direct bytes unavailable (both official hosts), so indexed-only amounts not promoted. No current admission-open status inferred from any source.

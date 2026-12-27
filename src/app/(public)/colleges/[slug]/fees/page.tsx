@@ -1,3 +1,4 @@
+import { EngineeringSpecializedProgrammeEvidence } from '@/components/colleges/engineering-specialized-programme-evidence';
 import { NitTrichyUgProgrammeEvidence } from '@/components/colleges/nit-trichy-ug-programme-evidence';
 import { SpecializedManagementProgrammeEvidence } from '@/components/colleges/specialized-management-programme-evidence';
 import { IitKanpurUgProgrammeEvidence } from '@/components/colleges/iit-kanpur-ug-programme-evidence';
@@ -74,6 +75,7 @@ export default async function CollegeFeesPage({ params }: { params: Promise<{ sl
             <IitKanpurUgProgrammeEvidence college={college} view="fees" />
             <SpecializedManagementProgrammeEvidence college={college} view="fees" />
             <NitTrichyUgProgrammeEvidence college={college} view="fees" />
+            <EngineeringSpecializedProgrammeEvidence college={college} view="fees" />
             <CollegeFundingJourney collegeSlug={college.slug} section="fees" />
             {scheduleCount > 0 || !feeReferences.length ? <SectionCard id="official-fee-schedules" title="Source-linked programme fee schedules" icon="IndianRupee" description={`${scheduleCount} source-linked fee schedules shown · recorded amounts retain their stated academic cycle, category, currency and fee basis. Check the cited notice for current costs.`}>
                 <ProgrammeFeeSchedules programmes={programmes} />

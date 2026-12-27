@@ -1,5 +1,74 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "IUCAA INAT": [
+        "inat.iucaa.in"
+    ],
+    "HP PAT": [
+        "www.hptechboard.com"
+    ],
+    "HP LEET": [
+        "www.hptechboard.com"
+    ],
+    "PGDBA Admission Test": [
+        "www.iimcal.ac.in",
+        "www.isical.ac.in"
+    ],
+    "IIMA IAT": [
+        "iima.ac.in",
+        "www.iima.ac.in"
+    ],
+    "IIMNAT": [
+        "www.iimnagpur.ac.in"
+    ],
+    "IIMV EMAT": [
+        "iimv.ac.in"
+    ],
+    "IIMV MAST": [
+        "www.iimv.ac.in"
+    ],
+    "IIM Shillong WE-MAT": [
+        "www.iimshillong.ac.in"
+    ],
+    "IIM Indore PGPMX Test": [
+        "iimidr.ac.in"
+    ],
+    "SPJET": [
+        "www.spjain.org"
+    ],
+    "SPJAT": [
+        "www.spjain.org"
+    ],
+    "ACT": [
+        "www.act.org"
+    ],
+    "LNAT": [
+        "jgu.edu.in",
+        "lawadmissions.jgu.edu.in",
+        "lnat.ac.uk"
+    ],
+    "PU PhD Entrance Test": [
+        "www.phdadmissions.puchd.ac.in"
+    ],
+    "GURET": [
+        "admissions.gauhati.ac.in",
+        "gauhati.ac.in"
+    ],
+    "NLUO PhD Admission Test": [
+        "nluo.ac.in"
+    ],
+    "IURAT": [
+        "indusuni.ac.in"
+    ],
+    "SSUS PG Entrance": [
+        "pg.ssus.ac.in",
+        "ssus.ac.in"
+    ],
+    "LNIPE PG Entrance": [
+        "www.lnipe.edu.in"
+    ],
+    "Newton NSAT": [
+        "www.newtonschool.co"
+    ],
     "Bihar CET B.Ed": [
         "biharcetbed-brabu.in",
         "www.sxcepatna.edu.in"
@@ -1396,6 +1465,27 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "iucaa-inat": "IUCAA INAT",
+    "hp-polytechnic-pat": "HP PAT",
+    "hp-polytechnic-leet": "HP LEET",
+    "pgdba-admission-test": "PGDBA Admission Test",
+    "iima-iat": "IIMA IAT",
+    "iimnagpur-iimnat": "IIMNAT",
+    "iimv-emat": "IIMV EMAT",
+    "iimv-mast": "IIMV MAST",
+    "iimshillong-wemat": "IIM Shillong WE-MAT",
+    "iimindore-pgpmx-aptitude": "IIM Indore PGPMX Test",
+    "spjain-spjet": "SPJET",
+    "spjain-spjat": "SPJAT",
+    "act-international": "ACT",
+    "lnat": "LNAT",
+    "pu-phd-entrance": "PU PhD Entrance Test",
+    "gauhati-guret": "GURET",
+    "nluo-phd-entrance": "NLUO PhD Admission Test",
+    "indus-iurat": "IURAT",
+    "ssus-pg-cet": "SSUS PG Entrance",
+    "lnipe-pg-entrance": "LNIPE PG Entrance",
+    "newton-nsat": "Newton NSAT",
     "bihar-cet-bed": "Bihar CET B.Ed",
     "punjab-bed-cet": "Punjab B.Ed CET",
     "odisha-bed-med-bhed-entrance": "Odisha B.Ed/M.Ed/B.H.Ed ET",

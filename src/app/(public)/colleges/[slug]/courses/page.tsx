@@ -1,3 +1,4 @@
+import { EngineeringSpecializedProgrammeEvidence } from '@/components/colleges/engineering-specialized-programme-evidence';
 import { NitTrichyUgProgrammeEvidence } from '@/components/colleges/nit-trichy-ug-programme-evidence';
 import { SpecializedManagementProgrammeEvidence } from '@/components/colleges/specialized-management-programme-evidence';
 import { IitKanpurUgProgrammeEvidence } from '@/components/colleges/iit-kanpur-ug-programme-evidence';
@@ -93,6 +94,7 @@ export default async function CollegeCoursesPage({
             <IitKanpurUgProgrammeEvidence college={college} view="courses" />
             <SpecializedManagementProgrammeEvidence college={college} view="courses" />
             <NitTrichyUgProgrammeEvidence college={college} view="courses" />
+            <EngineeringSpecializedProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>
@@ -170,7 +172,7 @@ export default async function CollegeCoursesPage({
                                                     <SafeLink href={programme} className="min-h-11 rounded-xl border border-line px-3 text-sm font-semibold text-navy-700" fallback={<span className="text-xs text-ink-soft">Programme source not recorded</span>}>Programme source</SafeLink>
                                                     <SafeLink href={admissions} className="min-h-11 rounded-xl bg-navy px-3 text-sm font-semibold text-white" fallback={<span className="text-xs text-ink-soft">Admissions source not recorded</span>}>Admissions source</SafeLink>
                                                 </div>
-                                                {comparisonEligible && programme && reviewed !== '—' ? <div className="mt-2"><CompareProgrammeButton id={String(row._id)} /></div> : null}
+                                                {comparisonEligible && programme && reviewed !== '—' ? <div className="mt-2"><CompareProgrammeButton id={String(row._id)} programmeName={row.courseName?.trim() || 'Programme title not recorded'} institutionName={college.name} /></div> : null}
                                                 {reviewed !== '—' && <p className="mt-2 text-xs text-ink-soft">Source reviewed {reviewed}</p>}
                                             </article>
                                         );

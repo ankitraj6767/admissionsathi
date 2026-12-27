@@ -1,0 +1,916 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Additional independently documented higher-education exam families; source-only reviewed catalogue and dry-run import candidates.",
+  "notes": [
+    "Exact cycle-specific official issuer evidence; previous or superseded dates are not promoted.",
+    "Dates are published schedules, not guarantees of current availability. International ACT calendar is explicitly outside the US; LNAT deadlines vary by university.",
+    "No round, alternative paper, or campus duplicated as an exam family. No individual candidate data copied."
+  ],
+  "exams": [
+    {
+      "slug": "iucaa-inat",
+      "name": "IUCAA National Admission Test",
+      "shortName": "IUCAA INAT",
+      "examYear": 2027,
+      "conductingBody": "Inter-University Centre for Astronomy and Astrophysics",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://inat.iucaa.in/",
+      "identitySource": "https://inat.iucaa.in/INAT2027/ImpDates.jsp",
+      "purpose": "Written screening for astronomy/astrophysics and physics doctoral study and the joint MSc programme; interviews and other conditions apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://inat.iucaa.in/INAT2027/welcome.jsp"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Inter-University Centre for Astronomy and Astrophysics",
+          "programmes": "PhD and SPPU-IUCAA joint MSc",
+          "sourceUrl": "https://inat.iucaa.in/INAT2027/ImpDates.jsp"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-11-30",
+          "sourceUrl": "https://inat.iucaa.in/INAT2027/ImpDates.jsp",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Written admission test",
+          "date": "2027-01-17",
+          "sourceUrl": "https://inat.iucaa.in/INAT2027/ImpDates.jsp",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "hp-polytechnic-pat",
+      "name": "Himachal Pradesh Polytechnic Admission Test",
+      "shortName": "HP PAT",
+      "examYear": 2027,
+      "conductingBody": "Himachal Pradesh Takniki Shiksha Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.hptechboard.com/",
+      "identitySource": "https://www.hptechboard.com/storage/files/1/Press%20Notes24/Press_Note_15_12_2026_.pdf#page=1",
+      "purpose": "Admission testing for first-semester diploma entrants in government and private polytechnics; registration dates to be notified separately.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "test",
+          "event": "Polytechnic admission test",
+          "date": "2027-05-16",
+          "sourceUrl": "https://www.hptechboard.com/storage/files/1/Press%20Notes24/Press_Note_15_12_2026_.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "hp-polytechnic-leet",
+      "name": "Himachal Pradesh Lateral Entry Entrance Test",
+      "shortName": "HP LEET",
+      "examYear": 2027,
+      "conductingBody": "Himachal Pradesh Takniki Shiksha Board",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.hptechboard.com/",
+      "identitySource": "https://www.hptechboard.com/storage/files/1/Press%20Notes24/Press_Note_15_12_2026_.pdf#page=1",
+      "purpose": "Separate lateral-entry test for third-semester diploma admission; exact application dates not yet given in the reviewed press note.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "test",
+          "event": "Lateral-entry examination",
+          "date": "2027-05-23",
+          "sourceUrl": "https://www.hptechboard.com/storage/files/1/Press%20Notes24/Press_Note_15_12_2026_.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgdba-admission-test",
+      "name": "Post Graduate Diploma in Business Analytics Admission Test",
+      "shortName": "PGDBA Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Indian Statistical Institute (with IIT Kharagpur and IIM Calcutta)",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.isical.ac.in/",
+      "identitySource": "https://www.isical.ac.in/~pgdba/",
+      "purpose": "Joint PGDBA entrance test and interview process for the 2026–28 batch; ISI handled admissions this cycle. Updated application deadline is 4 March, rather than the original February date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.isical.ac.in/~pgdba/Eligibility_Selection_Criteria.html",
+        "https://www.iimcal.ac.in/programs/PGDBA"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Statistical Institute (with IIT Kharagpur and IIM Calcutta)",
+          "programmes": "Joint PGDBA",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-start",
+          "event": "Applications started",
+          "date": "2026-01-23",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-03-04",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability",
+          "date": "2026-03-13",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Computer-based test",
+          "date": "2026-03-29",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false
+        },
+        {
+          "key": "answer-key",
+          "event": "Scheduled answer key release",
+          "date": "2026-04-01",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false
+        },
+        {
+          "key": "answer-challenge",
+          "event": "Scheduled answer key challenge",
+          "date": "2026-04-02",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false,
+          "endDate": "2026-04-03"
+        },
+        {
+          "key": "test-result",
+          "event": "Scheduled CBT result notice",
+          "date": "2026-04-10",
+          "sourceUrl": "https://www.isical.ac.in/~pgdba/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iima-iat",
+      "name": "Indian Institute of Management Ahmedabad Admission Test",
+      "shortName": "IIMA IAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Ahmedabad",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://iima.ac.in/",
+      "identitySource": "https://iima.ac.in/academics/bpgp/admissions",
+      "purpose": "Alternative to qualifying CAT/GMAT/GRE scores for the blended management MBA pathway. BPGP BA & AI variant is not counted separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iima.ac.in/academics/MBA-BPGP-BA-AI/admission"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://iima.ac.in/academics/bpgp/admissions"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Ahmedabad",
+          "programmes": "Blended Post Graduate Programme in Management",
+          "sourceUrl": "https://iima.ac.in/academics/bpgp/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iimnagpur-iimnat",
+      "name": "IIM Nagpur Aptitude Test",
+      "shortName": "IIMNAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Nagpur",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimnagpur.ac.in/",
+      "identitySource": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+      "purpose": "Executive MBA hybrid screening exam for the 2027–29 Nagpur and Pune intakes; rounds share one exam identity.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/admissions-policy/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Nagpur",
+          "programmes": "Executive MBA Hybrid",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/"
+        }
+      ],
+      "events": [
+        {
+          "key": "r1-start",
+          "event": "Round I applications open",
+          "date": "2026-12-26",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "r1-deadline",
+          "event": "Round I application deadline",
+          "date": "2027-03-01",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "r1-test",
+          "event": "Round I aptitude test",
+          "date": "2027-03-07",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "r2-start",
+          "event": "Round II applications open",
+          "date": "2027-03-05",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "r2-deadline",
+          "event": "Round II application deadline",
+          "date": "2027-04-15",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "r2-test",
+          "event": "Round II aptitude test",
+          "date": "2027-04-18",
+          "sourceUrl": "https://www.iimnagpur.ac.in/admissions/executive-mba-hybrid-at-nagpur-pune-campus/important-dates/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iimv-emat",
+      "name": "IIM Visakhapatnam Executive Management Aptitude Test",
+      "shortName": "IIMV EMAT",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Visakhapatnam",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://iimv.ac.in/",
+      "identitySource": "https://iimv.ac.in/programs/executive-master-of-business-administration-emba/admissions/admissions-and-eligibility",
+      "purpose": "Executive MBA selection in the 2026 policy; applicants may qualify for exemption under the published rules.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iimv.ac.in/programs/executive-master-of-business-administration-emba/emba-adm-faqs"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://iimv.ac.in/programs/executive-master-of-business-administration-emba/admissions/admissions-and-eligibility"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Visakhapatnam",
+          "programmes": "Executive MBA",
+          "sourceUrl": "https://iimv.ac.in/programs/executive-master-of-business-administration-emba/admissions/admissions-and-eligibility"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iimv-mast",
+      "name": "IIM Visakhapatnam Management Aptitude and Skill Test",
+      "shortName": "IIMV MAST",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Visakhapatnam",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimv.ac.in/",
+      "identitySource": "https://www.iimv.ac.in/programs/prg-pgdmex/admissions/adms-elgblty-pgdmex",
+      "purpose": "Selection test separately specified for the 2027–28 PGDMEx programme, alongside an interview.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Visakhapatnam",
+          "programmes": "PGDMEx 2027–28",
+          "sourceUrl": "https://www.iimv.ac.in/programs/prg-pgdmex/admissions/adms-elgblty-pgdmex"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iimshillong-wemat",
+      "name": "Working Executive Management Aptitude Test",
+      "shortName": "IIM Shillong WE-MAT",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Shillong",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimshillong.ac.in/",
+      "identitySource": "https://www.iimshillong.ac.in/pgp-working-executive/admission-process",
+      "purpose": "2026–28 PGPWE admission written test; specified CAT or GMAT scores may exempt applicants.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Shillong",
+          "programmes": "PGP Working Executive",
+          "sourceUrl": "https://www.iimshillong.ac.in/pgp-working-executive/admission-process"
+        }
+      ],
+      "events": [
+        {
+          "key": "r3-start",
+          "event": "Round 3 applications started",
+          "date": "2026-03-28",
+          "sourceUrl": "https://www.iimshillong.ac.in/pgp-working-executive/admission-process",
+          "tentative": false
+        },
+        {
+          "key": "r3-deadline",
+          "event": "Round 3 application deadline",
+          "date": "2026-04-18",
+          "sourceUrl": "https://www.iimshillong.ac.in/pgp-working-executive/admission-process",
+          "tentative": false
+        },
+        {
+          "key": "r3-test",
+          "event": "Round 3 written test and interview",
+          "date": "2026-04-25",
+          "sourceUrl": "https://www.iimshillong.ac.in/pgp-working-executive/admission-process",
+          "tentative": false
+        },
+        {
+          "key": "r3-result",
+          "event": "Round 3 results scheduled",
+          "date": "2026-04-26",
+          "sourceUrl": "https://www.iimshillong.ac.in/pgp-working-executive/admission-process",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iimindore-pgpmx-aptitude",
+      "name": "IIM Indore PGPMX Aptitude Test",
+      "shortName": "IIM Indore PGPMX Test",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Indore",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://iimidr.ac.in/",
+      "identitySource": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-for-executives-pgpmx/admission/",
+      "purpose": "Aptitude test alternative for working executives seeking the February 2027 PGPMX MBA intake; interview also required.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-for-executives-pgpmx/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-for-executives-pgpmx/admission/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Indore",
+          "programmes": "PGPMX MBA",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-for-executives-pgpmx/admission/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Latest application deadline",
+          "date": "2027-01-08",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-for-executives-pgpmx/admission/",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Aptitude test and interviews",
+          "date": "2027-01-10",
+          "sourceUrl": "https://iimidr.ac.in/programmes/academic-programmes/post-graduate-programme-in-management-for-executives-pgpmx/admission/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "spjain-spjet",
+      "name": "SP Jain Entrance Test",
+      "shortName": "SPJET",
+      "examYear": 2027,
+      "conductingBody": "SP Jain School of Global Management",
+      "level": "International",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.spjain.org/",
+      "identitySource": "https://www.spjain.org/programs/undergraduate/bba/admissions",
+      "purpose": "One of the admission-test routes for the January and September 2027 BBA intakes; other programme-specific admission criteria apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.spjain.org/programs/undergraduate/entrance-test"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.spjain.org/programs/undergraduate/bba/admissions"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SP Jain School of Global Management",
+          "programmes": "Bachelor of Business Administration",
+          "sourceUrl": "https://www.spjain.org/programs/undergraduate/bba/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "spjain-spjat",
+      "name": "SP Jain Aptitude Test",
+      "shortName": "SPJAT",
+      "examYear": 2027,
+      "conductingBody": "SP Jain School of Global Management",
+      "level": "International",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.spjain.org/",
+      "identitySource": "https://www.spjain.org/programs/postgraduate/master-of-applied-finance-and-wealth-management/admission-process",
+      "purpose": "Online postgraduate aptitude assessment; January 2027 applied finance and wealth management pathway explicitly references SPJAT. Test appointments are programme-specific.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.spjain.org/programs/postgraduate/aptitude-test"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SP Jain School of Global Management",
+          "programmes": "Master of Applied Finance and Wealth Management",
+          "sourceUrl": "https://www.spjain.org/programs/postgraduate/master-of-applied-finance-and-wealth-management/admission-process"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "act-international",
+      "name": "ACT International College Admission Test",
+      "shortName": "ACT",
+      "examYear": 2027,
+      "conductingBody": "ACT Education Corp.",
+      "level": "International",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.act.org/",
+      "identitySource": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+      "purpose": "International testing schedule (outside the US); actual centre and seat availability must be checked with ACT. Not a guarantee of university admission.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.act.org/content/act/en/products-and-services/the-act.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "feb-deadline",
+          "event": "International regular registration deadline",
+          "date": "2027-01-15",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "feb-late",
+          "event": "International late-fee registration deadline",
+          "date": "2027-01-29",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "feb-test",
+          "event": "International testing date window",
+          "date": "2027-02-12",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-02-13"
+        },
+        {
+          "key": "apr-deadline",
+          "event": "International regular registration deadline",
+          "date": "2027-03-05",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "apr-late",
+          "event": "International late-fee registration deadline",
+          "date": "2027-03-19",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "apr-test",
+          "event": "International testing date window",
+          "date": "2027-04-02",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-04-03"
+        },
+        {
+          "key": "jun-deadline",
+          "event": "International regular registration deadline",
+          "date": "2027-05-14",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "jun-late",
+          "event": "International late-fee registration deadline",
+          "date": "2027-05-28",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "jun-test",
+          "event": "International testing date window",
+          "date": "2027-06-11",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-06-12"
+        },
+        {
+          "key": "jul-deadline",
+          "event": "International regular registration deadline",
+          "date": "2027-06-11",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "jul-late",
+          "event": "International late-fee registration deadline",
+          "date": "2027-06-25",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "jul-test",
+          "event": "International testing date window",
+          "date": "2027-07-09",
+          "sourceUrl": "https://www.act.org/content/dam/act/unsecured/documents/pdfs/Test-Date-Schedule-International-2026-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-07-10"
+        }
+      ]
+    },
+    {
+      "slug": "lnat",
+      "name": "Law National Aptitude Test",
+      "shortName": "LNAT",
+      "examYear": 2027,
+      "conductingBody": "LNAT Consortium",
+      "level": "International",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://lnat.ac.uk/",
+      "identitySource": "https://lnat.ac.uk/registration/dates-and-deadlines/",
+      "purpose": "Law admissions testing for the 2027 entry cycle; institution-specific deadlines and appointment availability vary. Jindal Global Law School explicitly uses LNAT-UK for its listed law pathways.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lawadmissions.jgu.edu.in/ll-b",
+        "https://jgu.edu.in/jgls/admissions/bba-llbhons"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://lawadmissions.jgu.edu.in/ll-b"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "O.P. Jindal Global University",
+          "programmes": "Jindal Global Law School integrated law and three-year LLB (Hons.)",
+          "sourceUrl": "https://lawadmissions.jgu.edu.in/ll-b"
+        }
+      ],
+      "events": [
+        {
+          "key": "booking-start",
+          "event": "2027-entry registration and booking starts",
+          "date": "2026-08-01",
+          "sourceUrl": "https://lnat.ac.uk/registration/dates-and-deadlines/",
+          "tentative": false
+        },
+        {
+          "key": "testing-start",
+          "event": "2027-entry testing starts",
+          "date": "2026-09-01",
+          "sourceUrl": "https://lnat.ac.uk/registration/dates-and-deadlines/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pu-phd-entrance",
+      "name": "Panjab University PhD Entrance Test",
+      "shortName": "PU PhD Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Panjab University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.phdadmissions.puchd.ac.in/",
+      "identitySource": "https://www.phdadmissions.puchd.ac.in/",
+      "purpose": "Separate doctoral admission qualifying exam; consult exemption circular and department-specific requirements.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.phdadmissions.puchd.ac.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-09-21",
+          "sourceUrl": "https://www.phdadmissions.puchd.ac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gauhati-guret",
+      "name": "Gauhati University Research Eligibility Test",
+      "shortName": "GURET",
+      "examYear": 2026,
+      "conductingBody": "Gauhati University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://gauhati.ac.in/",
+      "identitySource": "https://gauhati.ac.in/wp-content/uploads/2026/08/GU-Regulations-Ph.D-Amended-2026-1.pdf#page=11",
+      "purpose": "Doctoral entry examination for eligible subjects and vacancies under amended university regulations; Autumn session and designated exemption provisions only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.gauhati.ac.in/faq/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gauhati University",
+          "programmes": "PhD",
+          "sourceUrl": "https://gauhati.ac.in/wp-content/uploads/2026/08/GU-Regulations-Ph.D-Amended-2026-1.pdf#page=11"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nluo-phd-entrance",
+      "name": "National Law University Odisha PhD Admission Test",
+      "shortName": "NLUO PhD Admission Test",
+      "examYear": 2026,
+      "conductingBody": "National Law University Odisha",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://nluo.ac.in/",
+      "identitySource": "https://nluo.ac.in/storage/2026/03/14-03-2026-NLUO-PhD-admission-Detailed-Notification.pdf#page=3",
+      "purpose": "Written exam for PhD applicants who are not exempt, followed by doctoral selection steps.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Law University Odisha",
+          "programmes": "PhD",
+          "sourceUrl": "https://nluo.ac.in/storage/2026/03/14-03-2026-NLUO-PhD-admission-Detailed-Notification.pdf#page=3"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "indus-iurat",
+      "name": "Indus University Research Aptitude Test",
+      "shortName": "IURAT",
+      "examYear": 2027,
+      "conductingBody": "Indus University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://indusuni.ac.in/",
+      "identitySource": "https://indusuni.ac.in/admission/phd.php",
+      "purpose": "Research entrance test for doctoral applicants; official page also references January 2027 batch extension, but exact dates not used without the dated notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indus University",
+          "programmes": "PhD",
+          "sourceUrl": "https://indusuni.ac.in/admission/phd.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ssus-pg-cet",
+      "name": "Sree Sankaracharya University of Sanskrit PG Entrance Test",
+      "shortName": "SSUS PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sree Sankaracharya University of Sanskrit",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pg.ssus.ac.in/",
+      "identitySource": "https://pg.ssus.ac.in/",
+      "purpose": "Postgraduate common entrance examination with programme-specific scheduling and aptitude assessment as applicable.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ssus.ac.in/information-corner/faqs"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sree Sankaracharya University of Sanskrit",
+          "programmes": "Postgraduate programmes",
+          "sourceUrl": "https://pg.ssus.ac.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date for online application",
+          "date": "2026-04-30",
+          "sourceUrl": "https://pg.ssus.ac.in/",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Hall ticket download",
+          "date": "2026-05-15",
+          "sourceUrl": "https://pg.ssus.ac.in/",
+          "tentative": false
+        },
+        {
+          "key": "test-1",
+          "event": "Entrance examination dates listed",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pg.ssus.ac.in/",
+          "tentative": false,
+          "endDate": "2026-05-26"
+        },
+        {
+          "key": "test-2",
+          "event": "Entrance examination dates listed",
+          "date": "2026-05-29",
+          "sourceUrl": "https://pg.ssus.ac.in/",
+          "tentative": false,
+          "endDate": "2026-05-30"
+        },
+        {
+          "key": "rank-list",
+          "event": "Scheduled rank list publication",
+          "date": "2026-06-10",
+          "sourceUrl": "https://pg.ssus.ac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lnipe-pg-entrance",
+      "name": "Lakshmibai National Institute of Physical Education PG Entrance Test",
+      "shortName": "LNIPE PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Lakshmibai National Institute of Physical Education",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.lnipe.edu.in/",
+      "identitySource": "https://www.lnipe.edu.in/assets/img/uploads/Frequently%20Asked%20Question%20%28FAQs%29.pdf#page=1",
+      "purpose": "Institute postgraduate admission examination for M.P.Ed. and M.Sc. as described in the admissions FAQ; programme-specific tests and stages may differ.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.lnipe.edu.in/all-notices.php",
+        "https://www.lnipe.edu.in/uploads/prospectus_2026_27.pdf#page=13"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lakshmibai National Institute of Physical Education",
+          "programmes": "M.P.Ed. and M.Sc.",
+          "sourceUrl": "https://www.lnipe.edu.in/assets/img/uploads/Frequently%20Asked%20Question%20%28FAQs%29.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "newton-nsat",
+      "name": "Newton Scholastic Aptitude Test",
+      "shortName": "Newton NSAT",
+      "examYear": 2027,
+      "conductingBody": "Newton School of Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.newtonschool.co/",
+      "identitySource": "https://www.newtonschool.co/newton-school-of-technology-nst/admission",
+      "purpose": "Selection for the industry-focused academic pathway delivered with partner universities; separate university academic and degree-award rules apply. Coding NSAT alternative is not counted separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.newtonschool.co/newton-school-of-technology/apply",
+        "https://www.newtonschool.co/newton-school-of-technology-nst/nsat-and-coding-nsat"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Newton School of Technology",
+          "programmes": "NST industry-focused programme",
+          "sourceUrl": "https://www.newtonschool.co/newton-school-of-technology-nst/admission"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration-deadline",
+          "event": "Registration deadline shown for January test",
+          "date": "2027-01-06",
+          "sourceUrl": "https://www.newtonschool.co/newton-school-of-technology-nst/admission",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "NSAT test date",
+          "date": "2027-01-07",
+          "sourceUrl": "https://www.newtonschool.co/newton-school-of-technology-nst/admission",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

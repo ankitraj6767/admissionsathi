@@ -8,7 +8,7 @@ export function ProgrammeComparisonMatrix({ records }: {records:ProgrammeCompari
  const ids=records.map(row=>row.id);
  return <section aria-label="Programme comparison" className="grid min-w-0 gap-4 xl:grid-cols-2">
  {records.map(row=><article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-card p-4 shadow-card sm:p-5">
-   <header><p className="text-xs font-bold text-navy-700">{row.institution}</p><h2 className="mt-1 break-words text-lg font-extrabold">{row.programme}</h2><RemoveComparedProgramme ids={ids} id={row.id}/></header>
+   <header><p className="text-xs font-bold text-navy-700">{row.institution}</p><h2 className="mt-1 break-words text-lg font-extrabold">{row.programme}</h2><RemoveComparedProgramme ids={ids} id={row.id} programmeName={row.programme} institutionName={row.institution}/></header>
    <dl className="grid gap-2 rounded-xl bg-muted/40 p-3 sm:grid-cols-3">{([['Recorded level',row.level],['Recorded duration',row.duration],['Recorded mode',row.mode]] as const).map(([label,value])=><div key={label}><dt className="text-xs font-semibold text-ink-soft">{label}</dt><dd className="font-bold break-words">{value??'Not recorded'}</dd></div>)}</dl>
    <div className="flex flex-wrap gap-3 text-xs font-bold">
      <SafeLink href={row.programmeSource} className="min-h-11 underline">Official programme source</SafeLink>
